@@ -954,11 +954,11 @@ CoasterHub.fetchUsers().then(function(){
 
 // The short feed. No filter bar and no polling — this is a glance on the way
 // past, and /changes is the page you open when you want to read it.
-// Five lines, not twelve (Carter, 2026-09-25: "remove clutter"); History ->
-// is the whole feed.
+// Three lines (Carter, 2026-11-28: "latest three items instead of 5"; it was
+// five from 2026-09-25, "remove clutter"); All updates -> is the whole feed.
 // Site updates are back in it (Carter, 2026-10-04: "Put my work into 'updates'
 // also") now the section is called Updates.
-var recent = CoasterHubFeed.mount({ feed: document.getElementById('feed'), limit: 5, compact: true, site: true });
+var recent = CoasterHubFeed.mount({ feed: document.getElementById('feed'), limit: 3, compact: true, site: true });
 
 // A new credit since your last visit sends the skyline's train round once: up
 // the lift, over the top, down the drop and away (Carter, 2026-11-26). The
