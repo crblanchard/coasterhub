@@ -4053,12 +4053,13 @@
             // accent, and under it in grey "your #3" when you have ranked it —
             // on every Global list, every width (Carter, same day) — else how
             // many lists (Home's card leaves that out: opts.lists false).
-            + '<span class="gmeta"><b title="Global score, out of 100">' + scoreText(r.score) + '</b>'
+            // Up or down since last week, just before the score (Carter,
+            // 2026-11-28: "flip score numbers and up/down arrows"; it sat after
+            // it from 2026-11-27), inside the score's line so it sits right beside it.
+            + '<span class="gmeta"><b title="Global score, out of 100">'
+            + (opts.moves && st.glob.since && moveMark(r.g, st.glob.since) ? '<span class="pmv">' + moveMark(r.g, st.glob.since) + '</span>' : '') + scoreText(r.score) + '</b>'
             + (me ? '<span class="gy">your #' + me + '</span>' : (opts.lists === false ? '' : r.n + ' lists'))
             + '</span>'
-            // Up or down since last week, at the far right beside the score
-            // (Carter, 2026-11-27), in a fixed slot so the scores line up.
-            + (opts.moves && st.glob.since ? '<span class="pmv">' + moveMark(r.g, st.glob.since) + '</span>' : '')
             + chev + '</a>';
         }).join("") + '</div>' + more(rows.length) : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet. Rank yours and it could be the first.</p>')
           + (one && !opts.moreHref ? '<p class="rnone">' + one + ' more on only one list.</p>' : '');
