@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-11-28T17:15:43Z",
-   "text": "The trip planner's nearby parks now list each park's highlights: its three tallest coasters with their models. On phones, your last park day on Home shows all its coasters again instead of a row you had to swipe."
+   "at": "2026-11-28T17:16:53Z",
+   "text": "The trip planner's nearby parks now list a few highlights for every park, its biggest coasters first with their models. On phones, your last park day on Home shows all its coasters again instead of a row you had to swipe."
   },
   {
    "at": "2026-11-27T19:04:49Z",
