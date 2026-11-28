@@ -332,16 +332,9 @@
   .daycard .newc a.more{background-color:transparent;color:var(--accent2)}
   .daycard .newc a.more::before{display:none}
   @media (max-width:560px){
-    /* Just the day on a phone; the coaster names took a screen of their own
-       (Carter, 2026-11-21: "it takes up too much space so ... remove coaster
-       names on mobile"). */
-    /* The day's coasters as one row you can swipe, not a screen of chips
-       (2026-11-21 hid them for the space; back as one line, critique 2026-11-27). */
-    .daycard .newc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px;
-      -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
-    .daycard .newc::-webkit-scrollbar{display:none}
-    .daycard .newc li{flex:none}
-    .daycard .newc a{white-space:nowrap}
+    /* The day's coasters wrap on a phone as on a computer, all of them in
+       view (Carter, 2026-11-28: back to seeing them "rather than having to
+       scroll through a list"; the swipeable row of 2026-11-27 is gone). */
     .daycard{--sw:74px}
     .daycard .stub b{font-size:1.9rem}
     .daycard .tix{padding:14px}
