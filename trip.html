@@ -462,10 +462,13 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   function highlights(p){
     // Every park shows a few, stats or not (Carter, 2026-11-28): biggest first
     // by height, then length, then speed; rides with none of those go last.
-    var pool=p.open.slice();
-    if(RIDERS.length){ var nw=pool.filter(function(c){ return RIDERS.some(function(R){ return isNew(R,c); }); }); if(nw.length) pool=nw; }
+    // Always three where the park has them: the new-to-someone ones first,
+    // then the rest (Carter, 2026-11-28: "yeah three").
     var n=function(v){ v=+v; return v>0 ? v : 0; };
-    pool=pool.sort(function(a,b){ return n(b.h)-n(a.h) || n(b.l)-n(a.l) || n(b.s)-n(a.s) || a.name.localeCompare(b.name); }).slice(0,3);
+    var big=function(a,b){ return n(b.h)-n(a.h) || n(b.l)-n(a.l) || n(b.s)-n(a.s) || a.name.localeCompare(b.name); };
+    var isNw=function(c){ return RIDERS.some(function(R){ return isNew(R,c); }); };
+    var nw=RIDERS.length ? p.open.filter(isNw).sort(big) : [];
+    var pool=nw.concat(p.open.filter(function(c){ return nw.indexOf(c)<0; }).sort(big)).slice(0,3);
     if(!pool.length) return '';
     return '<small class="hl">'+pool.map(function(c){
       var m=CoasterHub.maker(c);

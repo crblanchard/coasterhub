@@ -331,7 +331,16 @@
   .daycard .newc a.old::before{display:none}
   .daycard .newc a.more{background-color:transparent;color:var(--accent2)}
   .daycard .newc a.more::before{display:none}
+  .daycard .newc li.dmore{display:none}
+  .daycard .newc li.dmore button{font:inherit;font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;
+    background-color:transparent;color:var(--accent2);border:1px solid var(--line)}
+  .daycard .dless{display:none;margin:10px 0 0;padding:4px 0;font:inherit;font-size:.85rem;font-weight:700;color:var(--accent2);
+    background-color:transparent;border-style:none;cursor:pointer}
   @media (max-width:560px){
+    .daycard:not(.dopen) .newc li:nth-child(n+4):not(.dmore){display:none}
+    .daycard .newc li.dmore{display:list-item}
+    .daycard.dopen .newc li.dmore{display:none}
+    .daycard.dopen .dless{display:inline-block}
     /* The day's coasters wrap on a phone as on a computer, all of them in
        view (Carter, 2026-11-28: back to seeing them "rather than having to
        scroll through a list"; the swipeable row of 2026-11-27 is gone). */
@@ -691,9 +700,18 @@ CoasterHub.me().then(function(acct){
           // credits in their paint, re-rides plain.
           + (order.length ? '<ul class="newc">' + order.slice().sort(function(a, b){ return times[b.id] - times[a.id] || a.name.localeCompare(b.name); }).map(function(c){
               return '<li><a class="' + (seenN[c.id] ? (c.type === 'Wood' ? 'wd' : 'st') : 'old') + '" href="' + CoasterHub.coasterHref(c) + '">' + esc(c.name)
-                + (times[c.id] > 1 ? '<i>&times;' + times[c.id] + '</i>' : '') + '</a></li>'; }).join('') + '</ul>' : '')
+                + (times[c.id] > 1 ? '<i>&times;' + times[c.id] + '</i>' : '') + '</a></li>'; }).join('')
+              // A phone shows the first three and a "+N more" chip that opens the rest,
+              // with Show less under them (Carter, 2026-11-28). A computer shows all.
+              + (order.length > 3 ? '<li class="dmore"><button type="button" data-dopen="1">+' + (order.length - 3) + ' more</button></li>' : '') + '</ul>'
+              + (order.length > 3 ? '<button type="button" class="dless" data-dopen="0">Show less</button>' : '') : '')
           + '</div>';
         $('daycard').hidden = false;
+        $('daycard').onclick = function(e){
+          var b = e.target.closest && e.target.closest('[data-dopen]'); if (!b) return;
+          this.classList.toggle('dopen', b.getAttribute('data-dopen') === '1');
+          if (b.getAttribute('data-dopen') === '0') this.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        };
       }
       var now = new Date(), md = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2), byYr = {};
       log.forEach(function(x){ if (!x.d || x.d.slice(5) !== md || +x.d.slice(0, 4) >= now.getFullYear()) return;
