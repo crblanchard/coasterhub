@@ -188,6 +188,10 @@
   .near{border:1px solid var(--line);border-radius:14px;background-color:var(--panel);overflow:hidden}
   .near .row{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--soft)}
   .near .row:last-child{border-bottom:0}
+  .near .row small.hl{white-space:normal;line-height:1.4}
+  .near .row small.hl a{display:inline;white-space:normal;font-weight:600}
+  .near .row small.hl i{font-style:normal;color:var(--muted)}
+  .near .row small.hl i::before{content:"("} .near .row small.hl i::after{content:")"}
   .near .row a{color:var(--fg);text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .near .row a:hover{color:var(--accent2)}
   .near .add{flex:none;background-color:transparent;border:1px solid var(--accent2);color:var(--accent2);border-radius:999px;
     padding:5px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
@@ -451,6 +455,20 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   }
 
   // ---- nearby ------------------------------------------------------------------
+  // Highlights: the park's three tallest operating coasters with their models
+  // (Carter, 2026-11-28: highlights belong on the trip planner's nearby parks,
+  // not on Home's last park day). With riders picked, the tallest ones that
+  // are new to someone, so it shows why the park is worth the detour.
+  function highlights(p){
+    var pool=p.open.filter(function(c){ return +c.h>0; });
+    if(RIDERS.length){ var nw=pool.filter(function(c){ return RIDERS.some(function(R){ return isNew(R,c); }); }); if(nw.length) pool=nw; }
+    pool=pool.slice().sort(function(a,b){ return b.h-a.h || a.name.localeCompare(b.name); }).slice(0,3);
+    if(!pool.length) return '';
+    return '<small class="hl">'+pool.map(function(c){
+      var m=CoasterHub.maker(c);
+      return '<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(m?' <i>'+esc(m)+'</i>':'');
+    }).join(', ')+'</small>';
+  }
   function drawNear(){
     var from=STOPS.map(function(n){ return P[n]; }).filter(function(p){ return p.lat!=null; });
     if(!from.length && HERE) from=[{ name:'you', lat:HERE.lat, lon:HERE.lon, here:true }];
@@ -481,7 +499,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     $('near_h').textContent=from[0].here && !STOPS.length ? 'Parks near you' : 'Worth adding nearby';
     $('near').innerHTML=cand.length ? cand.map(function(x){
       var dist=seq.length>1 ? mi(x.d)+' mi detour' : mi(x.d)+' mi away';
-      return '<div class="row"><span class="two"><a href="'+esc(CoasterHub.parkHref(x.p.name))+'"><b>'+esc(x.p.name)+'</b></a><small><b>'+esc(dist)+'</b></small>'+(x.where?'<small>'+esc(x.where)+'</small>':'')+(solo()?'':'<small>'+countLine(x.k)+'</small>')+'</span>'
+      return '<div class="row"><span class="two"><a href="'+esc(CoasterHub.parkHref(x.p.name))+'"><b>'+esc(x.p.name)+'</b></a><small><b>'+esc(dist)+'</b></small>'+(x.where?'<small>'+esc(x.where)+'</small>':'')+(solo()?'':'<small>'+countLine(x.k)+'</small>')+highlights(x.p)+'</span>'
         +(solo() ? bigTag(RIDERS.length?x.k[0]:x.p.open.length, RIDERS.length?'new':'coasters') : '')
         +'<button type="button" class="add" data-add="'+esc(x.p.name)+'" data-at="'+x.at+'">Add</button></div>';
     }).join('') : '<div class="row"><span class="two"><small>Nothing new within 200 miles.</small></span></div>';
