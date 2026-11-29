@@ -190,13 +190,16 @@
     .hero.home .heroyou h1{font-size:2.5rem;margin-bottom:6px}
     .hero.home .heroyou .hy_sub{margin-top:2px;font-size:.95rem}
     .hero.home .ctrack{margin:10px 0 6px;height:10px}
-    html .hero.home .heroyou p.clegend{display:inline-flex;gap:12px;vertical-align:middle;margin-right:14px;font-size:.86rem}
-    html .hero.home .heroyou p.hy_next:not(.all){display:inline-flex;vertical-align:middle;margin:0;font-size:.86rem}
+    html .hero.home .heroyou p.clegend{font-size:.86rem}
+    /* The ranking line on its own under steel/wood: the bar, and the words
+       under it, "24 credits still to rank." or "Every credit ranked."
+       (Carter, 2026-11-29). The words are the way into ranking, so a phone
+       drops the Rank more button and its row. */
+    html .hero.home .heroyou p.hy_next{flex-direction:column;align-items:flex-start;gap:5px;margin:10px 0 0;font-size:.86rem}
     html .hero.home .heroyou p.hy_next[hidden]{display:none}
-    .hero.home .heroyou p.hy_next:not(.all) .mbar,.hero.home .heroyou p.hy_next .lg{display:none}
-    /* Every credit ranked: its bar, and the words under it rather than beside
-       (Carter, 2026-11-29). */
-    html .hero.home .heroyou p.hy_next.all{flex-direction:column;align-items:flex-start;gap:5px;margin:10px 0 0;font-size:.86rem}
+    .hero.home .heroyou p.hy_next a{color:var(--accent2);font-weight:600}
+    .hero.home .heroyou p.hy_next a b{color:inherit}
+    .hero.home .heroyou p.hy_acts{display:none}
   }
   @media (max-width:640px){
     .hero.home .heroyou p.hy_acts{flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0 6px}
@@ -688,7 +691,7 @@ CoasterHub.me().then(function(acct){
       var n = me.credits || 0, rk = Math.min(n, me.ranked || 0), left = n - rk, pct = n ? Math.round(rk / n * 100) : 0;
       if (!n) return;
       $('hy_next').innerHTML = '<span class="mbar"><i style="width:' + pct + '%"></i></span>'
-        + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> <span class="lg">' + (left === 1 ? 'credit' : 'credits') + ' still </span>to rank</a>'
+        + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> ' + (left === 1 ? 'credit' : 'credits') + ' still to rank &rarr;</a>'
                 : '<span>Every credit ranked.</span>');
       // Nothing left to rank: no Rank more (Carter, 2026-11-26).
       $('hy_rank').hidden = !left;
