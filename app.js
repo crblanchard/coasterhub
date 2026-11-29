@@ -1994,6 +1994,19 @@
       // The app's swipe-back uses the same way back (edgeSwipe): history when
       // there is some, else this page's parent tab page.
       window.__chBack = goBack;
+      // The pin as the logo (a tab page): on Home it does not reload Home, which
+      // slid and scrolled its way back to where you already were (Carter,
+      // 2026-11-29, in the app); it jumps to the top if you are scrolled down.
+      // From another tab page it goes Home the way a tab does, without a slide.
+      brand.addEventListener("click", function (e) {
+        if (root.classList.contains("detail")) return;
+        if (location.pathname === "/") {
+          e.preventDefault();
+          if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+          return;
+        }
+        markTransition("tab");
+      });
       var title = document.createElement("span");
       title.className = "navtitle"; title.setAttribute("aria-hidden", "true");
       title.innerHTML = 'Coaster <b>Hub</b>';
