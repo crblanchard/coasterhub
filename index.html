@@ -306,6 +306,12 @@
   /* Next milestone: a thin line under the steel and wood one. */
   .hero.home .heroyou p.hy_next{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:.92rem;color:var(--muted)}
   .hero.home .heroyou p.hy_next[hidden]{display:none}
+  /* Parks, states and countries: one small chip under the ranking line. */
+  .hero.home .heroyou p.hy_geo{display:inline-flex;align-items:center;margin:12px 0 0;padding:5px 12px;border-radius:999px;
+    font-size:.84rem;color:var(--muted);background-color:var(--panel);border:1px solid var(--line)}
+  .hero.home .heroyou p.hy_geo[hidden]{display:none}
+  .hero.home .heroyou p.hy_geo span + span::before{content:"\00b7";margin:0 7px;color:var(--muted)}
+  .hero.home .heroyou p.hy_geo b{color:var(--fg);font-family:var(--display);font-weight:800;font-stretch:110%}
   .hy_next b{color:var(--fg);font-family:var(--display);font-weight:800;font-stretch:110%}
   .hy_next a{color:inherit;text-decoration:none}
   .hy_next a:hover{color:var(--accent2)}
@@ -477,6 +483,7 @@
     <div class="ctrack" id="hy_track" hidden aria-hidden="true"></div>
     <p class="clegend" id="hy_legend" hidden></p>
     <p class="hy_next" id="hy_next" hidden></p>
+    <p class="hy_geo" id="hy_geo" hidden></p>
     <p class="hy_last" id="hy_last" hidden></p>
     <p class="hy_acts"><a class="btn hy_log" href="/log">Log a day</a><a class="btn alt" id="hy_rank" href="/rankings">Rank more</a></p>
   </div>
@@ -492,7 +499,7 @@
 // Your count from last time, drawn at once (2026-10-31, speed): the hero used
 // to show the signed-out slogan until /api/auth/me answered, then jump to your
 // count. The fresh numbers replace these as soon as they arrive.
-window.HERO_V = '2026-11-29';
+window.HERO_V = '2026-11-29b';
 (function(){ try {
   // ch_hero2 (2026-11-20): the redesigned hero, number and word in their own
   // spans. A copy saved by the old page drew "credits" as big as the number
@@ -596,7 +603,7 @@ window.HERO_V = '2026-11-29';
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261129a"></script>
+<script src="/app.js?v=20261129b"></script>
 <script src="/changes-feed.js?v=20261120b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -672,7 +679,7 @@ CoasterHub.me().then(function(acct){
       if (!n) return;
       $('hy_next').innerHTML = '<span class="mbar"><i style="width:' + pct + '%"></i></span>'
         + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> <span class="lg">' + (left === 1 ? 'credit' : 'credits') + ' still </span>to rank</a>'
-                : '<span>Every credit ranked</span>');
+                : '<span>Every credit ranked.</span>');
       // Nothing left to rank: no Rank more (Carter, 2026-11-26).
       $('hy_rank').hidden = !left;
       // Every credit ranked keeps its own line under steel/wood, bar and all (Carter, 2026-11-29).
@@ -703,6 +710,21 @@ CoasterHub.me().then(function(acct){
         $('hy_legend').innerHTML = '<span style="--c:var(--steel)"><b>' + nfx(st) + '</b> steel</span><span style="--c:var(--wood)"><b>' + nfx(wd) + '</b> wood</span>';
         $('hy_track').hidden = false; $('hy_legend').hidden = false;
       }
+      // Where your credits are: "38 parks · 12 states · 6 countries" as a chip
+      // (Carter, 2026-11-29: the shorter hero "looks plain all of a sudden").
+      // Regions from parks.json, as the profile counts them; the US counts as
+      // one of the countries.
+      CoasterHub.fetchParks().then(function(parks){
+        var pk = {}, stS = {}, coS = {}, np = 0, ns = 0, nc = 0;
+        Object.keys(seen).forEach(function(id){ var c = byId[id]; if (c && c.park && !pk[c.park]) { pk[c.park] = 1; np++; } });
+        Object.keys(pk).forEach(function(n){ var g = parks && parks[n], reg = g && g.region; if (!reg) return;
+          var kv = CoasterHub.regionKind(reg); if (kv[0] === 'state') { if (!stS[kv[1]]) { stS[kv[1]] = 1; ns++; } } else if (!coS[kv[1]]) { coS[kv[1]] = 1; nc++; } });
+        if (ns) nc++;
+        if (!np) return;
+        var bit = function(n, one, many){ return '<span><b>' + nfx(n) + '</b> ' + (n === 1 ? one : many) + '</span>'; };
+        $('hy_geo').innerHTML = bit(np, 'park', 'parks') + (ns ? bit(ns, 'state', 'states') : '') + (nc ? bit(nc, 'country', 'countries') : '');
+        $('hy_geo').hidden = false;
+      }).catch(function(){});
     }
     // The held place for the park-day card (html.chme) is let go unless a
     // card fills it below.
