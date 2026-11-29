@@ -9,7 +9,7 @@ SHOTS=[('07c48284','All your credits,','in one place',1.0),
        ('eff9312f','See what everyone','ranks #1',1.0),
        ('2298be65','Every coaster,','every stat',0.757),
        ('da0484ca','Plan a trip around','new credits',1.0),
-       ('b0643753','Know every park','before you go',1.0)]
+       ('9f97c8e6','Every park day,','kept like a ticket',1.0)]
 def font(size, wght=850, wdth=112):
     f=ImageFont.truetype('archivo.ttf', size)
     try: f.set_variation_by_axes([wght, wdth])
