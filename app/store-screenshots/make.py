@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 U='/root/.claude/uploads/4713fb76-a332-53c2-bedd-8d3426d4659f/'
 OUT='/workspace/coasterhub/app/store-screenshots/'
 SHOTS=[('07c48284','All your credits,','in one place',1.0),
-       ('a23406ec','Log a park day','in seconds',1.0),
+       ('1b1158a2','Log a park day','in seconds',1.0),
        ('4dccc93a','Rank your favorites,','one pick at a time',0.925),
        ('eff9312f','See what everyone','ranks #1',1.0),
        ('4f201867','Every coaster,','every stat',1.0),
