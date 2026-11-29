@@ -44,10 +44,14 @@ FOLLOW YOUR FRIENDS
 See who rode what, where you agree, and where your lists split. Compare counts side by side. Notifications tell you when someone follows you, when a friend hits a milestone, and what your friends rode yesterday.
 
 EVERY COASTER, EVERY PARK
-Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with maps of where you've been and which coasters are nearest.
+Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with photos, maps of where you've been and which coasters are nearest. Every model has its own page, so you can see every B&M Invert or Vekoma Boomerang in the world and which ones you've done.
+
+PLAN YOUR NEXT TRIP
+Add parks to a trip and see how many new credits each one adds for everyone going, with the drive between stops and parks worth a detour nearby.
 
 YOUR COUNT, YOUR WAY
-- Credits, rides and parks, counted automatically
+- Credits, rides, parks, states and countries, counted automatically
+- Every park day saved, ready to relive
 - Import an existing list or spreadsheet
 - A map of everywhere you've ridden
 - Light and dark mode that follows your phone
