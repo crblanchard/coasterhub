@@ -3059,7 +3059,7 @@ async function main() {
     check("...and following again sends nothing", r.sent.length === 0, JSON.stringify(r.sent));
     const today = new Date().toISOString().slice(0, 10);
     r = await pushCall("POST", "/api/rides", { cookie: bob, body: { user: b, d: today, entries: [{ c: 995, n: 3 }] } });
-    check("push: logging a day sends nothing at once (the recap does)", r.status === 200 && r.sent.length === 0, JSON.stringify(r.sent));
+    check("push: logging a day sends nothing at once", r.status === 200 && r.sent.length === 0, JSON.stringify(r.sent));
     await call(db, "POST", "/api/rides", { cookie: bob, body: { user: b, d: "2019-06-01", entries: [{ c: 995, n: 1 }] } });
 
     // The morning recap: run the cron at the next 9:30 Pacific (inside 8-10,
@@ -3076,15 +3076,10 @@ async function main() {
       try { await worker.scheduled({ scheduledTime: t }, { DB: new FakeD1(db), FCM_SERVICE_ACCOUNT: SA }, ctx); await Promise.all(pending); return sent; }
       finally { globalThis.fetch = realFetch; ctx.waitUntil = realWait; }
     };
+    // The morning recap is off (Carter, 2026-11-29: "remove the notif when your
+    // friends log rides"): the cron at 9:30 Pacific sends nobody anything.
     let sent = await cron(at);
-    check("recap: 9:30 Pacific sends each follower one recap of yesterday",
-      sent.length === 1 && sent[0].token === "t-ann" && sent[0].notification.title === "Yesterday on Coaster Hub"
-      && /Push Bob: 3 rides at Push Park/.test(sent[0].notification.body), JSON.stringify(sent));
-    check("...and leaves out a trip typed in for 2019", !/4 rides/.test((sent[0] || {notification:{}}).notification.body || ""), JSON.stringify(sent));
-    sent = await cron(at + 15 * 60000);
-    check("...and only once a day", sent.length === 0, JSON.stringify(sent));
-    sent = await cron(at - 4 * 3600000);
-    check("...and nothing outside 8-10 am Pacific", sent.length === 0, JSON.stringify(sent));
+    check("recap: off, so 9:30 Pacific sends nothing", sent.length === 0, JSON.stringify(sent));
 
     // Everything, to the admins (ann now); never their own doings.
     db.exec("UPDATE accounts SET is_admin = 1 WHERE email = 'pa@x.y'");

@@ -29,29 +29,29 @@ Track every coaster you've ridden in one place. Log a park day in seconds, rank 
 
 ## Description [4000]
 
-Coaster Hub is the home for your roller coaster count.
+Coaster Hub is the home to track your roller coaster count, rank your favorite rides, and compare stats with your friends.
 
 LOG A PARK DAY IN SECONDS
 Open the app at the park and it already knows where you are. Tap + once per ride, re-rides included, and your day is saved, even with no signal. It sends itself when you're back online.
 
-RANK YOUR FAVORITES THE EASY WAY
-No dragging 500 rides into order. Rank more asks one question at a time: which was better? Each answer halves the list, so even a huge count takes about ten taps per ride. Near-identical rides like Boomerangs and SLCs share one spot, so you rank the design once.
+RANK YOUR FAVORITE COASTERS
+No dragging 500 rides into order. Rank more asks one question at a time: which was better? Each answer narrows down where the coaster goes, until it lands in exactly one spot. Near-identical rides like Boomerangs and SLCs share one spot, so you rank the design once.
 
 SEE WHAT EVERYONE THINKS
-Every rider's list combines into the Global rankings, weighted so experience counts but nobody outvotes everyone else.
+Every rider's list combines into the Global rankings, weighted to reflect the world's top coasters.
 
 FOLLOW YOUR FRIENDS
-See who rode what, where you agree, and where your lists split. Compare counts side by side. Notifications tell you when someone follows you, when a friend hits a milestone, and what your friends rode yesterday.
+See who rode what, where you agree, and where your lists split. Compare counts side by side. Notifications tell you when someone follows you and when a friend hits a milestone.
 
 EVERY COASTER, EVERY PARK
-Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with photos, maps of where you've been and which coasters are nearest. Every model has its own page, so you can see every B&M Invert or Vekoma Boomerang in the world and which ones you've done.
+Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with photos, maps of where you've been and which coasters are nearest. Every model has its own page, so you can see every B&M Hyper or Vekoma Boomerang in the world and which ones you've done.
 
 PLAN YOUR NEXT TRIP
 Add parks to a trip and see how many new credits each one adds for everyone going, with the drive between stops and parks worth a detour nearby.
 
 YOUR COUNT, YOUR WAY
 - Credits, rides, parks, states and countries, counted automatically
-- Every park day saved, ready to relive
+- Every park day saved, including all-time ride counts
 - Import an existing list or spreadsheet
 - A map of everywhere you've ridden
 - Light and dark mode that follows your phone

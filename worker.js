@@ -3141,10 +3141,12 @@ async function geocodeMissing(env, limit) {
 
 // ---- Router ---------------------------------------------------------------
 export default {
-  // The cron in wrangler.jsonc: the morning recap of friends' park days.
+  // The cron in wrangler.jsonc: the weekly Global snapshot. The morning push
+  // of friends' park days (dailyRecap) is off (Carter, 2026-11-29: "remove the
+  // notif when your friends log rides"); the function stays, unused, for if it
+  // comes back.
   async scheduled(event, env, ctx) {
     const t = event && event.scheduledTime || Date.now();
-    ctx.waitUntil(dailyRecap(env, t).catch(() => {}));
     ctx.waitUntil(weeklyRankSnapshot(env, t).catch(() => {}));
   },
 
