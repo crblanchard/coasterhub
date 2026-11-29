@@ -1,20 +1,18 @@
-# Draft App Store screenshots (2026-11-29): Carter's phone screenshots, status bar cropped, on the site's day sky with a headline.
-# Needs archivo.ttf (fonts/archivo-latin.woff2 converted with fontTools) beside it and the originals at U; outputs both iPhone sizes.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 U='/root/.claude/uploads/4713fb76-a332-53c2-bedd-8d3426d4659f/'
 OUT='/workspace/coasterhub/app/store-screenshots/'
-SHOTS=[('07c48284','All your credits,','in one place'),
-       ('eff9312f','See what everyone','ranks #1'),
-       ('4f201867','Every coaster,','every stat'),
-       ('b0643753','Know every park','before you go'),
-       ('da0484ca','Plan a trip around','new credits'),
-       ('bfb5c7a3','Your count, your','rankings, your profile')]
+SHOTS=[('07c48284','All your credits,','in one place',1.0),
+       ('4dccc93a','Rank your favorites,','one pick at a time',0.925),
+       ('eff9312f','See what everyone','ranks #1',1.0),
+       ('4f201867','Every coaster,','every stat',1.0),
+       ('da0484ca','Plan a trip around','new credits',1.0),
+       ('b0643753','Know every park','before you go',1.0)]
 def font(size, wght=850, wdth=112):
     f=ImageFont.truetype('archivo.ttf', size)
     try: f.set_variation_by_axes([wght, wdth])
     except Exception as e: print(e)
     return f
-def make(W,H,idx,key,l1,l2):
+def make(W,H,idx,key,l1,l2,bot=1.0):
     # sky background, as the site's day band: blue overhead to peach low
     bg=Image.new('RGB',(W,H)); d=ImageDraw.Draw(bg)
     top=(134,198,242); mid=(196,228,250); low=(251,227,196)
@@ -31,7 +29,7 @@ def make(W,H,idx,key,l1,l2):
         w=d.textlength(line,font=f); d.text(((W-w)/2,int((150+i*108)*s)),line,font=f,fill=ink)
     # the screenshot: status bar cropped off, rounded, shadowed
     im=Image.open(U+key+'-image.png').convert('RGB')
-    im=im.crop((0,int(im.height*0.066),im.width,im.height))
+    im=im.crop((0,int(im.height*0.066),im.width,int(im.height*bot)))
     sw=int(W*0.84); sh=int(im.height*sw/im.width); im=im.resize((sw,sh),Image.LANCZOS)
     x=(W-sw)//2; y=int(420*s); r=int(56*s)
     mask=Image.new('L',(sw,sh),0); ImageDraw.Draw(mask).rounded_rectangle([0,0,sw-1,sh-1],r,fill=255)
@@ -40,6 +38,6 @@ def make(W,H,idx,key,l1,l2):
     bg.paste(Image.new('RGB',(W,H),(20,40,70)),(0,0),sh_)
     bg.paste(im,(x,y),mask)
     bg.save(OUT+'%dx%d-%d.png'%(W,H,idx))
-for i,(k,a,b) in enumerate(SHOTS,1):
-    make(1206,2622,i,k,a,b); make(1320,2868,i,k,a,b)
+for i,(k,a,b,bot) in enumerate(SHOTS,1):
+    make(1206,2622,i,k,a,b,bot); make(1320,2868,i,k,a,b,bot)
 print('ok')
