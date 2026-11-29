@@ -60,7 +60,9 @@ Free, no ads, no tracking.
 
 ## Keywords [100]
 
-`roller coaster,coaster count,theme park,amusement park,ride log,credits,ranking,thrill rides,parks`
+`rollercoaster,roller,theme park,amusement park,count,credits,ride tracker,thrill,parks,trip planner`
+
+(The name and subtitle are already searchable, so "coaster", "hub", "track", "rank" and "log" are left out here.)
 
 ## App Review information
 
