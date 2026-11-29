@@ -184,6 +184,17 @@
   @media (max-width:640px){ .hero.home .heroyou p.hy_acts .hy_log{display:none}
     /* With the buttons gone the skyline would sit under the steel/wood line: room for it. */
     .hero.home .heroyou{padding-bottom:58px} }
+  /* Phones, tighter (Carter, 2026-11-29: the top 10 sat too far down): a
+     smaller count, and steel/wood and "580 to rank" share one line. */
+  @media (max-width:640px){
+    .hero.home .heroyou h1{font-size:2.5rem;margin-bottom:6px}
+    .hero.home .heroyou .hy_sub{margin-top:2px;font-size:.95rem}
+    .hero.home .ctrack{margin:10px 0 6px;height:10px}
+    html .hero.home .heroyou p.clegend{display:inline-flex;gap:12px;vertical-align:middle;margin-right:14px;font-size:.86rem}
+    html .hero.home .heroyou p.hy_next{display:inline-flex;vertical-align:middle;margin:0;font-size:.86rem}
+    html .hero.home .heroyou p.hy_next[hidden]{display:none}
+    .hero.home .heroyou p.hy_next .mbar,.hero.home .heroyou p.hy_next .lg{display:none}
+  }
   @media (max-width:640px){
     .hero.home .heroyou p.hy_acts{flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0 6px}
     .hero.home .heroyou p.hy_acts .btn{min-width:128px;text-align:center;box-sizing:border-box}
@@ -331,22 +342,23 @@
   .daycard .newc a.old::before{display:none}
   .daycard .newc a.more{background-color:transparent;color:var(--accent2)}
   .daycard .newc a.more::before{display:none}
-  .daycard .newc li.dmore{display:none}
-  .daycard .newc li.dmore button{font:inherit;font-size:.85rem;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;
-    background-color:transparent;color:var(--accent2);border:1px solid var(--line)}
+  .daycard .dshow{display:none;align-items:center;gap:4px;margin-left:10px;vertical-align:-1px;padding:2px 0;font:inherit;font-size:.88rem;font-weight:700;
+    color:var(--accent2);background-color:transparent;border-style:none;cursor:pointer}
   .daycard .dless{display:none;margin:10px 0 0;padding:4px 0;font:inherit;font-size:.85rem;font-weight:700;color:var(--accent2);
     background-color:transparent;border-style:none;cursor:pointer}
   @media (max-width:560px){
-    .daycard:not(.dopen) .newc li:nth-child(n+4):not(.dmore){display:none}
-    .daycard .newc li.dmore{display:list-item}
-    .daycard.dopen .newc li.dmore{display:none}
+    /* Folded on a phone: the day, the park and the count, with Coasters to
+       open them all and Show less to fold them (Carter, 2026-11-29: Home was
+       too tall before the top 10; 2026-11-28 had three and "+N more"). */
+    .daycard:not(.dopen) .newc{display:none}
+    .daycard:not(.dopen) .dshow{display:inline-flex}
     .daycard.dopen .dless{display:inline-block}
-    /* The day's coasters wrap on a phone as on a computer, all of them in
-       view (Carter, 2026-11-28: back to seeing them "rather than having to
-       scroll through a list"; the swipeable row of 2026-11-27 is gone). */
-    .daycard{--sw:74px}
-    .daycard .stub b{font-size:1.9rem}
-    .daycard .tix{padding:14px}
+    .daycard{--sw:62px}
+    .daycard .stub small{font-size:.6rem}
+    .daycard .stub b{font-size:1.5rem}
+    .daycard .tix{padding:10px 12px}
+    .daycard .tix h3{font-size:1.05rem}
+    .daycard .tix .dsum{margin-top:2px;font-size:.86rem}
     .daycard .newc a{font-size:.8rem;padding:3px 9px}
   }
   .otdcard{align-self:start}
@@ -374,6 +386,7 @@
      card's height is kept and the line under the featured card too. */
   .featc:empty{pointer-events:none}
   html.chme #daycard[hidden]:not([data-none]){display:flex;visibility:hidden;min-height:122px}
+  @media (max-width:560px){ html.chme #daycard[hidden]:not([data-none]){min-height:84px} }
   html.chme .featyou:empty{display:block;min-height:1.45em}
   .featwrap{margin:0 0 26px}
   .featwrap[hidden]{display:none}
@@ -405,8 +418,13 @@
   @media (max-width:640px){
     /* The card full size, its words small (Carter, 2026-11-26: the name "is
        larger than stats ... maybe same font size as stats"). */
-    .featc{aspect-ratio:4/3;border-radius:16px}
-    .featc .ov{padding:70px 14px 14px}
+    /* Wider and shorter, and "#58 on your rankings" inside it, so the top 10
+       comes up the page (Carter, 2026-11-29). */
+    .featc{aspect-ratio:16/10;border-radius:16px}
+    .featc .ov{padding:60px 14px 14px}
+    html .featc .fyou{display:block;margin-top:8px;font-size:.78rem;font-weight:600}
+    html .featc .ov .fyou b{display:inline;margin:0;font-family:inherit;font-size:inherit;font-stretch:100%;letter-spacing:0;line-height:inherit;font-weight:800}
+    .featyou,html.chme .featyou:empty{display:none}
     .featc .rk{top:10px;left:12px;font-size:2.2rem}
     .featc .ov b{font-size:1.15rem;margin:6px 0 2px}
     .featc .ov .pk{font-size:.85rem}
@@ -414,6 +432,7 @@
     .featc .chips{flex-wrap:nowrap;gap:4px;margin-top:8px;overflow:hidden}
     .featc .chips span{flex:none;font-size:.7rem;padding:3px 7px;border-radius:7px;white-space:nowrap}
   }
+  .featc .fyou{display:none}
   .featyou{margin:10px 2px 0;font-size:.92rem;color:var(--muted)}
   .featyou b{color:var(--fg)}
   .featyou a{color:var(--accent2);font-weight:600;text-decoration:none}
@@ -641,7 +660,7 @@ CoasterHub.me().then(function(acct){
       var n = me.credits || 0, rk = Math.min(n, me.ranked || 0), left = n - rk, pct = n ? Math.round(rk / n * 100) : 0;
       if (!n) return;
       $('hy_next').innerHTML = '<span class="mbar"><i style="width:' + pct + '%"></i></span>'
-        + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> ' + (left === 1 ? 'credit' : 'credits') + ' still to rank</a>'
+        + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> <span class="lg">' + (left === 1 ? 'credit' : 'credits') + ' still </span>to rank</a>'
                 : '<span>Every credit ranked</span>');
       // Nothing left to rank: no Rank more (Carter, 2026-11-26).
       $('hy_rank').hidden = !left;
@@ -691,7 +710,10 @@ CoasterHub.me().then(function(acct){
           + '<div class="tix"><span class="lab2">Last park day</span><h3>'
           + pk.map(function(p){ return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(p) + '</a>'; }).join(' &amp; ') + '</h3>'
           + '<p class="dsum"><b>' + nfx(dayRides.length) + '</b> ' + (dayRides.length === 1 ? 'ride' : 'rides')
-          + (newOnes.length ? ' &middot; <b>' + newOnes.length + '</b> new ' + (newOnes.length === 1 ? 'credit' : 'credits') : '') + '</p>'
+          + (newOnes.length ? ' &middot; <b>' + newOnes.length + '</b> new ' + (newOnes.length === 1 ? 'credit' : 'credits') : '')
+          // A phone folds the coasters away until asked (Carter, 2026-11-29: Home
+          // too tall before the top 10); this opens them, Show less folds them.
+          + (order.length ? '<button type="button" class="dshow" data-dopen="1">Coasters<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</p>'
           // Every new credit of the day (Carter, 2026-11-21: "on desktop just show all
           // the rides the +1 more is weird"); a phone shows them as one swipeable row.
           // Every coaster of the day with how many times (Carter, 2026-11-21:
@@ -701,10 +723,7 @@ CoasterHub.me().then(function(acct){
           + (order.length ? '<ul class="newc">' + order.slice().sort(function(a, b){ return times[b.id] - times[a.id] || a.name.localeCompare(b.name); }).map(function(c){
               return '<li><a class="' + (seenN[c.id] ? (c.type === 'Wood' ? 'wd' : 'st') : 'old') + '" href="' + CoasterHub.coasterHref(c) + '">' + esc(c.name)
                 + (times[c.id] > 1 ? '<i>&times;' + times[c.id] + '</i>' : '') + '</a></li>'; }).join('')
-              // A phone shows the first three and a "+N more" chip that opens the rest,
-              // with Show less under them (Carter, 2026-11-28). A computer shows all.
-              + (order.length > 3 ? '<li class="dmore"><button type="button" data-dopen="1">+' + (order.length - 3) + ' more</button></li>' : '') + '</ul>'
-              + (order.length > 3 ? '<button type="button" class="dless" data-dopen="0">Show less</button>' : '') : '')
+              + '</ul><button type="button" class="dless" data-dopen="0">Show less</button>' : '')
           + '</div>';
         $('daycard').hidden = false;
         $('daycard').onclick = function(e){
@@ -844,6 +863,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
         if(Y) line = mine ? (myRank?'<b>#'+myRank+'</b> on your rankings. ':'')+'<b>'+mine.n+'</b> ride'+(mine.n===1?'':'s')+' logged.'
                           : 'Not on your count yet.';
         var fy=document.getElementById('featyou'); fy.innerHTML=line; fy.hidden=!line;
+        // On a phone the line rides inside the card, under the stats (Carter, 2026-11-29).
+        if(line) el.querySelector('.ov').insertAdjacentHTML('beforeend','<span class="fyou">'+line+'</span>');
         document.getElementById('featwrap').hidden=false;
         el.classList.toggle('steel', c.type!=='Wood'); el.classList.remove('toned');
         el.style.removeProperty('--tone');
