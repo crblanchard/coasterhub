@@ -239,6 +239,11 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
   clone was SHALLOW (history from 2026-09-24 only) and that misled the diagnosis —
   run `git fetch --unshallow` before blaming a commit on a date.
 
+- **Bump `HERO_V` in index.html when you change `#heroyou`'s markup.** Home draws
+  a saved copy of the whole hero before the data arrives and fills the fresh
+  numbers into it, so an old copy kept an old layout for good (a Log a day
+  button on phones, 2026-11-29). Copies with another `HERO_V` are not drawn.
+
 - **Bump the `?v=` on `style.css`, `lists.css` and `app.js` when you change them**
   (every `.html` links them; one `sed` over `*.html`). `_headers` says no-cache,
   but a home-screen web app kept serving a weeks-old `style.css` anyway — the
