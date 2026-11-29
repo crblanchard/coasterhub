@@ -194,10 +194,9 @@
     html .hero.home .heroyou p.hy_next:not(.all){display:inline-flex;vertical-align:middle;margin:0;font-size:.86rem}
     html .hero.home .heroyou p.hy_next[hidden]{display:none}
     .hero.home .heroyou p.hy_next:not(.all) .mbar,.hero.home .heroyou p.hy_next .lg{display:none}
-    /* Every credit ranked: just the words, close under steel/wood (its bar
-       would only ever be full), so the featured card sits higher (Carter, 2026-11-29). */
-    html .hero.home .heroyou p.hy_next.all{margin:6px 0 0;font-size:.86rem}
-    .hero.home .heroyou p.hy_next.all .mbar{display:none}
+    /* Every credit ranked: its bar, and the words under it rather than beside
+       (Carter, 2026-11-29). */
+    html .hero.home .heroyou p.hy_next.all{flex-direction:column;align-items:flex-start;gap:5px;margin:10px 0 0;font-size:.86rem}
   }
   @media (max-width:640px){
     .hero.home .heroyou p.hy_acts{flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0 6px}
@@ -662,7 +661,8 @@ CoasterHub.me().then(function(acct){
       }
     })();
     $('hy_credits').href = CoasterHub.userPageHref(acct.slug, 'count');
-    $('hy_rides').innerHTML = me.rides != null ? '<b>' + nfx(me.rides) + '</b> rides' : '';
+    // "2,466 rides logged." (Carter, 2026-11-29).
+    $('hy_rides').innerHTML = me.rides != null ? '<b>' + nfx(me.rides) + '</b> ' + (me.rides === 1 ? 'ride' : 'rides') + ' logged.' : '';
     // How many of your credits are still unranked, with the share ranked as a
     // line (Carter, 2026-11-20: "instead of next milestone show how many
     // unranked coasters you still have"). It links to ranking them.
