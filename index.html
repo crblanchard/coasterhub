@@ -312,14 +312,15 @@
   .hero.home .heroyou p.hy_geo[hidden]{display:none}
   .hero.home .heroyou p.hy_geo span + span::before{content:"\00b7";margin:0 7px;color:var(--muted)}
   .hero.home .heroyou p.hy_geo b{color:var(--fg);font-family:var(--display);font-weight:800;font-stretch:110%}
-  /* Phones: each number over its word, three columns in the one box
-     (Carter, 2026-11-29: "make the numbers vertical on mobile"). */
+  /* Phones: parks, states and countries one under another at the left,
+     beside the skyline rather than above it, so the header is shorter
+     (Carter, 2026-11-29). The hero's skyline strip is what they stand in. */
   @media (max-width:640px){
-    html .hero.home .heroyou p.hy_geo{display:flex;align-items:stretch;width:max-content;max-width:100%;padding:8px 4px;border-radius:14px}
-    .hero.home .heroyou p.hy_geo span{display:flex;flex-direction:column;align-items:center;padding:0 14px;font-size:.74rem;line-height:1.2}
-    .hero.home .heroyou p.hy_geo span + span{border-left:1px solid var(--line)}
+    html .hero.home .heroyou p.hy_geo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:max-content;
+      margin:12px 0 0;padding:7px 12px;border-radius:12px;font-size:.8rem;line-height:1.25}
     .hero.home .heroyou p.hy_geo span + span::before{content:none}
-    .hero.home .heroyou p.hy_geo b{font-size:1.2rem;line-height:1.1}
+    .hero.home .heroyou p.hy_geo b{display:inline-block;min-width:2.1em;text-align:right;margin-right:5px}
+    .hero.home .heroyou:has(#hy_geo:not([hidden])){padding-bottom:14px}
   }
   .hy_next b{color:var(--fg);font-family:var(--display);font-weight:800;font-stretch:110%}
   .hy_next a{color:inherit;text-decoration:none}
