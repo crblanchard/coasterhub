@@ -194,6 +194,10 @@
     html .hero.home .heroyou p.hy_next:not(.all){display:inline-flex;vertical-align:middle;margin:0;font-size:.86rem}
     html .hero.home .heroyou p.hy_next[hidden]{display:none}
     .hero.home .heroyou p.hy_next:not(.all) .mbar,.hero.home .heroyou p.hy_next .lg{display:none}
+    /* Every credit ranked: just the words, close under steel/wood (its bar
+       would only ever be full), so the featured card sits higher (Carter, 2026-11-29). */
+    html .hero.home .heroyou p.hy_next.all{margin:6px 0 0;font-size:.86rem}
+    .hero.home .heroyou p.hy_next.all .mbar{display:none}
   }
   @media (max-width:640px){
     .hero.home .heroyou p.hy_acts{flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0 6px}
@@ -420,7 +424,8 @@
        larger than stats ... maybe same font size as stats"). */
     /* Wider and shorter, and "#58 on your rankings" inside it, so the top 10
        comes up the page (Carter, 2026-11-29). */
-    .featc{aspect-ratio:16/10;border-radius:16px}
+    /* Taller again (Carter, 2026-11-29: "too much text in the photo"). */
+    .featc{aspect-ratio:4/3;border-radius:16px}
     .featc .ov{padding:60px 14px 14px}
     html .featc .fyou{display:block;margin-top:8px;font-size:.78rem;font-weight:600}
     html .featc .ov .fyou b{display:inline;margin:0;font-family:inherit;font-size:inherit;font-stretch:100%;letter-spacing:0;line-height:inherit;font-weight:800}
@@ -855,7 +860,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
         el.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';
         var chips=[c.h?Math.round(c.h)+' ft':'', c.s?Math.round(c.s)+' mph':'', c.inv!=null&&c.inv!==''?c.inv+' inversion'+(+c.inv===1?'':'s'):'', CoasterHub.maker(c)||'', (c.opened||c.yr)?'Opened '+String(c.opened||c.yr).slice(0,4):''].filter(Boolean);
         el.innerHTML='<span class="rk '+(c.type==='Wood'?'wd':'st')+'"><i>#</i>'+x.pos+'</span>'
-          +'<div class="ov"><span class="kick">Featured</span><b>'+E(c.name)+'</b><span class="pk">'+E(c.park)+'</span>'
+          +'<div class="ov"><b>'+E(c.name)+'</b><span class="pk">'+E(c.park)+'</span>'
           +(chips.length?'<div class="chips">'+chips.map(function(t){ return '<span>'+E(t)+'</span>'; }).join('')+'</div>':'')+'</div>';
         // The line under it: its place in words, and you.
         var k=CoasterHub.rideKey(c), mine=Y && (Y.rides[x.id] || Y.rides[k]), myRank=Y && (Y.rank[x.id] || Y.rank[k]);
