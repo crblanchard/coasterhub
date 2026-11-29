@@ -41,7 +41,7 @@ SEE WHAT EVERYONE THINKS
 Every rider's list combines into the Global rankings, weighted so experience counts but nobody outvotes everyone else.
 
 FOLLOW YOUR FRIENDS
-See who rode what, where you agree, and where your lists split. Compare counts side by side, and get a notification when a friend logs a new credit.
+See who rode what, where you agree, and where your lists split. Compare counts side by side. Notifications tell you when someone follows you, when a friend hits a milestone, and what your friends rode yesterday.
 
 EVERY COASTER, EVERY PARK
 Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with maps of where you've been and which coasters are nearest.
