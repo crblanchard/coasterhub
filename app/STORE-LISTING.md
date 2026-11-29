@@ -1,4 +1,4 @@
-# App Store listing (draft, 2026-10-30)
+# App Store listing (draft, 2026-10-30; push notifications added 2026-11-29)
 
 Everything App Store Connect asks for, ready to paste. Character limits in
 brackets; each field below is inside its limit.
@@ -41,7 +41,7 @@ SEE WHAT EVERYONE THINKS
 Every rider's list combines into the Global rankings, weighted so experience counts but nobody outvotes everyone else.
 
 FOLLOW YOUR FRIENDS
-See who rode what, where you agree, and where your lists split. Compare counts side by side.
+See who rode what, where you agree, and where your lists split. Compare counts side by side, and get a notification when a friend logs a new credit.
 
 EVERY COASTER, EVERY PARK
 Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with maps of where you've been and which coasters are nearest.
@@ -78,10 +78,23 @@ advertising or analytics):
 - User Content → Photos or Videos (profile picture)
 - User Content → Other User Content (rides, rankings, bio)
 - Identifiers → User ID (your username)
+- Identifiers → Device ID (the push notification token, through Firebase
+  Cloud Messaging, only if notifications are turned on)
 
 **Not collected:** Location (the app uses it on the phone only and never
 sends it), Usage Data, Diagnostics, Purchases, Browsing History, Health,
 Financial info, Contacts, Sensitive info.
+
+## Before submitting (checklist, 2026-11-29)
+
+1. Build: TestFlight build **15** (2026-11-26) has every app/ change, push
+   notifications included. Select it for version 1.0; no new build needed.
+2. Reviewer account: made, with a park day logged and a few rides ranked;
+   email and password typed into App Review information only.
+3. App Privacy answers as above (Device ID is new since the first draft).
+4. Screenshots (below).
+5. Pricing: Free; Availability: all countries.
+6. Submit for review. Most reviews take a day or two.
 
 ## Screenshots
 
