@@ -10,7 +10,7 @@ SHOTS=[('07c48284','All your credits,','in one place',1.0),
        ('bfb5c7a3','Follow your friends,','compare your counts',1.0),
        ('2298be65','Every coaster,','every stat',1.0),
        ('905c69ac','Every model,','every installation',1.0),
-       ('da0484ca','Plan a trip around','new credits',1.0),
+       ('da0484cb','Plan a trip around','new credits',1.0),
        ('9f97c8e6','Relive every','park day',1.0)]
 def font(size, wght=850, wdth=112):
     f=ImageFont.truetype('archivo.ttf', size)
