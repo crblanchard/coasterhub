@@ -1380,3 +1380,11 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
    covered by the row before it; /rankings keeps a fixed slot for the arrow. */
 .srow:has(.gmv.open),a.crow:has(.gmv.open){position:relative;z-index:4;overflow:visible}
 .pmv{display:inline-flex;justify-content:center;width:14px;margin-right:5px;vertical-align:1px}
+
+/* A page's "couldn't load" box (#err) waits a second before it shows. A
+   refresh cancels the page's requests on the way out, and that cancel
+   counted as a failure: the red box flashed for half a second before the
+   new page arrived (Carter, 2026-11-29, mostly on the profile). A real
+   failure still shows, a moment later. */
+#err{animation:cherrin 0s linear 1.2s both}
+@keyframes cherrin{from{visibility:hidden}to{visibility:visible}}
