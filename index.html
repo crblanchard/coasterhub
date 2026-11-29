@@ -191,9 +191,9 @@
     .hero.home .heroyou .hy_sub{margin-top:2px;font-size:.95rem}
     .hero.home .ctrack{margin:10px 0 6px;height:10px}
     html .hero.home .heroyou p.clegend{display:inline-flex;gap:12px;vertical-align:middle;margin-right:14px;font-size:.86rem}
-    html .hero.home .heroyou p.hy_next{display:inline-flex;vertical-align:middle;margin:0;font-size:.86rem}
+    html .hero.home .heroyou p.hy_next:not(.all){display:inline-flex;vertical-align:middle;margin:0;font-size:.86rem}
     html .hero.home .heroyou p.hy_next[hidden]{display:none}
-    .hero.home .heroyou p.hy_next .mbar,.hero.home .heroyou p.hy_next .lg{display:none}
+    .hero.home .heroyou p.hy_next:not(.all) .mbar,.hero.home .heroyou p.hy_next .lg{display:none}
   }
   @media (max-width:640px){
     .hero.home .heroyou p.hy_acts{flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0 6px}
@@ -664,6 +664,8 @@ CoasterHub.me().then(function(acct){
                 : '<span>Every credit ranked</span>');
       // Nothing left to rank: no Rank more (Carter, 2026-11-26).
       $('hy_rank').hidden = !left;
+      // Every credit ranked keeps its own line under steel/wood, bar and all (Carter, 2026-11-29).
+      $('hy_next').classList.toggle('all', !left);
       $('hy_next').hidden = false;
     })();
     // Rank call to action until ten are ranked; the empty top ten hides.
