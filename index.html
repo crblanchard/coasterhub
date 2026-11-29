@@ -714,8 +714,8 @@ CoasterHub.me().then(function(acct){
           + '<p class="dsum"><b>' + nfx(dayRides.length) + '</b> ' + (dayRides.length === 1 ? 'ride' : 'rides')
           + (newOnes.length ? ' &middot; <b>' + newOnes.length + '</b> new ' + (newOnes.length === 1 ? 'credit' : 'credits') : '')
           // A phone folds the coasters away until asked (Carter, 2026-11-29: Home
-          // too tall before the top 10); this opens them, Show less folds them.
-          + (order.length ? '<button type="button" class="dshow" data-dopen="1">Coasters<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</p>'
+          // too tall before the top 10); this opens them ("Rides", Carter's word), Show less folds them.
+          + (order.length ? '<button type="button" class="dshow" data-dopen="1">Rides<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</p>'
           // Every new credit of the day (Carter, 2026-11-21: "on desktop just show all
           // the rides the +1 more is weird"); a phone shows them as one swipeable row.
           // Every coaster of the day with how many times (Carter, 2026-11-21:
