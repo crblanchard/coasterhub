@@ -25,7 +25,7 @@ brackets; each field below is inside its limit.
 
 ## Promotional text [170]
 
-Every coaster you've ridden, in one place. Log a park day in seconds, rank your favorites one easy question at a time, and see how your count stacks up.
+Track every coaster you've ridden in one place. Log a park day in seconds, rank your favorites one question at a time, and see how your count stacks up with friends.
 
 ## Description [4000]
 
