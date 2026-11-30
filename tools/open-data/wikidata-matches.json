@@ -11,46 +11,6 @@
 "qid": "Q798461"
 },
 {
-"coaster_id": 4140,
-"method": "name+park",
-"qid": "Q971592"
-},
-{
-"coaster_id": 4141,
-"method": "name+park",
-"qid": "Q971592"
-},
-{
-"coaster_id": 297,
-"method": "name+park",
-"qid": "Q1242578"
-},
-{
-"coaster_id": 4361,
-"method": "name+park",
-"qid": "Q1242578"
-},
-{
-"coaster_id": 366,
-"method": "name+coords",
-"qid": "Q1500904"
-},
-{
-"coaster_id": 4587,
-"method": "name+coords",
-"qid": "Q1500904"
-},
-{
-"coaster_id": 382,
-"method": "name+park",
-"qid": "Q1135493"
-},
-{
-"coaster_id": 4529,
-"method": "name+park",
-"qid": "Q1135493"
-},
-{
 "coaster_id": 1264,
 "method": "name+coords",
 "qid": "Q1509287"
@@ -59,41 +19,6 @@
 "coaster_id": 836,
 "method": "name+park",
 "qid": "Q2182970"
-},
-{
-"coaster_id": 4414,
-"method": "name+park",
-"qid": "Q2229119"
-},
-{
-"coaster_id": 3630,
-"method": "name+coords",
-"qid": "Q2131335"
-},
-{
-"coaster_id": 4135,
-"method": "name+park",
-"qid": "Q2131335"
-},
-{
-"coaster_id": 4127,
-"method": "name+park",
-"qid": "Q7718972"
-},
-{
-"coaster_id": 4128,
-"method": "name+park",
-"qid": "Q6189183"
-},
-{
-"coaster_id": 4256,
-"method": "name+park",
-"qid": "Q888394"
-},
-{
-"coaster_id": 4258,
-"method": "name+park",
-"qid": "Q888394"
 }
 ],
 "matches": {
@@ -4518,6 +4443,25 @@
 "osm": "96577036",
 "qid": "Q2260635"
 },
+"297": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Dynamics"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "The Bat",
+"method": "approved",
+"osm": null,
+"qid": "Q1364392"
+},
 "298": {
 "captainCoaster": null,
 "facts": {
@@ -5381,6 +5325,25 @@
 "osm": "405891521",
 "qid": "Q677558"
 },
+"366": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Zamperla"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Thunderbolt",
+"method": "approved",
+"osm": "405891528",
+"qid": "Q17033480"
+},
 "367": {
 "captainCoaster": "2091",
 "facts": {
@@ -5442,6 +5405,30 @@
 "method": "name+coords",
 "osm": "767957677",
 "qid": "Q7508555"
+},
+"382": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2003-04-30"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Half Pipe",
+"method": "approved",
+"osm": null,
+"qid": "Q1135493"
 },
 "383": {
 "captainCoaster": null,
@@ -22353,6 +22340,25 @@
 "osm": null,
 "qid": "Q917073"
 },
+"3630": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Development"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Afterburner",
+"method": "approved",
+"osm": null,
+"qid": "Q2131335"
+},
 "3642": {
 "captainCoaster": null,
 "facts": {
@@ -22424,6 +22430,20 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q5151573"
+},
+"3710": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Twist n' Shout",
+"method": "name+coords",
+"osm": null,
+"qid": "Q15047794"
 },
 "3740": {
 "captainCoaster": null,
@@ -22518,6 +22538,34 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q6546415"
+},
+"3794": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Cyclone (Revere Beach)",
+"method": "approved",
+"osm": null,
+"qid": "Q15047489"
+},
+"3795": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Derby Racer",
+"method": "approved",
+"osm": null,
+"qid": "Q5261501"
 },
 "3799": {
 "captainCoaster": null,
@@ -22897,6 +22945,39 @@
 "osm": null,
 "qid": "Q2783776"
 },
+"4127": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "The Bobs",
+"method": "approved",
+"osm": null,
+"qid": "Q7718972"
+},
+"4128": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Philadelphia Toboggan Coasters"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Jetstream",
+"method": "approved",
+"osm": null,
+"qid": "Q6189183"
+},
 "4133": {
 "captainCoaster": null,
 "facts": {
@@ -22910,6 +22991,25 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q7197267"
+},
+"4135": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Development"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Afterburner",
+"method": "approved",
+"osm": null,
+"qid": "Q2131335"
 },
 "4136": {
 "captainCoaster": null,
@@ -22939,6 +23039,34 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q85846399"
+},
+"4140": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Rocky Mountain Construction"
+}
+},
+"label": "Wind Chaser",
+"method": "approved",
+"osm": "878824545",
+"qid": "Q971592"
+},
+"4141": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Rocky Mountain Construction"
+}
+},
+"label": "Wind Chaser",
+"method": "approved",
+"osm": "878824545",
+"qid": "Q971592"
 },
 "4160": {
 "captainCoaster": null,
@@ -23309,7 +23437,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Dinn Corporation"
+"v": "Intamin"
 },
 "opened": {
 "cites_rcdb": false,
@@ -23326,6 +23454,64 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q674369"
+},
+"4256": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2019-09-01"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1985-04-04"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Bobbaan",
+"method": "approved",
+"osm": null,
+"qid": "Q888394"
+},
+"4258": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2019-09-01"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1985-04-04"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Bobbaan",
+"method": "approved",
+"osm": null,
+"qid": "Q888394"
 },
 "4262": {
 "captainCoaster": null,
@@ -23447,6 +23633,35 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q1141555"
+},
+"4291": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1997"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Sansei Technologies"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1966"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Giant Coaster (Fuji-Q Highland)",
+"method": "approved",
+"osm": null,
+"qid": "Q74403368"
 },
 "4304": {
 "captainCoaster": null,
@@ -23588,6 +23803,25 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q1742012"
+},
+"4361": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Dynamics"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "The Bat",
+"method": "approved",
+"osm": null,
+"qid": "Q1364392"
 },
 "4365": {
 "captainCoaster": null,
@@ -23778,20 +24012,6 @@
 "osm": null,
 "qid": "Q10563200"
 },
-"4408": {
-"captainCoaster": null,
-"facts": {
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Twist n' Shout",
-"method": "name+coords",
-"osm": null,
-"qid": "Q15047794"
-},
 "4410": {
 "captainCoaster": null,
 "facts": {
@@ -23805,6 +24025,25 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q39052990"
+},
+"4414": {
+"captainCoaster": null,
+"facts": {
+"opened": {
+"cites_rcdb": false,
+"prec": "month",
+"v": "1912-12"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Scenic Railway",
+"method": "approved",
+"osm": null,
+"qid": "Q2229119"
 },
 "4415": {
 "captainCoaster": null,
@@ -24019,6 +24258,58 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q387867"
+},
+"4521": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Cyclone (Revere Beach)",
+"method": "approved",
+"osm": null,
+"qid": "Q15047489"
+},
+"4522": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Derby Racer",
+"method": "approved",
+"osm": null,
+"qid": "Q5261501"
+},
+"4529": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2003-04-30"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Half Pipe",
+"method": "approved",
+"osm": null,
+"qid": "Q1135493"
 },
 "4530": {
 "captainCoaster": null,
@@ -24504,6 +24795,25 @@
 "osm": null,
 "qid": "Q7370852"
 },
+"4587": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Zamperla"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Thunderbolt",
+"method": "approved",
+"osm": "405891528",
+"qid": "Q17033480"
+},
 "4592": {
 "captainCoaster": null,
 "facts": {
@@ -24688,6 +24998,14 @@
 "osm": null,
 "qid": "Q2482449"
 },
+"4632": {
+"captainCoaster": null,
+"facts": {},
+"label": "Vertigo (roller coaster)",
+"method": "approved",
+"osm": null,
+"qid": "Q1609030"
+},
 "4633": {
 "captainCoaster": null,
 "facts": {
@@ -24848,7 +25166,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -24860,6 +25178,45 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q14754866"
+},
+"4667": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 120
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 88.6
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 2066.9
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1979"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 49.7
+}
+},
+"label": "Teststrecke",
+"method": "name+park",
+"osm": null,
+"qid": "Q1529557"
 }
 },
 "records": {
@@ -29448,7 +29805,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -39583,7 +39940,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Dinn Corporation"
+"v": "Intamin"
 },
 "opened": {
 "cites_rcdb": false,

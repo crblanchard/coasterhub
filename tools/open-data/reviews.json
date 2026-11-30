@@ -582,6 +582,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Children's Roller Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
 "decision": "reject",
 "kind": "add",
 "ref": "Chip 'n' Dale\u2019s Gadget Coaster",
@@ -760,6 +767,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Crazy Jars",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Crazy Mouse (Ahrend & Maier)",
 "source": "coasterpedia"
 },
 {
@@ -1011,6 +1025,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Dragon (South Sabahiya Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Dragon (S\u00e4rk\u00e4nniemi)",
 "source": "coasterpedia"
 },
@@ -1075,6 +1096,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "D\u00f8nnervind",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Eagle's Pursuit",
 "source": "coasterpedia"
 },
 {
@@ -1593,6 +1621,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Highway Boat",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Hili Mouse",
 "source": "coasterpedia"
 },
 {
@@ -2131,7 +2166,49 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Little Dipper (Boblo Island)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Little Dipper (DelGrosso's Amusement Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Little Dipper (Indiana Beach)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Little Dipper (Kiddieland, Kansas City)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Little Dipper (Lakeview Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Little Dipper (Land Of Make Believe)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Little Dipper (Playland Park)",
 "source": "coasterpedia"
 },
 {
@@ -2167,6 +2244,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Log Roll'r Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Lookout Mountain Safari",
 "source": "coasterpedia"
 },
 {
@@ -2740,6 +2824,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Racing Derby (Fontaine Ferry Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Railway Express",
 "source": "coasterpedia"
 },
@@ -3007,6 +3098,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Scenic Railway (Dorney Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Scenic Railway (Fontaine Ferry Park)",
 "source": "coasterpedia"
 },
 {
@@ -3342,6 +3440,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Spinning Coaster (Western Playland)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Spinning Coaster (Yokohama Cosmoworld)",
 "source": "coasterpedia"
 },
@@ -3448,6 +3553,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Steel Phantom",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Steel Stella",
 "source": "coasterpedia"
 },
 {
@@ -4169,6 +4281,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Velvet Coaster (Blackpool Pleasure Beach)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Velvet Racer (Fontaine Ferry Park)",
 "source": "coasterpedia"
 },
 {
@@ -5405,6 +5524,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Q1529557",
+"source": "wikidata"
+},
+{
+"coaster_id": 0,
 "decision": "reject",
 "kind": "add",
 "ref": "Q1609030",
@@ -5555,6 +5681,13 @@
 "decision": "reject",
 "kind": "add",
 "ref": "Q2261217",
+"source": "wikidata"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Q23663063",
 "source": "wikidata"
 },
 {
@@ -6734,6 +6867,20 @@
 "source": ""
 },
 {
+"coaster_id": 3630,
+"decision": "approve",
+"kind": "match",
+"ref": "Afterburner (Fun Spot Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4135,
+"decision": "approve",
+"kind": "match",
+"ref": "Afterburner (Fun Spot Park)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1283,
 "decision": "reject",
 "kind": "match",
@@ -6822,6 +6969,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Barrels O' Fun (Six Flags Great Adventure)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4405,
+"decision": "approve",
+"kind": "match",
+"ref": "Bergbanan (Liseberg)",
 "source": "coasterpedia"
 },
 {
@@ -6916,6 +7070,20 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 2289,
+"decision": "approve",
+"kind": "match",
+"ref": "Circus Roller Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4222,
+"decision": "approve",
+"kind": "match",
+"ref": "Circus Roller Coaster",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 2483,
 "decision": "approve",
 "kind": "match",
@@ -6930,6 +7098,20 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 3794,
+"decision": "approve",
+"kind": "match",
+"ref": "Cyclone (Revere Beach)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4521,
+"decision": "approve",
+"kind": "match",
+"ref": "Cyclone (Revere Beach)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1488,
 "decision": "approve",
 "kind": "match",
@@ -6941,6 +7123,27 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Daddy Pig's Roller Coaster (Texas)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4410,
+"decision": "reject",
+"kind": "match",
+"ref": "Dip the Dips (Coney Island - 1918)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4205,
+"decision": "approve",
+"kind": "match",
+"ref": "Disaster Transport",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4208,
+"decision": "approve",
+"kind": "match",
+"ref": "Disaster Transport",
 "source": "coasterpedia"
 },
 {
@@ -7081,6 +7284,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Grand Huit (Walibi Rh\u00f4ne-Alpes)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4415,
+"decision": "approve",
+"kind": "match",
+"ref": "Gravity Pleasure Switch Back Railway",
 "source": "coasterpedia"
 },
 {
@@ -7525,10 +7735,31 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 4253,
+"decision": "approve",
+"kind": "match",
+"ref": "Kikkerachtbaan",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1746,
 "decision": "approve",
 "kind": "match",
 "ref": "Le Boomerang (La Ronde)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4136,
+"decision": "approve",
+"kind": "match",
+"ref": "Lightning Bolt",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4458,
+"decision": "approve",
+"kind": "match",
+"ref": "Lightning Bolt",
 "source": "coasterpedia"
 },
 {
@@ -7613,6 +7844,27 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Movie Park Studio Tour",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4287,
+"decision": "approve",
+"kind": "match",
+"ref": "Nightmare Mine (Frontier City; opened 1980)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4288,
+"decision": "approve",
+"kind": "match",
+"ref": "Nightmare Mine (Frontier City; opened 1980)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4287,
+"decision": "approve",
+"kind": "match",
+"ref": "Nightmare Mine (Frontier City; opened 1999)",
 "source": "coasterpedia"
 },
 {
@@ -7735,6 +7987,41 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 1616,
+"decision": "approve",
+"kind": "match",
+"ref": "Royal Scotsman",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4312,
+"decision": "approve",
+"kind": "match",
+"ref": "Royal Scotsman",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3102,
+"decision": "approve",
+"kind": "match",
+"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Texas)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4123,
+"decision": "reject",
+"kind": "match",
+"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Texas)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4123,
+"decision": "reject",
+"kind": "match",
+"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Virginia)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 812,
 "decision": "approve",
 "kind": "match",
@@ -7840,6 +8127,34 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 297,
+"decision": "reject",
+"kind": "match",
+"ref": "The Bat (Kings Island 1981)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4361,
+"decision": "approve",
+"kind": "match",
+"ref": "The Bat (Kings Island 1981)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 297,
+"decision": "approve",
+"kind": "match",
+"ref": "The Bat (Kings Island 1993)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4361,
+"decision": "reject",
+"kind": "match",
+"ref": "The Bat (Kings Island 1993)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 389,
 "decision": "reject",
 "kind": "match",
@@ -7910,6 +8225,34 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 366,
+"decision": "reject",
+"kind": "match",
+"ref": "Thunderbolt (George Moran)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4587,
+"decision": "approve",
+"kind": "match",
+"ref": "Thunderbolt (George Moran)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 366,
+"decision": "approve",
+"kind": "match",
+"ref": "Thunderbolt (Luna Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4587,
+"decision": "reject",
+"kind": "match",
+"ref": "Thunderbolt (Luna Park)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 632,
 "decision": "approve",
 "kind": "match",
@@ -7928,6 +8271,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Timoks Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4323,
+"decision": "approve",
+"kind": "match",
+"ref": "Toboggans",
 "source": "coasterpedia"
 },
 {
@@ -7987,6 +8337,48 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 4659,
+"decision": "reject",
+"kind": "match",
+"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4660,
+"decision": "approve",
+"kind": "match",
+"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4661,
+"decision": "reject",
+"kind": "match",
+"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4659,
+"decision": "approve",
+"kind": "match",
+"ref": "Unknown B&M Wing Coaster (Hot Go Dreamworld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4660,
+"decision": "reject",
+"kind": "match",
+"ref": "Unknown B&M Wing Coaster (Hot Go Dreamworld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4661,
+"decision": "reject",
+"kind": "match",
+"ref": "Unknown B&M Wing Coaster (Hot Go Dreamworld)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1402,
 "decision": "approve",
 "kind": "match",
@@ -7998,6 +8390,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Voyage Dans Le Ciel",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4139,
+"decision": "reject",
+"kind": "match",
+"ref": "Wild Mouse (Cedar Point; opened 2023)",
 "source": "coasterpedia"
 },
 {
@@ -8061,6 +8460,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Crystal Beach Cyclone",
+"source": "dewiki"
+},
+{
+"coaster_id": 4571,
+"decision": "approve",
+"kind": "match",
+"ref": "Cyclone (Six Flags New England)",
 "source": "dewiki"
 },
 {
@@ -8512,6 +8918,20 @@
 "source": "dewiki"
 },
 {
+"coaster_id": 1217,
+"decision": "approve",
+"kind": "match",
+"ref": "Scenic Railway (Luna Park)",
+"source": "dewiki"
+},
+{
+"coaster_id": 4414,
+"decision": "reject",
+"kind": "match",
+"ref": "Scenic Railway (Luna Park)",
+"source": "dewiki"
+},
+{
 "coaster_id": 1342,
 "decision": "approve",
 "kind": "match",
@@ -8530,6 +8950,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Star Wars Hyperspace Mountain",
+"source": "dewiki"
+},
+{
+"coaster_id": 297,
+"decision": "reject",
+"kind": "match",
+"ref": "The Bat (Kings Island)",
+"source": "dewiki"
+},
+{
+"coaster_id": 4361,
+"decision": "approve",
+"kind": "match",
+"ref": "The Bat (Kings Island)",
 "source": "dewiki"
 },
 {
@@ -8596,6 +9030,13 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 4502,
+"decision": "approve",
+"kind": "match",
+"ref": "Airplane Coaster",
+"source": "enwiki"
+},
+{
 "coaster_id": 757,
 "decision": "approve",
 "kind": "match",
@@ -8607,6 +9048,34 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Barrels O' Fun",
+"source": "enwiki"
+},
+{
+"coaster_id": 1020,
+"decision": "approve",
+"kind": "match",
+"ref": "Batgirl Batarang",
+"source": "enwiki"
+},
+{
+"coaster_id": 4567,
+"decision": "approve",
+"kind": "match",
+"ref": "Batgirl Batarang",
+"source": "enwiki"
+},
+{
+"coaster_id": 3072,
+"decision": "approve",
+"kind": "match",
+"ref": "Bulldog Coaster (Brean Leisure Park)",
+"source": "enwiki"
+},
+{
+"coaster_id": 4188,
+"decision": "approve",
+"kind": "match",
+"ref": "Bulldog Coaster (Brean Leisure Park)",
 "source": "enwiki"
 },
 {
@@ -8631,10 +9100,31 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 4522,
+"decision": "approve",
+"kind": "match",
+"ref": "Derby Racer",
+"source": "enwiki"
+},
+{
 "coaster_id": 929,
 "decision": "approve",
 "kind": "match",
 "ref": "Devil's Loop",
+"source": "enwiki"
+},
+{
+"coaster_id": 4205,
+"decision": "approve",
+"kind": "match",
+"ref": "Disaster Transport",
+"source": "enwiki"
+},
+{
+"coaster_id": 4208,
+"decision": "approve",
+"kind": "match",
+"ref": "Disaster Transport",
 "source": "enwiki"
 },
 {
@@ -8771,6 +9261,34 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 92,
+"decision": "reject",
+"kind": "match",
+"ref": "Phantom's Revenge",
+"source": "enwiki"
+},
+{
+"coaster_id": 4351,
+"decision": "reject",
+"kind": "match",
+"ref": "Phantom's Revenge",
+"source": "enwiki"
+},
+{
+"coaster_id": 272,
+"decision": "approve",
+"kind": "match",
+"ref": "Powder Keg: A Blast into the Wilderness",
+"source": "enwiki"
+},
+{
+"coaster_id": 4545,
+"decision": "approve",
+"kind": "match",
+"ref": "Powder Keg: A Blast into the Wilderness",
+"source": "enwiki"
+},
+{
 "coaster_id": 2428,
 "decision": "approve",
 "kind": "match",
@@ -8848,6 +9366,20 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 808,
+"decision": "approve",
+"kind": "match",
+"ref": "The Joker Funhouse Coaster",
+"source": "enwiki"
+},
+{
+"coaster_id": 4573,
+"decision": "approve",
+"kind": "match",
+"ref": "The Joker Funhouse Coaster",
+"source": "enwiki"
+},
+{
 "coaster_id": 903,
 "decision": "approve",
 "kind": "match",
@@ -8873,6 +9405,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Top Thrill 2",
+"source": "enwiki"
+},
+{
+"coaster_id": 3710,
+"decision": "approve",
+"kind": "match",
+"ref": "Twist n' Shout",
+"source": "enwiki"
+},
+{
+"coaster_id": 4408,
+"decision": "approve",
+"kind": "match",
+"ref": "Twist n' Shout",
 "source": "enwiki"
 },
 {
@@ -8932,10 +9478,38 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 284,
+"decision": "approve",
+"kind": "match",
+"ref": "Wind Chaser",
+"source": "enwiki"
+},
+{
+"coaster_id": 4140,
+"decision": "reject",
+"kind": "match",
+"ref": "Wind Chaser",
+"source": "enwiki"
+},
+{
+"coaster_id": 4141,
+"decision": "reject",
+"kind": "match",
+"ref": "Wind Chaser",
+"source": "enwiki"
+},
+{
 "coaster_id": 774,
 "decision": "approve",
 "kind": "match",
 "ref": "Wooden Roller Coaster (Playland)",
+"source": "enwiki"
+},
+{
+"coaster_id": 705,
+"decision": "approve",
+"kind": "match",
+"ref": "X-Coaster",
 "source": "enwiki"
 },
 {
@@ -9391,6 +9965,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "node/7340237438",
+"source": "osm"
+},
+{
+"coaster_id": 1616,
+"decision": "approve",
+"kind": "match",
+"ref": "node/748170122",
+"source": "osm"
+},
+{
+"coaster_id": 4312,
+"decision": "approve",
+"kind": "match",
+"ref": "node/748170122",
 "source": "osm"
 },
 {
@@ -9940,6 +10528,27 @@
 "source": "osm"
 },
 {
+"coaster_id": 4139,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1468567012",
+"source": "osm"
+},
+{
+"coaster_id": 4139,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1468567013",
+"source": "osm"
+},
+{
+"coaster_id": 4139,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1468567014",
+"source": "osm"
+},
+{
 "coaster_id": 2065,
 "decision": "approve",
 "kind": "match",
@@ -10066,6 +10675,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 4596,
+"decision": "approve",
+"kind": "match",
+"ref": "way/300960364",
+"source": "osm"
+},
+{
 "coaster_id": 1442,
 "decision": "approve",
 "kind": "match",
@@ -10133,6 +10749,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "way/405891521",
+"source": "osm"
+},
+{
+"coaster_id": 366,
+"decision": "approve",
+"kind": "match",
+"ref": "way/405891528",
+"source": "osm"
+},
+{
+"coaster_id": 4587,
+"decision": "approve",
+"kind": "match",
+"ref": "way/405891528",
 "source": "osm"
 },
 {
@@ -10416,6 +11046,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 4424,
+"decision": "approve",
+"kind": "match",
+"ref": "way/834655078",
+"source": "osm"
+},
+{
 "coaster_id": 147,
 "decision": "approve",
 "kind": "match",
@@ -10570,6 +11207,20 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 382,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1135493",
+"source": "wikidata"
+},
+{
+"coaster_id": 4529,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1135493",
+"source": "wikidata"
+},
+{
 "coaster_id": 1751,
 "decision": "approve",
 "kind": "match",
@@ -10612,6 +11263,20 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 297,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1242578",
+"source": "wikidata"
+},
+{
+"coaster_id": 4361,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1242578",
+"source": "wikidata"
+},
+{
 "coaster_id": 2300,
 "decision": "approve",
 "kind": "match",
@@ -10637,6 +11302,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q135004002",
+"source": "wikidata"
+},
+{
+"coaster_id": 297,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1364392",
+"source": "wikidata"
+},
+{
+"coaster_id": 4361,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1364392",
 "source": "wikidata"
 },
 {
@@ -10703,6 +11382,20 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 366,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1500904",
+"source": "wikidata"
+},
+{
+"coaster_id": 4587,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1500904",
+"source": "wikidata"
+},
+{
 "coaster_id": 1223,
 "decision": "reject",
 "kind": "match",
@@ -10721,6 +11414,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q15044164",
+"source": "wikidata"
+},
+{
+"coaster_id": 3794,
+"decision": "approve",
+"kind": "match",
+"ref": "Q15047489",
+"source": "wikidata"
+},
+{
+"coaster_id": 4521,
+"decision": "approve",
+"kind": "match",
+"ref": "Q15047489",
 "source": "wikidata"
 },
 {
@@ -10759,6 +11466,13 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 4632,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1609030",
+"source": "wikidata"
+},
+{
 "coaster_id": 67,
 "decision": "approve",
 "kind": "match",
@@ -10770,6 +11484,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q1699142",
+"source": "wikidata"
+},
+{
+"coaster_id": 366,
+"decision": "approve",
+"kind": "match",
+"ref": "Q17033480",
+"source": "wikidata"
+},
+{
+"coaster_id": 4587,
+"decision": "approve",
+"kind": "match",
+"ref": "Q17033480",
 "source": "wikidata"
 },
 {
@@ -10808,6 +11536,20 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 3630,
+"decision": "approve",
+"kind": "match",
+"ref": "Q2131335",
+"source": "wikidata"
+},
+{
+"coaster_id": 4135,
+"decision": "approve",
+"kind": "match",
+"ref": "Q2131335",
+"source": "wikidata"
+},
+{
 "coaster_id": 836,
 "decision": "reject",
 "kind": "match",
@@ -10826,6 +11568,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q22073205",
+"source": "wikidata"
+},
+{
+"coaster_id": 4414,
+"decision": "approve",
+"kind": "match",
+"ref": "Q2229119",
 "source": "wikidata"
 },
 {
@@ -10969,6 +11718,20 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 3795,
+"decision": "approve",
+"kind": "match",
+"ref": "Q5261501",
+"source": "wikidata"
+},
+{
+"coaster_id": 4522,
+"decision": "approve",
+"kind": "match",
+"ref": "Q5261501",
+"source": "wikidata"
+},
+{
 "coaster_id": 1287,
 "decision": "approve",
 "kind": "match",
@@ -10994,6 +11757,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q586854",
+"source": "wikidata"
+},
+{
+"coaster_id": 4128,
+"decision": "approve",
+"kind": "match",
+"ref": "Q6189183",
 "source": "wikidata"
 },
 {
@@ -11046,10 +11816,24 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 4291,
+"decision": "approve",
+"kind": "match",
+"ref": "Q74403368",
+"source": "wikidata"
+},
+{
 "coaster_id": 3164,
 "decision": "approve",
 "kind": "match",
 "ref": "Q7572428",
+"source": "wikidata"
+},
+{
+"coaster_id": 4127,
+"decision": "approve",
+"kind": "match",
+"ref": "Q7718972",
 "source": "wikidata"
 },
 {
@@ -11074,6 +11858,20 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 4256,
+"decision": "approve",
+"kind": "match",
+"ref": "Q888394",
+"source": "wikidata"
+},
+{
+"coaster_id": 4258,
+"decision": "approve",
+"kind": "match",
+"ref": "Q888394",
+"source": "wikidata"
+},
+{
 "coaster_id": 1800,
 "decision": "reject",
 "kind": "match",
@@ -11083,6 +11881,20 @@
 {
 "coaster_id": 1801,
 "decision": "reject",
+"kind": "match",
+"ref": "Q971592",
+"source": "wikidata"
+},
+{
+"coaster_id": 4140,
+"decision": "approve",
+"kind": "match",
+"ref": "Q971592",
+"source": "wikidata"
+},
+{
+"coaster_id": 4141,
+"decision": "approve",
 "kind": "match",
 "ref": "Q971592",
 "source": "wikidata"
@@ -11252,6 +12064,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Airway Drive-in|coasterpedia:Little Dipper (Airway Drive-in)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Airway Fun Center|coasterpedia:Spinning Coaster (Airway Fun Center)",
 "source": ""
 },
@@ -11379,6 +12198,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Amusementspark Tivoli|coasterpedia:Achtbaan (Amusementspark Tivoli)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Anapa Jungle Park|enwiki:Eurostar (roller coaster)",
 "source": ""
 },
 {
@@ -11714,6 +12540,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Bel-Air Kiddyland|coasterpedia:Little Dipper (Bel-Air Kiddyland)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Bell's Amusement Park|coasterpedia:Zingo",
 "source": ""
 },
@@ -12020,6 +12853,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "park",
+"ref": "Buffalo Bill's Hotel and Casino|enwiki:Desperado (roller coaster)",
+"source": ""
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "park",
 "ref": "Bundoran Adventure Park|coasterpedia:Crazy Mouse (Wilmot)",
@@ -12162,6 +13002,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Carousel Village at Indian Walk|coasterpedia:Little Dipper (Carousel Village at Indian Walk)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Carthage Land|coasterpedia:King Kong (Carthage Land)",
 "source": ""
 },
@@ -12226,6 +13073,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Central Park (Tashkent)|coasterpedia:3 Loops Coaster",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Central Park|coasterpedia:Roller Coaster (Central Park Kharkiv)",
 "source": ""
 },
 {
@@ -12547,6 +13401,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Cool World|coasterpedia:Little Dipper (Cool World)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Corin Forest|coasterpedia:Alpine Slide (Corin Forest)",
 "source": ""
 },
@@ -12687,6 +13548,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "DandiLion Park|coasterpedia:Little Dipper (DandiLion Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Dazaifu Amusement Park|coasterpedia:Train Coaster (Dazaifu Amusement Park)",
 "source": ""
 },
@@ -12776,6 +13644,20 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "park",
+"ref": "Disney\u2019s California Adventure Park|dewiki:Incredicoaster",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "park",
+"ref": "Disney\u2019s Epcot|dewiki:Guardians of the Galaxy: Cosmic Rewind",
+"source": ""
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "park",
 "ref": "Diverland|coasterpedia:Monta\u00f1a Rusa (Diverland)",
@@ -12848,7 +13730,21 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Doodle-Bug Park|coasterpedia:Little Dipper (Doodle-Bug Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Double Stream Park|coasterpedia:Sounding Roller Coaster (Double Stream Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Douglas Park Amusements|coasterpedia:Little Dipper (Douglas Park Amusements)",
 "source": ""
 },
 {
@@ -13003,6 +13899,20 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Eldridge Park|coasterpedia:Speedway (Eldridge Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Electric Park (Kansas City)|coasterpedia:Ben Hur Roller Coaster",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Electric Park (Waterloo)|coasterpedia:Spiral Thriller",
 "source": ""
 },
 {
@@ -13282,6 +14192,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Fantasy Island (UK amusement park)|enwiki:The Odyssey (roller coaster)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Fantasy Island Amusement Park|coasterpedia:Hang Ten (Fantasy Island Amusement Park)",
 "source": ""
 },
@@ -13388,6 +14305,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "FastTrax Entertainment|coasterpedia:Cobra (FastTrax Entertainment)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Feria Nacional de San Marcos|enwiki:Tsunami (roller coaster)",
 "source": ""
 },
 {
@@ -13665,6 +14589,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Fun Town at Micke Grove|coasterpedia:Little Dipper (Fun Town at Micke Grove)",
+"source": ""
+},
+{
+"coaster_id": 0,
 "decision": "reject",
 "kind": "park",
 "ref": "Funabashi Health Center|coasterpedia:Straight Roller Coaster",
@@ -13800,6 +14731,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "GAST Conference & Wellness City Resort|coasterpedia:Roller Coaster (GAST Conference & Wellness City Resort)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Gagarin Park|coasterpedia:Cyclone (Gagarin Park)",
 "source": ""
 },
@@ -13917,6 +14855,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "park",
+"ref": "Golden City|coasterpedia:Zaturn",
+"source": ""
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "park",
 "ref": "Goldrush Junction|coasterpedia:Scamper (Dollywood)",
@@ -13962,6 +14907,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Granja Villa|coasterpedia:Cuy Loco (Granja Villa)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Great Escape by Enchanted Parks|enwiki:Frankie's Mine Train",
 "source": ""
 },
 {
@@ -14473,6 +15425,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Indianapolis Zoo|coasterpedia:Kombo",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Infunity|coasterpedia:Spinning Coaster (Infunity)",
 "source": ""
 },
 {
@@ -15270,6 +16229,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Legoland parks worldwide|enwiki:The Dragon (roller coaster)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Leisure Island Fun Park|coasterpedia:Go Gator (Leisure Island Fun Park)",
 "source": ""
 },
@@ -15292,6 +16258,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Leolandia|coasterpedia:Mine Train (Leolandia)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Leonardtown Volunteer Fire Department|coasterpedia:Little Dipper (Leonardtown Volunteer Fire Department)",
 "source": ""
 },
 {
@@ -16362,6 +17335,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Okinawa Island Park|coasterpedia:Roller Coaster (Okinawa Island Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Oktoberfest|enwiki:Olympia Looping",
 "source": ""
 },
@@ -16432,6 +17412,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Orange Hub|coasterpedia:Rocket Equation",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "OrheiLand|coasterpedia:Roller Coaster (OrheiLand)",
 "source": ""
 },
@@ -16461,6 +17448,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Oriental Legend|coasterpedia:Flying Dragon (Oriental Legend)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Ostdeutsche Austellung 1911|enwiki:1911 East German Exhibition of Industry, Crafts and Agriculture in Pozna\u0144",
 "source": ""
 },
 {
@@ -16531,6 +17525,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Paradise of Dreams|coasterpedia:Dragon (Paradise of Dreams)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Paragon Park|coasterpedia:Galaxi (Paragon Park)",
 "source": ""
 },
 {
@@ -16829,6 +17830,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Paxtang Park|coasterpedia:Coaster Flyer (Paxtang Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
 "decision": "reject",
 "kind": "park",
 "ref": "Pembrey Country Park & Beach|coasterpedia:Toboggan (Pembrey Country Park & Beach)",
@@ -16944,6 +17952,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Playtime Family Fun|coasterpedia:Roller Coaster (Playtime Family Fun)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Playtown Park|coasterpedia:Little Dipper (Playtown Park)",
 "source": ""
 },
 {
@@ -17147,6 +18162,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Redcar Amusement Park|coasterpedia:Giant Racer (Redcar Amusement Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Redondo Beach Park|coasterpedia:Lightning Racer (Redondo Beach Park)",
 "source": ""
 },
 {
@@ -17475,7 +18497,28 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Santa's Village (Scotts Valley)|coasterpedia:Bobsled (Santa's Village; USA-California-Scotts Valley)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Santa's Village (Skyforest)|coasterpedia:Bobsled (Santa's Village; USA-California-Skyforest)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Santa's Village AZoosment Park|coasterpedia:Galaxi (Santa's Village AZoosment Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Santa's Workshop|coasterpedia:Candy Cane Coaster (Santa's Workshop, 1960s)",
 "source": ""
 },
 {
@@ -17511,6 +18554,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Savin Rock|enwiki:Thunderbolt (Savin Rock)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Scene75 Dayton|coasterpedia:Tsunami (Scene75 Dayton)",
 "source": ""
 },
 {
@@ -17637,6 +18687,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Serengeti-Park|coasterpedia:Batukai-Racer",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Sesquicentennial Exposition|enwiki:Sesquicentennial Cyclone",
 "source": ""
 },
 {
@@ -18091,6 +19148,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Streamland Park|coasterpedia:Little Dipper (Streamland Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Stricker's Grove|coasterpedia:Teddy Bear (Stricker's Grove)",
 "source": ""
 },
@@ -18203,6 +19267,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Swatara Park|coasterpedia:Little Dipper (Swatara Park)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Sweets Hotel Ikebukuro|coasterpedia:Mini Coaster (Sweets Hotel Ikebukuro)",
 "source": ""
 },
@@ -18218,6 +19289,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Syndicat Mixte des Monts Jura|coasterpedia:Luge Sur Rails",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "T-Rex Park Campinas|coasterpedia:Dino Coaster (T-Rex Park Campinas)",
 "source": ""
 },
 {
@@ -18672,6 +19750,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Uncle Ben's Kiddyland|coasterpedia:Little Dipper (Uncle Ben's Kiddyland)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Uncle Bernie's Amusement Park|coasterpedia:Abandon Mine",
 "source": ""
 },
@@ -18995,6 +20080,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "White City (Louisville)|coasterpedia:Scenic Railway (White City)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "White City|coasterpedia:Figure 8 (White City)",
 "source": ""
 },
 {
@@ -19600,6 +20692,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 386,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|B. A. Schiff & Associates",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 624,
 "decision": "skip",
 "kind": "value",
@@ -19688,6 +20787,20 @@
 "decision": "skip",
 "kind": "value",
 "ref": "opened|1909",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4405,
+"decision": "skip",
+"kind": "value",
+"ref": "opened|1923-05-08",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 386,
+"decision": "skip",
+"kind": "value",
+"ref": "opened|1959-05-30",
 "source": "coasterpedia"
 },
 {
@@ -19859,6 +20972,13 @@
 "source": "dewiki"
 },
 {
+"coaster_id": 366,
+"decision": "skip",
+"kind": "value",
+"ref": "inv|0",
+"source": "dewiki"
+},
+{
 "coaster_id": 207,
 "decision": "skip",
 "kind": "value",
@@ -19992,6 +21112,13 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 366,
+"decision": "skip",
+"kind": "value",
+"ref": "h|86.0",
+"source": "enwiki"
+},
+{
 "coaster_id": 1287,
 "decision": "skip",
 "kind": "value",
@@ -20038,6 +21165,13 @@
 "decision": "skip",
 "kind": "value",
 "ref": "manu|Taft Broadcasting",
+"source": "enwiki"
+},
+{
+"coaster_id": 366,
+"decision": "skip",
+"kind": "value",
+"ref": "opened|1925",
 "source": "enwiki"
 },
 {
