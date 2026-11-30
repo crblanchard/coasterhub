@@ -102,8 +102,11 @@ def tables(text):
             lv = len(m.group(1))
             stack = [s for s in stack if s[0] < lv] + [(lv, clean(m.group(2)))]
             continue
-        if not stack or not re.search(r'coaster', stack[-1][1], re.I): continue
-        if re.search(r'attraction|water ?slide|\brides?\b(?! ?coaster)', stack[-1][1], re.I) and not re.search(r'coaster', stack[-1][1], re.I): continue
+        # A coaster table: some heading above it says coasters ("Roller
+        # coasters" over "Present" — Greenland's layout, missed until
+        # 2026-11-30), and the nearest one is not another list (Attractions).
+        if not stack or not any(re.search(r'coaster', s[1], re.I) for s in stack): continue
+        if re.search(r'attraction|water ?slide|\brides?\b(?! ?coaster)|restaurant|shop|hotel', stack[-1][1], re.I) and not re.search(r'coaster', stack[-1][1], re.I): continue
         head = ' › '.join(s[1] for s in stack)
         t = m.group(0)
         hdr, rows, cur = [], [], None
