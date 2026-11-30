@@ -3187,8 +3187,8 @@ async function main() {
     for (const n of ["p1", "p2", "p3", "p4"]) r = await up(n, { ip: "9.9.9.9" });
     check("without the signups table there is no limit (4 from one address)", r.status === 200, JSON.stringify(r.data));
     db.exec("CREATE TABLE signups (ip TEXT NOT NULL, at TEXT NOT NULL)");
-    // SIGNUP_LIMIT matches worker.js SIGNUPS_PER_HOUR (30 for now, 3 normally).
-    const SIGNUP_LIMIT = 30;
+    // SIGNUP_LIMIT matches worker.js SIGNUPS_PER_HOUR.
+    const SIGNUP_LIMIT = 3;
     for (let i = 1; i <= SIGNUP_LIMIT; i++) { r = await up("lim" + i, { ip: "1.2.3.4" }); if (r.status !== 200) break; }
     check("the hour's sign-ups from one address go through", r.status === 200, JSON.stringify(r.data));
     r = await up("limx", { ip: "1.2.3.4" });
