@@ -1983,7 +1983,38 @@ async function addOpenCoaster(env, acct, park, name, refs, day) {
     st.push(env.DB.prepare("INSERT OR REPLACE INTO coaster_sources (coaster_id, field, source, ref) VALUES (?, ?, ?, ?)").bind(nid, k, fx.source, fx.ref));
   if (st.length) await env.DB.batch(st);
   await recordActivity(env, "coaster_added", { actor: acct ? acct.slug : null, subject: name, detail: { id: nid, park } });
-  return { id: nid, name, park };
+  const moved = await linkMovedRide(env, acct, nid, refs).catch(() => null);
+  return moved ? { id: nid, name, park, linked: moved } : { id: nid, name, park };
+}
+
+// A coaster added from a Coasterpedia park-table row whose ride page lives at
+// another park (open_raw k='page': the ride moved; Carter, 2026-11-30: "check
+// for relocations") is linked to that ride as one: same_ride under the page
+// coaster's home (or the page coaster itself), its blank stats, maker and
+// model filled from the ride's other stops (as 223 does; dates stay its own),
+// and a same_ride_set row for /changes. Returns the home's name, or null.
+async function linkMovedRide(env, acct, nid, refs) {
+  for (const r of refs) {
+    const pg = await env.DB.prepare("SELECT v FROM open_raw WHERE source = ? AND ref = ? AND k = 'page'").bind(r.source, r.ref).first();
+    if (!pg || !pg.v) continue;
+    const b = await env.DB.prepare("SELECT l.coaster_id AS id FROM open_links l JOIN coasters c ON c.id = l.coaster_id WHERE l.source = 'coasterpedia' AND l.ref = ? AND l.coaster_id <> ? LIMIT 1").bind(pg.v, nid).first();
+    if (!b) continue;
+    const hr = await env.DB.prepare("SELECT ride FROM same_ride WHERE coaster = ?").bind(b.id).first();
+    const home = hr ? hr.ride : b.id;
+    const fill = ["h", "s", "l", "inv", "dur", "manu", "model"].map(f =>
+      f + " = COALESCE(" + f + ", (SELECT o." + f + " FROM same_ride x JOIN coasters o ON o.id = x.coaster WHERE x.ride = ?1 AND o.id <> ?2 AND o." + f + " IS NOT NULL ORDER BY (o.id = ?1) DESC, o.id DESC LIMIT 1))").join(", ");
+    await env.DB.batch([
+      env.DB.prepare("INSERT OR IGNORE INTO same_ride (coaster, ride) VALUES (?, ?)").bind(home, home),
+      env.DB.prepare("INSERT OR IGNORE INTO same_ride (coaster, ride) VALUES (?, ?)").bind(nid, home),
+      env.DB.prepare("UPDATE coasters SET " + fill + " WHERE id = ?2").bind(home, nid),
+    ]);
+    const at = (await env.DB.prepare("SELECT c.id, c.park, c.name FROM coasters c JOIN same_ride s ON s.coaster = c.id WHERE s.ride = ?").bind(home).all()).results;
+    const h = at.find(x => x.id === home) || {};
+    await recordActivity(env, "same_ride_set", { actor: acct ? acct.slug : null, subject: h.name || null, n: at.length,
+      detail: { ride: home, at, via: "review" } });
+    return h.name || true;
+  }
+  return null;
 }
 
 // Decisions on /cutover. Changes only the open dataset: open_reviews, and for

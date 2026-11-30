@@ -188,6 +188,10 @@ No `site-updates.json` entry for data (see above).
   `missing-parks.md`, not added. After linking, re-run `migrations/223-relocation-stats.sql`:
   it fills a relocated row's blank height/speed/length/inversions/duration/maker/model
   from the ride's other rows (dates are per location and are not copied).
+  Coasterpedia park tables find moved rides too (2026-11-30): a row whose ride
+  page lives at another park keeps it as open_raw k='page'. The review's add
+  links such a stop itself (worker `linkMovedRide`); migration 282 links pairs
+  already both on the site — re-run it after an import, then 223.
 
 **Carter's naming and data rules:**
 - English names only: no Hangul/Chinese/Hebrew unless the name itself uses it
