@@ -80,7 +80,7 @@ INSERT OR REPLACE INTO _pm (manu, product, model) VALUES
   ('Intamin', 'Family Coaster', 'Intamin Family Coaster'),
   ('Intamin', 'Accelerator Coaster', 'Intamin Accelerator'),
   ('Intamin', 'ZacSpin', 'Intamin ZacSpin'),
-  ('Intamin', 'Surfrider', 'Intamin Surfrider'),
+  ('Intamin', 'Surfrider', 'Intamin Half Pipe'),
   ('Intamin', 'Mega Coaster', 'Intamin Mega'),
   ('Intamin', 'Impulse Coaster', 'Intamin Impulse'),
   ('Intamin', 'Half Pipe', 'Intamin Half Pipe'),

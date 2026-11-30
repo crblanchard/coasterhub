@@ -124,7 +124,12 @@ def cp_park_rows():
     at the same park, is skipped: the page carries more."""
     p = 'tools/open-data/coasterpedia/parks.jsonl'
     if not os.path.exists(p): return
-    pages = {i['ref'].lower() for i in items if i['source'] == 'coasterpedia'}
+    # A linked page counts only when it is about THIS park: a row whose page is
+    # the ride at its next home (Chimelong Paradise's Half Pipe -> "Unknown
+    # (Baghdad Island)", Carter 2026-11-30) is still this park's own record.
+    pages = {}
+    for i in items:
+        if i['source'] == 'coasterpedia': pages[i['ref'].lower()] = i['parks']
     seen = {(n, pk) for i in items if i['source'] == 'coasterpedia' for n in i['names'] for pk in i['parks']}
     for line in open(p):
         r = json.loads(line)
@@ -135,7 +140,9 @@ def cp_park_rows():
         taken = set()
         for x in r['rows']:
             name = x.get('name')
-            if not name or (x.get('link') or '').lower() in pages: continue
+            lk = (x.get('link') or '').lower()
+            if not name: continue
+            if lk in pages and (not pages[lk] or pages[lk] & pnames or any(p in q or q in p for p in pnames for q in pages[lk] if len(p) > 5 and len(q) > 5)): continue
             names = {sq(name), sq(re.sub(r'\s*\([^)]*\)$', '', x.get('link') or ''))} - {''}
             if any((n, pk) in seen for n in names for pk in pnames): continue
             ref = r['title'] + '#' + name
