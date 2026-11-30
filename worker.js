@@ -1106,7 +1106,9 @@ function rude(text) {
 // The rate limit keys on a hash of the connecting address, never the address.
 // No address (local tests, the dev server) means no limit. No signups table
 // (before migration 120) means no limit either, never a failed sign-up.
-const SIGNUPS_PER_HOUR = 3;
+// TEMPORARY 30 (Carter, 2026-11-30): recording the App Review video needs a
+// few fresh accounts from his phone. Put back to 3 once it is sent.
+const SIGNUPS_PER_HOUR = 30;
 async function signupKey(request) {
   const ip = request.headers.get("CF-Connecting-IP");
   return ip ? (await sha256hex("signup:" + ip)).slice(0, 32) : null;

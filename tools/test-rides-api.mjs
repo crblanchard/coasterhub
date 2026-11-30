@@ -3187,15 +3187,17 @@ async function main() {
     for (const n of ["p1", "p2", "p3", "p4"]) r = await up(n, { ip: "9.9.9.9" });
     check("without the signups table there is no limit (4 from one address)", r.status === 200, JSON.stringify(r.data));
     db.exec("CREATE TABLE signups (ip TEXT NOT NULL, at TEXT NOT NULL)");
-    for (const n of ["q1", "q2", "q3"]) { r = await up(n, { ip: "1.2.3.4" }); if (r.status !== 200) break; }
-    check("three sign-ups an hour from one address go through", r.status === 200, JSON.stringify(r.data));
-    r = await up("q4", { ip: "1.2.3.4" });
-    check("...the fourth is a 429", r.status === 429, JSON.stringify(r.data));
-    check("...and made no rider", rows(db, "SELECT 1 FROM users WHERE slug='q4-rider'").length === 0);
+    // SIGNUP_LIMIT matches worker.js SIGNUPS_PER_HOUR (30 for now, 3 normally).
+    const SIGNUP_LIMIT = 30;
+    for (let i = 1; i <= SIGNUP_LIMIT; i++) { r = await up("lim" + i, { ip: "1.2.3.4" }); if (r.status !== 200) break; }
+    check("the hour's sign-ups from one address go through", r.status === 200, JSON.stringify(r.data));
+    r = await up("limx", { ip: "1.2.3.4" });
+    check("...the next is a 429", r.status === 429, JSON.stringify(r.data));
+    check("...and made no rider", rows(db, "SELECT 1 FROM users WHERE slug='limx-rider'").length === 0);
     r = await up("q5", { ip: "5.6.7.8" });
     check("another address is not affected", r.status === 200, JSON.stringify(r.data));
     check("the table holds a hash, never the address", rows(db, "SELECT 1 FROM signups WHERE ip LIKE '%1.2.3.4%'").length === 0
-      && rows(db, "SELECT 1 FROM signups").length === 4);
+      && rows(db, "SELECT 1 FROM signups").length === SIGNUP_LIMIT + 1);
     r = await up("q6");
     check("no address (local) is never limited", r.status === 200, JSON.stringify(r.data));
     r = await call(db, "GET", "/api/auth/config");
