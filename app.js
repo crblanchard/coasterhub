@@ -4057,7 +4057,7 @@
       var body;
       if (st.view === "mine") {
         body = mine.length ? '<div class="panel">' + cut(mine).map(function (c) {
-          return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + flagFor(c) + '</span>'
+          return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
             + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             + (opts.model !== false && c.model ? '<span class="md">' + E(modelLabel(c.model)) + '</span>' : '') + '</a>';
         }).join("") + '</div>' + more(mine.length)
@@ -4077,7 +4077,7 @@
         st.rows = {};
         body = (rows.length ? '<div class="panel">' + cut(rows).map(function (r, i) {
           var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
-          return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + r.pos + '</span>' + flagFor(c) + '</span>'
+          return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + r.pos + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
             + '<span class="two"><span class="cn">' + E((r.g.sides && r.g.sides.length > 1 && r.g.race) || c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The model too, as /rankings' Global list shows it (2026-09-28).
             + (opts.model !== false && c.model ? '<span class="md">' + E(modelLabel(c.model)) + '</span>' : '')
@@ -4247,6 +4247,15 @@
                    ini: initials(norm(a.n)), gone: !!c.closed,
                    was: isPastName(a.n, c.name) ? a.n : null, moved: null,
                    w: words(a.n, c.park) });
+      });
+      // A park's former names find it too, labelled with the one that matched
+      // (Carter, 2026-11-30: "six flags st louis should still be former name of
+      // mid america adventure" — it was, but only for old links).
+      (((res[0] && res[0].parkAliases) || [])).forEach(function (a) {
+        if (!a || !a.p || !a.n || !parks[a.p] || norm(a.n) === norm(a.p)) return;
+        var r = (parks[a.p] && parks[a.p].region) || "";
+        out.push({ k: traveling(parks[a.p] || {}) ? "fair" : "park", t: a.p, sub: r, h: parkHref(a.p), n: norm(a.n),
+                   ini: initials(norm(a.n)), gone: false, was: a.n, moved: null, w: words(a.n, r) });
       });
       Object.keys(parks).forEach(function (p) {
         var r = (parks[p] && parks[p].region) || "";

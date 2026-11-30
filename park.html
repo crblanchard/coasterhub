@@ -41,6 +41,8 @@
   a.crow .rid{flex:none;color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
   .joinline{margin:0 0 14px;font-size:.92rem;color:var(--muted)}
   .joinline a{color:var(--accent2);font-weight:600;text-decoration:none}
+  /* The country flag beside the location in the hero (2026-11-30). */
+  .kindline .hflag2{display:inline-block;width:20px;height:15px;margin:0 6px 0 0;vertical-align:-2px}
   .cxmore .former{color:var(--muted);font-size:.84rem;margin:0 0 10px}
   .cxmore .former b{color:var(--fg)}
   #parkphotos{margin:18px 0 6px}
@@ -140,7 +142,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261130e"></script>
+<script src="/app.js?v=20261130g"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('park');
@@ -196,6 +198,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // "Park · Ohio, US", the region a link to its location page; "Fair
   // operator · Germany" for a fair with no fixed place.
   CoasterHub.kindLine($('hero_sub'), CoasterHub.traveling(parks[PARK]) ? 'Fair operator' : 'Park', meta.region||null, meta.region ? CoasterHub.locationHref(meta.region) : null);
+  // The country's flag beside the location (Carter, 2026-11-30: "put the flag
+  // next to the location at the top of the park page").
+  if(meta.region){ var rg=String(meta.region), cn=/, US$/.test(rg)||rg==='US' ? 'United States' : rg;
+    var hf=CoasterHub.flagImg(cn, 'cflag hflag2'), ra=$('hero_sub').querySelector('a');
+    if(hf && ra) ra.insertAdjacentHTML('beforebegin', hf); }
+  // Its former names after that (Carter, 2026-11-30: "six flags st louis
+  // should still be former name of mid america adventure").
+  var wasNames=((LIST&&LIST.parkAliases)||[]).filter(function(a){ return a.p===PARK && a.n && a.n!==PARK; }).map(function(a){ return a.n; });
+  if(wasNames.length){ var fw=document.createElement('span'); fw.className='wasnames';
+    fw.textContent=' · Formerly '+wasNames.filter(function(n,i,all){ return all.indexOf(n)===i; }).join(', '); $('hero_sub').appendChild(fw); }
   CoasterHub.crumbs($('crumb'), CoasterHub.placeTrail(meta.region).concat([[PARK]]));
   // A park known to have photos holds their place while they load (parks' ph
   // flag; Carter, 2026-11-26: the list jumped down when they arrived).
@@ -248,7 +260,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     drawList();
     CoasterHub.foldList($('list'), 10);
   });
-  CoasterHub.rankSection($('ranked'), mine, {model:true, fold:5});
+  // No flags here: every ride is in this park's country (Carter, 2026-11-30);
+  // the flag sits by the location in the hero instead.
+  CoasterHub.rankSection($('ranked'), mine, {model:true, fold:5, flags:false});
 }).catch(fail);
 
 function tile(n,label){ return '<div class="tile"><b>'+esc(n)+'</b><span>'+esc(label)+'</span></div>'; }
