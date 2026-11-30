@@ -232,7 +232,8 @@ const UNITS = { h: ' ft', l: ' ft', s: ' mph', dur: ' s' };
 const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coasterpedia: 'Coasterpedia', osm: 'OpenStreetMap', enwiki: 'Wikipedia (EN)', dewiki: 'Wikipedia (DE)' };
 const LINK = {
   wikidata: r => 'https://www.wikidata.org/wiki/' + r,
-  coasterpedia: r => 'https://coasterpedia.net/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
+  // A park-table row's ref is "<park page>#<ride>" (2026-11-30): link the park page.
+  coasterpedia: r => 'https://coasterpedia.net/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
   osm: r => 'https://www.openstreetmap.org/' + r,
   enwiki: r => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
   dewiki: r => 'https://de.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),

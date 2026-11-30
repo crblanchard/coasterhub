@@ -115,6 +115,49 @@ def cp_items():
                           names={sq(n) for n in names if n}, parks={sq(b.get('park') or '')} - {''},
                           lat=num(b.get('coord_lat')), lon=num(b.get('coord_long')), raw=b, facts=f))
 
+def cp_park_rows():
+    """Coasterpedia park pages' coaster tables (coasterpedia-parks-pull.py):
+    each row that points at no coaster page becomes a record of its own, so a
+    ride with no page — Tobu Zoo's Diggy & Daggy's Tram Coaster (Carter,
+    2026-11-30) — still reaches matching and the review. ref is "<park page>#<name>".
+    A row whose page was pulled already, or that repeats a page record's name
+    at the same park, is skipped: the page carries more."""
+    p = 'tools/open-data/coasterpedia/parks.jsonl'
+    if not os.path.exists(p): return
+    pages = {i['ref'].lower() for i in items if i['source'] == 'coasterpedia'}
+    seen = {(n, pk) for i in items if i['source'] == 'coasterpedia' for n in i['names'] for pk in i['parks']}
+    for line in open(p):
+        r = json.loads(line)
+        b = {k: v for k, v in r['params'].items() if 'rcdb' not in k and 'rcdb' not in v.lower()}
+        park = b.get('name') or b.get('name1') or r['title']
+        pnames = {sq(park), sq(r['title']), sq(re.sub(r'\s*\([^)]*\)$', '', r['title']))} - {''}
+        lat, lon = num(b.get('coord_lat')), num(b.get('coord_long'))
+        taken = set()
+        for x in r['rows']:
+            name = x.get('name')
+            if not name or (x.get('link') or '').lower() in pages: continue
+            names = {sq(name), sq(re.sub(r'\s*\([^)]*\)$', '', x.get('link') or ''))} - {''}
+            if any((n, pk) in seen for n in names for pk in pnames): continue
+            ref = r['title'] + '#' + name
+            while ref in taken: ref += '#'
+            taken.add(ref)
+            sec = (x.get('section') or '').lower()
+            past = re.search(r'past|defunct|former|closed|removed|demolish', sec)
+            soon = re.search(r'upcoming|future|construction|coming|planned', sec)
+            status = x.get('status') or ('Closed' if past else 'Under construction' if soon else 'Operating')
+            f = {}
+            for k, fld in (('opened', 'opened'), ('opening', 'opened'), ('closed', 'closed')):
+                d = date(x.get(k))
+                if d and fld not in f: f[fld] = d
+            mk = x.get('manufacturer') or x.get('manufacturers') or x.get('manufacturer/ builder')
+            if mk: f['manu'] = maker(mk)
+            if re.search(r'wood', x.get('type') or '', re.I): f['type'] = 'Wood'
+            raw = dict(x, park=park, location=b.get('location'), country=b.get('country'), state=b.get('state'),
+                       status=status, source_table=r['title'])
+            raw.pop('link', None)
+            items.append(dict(source='coasterpedia', ref=ref, name=name, park=park, names=names, parks=pnames,
+                              lat=lat, lon=lon, raw=raw, facts=f))
+
 def osm_items():
     p = 'tools/open-data/osm/coasters.json'
     if not os.path.exists(p): return
@@ -208,7 +251,7 @@ def wiki_items():
                               names={sq(n) for n in names if n}, parks={sq(park or '')} - {''},
                               lat=None, lon=None, raw=b, facts=f))
 
-cp_items(); osm_items(); wiki_items()
+cp_items(); cp_park_rows(); osm_items(); wiki_items()
 
 # ---- matching ------------------------------------------------------------
 by = collections.defaultdict(lambda: collections.defaultdict(list))   # source -> squashed name -> items

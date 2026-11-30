@@ -72,6 +72,8 @@ jobs:
           # Overpass servers are often busy: if OSM fails, last week's
           # tools/open-data/osm/coasters.json is used again.
           python3 -I tools/open-data/coasterpedia-pull.py
+          # Park pages' coaster tables: rides with no page of their own (2026-11-30).
+          python3 -I tools/open-data/coasterpedia-parks-pull.py || echo "::warning::Coasterpedia park tables failed; reusing the last pull"
           bash tools/open-data/osm-pull.sh || echo "::warning::OSM pull failed; reusing the last one"
           # Wikipedia, English and German (CC BY-SA). Failing reuses last week's copy.
           python3 -I tools/open-data/wikipedia-pull.py en de || echo "::warning::Wikipedia pull failed; reusing the last one"
