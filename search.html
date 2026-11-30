@@ -78,7 +78,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261130c"></script>
+<script src="/app.js?v=20261130d"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('explore');
@@ -108,6 +108,9 @@ if (q) {
   $('loading').hidden = false;
   CoasterHub.searchIndex().then(function (items) {
     var hits = CoasterHub.searchFor(items, q, 500), by = {};
+    // One result: go straight to it (Carter, 2026-11-30), replacing this page
+    // in history so Back returns to where the search started.
+    if (hits.length === 1) { location.replace(hits[0].h); return; }
     hits.forEach(function (h) { (by[h.k] = by[h.k] || []).push(h); });
     $('loading').hidden = true;
     if (!hits.length) {

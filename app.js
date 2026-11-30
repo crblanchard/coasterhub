@@ -4447,7 +4447,9 @@
           input._picked = true;
         } else if (e.key === "Enter") {
           e.preventDefault();
+          // One result: straight to it (Carter, 2026-11-30).
           if (input._picked && rows[at]) rows[at].click();
+          else if (rows.length === 1 && norm(input.value)) rows[0].click();
           else if (norm(input.value)) location.href = "/search?q=" + encodeURIComponent(input.value.trim());
         }
         else if (e.key === "Escape") closeSearch();
