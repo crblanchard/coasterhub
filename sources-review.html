@@ -261,8 +261,8 @@ const TABS = {
     p: 'A model for each, from the sources (Coasterpedia&rsquo;s product, Wikipedia&rsquo;s model) written the site&rsquo;s way with the maker in front, or estimated from a coaster by the same maker with the same height and length. &ldquo;On the site&rdquo; means it matches a model you already have; &ldquo;new&rdquo; would start one. Edit the box before using it if the name is off; Skip leaves the coaster without a model and it won&rsquo;t come back.',
     f: [['', 'All'], ['have', 'Matches a model on the site'], ['new', 'Would be a new model'], ['est', 'Estimates from stats'], ['open', 'Operating only']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
-    p: 'Stats that are blank and no open source has. Most-ridden first. Add them to Coasterpedia or Wikidata, citing a park page or news article (not RCDB), and they arrive here on the next Monday refresh.',
-    f: [['ridden', 'Ridden by someone here'], ['', 'All'], ['nolink', 'No open source at all']] },
+    p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no maker, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article (not RCDB), and they arrive here on the next Monday refresh.',
+    f: [['ridden', 'Ridden by someone here'], ['bare', 'Name only'], ['', 'All'], ['nolink', 'No open source at all']] },
 };
 const $ = id => document.getElementById(id);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -400,7 +400,7 @@ function rows() {
     .map((x, i) => [x, i]).sort((a, b) => ((a[0].lat == null) - (b[0].lat == null)) || a[1] - b[1]).map(a => a[0]);
   if (tab === 'models') return (D.models || []).filter(x => !q || ((x.name || '') + ' ' + (x.park || '') + ' ' + (x.manu || '') + ' ' + (x.suggest || '')).toLowerCase().includes(q))
     .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'open' ? !x.closed : true);
-  return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'nolink' ? !x.sources.length : true);
+  return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }
 function render() {
   tracker();
@@ -516,7 +516,7 @@ const VIEW = {
       + '<div class="np-have"></div></div></div>';
   }).join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
-    '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + r.missing.map(f => NAMES[f].toLowerCase()).join(', ') + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
+    '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
     + '<a class="go" target="_blank" rel="noopener" href="https://coasterpedia.net/w/index.php?search=' + encodeURIComponent(r.name) + '">Coasterpedia</a> · '
     + '<a class="go" target="_blank" rel="noopener" href="https://www.wikidata.org/w/index.php?search=' + encodeURIComponent(r.name) + '">Wikidata</a> · '
     + '<a class="go" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=' + encodeURIComponent(r.name + ' ' + r.park) + '+roller+coaster">web</a></td></tr>').join('') + '</tbody></table></div>',

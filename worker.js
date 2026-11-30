@@ -1688,7 +1688,10 @@ async function getPostLaunch(env) {
         changed.push({ id: c.id, name: c.name, park: c.park, field: f, live: c[f], liveSource: liveSrc.get(c.id + "|" + f) || "manual", source: s, value: bySrc[s][0] });
       }
     }
+    // bare: nothing but a name (no maker, opening date or stats). Opa sat like
+    // that unseen, 0 riders under the riders-first filter (Carter, 2026-11-30).
     if (missing.length) nosource.push({ id: c.id, name: c.name, park: c.park, closed: c.closed || null, missing,
+      bare: missing.length === CUTOVER_BLANK.length ? 1 : 0,
       riders: riders.get(home.get(c.id) || c.id) || 0, sources: Object.keys(linked.get(c.id) || {}) });
   }
   nosource.sort((a, b) => b.riders - a.riders || b.missing.length - a.missing.length || a.park.localeCompare(b.park));
