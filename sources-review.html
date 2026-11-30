@@ -441,7 +441,8 @@ const factLine = f => {
 };
 // A record with only a Wikidata id for a name goes in as "Unknown" (worker
 // openName; Carter, 2026-11-25), so it reads that way here too.
-const qName = n => /^Q\d+$/i.test(String(n || '')) ? 'Unknown' : n;
+// Likewise a source's own "unknown" / "Unknown Out-and-Back" (2026-11-30).
+const qName = n => /^(Q\d+|unknown\b.*|unnamed\b.*)$/i.test(String(n || '').trim()) ? 'Unknown' : n;
 const MEDIT = {};   // model boxes edited while the page is open
 // The models this maker's other coasters already use, most-used first; a tap
 // puts one in the box (Carter, 2026-11-26: "so i can match more easily").

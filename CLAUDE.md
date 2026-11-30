@@ -205,6 +205,15 @@ No `site-updates.json` entry for data (see above).
 - Future rides: `yr` = the opening year, opened `'2027'`/`year`; the site shows
   them as Under construction. Unnamed ones are called `Unknown`.
 - Model: no model when Carter says so; NULL beats a guess.
+- **Keep models and categories consistent as you go** (Carter, 2026-11-30:
+  "continue to assign models and categories to rides as you see fit to please
+  keep everything consistent"). Whenever coasters are added or fixed, give
+  each a model the site already uses when a source supports it (same maker's
+  existing string; "Kiddie" for kiddie coasters), and re-run 216 so every ride
+  whose model is a category joins it. No standing ask needed for this.
+- Unnamed rides are `Unknown` ("Unknown (2)" for a second at the park). The
+  review's add path does this itself for a source name of Q123 / "unknown…" /
+  "unnamed…" (worker `openName`, Carter 2026-11-30).
 - Filling in stats or a maker on an EXISTING coaster gets no activity row (Carter,
   2026-11-05: those "don't need /changes additions").
 

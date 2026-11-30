@@ -2147,8 +2147,11 @@ function tripEditors(row) {
 // A source's coaster with no name, only a Wikidata id ("Q123456"), goes in as
 // "Unknown" (Carter, 2026-11-25), the name unnamed rides already use; a second
 // one at the same park is "Unknown (2)" and so on, since names are unique per park.
+// So does a park-table row the source itself calls "unknown" / "Unknown
+// Out-and-Back" / "Unnamed" (Carter, 2026-11-30: "keep the unknown ones as Unknown").
+const UNNAMED = /^(Q\d+|unknown\b.*|unnamed\b.*)$/i;
 async function openName(env, park, name) {
-  if (!/^Q\d+$/i.test(name)) return name;
+  if (!UNNAMED.test(String(name || "").trim())) return name;
   for (let n = 1; n < 50; n++) {
     const t = n === 1 ? "Unknown" : "Unknown (" + n + ")";
     if (!await env.DB.prepare("SELECT 1 FROM coasters WHERE park = ? AND lower(name) = lower(?)").bind(park, t).first()) return t;
