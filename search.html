@@ -78,7 +78,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261130d"></script>
+<script src="/app.js?v=20261130e"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('explore');
@@ -86,7 +86,7 @@ var $ = function (id) { return document.getElementById(id); };
 var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 var nf = function (n) { return Number(n || 0).toLocaleString('en-US'); };
 // Kinds in the order the page lists them: what people mostly look for first.
-var GROUPS = [['coaster', 'Coasters'], ['park', 'Parks'], ['maker', 'Manufacturers'], ['model', 'Models'], ['loc', 'Locations'], ['rider', 'Riders']];
+var GROUPS = [['coaster', 'Coasters'], ['park', 'Parks'], ['fair', 'Fair operators'], ['maker', 'Manufacturers'], ['model', 'Models'], ['loc', 'Locations'], ['rider', 'Riders']];
 var SHOW = 10;   // rows per group before "Show all"
 var q = '';
 try { q = (new URLSearchParams(location.search).get('q') || '').trim(); } catch (e) {}

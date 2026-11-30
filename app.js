@@ -4183,10 +4183,10 @@
   //
   // Abbreviations work by initials: "B&M" and "bm" find Bolliger & Mabillard,
   // "RMC" Rocky Mountain Construction, "KD" Kings Dominion.
-  var SEARCH_KINDS = { park: "Park", coaster: "Coaster", maker: "Manufacturer",
+  var SEARCH_KINDS = { park: "Park", fair: "Fair operator", coaster: "Coaster", maker: "Manufacturer",
                        model: "Model", loc: "Location", rider: "Rider" };
   // Order among equally good matches: places before the rides in them.
-  var SEARCH_RANK = { park: 0, maker: 1, loc: 2, model: 3, rider: 4, coaster: 5 };
+  var SEARCH_RANK = { park: 0, fair: 0, maker: 1, loc: 2, model: 3, rider: 4, coaster: 5 };
   var searchIndex = null;
   function norm(t) {
     return String(t == null ? "" : t).toLowerCase().normalize("NFD")
@@ -4251,7 +4251,8 @@
       Object.keys(parks).forEach(function (p) {
         var r = (parks[p] && parks[p].region) || "";
         if (r) locs[r] = (locs[r] || 0) + 1;
-        add("park", p, r || ((pn[p] || 0) + " coasters"), parkHref(p), { ctx: r });
+        // A travelling show is labelled as one (Carter, 2026-11-30: "fair operator instead of park").
+        add(traveling(parks[p] || {}) ? "fair" : "park", p, r || ((pn[p] || 0) + " coasters"), parkHref(p), { ctx: r });
       });
       Object.keys(makers).forEach(function (m) { add("maker", m, makers[m] + " coaster" + (makers[m] === 1 ? "" : "s"), makerHref(m)); });
       Object.keys(models).forEach(function (k) { var x = models[k]; add("model", x.mo, x.m + " \u00b7 " + x.n, makerHref(x.m, x.mo), { ctx: x.m }); });
