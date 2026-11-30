@@ -1,0 +1,15 @@
+-- 276: the model pass after the 2026-11-30 import (Carter: "do the model pass
+-- after the import finishes"; standing ask to keep models and categories
+-- consistent, CLAUDE.md). Nothing new here: it is a record that these were
+-- re-run on D1 that evening, each dry-run first (SELECT), then applied:
+--   226 (models from exact stat clones)  47 coasters, e.g. G Force (Drayton
+--        Manor) Maurer X-Car, both Walibi Boomerangs Vekoma Boomerang,
+--        Hersheypark's Toboggan Chance Rides Toboggan, Psyclone Dinn Wood.
+--   224 (models from the sources' product names)  54 coasters, e.g. King
+--        Cobra TOGO Stand-up, Hala Madrid GCI Wood, Kings Dominion's Galaxi
+--        SDC Galaxi, ten Zamperla Dragons Zamperla Powered.
+--   216 (categories catch-up)  28 coasters joined 8 categories (11 Zierer
+--        Tivolis, 3 each Jet Stars / Galaxis / SBF Visa Spinners, 2 each Family
+--        Gravity Coasters / Wacky Worms / SLCs / Boomerangs).
+-- Re-run any time: 226, then 224, then 216.
+SELECT 1;
