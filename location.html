@@ -30,7 +30,25 @@
   /* Tiles, crumbs, the "you" line, .sect and .missing: shared, style.css. */
   /* A country's flag before its name in the heading (2026-11-30; app.js flagImg). */
   .hero h1 .hflag{display:inline-block;width:.92em;height:.69em;margin-right:.32em;vertical-align:.02em;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+  /* The place's parks on a map, above the lists (Carter, 2026-11-30: "pull up
+     the global map in a card ... zoomed in to that country only showing parks
+     in that country/state"). /map's basemap and discs: the operating count,
+     filled; parks with nothing operating are left off, as /map does by default. */
+  .lmap{position:relative;height:380px;margin:4px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;z-index:1;background-color:var(--soft)}
+  @media (max-width:680px){ .lmap{height:300px} }
+  .lmapfoot{display:flex;justify-content:space-between;gap:12px;margin:0 0 22px;font-size:.82rem;color:var(--muted)}
+  .lmapfoot a{color:var(--accent2);font-weight:600;text-decoration:none;white-space:nowrap}
+  .leaflet-div-icon.pk{background:none;border:0}
+  .pk span{display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;box-sizing:border-box;
+    transform:translate(-50%,-50%);background-color:var(--accent);color:#fff;border:1.5px solid rgba(255,255,255,.85);
+    font-weight:800;font-size:.68rem;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+  .leaflet-popup-content{margin:10px 12px;line-height:1.4}
+  .leaflet-popup-content a.pn{font-weight:700;color:var(--fg);text-decoration:none}
+  .leaflet-popup-content .ps{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 <header class="nav"><div class="container nav-inner">
@@ -106,7 +124,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), mine]).then(fu
   var coasters=res[0].coasters, parks=res[1], MINE=res[2];
   // Every park, with its coasters, under its region.
   var P={}, R={};
-  Object.keys(parks).forEach(function(n){ P[n]={ name:n, region:(parks[n]||{}).region||'', cs:[] }; });
+  Object.keys(parks).forEach(function(n){ var q=parks[n]||{}; P[n]={ name:n, region:q.region||'', lat:q.lat, lon:q.lon, cs:[] }; });
   coasters.forEach(function(c){ if(c.park){ (P[c.park]=P[c.park]||{name:c.park, region:'', cs:[]}).cs.push(c); } });
   Object.keys(P).forEach(function(n){ var p=P[n]; if(!p.region) return; (R[p.region]=R[p.region]||[]).push(p); });
   $('loading').style.display='none'; $('ui').style.display='block';
@@ -168,7 +186,8 @@ function place(reg, ps, MINE, R){
   // slots as every database page (critique, 2026-10-02).
   $('tiles').innerHTML=tile(k.open,'Operating')+(k.gone ? tile(k.gone,'Defunct') : '')+tile(k.parks,k.parks===1?'Park':'Parks');
   CoasterHub.youStrip($('you'), k.cs);
-  var h='';
+  var h='<div class="lmap" id="lmap" role="region" aria-label="Map of '+esc(name)+'’s parks"></div>'
+    +'<div class="lmapfoot"><span id="lmapnote"></span><a href="/map">Full map &rarr;</a></div>';
   if(us){
     // The states, most operating coasters first.
     var st=Object.keys(R).filter(isUS).map(function(r){ var c=counts(R[r], MINE); c.r=r; return c; })
@@ -198,6 +217,49 @@ function place(reg, ps, MINE, R){
   $('body').innerHTML=h;
   CoasterHub.foldList($('statelist'), 10); CoasterHub.foldList($('parklist'), 10);
   CoasterHub.rankSection($('ranked'), k.cs, {model:true, fold:5});
+  placeMap(ps, us);
+}
+
+// The map card: this place's parks with an operating coaster, as discs with
+// the count, fitted to them. The basemap is /map's (Esri canvas, light or dark
+// with the theme, OpenStreetMap if Esri stops answering). On a phone one
+// finger scrolls the page, not the map; two fingers zoom it.
+function placeMap(ps, us){
+  var box=$('lmap');
+  if(!box) return;
+  var pts=ps.filter(function(p){ return p.lat!=null && p.lon!=null && p.cs.some(function(c){ return !c.closed; }); });
+  if(typeof L==='undefined' || !pts.length){ box.remove(); var f=document.querySelector('.lmapfoot'); if(f) f.remove(); return; }
+  var phone=window.matchMedia('(max-width:680px)').matches;
+  var map=L.map(box,{scrollWheelZoom:false, dragging:!phone, tap:false, zoomControl:true, attributionControl:true});
+  var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  var TILES={ dark:{url:ESRI+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', attribution:'Tiles &copy; Esri'},
+              light:{url:ESRI+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attribution:'Tiles &copy; Esri'} };
+  var FALLBACK={url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution:'&copy; OpenStreetMap contributors', native:19};
+  var base=null, fellBack=false;
+  function setBase(spec){
+    var layer=L.tileLayer(spec.url,{attribution:spec.attribution, maxNativeZoom:spec.native||16, maxZoom:19}), ok=false, bad=0;
+    layer.on('tileload',function(){ ok=true; });
+    layer.on('tileerror',function(){ if(!ok && !fellBack && ++bad>=8){ fellBack=true; setBase(FALLBACK); } });
+    if(base) map.removeLayer(base);
+    base=layer.addTo(map);
+  }
+  function theme(){ return document.documentElement.getAttribute('data-theme')==='light' ? 'light' : 'dark'; }
+  setBase(TILES[theme()]);
+  document.documentElement.addEventListener('ch:themechange',function(){ if(!fellBack) setBase(TILES[theme()]); });
+  pts.forEach(function(p){
+    var n=p.cs.filter(function(c){ return !c.closed; }).length;
+    L.marker([p.lat,p.lon],{title:p.name, zIndexOffset:n*10,
+      icon:L.divIcon({className:'pk', html:'<span>'+n+'</span>', iconSize:null, popupAnchor:[0,-10]})}).addTo(map)
+      .bindPopup('<a class="pn" href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(p.name)+'</a>'
+        +'<span class="ps">'+n+' operating coaster'+(n===1?'':'s')+(us && p.region ? ' · '+esc(shortName(p.region)) : '')+'</span>');
+  });
+  // The whole US fits the lower 48: Alaska and Hawaii would shrink it to a strip.
+  var fit=pts;
+  if(us){ var low=pts.filter(function(p){ return p.lon>-130 && p.lat>24; }); if(low.length) fit=low; }
+  map.fitBounds(fit.map(function(p){ return [p.lat,p.lon]; }), {padding:[28,28], maxZoom:10});
+  var off=ps.filter(function(p){ return (p.lat==null || p.lon==null) && p.cs.some(function(c){ return !c.closed; }); }).length;
+  $('lmapnote').textContent=pts.length+' park'+(pts.length===1?'':'s')+' with an operating coaster'
+    +(phone ? ' · pinch to zoom' : '')+(off ? ' · '+off+' not pinned yet' : '');
 }
 
 // Every location: the United States and its states, then everywhere else,
