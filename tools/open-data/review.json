@@ -1,6 +1,39 @@
 {
 "adds": [
 {
+"name": "Kāpurs",
+"park": "ABpark",
+"refs": [
+{
+"ref": "ABpark#Kāpurs",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Unknown Out-and-Back",
+"park": "Acushnet Park",
+"refs": [
+{
+"ref": "Acushnet Park#Unknown Out-and-Back",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown Side Friction",
+"park": "Acushnet Park",
+"refs": [
+{
+"ref": "Acushnet Park#Unknown Side Friction",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Adventure Falls",
 "park": "Adventureland (New York)",
 "refs": [
@@ -34,6 +67,17 @@
 "status": null
 },
 {
+"name": "Little Dipper",
+"park": "Adventureland (New York)",
+"refs": [
+{
+"ref": "Adventureland (USA-New York)#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Rope Climb",
 "park": "Adventureland (New York)",
 "refs": [
@@ -43,6 +87,127 @@
 }
 ],
 "status": null
+},
+{
+"name": "Loop It",
+"park": "Allou! Fun Park",
+"refs": [
+{
+"ref": "Allou! Fun Park#Loop It",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Galaxi",
+"park": "Ankara Luna Park",
+"refs": [
+{
+"ref": "Ankara Luna Park#Galaxi",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Miami",
+"park": "Antibes Land",
+"refs": [
+{
+"ref": "Antibes Land#Miami",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wilde Maus",
+"park": "Antibes Land",
+"refs": [
+{
+"ref": "Antibes Land#Wilde Maus",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Arnolds Park",
+"refs": [
+{
+"ref": "Arnolds Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Arnolds Park",
+"refs": [
+{
+"ref": "Arnolds Park#Roller Coaster#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Arnolds Park",
+"refs": [
+{
+"ref": "Arnolds Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "unknown",
+"park": "Attractiepark Slagharen",
+"refs": [
+{
+"ref": "Attractiepark Slagharen#unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Aussie World",
+"refs": [
+{
+"ref": "Aussie World#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Drakennest",
+"park": "Avonturenpark Hellendoorn",
+"refs": [
+{
+"ref": "node/5737190676",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Grand Huit",
+"park": "Bagatelle",
+"refs": [
+{
+"ref": "Bagatelle#Grand Huit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Svæveflyveren",
@@ -56,6 +221,83 @@
 "status": null
 },
 {
+"name": "Cyclone",
+"park": "Battersea Funfair",
+"refs": [
+{
+"ref": "Battersea Funfair#Cyclone",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragon Mountain Scenic",
+"park": "Battersea Funfair",
+"refs": [
+{
+"ref": "Battersea Funfair#Dragon Mountain Scenic",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Battersea Funfair",
+"refs": [
+{
+"ref": "Battersea Funfair#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Greyhound",
+"park": "Bay Beach Amusement Park",
+"refs": [
+{
+"ref": "Bay Beach Amusement Park#Greyhound",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jack Rabbit",
+"park": "Bay Beach Amusement Park",
+"refs": [
+{
+"ref": "Bay Beach Amusement Park#Jack Rabbit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Bell's Amusement Park",
+"refs": [
+{
+"ref": "Bell's Amusement Park#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wildcat",
+"park": "Bell's Amusement Park",
+"refs": [
+{
+"ref": "Bell's Amusement Park#Wildcat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Amazonia",
 "park": "Bellewaerde",
 "refs": [
@@ -65,6 +307,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Kiddie Coaster",
+"park": "Belmont Park",
+"refs": [
+{
+"ref": "Belmont Park#Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Aero 5",
@@ -87,6 +340,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Wild Mouse",
+"park": "Bertrand Island",
+"refs": [
+{
+"ref": "Bertrand Island#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Star Mountain",
@@ -247,6 +511,215 @@
 "status": null
 },
 {
+"name": "Wervelwind",
+"park": "Bobbejaanland",
+"refs": [
+{
+"ref": "Bobbejaanland#Wervelwind",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Brownie Coaster",
+"park": "Boblo Island",
+"refs": [
+{
+"ref": "Boblo Island#Brownie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Galaxie",
+"park": "Boblo Island",
+"refs": [
+{
+"ref": "Boblo Island#Galaxie",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Kiddie Coaster",
+"park": "Boblo Island",
+"refs": [
+{
+"ref": "Boblo Island#Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Nightmare",
+"park": "Boblo Island",
+"refs": [
+{
+"ref": "Boblo Island#Nightmare",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Swiss Toboggan",
+"park": "Boblo Island",
+"refs": [
+{
+"ref": "Boblo Island#Swiss Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Elma Kurdu",
+"park": "Bostanci Luna Park",
+"refs": [
+{
+"ref": "Bostanci Luna Park#Elma Kurdu",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flying Dragon",
+"park": "Brean Theme Park",
+"refs": [
+{
+"ref": "Brean Theme Park#Flying Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Magic Mouse",
+"park": "Brean Theme Park",
+"refs": [
+{
+"ref": "Brean Theme Park#Magic Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Run Away Mine Train",
+"park": "Brean Theme Park",
+"refs": [
+{
+"ref": "Brean Theme Park#Run Away Mine Train",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Runaway Train",
+"park": "Brean Theme Park",
+"refs": [
+{
+"ref": "Brean Theme Park#Runaway Train",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Bushkill Park",
+"refs": [
+{
+"ref": "Bushkill Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragon",
+"park": "Butlin's Minehead",
+"refs": [
+{
+"ref": "Butlin's Minehead#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Butlin's Minehead",
+"refs": [
+{
+"ref": "Butlin's Minehead#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Camden Park",
+"refs": [
+{
+"ref": "Camden Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Caterpillar Capers",
+"park": "Camelot Theme Park",
+"refs": [
+{
+"ref": "Camelot Theme Park#Caterpillar Capers",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Junior Dragon Coaster",
+"park": "Camelot Theme Park",
+"refs": [
+{
+"ref": "Camelot Theme Park#Junior Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "The Sorcerer",
+"park": "Camelot Theme Park",
+"refs": [
+{
+"ref": "Camelot Theme Park#The Sorcerer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Whirlwind",
+"park": "Camelot Theme Park",
+"refs": [
+{
+"ref": "Camelot Theme Park#Whirlwind",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "The Fly",
 "park": "Canada's Wonderland",
 "refs": [
@@ -324,6 +797,105 @@
 "status": null
 },
 {
+"name": "Figure 8",
+"park": "Canobie Lake Park",
+"refs": [
+{
+"ref": "Canobie Lake Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Rockin' Rider",
+"park": "Canobie Lake Park",
+"refs": [
+{
+"ref": "Canobie Lake Park#Rockin' Rider",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Canobie Lake Park",
+"refs": [
+{
+"ref": "Canobie Lake Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragon Wagon",
+"park": "Casino Pier",
+"refs": [
+{
+"ref": "Casino Pier#Dragon Wagon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Hells Angels",
+"park": "Casino Pier",
+"refs": [
+{
+"ref": "Casino Pier#Hells Angels",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "unknown",
+"park": "Casino Pier",
+"refs": [
+{
+"ref": "Casino Pier#unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Casino Pier",
+"refs": [
+{
+"ref": "Casino Pier#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Casino Pier",
+"refs": [
+{
+"ref": "Casino Pier#Wild Mouse#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Cedar Point",
+"refs": [
+{
+"ref": "Cedar Point#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Pipe Scream",
 "park": "Cedar Point",
 "refs": [
@@ -335,15 +907,26 @@
 "status": null
 },
 {
-"name": "World of PAW Patrol - Coming 2026",
-"park": "Chessington World of Adventures",
+"name": "Wild West",
+"park": "Central Park",
 "refs": [
 {
-"ref": "node/12631844891",
-"source": "osm"
+"ref": "Central Park (Kharkiv)#Wild West",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "SBNO"
+},
+{
+"name": "Family Gravity Coaster",
+"park": "Chimelong Paradise",
+"refs": [
+{
+"ref": "Chimelong Paradise#Family Gravity Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Spinning Coaster",
@@ -357,6 +940,138 @@
 "status": null
 },
 {
+"name": "Coaster",
+"park": "Cliff's Amusement Park",
+"refs": [
+{
+"ref": "Cliff's Amusement Park#Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mad Mouse",
+"park": "Cliff's Amusement Park",
+"refs": [
+{
+"ref": "Cliff's Amusement Park#Mad Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragon",
+"park": "Coney Beach Pleasure Park",
+"refs": [
+{
+"ref": "Coney Beach Pleasure Park#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure Eight",
+"park": "Coney Beach Pleasure Park",
+"refs": [
+{
+"ref": "Coney Beach Pleasure Park#Figure Eight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Go-Gator",
+"park": "Coney Beach Pleasure Park",
+"refs": [
+{
+"ref": "Coney Beach Pleasure Park#Go-Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Nessi",
+"park": "Coney Beach Pleasure Park",
+"refs": [
+{
+"ref": "Coney Beach Pleasure Park#Nessi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Coney Island (Cincinnati)",
+"refs": [
+{
+"ref": "Coney Island (Ohio)#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Coney Island (Cincinnati)",
+"refs": [
+{
+"ref": "Coney Island (Ohio)#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Go Gator",
+"park": "Conneaut Lake Park",
+"refs": [
+{
+"ref": "Conneaut Lake Park#Go Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jack Rabbit",
+"park": "Conneaut Lake Park",
+"refs": [
+{
+"ref": "Conneaut Lake Park#Jack Rabbit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Virginia Reel",
+"park": "Conneaut Lake Park",
+"refs": [
+{
+"ref": "Conneaut Lake Park#Virginia Reel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Conneaut Lake Park",
+"refs": [
+{
+"ref": "Conneaut Lake Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Wildwasserbahn",
 "park": "Conny-Land",
 "refs": [
@@ -366,6 +1081,116 @@
 }
 ],
 "status": null
+},
+{
+"name": "Arctic Cat",
+"park": "Crystal Beach Park",
+"refs": [
+{
+"ref": "Crystal Beach Park (Canada)#Arctic Cat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"park": "Crystal Beach Park",
+"refs": [
+{
+"ref": "Crystal Beach Park (Canada)#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flitzer",
+"park": "Crystal Beach Park",
+"refs": [
+{
+"ref": "Crystal Beach Park (Canada)#Flitzer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flying Coaster",
+"park": "Crystal Beach Park",
+"refs": [
+{
+"ref": "Crystal Beach Park (Canada)#Flying Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Galaxi",
+"park": "Crystal Beach Park",
+"refs": [
+{
+"ref": "Crystal Beach Park (Canada)#Galaxi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Crystal Beach Park",
+"refs": [
+{
+"ref": "Crystal Beach Park (Canada)#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wave Coaster",
+"park": "Dazaifu Amusement Park",
+"refs": [
+{
+"ref": "Dazaifu Amusement Park#Wave Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Rupsje Mae",
+"park": "De Waarbeek",
+"refs": [
+{
+"ref": "De Waarbeek#Rupsje Mae",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Flitzer",
+"park": "Divo Ostrov",
+"refs": [
+{
+"ref": "Divo Ostrov#Flitzer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Fly with Flap",
+"park": "Doha Quest",
+"refs": [
+{
+"ref": "Doha Quest#Fly with Flap",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Lucky 7 Mine",
@@ -379,37 +1204,48 @@
 "status": null
 },
 {
-"name": "Pinball X",
-"park": "Dreamland",
-"refs": [
-{
-"ref": "way/697620494",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Spinning Coaster",
+"name": "Jungle",
 "park": "Drouwenerzand Attractiepark",
 "refs": [
 {
-"ref": "way/669162241",
-"source": "osm"
+"ref": "Drouwenerzand Attractiepark#Jungle",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "Closed"
 },
 {
-"name": "Pferdereitbahn",
-"park": "Eifelpark",
+"name": "unknown",
+"park": "Edaville Family Theme Park",
 "refs": [
 {
-"ref": "way/957417177",
-"source": "osm"
+"ref": "Edaville Family Theme Park#unknown",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "Closed"
+},
+{
+"name": "Figure Eight",
+"park": "Eldridge Park",
+"refs": [
+{
+"ref": "Eldridge Park#Figure Eight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure Eight",
+"park": "Electric Park (Waterloo)",
+"refs": [
+{
+"ref": "Electric Park (USA-Iowa)#Figure Eight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Al's Big Rig Trucking",
@@ -439,6 +1275,39 @@
 "refs": [
 {
 "ref": "way/1417133203",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Toboggan Slide",
+"park": "Elitch Gardens",
+"refs": [
+{
+"ref": "Elitch Gardens (1890)#Toboggan Slide",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Elitch Gardens",
+"refs": [
+{
+"ref": "Elitch Gardens (1890)#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Burning Engine",
+"park": "Energylandia",
+"refs": [
+{
+"ref": "way/1571588189",
 "source": "osm"
 }
 ],
@@ -566,6 +1435,17 @@
 "status": null
 },
 {
+"name": "Madame Freudenreich Curiosités",
+"park": "Europa Park",
+"refs": [
+{
+"ref": "node/14249754095",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Old Mac Donald's Tractor Fun",
 "park": "Europa Park",
 "refs": [
@@ -610,6 +1490,105 @@
 "status": null
 },
 {
+"name": "Family Coaster",
+"park": "Expoland",
+"refs": [
+{
+"ref": "Expoland#Family Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mini Coaster",
+"park": "Expoland",
+"refs": [
+{
+"ref": "Expoland#Mini Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Orochi",
+"park": "Expoland",
+"refs": [
+{
+"ref": "Expoland#Orochi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Boomerang",
+"park": "Family Park Skazka",
+"refs": [
+{
+"ref": "Family Park Skazka#Boomerang",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Vortex",
+"park": "Family Park Skazka",
+"refs": [
+{
+"ref": "Family Park Skazka#Vortex",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Way of the Dragon",
+"park": "Family Park Skazka",
+"refs": [
+{
+"ref": "Family Park Skazka#Way of the Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Car City",
+"park": "Fantasilandia",
+"refs": [
+{
+"ref": "Fantasilandia#Car City",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Cyclon",
+"park": "Fantasilandia",
+"refs": [
+{
+"ref": "Fantasilandia#Cyclon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Montaña Dragón",
+"park": "Fantasilandia",
+"refs": [
+{
+"ref": "Fantasilandia#Montaña Dragón",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Crazy Mouse",
 "park": "Fantasy Island (Ingoldmells)",
 "refs": [
@@ -630,6 +1609,61 @@
 }
 ],
 "status": null
+},
+{
+"name": "Dragon",
+"park": "Fantasy Island Amusement Park",
+"refs": [
+{
+"ref": "Fantasy Island Amusement Park#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Space Vehicle",
+"park": "Fantawild Adventure",
+"refs": [
+{
+"ref": "Fantawild Adventure (Anhui)#Space Vehicle",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Pine Tree Rocket",
+"park": "Fantawild Land (Taizhou)",
+"refs": [
+{
+"ref": "Fantawild Land (Taizhou)#Pine Tree Rocket",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Turbo Dino",
+"park": "Fantawild Land (Xiaogan)",
+"refs": [
+{
+"ref": "Fantawild Land (Hubei)#Turbo Dino",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Puppy Coaster",
+"park": "Fantawild Wonderland",
+"refs": [
+{
+"ref": "Fantawild Wonderland#Puppy Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Flying Dreams",
@@ -654,11 +1688,44 @@
 "status": null
 },
 {
+"name": "Dragon",
+"park": "Flamingo Land",
+"refs": [
+{
+"ref": "Flamingo Land#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Trapper Slider",
+"park": "FortFun Abenteuerland",
+"refs": [
+{
+"ref": "Fort Fun Abenteuerland#Trapper Slider",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Dactari Adventure",
 "park": "Freizeit-Land Geiselwind",
 "refs": [
 {
 "ref": "node/7905684956",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Launched Water Coaster Donnervind",
+"park": "Freizeitpark Plohn",
+"refs": [
+{
+"ref": "node/1936367558",
 "source": "osm"
 }
 ],
@@ -676,6 +1743,39 @@
 "status": null
 },
 {
+"name": "Flitzer",
+"park": "Frontier City",
+"refs": [
+{
+"ref": "Frontier City#Flitzer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mad Mouse",
+"park": "Frontier City",
+"refs": [
+{
+"ref": "Frontier City#Mad Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Frontier City",
+"refs": [
+{
+"ref": "Frontier City#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Tentekomai",
 "park": "Fuji-Q Highland",
 "refs": [
@@ -685,6 +1785,116 @@
 }
 ],
 "status": null
+},
+{
+"name": "Windstorm",
+"park": "Fun Forest Amusement Park",
+"refs": [
+{
+"ref": "Fun Forest Amusement Park#Windstorm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Crazy Mouse",
+"park": "Funland Theme Park",
+"refs": [
+{
+"ref": "Funland Theme Park#Crazy Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Euro Coaster",
+"park": "Funland Theme Park",
+"refs": [
+{
+"ref": "Funland Theme Park#Euro Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Go-Gator",
+"park": "Funland Theme Park",
+"refs": [
+{
+"ref": "Funland Theme Park#Go-Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Funland Theme Park",
+"refs": [
+{
+"ref": "Funland Theme Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jet Set",
+"park": "Funtown Pier",
+"refs": [
+{
+"ref": "Funtown Pier#Jet Set",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Funtown Pier",
+"refs": [
+{
+"ref": "Funtown Pier#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Swose",
+"park": "Funtown Pier",
+"refs": [
+{
+"ref": "Funtown Pier#Swose",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Toboggan",
+"park": "Funtown Pier",
+"refs": [
+{
+"ref": "Funtown Pier#Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zyklon",
+"park": "Funtown Pier",
+"refs": [
+{
+"ref": "Funtown Pier#Zyklon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Lilla bergbanan",
@@ -698,6 +1908,72 @@
 "status": null
 },
 {
+"name": "Caterpillar",
+"park": "Gagarin Park",
+"refs": [
+{
+"ref": "Gagarin Park#Caterpillar",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Puss in Boots",
+"park": "Gagarin Park",
+"refs": [
+{
+"ref": "Gagarin Park#Puss in Boots",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Prezzemolo Tour",
+"park": "Gardaland",
+"refs": [
+{
+"ref": "Gardaland#Prezzemolo Tour",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zyklon",
+"park": "Gardaland",
+"refs": [
+{
+"ref": "Gardaland#Zyklon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mini-Coaster",
+"park": "Gateway Resort",
+"refs": [
+{
+"ref": "Gateway Resort#Mini-Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Little Dipper",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "Geauga Lake & Wildwater Kingdom#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Eagle Mountain",
 "park": "Genting SkyWorlds",
 "refs": [
@@ -707,6 +1983,94 @@
 }
 ],
 "status": null
+},
+{
+"name": "Eleven Ring Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Eleven Ring Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Family Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Family Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Hanging Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Hanging Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Mine Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Mine Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Motorcycle Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Motorcycle Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Super Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Super Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Train Spin Type Trochlear",
+"park": "Great Xingdong Tourist World",
+"refs": [
+{
+"ref": "Great Xingdong Tourist World#Train Spin Type Trochlear",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Bergbana",
+"park": "Gröna Lund",
+"refs": [
+{
+"ref": "Gröna Lund#Bergbana",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Kolejka grawitacyjna",
@@ -720,6 +2084,127 @@
 "status": null
 },
 {
+"name": "Mini Coaster",
+"park": "Hamanako Pal Pal",
+"refs": [
+{
+"ref": "Hamanako Pal Pal#Mini Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Danny the Dragon",
+"park": "Happy Hollow Park and Zoo",
+"refs": [
+{
+"ref": "node/1975235176",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Harvest Time",
+"park": "Happy Valley (Beijing)",
+"refs": [
+{
+"ref": "Happy Valley (Beijing)#Harvest Time",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Baby Coaster",
+"park": "Happy Valley (Shenzhen)",
+"refs": [
+{
+"ref": "Happy Valley (Shenzhen)#Baby Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Gold Mine Train",
+"park": "Happy Valley (Shenzhen)",
+"refs": [
+{
+"ref": "Happy Valley (Shenzhen)#Gold Mine Train",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Machu Picchu Maze City",
+"park": "Happy Valley (Shenzhen)",
+"refs": [
+{
+"ref": "Window of the World (Guangdong)#Machu Picchu Maze City",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Underground Exploration",
+"park": "Happy Valley (Shenzhen)",
+"refs": [
+{
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown Launch Coaster",
+"park": "Happy Valley (Shenzhen)",
+"refs": [
+{
+"ref": "Happy Valley (Shenzhen)#Unknown Launch Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Wild Elfin",
+"park": "Happy Valley (Shenzhen)",
+"refs": [
+{
+"ref": "Happy Valley (Shenzhen)#Wild Elfin",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Battle of Jungle King",
+"park": "Hefei Sunac Land",
+"refs": [
+{
+"ref": "Hefei Sunac Land#Battle of Jungle King",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Camelback Jetcoaster",
+"park": "Himeji Central Park",
+"refs": [
+{
+"ref": "Himeji Central Park#Camelback Jetcoaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Cycle Monorail",
 "park": "Hirakata Park",
 "refs": [
@@ -731,11 +2216,55 @@
 "status": null
 },
 {
+"name": "Ackerflitzer",
+"park": "Hofis Erlebnispark",
+"refs": [
+{
+"ref": "Hofis Erlebnispark#Ackerflitzer",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Tucker-Gucker",
+"park": "Hofis Erlebnispark",
+"refs": [
+{
+"ref": "Hofis Erlebnispark#Tucker-Gucker",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Grizzly Gulch",
 "park": "Hong Kong Disneyland",
 "refs": [
 {
 "ref": "node/1842182078",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Sky Rail Coaster ~Gale~",
+"park": "Huis Ten Bosch",
+"refs": [
+{
+"ref": "Huis Ten Bosch#Sky Rail Coaster ~Gale~",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "The High in the Sky Seuss Trolley Train Ride!",
+"park": "Islands of Adventure",
+"refs": [
+{
+"ref": "node/9533788240",
 "source": "osm"
 }
 ],
@@ -775,6 +2304,17 @@
 "status": null
 },
 {
+"name": "Tornado",
+"park": "Jenkinson's Boardwalk",
+"refs": [
+{
+"ref": "Jenkinson's Boardwalk#Tornado",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "巅峰1号",
 "park": "Jin Jiang Action Park",
 "refs": [
@@ -795,6 +2335,76 @@
 }
 ],
 "status": null
+},
+{
+"name": "Flitzer",
+"park": "Jolly Roger at the Pier",
+"refs": [
+{
+"ref": "Jolly Roger at the Pier#Flitzer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jet 400",
+"park": "Jolly Roger at the Pier",
+"refs": [
+{
+"ref": "Jolly Roger at the Pier#Jet 400",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zyklon",
+"park": "Jolly Roger at the Pier",
+"refs": [
+{
+"ref": "Jolly Roger at the Pier#Zyklon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Julianatoren",
+"refs": [
+{
+"ref": "Julianatoren#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "|Texas Twister",
+"park": "Julianatoren",
+"refs": [
+{
+"ref": "Julianatoren#|Texas Twister",
+"source": "coasterpedia"
+},
+{
+"ref": "node/13928257387",
+"source": "osm"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Vlinder",
+"park": "Julianatoren",
+"refs": [
+{
+"ref": "Julianatoren#Vlinder",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Inertia Flight Vehicle",
@@ -962,6 +2572,17 @@
 "status": null
 },
 {
+"name": "Mini Coaster",
+"park": "Kijima Kogen",
+"refs": [
+{
+"ref": "Kijima Kogen#Mini Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "The Bat",
 "park": "Kings Island",
 "refs": [
@@ -982,6 +2603,83 @@
 }
 ],
 "status": null
+},
+{
+"name": "Crazy Caterpillar",
+"park": "Knightly's Fun Park",
+"refs": [
+{
+"ref": "Fun Land (UK)#Crazy Caterpillar",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Knightly's Fun Park",
+"refs": [
+{
+"ref": "Fun Land (UK)#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Figure of Eight",
+"park": "Kursaal Amusement Park",
+"refs": [
+{
+"ref": "Kursaal Amusement Park#Figure of Eight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roll in the Dark",
+"park": "Lake Compounce",
+"refs": [
+{
+"ref": "Lake Compounce#Roll in the Dark",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wildcat",
+"park": "Lakeside Park (Salem)",
+"refs": [
+{
+"ref": "Lakeside Park (USA-Virginia)#Wildcat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "LeSourdsville Lake Amusement Park",
+"refs": [
+{
+"ref": "LeSourdsville Lake Amusement Park#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "unknown",
+"park": "LeSourdsville Lake Amusement Park",
+"refs": [
+{
+"ref": "LeSourdsville Lake Amusement Park#unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "The Dragon",
@@ -1017,6 +2715,17 @@
 "status": null
 },
 {
+"name": "Rollercoaster",
+"park": "Legoland Shanghai",
+"refs": [
+{
+"ref": "node/13907162330",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Autumn's Riding Adventure",
 "park": "Legoland Windsor",
 "refs": [
@@ -1028,15 +2737,70 @@
 "status": null
 },
 {
-"name": "Gold River",
-"park": "Leolandia",
+"name": "Jungle Coaster",
+"park": "Legoland Windsor",
 "refs": [
 {
-"ref": "node/11263964311",
-"source": "osm"
+"ref": "Legoland Windsor#Jungle Coaster",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "Closed"
+},
+{
+"name": "Miner Mike",
+"park": "Leisure Island Fun Park",
+"refs": [
+{
+"ref": "Leisure Island Fun Park#Miner Mike",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragon Wagon",
+"park": "Libertyland",
+"refs": [
+{
+"ref": "Libertyland#Dragon Wagon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Libertyland",
+"refs": [
+{
+"ref": "Libertyland#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Twister",
+"park": "Lightwater Valley",
+"refs": [
+{
+"ref": "Lightwater Valley#Twister",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Lincoln Park",
+"refs": [
+{
+"ref": "Lincoln Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Pilotti",
@@ -1048,6 +2812,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Super 8",
+"park": "Liseberg",
+"refs": [
+{
+"ref": "Liseberg#Super 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Toboggan Rollercoaster",
@@ -1083,6 +2858,28 @@
 "status": null
 },
 {
+"name": "Cobra",
+"park": "Lunapark Fréjus",
+"refs": [
+{
+"ref": "Lunapark Fréjus#Cobra",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Çuf Çuf",
+"park": "MOİ Park",
+"refs": [
+{
+"ref": "MOİ Park#Çuf Çuf",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Le Shark Coaster",
 "park": "Magic Park Land",
 "refs": [
@@ -1092,6 +2889,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Rollercoaster Wikingów",
+"park": "Majaland Kownaty",
+"refs": [
+{
+"ref": "Majaland Kownaty#Rollercoaster Wikingów",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "2중회전관성렬차",
@@ -1105,15 +2913,180 @@
 "status": null
 },
 {
+"name": "Intertia Mouse",
+"park": "Mangyongdae Funfair",
+"refs": [
+{
+"ref": "Mangyongdae Funfair#Intertia Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Typhoon",
+"park": "Marah Land",
+"refs": [
+{
+"ref": "Marah Land (Oman)#Typhoon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Masters of the Universe: Intense Thrill Coaster",
+"park": "Mattel City",
+"refs": [
+{
+"ref": "Mattel City#Masters of the Universe: Intense Thrill Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Monster High: Thrill Rollercoaster",
+"park": "Mattel City",
+"refs": [
+{
+"ref": "Mattel City#Monster High: Thrill Rollercoaster",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Fiesta Express",
+"park": "Me World",
+"refs": [
+{
+"ref": "Me World#Fiesta Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Brucomela",
+"park": "Mirabilandia (Olinda)",
+"refs": [
+{
+"ref": "Mirabilandia (Brazil)#Brucomela",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragão",
+"park": "Mirabilandia (Olinda)",
+"refs": [
+{
+"ref": "Mirabilandia (Brazil)#Dragão",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Montanha Russa",
 "park": "Mirabilandia (Olinda)",
 "refs": [
 {
-"ref": "way/541739589",
-"source": "osm"
+"ref": "Mirabilandia (Brazil)#Montanha Russa",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "Closed"
+},
+{
+"name": "Child Coaster",
+"park": "Misaki Park",
+"refs": [
+{
+"ref": "Misaki Park#Child Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jet Coaster",
+"park": "Misaki Park",
+"refs": [
+{
+"ref": "Misaki Park#Jet Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mad Mouse",
+"park": "Misaki Park",
+"refs": [
+{
+"ref": "Misaki Park#Mad Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flyer",
+"park": "Morey's Piers",
+"refs": [
+{
+"ref": "Dinosaur Beach#Flyer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Golden Nugget",
+"park": "Morey's Piers",
+"refs": [
+{
+"ref": "Dinosaur Beach#Golden Nugget",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Morey's Piers",
+"refs": [
+{
+"ref": "Morey's Piers#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Morey's Piers",
+"refs": [
+{
+"ref": "Morey's Piers#Wild Mouse#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zyclone",
+"park": "Morey's Piers",
+"refs": [
+{
+"ref": "Morey's Piers#Zyclone",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Ghostbusters: Battle For New York",
@@ -1149,6 +3122,336 @@
 "status": null
 },
 {
+"name": "Dragon",
+"park": "Mundo Petapa",
+"refs": [
+{
+"ref": "Mundo Petapa#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Fun in the Sun",
+"park": "Myrtle Beach Pavilion",
+"refs": [
+{
+"ref": "The Funplex Myrtle Beach#Fun in the Sun",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Convoy Race",
+"park": "Nara Dreamland",
+"refs": [
+{
+"ref": "Nara Dreamland#Convoy Race",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Fantasy Coaster",
+"park": "Nara Dreamland",
+"refs": [
+{
+"ref": "Nara Dreamland#Fantasy Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jungle Mouse",
+"park": "Nara Dreamland",
+"refs": [
+{
+"ref": "Nara Dreamland#Jungle Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mad Mouse",
+"park": "Oaks Amusement Park",
+"refs": [
+{
+"ref": "Oaks Amusement Park#Mad Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "American Coaster",
+"park": "Ocean Beach Fun Fair",
+"refs": [
+{
+"ref": "Ocean Beach Fun Fair#American Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Big Dipper",
+"park": "Ocean Beach Fun Fair",
+"refs": [
+{
+"ref": "Ocean Beach Fun Fair#Big Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Cyclone",
+"park": "Ocean Beach Fun Fair",
+"refs": [
+{
+"ref": "Ocean Beach Fun Fair#Cyclone",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mad Mouse",
+"park": "Ocean Beach Fun Fair",
+"refs": [
+{
+"ref": "Ocean Beach Fun Fair#Mad Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Nessi",
+"park": "Ocean Beach Fun Fair",
+"refs": [
+{
+"ref": "Ocean Beach Fun Fair#Nessi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Galaxy",
+"park": "Ocean Beach Pleasure Park",
+"refs": [
+{
+"ref": "Ocean Beach Pleasure Park#Galaxy",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"park": "Ocean View Amusement Park",
+"refs": [
+{
+"ref": "Ocean View Amusement Park (Virginia)#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Leap The Dips",
+"park": "Ocean View Amusement Park",
+"refs": [
+{
+"ref": "Ocean View Amusement Park (Virginia)#Leap The Dips",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Montagnes Russes",
+"park": "Old Indiana Fun-n-Water Park",
+"refs": [
+{
+"ref": "Old Indiana Fun-n-Water Park#Montagnes Russes",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure Eight Toboggan",
+"park": "Olentangy Park",
+"refs": [
+{
+"ref": "Olentangy Park#Figure Eight Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Over-the-Top / The Racer",
+"park": "Olentangy Park",
+"refs": [
+{
+"ref": "Olentangy Park#Over-the-Top / The Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Red Devil",
+"park": "Olentangy Park",
+"refs": [
+{
+"ref": "Olentangy Park#Red Devil",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Scenic Coaster",
+"park": "Olentangy Park",
+"refs": [
+{
+"ref": "Olentangy Park#Scenic Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Whirlwind",
+"park": "Olentangy Park",
+"refs": [
+{
+"ref": "Olentangy Park#Whirlwind",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Parent-Child Roller Coaster",
+"park": "Oriental Heritage (Ningbo)",
+"refs": [
+{
+"ref": "Fanta Park Glorious Orient (Ningbo)#Parent-Child Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Ingersol Toboggan Railroad",
+"park": "Pacific Ocean Park",
+"refs": [
+{
+"ref": "Pacific Ocean Park#Ingersol Toboggan Railroad",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Comet",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Comet",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jet Star",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Jet Star",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Lake Placid Bobsled",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Lake Placid Bobsled",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Toboggan Racer",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Toboggan Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Virginia Reel",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Virginia Reel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Palisades Amusement Park",
+"refs": [
+{
+"ref": "Palisades Amusement Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Green Streak",
+"park": "Paragon Park",
+"refs": [
+{
+"ref": "Paragon Park#Green Streak",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Discobélix (36)",
 "park": "Parc Astérix",
 "refs": [
@@ -1160,6 +3463,28 @@
 "status": null
 },
 {
+"name": "Magic-Pomme",
+"park": "Parc de la Vallée",
+"refs": [
+{
+"ref": "Parc de la Vallée#Magic-Pomme",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Pomme",
+"park": "Parc de la Vallée",
+"refs": [
+{
+"ref": "Parc de la Vallée#Pomme",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Conchas locas",
 "park": "Parque Diversiones",
 "refs": [
@@ -1169,6 +3494,28 @@
 }
 ],
 "status": null
+},
+{
+"name": "Gusano Loco",
+"park": "Parque Rodó",
+"refs": [
+{
+"ref": "Parque Rodó#Gusano Loco",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "La Casa Del Terror",
+"park": "Parque Rodó",
+"refs": [
+{
+"ref": "Parque Rodó#La Casa Del Terror",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Batman Gotham City Scape",
@@ -1204,6 +3551,17 @@
 "status": null
 },
 {
+"name": "Katapult",
+"park": "Parque de Atracciones de Madrid",
+"refs": [
+{
+"ref": "Parque de Atracciones de Madrid#Katapult",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Montaña Acuática",
 "park": "Parque del Café",
 "refs": [
@@ -1226,6 +3584,94 @@
 "status": null
 },
 {
+"name": "Shark Coaster",
+"park": "Pavilion Fun Park",
+"refs": [
+{
+"ref": "Pavilion Fun Park#Shark Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Ride Name Here",
+"park": "Pavilion Park",
+"refs": [
+{
+"ref": "Myrtle Waves Water Park#Ride Name Here",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Ride Name Here",
+"park": "Pavilion Park",
+"refs": [
+{
+"ref": "Myrtle Waves Water Park#Ride Name Here#",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Ride Name Here",
+"park": "Pavilion Park",
+"refs": [
+{
+"ref": "Myrtle Waves Water Park#Ride Name Here##",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Ride Name Here",
+"park": "Pavilion Park",
+"refs": [
+{
+"ref": "Myrtle Waves Water Park#Ride Name Here###",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Ride Name Here",
+"park": "Pavilion Park",
+"refs": [
+{
+"ref": "Myrtle Waves Water Park#Ride Name Here####",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Ride Name Here",
+"park": "Pavilion Park",
+"refs": [
+{
+"ref": "Myrtle Waves Water Park#Ride Name Here#####",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Inch Worm",
+"park": "Petticoat Junction",
+"refs": [
+{
+"ref": "Petticoat Junction#Inch Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Würmling Express",
 "park": "Phantasialand",
 "refs": [
@@ -1235,6 +3681,116 @@
 }
 ],
 "status": null
+},
+{
+"name": "Alpen Blitz",
+"park": "Playcenter São Paulo",
+"refs": [
+{
+"ref": "Playcenter São Paulo#Alpen Blitz",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dragon",
+"park": "Playcenter São Paulo",
+"refs": [
+{
+"ref": "Playcenter São Paulo#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Happy Mountain",
+"park": "Playcenter São Paulo",
+"refs": [
+{
+"ref": "Playcenter São Paulo#Happy Mountain",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Windstorm",
+"park": "Playcenter São Paulo",
+"refs": [
+{
+"ref": "Playcenter São Paulo#Windstorm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Playland",
+"refs": [
+{
+"ref": "Playland (Canada)#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Hurricane",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "Playland Park (USA-New York-Rye)#Hurricane",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Monster Mouse",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "Playland Park (USA-New York-Rye)#Monster Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "Playland Park (USA-New York-Rye)#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zyklon",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "Playland Park (USA-New York-Rye)#Zyklon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Bob-Luge",
+"park": "Plopsa Coo",
+"refs": [
+{
+"ref": "Plopsaland Ardennes#Bob-Luge",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Halvar",
@@ -1268,6 +3824,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Wildcat",
+"park": "Pontchartrain Beach",
+"refs": [
+{
+"ref": "Pontchartrain Beach#Wildcat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Blitzschießen",
@@ -1336,15 +3903,246 @@
 "status": null
 },
 {
-"name": "Rocky Top Mountain Coaser",
-"park": "Rocky Top Mountain Coaster",
+"name": "Crazy Caterpillar",
+"park": "Primrose Valley Holiday Park",
 "refs": [
 {
-"ref": "node/6447104874",
-"source": "osm"
+"ref": "Primrose Valley Holiday Park#Crazy Caterpillar",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "Closed"
+},
+{
+"name": "Crazy Caterpillar",
+"park": "Primrose Valley Holiday Park",
+"refs": [
+{
+"ref": "Primrose Valley Holiday Park#Crazy Caterpillar#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild West Mine Train",
+"park": "Primrose Valley Holiday Park",
+"refs": [
+{
+"ref": "Primrose Valley Holiday Park#Wild West Mine Train",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Children Coaster",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#Children Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Crazy Snow Board",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#Crazy Snow Board",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Galaxy Coaster",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#Galaxy Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Mine Coaster",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#Mine Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Motor Coaster",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#Motor Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Spinning Coaster",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "White Horse Coaster",
+"park": "Quancheng Euro Park",
+"refs": [
+{
+"ref": "Quancheng Euro Park#White Horse Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Dragon Wagon",
+"park": "Race City PCB",
+"refs": [
+{
+"ref": "Cobra Adventure Park#Dragon Wagon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little D",
+"park": "Race World",
+"refs": [
+{
+"ref": "Race World#Little D",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Riverview Park (Des Moines)",
+"refs": [
+{
+"ref": "Riverview Park (USA-Iowa)#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Sky Coaster",
+"park": "Riverview Park (Des Moines)",
+"refs": [
+{
+"ref": "Riverview Park (USA-Iowa)#Sky Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Bug Run",
+"park": "Robin Hoods Wheelgate Park",
+"refs": [
+{
+"ref": "Robin Hoods Wheelgate Park#Bug Run",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jack Rabbit",
+"park": "Rockaways' Playland",
+"refs": [
+{
+"ref": "Rockaways' Playland#Jack Rabbit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Scenic Railway",
+"park": "Rockaways' Playland",
+"refs": [
+{
+"ref": "Rockaways' Playland#Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Rockaways' Playland",
+"refs": [
+{
+"ref": "Rockaways' Playland#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"park": "Rocky Glen",
+"refs": [
+{
+"ref": "Rocky Glen#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jack Rabbit",
+"park": "Rocky Springs Park",
+"refs": [
+{
+"ref": "Rocky Springs Park#Jack Rabbit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Rocky Springs Park",
+"refs": [
+{
+"ref": "Rocky Springs Park#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wildcat",
+"park": "Rocky Springs Park",
+"refs": [
+{
+"ref": "Rocky Springs Park#Wildcat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Go Go Sneaker",
@@ -1358,6 +4156,17 @@
 "status": null
 },
 {
+"name": "Mini Canyon",
+"park": "Safari Park",
+"refs": [
+{
+"ref": "Safari Park#Mini Canyon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Marienkäfer Achterbahn",
 "park": "Safariland Stukenbrock",
 "refs": [
@@ -1369,15 +4178,257 @@
 "status": null
 },
 {
-"name": "Motor Coaster",
-"park": "Six Flags Darien Lake",
+"name": "Reverser",
+"park": "Saltair",
 "refs": [
 {
-"ref": "way/594019854",
-"source": "osm"
+"ref": "Saltair (opened 1893)#Reverser",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "Closed"
+},
+{
+"name": "L.A. Thompson Scenic Railway",
+"park": "Santa Cruz Beach Boardwalk",
+"refs": [
+{
+"ref": "Santa Cruz Beach Boardwalk#L.A. Thompson Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Allan Herschell Company",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Allan Herschell Company",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Chance Rides",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Chance Rides",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Pinfari",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Pinfari",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "SDC",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#SDC",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Top Fun",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Top Fun",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wisdom Rides",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Wisdom Rides",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zamperla",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Zamperla",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zamperla",
+"park": "Santa's Village Amusement and Water Park",
+"refs": [
+{
+"ref": "Santa's Village Amusement & Water Park#Zamperla#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Giant Flyer",
+"park": "Savin Rock",
+"refs": [
+{
+"ref": "Savin Rock#Giant Flyer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Racer",
+"park": "Savin Rock",
+"refs": [
+{
+"ref": "Savin Rock#Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Boller Coaster",
+"park": "Savin Rock",
+"refs": [
+{
+"ref": "Savin Rock#Roller Boller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Virginia Reel",
+"park": "Savin Rock",
+"refs": [
+{
+"ref": "Savin Rock#Virginia Reel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Virginia Reel",
+"park": "Savin Rock",
+"refs": [
+{
+"ref": "Savin Rock#Virginia Reel#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Poly Bob",
+"park": "Schwaben Park",
+"refs": [
+{
+"ref": "Schwaben Park#Poly Bob",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Big Dipper",
+"park": "Seaburn Fun Park",
+"refs": [
+{
+"ref": "Seaburn Fun Park#Big Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Seaburn Fun Park",
+"refs": [
+{
+"ref": "Seaburn Fun Park#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wacky Worm",
+"park": "Seaburn Fun Park",
+"refs": [
+{
+"ref": "Seaburn Fun Park#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Katapulta",
+"park": "Selva Mágica",
+"refs": [
+{
+"ref": "Selva Mágica#Katapulta",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Tikitoc Train",
+"park": "Seoul Land",
+"refs": [
+{
+"ref": "Seoul Land#Tikitoc Train",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Family Coaster",
+"park": "Shanghai Haichang Ocean Park",
+"refs": [
+{
+"ref": "Shanghai Haichang Ocean Park#Family Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Mayan Mindbender",
+"park": "Six Flags AstroWorld",
+"refs": [
+{
+"ref": "Six Flags AstroWorld#Mayan Mindbender",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Motor Coaster",
@@ -1391,15 +4442,59 @@
 "status": null
 },
 {
-"name": "Bizzaro",
-"park": "Six Flags Great Adventure",
+"name": "Rolling Thunder",
+"park": "Six Flags Darien Lake",
 "refs": [
 {
-"ref": "node/4715649736",
+"ref": "node/13990573352",
 "source": "osm"
 }
 ],
 "status": null
+},
+{
+"name": "Joker's Revenge",
+"park": "Six Flags Fiesta Texas",
+"refs": [
+{
+"ref": "Six Flags Fiesta Texas#Joker's Revenge",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Sarajevo Bobsled",
+"park": "Six Flags Great Adventure",
+"refs": [
+{
+"ref": "Six Flags Great Adventure#Sarajevo Bobsled",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Iron Wolf",
+"park": "Six Flags Great America",
+"refs": [
+{
+"ref": "Six Flags Great America#Iron Wolf",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Rolling Thunder",
+"park": "Six Flags Great America",
+"refs": [
+{
+"ref": "Six Flags Great America#Rolling Thunder",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Whistlestop Park",
@@ -1446,6 +4541,28 @@
 "status": null
 },
 {
+"name": "Flashback",
+"park": "Six Flags Over Texas",
+"refs": [
+{
+"ref": "Six Flags Over Texas#Flashback",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Forest Ride",
+"park": "Six Gun Territory",
+"refs": [
+{
+"ref": "Six Gun Territory (USA-Pennsylvania)#Forest Ride",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Treno",
 "park": "SnowWorld Landgraaf",
 "refs": [
@@ -1457,26 +4574,188 @@
 "status": null
 },
 {
-"name": "Achtbaan",
-"park": "Speelpark Oud Valkeveen",
+"name": "Rally 88 (88)",
+"park": "Sommerland Sjælland",
 "refs": [
 {
-"ref": "way/633999507",
+"ref": "way/1547051141",
 "source": "osm"
 }
 ],
 "status": null
 },
 {
+"name": "Grand Canyon",
+"park": "South Sabahiya Park",
+"refs": [
+{
+"ref": "South Sabahiya Park#Grand Canyon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Vekoma Tsunami",
+"park": "South Sabahiya Park",
+"refs": [
+{
+"ref": "South Sabahiya Park#Vekoma Tsunami",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Corkscrew",
+"park": "Spanish City Amusement Park",
+"refs": [
+{
+"ref": "Spanish City Amusement Park#Corkscrew",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Virginia Reel",
+"park": "Spanish City Amusement Park",
+"refs": [
+{
+"ref": "Spanish City Amusement Park#Virginia Reel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Achtbaan",
+"park": "Speelpark Oud Valkeveen",
+"refs": [
+{
+"ref": "Speelpark Oud Valkeveen#Achtbaan",
+"source": "coasterpedia"
+},
+{
+"ref": "way/633999507",
+"source": "osm"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Achtbaan",
+"park": "Speelpark Oud Valkeveen",
+"refs": [
+{
+"ref": "Speelpark Oud Valkeveen#Achtbaan#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Vliegende Valk",
 "park": "Speelpark Oud Valkeveen",
 "refs": [
+{
+"ref": "Speelpark Oud Valkeveen#Vliegende Valk",
+"source": "coasterpedia"
+},
 {
 "ref": "way/633999515",
 "source": "osm"
 }
 ],
-"status": null
+"status": "Operating"
+},
+{
+"name": "Egyptian Spinning Coaster",
+"park": "Star City",
+"refs": [
+{
+"ref": "Star City#Egyptian Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Wacky Worm",
+"park": "Star City",
+"refs": [
+{
+"ref": "Star City#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Big Top Sideshow",
+"park": "Steel Pier",
+"refs": [
+{
+"ref": "Steel Pier#Big Top Sideshow",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Go-Gator",
+"park": "Steel Pier",
+"refs": [
+{
+"ref": "Steel Pier#Go-Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"park": "Steel Pier",
+"refs": [
+{
+"ref": "Steeplechase Pier#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"park": "Steeplechase Park",
+"refs": [
+{
+"ref": "Steeplechase Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flying Coaster",
+"park": "Steeplechase Park",
+"refs": [
+{
+"ref": "Steeplechase Park#Flying Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jumbo Jet",
+"park": "Steeplechase Park",
+"refs": [
+{
+"ref": "Steeplechase Park#Jumbo Jet",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Kiddie Roller Coaster",
@@ -1490,6 +4769,39 @@
 "status": null
 },
 {
+"name": "Limit",
+"park": "Steeplechase Park",
+"refs": [
+{
+"ref": "Steeplechase Park#Limit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Ocean Roller Coaster",
+"park": "Steeplechase Park",
+"refs": [
+{
+"ref": "Steeplechase Park#Ocean Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zip",
+"park": "Steeplechase Park",
+"refs": [
+{
+"ref": "Steeplechase Park#Zip",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Bubbles the Roller Coaster",
 "park": "Storybook Land",
 "refs": [
@@ -1501,6 +4813,50 @@
 "status": null
 },
 {
+"name": "Kiddie Coaster",
+"park": "Summit Beach Park",
+"refs": [
+{
+"ref": "Summit Beach Park#Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Sun World Hon Thom Nature Park",
+"refs": [
+{
+"ref": "Sun World Hon Thom Nature Park#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Triple Loop Coaster",
+"park": "Sunway Lagoon",
+"refs": [
+{
+"ref": "Sunway Lagoon#Triple Loop Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"park": "Sylvan Beach Amusement Park",
+"refs": [
+{
+"ref": "Sylvan Beach Amusement Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Roller Coaster",
 "park": "Taesongsan Funfair",
 "refs": [
@@ -1510,6 +4866,39 @@
 }
 ],
 "status": null
+},
+{
+"name": "Crazy Loop",
+"park": "Tama Tech Motopia",
+"refs": [
+{
+"ref": "Tama Tech Motopia#Crazy Loop",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Blu Miner",
+"park": "Tetysblu Theme Park",
+"refs": [
+{
+"ref": "Tetysblu Theme Park#Blu Miner",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Coaster Blu",
+"park": "Tetysblu Theme Park",
+"refs": [
+{
+"ref": "Tetysblu Theme Park#Coaster Blu",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Cyclops",
@@ -1549,7 +4938,7 @@
 "park": "Timber Falls Adventure Park",
 "refs": [
 {
-"ref": "way/1038828632",
+"ref": "way/1545742855",
 "source": "osm"
 }
 ],
@@ -1560,51 +4949,7 @@
 "park": "Timber Falls Adventure Park",
 "refs": [
 {
-"ref": "way/1038828634",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Hades 360",
-"park": "Timber Falls Adventure Park",
-"refs": [
-{
-"ref": "way/1038828637",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Hades 360",
-"park": "Timber Falls Adventure Park",
-"refs": [
-{
-"ref": "way/1074576436",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Hades 360",
-"park": "Timber Falls Adventure Park",
-"refs": [
-{
-"ref": "way/1074576437",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Hades 360",
-"park": "Timber Falls Adventure Park",
-"refs": [
-{
-"ref": "way/1074576438",
+"ref": "way/1545742856",
 "source": "osm"
 }
 ],
@@ -1655,6 +5000,50 @@
 "status": null
 },
 {
+"name": "Jet Coaster",
+"park": "Tokyo Dome City",
+"refs": [
+{
+"ref": "Tokyo Dome City#Jet Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Incredible Express",
+"park": "Tom Foolerys Adventure Park (Wisconsin Dells)",
+"refs": [
+{
+"ref": "Tom Foolerys Adventure Park (Wisconsin Dells, Wisconsin)#Incredible Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Toverland",
+"refs": [
+{
+"ref": "Attractiepark Toverland#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Crazy Coaster",
+"park": "Trampoline Trier",
+"refs": [
+{
+"ref": "Trampoline Trier#Crazy Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Wildwasserbahn",
 "park": "Traumland auf der Bärenhöhle",
 "refs": [
@@ -1664,6 +5053,61 @@
 }
 ],
 "status": null
+},
+{
+"name": "Sooper Jet",
+"park": "Trimper's Rides",
+"refs": [
+{
+"ref": "Trimper's Rides#Sooper Jet",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Spinning Coaster",
+"park": "Trimper's Rides",
+"refs": [
+{
+"ref": "Trimper's Rides#Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Toboggan",
+"park": "Trimper's Rides",
+"refs": [
+{
+"ref": "Trimper's Rides#Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wacky Worm",
+"park": "Trimper's Rides",
+"refs": [
+{
+"ref": "Trimper's Rides#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Trimper's Rides",
+"refs": [
+{
+"ref": "Trimper's Rides#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Wave Rider",
@@ -1710,6 +5154,28 @@
 "status": null
 },
 {
+"name": "Dragon",
+"park": "Uncle Bernie's Amusement Park",
+"refs": [
+{
+"ref": "Uncle Bernie's#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wacky Worm",
+"park": "Uncle Bernie's Amusement Park",
+"refs": [
+{
+"ref": "Uncle Bernie's#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Mario Kart: Bowser’s Challenge",
 "park": "Universal Epic Universe",
 "refs": [
@@ -1719,6 +5185,39 @@
 }
 ],
 "status": null
+},
+{
+"name": "Lost Valley",
+"park": "VinWonders (Hội An)",
+"refs": [
+{
+"ref": "VinWonders (Hội An)#Lost Valley",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Speed Coaster",
+"park": "VinWonders (Hội An)",
+"refs": [
+{
+"ref": "VinWonders (Hội An)#Speed Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Spinning Coaster",
+"park": "VinWonders (Hội An)",
+"refs": [
+{
+"ref": "VinWonders (Hội An)#Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Alpine coaster",
@@ -1736,7 +5235,22 @@
 "park": "VinWonders (Nha Trang)",
 "refs": [
 {
+"ref": "VinWonders (Nha Trang)#Mine Adventure",
+"source": "coasterpedia"
+},
+{
 "ref": "node/7040432651",
+"source": "osm"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Chiến binh đại bàng",
+"park": "VinWonders (Phú Quốc)",
+"refs": [
+{
+"ref": "way/1528964334",
 "source": "osm"
 }
 ],
@@ -1765,26 +5279,26 @@
 "status": null
 },
 {
-"name": "Crazy Cat",
-"park": "Wade Shows",
+"name": "Tropical Coaster",
+"park": "Wakayama Adventure World",
 "refs": [
 {
-"ref": "Crazy Cat Coaster",
+"ref": "Wakayama Adventure World#Tropical Coaster",
 "source": "coasterpedia"
 }
 ],
-"status": "unknown"
+"status": "Operating"
 },
 {
-"name": "Super Cyclone",
-"park": "Wade Shows",
+"name": "Figure Eight/Dip the Dips/Coney Island Scenic Coaster",
+"park": "Waldameer",
 "refs": [
 {
-"ref": "Super Cyclone (Wade Shows, Inc.)",
+"ref": "Waldameer & Water World#Figure Eight/Dip the Dips/Coney Island Scenic Coaster",
 "source": "coasterpedia"
 }
 ],
-"status": "operating"
+"status": "Closed"
 },
 {
 "name": "Ravine Flyer 2",
@@ -1796,6 +5310,61 @@
 }
 ],
 "status": null
+},
+{
+"name": "Scenic Railway",
+"park": "Waldameer",
+"refs": [
+{
+"ref": "Waldameer & Water World#Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Jumper",
+"park": "West Point Park",
+"refs": [
+{
+"ref": "West Point Park#Jumper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Little Dipper",
+"park": "Western Playland",
+"refs": [
+{
+"ref": "Western Playland (USA-Texas)#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Cyclone Bowls",
+"park": "White City",
+"refs": [
+{
+"ref": "White City (Illinois)#Cyclone Bowls",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Devil's Gorge",
+"park": "White City",
+"refs": [
+{
+"ref": "White City (Illinois)#Devil's Gorge",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Pinfari Roller Coaster",
@@ -1820,17 +5389,6 @@
 "status": null
 },
 {
-"name": "Safari Jeeps",
-"park": "Wild Adventures",
-"refs": [
-{
-"ref": "node/5647998462",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Safari Train",
 "park": "Wild Adventures",
 "refs": [
@@ -1840,6 +5398,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Jet",
+"park": "Winnoland",
+"refs": [
+{
+"ref": "Winnoland#Jet",
+"source": "coasterpedia"
+}
+],
+"status": "SBNO"
 },
 {
 "name": "Le Big Apple",
@@ -1853,6 +5422,17 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Wonderla Amusement Park Bangalore",
+"refs": [
+{
+"ref": "Wonderla Amusement Park Bangalore#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Caterpillar Coaster",
 "park": "Wonderla Amusement Park Kochi",
 "refs": [
@@ -1862,6 +5442,160 @@
 }
 ],
 "status": null
+},
+{
+"name": "Termite Coaster",
+"park": "Wonderla Amusement Park Kochi",
+"refs": [
+{
+"ref": "Wonderla Amusement Park Kochi#Termite Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "VR Coaster",
+"park": "Wonderla Amusement Park Kochi",
+"refs": [
+{
+"ref": "Wonderla Amusement Park Kochi#VR Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Wonder Splash",
+"park": "Wonderla Amusement Park Kochi",
+"refs": [
+{
+"ref": "Wonderla Amusement Park Kochi#Wonder Splash",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Altin Madeni Coaster",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Altin Madeni Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Devin Kileri",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Devin Kileri",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Girdap Sörfçüler",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Girdap Sörfçüler",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Köpekbalığı Girdabı",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Köpekbalığı Girdabı",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Misket Coaster",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Misket Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Mouse Coaster",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Mouse Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Power Mouse Coaster",
+"park": "Wonderland Eurasia",
+"refs": [
+{
+"ref": "Wonderland Eurasia#Power Mouse Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Demon",
+"park": "Wonderland Sydney",
+"refs": [
+{
+"ref": "Wonderland Sydney#Demon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Storm Rider",
+"park": "Xishuangbanna Sunac Land",
+"refs": [
+{
+"ref": "Xishuangbanna Sunac Land#Storm Rider",
+"source": "coasterpedia"
+}
+],
+"status": "Standing but not operating"
+},
+{
+"name": "Road Trip Rollercoaster",
+"park": "YesterLand Farm",
+"refs": [
+{
+"ref": "YesterLand Farm#Road Trip Rollercoaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Bobsled",
+"park": "Yokohama Dreamland",
+"refs": [
+{
+"ref": "Yokohama Dreamland#Bobsled",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Wandetto",
@@ -1876,6 +5610,398 @@
 }
 ],
 "new_parks": [
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Fruit Worm Pulley",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Fruit Worm Pulley",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Golden Dragon Roller Coaster",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Golden Dragon Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Jungle Mouse",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Jungle Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Jungle Squirrel",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Jungle Squirrel",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Powered Coaster",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Powered Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Spinning Coaster",
+"refs": [
+{
+"ref": "Nanhu Park (Shenyang)#Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 41.76762,
+"location": "Shenyang, Liaoning",
+"lon": 123.40637,
+"park": "Nanhu Park",
+"pin": "osm",
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Kiddy Shuttle",
+"refs": [
+{
+"ref": "Thrill Valley#Kiddy Shuttle",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Mad Classic",
+"refs": [
+{
+"ref": "Thrill Valley#Mad Classic",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Merry Dolphin",
+"refs": [
+{
+"ref": "Thrill Valley#Merry Dolphin",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "SL Coaster",
+"refs": [
+{
+"ref": "Thrill Valley#SL Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Servo Clipper",
+"refs": [
+{
+"ref": "Thrill Valley#Servo Clipper",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Japan",
+"lat": 35.30875,
+"location": "Gotemba, Shizuoka",
+"lon": 138.93491,
+"park": "Thrill Valley",
+"pin": "town",
+"region": "Japan"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Fruitworm Train",
+"refs": [
+{
+"ref": "Harbin Sunac Land#Fruitworm Train",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Happy Angel",
+"refs": [
+{
+"ref": "Harbin Sunac Land#Happy Angel",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Snow Mountain Racer",
+"refs": [
+{
+"ref": "Harbin Sunac Land#Snow Mountain Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Viper Adventure",
+"refs": [
+{
+"ref": "Harbin Sunac Land#Viper Adventure",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "China",
+"lat": 45.80292,
+"location": "Harbin, Heilongjiang",
+"lon": 126.50166,
+"park": "Harbin Sunac Land",
+"pin": null,
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Sunac Cultural Tourism City#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Sunac Cultural Tourism City#Unknown#",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Sunac Cultural Tourism City#Unknown##",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Sunac Cultural Tourism City#Unknown###",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "China",
+"lat": 30.52767,
+"location": "Haiyan, Jiaxing, Zhejiang",
+"lon": 120.94206,
+"park": "Sunac Cultural Tourism City",
+"pin": "town",
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Hanging Roller Coaster",
+"refs": [
+{
+"ref": "Colorful World#Hanging Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Motor Roller Coaster",
+"refs": [
+{
+"ref": "Colorful World#Motor Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Spinning Coaster",
+"refs": [
+{
+"ref": "Colorful World#Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Air Launch Coaster",
+"refs": [
+{
+"ref": "Air Launch Coaster (Colorful World)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+}
+],
+"country": "China",
+"lat": 28.24221,
+"location": "Kaifu, Changsha, Hunan",
+"lon": 113.04975,
+"park": "Colorful World",
+"pin": null,
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Dragon Wagon",
+"refs": [
+{
+"ref": "South Florida Fair#Dragon Wagon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Jungle Twist Coaster",
+"refs": [
+{
+"ref": "South Florida Fair#Jungle Twist Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Wacky Worm",
+"refs": [
+{
+"ref": "South Florida Fair#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Cobra Coaster",
+"refs": [
+{
+"ref": "South Florida Fair#Cobra Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Crazy Mouse",
+"refs": [
+{
+"ref": "South Florida Fair#Crazy Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Doppel Looping",
+"refs": [
+{
+"ref": "South Florida Fair#Doppel Looping",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "RC-48",
+"refs": [
+{
+"ref": "South Florida Fair#RC-48",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Swamp Gator",
+"refs": [
+{
+"ref": "South Florida Fair#Swamp Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 26.6845,
+"location": "Royal Palm Beach",
+"lon": -80.1913,
+"park": "South Florida Fair",
+"pin": "wikidata Q7567238",
+"region": "Florida, US"
+},
 {
 "closed_only": false,
 "coasters": [
@@ -1907,6 +6033,209 @@
 "park": "Adventureland",
 "pin": "osm",
 "region": "United Arab Emirates"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Butterfly",
+"refs": [
+{
+"ref": "Affen- und Vogelpark#Butterfly",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Butterfly II",
+"refs": [
+{
+"ref": "Affen- und Vogelpark#Butterfly II",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Germany",
+"lat": 50.9967,
+"location": "Reichshof Eckenhagen, Nordrhein-Westfalen",
+"lon": 7.69191,
+"park": "Affen- und Vogelpark",
+"pin": "wikidata Q382294",
+"region": "Germany"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Rail Blazer",
+"refs": [
+{
+"ref": "Bahria Adventure Land#Rail Blazer",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Worm Coaster",
+"refs": [
+{
+"ref": "Bahria Adventure Land#Worm Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Pakistan",
+"lat": 25.02037,
+"location": "Karachi, Sindh",
+"lon": 67.31168,
+"park": "Bahria Adventure Land",
+"pin": "osm",
+"region": "Pakistan"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Family Coaster",
+"refs": [
+{
+"ref": "Marah Land (Kuwait)#Family Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Nessi Coaster",
+"refs": [
+{
+"ref": "Marah Land (Kuwait)#Nessi Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Kuwait",
+"lat": 29.36064,
+"location": "Al Jahra, Al Jahra",
+"lon": 47.6503,
+"park": "Marah Land (Al Jahra)",
+"pin": "osm",
+"region": "Kuwait",
+"source_park": "Marah Land"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Plantation Coaster",
+"refs": [
+{
+"ref": "The Big Banana Fun Park#Plantation Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (The Big Banana Fun Park)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Australia",
+"lat": -30.27421,
+"location": "Coffs Harbour, New South Wales",
+"lon": 153.1315,
+"park": "The Big Banana Fun Park",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Wacky Worm",
+"refs": [
+{
+"ref": "Tsitsinatela#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Xpress",
+"refs": [
+{
+"ref": "Tsitsinatela#Xpress",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Georgia",
+"lat": 41.90573,
+"location": "Ozurgeti, Guria",
+"lon": 41.77679,
+"park": "Tsitsinatela",
+"pin": null,
+"region": "Georgia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Flame Dragon",
+"refs": [
+{
+"ref": "Visionland (Hunan)#Flame Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Visionland Coaster",
+"refs": [
+{
+"ref": "Visionland (Hunan)#Visionland Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Speedy Crossing",
+"refs": [
+{
+"ref": "Visionland (Hunan)#Speedy Crossing",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 29.02137,
+"location": "Dingcheng, Changde, Hunan",
+"lon": 111.67443,
+"park": "Visionland",
+"pin": "town",
+"region": "China"
 },
 {
 "closed_only": false,
@@ -2032,6 +6361,50 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Dragon Coaster",
+"refs": [
+{
+"ref": "Blair Drummond Safari Park#Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "UK",
+"lat": 56.1643,
+"location": "Stirling, Scotland",
+"lon": -4.04024,
+"park": "Blair Drummond Safari Park",
+"pin": "osm",
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Panda Express",
+"refs": [
+{
+"ref": "Chimelong Safari Park#Panda Express",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "China",
+"lat": 23.0056,
+"location": "Panyu, Guangdong",
+"lon": 113.3093,
+"park": "Chimelong Safari Park",
+"pin": "wikidata Q10566319",
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Cool Runnings",
 "refs": [
 {
@@ -2071,6 +6444,28 @@
 "park": "Crystal Mountain",
 "pin": null,
 "region": "Michigan, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Family Roller Coaster",
+"refs": [
+{
+"ref": "Fenghuang Paradise#Family Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "China",
+"lat": 30.18618,
+"location": "Xiaoshan, Hangzhou, Zhejiang",
+"lon": 120.25975,
+"park": "Fenghuang Paradise",
+"pin": "town",
+"region": "China"
 },
 {
 "closed_only": false,
@@ -2164,6 +6559,160 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Futeyoule",
+"refs": [
+{
+"ref": "Happy Land (Basra)#Futeyoule",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Kiddie Coaster",
+"refs": [
+{
+"ref": "Happy Land (Basra)#Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Iraq",
+"lat": 30.52317,
+"location": "Basra, Basra",
+"lon": 47.84032,
+"park": "Happy Land (Basra)",
+"pin": null,
+"region": "Iraq",
+"source_park": "Happy Land"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Tropical Track",
+"refs": [
+{
+"ref": "Happyland (Switzerland)#Tropical Track",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Grand 8",
+"refs": [
+{
+"ref": "Happyland (Switzerland)#Grand 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Switzerland",
+"lat": 46.2617,
+"location": "Granges, Valais",
+"lon": 7.45673,
+"park": "Happyland (Granges)",
+"pin": "wikidata Q3127209",
+"region": "Switzerland",
+"source_park": "Happyland"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Blue Too",
+"refs": [
+{
+"ref": "Haunted Hoochie#Blue Too",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "USA",
+"lat": 39.99029,
+"location": "Pataskala",
+"lon": -82.74706,
+"park": "Haunted Hayride",
+"pin": null,
+"region": "Ohio, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Bobsled",
+"refs": [
+{
+"ref": "Jamberoo Action Park#Bobsled",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Australia",
+"lat": -34.6231,
+"location": "Jamberoo, New South Wales",
+"lon": 150.7611,
+"park": "Jamberoo Action Park",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Dragon Coaster",
+"refs": [
+{
+"ref": "Julinek Park#Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Poland",
+"lat": 51.84361,
+"location": "Leszno, Wielkopolskie",
+"lon": 16.58042,
+"park": "Julinek Park",
+"pin": "town",
+"region": "Poland"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Caterpillar Ride",
+"refs": [
+{
+"ref": "Karl's Village#Caterpillar Ride",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+}
+],
+"country": "USA",
+"lat": 34.17521,
+"location": "Oxnard",
+"lon": -119.22208,
+"park": "Karl's Village",
+"pin": null,
+"region": "California, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Luge d'été",
 "refs": [
 {
@@ -2186,6 +6735,140 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Unnamed Spinning Coaster",
+"refs": [
+{
+"ref": "Landmark Forest Adventure Park#Unnamed Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+}
+],
+"country": "UK",
+"lat": 57.2786,
+"location": "Carrbridge, Highland, Scotland",
+"lon": -3.812,
+"park": "Landmark Forest Adventure Park",
+"pin": "wikidata Q6484771",
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Gliding Dragon",
+"refs": [
+{
+"ref": "Lu Xun Park#Gliding Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "China",
+"lat": 31.27284,
+"location": "Hongkou, Shanghai",
+"lon": 121.47843,
+"park": "Lu Xun Park",
+"pin": "wikidata Q1142220",
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Storm",
+"refs": [
+{
+"ref": "Magic Kass#Storm",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Israel",
+"lat": 31.7856,
+"location": "Ma'ale Adumim, West Bank",
+"lon": 35.33024,
+"park": "Magic Kass",
+"pin": null,
+"region": "Israel"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Wild Train",
+"refs": [
+{
+"ref": "Magic World (Ufa)#Wild Train",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Russia",
+"lat": 54.77439,
+"location": "Ufa, Bashkortostan, Russia.",
+"lon": 56.02166,
+"park": "Magic World (Bashkortostan)",
+"pin": null,
+"region": "Russia",
+"source_park": "Magic World"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Crazy Trail",
+"refs": [
+{
+"ref": "Magikland (Philippines)#Crazy Trail",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Philippines",
+"lat": 10.78035,
+"location": "Silay, Negros Occidental",
+"lon": 122.97252,
+"park": "Magikland (Silay)",
+"pin": "wikidata Q91478643",
+"region": "Philippines",
+"source_park": "Magikland"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Rollercoaster Wikingów",
+"refs": [
+{
+"ref": "Majaland Warsaw#Rollercoaster Wikingów",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Poland",
+"lat": 52.23337,
+"location": "Warsaw, Mazowieckie",
+"lon": 21.07115,
+"park": "Majaland Warsaw",
+"pin": "town",
+"region": "Poland"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Gold Rush Luge",
 "refs": [
 {
@@ -2203,6 +6886,72 @@
 "park": "Maniototo Adventure Park",
 "pin": null,
 "region": "New Zealand"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Nanchang Star Amusement Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "China",
+"lat": 28.65789,
+"location": "Xinjian, Nanchang, Jiangxi",
+"lon": 115.84446,
+"park": "Nanchang Star Amusement Park",
+"pin": null,
+"region": "China"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Youhooo!",
+"refs": [
+{
+"ref": "Parque Unipraias#Youhooo!",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Brazil",
+"lat": -27.00517,
+"location": "Balneário Camboriú, Santa Catarina",
+"lon": -48.60343,
+"park": "Parque Unipraias",
+"pin": "osm",
+"region": "Brazil"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Montanha Russa",
+"refs": [
+{
+"ref": "Parque de Diversoes Marisa (2013)#Montanha Russa",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Brazil",
+"lat": -23.53596,
+"location": "São Paulo, São Paulo",
+"lon": -46.4535,
+"park": "Parque de Diversoes Marisa",
+"pin": null,
+"region": "Brazil"
 },
 {
 "closed_only": false,
@@ -2318,6 +7067,72 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Aladdin Coaster",
+"refs": [
+{
+"ref": "Sindbad Land#Aladdin Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Iraq",
+"lat": 33.3429,
+"location": "Baghdad, Baghdad",
+"lon": 44.45033,
+"park": "Sindbad Land",
+"pin": null,
+"region": "Iraq"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Wilde Wind",
+"refs": [
+{
+"ref": "Spring Land#Wilde Wind",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Tunisia",
+"lat": 35.77384,
+"location": "Monastir, Monastir",
+"lon": 10.82282,
+"park": "Spring Land",
+"pin": "osm",
+"region": "Tunisia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Runaway Train",
+"refs": [
+{
+"ref": "St Nicholas Park#Runaway Train",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "UK",
+"lat": 52.28206,
+"location": "Warwick, Warwickshire, England",
+"lon": -1.57831,
+"park": "St Nicholas Park",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Steamboat Howler",
 "refs": [
 {
@@ -2335,6 +7150,28 @@
 "park": "Steamboat Springs Alpine Slide",
 "pin": null,
 "region": "Colorado, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Python Pit",
+"refs": [
+{
+"ref": "Story Book Park#Python Pit",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Canada",
+"lat": 44.56781,
+"location": "Owen Sound",
+"lon": -80.94301,
+"park": "Story Book Park",
+"pin": "town",
+"region": "Canada"
 },
 {
 "closed_only": false,
@@ -2362,6 +7199,28 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Rudolph Coaster",
+"refs": [
+{
+"ref": "Suseong Park Land#Rudolph Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "South Korea",
+"lat": 35.83279,
+"location": "Sang-dong, Suseong-gu, Daegu",
+"lon": 128.61123,
+"park": "Suseong World",
+"pin": "town",
+"region": "South Korea"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Toboggan",
 "refs": [
 {
@@ -2379,28 +7238,6 @@
 "park": "Swadlincote Snowsports Centre",
 "pin": null,
 "region": "United Kingdom"
-},
-{
-"closed_only": false,
-"coasters": [
-{
-"name": "Toboggan",
-"refs": [
-{
-"ref": "Toboggan (The Big Banana Fun Park)",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-}
-],
-"country": "Australia",
-"lat": -30.27423,
-"location": "Coffs Harbour, New South Wales",
-"lon": 153.13069,
-"park": "The Big Banana Fun Park",
-"pin": null,
-"region": "Australia"
 },
 {
 "closed_only": false,
@@ -2450,6 +7287,28 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Wild Mouse",
+"refs": [
+{
+"ref": "Vokrug Sveta#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Russia",
+"lat": 55.00401,
+"location": "Omsk, Omsk",
+"lon": 73.33758,
+"park": "Vokrug Sveta",
+"pin": null,
+"region": "Russia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Thunder Luge Toboggan Run",
 "refs": [
 {
@@ -2467,6 +7326,72 @@
 "park": "Watermouth Castle",
 "pin": null,
 "region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Bronco Buster",
+"refs": [
+{
+"ref": "Wild West World (USA; Kansas)#Bronco Buster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "USA",
+"lat": 37.8182,
+"location": "Valley Center",
+"lon": -97.3212,
+"park": "Wild West World",
+"pin": "wikidata Q3568134",
+"region": "Kansas, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Tweestryd",
+"refs": [
+{
+"ref": "Wildlands Adventure Zoo Emmen#Tweestryd",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Netherlands",
+"lat": 52.78194,
+"location": "Emmen, Drenthe",
+"lon": 6.88889,
+"park": "Wildlands Adventure Zoo Emmen",
+"pin": "wikidata Q18088915",
+"region": "Netherlands"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Worm Coaster",
+"refs": [
+{
+"ref": "Wonders Park#Worm Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "India",
+"lat": 19.02623,
+"location": "Panvel, Maharashtra",
+"lon": 73.02533,
+"park": "Wonders Park",
+"pin": null,
+"region": "India"
 },
 {
 "closed_only": false,
@@ -2536,6 +7461,51 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Zor's Coaster",
+"refs": [
+{
+"ref": "Yerevan Park#Zor's Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Armenia",
+"lat": 40.18286,
+"location": "Nor Kilikia, Yerevan",
+"lon": 44.47624,
+"park": "Yerevan Park",
+"pin": "wikidata Q107669409",
+"region": "Armenia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Squalotto",
+"refs": [
+{
+"ref": "Zoomarine (Italy)#Squalotto",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Italy",
+"lat": 41.63361,
+"location": "Pomezia, Lazio",
+"lon": 12.45667,
+"park": "Zoomarine (Pomezia)",
+"pin": "wikidata Q3576051",
+"region": "Italy",
+"source_park": "Zoomarine"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Tàu Lộn Vòng Siêu Tốc",
 "refs": [
 {
@@ -2553,6 +7523,28 @@
 "park": "Đại Nam Văn Hiến",
 "pin": "wikidata Q8079949",
 "region": "Vietnam"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Rinku Papara#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "Japan",
+"lat": 34.408,
+"location": "​​Izumisano City, Osaka",
+"lon": 135.3238,
+"park": "​​Rinku Papara",
+"pin": "town",
+"region": "Japan"
 },
 {
 "closed_only": true,
@@ -2580,6 +7572,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Figure Eight",
+"refs": [
+{
+"ref": "Alamo Park#Figure Eight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 41.97589,
+"location": "Cedar Rapids",
+"lon": -91.67041,
+"park": "Alamo Park",
+"pin": "town",
+"region": "Iowa, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "unknown",
 "refs": [
 {
@@ -2597,6 +7611,50 @@
 "park": "Asian Paradise",
 "pin": null,
 "region": "Taiwan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Barry's Bangor#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 54.66422,
+"location": "Bangor, County Down, Northern Ireland",
+"lon": -5.66713,
+"park": "Barry’s Bangor",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Beachside Funfair#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 51.04329,
+"location": "Westward Ho!, North Devon, England",
+"lon": -4.23527,
+"park": "Beachside Funfair",
+"pin": null,
+"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -2628,6 +7686,38 @@
 "lon": 116.38306,
 "park": "Beihai Park",
 "pin": "wikidata Q133650",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Beijing Amusement Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Superspeed Cool-Cool Bear",
+"refs": [
+{
+"ref": "Beijing Amusement Park#Superspeed Cool-Cool Bear",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 39.87572,
+"location": "Chongwen, Beijing",
+"lon": 116.42723,
+"park": "Beijing Amusement Park",
+"pin": null,
 "region": "China"
 },
 {
@@ -2678,6 +7768,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Biloxi Beach Hurricane",
+"refs": [
+{
+"ref": "Big Play Entertainment Center#Biloxi Beach Hurricane",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 30.39416,
+"location": "Biloxi",
+"lon": -88.94786,
+"park": "Big Play Entertainment Center",
+"pin": null,
+"region": "Mississippi, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Figure of Eight",
 "refs": [
 {
@@ -2695,6 +7807,114 @@
 "park": "Blackpool New Fairground Company",
 "pin": "town",
 "region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Coaster",
+"refs": [
+{
+"ref": "Bloomsbury Park#Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 35.7804,
+"location": "Raleigh",
+"lon": -78.6391,
+"park": "Bloomsbury Park",
+"pin": "town",
+"region": "North Carolina, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Orient Express",
+"refs": [
+{
+"ref": "Blue Diamond Park#Orient Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.99992,
+"location": "New Castle",
+"lon": -80.34719,
+"park": "Blue Diamond Park",
+"pin": "town",
+"region": "Delaware, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon Coaster",
+"refs": [
+{
+"ref": "Boardwalk and Baseball#Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 28.23147,
+"location": "Haines City",
+"lon": -81.64323,
+"park": "Boardwalk and Baseball",
+"pin": "wikidata Q4931459",
+"region": "Florida, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Grisú - o Dragão",
+"refs": [
+{
+"ref": "Bracalândia#Grisú - o Dragão",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Lagarta",
+"refs": [
+{
+"ref": "Bracalândia#Lagarta",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Montanha Russa",
+"refs": [
+{
+"ref": "Bracalândia#Montanha Russa",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Portugal",
+"lat": 41.55513,
+"location": "Braga, Braga",
+"lon": -8.39888,
+"park": "Bracalândia",
+"pin": null,
+"region": "Portugal"
 },
 {
 "closed_only": true,
@@ -2722,6 +7942,50 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Zyklon",
+"refs": [
+{
+"ref": "Celebration City#Zyklon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 36.64408,
+"location": "Branson",
+"lon": -93.21693,
+"park": "Branson USA",
+"pin": "town",
+"region": "Missouri, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Giant Coaster",
+"refs": [
+{
+"ref": "Broad Ripple Park#Giant Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.87222,
+"location": "Indianapolis",
+"lon": -86.13,
+"park": "Broad Ripple Park",
+"pin": "wikidata Q34906767",
+"region": "Indiana, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Desperado",
 "refs": [
 {
@@ -2739,6 +8003,50 @@
 "park": "Buffalo Bill's Hotel and Casino",
 "pin": null,
 "region": null
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Go-Gator",
+"refs": [
+{
+"ref": "Manning's Amusement Park#Go-Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 51.95251,
+"location": "Felixstowe, Suffolk, England",
+"lon": 1.33846,
+"park": "Butlin's Amusement Park",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Looping Star",
+"refs": [
+{
+"ref": "Craig Tara Holiday Camp#Looping Star",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 55.42967,
+"location": "Ayr, South Ayrshire, Scotland",
+"lon": -4.68498,
+"park": "Butlin's Ayr",
+"pin": null,
+"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -2786,27 +8094,205 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Air Launch Coaster",
+"name": "Family Coaster",
 "refs": [
 {
-"ref": "Air Launch Coaster (Colorful World)",
+"ref": "Canal Paradise#Family Coaster",
 "source": "coasterpedia"
 }
 ],
-"status": "standing but not operating"
+"status": "Closed"
+},
+{
+"name": "Roaring Dragon",
+"refs": [
+{
+"ref": "Canal Paradise#Roaring Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Spinning Coaster",
+"refs": [
+{
+"ref": "Canal Paradise#Spinning Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 }
 ],
 "country": "China",
-"lat": 28.24221,
-"location": "Kaifu, Changsha, Hunan",
-"lon": 113.04975,
-"park": "Colorful World",
+"lat": 33.9937,
+"location": "Suyu, Suqian, Jiangsu",
+"lon": 118.27399,
+"park": "Canal Paradise",
 "pin": null,
 "region": "China"
 },
 {
 "closed_only": true,
 "coasters": [
+{
+"name": "Brownie Coaster",
+"refs": [
+{
+"ref": "Cascade Park#Brownie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Comet",
+"refs": [
+{
+"ref": "Cascade Park#Comet",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Gorge Ride",
+"refs": [
+{
+"ref": "Cascade Park#Gorge Ride",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Cascade Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.9778,
+"location": "New Castle",
+"lon": -80.31944,
+"park": "Cascade Park",
+"pin": null,
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Jungle Mouse",
+"refs": [
+{
+"ref": "Chuangyi Future City Amusement Park#Jungle Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 22.71138,
+"location": "Pingshan New District, Shenzhen, Guangdong",
+"lon": 114.34619,
+"park": "Chuangyi Future City Amusement Park",
+"pin": "town",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Kids Coaster",
+"refs": [
+{
+"ref": "Cincinnati Zoo & Botanical Garden#Kids Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown Wooden Coaster",
+"refs": [
+{
+"ref": "Cincinnati Zoo & Botanical Garden#Unknown Wooden Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.14294,
+"location": "Cincinnati",
+"lon": -84.509,
+"park": "Cincinnati Zoo & Botanical Garden",
+"pin": null,
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Mini Ha Ha",
+"refs": [
+{
+"ref": "Columbian Park#Mini Ha Ha",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.41385,
+"location": "Lafayette",
+"lon": -86.8707,
+"park": "Columbian Park",
+"pin": null,
+"region": "Indiana, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Comet",
+"refs": [
+{
+"ref": "Crescent Park#Comet",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Comet",
+"refs": [
+{
+"ref": "Crescent Park#Comet#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Comet Jr.",
+"refs": [
+{
+"ref": "Crescent Park#Comet Jr.",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
 {
 "name": "Flying Fish",
 "refs": [
@@ -2816,6 +8302,26 @@
 }
 ],
 "status": "defunct"
+},
+{
+"name": "Flying Toboggan",
+"refs": [
+{
+"ref": "Crescent Park#Flying Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Scenic Railway",
+"refs": [
+{
+"ref": "Crescent Park#Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 }
 ],
 "country": "USA",
@@ -2896,6 +8402,50 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Speed Hound",
+"refs": [
+{
+"ref": "Don Hanson's Amusement Park#Speed Hound",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 44.29382,
+"location": "Harvey's Lake",
+"lon": -72.13655,
+"park": "Don Hanson's Amusement Park",
+"pin": "town",
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Kiddie Coaster",
+"refs": [
+{
+"ref": "Dover Lake Waterpark#Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 41.28372,
+"location": "Sagamore Hills",
+"lon": -81.55897,
+"park": "Dover Lake Waterpark",
+"pin": null,
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Toboggan",
 "refs": [
 {
@@ -2913,6 +8463,38 @@
 "park": "Duporth Holiday Resort",
 "pin": null,
 "region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Eagle Park#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"refs": [
+{
+"ref": "Eagle Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 34.63604,
+"location": "Cache",
+"lon": -98.64227,
+"park": "Eagle Park",
+"pin": null,
+"region": "Oklahoma, US"
 },
 {
 "closed_only": true,
@@ -2940,6 +8522,264 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Derby Racer",
+"refs": [
+{
+"ref": "Electric Park (USA-Michigan)#Derby Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Detroit Bobs",
+"refs": [
+{
+"ref": "Electric Park (USA-Michigan)#Detroit Bobs",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Trip Thru the Clouds",
+"refs": [
+{
+"ref": "Electric Park (USA-Michigan)#Trip Thru the Clouds",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.33155,
+"location": "Detroit",
+"lon": -83.04664,
+"park": "Electric Park",
+"pin": "town",
+"region": "Michigan, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "The Brat",
+"refs": [
+{
+"ref": "Erieview Park#The Brat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 31.08629,
+"location": "Geneva",
+"lon": -85.80301,
+"park": "Erieview Park",
+"pin": "town",
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Exposition Flyer",
+"refs": [
+{
+"ref": "Exposition Park (USA-Illinois)#Exposition Flyer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 41.75717,
+"location": "Aurora",
+"lon": -88.31475,
+"park": "Exposition Park",
+"pin": "town",
+"region": "Illinois, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure 8",
+"refs": [
+{
+"ref": "Fairworld Seaton Carew#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mad Mouse",
+"refs": [
+{
+"ref": "Fairworld Seaton Carew#Mad Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 54.68483,
+"location": "Seaton Carew, County Durham, England",
+"lon": -1.77402,
+"park": "Fairworld Seaton Carew",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon",
+"refs": [
+{
+"ref": "Festivalgate#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Japan",
+"lat": 34.65007,
+"location": "Osaka, Osaka Prefecture",
+"lon": 135.50469,
+"park": "Festivalgate",
+"pin": "wikidata Q5364655",
+"region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Mini Dipper",
+"refs": [
+{
+"ref": "Ffrith Beach Fun Parc#Mini Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Nessi",
+"refs": [
+{
+"ref": "Ffrith Beach Fun Parc#Nessi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 53.33456,
+"location": "Prestatyn, Denbighshire, Wales",
+"lon": -3.40295,
+"park": "Ffrith Beach Fun Parc",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Apache Whirlwind",
+"refs": [
+{
+"ref": "Frontier Village Amusement Park#Apache Whirlwind",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 37.33617,
+"location": "San Jose",
+"lon": -121.89059,
+"park": "Frontier Village Amusement Park",
+"pin": "town",
+"region": "California, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Jet Star II",
+"refs": [
+{
+"ref": "Frontierland Family Theme Park#Jet Star II",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 54.07211,
+"location": "Morecambe, Lancashire, England",
+"lon": -2.86509,
+"park": "Frontierland Family Theme Park",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Crazy 8",
+"refs": [
+{
+"ref": "FunXcess#Crazy 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 33.71233,
+"location": "Lithonia",
+"lon": -84.10519,
+"park": "FunXcess",
+"pin": "town",
+"region": "Georgia, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Jet Coaster",
+"refs": [
+{
+"ref": "Funabashi Health Center#Jet Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mite Mouse",
+"refs": [
+{
+"ref": "Funabashi Health Center#Mite Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Straight Roller Coaster",
 "refs": [
 {
@@ -2951,12 +8791,34 @@
 }
 ],
 "country": "Japan",
-"lat": 35.68567,
+"lat": 35.68595,
 "location": "Funabashi, Chiba",
-"lon": 139.99014,
+"lon": 139.99001,
 "park": "Funabashi Health Center",
-"pin": "wikidata Q11614124",
+"pin": null,
 "region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Mini Roller Coaster",
+"refs": [
+{
+"ref": "Funland Park (Folkestone)#Mini Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 51.07913,
+"location": "Folkestone, Kent, England",
+"lon": 1.17941,
+"park": "Funland Park",
+"pin": "town",
+"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -3028,6 +8890,132 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Dragon Wagon",
+"refs": [
+{
+"ref": "Gillian's Wonderland Pier#Dragon Wagon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wacky Worm",
+"refs": [
+{
+"ref": "Gillian's Wonderland Pier#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.27887,
+"location": "Ocean City",
+"lon": -74.57625,
+"park": "Gillian's Wonderland Pier",
+"pin": "town",
+"region": "New Jersey, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Coaster Dips",
+"refs": [
+{
+"ref": "Glen Echo Park#Coaster Dips",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Comet Jr.",
+"refs": [
+{
+"ref": "Glen Echo Park#Comet Jr.",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Derby Racer",
+"refs": [
+{
+"ref": "Glen Echo Park#Derby Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Dip",
+"refs": [
+{
+"ref": "Glen Echo Park#Dip",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Gravity Railway",
+"refs": [
+{
+"ref": "Glen Echo Park#Gravity Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Hydraulic Drive",
+"refs": [
+{
+"ref": "Glen Echo Park#Hydraulic Drive",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 38.96617,
+"location": "Glen Echo",
+"lon": -77.13852,
+"park": "Glen Echo Park",
+"pin": null,
+"region": "Maryland, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Glendale Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 36.16228,
+"location": "Nashville",
+"lon": -86.7743,
+"park": "Glendale Park",
+"pin": "town",
+"region": "Tennessee, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Zaturn",
 "refs": [
 {
@@ -3072,6 +9060,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Family Kingdom#Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 33.69565,
+"location": "Myrtle Beach",
+"lon": -78.89004,
+"park": "Grant Strand Amusement Park",
+"pin": "town",
+"region": "South Carolina, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Ottovolante",
 "refs": [
 {
@@ -3090,6 +9100,80 @@
 "pin": null,
 "region": "Italy",
 "source_park": "Greenland"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Jungle Adventure",
+"refs": [
+{
+"ref": "GrinPa#Jungle Adventure",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Ultra Seven Coaster Mach 7",
+"refs": [
+{
+"ref": "GrinPa#Ultra Seven Coaster Mach 7",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "|Diving Coaster",
+"refs": [
+{
+"ref": "GrinPa#|Diving Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Japan",
+"lat": 35.29435,
+"location": "Fujiwara, Shizuoka",
+"lon": 138.78451,
+"park": "GrinPa",
+"pin": "wikidata Q11265813",
+"region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Thunderail",
+"refs": [
+{
+"ref": "Hamel's Park#Thunderail",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "unknown",
+"refs": [
+{
+"ref": "Hamel's Park#unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 32.51354,
+"location": "Shreveport",
+"lon": -93.74778,
+"park": "Hamel's Park",
+"pin": "town",
+"region": "Louisiana, US"
 },
 {
 "closed_only": true,
@@ -3139,6 +9223,82 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Miner Mike",
+"refs": [
+{
+"ref": "Heritage Amusement Park#Miner Mike",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.75463,
+"location": "Golden",
+"lon": -105.22058,
+"park": "Heritage Amusement Park",
+"pin": "town",
+"region": "Colorado, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Unknown Powered Coaster",
+"refs": [
+{
+"ref": "Fun City#Unknown Powered Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wacky Worm",
+"refs": [
+{
+"ref": "Fun City#Wacky Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Sweden",
+"lat": 57.06575,
+"location": "Varberg, Halland",
+"lon": 12.34206,
+"park": "Himleriket",
+"pin": null,
+"region": "Sweden"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Holiday Beach#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.76284,
+"location": "Douglas",
+"lon": -88.21705,
+"park": "Holiday Beach",
+"pin": "town",
+"region": "Georgia, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Hullámvasút",
 "refs": [
 {
@@ -3161,6 +9321,38 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Coaster",
+"refs": [
+{
+"ref": "Indian Lake Playland#Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"refs": [
+{
+"ref": "Indian Lake Playland#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.47116,
+"location": "Russells Point",
+"lon": -83.89272,
+"park": "Indian Lake Playland",
+"pin": "town",
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "VelociCoaster",
 "refs": [
 {
@@ -3178,6 +9370,228 @@
 "park": "Island of Adventure",
 "pin": "osm",
 "region": null
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon Wagon",
+"refs": [
+{
+"ref": "Islander Raceway & Amusement Park#Dragon Wagon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.11907,
+"location": "Middle Township",
+"lon": -74.84587,
+"park": "Islander Raceway & Amusement Park",
+"pin": "town",
+"region": "New Jersey, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Steeplechase",
+"refs": [
+{
+"ref": "Isle of Palms#Steeplechase",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 32.79639,
+"location": "Charleston",
+"lon": -79.765,
+"park": "Isle of Palms",
+"pin": "wikidata Q1843576",
+"region": "South Carolina, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Python Pit",
+"refs": [
+{
+"ref": "Jeepers! (Buffalo)#Python Pit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.91392,
+"location": "Buffalo",
+"lon": -78.76274,
+"park": "Jeepers! (Buffalo)",
+"pin": null,
+"region": "New York, US",
+"source_park": "Jeepers!"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Python Pit",
+"refs": [
+{
+"ref": "Jeepers! (Concord)#Python Pit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 35.36929,
+"location": "Concord",
+"lon": -80.72268,
+"park": "Jeepers! (Concord)",
+"pin": null,
+"region": "North Carolina, US",
+"source_park": "Jeepers!"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Python Pit",
+"refs": [
+{
+"ref": "Jeepers! (Livonia)#Python Pit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.36704,
+"location": "Livonia",
+"lon": -83.33696,
+"park": "Jeepers! (Livonia)",
+"pin": null,
+"region": "Michigan, US",
+"source_park": "Jeepers!"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Python Pit",
+"refs": [
+{
+"ref": "Jeepers! (Parkville)#Python Pit",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.37239,
+"location": "Parkville",
+"lon": -76.56064,
+"park": "Jeepers! (Parkville)",
+"pin": null,
+"region": "Maryland, US",
+"source_park": "Jeepers!"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Big Dipper",
+"refs": [
+{
+"ref": "Jefferson Beach Park#Big Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.49697,
+"location": "St. Clair Shores",
+"lon": -82.8891,
+"park": "Jefferson Beach Park",
+"pin": "town",
+"region": "Michigan, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Incredible Express",
+"refs": [
+{
+"ref": "John's Incredible Pizza (Riverside, California)#Incredible Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 33.94023,
+"location": "Riverside",
+"lon": -117.29,
+"park": "John's Incredible Pizza",
+"pin": null,
+"region": "California, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon",
+"refs": [
+{
+"ref": "La Feria Chapultepec Magico#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Raton Loco",
+"refs": [
+{
+"ref": "La Feria Chapultepec Magico#Raton Loco",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "La Feria Chapultepec Magico#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Mexico",
+"lat": 19.32077,
+"location": "Mexico City",
+"lon": -99.15147,
+"park": "Juegos Mecánicos de Chapultepec",
+"pin": "town",
+"region": "Mexico"
 },
 {
 "closed_only": true,
@@ -3227,6 +9641,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Unknown",
+"refs": [
+{
+"ref": "Kids Village#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Kuwait",
+"lat": 29.22027,
+"location": "Al Farwaniyah, Al Farwaniyah",
+"lon": 47.95516,
+"park": "Kids Village",
+"pin": "town",
+"region": "Kuwait"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Toboggan",
 "refs": [
 {
@@ -3244,6 +9680,28 @@
 "park": "Kinkuna Country Fun Park and Zoo",
 "pin": "town",
 "region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Bullet Train",
+"refs": [
+{
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"source": "coasterpedia"
+}
+],
+"status": "Relocated to Gingko Lake Amusement Park"
+}
+],
+"country": "Japan",
+"lat": 34.60343,
+"location": "Kurashiki, Okayama",
+"lon": 133.76281,
+"park": "Kurashiki Tivoli Park",
+"pin": null,
+"region": "Japan"
 },
 {
 "closed_only": true,
@@ -3275,6 +9733,82 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Cyclone Coaster",
+"refs": [
+{
+"ref": "Lake City Amusement Park#Cyclone Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Orient Express",
+"refs": [
+{
+"ref": "Lake City Amusement Park#Orient Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 34.35815,
+"location": "Guntersville",
+"lon": -86.2947,
+"park": "Lake City Amusement Park",
+"pin": "town",
+"region": "Alabama, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Cyclone",
+"refs": [
+{
+"ref": "Lake Lansing Park#Cyclone",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.75556,
+"location": "Haslett",
+"lon": -84.40611,
+"park": "Lake Lansing Park",
+"pin": "wikidata Q49513366",
+"region": "Michigan, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Lake Shawnee Amusement Park#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 37.40554,
+"location": "Princeton",
+"lon": -81.14109,
+"park": "Lake Shawnee Amusement Park",
+"pin": null,
+"region": "West Virginia, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Toboggan Track",
 "refs": [
 {
@@ -3292,6 +9826,127 @@
 "park": "Lakeside Leisure Park",
 "pin": null,
 "region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Haunted Roller Coaster",
+"refs": [
+{
+"ref": "Laugh Out Loud Stations#Haunted Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 38.99944,
+"location": "Greenbelt",
+"lon": -76.90841,
+"park": "Laugh Out Loud Stations",
+"pin": null,
+"region": "Maryland, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Seeschlange",
+"refs": [
+{
+"ref": "Hansa-Park#Seeschlange",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Germany",
+"lat": 54.06677,
+"location": "Sierksdorf, Schleswig-Holstein",
+"lon": 10.76945,
+"park": "Legoland Sierksdorf",
+"pin": "town",
+"region": "Germany"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Bergochdalbanan",
+"refs": [
+{
+"ref": "Leksand Sommarland#Bergochdalbanan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Sweden",
+"lat": 60.75645,
+"location": "Leksand, Dalarna",
+"lon": 14.97193,
+"park": "Leksand Sommarland",
+"pin": null,
+"region": "Sweden"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Jet Star",
+"refs": [
+{
+"ref": "Lunapark (Poland)#Jet Star",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Kolejka Wiewiór",
+"refs": [
+{
+"ref": "Lunapark (Poland)#Kolejka Wiewiór",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Poland",
+"lat": 51.76873,
+"location": "Lódz, Łódzkie",
+"lon": 19.45699,
+"park": "Lunapark (Lódz)",
+"pin": "town",
+"region": "Poland",
+"source_park": "Lunapark"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Go-Gator",
+"refs": [
+{
+"ref": "Maple Leaf Village Amusement Park#Go-Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Canada",
+"lat": 43.10656,
+"location": "Niagara Falls, Ontario",
+"lon": -79.0639,
+"park": "Maple Leaf Village Amusement Park",
+"pin": "town",
+"region": "Canada"
 },
 {
 "closed_only": true,
@@ -3365,6 +10020,38 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Dragon Coaster",
+"refs": [
+{
+"ref": "Maruyama KidLand#Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Loop & Cork",
+"refs": [
+{
+"ref": "Maruyama KidLand#Loop & Cork",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Japan",
+"lat": 43.05038,
+"location": "Chuo, Sapporo, Hokkaido",
+"lon": 141.30493,
+"park": "Maruyama KidLand",
+"pin": null,
+"region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Deep Dip Racer",
 "refs": [
 {
@@ -3382,6 +10069,102 @@
 "park": "Meyer's Lake Park",
 "pin": "town",
 "region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Giant Coaster",
+"refs": [
+{
+"ref": "Midland Beach Park#Giant Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "L.A. Thompson Scenic Railway",
+"refs": [
+{
+"ref": "Midland Beach Park#L.A. Thompson Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Whirlwind Racer",
+"refs": [
+{
+"ref": "Midland Beach Park#Whirlwind Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.57475,
+"location": "Staten Island",
+"lon": -74.08318,
+"park": "Midland Beach Park",
+"pin": "osm",
+"region": "New York, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Crazy Mouse",
+"refs": [
+{
+"ref": "Miracle Strip Amusement Park (1963)#Crazy Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Galaxi",
+"refs": [
+{
+"ref": "Miracle Strip Amusement Park (1963)#Galaxi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 30.191,
+"location": "Panama City Beach",
+"lon": -85.825,
+"park": "Miracle Strip Amusement Park",
+"pin": "wikidata Q6872445",
+"region": "Florida, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Mooney's Lake#Little Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 33.75447,
+"location": "Atlanta",
+"lon": -84.38982,
+"park": "Mooney's Lake",
+"pin": "town",
+"region": "Georgia, US"
 },
 {
 "closed_only": true,
@@ -3461,6 +10244,210 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Boboiboy Cactus Coaster",
+"refs": [
+{
+"ref": "Movie Animation Park Studios#Boboiboy Cactus Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zugo's Crystal Quest",
+"refs": [
+{
+"ref": "Movie Animation Park Studios#Zugo's Crystal Quest",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Malaysia",
+"lat": 4.59868,
+"location": "Ipoh, Perak",
+"lon": 101.09002,
+"park": "Movie Animation Park Studios",
+"pin": "town",
+"region": "Malaysia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Cyclone",
+"refs": [
+{
+"ref": "DandiLion Park#Cyclone",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Tail Spin",
+"refs": [
+{
+"ref": "DandiLion Park#Tail Spin",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"refs": [
+{
+"ref": "DandiLion Park#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.90585,
+"location": "Muskego",
+"lon": -88.13898,
+"park": "Muskego Beach Amusement Park",
+"pin": "town",
+"region": "Wisconsin, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon Ride",
+"refs": [
+{
+"ref": "Needles Landmark Attraction#Dragon Ride",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 50.66788,
+"location": "Alum Bay, Isle of Wight, England",
+"lon": -1.56576,
+"park": "Needles Landmark Attraction",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Black Hole",
+"refs": [
+{
+"ref": "Neue Traumland#Black Hole",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "unknown",
+"refs": [
+{
+"ref": "Neue Traumland#unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Germany",
+"lat": 51.52158,
+"location": "Bottrop, North Rhine-Westphalia",
+"lon": 6.9292,
+"park": "Neue Traumland",
+"pin": "town",
+"region": "Germany"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "New Roller Coaster",
+"refs": [
+{
+"ref": "New MetroLand#New Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 54.96258,
+"location": "Gateshead, Tyne and Wear, England",
+"lon": -1.60193,
+"park": "New MetroLand",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Switchback Railway",
+"refs": [
+{
+"ref": "New Pittsburgh Exposition#Switchback Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Toboggan Slide",
+"refs": [
+{
+"ref": "New Pittsburgh Exposition#Toboggan Slide",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.4407,
+"location": "Pittsburgh",
+"lon": -80.00257,
+"park": "New Pittsburgh Exposition",
+"pin": "town",
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Go Gator",
+"refs": [
+{
+"ref": "Noah's Ark Waterpark#Go Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 43.6036,
+"location": "Lake Delton, Wisconsin Dells",
+"lon": -89.7863,
+"park": "Noah's Ark Water Park",
+"pin": "wikidata Q3342498",
+"region": "Wisconsin, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Unknown",
 "refs": [
 {
@@ -3493,6 +10480,114 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Fantasy Express",
+"refs": [
+{
+"ref": "Okpo Land#Fantasy Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "South Korea",
+"lat": 34.89364,
+"location": "Okpo-dong, Geoje, Gyeongsangnam-do",
+"lon": 128.70042,
+"park": "Okpo Land",
+"pin": null,
+"region": "South Korea"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Speedliner",
+"refs": [
+{
+"ref": "Olympic Park (New York)#Speedliner",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"refs": [
+{
+"ref": "Olympic Park (New York)#Wild Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 43.15729,
+"location": "Rochester",
+"lon": -77.61521,
+"park": "Olympic Park",
+"pin": "town",
+"region": "New York, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Space Mouse",
+"refs": [
+{
+"ref": "Paradise Lake#Space Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Space Tornado",
+"refs": [
+{
+"ref": "Paradise Lake#Space Tornado",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 36.24535,
+"location": "Salesville",
+"lon": -92.26516,
+"park": "Paradise Lake",
+"pin": "town",
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Loco Ratón",
+"refs": [
+{
+"ref": "Parque de Atracciones de Montjuic#Loco Ratón",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Spain",
+"lat": 41.38258,
+"location": "Barcelona, Barcelona, Catalonia",
+"lon": 2.17707,
+"park": "Parque de Atracciones de Montjuic",
+"pin": "town",
+"region": "Spain"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Formula One",
 "refs": [
 {
@@ -3510,6 +10605,230 @@
 "park": "Pattaya Park",
 "pin": null,
 "region": "Thailand"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure 8 Toboggan",
+"refs": [
+{
+"ref": "Pine Beach Park#Figure 8 Toboggan",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 36.84937,
+"location": "Norfolk",
+"lon": -76.28995,
+"park": "Pine Beach Park",
+"pin": "town",
+"region": "Virginia, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure 8",
+"refs": [
+{
+"ref": "Pine Island Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown Kiddie Coaster",
+"refs": [
+{
+"ref": "Pine Island Park#Unknown Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wildcat",
+"refs": [
+{
+"ref": "Pine Island Park#Wildcat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.935,
+"location": "Manchester",
+"lon": -71.45111,
+"park": "Pine Island Park",
+"pin": "wikidata Q49542812",
+"region": "New Hampshire, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Galaxi",
+"refs": [
+{
+"ref": "Pirate's Fun Park#Galaxi",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Orient Express",
+"refs": [
+{
+"ref": "Pirate's Fun Park#Orient Express",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Scenic Railway",
+"refs": [
+{
+"ref": "Pirate's Fun Park#Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wildcat",
+"refs": [
+{
+"ref": "Pirate's Fun Park#Wildcat",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 35.67097,
+"location": "Salisbury",
+"lon": -80.47423,
+"park": "Pirate's Fun Park",
+"pin": "town",
+"region": "Massachusetts, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Kiddy Coaster",
+"refs": [
+{
+"ref": "Planet FunFun#Kiddy Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Finland",
+"lat": 60.38244,
+"location": "Kumitehtaankatu, 04260 Kerava",
+"lon": 25.0996,
+"park": "Planet FunFun",
+"pin": null,
+"region": "Finland"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon",
+"refs": [
+{
+"ref": "Play Land (Kuwait)#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Worm",
+"refs": [
+{
+"ref": "Play Land (Kuwait)#Worm",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Kuwait",
+"lat": 29.27126,
+"location": "Mubarak Al-Abdullah, Hawalli",
+"lon": 48.04932,
+"park": "Play Land",
+"pin": null,
+"region": "Kuwait"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dipper",
+"refs": [
+{
+"ref": "Pleasurama Amusement Park#Dipper",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Figure 8",
+"refs": [
+{
+"ref": "Pleasurama Amusement Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 51.33347,
+"location": "Ramsgate, Kent, England",
+"lon": 1.41965,
+"park": "Pleasurama Amusement Park",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure Eight",
+"refs": [
+{
+"ref": "Portobello Amusement Park#Figure Eight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 55.95653,
+"location": "Edinburgh, Scotland",
+"lon": -3.11569,
+"park": "Portobello Amusement Park",
+"pin": null,
+"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -3535,6 +10854,16 @@
 "status": "defunct"
 },
 {
+"name": "Düsenspirale",
+"refs": [
+{
+"ref": "Prater#Düsenspirale",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Einschienenbahn",
 "refs": [
 {
@@ -3553,6 +10882,16 @@
 }
 ],
 "status": "defunct"
+},
+{
+"name": "Galaxia",
+"refs": [
+{
+"ref": "Prater#Galaxia",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Hochbahn",
@@ -3595,6 +10934,16 @@
 "status": "defunct"
 },
 {
+"name": "Rodelbahn",
+"refs": [
+{
+"ref": "Prater#Rodelbahn",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Vierer-Bob",
 "refs": [
 {
@@ -3622,6 +10971,112 @@
 "park": "Prater",
 "pin": "wikidata Q264752",
 "region": "Austria"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Green Snake",
+"refs": [
+{
+"ref": "De Valkenier#Green Snake",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Krummel",
+"refs": [
+{
+"ref": "De Valkenier#Krummel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Netherlands",
+"lat": 50.868,
+"location": "Valkenburg, Limburg",
+"lon": 5.824,
+"park": "Pretpark de Valkenier",
+"pin": "wikidata Q2242821",
+"region": "Netherlands"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Sega Lightning Knight",
+"refs": [
+{
+"ref": "Qingdao Joypolis#Sega Lightning Knight",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 36.07588,
+"location": "Shinan, Qingdao, Shandong",
+"lon": 120.40566,
+"park": "Qingdao Joypolis",
+"pin": "town",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Bisby's Spiral Airship",
+"refs": [
+{
+"ref": "Queens Park#Bisby's Spiral Airship",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Comet Jr.",
+"refs": [
+{
+"ref": "Queens Park#Comet Jr.",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Cyclone",
+"refs": [
+{
+"ref": "Queens Park#Cyclone",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Cyclone Racer",
+"refs": [
+{
+"ref": "Queens Park#Cyclone Racer",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 33.76902,
+"location": "Long Beach",
+"lon": -118.1916,
+"park": "Queens Park",
+"pin": "town",
+"region": "California, US"
 },
 {
 "closed_only": true,
@@ -3684,6 +11139,28 @@
 "park": "Riverside Park",
 "pin": "osm",
 "region": "Massachusetts, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure 8",
+"refs": [
+{
+"ref": "Rock Point Park#Figure 8",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.85858,
+"location": "Ellwood City",
+"lon": -80.28955,
+"park": "Rock Point Park",
+"pin": "town",
+"region": "Pennsylvania, US"
 },
 {
 "closed_only": true,
@@ -3781,6 +11258,38 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Children Coaster",
+"refs": [
+{
+"ref": "ShenZhen Children's Park#Children Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown Kiddie Coaster",
+"refs": [
+{
+"ref": "ShenZhen Children's Park#Unknown Kiddie Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 22.54457,
+"location": "Futain, Shenzhen, Guangdong",
+"lon": 114.05454,
+"park": "ShenZhen Children's Park",
+"pin": "town",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Skyscraper",
 "refs": [
 {
@@ -3807,6 +11316,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Crazy Mouse",
+"refs": [
+{
+"ref": "Boomers! Los Angeles#Crazy Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 33.99351,
+"location": "City of Industry",
+"lon": -117.91324,
+"park": "SpeedZone",
+"pin": null,
+"region": "California, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Unknown",
 "refs": [
 {
@@ -3824,6 +11355,38 @@
 "park": "Spelen bij Beelen",
 "pin": "osm",
 "region": "Netherlands"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Splash City Adventures#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Splash City Adventures#Unknown#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 30.48826,
+"location": "Pensacola",
+"lon": -87.26221,
+"park": "Splash City Adventures",
+"pin": "osm",
+"region": "Florida, US"
 },
 {
 "closed_only": true,
@@ -3873,6 +11436,48 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Dragon Roller Coaster",
+"refs": [
+{
+"ref": "Tangxia Guanguang Park#Dragon Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Forest Squirrel",
+"refs": [
+{
+"ref": "Tangxia Guanguang Park#Forest Squirrel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Tangxia Guanguang Park#Unknown",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 22.80964,
+"location": "Tangxia, Dongguan, Guangdong",
+"lon": 114.06734,
+"park": "Tangxia Guanguang Park",
+"pin": "town",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Alpine Bobled",
 "refs": [
 {
@@ -3912,6 +11517,126 @@
 "park": "Tir Prince Fun Park",
 "pin": "town",
 "region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Tony's Factory Express",
+"refs": [
+{
+"ref": "Tony's Chocolonely Chocolate Circus#Tony's Factory Express",
+"source": "coasterpedia"
+}
+],
+"status": "Planned"
+}
+],
+"country": "Netherlands",
+"lat": 52.37308,
+"location": "Amsterdam",
+"lon": 4.89245,
+"park": "Tony's Chocolonely Chocolate Circus",
+"pin": "town",
+"region": "Netherlands"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon Coaster",
+"refs": [
+{
+"ref": "Tops (Brisbane)#Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Australia",
+"lat": -27.4701,
+"location": "Brisbane, Queensland",
+"lon": 153.0211,
+"park": "Tops",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon",
+"refs": [
+{
+"ref": "Transworld#Dragon",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 53.38736,
+"location": "Liverpool, Merseyside, England",
+"lon": -3.18496,
+"park": "Transworld",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon Coaster",
+"refs": [
+{
+"ref": "Trentham Estate#Dragon Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 52.94713,
+"location": "Trentham, Staffordshire, England",
+"lon": -2.19658,
+"park": "Trentham Estate",
+"pin": "osm",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Space Plasma",
+"refs": [
+{
+"ref": "Tsukuba Expo '85#Space Plasma",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Star Jet",
+"refs": [
+{
+"ref": "Tsukuba Expo '85#Star Jet",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "Japan",
+"lat": null,
+"location": "Tsukuba Science City, Ibaraki",
+"lon": null,
+"park": "Tsukuba Expo '85",
+"pin": null,
+"region": "Japan"
 },
 {
 "closed_only": true,
@@ -3993,6 +11718,124 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Crazy Mouse",
+"refs": [
+{
+"ref": "Blackpool South Pier#Crazy Mouse",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 53.81794,
+"location": "Blackpool, Lancashire, England",
+"lon": -3.05098,
+"park": "Victoria Pier",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Gravity Road",
+"refs": [
+{
+"ref": "Washington Park#Gravity Road",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Toboggan Slide",
+"refs": [
+{
+"ref": "Washington Park#Toboggan Slide",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Toboggan Slide",
+"refs": [
+{
+"ref": "Washington Park#Toboggan Slide#",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 39.87006,
+"location": "Westville",
+"lon": -75.12652,
+"park": "Washington Park",
+"pin": "town",
+"region": "New Jersey, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Scenic Railway",
+"refs": [
+{
+"ref": "West End Park#Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Switchback Railway",
+"refs": [
+{
+"ref": "West End Park#Switchback Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 30.02528,
+"location": "New Orleans",
+"lon": -90.11667,
+"park": "West End Park",
+"pin": "wikidata Q49578614",
+"region": "Louisiana, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Wheeling Coney Island Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 42.13889,
+"location": "Wheeling",
+"lon": -87.93109,
+"park": "Wheeling Coney Island Park",
+"pin": "town",
+"region": "West Virginia, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Westcoaster Slide",
 "refs": [
 {
@@ -4060,6 +11903,93 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Spin-o-Saurus",
+"refs": [
+{
+"ref": "Wonderland Amusement Park (USA-Texas)#Spin-o-Saurus",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 35.2408,
+"location": "Amarillo",
+"lon": -101.832,
+"park": "Wonderland Park (Amarillo)",
+"pin": "wikidata Q2370456",
+"region": "Texas, US",
+"source_park": "Wonderland Park"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Junior Coaster",
+"refs": [
+{
+"ref": "Woodlawn Park#Junior Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Woodlawn Park#Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 40.22031,
+"location": "Trenton",
+"lon": -74.7659,
+"park": "Woodlawn Park",
+"pin": "town",
+"region": "New Jersey, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Family Roller Coaster",
+"refs": [
+{
+"ref": "Wroxham Barns#Family Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Go Gator",
+"refs": [
+{
+"ref": "Wroxham Barns#Go Gator",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "UK",
+"lat": 52.73431,
+"location": "Hoveton, Norfolk, England",
+"lon": 1.41358,
+"park": "Wroxham Barns",
+"pin": "osm",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Jumbo Jet",
 "refs": [
 {
@@ -4082,6 +12012,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Unknown Looping Coaster",
+"refs": [
+{
+"ref": "Xiangchenwan Amusement Park#Unknown Looping Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 33.60148,
+"location": "Yancheng, Luohe, Henan",
+"lon": 114.01205,
+"park": "Xiangchenwan Amusement Park",
+"pin": "town",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Harpy",
 "refs": [
 {
@@ -4099,6 +12051,70 @@
 "park": "Xishuangbanna Theme Park",
 "pin": null,
 "region": null
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Flying Squirrel",
+"refs": [
+{
+"ref": "Xiuquan Park#Flying Squirrel",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Fruit Worm Coaster",
+"refs": [
+{
+"ref": "Xiuquan Park#Fruit Worm Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Railcar",
+"refs": [
+{
+"ref": "Xiuquan Park#Railcar",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "China",
+"lat": 23.37386,
+"location": "Huadu, Guangzhou, Guangdong",
+"lon": 113.20649,
+"park": "Xiuquan Park",
+"pin": "wikidata Q138479369",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Scenic Railway",
+"refs": [
+{
+"ref": "Zapp's Park#Scenic Railway",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+}
+],
+"country": "USA",
+"lat": 36.73944,
+"location": "Fresno",
+"lon": -119.78483,
+"park": "Zapp's Park",
+"pin": "town",
+"region": "California, US"
 }
 ],
 "records": [
@@ -4288,7 +12304,7 @@
 "lat": null,
 "lon": null,
 "name": "Snoopy's Great Race",
-"park": "Universal Wonderland | Universal Studios Japan | Universal Studios Japan",
+"park": "Universal Studios Japan | Universal Wonderland | Universal Studios Japan",
 "ref": "Q106467186"
 },
 {
@@ -6493,7 +14509,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Great America | Six Flags Over Georgia | Six Flags Magic Mountain",
+"park": "Six Flags Over Georgia | Six Flags Great America | Six Flags Magic Mountain",
 "ref": "Q1427260"
 },
 {
@@ -6787,14 +14803,14 @@
 "lat": 28.359417,
 "lon": -81.560694,
 "name": "Rock 'n' Roller Coaster Starring Aerosmith",
-"park": "Disney's Hollywood Studios | Disney Adventure World",
+"park": "Disney Adventure World | Disney's Hollywood Studios",
 "ref": "Q1502476"
 },
 {
 "lat": 28.359417,
 "lon": -81.560694,
 "name": "Rock 'n' Roller Coaster Starring Aerosmith",
-"park": "Disney's Hollywood Studios | Disney Adventure World",
+"park": "Disney Adventure World | Disney's Hollywood Studios",
 "ref": "Q1502476"
 },
 {
@@ -7571,7 +15587,7 @@
 "lat": 51.202178,
 "lon": 4.910138,
 "name": "Oki Doki",
-"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
+"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
 "ref": "Q1777551"
 },
 {
@@ -7711,7 +15727,7 @@
 "lat": 51.64833,
 "lon": 5.050972,
 "name": "Baron 1898",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q18285730"
 },
 {
@@ -8026,14 +16042,14 @@
 "lat": null,
 "lon": null,
 "name": "Q19765421",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q19765421"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Q19765769",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q19765769"
 },
 {
@@ -8446,14 +16462,14 @@
 "lat": 28.4206,
 "lon": -81.58,
 "name": "Seven Dwarfs Mine Train",
-"park": "Magic Kingdom | Shanghai Disneyland Park",
+"park": "Shanghai Disneyland Park | Magic Kingdom",
 "ref": "Q2182970"
 },
 {
 "lat": 28.4206,
 "lon": -81.58,
 "name": "Seven Dwarfs Mine Train",
-"park": "Magic Kingdom | Shanghai Disneyland Park",
+"park": "Shanghai Disneyland Park | Magic Kingdom",
 "ref": "Q2182970"
 },
 {
@@ -10357,7 +18373,7 @@
 "lat": null,
 "lon": null,
 "name": "Greezed Lightnin'",
-"park": "Joyland Amusement Park | Six Flags AstroWorld",
+"park": "Six Flags AstroWorld | Joyland Amusement Park",
 "ref": "Q3353664"
 },
 {
@@ -11729,7 +19745,7 @@
 "lat": 34.4211,
 "lon": -118.6,
 "name": "Apocalypse",
-"park": "Six Flags Magic Mountain | Terminator",
+"park": "Terminator | Six Flags Magic Mountain",
 "ref": "Q618766"
 },
 {
@@ -12674,7 +20690,7 @@
 "lat": 43.182194,
 "lon": 10.545028,
 "name": "Freestyle",
-"park": "Canada's Wonderland | Cavallino Matto",
+"park": "Cavallino Matto | Canada's Wonderland",
 "ref": "Q7537977"
 },
 {
@@ -13374,7 +21390,7 @@
 "lat": 28.4205,
 "lon": -81.5848,
 "name": "Big Thunder Mountain Railroad",
-"park": "Frontierland at Magic Kingdom | Big Thunder Mountain Railroad",
+"park": "Big Thunder Mountain Railroad | Frontierland at Magic Kingdom",
 "ref": "Q85474505"
 },
 {
@@ -13801,7 +21817,7 @@
 "lat": null,
 "lon": null,
 "name": "Stunt Fall",
-"park": "Movie World Studios | Parque Warner Madrid | Parque Warner Madrid",
+"park": "Parque Warner Madrid | Movie World Studios | Parque Warner Madrid",
 "ref": "Q955517"
 },
 {
@@ -13940,17 +21956,31 @@
 ],
 "suggestions": [
 {
-"coaster_id": 3153,
+"coaster_id": 1088,
 "reason": "similar name, at the park",
-"ref": "Frankie's Mine Train (Great Escape)",
+"ref": "Peter Piper Pizza (South Decatur)#Dragon",
 "score": 0.99,
 "source": "coasterpedia"
 },
 {
-"coaster_id": 4720,
+"coaster_id": 1887,
 "reason": "similar name, at the park",
-"ref": "Frankie's Mine Train (Great Escape)",
+"ref": "Peter Piper Pizza (South Decatur)#Dragon",
 "score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 1493,
+"reason": "similar name, at the park",
+"ref": "Oakwood Theme Park#Treetops Rollercoaster",
+"score": 0.88,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 1492,
+"reason": "similar name, at the park",
+"ref": "Oakwood Theme Park#Speed",
+"score": 0.85,
 "source": "coasterpedia"
 }
 ]

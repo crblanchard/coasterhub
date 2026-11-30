@@ -752,6 +752,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Crazy Cat Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Crazy Crocodile",
 "source": "coasterpedia"
 },
@@ -3637,6 +3644,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Super Big Gulp",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Super Cyclone (Wade Shows, Inc.)",
 "source": "coasterpedia"
 },
 {
@@ -7256,6 +7270,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Flying Viking",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3153,
+"decision": "approve",
+"kind": "match",
+"ref": "Frankie's Mine Train (Great Escape)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4720,
+"decision": "approve",
+"kind": "match",
+"ref": "Frankie's Mine Train (Great Escape)",
 "source": "coasterpedia"
 },
 {
