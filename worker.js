@@ -3359,12 +3359,12 @@ export default {
       // /sources: counts of where the live stats come from. Public, cached.
       if (request.method === "GET" && path === "/api/sources") {
         try { await env.DB.prepare("SELECT 1 FROM coaster_sources LIMIT 1").first(); }
-        catch (e) { return err(503, "the switch has not run yet"); }
+        catch (e) { return err(503, "the review data is not set up yet"); }
         return edgePut(ctx, request, json(await getSourcesSummary(env), 200, LIST_CACHE));
       }
       if (request.method === "GET" && path === "/api/cutover/review") {
         try { await env.DB.prepare("SELECT 1 FROM coaster_sources LIMIT 1").first(); }
-        catch (e) { return err(503, "the switch has not run yet"); }
+        catch (e) { return err(503, "the review data is not set up yet"); }
         return json(await getPostLaunch(env));
       }
       if (request.method === "GET" && path === "/api/cutover") {

@@ -19,7 +19,8 @@ FROM (VALUES
   ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),('Vekoma Roller Skaters','Vekoma Roller Skater'),
   ('Vekoma SFCs','Vekoma Suspended Family Coaster'),('Vekoma SLCs','Vekoma Suspended Looping Coaster'),
   ('Wacky Worms','Wacky Worm'),('Zamperla Family Gravity Coasters','Zamperla Family Gravity Coaster'),
-  ('Zamperla Volares','Zamperla Volare'),('Zierer Tivolis','Zierer Tivoli')) r
+  ('Zamperla Volares','Zamperla Volare'),('Zierer Tivolis','Zierer Tivoli'),
+  ('Zyklons','Pinfari Zyklon'),('Zyklons','Interpark Zyklon')) r
 JOIN clone_groups g ON g.name = r.column1
 JOIN coasters c ON c.model = r.column2
 WHERE NOT EXISTS (SELECT 1 FROM clone_members m WHERE m.coaster = c.id)
@@ -34,7 +35,8 @@ SELECT c.id, g.id FROM (VALUES
   ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),('Vekoma Roller Skaters','Vekoma Roller Skater'),
   ('Vekoma SFCs','Vekoma Suspended Family Coaster'),('Vekoma SLCs','Vekoma Suspended Looping Coaster'),
   ('Wacky Worms','Wacky Worm'),('Zamperla Family Gravity Coasters','Zamperla Family Gravity Coaster'),
-  ('Zamperla Volares','Zamperla Volare'),('Zierer Tivolis','Zierer Tivoli')) r
+  ('Zamperla Volares','Zamperla Volare'),('Zierer Tivolis','Zierer Tivoli'),
+  ('Zyklons','Pinfari Zyklon'),('Zyklons','Interpark Zyklon')) r
 JOIN clone_groups g ON g.name = r.column1
 JOIN coasters c ON c.model = r.column2
 WHERE NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id);

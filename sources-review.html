@@ -206,7 +206,7 @@
 <section class="block" style="padding-top:22px"><div class="container">
   <div id="loading">Loading…</div>
   <div id="ui" hidden>
-    <p class="intro">The site runs on open data now (Coasterpedia, Wikidata, OpenStreetMap). Every Monday the sources are pulled again, and anything new lands in these lists. Approving here changes the live site. The data from before the switch is kept as the RCDB backup.</p>
+    <p class="intro">Every Monday Coasterpedia, Wikidata, Wikipedia and OpenStreetMap are pulled again, and anything new lands in these lists. Approving here changes the live site.</p>
     <div class="tracker" id="tracker"></div>
 
     <h2 id="tab-h"></h2>
@@ -262,7 +262,7 @@ const TABS = {
     p: 'A model for each, from the sources (Coasterpedia&rsquo;s product, Wikipedia&rsquo;s model) written the site&rsquo;s way with the maker in front, or estimated from a coaster by the same maker with the same height and length. &ldquo;On the site&rdquo; means it matches a model you already have; &ldquo;new&rdquo; would start one. Edit the box before using it if the name is off; Skip leaves the coaster without a model and it won&rsquo;t come back.',
     f: [['', 'All'], ['have', 'Matches a model on the site'], ['new', 'Would be a new model'], ['est', 'Estimates from stats'], ['open', 'Operating only']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
-    p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no maker, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article (not RCDB), and they arrive here on the next Monday refresh.',
+    p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no maker, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article, and they arrive here on the next Monday refresh.',
     f: [['ridden', 'Ridden by someone here'], ['bare', 'Name only'], ['', 'All'], ['nolink', 'No open source at all']] },
 };
 const $ = id => document.getElementById(id);
