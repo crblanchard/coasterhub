@@ -42,7 +42,7 @@
   .joinline{margin:0 0 14px;font-size:.92rem;color:var(--muted)}
   .joinline a{color:var(--accent2);font-weight:600;text-decoration:none}
   /* The country flag beside the location in the hero (2026-11-30). */
-  .kindline .hflag2{display:inline-block;width:20px;height:15px;margin:0 6px 0 0;vertical-align:-2px}
+  .kindline .hflag2{display:inline-block;width:20px;height:15px;margin:0 8px 0 12px;vertical-align:-2px}
   .cxmore .former{color:var(--muted);font-size:.84rem;margin:0 0 10px}
   .cxmore .former b{color:var(--fg)}
   #parkphotos{margin:18px 0 6px}
@@ -202,7 +202,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // next to the location at the top of the park page").
   if(meta.region){ var rg=String(meta.region), cn=/, US$/.test(rg)||rg==='US' ? 'United States' : rg;
     var hf=CoasterHub.flagImg(cn, 'cflag hflag2'), ra=$('hero_sub').querySelector('a');
-    if(hf && ra) ra.insertAdjacentHTML('beforebegin', hf); }
+    // The flag stands in for the "·" (Carter, 2026-11-30: "don't need dot
+    // between park and flag").
+    if(hf && ra){ var dot=$('hero_sub').querySelector('i'); if(dot) dot.remove(); ra.insertAdjacentHTML('beforebegin', hf); } }
   // Its former names after that (Carter, 2026-11-30: "six flags st louis
   // should still be former name of mid america adventure").
   var wasNames=((LIST&&LIST.parkAliases)||[]).filter(function(a){ return a.p===PARK && a.n && a.n!==PARK; }).map(function(a){ return a.n; });
