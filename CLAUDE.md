@@ -333,6 +333,12 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
   To test `_redirects` for real, run wrangler's local dev server — handoff, 2026-09-25.
 - **Don't commit a `wrangler.jsonc` binding that isn't provisioned yet** — the
   automatic deploy fails on it.
+- **The deploy uploads the whole repo folder, minus `.assetsignore`.** `.git`
+  was not in it until 2026-11-30: a git pack passed Workers' 25 MiB per-file
+  cap and every build failed silently for a day ("Asset too large"). Check a
+  push actually deployed (the commit's "Workers Builds" check), and test with
+  `npx wrangler deploy --dry-run --outdir /tmp/x` — it reports what the real
+  build would choke on.
 - **Code that needs a migration must degrade to a 503 naming the file**, never a
   500, because there is always a window where the code is live and the migration
   isn't.
