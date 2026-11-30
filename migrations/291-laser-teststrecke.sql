@@ -1,0 +1,12 @@
+-- 291: Dorney Park's "Teststrecke" was called Laser there, 1986 to 2008, and
+-- runs now as Teststrecke at the Wiener Prater (Carter, 2026-11-30). The
+-- Dorney row (a park-table import carrying its later name and a 1979 date)
+-- becomes Laser, 1986-2008; a Teststrecke row goes in at the Prater with the
+-- same track stats (opening there not known, so NULL), and the two are one ride,
+-- the Prater row the home. Nobody had logged the Dorney row. Safe to run twice.
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_renamed', 'Laser', NULL, json_object('id', id, 'from', 'Teststrecke', 'park', 'Dorney Park') FROM coasters WHERE name = 'Teststrecke' AND park = 'Dorney Park';
+UPDATE coasters SET name = 'Laser', yr = 1986, opened = '1986', openedPrec = 'year', closed = '2008', closedPrec = 'year' WHERE name = 'Teststrecke' AND park = 'Dorney Park';
+INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, yr, opened, openedPrec, closed, closedPrec, laps) SELECT (SELECT MAX(id) FROM coasters) + 1, 'Teststrecke', 'Wiener Prater', COALESCE(type, 'Steel'), manu, model, h, s, l, inv, dur, NULL, NULL, NULL, NULL, NULL, 1 FROM coasters WHERE name = 'Laser' AND park = 'Dorney Park' AND NOT EXISTS (SELECT 1 FROM coasters WHERE name = 'Teststrecke' AND park = 'Wiener Prater');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_added', c.name, NULL, json_object('id', c.id, 'park', c.park) FROM coasters c WHERE c.name = 'Teststrecke' AND c.park = 'Wiener Prater' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'coaster_added' AND json_extract(a.detail, '$.id') = c.id);
+INSERT OR IGNORE INTO same_ride (coaster, ride) SELECT c.id, h.id FROM coasters c, coasters h WHERE h.name = 'Teststrecke' AND h.park = 'Wiener Prater' AND (c.id = h.id OR (c.name = 'Laser' AND c.park = 'Dorney Park'));
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'same_ride_set', h.name, (SELECT COUNT(*) FROM same_ride s WHERE s.ride = h.id), json_object('ride', h.id, 'at', (SELECT json_group_array(json_object('id', c.id, 'park', c.park, 'name', c.name)) FROM coasters c JOIN same_ride s ON s.coaster = c.id WHERE s.ride = h.id), 'via', '291') FROM coasters h WHERE h.name = 'Teststrecke' AND h.park = 'Wiener Prater' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'same_ride_set' AND a.detail LIKE '%"via":"291"%');
