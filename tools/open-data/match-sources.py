@@ -162,6 +162,9 @@ def cp_park_rows():
             raw = dict(x, park=park, location=b.get('location'), country=b.get('country'), state=b.get('state'),
                        status=status, source_table=r['title'])
             raw.pop('link', None)
+            # The ride's page at its other home, kept so a relocation can be
+            # linked (open_raw k='page'; Carter, 2026-11-30: "check for relocations").
+            if lk in pages: raw['page'] = x.get('link')
             items.append(dict(source='coasterpedia', ref=ref, name=name, park=park, names=names, parks=pnames,
                               lat=lat, lon=lon, raw=raw, facts=f))
 
