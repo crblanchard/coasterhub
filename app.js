@@ -3650,6 +3650,17 @@
   // itself an <a>, and an <a> inside one is not allowed, so these are spans
   // with data-href; openableCoasters follows them once the row is open.
   // kind: "place" (park · region), "park", or "model" (the model, or maker).
+  // A country flag for a coaster, from its park's region ("Ohio, US" or a
+  // country name). Beside the rank on Global lists (Carter, 2026-11-30, after
+  // mockups: flag beside the number, a little smaller on phones). The SVGs are
+  // flag-icons (MIT, flags/LICENSE), vendored as /flags/<iso>.svg because
+  // Windows draws emoji flags as two letters. "" when the country is unknown.
+  var FLAG_ISO = {"Afghanistan":"af","Albania":"al","Algeria":"dz","Andorra":"ad","Angola":"ao","Argentina":"ar","Australia":"au","Austria":"at","Azerbaijan":"az","Bahrain":"bh","Bangladesh":"bd","Belarus":"by","Belgium":"be","Bolivia":"bo","Botswana":"bw","Brazil":"br","Brunei":"bn","Bulgaria":"bg","Canada":"ca","Chile":"cl","China":"cn","Colombia":"co","Costa Rica":"cr","Croatia":"hr","Cuba":"cu","Cyprus":"cy","Czechia":"cz","Denmark":"dk","Dominican Republic":"do","Ecuador":"ec","Egypt":"eg","Estonia":"ee","Ethiopia":"et","Finland":"fi","France":"fr","Georgia":"ge","Germany":"de","Greece":"gr","Guatemala":"gt","Haiti":"ht","Hong Kong":"hk","Hungary":"hu","India":"in","Indonesia":"id","Iraq":"iq","Ireland":"ie","Israel":"il","Italy":"it","Jamaica":"jm","Japan":"jp","Jordan":"jo","Kazakhstan":"kz","Kosovo":"xk","Kuwait":"kw","Kyrgyzstan":"kg","Latvia":"lv","Lithuania":"lt","Malaysia":"my","Malta":"mt","Mauritius":"mu","Mexico":"mx","Moldova":"md","Mongolia":"mn","Montenegro":"me","Morocco":"ma","Myanmar":"mm","Netherlands":"nl","New Zealand":"nz","North Korea":"kp","Norway":"no","Oman":"om","Pakistan":"pk","Peru":"pe","Philippines":"ph","Poland":"pl","Portugal":"pt","Qatar":"qa","Russia":"ru","Saudi Arabia":"sa","Serbia":"rs","Singapore":"sg","Slovakia":"sk","South Africa":"za","South Korea":"kr","Spain":"es","Sri Lanka":"lk","Sweden":"se","Switzerland":"ch","Taiwan":"tw","Thailand":"th","Togo":"tg","Trinidad and Tobago":"tt","Tunisia":"tn","Turkey":"tr","Turkmenistan":"tm","Ukraine":"ua","United Arab Emirates":"ae","United Kingdom":"gb","United States":"us","Uruguay":"uy","Uzbekistan":"uz","Venezuela":"ve","Vietnam":"vn","Yemen":"ye"};
+  function flagFor(c) {
+    var reg = String((PARKS_SEEN[c.park] || {}).region || "");
+    var name = /, US$/.test(reg) ? "United States" : reg, iso = FLAG_ISO[name];
+    return iso ? '<img class="cflag" src="/flags/' + iso + '.svg" alt="' + searchEsc(name) + '" title="' + searchEsc(name) + '" width="20" height="15" loading="lazy" decoding="async">' : "";
+  }
   function ctxLinks(c, kind) {
     var E = searchEsc, parts = [];
     if (kind === "place" || kind === "park") {
@@ -4058,7 +4069,7 @@
         st.rows = {};
         body = (rows.length ? '<div class="panel">' + cut(rows).map(function (r, i) {
           var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
-          return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk">' + r.pos + '</span>'
+          return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + r.pos + '</span>' + flagFor(c) + '</span>'
             + '<span class="two"><span class="cn">' + E((r.g.sides && r.g.sides.length > 1 && r.g.race) || c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The model too, as /rankings' Global list shows it (2026-09-28).
             + (opts.model !== false && c.model ? '<span class="md">' + E(modelLabel(c.model)) + '</span>' : '')

@@ -210,6 +210,16 @@ a.crow.open{background:var(--soft);border-bottom-color:transparent}
   .ranksec a.crow .two .pk{flex:none;max-width:100%;font-size:.78rem}
 }
 .ranksec a.crow .rk{font-size:1.05rem;min-width:2.4em}
+/* Global rows: the rank, then the ride's country flag (app.js flagFor). The
+   number sits in a fixed-width slot so every flag lines up, #10 included;
+   a little smaller on phones (Carter, 2026-11-30). */
+.ranksec a.crow .rk.fl{display:inline-flex;align-items:center;gap:8px}
+.ranksec a.crow .rk.fl .rn{display:inline-block;min-width:1.9em}
+.cflag{flex:none;display:block;width:22px;height:16.5px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+@media (max-width:680px){
+  .ranksec a.crow .rk.fl{gap:6px}
+  .cflag{width:17px;height:12.75px}
+}
 .ranksec a.crow{align-items:center}
 @media (max-width:560px){
   .mlist .vct{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3}
