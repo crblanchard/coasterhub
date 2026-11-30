@@ -6,14 +6,49 @@
 "qid": "Q3094227"
 },
 {
-"coaster_id": 3992,
-"method": "name+park",
-"qid": "Q3094227"
-},
-{
 "coaster_id": 200,
 "method": "name+park",
 "qid": "Q798461"
+},
+{
+"coaster_id": 4140,
+"method": "name+park",
+"qid": "Q971592"
+},
+{
+"coaster_id": 4141,
+"method": "name+park",
+"qid": "Q971592"
+},
+{
+"coaster_id": 297,
+"method": "name+park",
+"qid": "Q1242578"
+},
+{
+"coaster_id": 4361,
+"method": "name+park",
+"qid": "Q1242578"
+},
+{
+"coaster_id": 366,
+"method": "name+coords",
+"qid": "Q1500904"
+},
+{
+"coaster_id": 4587,
+"method": "name+coords",
+"qid": "Q1500904"
+},
+{
+"coaster_id": 382,
+"method": "name+park",
+"qid": "Q1135493"
+},
+{
+"coaster_id": 4529,
+"method": "name+park",
+"qid": "Q1135493"
 },
 {
 "coaster_id": 1264,
@@ -26,14 +61,39 @@
 "qid": "Q2182970"
 },
 {
-"coaster_id": 3773,
+"coaster_id": 4414,
 "method": "name+park",
-"qid": "Q15044164"
+"qid": "Q2229119"
 },
 {
-"coaster_id": 3853,
+"coaster_id": 3630,
+"method": "name+coords",
+"qid": "Q2131335"
+},
+{
+"coaster_id": 4135,
 "method": "name+park",
-"qid": "Q15044164"
+"qid": "Q2131335"
+},
+{
+"coaster_id": 4127,
+"method": "name+park",
+"qid": "Q7718972"
+},
+{
+"coaster_id": 4128,
+"method": "name+park",
+"qid": "Q6189183"
+},
+{
+"coaster_id": 4256,
+"method": "name+park",
+"qid": "Q888394"
+},
+{
+"coaster_id": 4258,
+"method": "name+park",
+"qid": "Q888394"
 }
 ],
 "matches": {
@@ -1038,21 +1098,16 @@
 "67": {
 "captainCoaster": null,
 "facts": {
-"manu": {
+"closed": {
 "cites_rcdb": false,
-"prec": null,
-"v": "MACK Rides"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
+"prec": "month",
+"v": "2010-10"
 }
 },
-"label": "Goofy's Sky School",
-"method": "name+coords",
-"osm": "108865231",
-"qid": "Q3327600"
+"label": "Mulholland Madness",
+"method": "approved",
+"osm": null,
+"qid": "Q16665502"
 },
 "68": {
 "captainCoaster": null,
@@ -1852,26 +1907,21 @@
 "110": {
 "captainCoaster": null,
 "facts": {
-"manu": {
+"closed": {
 "cites_rcdb": false,
-"prec": null,
-"v": "Bolliger & Mabillard"
+"prec": "day",
+"v": "2014-10-19"
 },
 "opened": {
 "cites_rcdb": false,
 "prec": "day",
-"v": "2015-05-09"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
+"v": "1996-05-11"
 }
 },
-"label": "Rougarou",
-"method": "name+park",
-"osm": "844463815",
-"qid": "Q1476401"
+"label": "Mantis",
+"method": "approved",
+"osm": null,
+"qid": "Q112689934"
 },
 "111": {
 "captainCoaster": null,
@@ -3710,7 +3760,7 @@
 }
 },
 "label": "The Boss",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q1502567"
 },
@@ -3743,7 +3793,7 @@
 }
 },
 "label": "Boomerang",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q7887822"
 },
@@ -3800,7 +3850,7 @@
 }
 },
 "label": "American Thunder",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q467059"
 },
@@ -4467,25 +4517,6 @@
 "method": "name+park",
 "osm": "96577036",
 "qid": "Q2260635"
-},
-"297": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Arrow Dynamics"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "The Bat",
-"method": "name+park",
-"osm": "96577065",
-"qid": "Q1242578"
 },
 "298": {
 "captainCoaster": null,
@@ -5350,20 +5381,6 @@
 "osm": "405891521",
 "qid": "Q677558"
 },
-"366": {
-"captainCoaster": null,
-"facts": {
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Wood"
-}
-},
-"label": "Thunderbolt",
-"method": "name+coords",
-"osm": null,
-"qid": "Q1500904"
-},
 "367": {
 "captainCoaster": "2091",
 "facts": {
@@ -5425,30 +5442,6 @@
 "method": "name+coords",
 "osm": "767957677",
 "qid": "Q7508555"
-},
-"382": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Intamin"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "day",
-"v": "2003-04-30"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Half Pipe",
-"method": "name+park",
-"osm": null,
-"qid": "Q1135493"
 },
 "383": {
 "captainCoaster": null,
@@ -7082,7 +7075,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Vekoma"
 },
 "opened": {
 "cites_rcdb": false,
@@ -7993,6 +7986,14 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q15077669"
+},
+"504": {
+"captainCoaster": null,
+"facts": {},
+"label": "Draak",
+"method": "name+park",
+"osm": null,
+"qid": "Q2197328"
 },
 "505": {
 "captainCoaster": null,
@@ -9306,6 +9307,25 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q2534606"
+},
+"604": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "E&F Miler Industries"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lucy's Crabbie Cabbie",
+"method": "approved",
+"osm": "241559222",
+"qid": "Q6698139"
 },
 "605": {
 "captainCoaster": null,
@@ -12376,6 +12396,50 @@
 "osm": "2300215651",
 "qid": "Q443680"
 },
+"902": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 163
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 131.2
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 2296.6
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Gerstlauer"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2009-04-09"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 62.1
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Escape of Novgorod",
+"method": "approved",
+"osm": null,
+"qid": "Q828592"
+},
 "903": {
 "captainCoaster": null,
 "facts": {
@@ -12902,6 +12966,30 @@
 "method": "name+coords",
 "osm": "1407168380",
 "qid": "Q1104428"
+},
+"946": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Bolliger & Mabillard"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2002"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Batman: Arkham Asylum (roller coaster)",
+"method": "approved",
+"osm": null,
+"qid": "Q2891574"
 },
 "947": {
 "captainCoaster": null,
@@ -17808,14 +17896,6 @@
 "osm": null,
 "qid": "Q16325217"
 },
-"1606": {
-"captainCoaster": null,
-"facts": {},
-"label": "Draak",
-"method": "name+park",
-"osm": null,
-"qid": "Q2197328"
-},
 "1612": {
 "captainCoaster": null,
 "facts": {
@@ -21059,6 +21139,20 @@
 "osm": null,
 "qid": "Q131430980"
 },
+"2300": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "",
+"method": "approved",
+"osm": null,
+"qid": "Q1328401"
+},
 "2308": {
 "captainCoaster": null,
 "facts": {
@@ -21462,6 +21556,14 @@
 "osm": null,
 "qid": "Q131466492"
 },
+"2781": {
+"captainCoaster": null,
+"facts": {},
+"label": "Alpyland",
+"method": "approved",
+"osm": null,
+"qid": "Q114683849"
+},
 "2793": {
 "captainCoaster": null,
 "facts": {
@@ -21617,6 +21719,20 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q18207905"
+},
+"3090": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+}
+},
+"label": "",
+"method": "approved",
+"osm": null,
+"qid": "Q140484881"
 },
 "3099": {
 "captainCoaster": null,
@@ -22194,6 +22310,20 @@
 "osm": null,
 "qid": "Q15047488"
 },
+"3562": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Crystal Beach Cyclone",
+"method": "approved",
+"osm": null,
+"qid": "Q523479"
+},
 "3594": {
 "captainCoaster": null,
 "facts": {
@@ -22222,25 +22352,6 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q917073"
-},
-"3630": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Arrow Development"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Afterburner",
-"method": "name+coords",
-"osm": null,
-"qid": "Q2131335"
 },
 "3642": {
 "captainCoaster": null,
@@ -22379,6 +22490,20 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q30609857"
+},
+"3773": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Flip Flap Railway",
+"method": "approved",
+"osm": null,
+"qid": "Q15044164"
 },
 "3793": {
 "captainCoaster": null,
@@ -22630,6 +22755,25 @@
 "osm": null,
 "qid": "Q15047502"
 },
+"3992": {
+"captainCoaster": null,
+"facts": {
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1996"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Gadget's Go Coaster",
+"method": "approved",
+"osm": "107280551",
+"qid": "Q3094227"
+},
 "4034": {
 "captainCoaster": null,
 "facts": {
@@ -22734,33 +22878,6 @@
 "osm": null,
 "qid": "Q15047501"
 },
-"4097": {
-"captainCoaster": null,
-"facts": {},
-"label": "Orphan Rocker",
-"method": "name+coords",
-"osm": null,
-"qid": "Q1283422"
-},
-"4099": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Intamin"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Skyscraper",
-"method": "name+park",
-"osm": null,
-"qid": "Q18378567"
-},
 "4114": {
 "captainCoaster": null,
 "facts": {
@@ -22779,6 +22896,1970 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q2783776"
+},
+"4133": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Pipeline Express",
+"method": "name+park",
+"osm": null,
+"qid": "Q7197267"
+},
+"4136": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2000-09-04"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1993"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lightning Bolt",
+"method": "name+park",
+"osm": null,
+"qid": "Q85846399"
+},
+"4160": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1990"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1986"
+}
+},
+"label": "Black Hole",
+"method": "name+park",
+"osm": null,
+"qid": "Q26272007"
+},
+"4162": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Tornado",
+"method": "name+park",
+"osm": null,
+"qid": "Q2522445"
+},
+"4183": {
+"captainCoaster": null,
+"facts": {},
+"label": "Looping Star",
+"method": "name+park",
+"osm": null,
+"qid": "Q19974087"
+},
+"4188": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Pinfari"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Shock Wave",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7499849"
+},
+"4191": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Dynamics"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1992-04-04"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Drachen Fire",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1254197"
+},
+"4192": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Glissade",
+"method": "name+park",
+"osm": null,
+"qid": "Q5569937"
+},
+"4198": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Dynamics"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Thunderbolt Express",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7799116"
+},
+"4201": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2000"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1970"
+}
+},
+"label": "Jet-Star",
+"method": "name+park",
+"osm": null,
+"qid": "Q141641971"
+},
+"4202": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "E&F Miler Industries"
+}
+},
+"label": "Star Jet",
+"method": "name+park",
+"osm": null,
+"qid": "Q30642835"
+},
+"4205": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Disaster Transport",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1228345"
+},
+"4206": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "WildCat",
+"method": "name+coords",
+"osm": null,
+"qid": "Q3568102"
+},
+"4207": {
+"captainCoaster": null,
+"facts": {},
+"label": "Cyclone",
+"method": "name+park",
+"osm": null,
+"qid": "Q112689874"
+},
+"4221": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "10 Inversion Roller Coaster",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2806797"
+},
+"4232": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2002"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Philadelphia Toboggan Coasters"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1919"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Jack Rabbit",
+"method": "name+coords",
+"osm": null,
+"qid": "Q96418654"
+},
+"4235": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Pinfari"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Looping Star",
+"method": "name+coords",
+"osm": null,
+"qid": "Q6675884"
+},
+"4238": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Toboggan",
+"method": "name+park",
+"osm": null,
+"qid": "Q7811715"
+},
+"4240": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Roller Coaster",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7361013"
+},
+"4244": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Dinn Corporation"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Hercules",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1609595"
+},
+"4245": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Allan Herschell"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Steel First",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7605670"
+},
+"4248": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Maurer S\u00f6hne"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "G Force",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1356242"
+},
+"4255": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2009-06-19"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Dinn Corporation"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1991-07-01"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Pegasus",
+"method": "name+park",
+"osm": null,
+"qid": "Q674369"
+},
+"4262": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Allan Herschell"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Wild Kitty",
+"method": "name+coords",
+"osm": null,
+"qid": "Q5016151"
+},
+"4285": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Time Machine",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2414672"
+},
+"4289": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2021-08-11"
+},
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 59
+},
+"h": {
+"cites_rcdb": true,
+"prec": null,
+"v": 160.8
+},
+"l": {
+"cites_rcdb": true,
+"prec": null,
+"v": 3900.9
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "S&S Worldwide"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2001-12-21"
+},
+"s": {
+"cites_rcdb": true,
+"prec": null,
+"v": 106.9
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Dodonpa",
+"method": "name+park",
+"osm": null,
+"qid": "Q1234462"
+},
+"4290": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "month",
+"v": "2000-04"
+},
+"h": {
+"cites_rcdb": true,
+"prec": null,
+"v": 229.7
+},
+"l": {
+"cites_rcdb": true,
+"prec": null,
+"v": 1509.2
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Meisho"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1983-06-24"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Moonsault Scramble",
+"method": "name+park",
+"osm": null,
+"qid": "Q1141555"
+},
+"4304": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1965"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1931"
+}
+},
+"label": "Berg och dalbanan",
+"method": "name+park",
+"osm": null,
+"qid": "Q21037241"
+},
+"4312": {
+"captainCoaster": null,
+"facts": {},
+"label": "Rasender Roland",
+"method": "name+park",
+"osm": "748170122",
+"qid": "Q2131867"
+},
+"4316": {
+"captainCoaster": null,
+"facts": {
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2012-04-29"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Dauling Dragon",
+"method": "name+park",
+"osm": null,
+"qid": "Q2593117"
+},
+"4323": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+}
+},
+"label": "Toboggan",
+"method": "name+park",
+"osm": null,
+"qid": "Q7811716"
+},
+"4330": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Dragon Wagon",
+"method": "name+coords",
+"osm": null,
+"qid": "Q16930998"
+},
+"4355": {
+"captainCoaster": null,
+"facts": {
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 2260.0
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2004-04-10"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "The Gauntlet",
+"method": "name+coords",
+"osm": null,
+"qid": "Q96408757"
+},
+"4358": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "S&S Worldwide"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Hypersonic XLC",
+"method": "name+park",
+"osm": null,
+"qid": "Q1640820"
+},
+"4360": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "TOGO"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "King Cobra",
+"method": "name+park",
+"osm": null,
+"qid": "Q1742012"
+},
+"4365": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "High Speed Thrill Coaster",
+"method": "name+park",
+"osm": null,
+"qid": "Q12060067"
+},
+"4366": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1996"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1976"
+}
+},
+"label": "Wacky Soap Box Racers",
+"method": "name+park",
+"osm": null,
+"qid": "Q3564952"
+},
+"4367": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Windjammer Surf Racers",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2583642"
+},
+"4371": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Bolliger & Mabillard"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lightning",
+"method": "name+park",
+"osm": null,
+"qid": "Q3238476"
+},
+"4376": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Green Dragon",
+"method": "name+coords",
+"osm": null,
+"qid": "Q5602481"
+},
+"4379": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Leap-The-Dips",
+"method": "name+coords",
+"osm": "4801864881",
+"qid": "Q1125804"
+},
+"4380": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Toboggan",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7811717"
+},
+"4382": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Allan Herschell"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Little Leaper",
+"method": "name+coords",
+"osm": null,
+"qid": "Q6650672"
+},
+"4403": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Premier Rides"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Vonkaputous",
+"method": "name+park",
+"osm": null,
+"qid": "Q1800024"
+},
+"4405": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1987-09-20"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1923-05-19"
+}
+},
+"label": "Gamla bergbanan",
+"method": "name+park",
+"osm": null,
+"qid": "Q10502454"
+},
+"4406": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1995"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1980"
+}
+},
+"label": "Lisebergsloopen",
+"method": "name+park",
+"osm": null,
+"qid": "Q10563200"
+},
+"4408": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Twist n' Shout",
+"method": "name+coords",
+"osm": null,
+"qid": "Q15047794"
+},
+"4410": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Drop the Dip",
+"method": "name+coords",
+"osm": null,
+"qid": "Q39052990"
+},
+"4415": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Switchback Railway",
+"method": "name+coords",
+"osm": null,
+"qid": "Q771363"
+},
+"4436": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Jumbo Jet (Morey's Piers)",
+"method": "name+park",
+"osm": null,
+"qid": "Q15047523"
+},
+"4437": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Katapult",
+"method": "name+coords",
+"osm": null,
+"qid": "Q6375124"
+},
+"4438": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Pinfari"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "RC-48",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7275993"
+},
+"4447": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2018-01-28"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "White Cyclone",
+"method": "name+coords",
+"osm": null,
+"qid": "Q917792"
+},
+"4462": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Zip",
+"method": "name+coords",
+"osm": null,
+"qid": "Q30609867"
+},
+"4485": {
+"captainCoaster": null,
+"facts": {},
+"label": "Vertigorama",
+"method": "name+coords",
+"osm": "11988893998",
+"qid": "Q2518728"
+},
+"4492": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2001"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+}
+},
+"label": "Grand-Canyon-Bahn",
+"method": "name+park",
+"osm": null,
+"qid": "Q1542448"
+},
+"4499": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Corkscrew",
+"method": "name+park",
+"osm": null,
+"qid": "Q5170867"
+},
+"4502": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Airplane Coaster",
+"method": "name+park",
+"osm": null,
+"qid": "Q39053549"
+},
+"4513": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2018"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2000"
+}
+},
+"label": "Vleermuis",
+"method": "name+park",
+"osm": null,
+"qid": "Q16682855"
+},
+"4514": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Super Wirbel",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2368124"
+},
+"4515": {
+"captainCoaster": null,
+"facts": {},
+"label": "Hollys wilde Autofahrt",
+"method": "name+park",
+"osm": null,
+"qid": "Q1624900"
+},
+"4517": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "El Diablo",
+"method": "name+park",
+"osm": null,
+"qid": "Q387867"
+},
+"4530": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2009"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1987"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Korkkiruuvi",
+"method": "name+park",
+"osm": null,
+"qid": "Q11872623"
+},
+"4535": {
+"captainCoaster": null,
+"facts": {
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 1443.6
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1982"
+}
+},
+"label": "Tukkijoki",
+"method": "name+park",
+"osm": null,
+"qid": "Q19710707"
+},
+"4538": {
+"captainCoaster": null,
+"facts": {
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1982"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Thrillseeker",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7798217"
+},
+"4542": {
+"captainCoaster": null,
+"facts": {},
+"label": "Chura Racer",
+"method": "name+park",
+"osm": null,
+"qid": "Q130349483"
+},
+"4546": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Herschend Family Entertainment"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Fire on the Mountain",
+"method": "name+coords",
+"osm": null,
+"qid": "Q5451597"
+},
+"4551": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Giant Skyrocket",
+"method": "name+coords",
+"osm": null,
+"qid": "Q25222122"
+},
+"4552": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Dynamics"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Great American Scream Machine",
+"method": "name+park",
+"osm": null,
+"qid": "Q1334442"
+},
+"4553": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "TOGO"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Viper",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2527563"
+},
+"4554": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+}
+},
+"label": "Alpen Blitz",
+"method": "name+park",
+"osm": null,
+"qid": "Q4734788"
+},
+"4555": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Rolling Thunder",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1139712"
+},
+"4556": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Wild Rider",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2597491"
+},
+"4557": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Batman & Robin: The Chiller",
+"method": "name+coords",
+"osm": null,
+"qid": "Q167509"
+},
+"4558": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Jumbo Jet",
+"method": "name+park",
+"osm": null,
+"qid": "Q3927849"
+},
+"4559": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Development"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lightnin' Loops",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1959921"
+},
+"4560": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lil' Thunder",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2310545"
+},
+"4561": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Big Fury",
+"method": "name+park",
+"osm": null,
+"qid": "Q2510025"
+},
+"4562": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "TOGO"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Ultra Twister",
+"method": "name+park",
+"osm": null,
+"qid": "Q2155457"
+},
+"4563": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Dynamics"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Shockwave",
+"method": "name+park",
+"osm": null,
+"qid": "Q2279724"
+},
+"4564": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Alpine Bobsled",
+"method": "name+coords",
+"osm": null,
+"qid": "Q654876"
+},
+"4565": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Dinn Corporation"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Psyclone",
+"method": "name+park",
+"osm": null,
+"qid": "Q2116105"
+},
+"4566": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Flashback",
+"method": "name+park",
+"osm": null,
+"qid": "Q1427260"
+},
+"4567": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+}
+},
+"label": "Boomerang",
+"method": "name+park",
+"osm": null,
+"qid": "Q4943492"
+},
+"4571": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Cyclone",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1147558"
+},
+"4573": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Wile E. Coyote Canyon Blaster",
+"method": "name+coords",
+"osm": "1073708910",
+"qid": "Q2241984"
+},
+"4579": {
+"captainCoaster": null,
+"facts": {},
+"label": "Quantum Leap",
+"method": "name+park",
+"osm": null,
+"qid": "Q98933691"
+},
+"4580": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "MACK Rides"
+}
+},
+"label": "Zmey Gorynych",
+"method": "name+park",
+"osm": null,
+"qid": "Q98934637"
+},
+"4581": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Venus GP",
+"method": "name+coords",
+"osm": null,
+"qid": "Q60988197"
+},
+"4585": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Loop the Loop",
+"method": "name+coords",
+"osm": null,
+"qid": "Q15046119"
+},
+"4586": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1914"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1907"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Rough Riders",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7370852"
+},
+"4592": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lost City of Gold",
+"method": "name+coords",
+"osm": null,
+"qid": "Q3259820"
+},
+"4596": {
+"captainCoaster": null,
+"facts": {},
+"label": "Magnus Colossus",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1884526"
+},
+"4601": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2022-07-14"
+},
+"h": {
+"cites_rcdb": true,
+"prec": null,
+"v": 68.9
+},
+"l": {
+"cites_rcdb": true,
+"prec": null,
+"v": 1312.3
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Sartori"
+},
+"opened": {
+"cites_rcdb": true,
+"prec": "day",
+"v": "2008-06-27"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Cobra",
+"method": "name+park",
+"osm": null,
+"qid": "Q5138965"
+},
+"4625": {
+"captainCoaster": null,
+"facts": {},
+"label": "Snoopy's Great Race",
+"method": "name+park",
+"osm": null,
+"qid": "Q106467186"
+},
+"4626": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Allan Herschell"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Mild Thing",
+"method": "name+coords",
+"osm": null,
+"qid": "Q6850884"
+},
+"4629": {
+"captainCoaster": null,
+"facts": {},
+"label": "Cyklon",
+"method": "name+park",
+"osm": null,
+"qid": "Q54150043"
+},
+"4630": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2017-09-11"
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 10.8
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 197.5
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Zierer"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1999"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 16.2
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Coccinelle",
+"method": "name+park",
+"osm": null,
+"qid": "Q1878611"
+},
+"4631": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2002"
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 75.1
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 2399.9
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1979"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 40.0
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Tornado",
+"method": "name+park",
+"osm": null,
+"qid": "Q2482449"
+},
+"4633": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2018-10-28"
+},
+"h": {
+"cites_rcdb": true,
+"prec": null,
+"v": 105.0
+},
+"l": {
+"cites_rcdb": true,
+"prec": null,
+"v": 3395.7
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": true,
+"prec": "year",
+"v": "2000"
+},
+"s": {
+"cites_rcdb": true,
+"prec": null,
+"v": 49.7
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Robin Hood",
+"method": "name+park",
+"osm": null,
+"qid": "Q1516621"
+},
+"4636": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Surfrider",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7646145"
+},
+"4640": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Mayan Mindbender",
+"method": "name+coords",
+"osm": "6508657491",
+"qid": "Q2112754"
+},
+"4646": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1973-05-26"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Monta\u00f1a Rusa",
+"method": "name+coords",
+"osm": null,
+"qid": "Q8065664"
+},
+"4649": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2021-09-20"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "TOGO"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1979"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Momonga Standing and Loop Coaster",
+"method": "name+park",
+"osm": null,
+"qid": "Q108822228"
+},
+"4650": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Sansei Technologies"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Twist Coaster Robin",
+"method": "name+park",
+"osm": null,
+"qid": "Q18355292"
+},
+"4651": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Roller Coaster Corporation of America"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "White Canyon",
+"method": "name+park",
+"osm": null,
+"qid": "Q14754866"
 }
 },
 "records": {
@@ -27367,7 +29448,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -28362,7 +30443,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Vekoma"
 },
 "opened": {
 "cites_rcdb": false,
@@ -37502,7 +39583,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Intamin"
+"v": "Dinn Corporation"
 },
 "opened": {
 "cites_rcdb": false,
@@ -41062,5 +43143,5 @@
 }
 }
 },
-"retrieved": "2026-11-23"
+"retrieved": "2026-11-30"
 }

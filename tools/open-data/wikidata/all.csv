@@ -610,7 +610,7 @@ http://www.wikidata.org/entity/Q107599814,P2048,131.2,,39.98983872,http://www.wi
 http://www.wikidata.org/entity/Q107599814,P276,http://www.wikidata.org/entity/Q125316,Fårup Summer Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q107599814,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q107599814,P625,Point(9.65829 57.26818),,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q108084356,P131,http://www.wikidata.org/entity/Q975,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q108084356,P131,http://www.wikidata.org/entity/Q975,San Antonio,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q108084356,P1619,2022-07-30T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q108084356,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q108084356,P176,http://www.wikidata.org/entity/Q667822,Bolliger & Mabillard,,,,http://wikiba.se/ontology#NormalRank,false
@@ -12020,7 +12020,7 @@ http://www.wikidata.org/entity/Q5261501,P18,http://commons.wikimedia.org/wiki/Sp
 http://www.wikidata.org/entity/Q5261501,P31,http://www.wikidata.org/entity/Q973560,wooden roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q5261501,P625,Point(-70.986 42.42),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q5261501,P646,/m/0ch2mwz,,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q5264027,P131,http://www.wikidata.org/entity/Q816,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q5264027,P131,http://www.wikidata.org/entity/Q816,Arizona,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q5264027,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q5264027,P176,http://www.wikidata.org/entity/Q2398244,Hopkins Rides,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q5264027,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Desert%20Storm%20-%20Castles%20N%20Coasters.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -15555,7 +15555,7 @@ http://www.wikidata.org/entity/Q811022,P373,"Battlestar Galactica: Human vs. Cyl
 http://www.wikidata.org/entity/Q811022,P625,Point(103.82229722 1.25414444),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q811022,P646,/m/09gcf_d,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q811022,P8345,http://www.wikidata.org/entity/Q836013,Battlestar Galactica,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q81772169,P131,http://www.wikidata.org/entity/Q975,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q81772169,P131,http://www.wikidata.org/entity/Q975,San Antonio,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q81772169,P154,http://commons.wikimedia.org/wiki/Special:FilePath/Texas%20Stingray%20roller%20coaster%20logo.png,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q81772169,P1651,dLovMAZ3Vzk,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q81772169,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
@@ -15673,6 +15673,8 @@ http://www.wikidata.org/entity/Q826969,P625,Point(-97.075 32.756),,,,,http://wik
 http://www.wikidata.org/entity/Q826969,P625,Point(-97.075 32.756),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q826969,P646,/m/0fpmbq,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q826969,P646,/m/0fpmbq,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q828509,P1441,http://www.wikidata.org/entity/Q42490,Asterix,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q828509,P1441,http://www.wikidata.org/entity/Q748394,Asterix and the Normans,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q828509,P1619,1989-04-30T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q828509,P17,http://www.wikidata.org/entity/Q142,France,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q828509,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,false
@@ -16035,8 +16037,10 @@ http://www.wikidata.org/entity/Q85847212,P131,http://www.wikidata.org/entity/Q34
 http://www.wikidata.org/entity/Q85847212,P1619,1986-07-18T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847212,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847212,P176,http://www.wikidata.org/entity/Q66674,Anton Schwarzkopf,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q85847212,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Silver%20Bullet%20%28Frontier%20City%29%203.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847212,P276,http://www.wikidata.org/entity/Q3088620,Frontier City,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847212,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q85847212,P373,Silver Bullet (Frontier City),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847212,P625,Point(-97.441077 35.582958),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847862,P131,http://www.wikidata.org/entity/Q1010240,Valdosta,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q85847862,P1619,1999-05-08T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false

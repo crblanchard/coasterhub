@@ -87,6 +87,14 @@
 "lon": 30.70302,
 "state": null
 },
+"Airway Drive-in|Saint Ann": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q42890635",
+"lat": 38.73034,
+"lon": -90.38964,
+"state": "Missouri"
+},
 "Akita Plaza|Akita Plaza": {
 "at": "2026-11-19",
 "country": "Japan",
@@ -158,6 +166,14 @@
 "lat": 43.54258,
 "lon": 4.13421,
 "state": "Occitania"
+},
+"Anapa Jungle Park|Anapa Jungle Park": {
+"at": "2026-11-30",
+"country": null,
+"how": "none",
+"lat": null,
+"lon": null,
+"state": null
 },
 "Ankara Luna Park|Ankara, Ankara": {
 "at": "2026-11-19",
@@ -270,6 +286,14 @@
 "lat": 39.92444,
 "lon": 116.38306,
 "state": null
+},
+"Bel-Air Kiddyland|Detroit": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 42.33155,
+"lon": -83.04664,
+"state": "Michigan"
 },
 "Belle Isle Park|Oklahoma City": {
 "at": "2026-11-19",
@@ -575,6 +599,14 @@
 "lon": 10.22637,
 "state": "Central Denmark Region"
 },
+"Carousel Village at Indian Walk|Newton": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 30.8119,
+"lon": -93.7405,
+"state": "Texas"
+},
 "Casino de la Arrabassada|Barcelona, Barcelona, Catalonia": {
 "at": "2026-11-19",
 "country": "Spain",
@@ -751,6 +783,14 @@
 "lon": -107.99171,
 "state": null
 },
+"Cool World|Wilmington": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 39.73833,
+"lon": -75.55275,
+"state": "Delaware"
+},
 "Crab Island Children's Theme Park|Chaoyang, Beijing": {
 "at": "2026-11-19",
 "country": "China",
@@ -806,6 +846,14 @@
 "lat": 40.40924,
 "lon": 110.0259,
 "state": "Inner Mongolia"
+},
+"DandiLion Park|Muskego": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 42.90585,
+"lon": -88.13898,
+"state": "Wisconsin"
 },
 "Deer Forest Fun Park|Coloma": {
 "at": "2026-11-23",
@@ -895,6 +943,22 @@
 "lon": 139.7335,
 "state": null
 },
+"Doodle-Bug Park|Trevorton": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 40.78132,
+"lon": -76.67308,
+"state": "Pennsylvania"
+},
+"Douglas Park Amusements|Danville": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 40.12522,
+"lon": -87.63046,
+"state": "Illinois"
+},
 "Dreamland|Brooklyn": {
 "at": "2026-11-19",
 "country": "United States",
@@ -958,6 +1022,14 @@
 "lat": 42.1151,
 "lon": -76.8168,
 "state": "New York"
+},
+"Electric Park|Kansas City": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q49486332",
+"lat": 38.95944,
+"lon": -94.76944,
+"state": "Missouri"
 },
 "Electric Park|Waterloo": {
 "at": "2026-11-19",
@@ -1270,6 +1342,14 @@
 "lat": 41.6765,
 "lon": -85.0298,
 "state": null
+},
+"Fun Town at Micke Grove|Lodi": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 38.13428,
+"lon": -121.2736,
+"state": "California"
 },
 "Funabashi Health Center|Funabashi, Chiba": {
 "at": "2026-11-19",
@@ -1663,6 +1743,14 @@
 "lon": -97.40332,
 "state": "Texas"
 },
+"Infunity|Zahra, Hawalli": {
+"at": "2026-11-30",
+"country": "Kuwait",
+"how": "town",
+"lat": 29.27559,
+"lon": 47.99977,
+"state": "Hawalli Governorate"
+},
 "Inselsberg Funpark|Brotterode, Thuringia": {
 "at": "2026-11-19",
 "country": "Germany",
@@ -2021,6 +2109,14 @@
 "how": "none",
 "lat": null,
 "lon": null,
+"state": null
+},
+"Leonardtown Volunteer Fire Department|Leonhardthown": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 39.78373,
+"lon": -100.44588,
 "state": null
 },
 "Les Carroz|Arâches-la-Frasse, Auvergne-Rhône-Alpes": {
@@ -2583,6 +2679,14 @@
 "lon": -81.39314,
 "state": "Florida"
 },
+"Okinawa Island Park|Okinawa, Okinawa": {
+"at": "2026-11-30",
+"country": "Japan",
+"how": "town",
+"lat": 26.47499,
+"lon": 127.91153,
+"state": null
+},
 "Old Chicago|Bolingbrook": {
 "at": "2026-11-19",
 "country": "United States",
@@ -2823,6 +2927,14 @@
 "lon": 1.15522,
 "state": "England"
 },
+"Paxtang Park|Harrisburg": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q16919785",
+"lat": 40.2562,
+"lon": -76.832,
+"state": "Pennsylvania"
+},
 "People's Choice Family Fun Center|Waukegan": {
 "at": "2026-11-19",
 "country": "United States",
@@ -2870,6 +2982,14 @@
 "lat": 37.78794,
 "lon": -122.40752,
 "state": "California"
+},
+"Playtown Park|Morton": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 37.19607,
+"lon": -101.80995,
+"state": "Kansas"
 },
 "Plaza de Juegos|Córdoba City, Córdoba": {
 "at": "2026-11-19",
@@ -2990,6 +3110,14 @@
 "lat": 54.6179,
 "lon": -1.06879,
 "state": "England"
+},
+"Redondo Beach Park|Redondo Beach": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 33.83983,
+"lon": -118.38459,
+"state": "California"
 },
 "Revere Beach|Revere": {
 "at": "2026-11-19",
@@ -3207,6 +3335,14 @@
 "lon": -91.54685,
 "state": "Iowa"
 },
+"Santa's Workshop|Cascada": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 26.34007,
+"lon": -98.26761,
+"state": "Texas"
+},
 "Saratoga Resort|Lehi": {
 "at": "2026-11-19",
 "country": "United States",
@@ -3230,6 +3366,14 @@
 "lat": 41.257,
 "lon": -72.95,
 "state": "Connecticut"
+},
+"Scene75 Dayton|Dayton": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 39.75895,
+"lon": -84.19161,
+"state": "Ohio"
 },
 "Schnepf Farms|Queen Creek": {
 "at": "2026-11-19",
@@ -3591,6 +3735,14 @@
 "lon": -79.4508,
 "state": "Ontario"
 },
+"Swatara Park|Middletown": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 41.56232,
+"lon": -72.65091,
+"state": "Connecticut"
+},
 "Syndicat Mixte des Monts Jura|Mijoux, Auvergne-Rhône-Alpes": {
 "at": "2026-11-19",
 "country": "France",
@@ -3598,6 +3750,14 @@
 "lat": 46.36622,
 "lon": 5.99607,
 "state": "Auvergne-Rhône-Alpes"
+},
+"T-Rex Park Campinas|Campinas, São Paulo": {
+"at": "2026-11-30",
+"country": "Brazil",
+"how": "town",
+"lat": -22.90564,
+"lon": -47.05956,
+"state": "São Paulo"
 },
 "Takarazuka Garden Fields|Takarazuka, Hyogo": {
 "at": "2026-11-19",

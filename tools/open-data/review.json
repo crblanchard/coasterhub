@@ -1,94 +1,6 @@
 {
 "adds": [
 {
-"name": "Cyclone",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Cyclone (Pleasureland Southport)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Figure Eight",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Figure Eight (Pleasureland Southport)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Junior Cyclone",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Junior Cyclone",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "King Solomon's Mines",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "King Solomon's Mines",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "The Rocket",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Rocket (Adventure Coast Southport)",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Roller Coaster",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Roller Coaster (Southport Pleasureland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Cat",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Wild Cat (Southport Pleasureland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wendy Glide",
-"park": "Adventure Island",
-"refs": [
-{
-"ref": "Wendy Glide (Adventure Island)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Adventure Falls",
 "park": "Adventureland (New York)",
 "refs": [
@@ -133,219 +45,6 @@
 "status": null
 },
 {
-"name": "Roller Coaster",
-"park": "Al-Sha'ab Leisure Park",
-"refs": [
-{
-"ref": "Roller Coaster (Al-Sha'ab Leisure Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Crazy Mouse",
-"park": "Allou! Fun Park",
-"refs": [
-{
-"ref": "Crazy Mouse (Allou! Fun Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Roller Coaster",
-"park": "Allou! Fun Park",
-"refs": [
-{
-"ref": "Roller Coaster (Allou! Fun Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Alpyland",
-"park": "Alpyland Mottarone",
-"refs": [
-{
-"ref": "Q114683849",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q15077974",
-"park": "Alton Towers",
-"refs": [
-{
-"ref": "Q15077974",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "unknown",
-"park": "Alton Towers",
-"refs": [
-{
-"ref": "Unknown (Alton Towers)",
-"source": "coasterpedia"
-}
-],
-"status": "cancelled"
-},
-{
-"name": "Monster Mouse",
-"park": "Amusement Park Drive In",
-"refs": [
-{
-"ref": "Monster Mouse (Amusement Park Drive In)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q123560218",
-"park": "Amusementspark Tivoli",
-"refs": [
-{
-"ref": "Q123560218",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Le petit huit - La super chenille",
-"park": "Animaparc",
-"refs": [
-{
-"ref": "Le petit huit - La super chenille",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Super Railway",
-"park": "Antibes Land",
-"refs": [
-{
-"ref": "Super Railway (Antibes Land)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Unknown",
-"park": "Arnolds Park",
-"refs": [
-{
-"ref": "Unknown (Arnolds Park)",
-"source": "coasterpedia"
-}
-],
-"status": "under construction"
-},
-{
-"name": "Black Hole",
-"park": "Avonturenpark Hellendoorn",
-"refs": [
-{
-"ref": "Black Hole (Avonturenpark Hellendoorn)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q26272007",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Drakennest",
-"park": "Avonturenpark Hellendoorn",
-"refs": [
-{
-"ref": "node/5737190676",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Q126098387",
-"park": "Avonturenpark Hellendoorn",
-"refs": [
-{
-"ref": "Q126098387",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Tornado",
-"park": "Avonturenpark Hellendoorn",
-"refs": [
-{
-"ref": "Q2522445",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Coleoz'Arbres",
-"park": "Bagatelle",
-"refs": [
-{
-"ref": "Coleoz'Arbres",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mine d'Or",
-"park": "Bagatelle",
-"refs": [
-{
-"ref": "Mine d'Or",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Linie 88",
-"park": "Bakken",
-"refs": [
-{
-"ref": "Linie 88",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Slangebanen",
-"park": "Bakken",
-"refs": [
-{
-"ref": "Slangebanen",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Svæveflyveren",
 "park": "Bakken",
 "refs": [
@@ -357,171 +56,6 @@
 "status": null
 },
 {
-"name": "Galaxi",
-"park": "Barry Island Pleasure Park",
-"refs": [
-{
-"ref": "Galaxi (Barry Island Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Q118221226",
-"park": "Bayern-Park",
-"refs": [
-{
-"ref": "Q118221226",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Atomic Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Atomic Coaster (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Crazy Mouse",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Crazy Mouse (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Family Roller Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Family Roller Coaster (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Feng Shen Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Feng Shen Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Fruit Worm Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Fruit Worm Coaster (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jurassic Adventure",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Jurassic Adventure",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mine Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Mine Coaster (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Shenzhou Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Shenzhou Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Space Trip",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Space Trip (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Spinning Batman",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Spinning Batman",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Spinning Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Spinning Coaster (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Stacked Roller Coaster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Stacked Roller Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Worm Caoster",
-"park": "Beijing Shijingshan Amusement Park",
-"refs": [
-{
-"ref": "Worm Coaster (Beijing Shijingshan Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Amazonia",
 "park": "Bellewaerde",
 "refs": [
@@ -531,28 +65,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Indiacoaster",
-"park": "Bellewaerde",
-"refs": [
-{
-"ref": "Indiacoaster",
-"source": "coasterpedia"
-}
-],
-"status": "planned"
-},
-{
-"name": "Little Dipper",
-"park": "Belmont Park",
-"refs": [
-{
-"ref": "Little Dipper (Belmont Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Aero 5",
@@ -735,282 +247,12 @@
 "status": null
 },
 {
-"name": "Q123660026",
-"park": "Billybird Park Hemelrijk",
+"name": "Little Dipper",
+"park": "Boblo Island",
 "refs": [
 {
-"ref": "Q123660026",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Tornado",
-"park": "Blackgang Chine",
-"refs": [
-{
-"ref": "Tornado (Blackgang Chine)",
+"ref": "Little Dipper (Boblo Island)",
 "source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Looping Star",
-"park": "Bobbejaanland",
-"refs": [
-{
-"ref": "Looping Star (Bobbejaanland)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q19974087",
-"source": "wikidata"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Q114093353",
-"park": "Bobbejaanland",
-"refs": [
-{
-"ref": "Q114093353",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q19765421",
-"park": "Bobbejaanland",
-"refs": [
-{
-"ref": "Q19765421",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q19765769",
-"park": "Bobbejaanland",
-"refs": [
-{
-"ref": "Q19765769",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q21008851",
-"park": "Bobbejaanland",
-"refs": [
-{
-"ref": "Q21008851",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Vekoma Illusion",
-"park": "Bobbejaanland",
-"refs": [
-{
-"ref": "Q7918748",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Kaninus",
-"park": "BonBon-Land",
-"refs": [
-{
-"ref": "Kaninus",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Storm",
-"park": "Botton's Pleasure Beach",
-"refs": [
-{
-"ref": "Storm (Botton's Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Wild Mouse",
-"park": "Botton's Pleasure Beach",
-"refs": [
-{
-"ref": "Wild Mouse (Botton's Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Zyklon",
-"park": "Botton's Pleasure Beach",
-"refs": [
-{
-"ref": "Zyklon (Botton's Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Shock Wave",
-"park": "Brean Theme Park",
-"refs": [
-{
-"ref": "Q7499849",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Runaway Train",
-"park": "Brighton Palace Pier",
-"refs": [
-{
-"ref": "Runaway Train (Brighton Palace Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Crazy Crocodile",
-"park": "Bundoran Adventure Park",
-"refs": [
-{
-"ref": "Crazy Crocodile",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Das Kätzchen",
-"park": "Busch Gardens Williamsburg",
-"refs": [
-{
-"ref": "Das Kätzchen",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Drachen Fire",
-"park": "Busch Gardens Williamsburg",
-"refs": [
-{
-"ref": "Drachen Fire",
-"source": "coasterpedia"
-},
-{
-"ref": "Drachen Fire",
-"source": "dewiki"
-},
-{
-"ref": "Drachen Fire",
-"source": "enwiki"
-},
-{
-"ref": "Q1254197",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Glissade",
-"park": "Busch Gardens Williamsburg",
-"refs": [
-{
-"ref": "Glissade (roller coaster)",
-"source": "enwiki"
-},
-{
-"ref": "Q5569937",
-"source": "wikidata"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Comet",
-"park": "Bushkill Park",
-"refs": [
-{
-"ref": "Comet (Bushkill Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kiddie Coaster",
-"park": "Bushkill Park",
-"refs": [
-{
-"ref": "Kiddie Coaster (Bushkill Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Time Machine the Coaster",
-"park": "Buwalda Family",
-"refs": [
-{
-"ref": "Time Machine the Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
-"name": "Super Jet",
-"park": "Calaway Park",
-"refs": [
-{
-"ref": "Super Jet (Calaway Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Thunderbolt Express",
-"park": "Camden Park",
-"refs": [
-{
-"ref": "Thunderbolt Express",
-"source": "coasterpedia"
-},
-{
-"ref": "Thunderbolt Express",
-"source": "enwiki"
-},
-{
-"ref": "Q7799116",
-"source": "wikidata"
 }
 ],
 "status": "defunct"
@@ -1093,199 +335,6 @@
 "status": null
 },
 {
-"name": "Jack Rabbit",
-"park": "Carousel Gardens Amusement Park",
-"refs": [
-{
-"ref": "Jack Rabbit (Carousel Gardens Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Live Oak Ladybug",
-"park": "Carousel Gardens Amusement Park",
-"refs": [
-{
-"ref": "Live Oak Ladybug",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Lucy's Crabbie Cabbie",
-"park": "Carowinds",
-"refs": [
-{
-"ref": "Q6698139",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Jet Star",
-"park": "Casino Pier",
-"refs": [
-{
-"ref": "Jet Star (Casino Pier)",
-"source": "coasterpedia"
-},
-{
-"ref": "Jet Star (Casino Pier)",
-"source": "enwiki"
-},
-{
-"ref": "Q141641971",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Star Jet",
-"park": "Casino Pier",
-"refs": [
-{
-"ref": "Star Jet (Casino Pier)",
-"source": "coasterpedia"
-},
-{
-"ref": "Star Jet",
-"source": "enwiki"
-},
-{
-"ref": "Q30642835",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wizard's Cavern",
-"park": "Casino Pier",
-"refs": [
-{
-"ref": "Wizard's Cavern",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Tornado",
-"park": "Castle Park",
-"refs": [
-{
-"ref": "Tornado (Castle Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Avalanche Run",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Disaster Transport",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cyclone",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Cyclone (Cedar Point)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q112689874",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dip the Dips Scenic Railway",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Dip the Dips Scenic Railway (Cedar Point)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Disaster Transport",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Disaster Transport",
-"source": "dewiki"
-},
-{
-"ref": "Disaster Transport",
-"source": "enwiki"
-},
-{
-"ref": "Q1228345",
-"source": "wikidata"
-}
-],
-"status": "Removed"
-},
-{
-"name": "High Frolics",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "High Frolics",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Leap the Dips",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Leap the Dips (Cedar Point)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Loop the Loop",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Loop the Loop (Cedar Point)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mantis",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Q112689934",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
 "name": "Pipe Scream",
 "park": "Cedar Point",
 "refs": [
@@ -1297,211 +346,15 @@
 "status": null
 },
 {
-"name": "Q1189847",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Q1189847",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Racer",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Racer (Cedar Point)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Switchback Railway",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "Switchback Railway (Cedar Point)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "WildCat",
-"park": "Cedar Point",
-"refs": [
-{
-"ref": "WildCat (Cedar Point)",
-"source": "coasterpedia"
-},
-{
-"ref": "WildCat (Cedar Point)",
-"source": "enwiki"
-},
-{
-"ref": "Q3568102",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Galaxy 500 Coaster",
-"park": "Cedar Valley's Wild Frontier Fun Park",
-"refs": [
-{
-"ref": "Galaxy 500 Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kiddie Coaster",
-"park": "Cedar Valley's Wild Frontier Fun Park",
-"refs": [
-{
-"ref": "Kiddie Coaster (Cedar Valley's Wild Frontier Fun Park)",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
-"name": "Clown Coaster",
+"name": "World of PAW Patrol - Coming 2026",
 "park": "Chessington World of Adventures",
 "refs": [
 {
-"ref": "Clown Coaster (Chessington World of Adventures)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Runaway Train",
-"park": "Chessington World of Adventures",
-"refs": [
-{
-"ref": "Q16899487",
-"source": "wikidata"
+"ref": "node/12631844891",
+"source": "osm"
 }
 ],
 "status": null
-},
-{
-"name": "88 Train",
-"park": "Children's Grand Park",
-"refs": [
-{
-"ref": "88 Train (Children's Grand Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Blue Dragon Train",
-"park": "Children's Grand Park",
-"refs": [
-{
-"ref": "Blue Dragon Train",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Crazy Mouse",
-"park": "Children's Grand Park",
-"refs": [
-{
-"ref": "Crazy Mouse (Children's Grand Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "10 Inversion Roller Coaster",
-"park": "Chimelong Paradise",
-"refs": [
-{
-"ref": "10 Inversion Roller Coaster",
-"source": "coasterpedia"
-},
-{
-"ref": "10 Inversion Roller Coaster",
-"source": "enwiki"
-},
-{
-"ref": "Q2806797",
-"source": "wikidata"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Dive Coaster",
-"park": "Chimelong Paradise",
-"refs": [
-{
-"ref": "Dive Coaster (Chimelong Paradise)",
-"source": "dewiki"
-},
-{
-"ref": "Dive Coaster (Chimelong Paradise)",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Twister Coaster",
-"park": "Chimelong Paradise",
-"refs": [
-{
-"ref": "Twister Coaster (Chimelong Paradise)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Whirling Dinosaur Car",
-"park": "China Dinosaurs Park",
-"refs": [
-{
-"ref": "Whirling Dinosaur Car",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Mouse",
-"park": "Chippewa Lake Park",
-"refs": [
-{
-"ref": "Wild Mouse (Chippewa Lake Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Spinning Surfboat",
-"park": "Chuanlord Holiday Manor",
-"refs": [
-{
-"ref": "Spinning Surfboat",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Spinning Coaster",
@@ -1515,167 +368,15 @@
 "status": null
 },
 {
-"name": "Sprinter",
+"name": "Steel Stella",
 "park": "Clacton Pier",
 "refs": [
 {
-"ref": "Sprinter (Clacton Pier)",
+"ref": "Steel Stella",
 "source": "coasterpedia"
 }
 ],
 "status": "defunct"
-},
-{
-"name": "Stellas Revenge",
-"park": "Clacton Pier",
-"refs": [
-{
-"ref": "Stellas Revenge",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Devils Chute",
-"park": "Clarence Pier",
-"refs": [
-{
-"ref": "Devils Chute",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Skyways",
-"park": "Clarence Pier",
-"refs": [
-{
-"ref": "Skyways",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Thriller",
-"park": "Clarence Pier",
-"refs": [
-{
-"ref": "Thriller (Clarence Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jack Rabbit",
-"park": "Clementon Park",
-"refs": [
-{
-"ref": "Jack Rabbit (Clementon Park)",
-"source": "coasterpedia"
-},
-{
-"ref": "Jack Rabbit (Clementon Park)",
-"source": "dewiki"
-},
-{
-"ref": "Jack Rabbit (Clementon Park)",
-"source": "enwiki"
-},
-{
-"ref": "Q96418654",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Chenille",
-"park": "Coco Park (Saint-Avold)",
-"refs": [
-{
-"ref": "Chenille (Coco Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kiddie Coaster",
-"park": "Codona's Amusement Park",
-"refs": [
-{
-"ref": "Kiddie Coaster (Codona's Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Looping Star",
-"park": "Codona's Amusement Park",
-"refs": [
-{
-"ref": "Q6675884",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Wild Mouse",
-"park": "Codona's Amusement Park",
-"refs": [
-{
-"ref": "Wild Mouse (Codona's Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Mouse",
-"park": "Como Town",
-"refs": [
-{
-"ref": "Wild Mouse (Como Town)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Conneaut Lake Park",
-"refs": [
-{
-"ref": "Scenic Railway (Conneaut Lake Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Toboggan",
-"park": "Conneaut Lake Park",
-"refs": [
-{
-"ref": "Toboggan (Conneaut Lake Park)",
-"source": "coasterpedia"
-},
-{
-"ref": "Toboggan (Conneaut Lake Park)",
-"source": "enwiki"
-},
-{
-"ref": "Q7811715",
-"source": "wikidata"
-}
-],
-"status": "unknown"
 },
 {
 "name": "Wildwasserbahn",
@@ -1689,99 +390,11 @@
 "status": null
 },
 {
-"name": "Q122460558",
-"park": "De Waarbeek",
+"name": "Little Dipper",
+"park": "DelGrosso's Amusement Park",
 "refs": [
 {
-"ref": "Q122460558",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Best Coaster",
-"park": "Degousée Family",
-"refs": [
-{
-"ref": "Best Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
-"name": "Cannon Coaster",
-"park": "Deno's Wonder Wheel",
-"refs": [
-{
-"ref": "Q30646742",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Cyclon Coaster",
-"park": "Didi'Land",
-"refs": [
-{
-"ref": "Cyclon Coaster (Didi'Land)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Magic Mouse",
-"park": "Didi'Land",
-"refs": [
-{
-"ref": "Magic Mouse (Didi'Land)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Pomme",
-"park": "Didi'Land",
-"refs": [
-{
-"ref": "Pomme (Didi'Land)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Zeeslang",
-"park": "DippieDoe Attractiepark",
-"refs": [
-{
-"ref": "Zeeslang",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mulholland Madness",
-"park": "Disney California Adventure",
-"refs": [
-{
-"ref": "Q16665502",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Afterburner",
-"park": "Divo Ostrov",
-"refs": [
-{
-"ref": "Afterburner (Divo Ostrov)",
+"ref": "Little Dipper (DelGrosso's Amusement Park)",
 "source": "coasterpedia"
 }
 ],
@@ -1799,216 +412,45 @@
 "status": null
 },
 {
-"name": "Hercules",
+"name": "Teststrecke",
 "park": "Dorney Park",
 "refs": [
 {
-"ref": "Hercules",
-"source": "coasterpedia"
-},
-{
-"ref": "Q1609595",
+"ref": "Q1529557",
 "source": "wikidata"
 }
 ],
-"status": "defunct"
+"status": null
 },
 {
-"name": "Kiddie Coaster",
-"park": "Dorney Park",
-"refs": [
-{
-"ref": "Kiddie Coaster (Dorney Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Dorney Park",
-"refs": [
-{
-"ref": "Scenic Railway (Dorney Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Steel First",
-"park": "Dorney Park",
-"refs": [
-{
-"ref": "Steel First",
-"source": "coasterpedia"
-},
-{
-"ref": "Q7605670",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "G Force",
-"park": "Drayton Manor",
-"refs": [
-{
-"ref": "G Force (Drayton Manor Park)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q1356242",
-"source": "wikidata"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Big Apple",
+"name": "Pinball X",
 "park": "Dreamland",
 "refs": [
 {
-"ref": "Big Apple (Dreamland Margate)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Ladybird",
-"park": "Dreamland",
-"refs": [
-{
-"ref": "Ladybird (Dreamland Margate)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q2406501",
-"park": "Drievliet",
-"refs": [
-{
-"ref": "Q2406501",
-"source": "wikidata"
+"ref": "way/697620494",
+"source": "osm"
 }
 ],
 "status": null
 },
 {
-"name": "Batflyer",
-"park": "Duinrell",
+"name": "Spinning Coaster",
+"park": "Drouwenerzand Attractiepark",
 "refs": [
 {
-"ref": "Batflyer (Duinrell)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kikker-8-Baan",
-"park": "Duinrell",
-"refs": [
-{
-"ref": "Kikkerachtbaan",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kersplash",
-"park": "Edaville Family Theme Park",
-"refs": [
-{
-"ref": "Kersplash",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Bob",
-"park": "Efteling",
-"refs": [
-{
-"ref": "Bob (Efteling)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Bobbaan",
-"park": "Efteling",
-"refs": [
-{
-"ref": "Bobbaan",
-"source": "dewiki"
-},
-{
-"ref": "Q888394",
-"source": "wikidata"
+"ref": "way/669162241",
+"source": "osm"
 }
 ],
 "status": null
 },
 {
-"name": "Pegasus",
-"park": "Efteling",
+"name": "Pferdereitbahn",
+"park": "Eifelpark",
 "refs": [
 {
-"ref": "Pegasus (Efteling)",
-"source": "coasterpedia"
-},
-{
-"ref": "Pegasus (Efteling)",
-"source": "dewiki"
-},
-{
-"ref": "Pegasus (Efteling)",
-"source": "enwiki"
-},
-{
-"ref": "Q674369",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q140484881",
-"park": "Efteling",
-"refs": [
-{
-"ref": "Q140484881",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Swiss Bob",
-"park": "Efteling",
-"refs": [
-{
-"ref": "Swiss Bob",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Symbolica",
-"park": "Efteling",
-"refs": [
-{
-"ref": "Symbolica",
-"source": "dewiki"
+"ref": "way/957417177",
+"source": "osm"
 }
 ],
 "status": null
@@ -2041,113 +483,6 @@
 "refs": [
 {
 "ref": "way/1417133203",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Mr. Twister",
-"park": "Elitch Gardens",
-"refs": [
-{
-"ref": "Mr. Twister",
-"source": "coasterpedia"
-},
-{
-"ref": "Mr. Twister",
-"source": "dewiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Runaway Train",
-"park": "Elitch Gardens",
-"refs": [
-{
-"ref": "Runaway Train (Elitch Gardens)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wildcat",
-"park": "Elitch Gardens",
-"refs": [
-{
-"ref": "Wildcat (Elitch Gardens)",
-"source": "coasterpedia"
-},
-{
-"ref": "Wildcat (Elitch Gardens)",
-"source": "dewiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Kitty",
-"park": "Elitch Gardens",
-"refs": [
-{
-"ref": "Q5016151",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q126688554",
-"park": "Emerald Park",
-"refs": [
-{
-"ref": "Q126688554",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Jet Coaster",
-"park": "Enakyo Wonderland",
-"refs": [
-{
-"ref": "Jet Coaster (Enakyo Wonderland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Space Coaster",
-"park": "Enakyo Wonderland",
-"refs": [
-{
-"ref": "Space Coaster (Enakyo Wonderland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Roller Coaster",
-"park": "Enchanted Forest",
-"refs": [
-{
-"ref": "Roller Coaster (Enchanted Forest)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Burning Engine",
-"park": "Energylandia",
-"refs": [
-{
-"ref": "way/1571588189",
 "source": "osm"
 }
 ],
@@ -2209,17 +544,6 @@
 "status": null
 },
 {
-"name": "Hoola Loop",
-"park": "EsselWorld",
-"refs": [
-{
-"ref": "Hoola Loop",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
 "name": "Roller Coaster Ride",
 "park": "EsselWorld",
 "refs": [
@@ -2229,50 +553,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Jamming",
-"park": "EuroPark Milano Idroscalo",
-"refs": [
-{
-"ref": "Jamming (EuroPark Milano Idroscalo)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Star Loop",
-"park": "EuroPark Milano Idroscalo",
-"refs": [
-{
-"ref": "Star Loop",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Super Sonic",
-"park": "EuroPark Milano Idroscalo",
-"refs": [
-{
-"ref": "Super Sonic",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Tokaido",
-"park": "EuroPark Milano Idroscalo",
-"refs": [
-{
-"ref": "Tokaido (EuroPark Milano Idroscalo)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Alpenexpress Coastiality",
@@ -2330,17 +610,6 @@
 "status": null
 },
 {
-"name": "Madame Freudenreich Curiosités",
-"park": "Europa Park",
-"refs": [
-{
-"ref": "node/14249754095",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Old Mac Donald's Tractor Fun",
 "park": "Europa Park",
 "refs": [
@@ -2385,81 +654,15 @@
 "status": null
 },
 {
-"name": "Jungle Mouse",
-"park": "Everland",
+"name": "Crazy Mouse",
+"park": "FTE Ahrend",
 "refs": [
 {
-"ref": "Jungle Mouse (Everland)",
+"ref": "Crazy Mouse (Ahrend & Maier)",
 "source": "coasterpedia"
 }
 ],
-"status": "defunct"
-},
-{
-"name": "Grand Huit",
-"park": "Fabrikus World",
-"refs": [
-{
-"ref": "Grand Huit (Fabrikus World)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Toboggan",
-"park": "Fabrikus World",
-"refs": [
-{
-"ref": "Toboggan (Fabrikus World)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mad Mouse",
-"park": "Fair Park",
-"refs": [
-{
-"ref": "Mad Mouse (Fair Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Unknown",
-"park": "Fair Park",
-"refs": [
-{
-"ref": "Unknown Little Dipper (Fair Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q133864138",
-"park": "Fantasiana",
-"refs": [
-{
-"ref": "Q133864138",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q136436355",
-"park": "Fantasiana",
-"refs": [
-{
-"ref": "Q136436355",
-"source": "wikidata"
-}
-],
-"status": null
+"status": "operating"
 },
 {
 "name": "Crazy Mouse",
@@ -2484,17 +687,6 @@
 "status": null
 },
 {
-"name": "Flying Dragon Wagon",
-"park": "FastTrax Entertainment",
-"refs": [
-{
-"ref": "Flying Dragon Wagon",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Flying Dreams",
 "park": "Ferrari Land",
 "refs": [
@@ -2517,67 +709,37 @@
 "status": null
 },
 {
-"name": "Draky",
-"park": "Festilandia - Sould Park",
+"name": "Racing Derby",
+"park": "Fontaine Ferry Park",
 "refs": [
 {
-"ref": "Draky",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Bullet",
-"park": "Flamingo Land",
-"refs": [
-{
-"ref": "Q1004335",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Go Gator",
-"park": "Flamingo Land",
-"refs": [
-{
-"ref": "Go Gator (Flamingo Land)",
-"source": "coasterpedia"
-},
-{
-"ref": "way/877268642",
-"source": "osm"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Thunder Mountain",
-"park": "Flamingo Land",
-"refs": [
-{
-"ref": "Thunder Mountain (Flamingo Land)",
+"ref": "Racing Derby (Fontaine Ferry Park)",
 "source": "coasterpedia"
 }
 ],
 "status": "defunct"
 },
 {
-"name": "The Time Machine",
-"park": "Freestyle Music Park",
+"name": "Scenic Railway",
+"park": "Fontaine Ferry Park",
 "refs": [
 {
-"ref": "The Time Machine (Freestyle Music Park)",
-"source": "dewiki"
-},
-{
-"ref": "Q2414672",
-"source": "wikidata"
+"ref": "Scenic Railway (Fontaine Ferry Park)",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "defunct"
+},
+{
+"name": "Velvet Racer",
+"park": "Fontaine Ferry Park",
+"refs": [
+{
+"ref": "Velvet Racer (Fontaine Ferry Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
 },
 {
 "name": "Dactari Adventure",
@@ -2585,28 +747,6 @@
 "refs": [
 {
 "ref": "node/7905684956",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Q81085727",
-"park": "Freizeit-Land Geiselwind",
-"refs": [
-{
-"ref": "Q81085727",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Launched Water Coaster Donnervind",
-"park": "Freizeitpark Plohn",
-"refs": [
-{
-"ref": "node/1936367558",
 "source": "osm"
 }
 ],
@@ -2624,148 +764,6 @@
 "status": null
 },
 {
-"name": "Silver Mine",
-"park": "Freizeitpark Plohn",
-"refs": [
-{
-"ref": "Silver Mine (Freizeitpark Plohn)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Nightmare Mine",
-"park": "Frontier City",
-"refs": [
-{
-"ref": "Nightmare Mine (Frontier City; opened 1999)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Screamer",
-"park": "Frontier City",
-"refs": [
-{
-"ref": "Nightmare Mine (Frontier City; opened 1980)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Do-Dodonpa",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Do-Dodonpa",
-"source": "coasterpedia"
-},
-{
-"ref": "Do-Dodonpa",
-"source": "dewiki"
-},
-{
-"ref": "Do-Dodonpa",
-"source": "enwiki"
-},
-{
-"ref": "Q30930493",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dodonpa",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Q1234462",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Double Loop",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Double Loop (Fuji-Q Highland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Giant Coaster",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Giant Coaster (Fuji-Q Highland)",
-"source": "coasterpedia"
-},
-{
-"ref": "Giant Coaster (Fuji-Q Highland)",
-"source": "dewiki"
-},
-{
-"ref": "Giant Coaster (Fuji-Q Highland)",
-"source": "enwiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Giant Coaster (Fuji-Q Highland)",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Q74403368",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Mad Mouse",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Mad Mouse (Fuji-Q Highland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Moonsault Scramble",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Moonsault Scramble",
-"source": "coasterpedia"
-},
-{
-"ref": "Moonsault Scramble",
-"source": "dewiki"
-},
-{
-"ref": "Moonsault Scramble",
-"source": "enwiki"
-},
-{
-"ref": "Q1141555",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Tentekomai",
 "park": "Fuji-Q Highland",
 "refs": [
@@ -2775,61 +773,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Zola",
-"park": "Fuji-Q Highland",
-"refs": [
-{
-"ref": "Zola 7",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Woody's Children's Roller Coaster",
-"park": "Funland Amusement Park",
-"refs": [
-{
-"ref": "Woody's Children's Roller Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Funtown Family Coaster",
-"park": "Funtown Pier",
-"refs": [
-{
-"ref": "Funtown Family Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Looping Coaster",
-"park": "Funtown Pier",
-"refs": [
-{
-"ref": "Looping Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mighty Mouse",
-"park": "Funtown Pier",
-"refs": [
-{
-"ref": "Mighty Mouse (Funtown Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Lilla bergbanan",
@@ -2843,83 +786,6 @@
 "status": null
 },
 {
-"name": "Rocket",
-"park": "Furuvik",
-"refs": [
-{
-"ref": "Rocket (Furuvik)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Balade du Dragon",
-"park": "Fééryland",
-"refs": [
-{
-"ref": "Balade du Dragon",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Montagne du Dragon",
-"park": "Fééryland",
-"refs": [
-{
-"ref": "Montagne du Dragon",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q2505886",
-"park": "Galaxyland",
-"refs": [
-{
-"ref": "Q2505886",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q41815126",
-"park": "Gardaland",
-"refs": [
-{
-"ref": "Q41815126",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Corkscrew",
-"park": "Genting SkyWorlds",
-"refs": [
-{
-"ref": "Corkscrew (Genting Theme Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cyclone",
-"park": "Genting SkyWorlds",
-"refs": [
-{
-"ref": "Cyclone (Genting Theme Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Eagle Mountain",
 "park": "Genting SkyWorlds",
 "refs": [
@@ -2929,120 +795,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Q28649619",
-"park": "Gold Reef City",
-"refs": [
-{
-"ref": "Q28649619",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Eurostar",
-"park": "Gorky Park",
-"refs": [
-{
-"ref": "Q1374491",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Vertical Roller Coaster",
-"park": "Great Xingdong Tourist World",
-"refs": [
-{
-"ref": "Vertical Roller Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Berg och dalbanan",
-"park": "Gröna Lund",
-"refs": [
-{
-"ref": "Berg och dalbanan",
-"source": "dewiki"
-},
-{
-"ref": "Q21037241",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Bobsleighbanan",
-"park": "Gröna Lund",
-"refs": [
-{
-"ref": "Bobsleighbanan (Gröna Lund)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jet Star II",
-"park": "Gröna Lund",
-"refs": [
-{
-"ref": "Jet Star II (Gröna Lund)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dueling Dragons",
-"park": "Guangzhou Sunac Land",
-"refs": [
-{
-"ref": "Dueling Dragons",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Dragon 2 Loop Coaster",
-"park": "Gyeongju World",
-"refs": [
-{
-"ref": "Dragon 2 Loop Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jungle Mouse",
-"park": "Gyeongju World",
-"refs": [
-{
-"ref": "Space Tour (Gyeongju World)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Space 2000",
-"park": "Gyeongju World",
-"refs": [
-{
-"ref": "Space 2000",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Kolejka grawitacyjna",
@@ -3056,235 +808,11 @@
 "status": null
 },
 {
-"name": "Jungle Mouse",
-"park": "Hamanako Pal Pal",
-"refs": [
-{
-"ref": "Jungle Mouse (Hamanako Pal Pal)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Western Loop",
-"park": "Hamanako Pal Pal",
-"refs": [
-{
-"ref": "Western Loop",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Escape of Novgorod",
-"park": "Hansa-Park",
-"refs": [
-{
-"ref": "Escape of Novgorod",
-"source": "enwiki"
-},
-{
-"ref": "Q828592",
-"source": "wikidata"
-}
-],
-"status": "Open"
-},
-{
-"name": "Midgard Serpent",
-"park": "Hansa-Park",
-"refs": [
-{
-"ref": "Q2238321",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Rasender Roland",
-"park": "Hansa-Park",
-"refs": [
-{
-"ref": "Q2131867",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Danny the Dragon",
-"park": "Happy Hollow Park and Zoo",
-"refs": [
-{
-"ref": "node/1975235176",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Bullet Coaster",
-"park": "Happy Valley (Shenzhen)",
-"refs": [
-{
-"ref": "Bullet Coaster (Happy Valley Shenzhen)",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Mine Coaster",
-"park": "Happy Valley (Shenzhen)",
-"refs": [
-{
-"ref": "Mine Coaster (Happy Valley Shenzhen)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q21037204",
-"park": "Happy Valley (Shenzhen)",
-"refs": [
-{
-"ref": "Q21037204",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Snow Mountain Flying Dragon",
-"park": "Happy Valley (Shenzhen)",
-"refs": [
-{
-"ref": "Snow Mountain Flying Dragon (Happy Valley Shenzhen)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dauling Dragon",
-"park": "Happy Valley (Wuhan)",
-"refs": [
-{
-"ref": "Q2593117",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "OCT Thrust SSC1000",
-"park": "Happy Valley (Wuhan)",
-"refs": [
-{
-"ref": "OCT Thrust SSC1000",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Q1884076",
-"park": "Happy Valley (Wuhan)",
-"refs": [
-{
-"ref": "Q1884076",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Water Jumping",
-"park": "Hawally Park",
-"refs": [
-{
-"ref": "Water Jumping (Hawally Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Crazy Jars",
-"park": "Hefei Sunac Land",
-"refs": [
-{
-"ref": "Crazy Jars",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mini Flume",
-"park": "Heritage Park",
-"refs": [
-{
-"ref": "Mini Flume",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Toboggan",
-"park": "Hersheypark",
-"refs": [
-{
-"ref": "Q7811716",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Toboggans",
-"park": "Hersheypark",
-"refs": [
-{
-"ref": "Toboggans",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Turbulence",
-"park": "Hersheypark",
-"refs": [
-{
-"ref": "Turbulence (Hersheypark)",
-"source": "coasterpedia"
-}
-],
-"status": "cancelled"
-},
-{
-"name": "Looping",
+"name": "Hili Mouse",
 "park": "Hili Fun City",
 "refs": [
 {
-"ref": "Looping (Hili Fun City)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Looping",
-"park": "Hili Fun City",
-"refs": [
-{
-"ref": "Looping (Hili Fun Park)",
+"ref": "Hili Mouse",
 "source": "coasterpedia"
 }
 ],
@@ -3302,26 +830,15 @@
 "status": null
 },
 {
-"name": "Q1328401",
-"park": "Hirakata Park",
+"name": "Children's Roller Coaster",
+"park": "Holiday World & Splashin' Safari",
 "refs": [
 {
-"ref": "Q1328401",
-"source": "wikidata"
+"ref": "Children's Roller Coaster",
+"source": "coasterpedia"
 }
 ],
-"status": null
-},
-{
-"name": "Mammoth",
-"park": "Holiday World",
-"refs": [
-{
-"ref": "Q6745853",
-"source": "wikidata"
-}
-],
-"status": null
+"status": "defunct"
 },
 {
 "name": "Grizzly Gulch",
@@ -3335,170 +852,12 @@
 "status": null
 },
 {
-"name": "Unknown",
-"park": "Hot Go Park - Happy Jungle World",
-"refs": [
-{
-"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Delphis the Coaster",
-"park": "Hotel Atlantis Ikutama",
-"refs": [
-{
-"ref": "Delphis the Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Through the Ring",
-"park": "Huachang Dragon Valley",
-"refs": [
-{
-"ref": "Through the Ring",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Q21037228",
-"park": "Idora Park",
-"refs": [
-{
-"ref": "Q21037228",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Wilde Maus",
-"park": "Idora Park",
-"refs": [
-{
-"ref": "Wild Mause (Idora Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Sky Loop",
-"park": "Ikoma Skyland",
-"refs": [
-{
-"ref": "Sky Loop (Ikoma Skyland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cascabel 2.0",
-"park": "Indiana Beach",
-"refs": [
-{
-"ref": "Cascabel 2.0",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Dragon Wagon",
-"park": "Indiana Beach",
-"refs": [
-{
-"ref": "Dragon Wagon (Indiana Beach)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q16930998",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Galaxi",
-"park": "Indiana Beach",
-"refs": [
-{
-"ref": "Galaxi (Indiana Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Little Dipper",
-"park": "Indiana Beach",
-"refs": [
-{
-"ref": "Little Dipper (Indiana Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Little D",
-"park": "Island in Pigeon Forge",
-"refs": [
-{
-"ref": "Little D (Island in Pigeon Forge)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "The High in the Sky Seuss Trolley Train Ride!",
-"park": "Islands of Adventure",
-"refs": [
-{
-"ref": "node/9533788240",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Speedy Gonzales",
-"park": "Jacquier Family",
-"refs": [
-{
-"ref": "Speedy Gonzales",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
 "name": "Speedy Gonzales",
 "park": "Jacquou Parc",
 "refs": [
 {
 "ref": "way/1523101457",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Q131356763",
-"park": "Jaderpark",
-"refs": [
-{
-"ref": "Q131356763",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -3515,50 +874,6 @@
 "status": null
 },
 {
-"name": "Wild Mouse",
-"park": "Jalisco Park",
-"refs": [
-{
-"ref": "Wild Mouse (Jalisco Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Whirlwind",
-"park": "Jantzen Beach Amusement Park",
-"refs": [
-{
-"ref": "Whirlwind (Jantzen Beach Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Atomic Coaster",
-"park": "Japan Monkey Park",
-"refs": [
-{
-"ref": "Atomic Coaster (Japan Monkey Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jet Coaster",
-"park": "Japan Monkey Park",
-"refs": [
-{
-"ref": "Jet Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Le Bateau des Corsaires",
 "park": "Jardin d'Acclimatation",
 "refs": [
@@ -3568,39 +883,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Noël Express",
-"park": "Jardin d'Acclimatation",
-"refs": [
-{
-"ref": "Noël Express",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q133689704",
-"park": "Jardin d'Acclimatation",
-"refs": [
-{
-"ref": "Q133689704",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Spinning Coaster",
-"park": "Jawa Timur Park 1",
-"refs": [
-{
-"ref": "Spinning Coaster (Jawa Timur Park 1)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "巅峰1号",
@@ -3614,44 +896,11 @@
 "status": null
 },
 {
-"name": "Journey to the Stars",
-"park": "Jinling Happy World",
-"refs": [
-{
-"ref": "Journey to the Stars",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dragon",
-"park": "Jolly Roger Amusement Park",
-"refs": [
-{
-"ref": "Dragon (Jolly Roger Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Flying Dutchman",
 "park": "Jolly Roger Amusement Park",
 "refs": [
 {
 "ref": "way/1120250341",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Texas Twister",
-"park": "Julianatoren",
-"refs": [
-{
-"ref": "node/13928257387",
 "source": "osm"
 }
 ],
@@ -3801,144 +1050,12 @@
 "status": null
 },
 {
-"name": "Brownie Coaster",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Brownie Coaster (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dipper",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Dipper (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Gee Whiz Dip The Dips",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Gee Whiz Dip The Dips",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kiddie Tickler",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Kiddie Tickler (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Scenic Railway (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Speed-O-Plane",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Speed-O-Plane (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Steel Phantom",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Steel Phantom",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Steeplechase",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Steeplechase (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Teddy Bear",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Teddy Bear (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Mouse",
-"park": "Kennywood",
-"refs": [
-{
-"ref": "Wild Mouse (Kennywood)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Eye of the Storm",
-"park": "Kentucky Kingdom",
-"refs": [
-{
-"ref": "Q28549977",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
 "name": "Flying Dutchman",
 "park": "Kentucky Kingdom",
 "refs": [
 {
 "ref": "way/878824548",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "The Gauntlet",
-"park": "Kentucky Kingdom",
-"refs": [
-{
-"ref": "Q96408757",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -3955,132 +1072,23 @@
 "status": null
 },
 {
-"name": "Twisted Twins",
-"park": "Kentucky Kingdom",
+"name": "Little Dipper",
+"park": "Kiddieland",
 "refs": [
 {
-"ref": "Twisted Twins",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Q122911902",
-"park": "Kinderstad Heerlen",
-"refs": [
-{
-"ref": "Q122911902",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q123746027",
-"park": "Kinderstad Heerlen",
-"refs": [
-{
-"ref": "Q123746027",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Galaxi",
-"park": "Kings Dominion",
-"refs": [
-{
-"ref": "Galaxi (Kings Dominion)",
+"ref": "Little Dipper (Kiddieland)",
 "source": "coasterpedia"
 }
 ],
 "status": "defunct"
 },
 {
-"name": "HyperSonic XLC",
-"park": "Kings Dominion",
+"name": "Little Dipper",
+"park": "Kiddieland",
 "refs": [
 {
-"ref": "HyperSonic XLC",
+"ref": "Little Dipper (Kiddieland, Kansas City)",
 "source": "coasterpedia"
-},
-{
-"ref": "HyperSonic XLC",
-"source": "dewiki"
-},
-{
-"ref": "Hypersonic XLC",
-"source": "enwiki"
-},
-{
-"ref": "Q1640820",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Rebel Yell",
-"park": "Kings Dominion",
-"refs": [
-{
-"ref": "Q7302076",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "The Bat",
-"park": "Kings Island",
-"refs": [
-{
-"ref": "The Bat (Kings Island 1981)",
-"source": "coasterpedia"
-},
-{
-"ref": "The Bat (Kings Island; opened 1993)",
-"source": "enwiki"
-},
-{
-"ref": "Q1364392",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Bavarian Beetle",
-"park": "Kings Island",
-"refs": [
-{
-"ref": "Bavarian Beetle",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "King Cobra",
-"park": "Kings Island",
-"refs": [
-{
-"ref": "King Cobra (Paramount's Kings Island)",
-"source": "coasterpedia"
-},
-{
-"ref": "King Cobra (Achterbahn)",
-"source": "dewiki"
-},
-{
-"ref": "King Cobra (roller coaster)",
-"source": "enwiki"
-},
-{
-"ref": "Q1742012",
-"source": "wikidata"
 }
 ],
 "status": "defunct"
@@ -4097,381 +1105,33 @@
 "status": null
 },
 {
-"name": "Wacky Worm",
-"park": "Kneippbyn",
-"refs": [
-{
-"ref": "Wacky Worm (Kneippbyn)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Dragon",
-"park": "Knightly's Fun Park",
-"refs": [
-{
-"ref": "Twin Spiral Dragon Roller Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "High Speed Thrill Coaster",
-"park": "Knoebels",
-"refs": [
-{
-"ref": "High Speed Thrill Coaster",
-"source": "coasterpedia"
-},
-{
-"ref": "Q12060067",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Perilous Plunge",
-"park": "Knott's Berry Farm",
-"refs": [
-{
-"ref": "Perilous Plunge",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Wacky Soap Box Racers",
-"park": "Knott's Berry Farm",
-"refs": [
-{
-"ref": "Wacky Soap Box Racers",
-"source": "coasterpedia"
-},
-{
-"ref": "Q3564952",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Windjammer Surf Racers",
-"park": "Knott's Berry Farm",
-"refs": [
-{
-"ref": "Windjammer Surf Racers",
-"source": "dewiki"
-},
-{
-"ref": "Q2583642",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Bone Shaker",
-"park": "Knowsley Safari Park",
-"refs": [
-{
-"ref": "Bone Shaker (Knowsley Safari Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Galaxi",
-"park": "Knucklehead's Bowling & Family Entertainment",
-"refs": [
-{
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Lightning",
-"park": "Kuwait Entertainment City",
-"refs": [
-{
-"ref": "Q3238476",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Bobs",
-"park": "La Récré des 3 Curés",
-"refs": [
-{
-"ref": "Bobs (La Récré des 3 Curés)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q131342123",
-"park": "La Récré des 3 Curés",
-"refs": [
-{
-"ref": "Q131342123",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Kiddie Coaster",
-"park": "Lagoon",
-"refs": [
-{
-"ref": "Kiddie Coaster (Lagoon)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Lagoon",
-"refs": [
-{
-"ref": "Scenic Railway (Lagoon)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Green Dragon",
-"park": "Lake Compounce",
-"refs": [
-{
-"ref": "Green Dragon (Lake Compounce)",
-"source": "enwiki"
-},
-{
-"ref": "Q5602481",
-"source": "wikidata"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Roller Coaster",
-"park": "Lake George Expedition Park",
-"refs": [
-{
-"ref": "Roller Coaster (Lake George Expedition Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mad Mouse",
+"name": "Lookout Mountain Safari",
 "park": "Lake Winnepesaukah",
 "refs": [
 {
-"ref": "Mad Mouse (Lake Winnepesaukah)",
+"ref": "Lookout Mountain Safari",
+"source": "coasterpedia"
+}
+],
+"status": "under construction"
+},
+{
+"name": "Little Dipper",
+"park": "Lakeview Park (Royersford)",
+"refs": [
+{
+"ref": "Little Dipper (Lakeview Park)",
 "source": "coasterpedia"
 }
 ],
 "status": "defunct"
 },
 {
-"name": "Gravity Railroad",
-"park": "Lakemont Park",
+"name": "Little Dipper",
+"park": "Land Of Make Believe",
 "refs": [
 {
-"ref": "Gravity Railroad",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Leap-the-Dips",
-"park": "Lakemont Park",
-"refs": [
-{
-"ref": "Leap The Dips (Lakemont Park)",
-"source": "coasterpedia"
-},
-{
-"ref": "Leap the Dips (Lakemont Park)",
-"source": "dewiki"
-},
-{
-"ref": "Leap-The-Dips",
-"source": "enwiki"
-},
-{
-"ref": "node/4801864881",
-"source": "osm"
-},
-{
-"ref": "Q1125804",
-"source": "wikidata"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Lil'Leaper",
-"park": "Lakemont Park",
-"refs": [
-{
-"ref": "Lil'Leaper (Coolspring Ranch)",
-"source": "coasterpedia"
-}
-],
-"status": "Under Construction"
-},
-{
-"name": "Little Leaper",
-"park": "Lakemont Park",
-"refs": [
-{
-"ref": "Q6650672",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Mad Mouse",
-"park": "Lakemont Park",
-"refs": [
-{
-"ref": "Mad Mouse (Lakemont Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Toboggan",
-"park": "Lakemont Park",
-"refs": [
-{
-"ref": "Toboggan (Lakemont Park)",
-"source": "coasterpedia"
-},
-{
-"ref": "Toboggan (Lakemont Park)",
-"source": "enwiki"
-},
-{
-"ref": "Q7811717",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Lakeside Amusement Park",
-"refs": [
-{
-"ref": "Scenic Railway (Lakeside Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Tickler",
-"park": "Lakeside Amusement Park",
-"refs": [
-{
-"ref": "Tickler (Lakeside Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Aircraft",
-"park": "Le Fleury",
-"refs": [
-{
-"ref": "Aircraft (Le Fleury)",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Screechin' Eagle",
-"park": "LeSourdsville Lake Amusement Park",
-"refs": [
-{
-"ref": "Screechin' Eagle",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Mouse",
-"park": "LeSourdsville Lake Amusement Park",
-"refs": [
-{
-"ref": "Wild Mouse (LeSourdsville Lake Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Flower Power",
-"park": "Legend City",
-"refs": [
-{
-"ref": "Flower Power (Legend City)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Funny Mouse",
-"park": "Legendia",
-"refs": [
-{
-"ref": "Funny Mouse (van der Marel)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Kolejka Górska",
-"park": "Legendia",
-"refs": [
-{
-"ref": "Kolejka Górska",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mini Roller Coaster",
-"park": "Legendia",
-"refs": [
-{
-"ref": "Kosmos Coaster",
+"ref": "Little Dipper (Land Of Make Believe)",
 "source": "coasterpedia"
 }
 ],
@@ -4500,28 +1160,6 @@
 "status": null
 },
 {
-"name": "Q23663064",
-"park": "Legoland Billund",
-"refs": [
-{
-"ref": "Q23663064",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Spellbreaker",
-"park": "Legoland California",
-"refs": [
-{
-"ref": "Spellbreaker",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "103: Safari Tour",
 "park": "Legoland Deutschland",
 "refs": [
@@ -4537,23 +1175,8 @@
 "park": "Legoland Florida",
 "refs": [
 {
-"ref": "way/383664623",
-"source": "osm"
-},
-{
 "ref": "Q23663063",
 "source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Rollercoaster",
-"park": "Legoland Shanghai",
-"refs": [
-{
-"ref": "node/13907162330",
-"source": "osm"
 }
 ],
 "status": null
@@ -4570,114 +1193,15 @@
 "status": null
 },
 {
-"name": "Brucomela",
+"name": "Gold River",
 "park": "Leolandia",
 "refs": [
 {
-"ref": "Brucomela (Leolandia)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Garden Express",
-"park": "Leolandia",
-"refs": [
-{
-"ref": "Garden Express",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Leocoaster",
-"park": "Leolandia",
-"refs": [
-{
-"ref": "Leocoaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Ramses",
-"park": "Leolandia",
-"refs": [
-{
-"ref": "Ramses",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Speed",
-"park": "Leolandia",
-"refs": [
-{
-"ref": "Speed (Leolandia)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dragon’s Spine",
-"park": "Lewa Adventure",
-"refs": [
-{
-"ref": "Dragon’s Spine",
-"source": "dewiki"
+"ref": "node/11263964311",
+"source": "osm"
 }
 ],
 "status": null
-},
-{
-"name": "Scream Valley Train",
-"park": "Lewa Adventure",
-"refs": [
-{
-"ref": "Scream Valley Train",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Sky Swirl",
-"park": "Lewa Adventure",
-"refs": [
-{
-"ref": "Sky Swirl",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q1265024",
-"park": "Lihpao Land",
-"refs": [
-{
-"ref": "Q1265024",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Ipanarata",
-"park": "Linnanmäki",
-"refs": [
-{
-"ref": "Ipanarata",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Pilotti",
@@ -4686,62 +1210,6 @@
 {
 "ref": "node/942824272",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Vonkaputous",
-"park": "Linnanmäki",
-"refs": [
-{
-"ref": "Vonkaputous",
-"source": "coasterpedia"
-},
-{
-"ref": "Vonkaputous",
-"source": "dewiki"
-},
-{
-"ref": "Vonkaputous",
-"source": "enwiki"
-},
-{
-"ref": "Q1800024",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Gamla bergbanan",
-"park": "Liseberg",
-"refs": [
-{
-"ref": "Q10502454",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Lisebergsloopen",
-"park": "Liseberg",
-"refs": [
-{
-"ref": "Q10563200",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q10683987",
-"park": "Liseberg",
-"refs": [
-{
-"ref": "Q10683987",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -4758,17 +1226,6 @@
 "status": null
 },
 {
-"name": "Figure 8",
-"park": "Long Branch Park",
-"refs": [
-{
-"ref": "Figure 8 (Long Branch Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Orca-train roller-coaster",
 "park": "Loro Parque",
 "refs": [
@@ -4780,138 +1237,6 @@
 "status": null
 },
 {
-"name": "Twist n' Shout",
-"park": "Loudoun Castle",
-"refs": [
-{
-"ref": "Q15047794",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Wacky Worm",
-"park": "Loudoun Castle",
-"refs": [
-{
-"ref": "Wacky Worm (Loudoun Castle)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Drop the Dip",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Q39052990",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Figure Eight",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Figure Eight (Luna Park, Ohio)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mountain Torrent",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Mountain Torrent",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "North Wind Coaster",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "North Wind Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Scenic Railway (Luna Park, Ohio)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Switchback Railway",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Q771363",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Top",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Top (Luna Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Virginia Reel",
-"park": "Luna Park",
-"refs": [
-{
-"ref": "Virginia Reel (Luna Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Metropolis",
-"park": "Luna Park (Melbourne)",
-"refs": [
-{
-"ref": "Metropolis",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Silly Serpent",
-"park": "Luna Park (Melbourne)",
-"refs": [
-{
-"ref": "Silly Serpent (Luna Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Roller Coaster",
 "park": "Luna Park Tel Aviv",
 "refs": [
@@ -4921,105 +1246,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Train Gourmand",
-"park": "Lunapark Fréjus",
-"refs": [
-{
-"ref": "Train Gourmand",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Gold Mine",
-"park": "Lunapark Riccione",
-"refs": [
-{
-"ref": "Gold Mine",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Brucognam",
-"park": "Lunapark Riccione (Turin)",
-"refs": [
-{
-"ref": "Brucognam",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Himalaya",
-"park": "Luneur Park",
-"refs": [
-{
-"ref": "Himalaya (Luneur Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Runaway Mine Train",
-"park": "M&D's Scotland's Theme Park",
-"refs": [
-{
-"ref": "Runaway Mine Train (M&D's Scotland's Theme Park)",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Runaway Train",
-"park": "M&D's Scotland's Theme Park",
-"refs": [
-{
-"ref": "way/834655078",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Tsunami",
-"park": "M&D's Scotland's Theme Park",
-"refs": [
-{
-"ref": "Tsunami (M&D's Scotland's Theme Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cobra",
-"park": "Magic Park Land",
-"refs": [
-{
-"ref": "Cobra (Magic World)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Eden Rail",
-"park": "Magic Park Land",
-"refs": [
-{
-"ref": "Eden Rail",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Le Shark Coaster",
@@ -5044,147 +1270,15 @@
 "status": null
 },
 {
-"name": "Death Train",
-"park": "Marah Land",
+"name": "Montanha Russa",
+"park": "Mirabilandia (Olinda)",
 "refs": [
 {
-"ref": "Death Train",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Berg- och dalbana",
-"park": "Mariebergsskogen",
-"refs": [
-{
-"ref": "Berg- och dalbana (Mariebergsskogen)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Indiana Jones",
-"park": "Mc-Play Kinderland",
-"refs": [
-{
-"ref": "Indiana Jones (Mc-Play Kinderland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q123746028",
-"park": "Mega Speelstad",
-"refs": [
-{
-"ref": "Q123746028",
-"source": "wikidata"
+"ref": "way/541739589",
+"source": "osm"
 }
 ],
 "status": null
-},
-{
-"name": "Runaway Train",
-"park": "Mellors Group",
-"refs": [
-{
-"ref": "Runaway Train (Mellors Group)",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Train du Colorado",
-"park": "Mer de Sable",
-"refs": [
-{
-"ref": "Train du Colorado",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q123660013",
-"park": "Mini Mundi",
-"refs": [
-{
-"ref": "Q123660013",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Senzafiato",
-"park": "Miragica",
-"refs": [
-{
-"ref": "Senzafiato",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Jumbo Jet",
-"park": "Morey's Piers",
-"refs": [
-{
-"ref": "Jumbo Jet (Morey's Piers)",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Jumbo Jet (Morey's Piers)",
-"park": "Morey's Piers",
-"refs": [
-{
-"ref": "Q15047523",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Katapult",
-"park": "Morey's Piers",
-"refs": [
-{
-"ref": "Q6375124",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "RC-48",
-"park": "Morey's Piers",
-"refs": [
-{
-"ref": "Q7275993",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Zyklon",
-"park": "Morey's Piers",
-"refs": [
-{
-"ref": "Zyklon (Morey's Piers)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Ghostbusters: Battle For New York",
@@ -5196,17 +1290,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Hala Madrid",
-"park": "Motiongate",
-"refs": [
-{
-"ref": "Hala Madrid",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
 },
 {
 "name": "Taxi No. 1",
@@ -5231,396 +1314,6 @@
 "status": null
 },
 {
-"name": "Alpenblitz",
-"park": "Movie Park Germany",
-"refs": [
-{
-"ref": "Alpenblitz (Movie Park Germany)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cop Car Chase",
-"park": "Movie Park Germany",
-"refs": [
-{
-"ref": "Cop Car Chase",
-"source": "coasterpedia"
-},
-{
-"ref": "Cop Car Chase",
-"source": "dewiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q107405666",
-"park": "Movie Park Germany",
-"refs": [
-{
-"ref": "Q107405666",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q1129927",
-"park": "Movie Park Germany",
-"refs": [
-{
-"ref": "Q1129927",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Brontojet",
-"park": "Movieland Park",
-"refs": [
-{
-"ref": "Brontojet",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dive to Atlantis",
-"park": "Mt. Olympus",
-"refs": [
-{
-"ref": "Dive to Atlantis",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Little Eagle",
-"park": "Myrtle Beach Pavilion",
-"refs": [
-{
-"ref": "Little Eagle",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Man-O-War",
-"park": "Mysterious Island",
-"refs": [
-{
-"ref": "Man-O-War",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "White Cyclone",
-"park": "Nagashima Spaland",
-"refs": [
-{
-"ref": "White Cyclone",
-"source": "coasterpedia"
-},
-{
-"ref": "White Cyclone",
-"source": "dewiki"
-},
-{
-"ref": "Q917792",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q25392716",
-"park": "Nara Dreamland",
-"refs": [
-{
-"ref": "Q25392716",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q730914",
-"park": "Nara Dreamland",
-"refs": [
-{
-"ref": "Q730914",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Dragon",
-"park": "Nasu Highland Park",
-"refs": [
-{
-"ref": "Dragon (Nasu Highland Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "High Loop Coaster",
-"park": "Nasu Highland Park",
-"refs": [
-{
-"ref": "High Loop Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Lightning Coaster",
-"park": "Nasu Highland Park",
-"refs": [
-{
-"ref": "Lightning Coaster (Nasu Highland Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Panic Drive",
-"park": "Nasu Highland Park",
-"refs": [
-{
-"ref": "Panic Drive",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Speed Bobsleigh",
-"park": "Nasu Highland Park",
-"refs": [
-{
-"ref": "Speed Bobsleigh",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Thunder Coaster",
-"park": "Nasu Highland Park",
-"refs": [
-{
-"ref": "Thunder Coaster (Nasu Highland Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jijig Galzo Holgana",
-"park": "National Amusement Park",
-"refs": [
-{
-"ref": "Jijig Galzo Holgana",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wallis's Wonderful Wriggling Wirral Wacky Worm",
-"park": "New Palace and Adventureland",
-"refs": [
-{
-"ref": "Wallis's Wonderful Wriggling Wirral Wacky Worm",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Lightning Bolt",
-"park": "New York, New York Hotel & Casino",
-"refs": [
-{
-"ref": "Lightning Bolt",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Miner Mike",
-"park": "Niagara Amusement Park & Splash World",
-"refs": [
-{
-"ref": "Miner Mike (Knucklehead's Bowling & Family Entertainment)",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Wildcat",
-"park": "Niagara Amusement Park & Splash World",
-"refs": [
-{
-"ref": "Wildcat (Fantasy Island)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q2887750",
-"park": "Nigloland",
-"refs": [
-{
-"ref": "Q2887750",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Lasso Loop",
-"park": "OK Corral",
-"refs": [
-{
-"ref": "Lasso Loop (OK Corral)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Tornado",
-"park": "Oaks Amusement Park",
-"refs": [
-{
-"ref": "Tornado (Oaks Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Zip",
-"park": "Oaks Amusement Park",
-"refs": [
-{
-"ref": "Zip (roller coaster)",
-"source": "enwiki"
-},
-{
-"ref": "Q30609867",
-"source": "wikidata"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Jet Stream",
-"park": "Ocean Beach Fun Fair",
-"refs": [
-{
-"ref": "Jet Stream (Ocean Beach Fun Fair)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Runaway Train",
-"park": "Ocean Beach Pleasure Park",
-"refs": [
-{
-"ref": "Runaway Train (Ocean Beach Pleasure Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q2410948",
-"park": "Ocean Park",
-"refs": [
-{
-"ref": "Q2410948",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Alpen-Flug",
-"park": "Oktoberfest",
-"refs": [
-{
-"ref": "Alpen-Flug",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Toboggan",
-"park": "Old Chicago",
-"refs": [
-{
-"ref": "Toboggan (Old Chicago)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Galaxi",
-"park": "Palace Playland",
-"refs": [
-{
-"ref": "Galaxi (Palace Playland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Super Rutschbahn",
-"park": "Panorama Park",
-"refs": [
-{
-"ref": "Super Rutschbahn (Panorama Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q131348848",
-"park": "Papéa Parc",
-"refs": [
-{
-"ref": "Q131348848",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
 "name": "Discobélix (36)",
 "park": "Parc Astérix",
 "refs": [
@@ -5632,111 +1325,12 @@
 "status": null
 },
 {
-"name": "La Descente du Nil",
-"park": "Parc Astérix",
-"refs": [
-{
-"ref": "La Descente du Nil",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Baby Pomme",
-"park": "Parc Babyland",
-"refs": [
-{
-"ref": "Chenille Adventure",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Family Coaster",
-"park": "Parc Saint Paul",
-"refs": [
-{
-"ref": "Family Coaster (Parc Saint Paul)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Train",
-"park": "Parc Saint Paul",
-"refs": [
-{
-"ref": "Wild Train (Parc Saint Paul)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q142100105",
-"park": "Parc Spirou Provence",
-"refs": [
-{
-"ref": "Q142100105",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q142100592",
-"park": "Parc Spirou Provence",
-"refs": [
-{
-"ref": "Q142100592",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Railway Express",
-"park": "Parc du Bocasse",
-"refs": [
-{
-"ref": "Railway Express",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Conchas locas",
 "park": "Parque Diversiones",
 "refs": [
 {
 "ref": "node/5415386979",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Montana Rusa",
-"park": "Parque Rodó",
-"refs": [
-{
-"ref": "Montana Rusa (Juegos del Parque Rodó)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Batman: Arkham Asylum (roller coaster)",
-"park": "Parque Warner Madrid",
-"refs": [
-{
-"ref": "Q2891574",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -5764,17 +1358,6 @@
 "status": null
 },
 {
-"name": "Q141069235",
-"park": "Parque Warner Madrid",
-"refs": [
-{
-"ref": "Q141069235",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
 "name": "Superman Atracción de Acero",
 "park": "Parque Warner Madrid",
 "refs": [
@@ -5784,95 +1367,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "7 Picos",
-"park": "Parque de Atracciones de Madrid",
-"refs": [
-{
-"ref": "7 Picos",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cumbres",
-"park": "Parque de Atracciones de Madrid",
-"refs": [
-{
-"ref": "Cumbres",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jet Star",
-"park": "Parque de Atracciones de Madrid",
-"refs": [
-{
-"ref": "Jet Star (Parque de Atracciones de Madrid)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Ramses",
-"park": "Parque de Atracciones de Zaragoza",
-"refs": [
-{
-"ref": "Ramses (Parque de Atracciones de Zaragoza)",
-"source": "coasterpedia"
-},
-{
-"ref": "node/10290154087",
-"source": "osm"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Jet Star",
-"park": "Parque de la Ciudad",
-"refs": [
-{
-"ref": "Jet Star (Fantastic Diverland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q107410967",
-"park": "Parque de la Ciudad",
-"refs": [
-{
-"ref": "Q107410967",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Vertigorama",
-"park": "Parque de la Ciudad",
-"refs": [
-{
-"ref": "Vertigorama",
-"source": "coasterpedia"
-},
-{
-"ref": "Vertigorama",
-"source": "dewiki"
-},
-{
-"ref": "Q2518728",
-"source": "wikidata"
-}
-],
-"status": "standing but not operating"
 },
 {
 "name": "Montaña Acuática",
@@ -5886,134 +1380,12 @@
 "status": null
 },
 {
-"name": "Galaxy",
-"park": "Parque Ítalo Americano",
-"refs": [
-{
-"ref": "Galaxy (Parque Ítalo Americano)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Daddy Pig's Car Ride",
 "park": "Paultons Park",
 "refs": [
 {
 "ref": "way/1112398743",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Big Apple",
-"park": "Peter Pan's Playground",
-"refs": [
-{
-"ref": "Big Apple (Peter Pan's Playground)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Storm",
-"park": "Peter Pan's Playground",
-"refs": [
-{
-"ref": "Storm (Peter Pan's Playground)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Bobbahn",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Bobbahn (Phantasialand)",
-"source": "coasterpedia"
-}
-],
-"status": "cancelled"
-},
-{
-"name": "Gebirgsbahn",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Gebirgsbahn (Phantasialand)",
-"source": "coasterpedia"
-},
-{
-"ref": "Gebirgsbahn (Phantasialand)",
-"source": "dewiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Geister Rikscha",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Geister Rikscha",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Grand Canyon Bahn",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Grand Canyon Bahn",
-"source": "coasterpedia"
-},
-{
-"ref": "Grand-Canyon-Bahn",
-"source": "dewiki"
-},
-{
-"ref": "Q1542448",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Phantasialand-Jet",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Phantasialand-Jet",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
-"name": "Q1497026",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Q1497026",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Silbermine",
-"park": "Phantasialand",
-"refs": [
-{
-"ref": "Silbermine (Phantasialand)",
-"source": "dewiki"
 }
 ],
 "status": null
@@ -6030,144 +1402,11 @@
 "status": null
 },
 {
-"name": "Wild Beetle Race",
-"park": "Pirate's World",
-"refs": [
-{
-"ref": "Wild Beetle Race",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Corkscrew",
-"park": "Playland",
-"refs": [
-{
-"ref": "Corkscrew (Playland)",
-"source": "coasterpedia"
-},
-{
-"ref": "Corkscrew (Playland)",
-"source": "enwiki"
-},
-{
-"ref": "Q5170867",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Super Big Gulp",
-"park": "Playland",
-"refs": [
-{
-"ref": "Super Big Gulp",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Mouse",
-"park": "Playland",
-"refs": [
-{
-"ref": "Wild Mouse (Playland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Airplane Coaster",
+"name": "Little Dipper",
 "park": "Playland Park",
 "refs": [
 {
-"ref": "Airplane Coaster",
-"source": "coasterpedia"
-},
-{
-"ref": "Q39053549",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Roller Coaster",
-"park": "Playland Park",
-"refs": [
-{
-"ref": "Roller Coaster (Playland Park, Houston)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "City Jet",
-"park": "Playland's Castaway Cove",
-"refs": [
-{
-"ref": "City Jet (Gillian's Wonderland Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Brownie Coaster",
-"park": "Pleasure Beach Resort",
-"refs": [
-{
-"ref": "Brownie Coaster (Blackpool Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Pleasure Beach Resort",
-"refs": [
-{
-"ref": "Scenic Railway (Blackpool Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Switchback",
-"park": "Pleasure Beach Resort",
-"refs": [
-{
-"ref": "Switchback (Blackpool Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Velvet Coaster",
-"park": "Pleasure Beach Resort",
-"refs": [
-{
-"ref": "Velvet Coaster (Blackpool Pleasure Beach)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Nessi",
-"park": "Pleasurelands",
-"refs": [
-{
-"ref": "Nessi (Pleasurelands)",
+"ref": "Little Dipper (Playland Park)",
 "source": "coasterpedia"
 }
 ],
@@ -6196,119 +1435,12 @@
 "status": null
 },
 {
-"name": "Q122460556",
-"park": "Plopsa Coo",
-"refs": [
-{
-"ref": "Q122460556",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q122459749",
-"park": "Plopsa Indoor Coevorden",
-"refs": [
-{
-"ref": "Q122459749",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q122459756",
-"park": "Plopsa Indoor Hasselt",
-"refs": [
-{
-"ref": "Q122459756",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q95422771",
-"park": "Plopsaland Belgium",
-"refs": [
-{
-"ref": "Q95422771",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
 "name": "Viktor's race",
 "park": "Plopsaland Belgium",
 "refs": [
 {
 "ref": "way/421300331",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Vleermuis",
-"park": "Plopsaland Belgium",
-"refs": [
-{
-"ref": "Q16682855",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Hollys wilde Autofahrt",
-"park": "Plopsaland Deutschland",
-"refs": [
-{
-"ref": "Q1624900",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Super Wirbel",
-"park": "Plopsaland Deutschland",
-"refs": [
-{
-"ref": "Super Wirbel",
-"source": "coasterpedia"
-},
-{
-"ref": "Superwirbel",
-"source": "dewiki"
-},
-{
-"ref": "Q2368124",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wilde Maus",
-"park": "Plopsaland Deutschland",
-"refs": [
-{
-"ref": "Wilde Maus (Holiday Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "El Diablo",
-"park": "PortAventura Park",
-"refs": [
-{
-"ref": "Q387867",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -6380,125 +1512,15 @@
 "status": null
 },
 {
-"name": "Dragon's Flight Coaster",
-"park": "Rainbow's End",
+"name": "Rocky Top Mountain Coaser",
+"park": "Rocky Top Mountain Coaster",
 "refs": [
 {
-"ref": "Dragon's Flight Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Hi-Miler",
-"park": "Ray Cammack Shows",
-"refs": [
-{
-"ref": "Hi-Miler (Ray Cammack Shows)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Looping Star",
-"park": "Ray Cammack Shows",
-"refs": [
-{
-"ref": "Looping Star (Ray Cammack Shows)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Cyclone",
-"park": "Revere Beach",
-"refs": [
-{
-"ref": "Cyclone (Revere Beach)",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Cyclone (Revere Beach)",
-"park": "Revere Beach",
-"refs": [
-{
-"ref": "Q15047489",
-"source": "wikidata"
+"ref": "node/6447104874",
+"source": "osm"
 }
 ],
 "status": null
-},
-{
-"name": "Derby Racer",
-"park": "Revere Beach",
-"refs": [
-{
-"ref": "Q5261501",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Derby Racer (1911)",
-"park": "Revere Beach",
-"refs": [
-{
-"ref": "Derby Racer",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-},
-{
-"name": "White Flyer",
-"park": "Riverview Park (Chicago)",
-"refs": [
-{
-"ref": "White Flyer",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Roller Coaster",
-"park": "Rocky Point Park",
-"refs": [
-{
-"ref": "Roller Coaster (Rocky Point Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Toboggan",
-"park": "Rocky Point Park",
-"refs": [
-{
-"ref": "Toboggan (Rocky Point Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Zyklon",
-"park": "Rocky Point Park",
-"refs": [
-{
-"ref": "Zyklon (Rocky Point Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Go Go Sneaker",
@@ -6512,17 +1534,6 @@
 "status": null
 },
 {
-"name": "Mad Mouse",
-"park": "Rusutsu Resort",
-"refs": [
-{
-"ref": "Mad Mouse (Rusutsu Resort)",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
 "name": "Marienkäfer Achterbahn",
 "park": "Safariland Stukenbrock",
 "refs": [
@@ -6534,255 +1545,12 @@
 "status": null
 },
 {
-"name": "Santa Cruz Looff Carousel and Roller Coaster",
-"park": "Santa Cruz Beach Boardwalk",
-"refs": [
-{
-"ref": "Q7419418",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Wild Mouse",
-"park": "Santa Cruz Beach Boardwalk",
-"refs": [
-{
-"ref": "Wild Mouse (Santa Cruz Beach Boardwalk)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Dolphin Coaster",
-"park": "Sea Paradise",
-"refs": [
-{
-"ref": "Dolphin Coaster (Sea Paradise)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Thrillseeker",
-"park": "Sea World",
-"refs": [
-{
-"ref": "Thrillseeker (roller coaster)",
-"source": "enwiki"
-},
-{
-"ref": "Q7798217",
-"source": "wikidata"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Mako",
-"park": "SeaWorld San Diego",
-"refs": [
-{
-"ref": "Q61945038",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Junior Roller Coaster",
-"park": "Seibuen Yuenchi",
-"refs": [
-{
-"ref": "Junior Roller Coaster (Seibuen Yuenchi)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Loop Screw Coaster",
-"park": "Seibuen Yuenchi",
-"refs": [
-{
-"ref": "Loop Screw Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q123010677",
-"park": "Selva Mágica",
-"refs": [
-{
-"ref": "Q123010677",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q124472546",
-"park": "Selva Mágica",
-"refs": [
-{
-"ref": "Q124472546",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Chura Racer",
-"park": "Serengeti-Park",
-"refs": [
-{
-"ref": "Chura Racer",
-"source": "coasterpedia"
-},
-{
-"ref": "node/2276783410",
-"source": "osm"
-},
-{
-"ref": "Q130349483",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q131562346",
-"park": "Serengeti-Park",
-"refs": [
-{
-"ref": "Q131562346",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Wildcat",
-"park": "Serengeti-Park",
-"refs": [
-{
-"ref": "Wildcat (Serengeti-Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Grand Canyon Express",
-"park": "Siam Park City",
-"refs": [
-{
-"ref": "Grand Canyon Express",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Loop the Loop",
-"park": "Siam Park City",
-"refs": [
-{
-"ref": "Loop the Loop (Siam Park City)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "BuzzSaw Falls",
-"park": "Silver Dollar City",
-"refs": [
-{
-"ref": "BuzzSaw Falls",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Fire on the Mountain",
-"park": "Silver Dollar City",
-"refs": [
-{
-"ref": "Q5451597",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Runaway Ore Cart",
-"park": "Silver Dollar City",
-"refs": [
-{
-"ref": "Runaway Ore Cart",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Coaster",
-"park": "Silverwood Theme Park",
-"refs": [
-{
-"ref": "Coaster (Silverwood Theme Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "The Great Alonzo's Cannonball Coaster",
-"park": "Six Flags America",
-"refs": [
-{
-"ref": "The Great Alonzo's Cannonball Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Python",
-"park": "Six Flags America",
-"refs": [
-{
-"ref": "Python (Adventure World)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Giant Skyrocket",
-"park": "Six Flags AstroWorld",
-"refs": [
-{
-"ref": "Q25222122",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Batman The Escape",
+"name": "Motor Coaster",
 "park": "Six Flags Darien Lake",
 "refs": [
 {
-"ref": "Q2261217",
-"source": "wikidata"
+"ref": "way/594019854",
+"source": "osm"
 }
 ],
 "status": null
@@ -6799,280 +1567,15 @@
 "status": null
 },
 {
-"name": "Rolling Thunder",
-"park": "Six Flags Darien Lake",
+"name": "Bizzaro",
+"park": "Six Flags Great Adventure",
 "refs": [
 {
-"ref": "node/13990573352",
+"ref": "node/4715649736",
 "source": "osm"
 }
 ],
 "status": null
-},
-{
-"name": "Alpen Blitz",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Alpen Blitz (Six Flags Great Adventure)",
-"source": "coasterpedia"
-},
-{
-"ref": "Alpen Blitz",
-"source": "enwiki"
-},
-{
-"ref": "Q4734788",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Batman and Robin: The Chiller",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Batman and Robin: The Chiller",
-"source": "dewiki"
-},
-{
-"ref": "Q167509",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Big Fury",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Q2510025",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "The Great American Scream Machine",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "The Great American Scream Machine (Six Flags Great Adventure)",
-"source": "coasterpedia"
-},
-{
-"ref": "The Great American Scream Machine (Six Flags Great Adventure)",
-"source": "dewiki"
-},
-{
-"ref": "Great American Scream Machine (Six Flags Great Adventure)",
-"source": "enwiki"
-},
-{
-"ref": "Q1334442",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jumbo Jet",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Jumbo Jet (Six Flags Great Adventure)",
-"source": "enwiki"
-},
-{
-"ref": "Q3927849",
-"source": "wikidata"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Lightnin' Loops",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Lightnin' Loops",
-"source": "enwiki"
-},
-{
-"ref": "Q1959921",
-"source": "wikidata"
-}
-],
-"status": "Relocated to Six Flags America"
-},
-{
-"name": "Lil' Thunder",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Lil' Thunder",
-"source": "coasterpedia"
-},
-{
-"ref": "Q2310545",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Rolling Thunder",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Rolling Thunder (Six Flags Great Adventure)",
-"source": "coasterpedia"
-},
-{
-"ref": "Rolling Thunder (Six Flags Great Adventure)",
-"source": "dewiki"
-},
-{
-"ref": "Q1139712",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Ultra Twister",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Q2155457",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Viper",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Viper (Six Flags Great Adventure)",
-"source": "coasterpedia"
-},
-{
-"ref": "Viper (Six Flags Great Adventure)",
-"source": "dewiki"
-},
-{
-"ref": "Viper (Six Flags Great Adventure)",
-"source": "enwiki"
-},
-{
-"ref": "Q2527563",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wild Rider",
-"park": "Six Flags Great Adventure",
-"refs": [
-{
-"ref": "Wild Rider",
-"source": "coasterpedia"
-},
-{
-"ref": "Wild Rider (Six Flags Great Adventure)",
-"source": "enwiki"
-},
-{
-"ref": "Q2597491",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "ShockWave",
-"park": "Six Flags Great America",
-"refs": [
-{
-"ref": "ShockWave (Six Flags Great America)",
-"source": "coasterpedia"
-},
-{
-"ref": "Shockwave (Six Flags Great America)",
-"source": "dewiki"
-},
-{
-"ref": "Shockwave (Six Flags Great America)",
-"source": "enwiki"
-},
-{
-"ref": "Q2279724",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Alpine Bobsled",
-"park": "Six Flags Great Escape",
-"refs": [
-{
-"ref": "Alpine Bobsled (Six Flags Great Escape)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q654876",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Flashback",
-"park": "Six Flags Magic Mountain",
-"refs": [
-{
-"ref": "Flashback (Six Flags Magic Mountain)",
-"source": "coasterpedia"
-},
-{
-"ref": "Flashback (Six Flags Magic Mountain)",
-"source": "enwiki"
-},
-{
-"ref": "Q1427260",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Psyclone",
-"park": "Six Flags Magic Mountain",
-"refs": [
-{
-"ref": "Psyclone (Six Flags Magic Mountain)",
-"source": "coasterpedia"
-},
-{
-"ref": "Psyclone",
-"source": "dewiki"
-},
-{
-"ref": "Psyclone (roller coaster)",
-"source": "enwiki"
-},
-{
-"ref": "Q2116105",
-"source": "wikidata"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Whistlestop Park",
@@ -7081,32 +1584,6 @@
 {
 "ref": "node/3667902249",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Boomerang",
-"park": "Six Flags Mexico",
-"refs": [
-{
-"ref": "way/319246085",
-"source": "osm"
-},
-{
-"ref": "Q4943492",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q21044545",
-"park": "Six Flags Mexico",
-"refs": [
-{
-"ref": "Q21044545",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -7145,149 +1622,6 @@
 "status": null
 },
 {
-"name": "Greyhound",
-"park": "Six Flags New England",
-"refs": [
-{
-"ref": "Greyhound (Riverside Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Little Rickies Little Twister",
-"park": "Six Flags New England",
-"refs": [
-{
-"ref": "Little Rickies Little Twister",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Loop Coaster",
-"park": "Six Flags New England",
-"refs": [
-{
-"ref": "Black Widow (Riverside Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Riverside Cyclone",
-"park": "Six Flags New England",
-"refs": [
-{
-"ref": "Cyclone (Six Flags New England)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mini Mine Train",
-"park": "Six Flags Over Georgia",
-"refs": [
-{
-"ref": "Mini Mine Train (Six Flags Over Georgia)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wile E. Coyote Canyon Blaster",
-"park": "Six Flags Over Georgia",
-"refs": [
-{
-"ref": "Q2241984",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Big Bend",
-"park": "Six Flags Over Texas",
-"refs": [
-{
-"ref": "Big Bend",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "La Cucaracha",
-"park": "Six Flags Over Texas",
-"refs": [
-{
-"ref": "La Cucaracha",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q137830653",
-"park": "Six Flags Qiddiya City",
-"refs": [
-{
-"ref": "Q137830653",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q26256649",
-"park": "Skara Sommarland",
-"refs": [
-{
-"ref": "Q26256649",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Bob Racing",
-"park": "Skyline Park",
-"refs": [
-{
-"ref": "Bob Racing",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Flying Dragon",
-"park": "Skytropolis Indoor Theme Park",
-"refs": [
-{
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Rolling Thunder Mine Train",
-"park": "Skytropolis Indoor Theme Park",
-"refs": [
-{
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Treno",
 "park": "SnowWorld Landgraaf",
 "refs": [
@@ -7299,63 +1633,15 @@
 "status": null
 },
 {
-"name": "Quantum Leap",
-"park": "Sochi Park",
+"name": "Dragon",
+"park": "South Sabahiya Park",
 "refs": [
 {
-"ref": "Quantum Leap (Sochi Park)",
+"ref": "Dragon (South Sabahiya Park)",
 "source": "coasterpedia"
-},
-{
-"ref": "Q98933691",
-"source": "wikidata"
 }
 ],
-"status": "standing but not operating"
-},
-{
-"name": "Zmey Gorynych",
-"park": "Sochi Park",
-"refs": [
-{
-"ref": "Q98934637",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Rally 88 (88)",
-"park": "Sommerland Sjælland",
-"refs": [
-{
-"ref": "way/1547051141",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Venus GP",
-"park": "Space World",
-"refs": [
-{
-"ref": "Q60988197",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Zaturn",
-"park": "Space World",
-"refs": [
-{
-"ref": "Zaturn",
-"source": "dewiki"
-}
-],
-"status": null
+"status": "operating"
 },
 {
 "name": "Achtbaan",
@@ -7380,61 +1666,6 @@
 "status": null
 },
 {
-"name": "Toboggan",
-"park": "Sportland Pier",
-"refs": [
-{
-"ref": "Toboggan (Sportland Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "unknown",
-"park": "Sportland Pier",
-"refs": [
-{
-"ref": "Unknown (Sportland Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Crazy Mouse",
-"park": "Steel Pier",
-"refs": [
-{
-"ref": "Crazy Mouse (Steel Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Loop the Loop",
-"park": "Steel Pier",
-"refs": [
-{
-"ref": "Q15046119",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Sky Rocket II",
-"park": "Steel Pier",
-"refs": [
-{
-"ref": "Sky Rocket II (Steel Pier)",
-"source": "coasterpedia"
-}
-],
-"status": "planned"
-},
-{
 "name": "Kiddie Roller Coaster",
 "park": "Steeplechase Park",
 "refs": [
@@ -7444,39 +1675,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Rough Riders",
-"park": "Steeplechase Park",
-"refs": [
-{
-"ref": "Q7370852",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Thunderbolt",
-"park": "Steeplechase Park",
-"refs": [
-{
-"ref": "Thunderbolt (George Moran)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Iceberg Coaster",
-"park": "Story Land",
-"refs": [
-{
-"ref": "Iceberg Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Bubbles the Roller Coaster",
@@ -7490,183 +1688,6 @@
 "status": null
 },
 {
-"name": "Stratosphere Tower Fishhook Coaster",
-"park": "Stratosphere Tower",
-"refs": [
-{
-"ref": "Stratosphere Tower Fishhook Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "cancelled"
-},
-{
-"name": "Kiddie Coaster",
-"park": "Stricker's Grove",
-"refs": [
-{
-"ref": "Kiddie Coaster (Stricker's Grove)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Highway Boat",
-"park": "Sun World Danang Wonders",
-"refs": [
-{
-"ref": "Highway Boat",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "All Speeds",
-"park": "Sunac Land Chengdu",
-"refs": [
-{
-"ref": "All Speeds",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Buffalo Bill Coaster",
-"park": "Sunway Lagoon",
-"refs": [
-{
-"ref": "Buffalo Bill Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Lost City of Gold",
-"park": "Sunway Lagoon",
-"refs": [
-{
-"ref": "Lost City of Gold",
-"source": "coasterpedia"
-},
-{
-"ref": "Q3259820",
-"source": "wikidata"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Loop 2000",
-"park": "Superland",
-"refs": [
-{
-"ref": "Loop 2000",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Dragon",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Dragon (Särkänniemi)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Half Pipe",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Half Pipe (Särkänniemi)",
-"source": "coasterpedia"
-},
-{
-"ref": "Half Pipe (roller coaster)",
-"source": "enwiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jet Star",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Jet Star (Särkänniemi)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Korkkiruuvi",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Korkkiruuvi",
-"source": "coasterpedia"
-},
-{
-"ref": "Q11872623",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Pirun Kelkka",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Pirun Kelkka",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q140303628",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Q140303628",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Tukkijoki",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Q19710707",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Vuoristorata",
-"park": "Särkänniemi",
-"refs": [
-{
-"ref": "Vuoristorata (Särkänniemi)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Roller Coaster",
 "park": "Taesongsan Funfair",
 "refs": [
@@ -7676,80 +1697,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Rodeo Ride",
-"park": "Taunus Wunderland",
-"refs": [
-{
-"ref": "Rodeo Ride",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Magnus Colossus",
-"park": "Terra Mítica",
-"refs": [
-{
-"ref": "Magnus Colossus",
-"source": "coasterpedia"
-},
-{
-"ref": "Magnus Colossus",
-"source": "dewiki"
-},
-{
-"ref": "Q1884526",
-"source": "wikidata"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Magnus Colosus",
-"park": "Terra Mítica",
-"refs": [
-{
-"ref": "way/300960364",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Tren Bravo",
-"park": "Terra Mítica",
-"refs": [
-{
-"ref": "Tren Bravo",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Montana Rusa",
-"park": "Tibidabo",
-"refs": [
-{
-"ref": "Montaña Rusa (Tibidabo)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Pendelbahn",
-"park": "Tier- und Freizeitpark Thüle",
-"refs": [
-{
-"ref": "Pendelbahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Cyclops",
@@ -7789,7 +1736,7 @@
 "park": "Timber Falls Adventure Park",
 "refs": [
 {
-"ref": "way/1545742855",
+"ref": "way/1038828632",
 "source": "osm"
 }
 ],
@@ -7800,7 +1747,51 @@
 "park": "Timber Falls Adventure Park",
 "refs": [
 {
-"ref": "way/1545742856",
+"ref": "way/1038828634",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Hades 360",
+"park": "Timber Falls Adventure Park",
+"refs": [
+{
+"ref": "way/1038828637",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Hades 360",
+"park": "Timber Falls Adventure Park",
+"refs": [
+{
+"ref": "way/1074576436",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Hades 360",
+"park": "Timber Falls Adventure Park",
+"refs": [
+{
+"ref": "way/1074576437",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Hades 360",
+"park": "Timber Falls Adventure Park",
+"refs": [
+{
+"ref": "way/1074576438",
 "source": "osm"
 }
 ],
@@ -7829,120 +1820,6 @@
 "status": null
 },
 {
-"name": "Monster Mouse",
-"park": "Tinkertown Family Fun Park",
-"refs": [
-{
-"ref": "Monster Mouse (Tinkertown Family Fun Park)",
-"source": "coasterpedia"
-}
-],
-"status": "Defunct"
-},
-{
-"name": "Cobra",
-"park": "Tivoli Friheden",
-"refs": [
-{
-"ref": "Cobra (Tivoli Friheden)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q5138965",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cyklon 73",
-"park": "Tivoli Friheden",
-"refs": [
-{
-"ref": "Cyklon 73",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Bob-Banen",
-"park": "Tivoli Gardens",
-"refs": [
-{
-"ref": "Bob-Banen (Tivoli Gardens)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jule Expressen",
-"park": "Tivoli Gardens",
-"refs": [
-{
-"ref": "Jule Expressen",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mariehønen",
-"park": "Tivoli Gardens",
-"refs": [
-{
-"ref": "Mariehønen (Tivoli Gardens)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Odinexpressen",
-"park": "Tivoli Gardens",
-"refs": [
-{
-"ref": "Odinexpressen",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Skovtrolden",
-"park": "Tivoli Gardens",
-"refs": [
-{
-"ref": "Skovtrolden",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Crazy Mouse",
-"park": "Tobu Zoo",
-"refs": [
-{
-"ref": "Crazy Mouse (Tobu Zoo Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Loop Coaster",
-"park": "Tojoko Toy Kingdom",
-"refs": [
-{
-"ref": "Loop Coaster (Tojoko Toy Kingdom)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Journey to the Center of the Earth",
 "park": "Tokyo DisneySea",
 "refs": [
@@ -7963,127 +1840,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "2 Way Coaster",
-"park": "Tokyo Dome City",
-"refs": [
-{
-"ref": "2 Way Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Geopanic",
-"park": "Tokyo Dome City",
-"refs": [
-{
-"ref": "Geopanic",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Linear Gale",
-"park": "Tokyo Dome City",
-"refs": [
-{
-"ref": "Linear Gale",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Ultra Twister",
-"park": "Tokyo Dome City",
-"refs": [
-{
-"ref": "Ultra Twister (Tokyo Dome City)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Spin Bullet",
-"park": "Tokyo Joypolis",
-"refs": [
-{
-"ref": "Spin Bullet",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Maximus' Blitz Bahn",
-"park": "Toverland",
-"refs": [
-{
-"ref": "Maximus' Blitz Bahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Woudracer",
-"park": "Toverland",
-"refs": [
-{
-"ref": "Woudracer",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Sealion",
-"park": "Tramore Amusement Park",
-"refs": [
-{
-"ref": "Sealion",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Flotte Biene",
-"park": "Trampolino Familien- und Freizeitpark",
-"refs": [
-{
-"ref": "Flotte Biene",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Seifenkiste",
-"park": "Trampolino Familien- und Freizeitpark",
-"refs": [
-{
-"ref": "Seifenkiste (Trampolino Familien- und Freizeitpark)",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-},
-{
-"name": "Marienkäferbahn",
-"park": "Traumland auf der Bärenhöhle",
-"refs": [
-{
-"ref": "Marienkäferbahn (Traumland auf der Bärenhöhle)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Wildwasserbahn",
@@ -8119,17 +1875,6 @@
 "status": null
 },
 {
-"name": "Figure Eight",
-"park": "Tuscora Park",
-"refs": [
-{
-"ref": "Figure Eight (Tuscora Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Den aller minste berg og dalbanen i hele verden",
 "park": "Tusenfryd",
 "refs": [
@@ -8139,43 +1884,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Dvergbanen",
-"park": "Tusenfryd",
-"refs": [
-{
-"ref": "Dvergbanen",
-"source": "coasterpedia"
-},
-{
-"ref": "way/614594734",
-"source": "osm"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q1426900",
-"park": "Tusenfryd",
-"refs": [
-{
-"ref": "Q1426900",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Idän Pikajuna",
-"park": "Tykkimäki",
-"refs": [
-{
-"ref": "Idän Pikajuna",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Montanha Russa Ulengo",
@@ -8200,117 +1908,6 @@
 "status": null
 },
 {
-"name": "Demon Slayer: Kimetsu no Yaiba XR Ride — Race to Swordsmith Village",
-"park": "Universal Studios Japan",
-"refs": [
-{
-"ref": "Q131563732",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Doraemon 4-D Art Adventure: Nobita's Art World Tales",
-"park": "Universal Studios Japan",
-"refs": [
-{
-"ref": "Q131567034",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Doraemon XR Ride: Nobita's Sky Utopia",
-"park": "Universal Studios Japan",
-"refs": [
-{
-"ref": "Q130297383",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q134403215",
-"park": "Universal Studios Japan",
-"refs": [
-{
-"ref": "Q134403215",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Snoopy's Great Race",
-"park": "Universal Studios Japan",
-"refs": [
-{
-"ref": "Snoopy's Great Race",
-"source": "coasterpedia"
-},
-{
-"ref": "Q106467186",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mild Thing",
-"park": "Valleyfair!",
-"refs": [
-{
-"ref": "Mild Thing",
-"source": "coasterpedia"
-},
-{
-"ref": "Mild Thing",
-"source": "enwiki"
-},
-{
-"ref": "Q6850884",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q122460534",
-"park": "Verkeers- en Attractiepark Duinen Zathe",
-"refs": [
-{
-"ref": "Q122460534",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q122460758",
-"park": "Verkeers- en Attractiepark Duinen Zathe",
-"refs": [
-{
-"ref": "Q122460758",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Spinning Coaster",
-"park": "Victory Kingdom",
-"refs": [
-{
-"ref": "Spinning Coaster (Victory Kingdom)",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
 "name": "Alpine coaster",
 "park": "VinWonders (Nha Trang)",
 "refs": [
@@ -8331,28 +1928,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Chiến binh đại bàng",
-"park": "VinWonders (Phú Quốc)",
-"refs": [
-{
-"ref": "way/1528964334",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Ocean Train Coaster",
-"park": "VinWonders (Phú Quốc)",
-"refs": [
-{
-"ref": "Ocean Train Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
 },
 {
 "name": "Cơn lốc phép thuật",
@@ -8377,30 +1952,19 @@
 "status": null
 },
 {
-"name": "Truck Race",
-"park": "VulQano Park",
+"name": "Eagle's Pursuit",
+"park": "Waldameer",
 "refs": [
 {
-"ref": "Truck Race (VulQano Park)",
+"ref": "Eagle's Pursuit",
 "source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
-"name": "Cyklon",
-"park": "Výstaviště Praha",
-"refs": [
-{
-"ref": "way/1558347878",
-"source": "osm"
-},
-{
-"ref": "Q54150043",
-"source": "wikidata"
+"ref": "Eagle's Pursuit",
+"source": "enwiki"
 }
 ],
-"status": null
+"status": "under construction"
 },
 {
 "name": "Ravine Flyer 2",
@@ -8414,182 +1978,15 @@
 "status": null
 },
 {
-"name": "Coccinelle",
-"park": "Walibi Belgium",
+"name": "Spinning Coaster",
+"park": "Western Playland",
 "refs": [
 {
-"ref": "Coccinelle (Walibi Belgium)",
+"ref": "Spinning Coaster (Western Playland)",
 "source": "coasterpedia"
-},
-{
-"ref": "Q1878611",
-"source": "wikidata"
 }
 ],
 "status": "defunct"
-},
-{
-"name": "Q18089056",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Q18089056",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q18285989",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Q18285989",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q95422897",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Q95422897",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Tornado",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Tornado (Walibi Belgium)",
-"source": "coasterpedia"
-},
-{
-"ref": "Q2482449",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Vertigo",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Vertigo (Walibi Belgium)",
-"source": "coasterpedia"
-},
-{
-"ref": "Vertigo (Achterbahn)",
-"source": "dewiki"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Vertigo (roller coaster)",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Q1609030",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Boomerang",
-"park": "Walibi Holland",
-"refs": [
-{
-"ref": "Q30742297",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Boomerang",
-"park": "Walibi Holland",
-"refs": [
-{
-"ref": "Q30742297",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Robin Hood",
-"park": "Walibi Holland",
-"refs": [
-{
-"ref": "Robin Hood",
-"source": "coasterpedia"
-},
-{
-"ref": "Robin Hood (Walibi Holland)",
-"source": "dewiki"
-},
-{
-"ref": "Q1516621",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q25395319",
-"park": "Walibi Rhône-Alpes",
-"refs": [
-{
-"ref": "Q25395319",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q56697767",
-"park": "Walibi Rhône-Alpes",
-"refs": [
-{
-"ref": "Q56697767",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Caïcos Expédition",
-"park": "Walygator Grand Est",
-"refs": [
-{
-"ref": "Caïcos Expédition",
-"source": "coasterpedia"
-},
-{
-"ref": "way/1527123650",
-"source": "osm"
-}
-],
-"status": "under refurbishment"
-},
-{
-"name": "Surfrider",
-"park": "Warner Bros. Movie World",
-"refs": [
-{
-"ref": "Q7646145",
-"source": "wikidata"
-}
-],
-"status": null
 },
 {
 "name": "Pinfari Roller Coaster",
@@ -8603,59 +2000,22 @@
 "status": null
 },
 {
-"name": "Luna-Bahn",
-"park": "Wiener Prater",
-"refs": [
-{
-"ref": "Luna-Bahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Q135901932",
-"park": "Wiener Prater",
-"refs": [
-{
-"ref": "Q135901932",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Q1916991",
-"park": "Wiener Prater",
-"refs": [
-{
-"ref": "Q1916991",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Super 8er Bahn",
-"park": "Wiener Prater",
-"refs": [
-{
-"ref": "Super 8er Bahn",
-"source": "coasterpedia"
-},
-{
-"ref": "Super 8er Bahn",
-"source": "dewiki"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Island Falls",
 "park": "Wild Adventures",
 "refs": [
 {
 "ref": "node/5647930935",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Safari Jeeps",
+"park": "Wild Adventures",
+"refs": [
+{
+"ref": "node/5647998462",
 "source": "osm"
 }
 ],
@@ -8668,17 +2028,6 @@
 {
 "ref": "node/5647992886",
 "source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Q1218623",
-"park": "Wild- und Freizeitpark Klotten",
-"refs": [
-{
-"ref": "Q1218623",
-"source": "wikidata"
 }
 ],
 "status": null
@@ -8706,165 +2055,6 @@
 "status": null
 },
 {
-"name": "Little Dipper",
-"park": "Wonderland Amusement Park",
-"refs": [
-{
-"ref": "Little Dipper (Wonderland Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Mayan Mindbender",
-"park": "Wonderland Amusement Park",
-"refs": [
-{
-"ref": "Q2112754",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Canavar Dalga",
-"park": "Wonderland Eurasia",
-"refs": [
-{
-"ref": "Canavar Dalga",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Çelik Kartal",
-"park": "Wonderland Eurasia",
-"refs": [
-{
-"ref": "Çelik Kartal",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Migfer",
-"park": "Wonderland Eurasia",
-"refs": [
-{
-"ref": "Migfer",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Öfsökö Öfkesi",
-"park": "Wonderland Eurasia",
-"refs": [
-{
-"ref": "Öksökö Öfkesi",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Uzaya Yolculuk",
-"park": "Wonderland Eurasia",
-"refs": [
-{
-"ref": "Uzaya Yolculuk",
-"source": "coasterpedia"
-}
-],
-"status": "standing but not operating"
-},
-{
-"name": "Montaña Rusa",
-"park": "Worlds of Fun",
-"refs": [
-{
-"ref": "Q8065664",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
-"name": "Roller Coaster",
-"park": "Wuhan Zhongshan Park",
-"refs": [
-{
-"ref": "Roller Coaster (Wuhan Zhongshan Park)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Log Roll'r Coaster",
-"park": "Yellowstone Bear World",
-"refs": [
-{
-"ref": "Log Roll'r Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Momonga Standing and Loop Coaster",
-"park": "Yomiuriland",
-"refs": [
-{
-"ref": "Momonga Standing and Loop Coaster",
-"source": "coasterpedia"
-},
-{
-"ref": "Momonga Standing and Loop Coaster",
-"source": "enwiki"
-},
-{
-"ref": "Q108822228",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "SL Coaster",
-"park": "Yomiuriland",
-"refs": [
-{
-"ref": "SL Coaster (Yomiuriland)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Twist Coaster Robin",
-"park": "Yomiuriland",
-"refs": [
-{
-"ref": "Twist Coaster Robin",
-"source": "coasterpedia"
-},
-{
-"ref": "Twist Coaster Robin",
-"source": "enwiki"
-},
-{
-"ref": "Q18355292",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Wandetto",
 "park": "Yomiuriland",
 "refs": [
@@ -8874,155 +2064,9 @@
 }
 ],
 "status": null
-},
-{
-"name": "White Canyon",
-"park": "Yomiuriland",
-"refs": [
-{
-"ref": "White Canyon",
-"source": "coasterpedia"
-},
-{
-"ref": "White Canyon (roller coaster)",
-"source": "enwiki"
-},
-{
-"ref": "Q14754866",
-"source": "wikidata"
-}
-],
-"status": "defunct"
-},
-{
-"name": "RobalCoaster",
-"park": "Zatorland",
-"refs": [
-{
-"ref": "RobalCoaster",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
-"name": "Szymek Coaster",
-"park": "Zatorland",
-"refs": [
-{
-"ref": "Szymek Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
-"name": "Buffalo Coaster",
-"park": "Zoomarine",
-"refs": [
-{
-"ref": "Buffalo Coaster (Zoomarine)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jumbo Jet",
-"park": "Ölands Djur & Nöjespark",
-"refs": [
-{
-"ref": "Jumbo Jet (Ölands Djur & Nöjespark)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Roller Coaster",
-"park": "Đầm Sen Park",
-"refs": [
-{
-"ref": "Q7361013",
-"source": "wikidata"
-}
-],
-"status": null
 }
 ],
 "new_parks": [
-{
-"closed_only": false,
-"coasters": [
-{
-"name": "American Thunder",
-"refs": [
-{
-"ref": "American Thunder (roller coaster)",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-},
-{
-"name": "Boomerang",
-"refs": [
-{
-"ref": "Boomerang (Mid America Adventure)",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-},
-{
-"name": "Ninja",
-"refs": [
-{
-"ref": "Ninja (Mid America Adventure)",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-},
-{
-"name": "River King Mine Train",
-"refs": [
-{
-"ref": "River King Mine Train",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-},
-{
-"name": "Screamin’ Eagle",
-"refs": [
-{
-"ref": "Screamin' Eagle",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-},
-{
-"name": "The Boss",
-"refs": [
-{
-"ref": "The Boss (roller coaster)",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-}
-],
-"country": null,
-"lat": 38.51281,
-"location": "Mid America Adventure",
-"lon": -90.67505,
-"park": "Mid America Adventure",
-"pin": "wikidata Q261618",
-"region": "Missouri, US"
-},
 {
 "closed_only": false,
 "coasters": [
@@ -9135,6 +2179,50 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Eurostar",
+"refs": [
+{
+"ref": "Eurostar (roller coaster)",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+}
+],
+"country": null,
+"lat": null,
+"location": "Anapa Jungle Park",
+"lon": null,
+"park": "Anapa Jungle Park",
+"pin": null,
+"region": null
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Rodelbaan",
+"refs": [
+{
+"ref": "Rodelbaan (Attractiepark Kabelbaan Valkenburg)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Netherlands",
+"lat": 50.85869,
+"location": "Valkenburg, Limburg",
+"lon": 5.83202,
+"park": "Attractiepark Kabelbaan Valkenburg",
+"pin": null,
+"region": "Netherlands"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Bobbane",
 "refs": [
 {
@@ -9152,6 +2240,28 @@
 "park": "Beitostølen Resort",
 "pin": null,
 "region": "Norway"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Cool Runnings",
+"refs": [
+{
+"ref": "Cool Runnings",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "South Africa",
+"lat": -33.88036,
+"location": "Cape Town",
+"lon": 18.63021,
+"park": "Cool Runnings Toboggan Family Park",
+"pin": null,
+"region": "South Africa"
 },
 {
 "closed_only": false,
@@ -9201,6 +2311,28 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Alpine Toboggan Slide",
+"refs": [
+{
+"ref": "Alpine Toboggan Slide (Funfields Themepark)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Australia",
+"lat": -37.51984,
+"location": "Whittlesea, Victoria",
+"lon": 145.11045,
+"park": "Funfields Themepark",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Orkanen",
 "refs": [
 {
@@ -9240,6 +2372,28 @@
 "park": "GAST Conference & Wellness City Resort",
 "pin": null,
 "region": "Ethiopia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Sommerrodelbahn",
+"refs": [
+{
+"ref": "Sommerrodelbahn (Garmisch-Partenkirchen)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Germany",
+"lat": 47.48211,
+"location": "Garmisch-Partenkirchen",
+"lon": 11.12073,
+"park": "Garmisch-Partenkirchen",
+"pin": null,
+"region": "Germany"
 },
 {
 "closed_only": false,
@@ -9289,6 +2443,72 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Spinning Coaster",
+"refs": [
+{
+"ref": "Spinning Coaster (Infunity)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Kuwait",
+"lat": 29.27559,
+"location": "Zahra, Hawalli",
+"lon": 47.99977,
+"park": "Infunity",
+"pin": "town",
+"region": "Kuwait"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Bob",
+"refs": [
+{
+"ref": "Bob (Jungle Park)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Spain",
+"lat": 28.07802,
+"location": "Tenerife",
+"lon": -16.69522,
+"park": "Jungle Park",
+"pin": null,
+"region": "Spain"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Luge d'été",
+"refs": [
+{
+"ref": "Luge d'été (Lac de Caniel)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "France",
+"lat": 49.80204,
+"location": "Caniel, Normandy",
+"lon": 0.63099,
+"park": "Lac de Caniel",
+"pin": null,
+"region": "France"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "The Dragon",
 "refs": [
 {
@@ -9311,45 +2531,23 @@
 "closed_only": false,
 "coasters": [
 {
-"name": "X-Coaster",
+"name": "Gold Rush Luge",
 "refs": [
 {
-"ref": "X-Coaster",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-}
-],
-"country": null,
-"lat": 34.5194,
-"location": "Magic Springs and Crystal Falls",
-"lon": -93.0169,
-"park": "Magic Springs and Crystal Falls",
-"pin": "wikidata Q2372906",
-"region": null
-},
-{
-"closed_only": false,
-"coasters": [
-{
-"name": "Achterbahn",
-"refs": [
-{
-"ref": "Achterbahn (Nordsee Spielstadt Wangerland)",
+"ref": "Gold Rush Luge",
 "source": "coasterpedia"
 }
 ],
 "status": "operating"
 }
 ],
-"country": "Germany",
-"lat": 53.6664,
-"location": "Hohenkirchen, Lower Saxony",
-"lon": 7.91416,
-"park": "Nordsee Spielstadt Wangerland",
-"pin": "osm",
-"region": "Germany"
+"country": "New Zealand",
+"lat": -45.03234,
+"location": "Naseby, Otago",
+"lon": 170.1407,
+"park": "Maniototo Adventure Park",
+"pin": null,
+"region": "New Zealand"
 },
 {
 "closed_only": false,
@@ -9377,6 +2575,50 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Pembrey Country Park & Beach)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "UK",
+"lat": 51.67759,
+"location": "Llanelli, Carmarthenshire, Wales",
+"lon": -4.30076,
+"park": "Pembrey Country Park & Beach",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Cresta Toboggan Run",
+"refs": [
+{
+"ref": "Cresta Toboggan Run (Plymouth Snowsports Centre)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "UK",
+"lat": 50.39694,
+"location": "Plymouth, Devon, England",
+"lon": -4.08978,
+"park": "Plymouth Snowsports Centre",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "Sea Dragon",
 "refs": [
 {
@@ -9394,6 +2636,72 @@
 "park": "Rides At Adventure Cove",
 "pin": "town",
 "region": "Ohio, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Robin Hill Country Park)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "UK",
+"lat": 50.68572,
+"location": "Isle of Wight, England",
+"lon": -1.24291,
+"park": "Robin Hill Country Park",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Tsunami",
+"refs": [
+{
+"ref": "Tsunami (Scene75 Dayton)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "USA",
+"lat": 39.75895,
+"location": "Dayton",
+"lon": -84.19161,
+"park": "Scene75 Dayton",
+"pin": "town",
+"region": "Ohio, US"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Luge d'été",
+"refs": [
+{
+"ref": "Luge d'été (Semnoz)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "France",
+"lat": 45.80563,
+"location": "Haute-Savoie, Auvergne-Rhône-Alpes",
+"lon": 6.10113,
+"park": "Semnoz",
+"pin": null,
+"region": "France"
 },
 {
 "closed_only": false,
@@ -9421,45 +2729,133 @@
 "closed_only": false,
 "coasters": [
 {
-"name": "Screamin' Centipede",
+"name": "Luge d'été",
 "refs": [
 {
-"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Virginia)",
+"ref": "Luge d'été (Super Besse)",
 "source": "coasterpedia"
 }
 ],
 "status": "operating"
 }
 ],
-"country": "USA",
-"lat": 40.81454,
-"location": "Woodford",
-"lon": -89.20742,
-"park": "Tom Foolerys Adventure Park",
-"pin": "town",
-"region": "Virginia, US"
+"country": "France",
+"lat": 45.51343,
+"location": "Besse-en-Chandesse, Auvergne-Rhône-Alpes",
+"lon": 2.85184,
+"park": "Super Besse",
+"pin": null,
+"region": "France"
 },
 {
 "closed_only": false,
 "coasters": [
 {
-"name": "Hoverla",
+"name": "Toboggan",
 "refs": [
 {
-"ref": "Hoverla (Tsentralʹnyy Park Kulʹtury)",
+"ref": "Toboggan (Swadlincote Snowsports Centre)",
 "source": "coasterpedia"
 }
 ],
 "status": "operating"
 }
 ],
-"country": "Ukraine",
-"lat": 51.49834,
-"location": "Chernihiv, Chernihiv",
-"lon": 31.3233,
-"park": "Tsentralʹnyy Park Kulʹtury",
+"country": "UK",
+"lat": 52.77055,
+"location": "Swadlincote, Derbyshire, England",
+"lon": -1.55251,
+"park": "Swadlincote Snowsports Centre",
 "pin": null,
-"region": "Ukraine"
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (The Big Banana Fun Park)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Australia",
+"lat": -30.27423,
+"location": "Coffs Harbour, New South Wales",
+"lon": 153.13069,
+"park": "The Big Banana Fun Park",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Toboggan Hill Park)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Australia",
+"lat": -32.73624,
+"location": "Nelson Bay, New South Wales",
+"lon": 152.11745,
+"park": "Toboggan Hill Park",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Thunder Luge Toboggan Run",
+"refs": [
+{
+"ref": "Thunder Luge Toboggan Run",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "UK",
+"lat": 51.21071,
+"location": "Watermouth, Devon, England",
+"lon": -4.07341,
+"park": "Watermouth Castle",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Tornado Toboggan Run",
+"refs": [
+{
+"ref": "Tornado Toboggan Run",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "UK",
+"lat": 50.35516,
+"location": "Dartmouth, Devon, England",
+"lon": -3.66901,
+"park": "Woodlands Family Theme Park",
+"pin": null,
+"region": "United Kingdom"
 },
 {
 "closed_only": false,
@@ -9529,10 +2925,32 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Pipeline Express",
+"name": "Little Dipper",
 "refs": [
 {
-"ref": "Pipeline Express",
+"ref": "Little Dipper (Airway Drive-in)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 38.73034,
+"location": "Saint Ann",
+"lon": -90.38964,
+"park": "Airway Drive-in",
+"pin": "wikidata Q42890635",
+"region": "Missouri, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Speed – The Ride",
+"refs": [
+{
+"ref": "Speed – The Ride",
 "source": "enwiki"
 }
 ],
@@ -9540,12 +2958,176 @@
 }
 ],
 "country": null,
-"lat": 32.761,
-"location": "Boardwalk Fun Park",
-"lon": -96.997,
-"park": "Boardwalk Fun Park",
-"pin": "wikidata Q4931452",
-"region": null
+"lat": 39.71742,
+"location": "Akita Plaza",
+"lon": 140.12637,
+"park": "Akita Plaza",
+"pin": "town",
+"region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "unknown",
+"refs": [
+{
+"ref": "Unknown (Asian Paradise)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Taiwan",
+"lat": 24.81682,
+"location": "Daxi, Taoyuan",
+"lon": 121.2514,
+"park": "Asian Paradise",
+"pin": null,
+"region": "Taiwan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon",
+"refs": [
+{
+"ref": "Dragon (Beihai Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Jungle Mouse",
+"refs": [
+{
+"ref": "Jungle Mouse (Beihai Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "China",
+"lat": 39.92444,
+"location": "Beijing",
+"lon": 116.38306,
+"park": "Beihai Park",
+"pin": "wikidata Q133650",
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Bel-Air Kiddyland)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 42.33155,
+"location": "Detroit",
+"lon": -83.04664,
+"park": "Bel-Air Kiddyland",
+"pin": "town",
+"region": "Michigan, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Bendix Woods County Park)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+}
+],
+"country": "USA",
+"lat": 39.93601,
+"location": "New Carlisle",
+"lon": -84.02509,
+"park": "Bendix Woods County Park",
+"pin": "town",
+"region": "Indiana, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Loop And Screw Coaster",
+"refs": [
+{
+"ref": "Loop And Screw Coaster (Big Heihe Island Amusement Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "China",
+"lat": 50.24581,
+"location": "Aihui, Heihe, Heilongjiang",
+"lon": 127.53181,
+"park": "Big Heihe Island Amusement Park",
+"pin": null,
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure of Eight",
+"refs": [
+{
+"ref": "Figure of Eight (Blackpool New Fairground Company)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "UK",
+"lat": 53.81794,
+"location": "Blackpool, Lancashire, England",
+"lon": -3.05098,
+"park": "Blackpool New Fairground Company",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Tornado Toboggan Run",
+"refs": [
+{
+"ref": "Toboggan (Bracknell Ski Centre)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "UK",
+"lat": 51.41456,
+"location": "Bracknell, Berkshire, England",
+"lon": -0.78894,
+"park": "Bracknell Ski Centre",
+"pin": null,
+"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -9615,10 +3197,10 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Kiddie Coaster",
+"name": "Little Dipper",
 "refs": [
 {
-"ref": "Kiddie Coaster (Deer Forest Fun Park)",
+"ref": "Little Dipper (Carousel Village at Indian Walk)",
 "source": "coasterpedia"
 }
 ],
@@ -9626,12 +3208,122 @@
 }
 ],
 "country": "USA",
-"lat": 38.80393,
-"location": "Coloma",
-"lon": -120.89872,
-"park": "Deer Forest Fun Park",
+"lat": 30.8119,
+"location": "Newton",
+"lon": -93.7405,
+"park": "Carousel Village at Indian Walk",
 "pin": "town",
-"region": "Michigan, US"
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Roller Coaster (Central Park Kharkiv)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+}
+],
+"country": "Ukraine",
+"lat": 50.02043,
+"location": "Kharkiv, Kharkiv",
+"lon": 36.24606,
+"park": "Central Park",
+"pin": "osm",
+"region": "Ukraine"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Air Launch Coaster",
+"refs": [
+{
+"ref": "Air Launch Coaster (Colorful World)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+}
+],
+"country": "China",
+"lat": 28.24221,
+"location": "Kaifu, Changsha, Hunan",
+"lon": 113.04975,
+"park": "Colorful World",
+"pin": null,
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Cool World)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 39.73833,
+"location": "Wilmington",
+"lon": -75.55275,
+"park": "Cool World",
+"pin": "town",
+"region": "North Carolina, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Flying Fish",
+"refs": [
+{
+"ref": "Flying Fish (Crescent Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 33.97321,
+"location": "Riverside",
+"lon": -117.37309,
+"park": "Crescent Park",
+"pin": "town",
+"region": "Rhode Island, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (DandiLion Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 42.90585,
+"location": "Muskego",
+"lon": -88.13898,
+"park": "DandiLion Park",
+"pin": "town",
+"region": "Wisconsin, US"
 },
 {
 "closed_only": true,
@@ -9703,6 +3395,180 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Doodle-Bug Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 40.78132,
+"location": "Trevorton",
+"lon": -76.67308,
+"park": "Doodle-Bug Park",
+"pin": "town",
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Douglas Park Amusements)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 40.12522,
+"location": "Danville",
+"lon": -87.63046,
+"park": "Douglas Park Amusements",
+"pin": "town",
+"region": "Illinois, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Duporth Holiday Resort)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "UK",
+"lat": 50.32791,
+"location": "Duporth, Cornwall, England",
+"lon": -4.76568,
+"park": "Duporth Holiday Resort",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Ebbw Vale Garden Festival)",
+"source": "coasterpedia"
+}
+],
+"status": "unknown"
+}
+],
+"country": "UK",
+"lat": 51.749,
+"location": "Ebbw Vale, Blaenau Gwent, Wales",
+"lon": -3.194,
+"park": "Ebbw Vale Garden Festival",
+"pin": "wikidata Q5331565",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Ben Hur Roller Coaster",
+"refs": [
+{
+"ref": "Ben Hur Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Dip Coaster",
+"refs": [
+{
+"ref": "Dip Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Giant Dipper",
+"refs": [
+{
+"ref": "Giant Dipper (Electric Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Scenic Railway",
+"refs": [
+{
+"ref": "Scenic Railway (Electric Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Tickler",
+"refs": [
+{
+"ref": "Tickler (Electric Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 38.95944,
+"location": "Kansas City",
+"lon": -94.76944,
+"park": "Electric Park (Kansas City)",
+"pin": "wikidata Q49486332",
+"region": "Missouri, US",
+"source_park": "Electric Park"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Spiral Thriller",
+"refs": [
+{
+"ref": "Spiral Thriller",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 42.49827,
+"location": "Waterloo",
+"lon": -92.33287,
+"park": "Electric Park (Waterloo)",
+"pin": "town",
+"region": "Iowa, US",
+"source_park": "Electric Park"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Tsunami",
 "refs": [
 {
@@ -9728,42 +3594,86 @@
 "name": "Little Dipper",
 "refs": [
 {
-"ref": "Little Dipper (Frasier's Frontier)",
+"ref": "Little Dipper (Fun Town at Micke Grove)",
 "source": "coasterpedia"
 }
 ],
-"status": "Standing but not operating"
+"status": "defunct"
 }
 ],
 "country": "USA",
-"lat": 32.84201,
-"location": "El Cajon",
-"lon": -116.8838,
-"park": "Frasier's Frontier",
-"pin": null,
+"lat": 38.13428,
+"location": "Lodi",
+"lon": -121.2736,
+"park": "Fun Town at Micke Grove",
+"pin": "town",
 "region": "California, US"
 },
 {
 "closed_only": true,
 "coasters": [
 {
-"name": "Afterburner",
+"name": "Straight Roller Coaster",
 "refs": [
 {
-"ref": "Afterburner (Fun Spot)",
-"source": "enwiki"
+"ref": "Straight Roller Coaster",
+"source": "coasterpedia"
 }
 ],
-"status": "Removed"
+"status": "defunct"
 }
 ],
-"country": null,
-"lat": 41.6765,
-"location": "Fun Spot Amusement Park & Zoo",
-"lon": -85.0298,
-"park": "Fun Spot Amusement Park & Zoo",
-"pin": "wikidata Q5508689",
-"region": null
+"country": "Japan",
+"lat": 35.68567,
+"location": "Funabashi, Chiba",
+"lon": 139.99014,
+"park": "Funabashi Health Center",
+"pin": "wikidata Q11614124",
+"region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Wild Mouse",
+"refs": [
+{
+"ref": "Wild Mouse (Hocus Pocus Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 35.96039,
+"location": "Knoxville",
+"lon": -83.92103,
+"park": "Funway",
+"pin": "town",
+"region": "Tennessee, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Flying Turns",
+"refs": [
+{
+"ref": "Rutchebanen ( Fyns Tivoli )",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Denmark",
+"lat": 55.39972,
+"location": "Odense, Syddanmark",
+"lon": 10.38521,
+"park": "Fyns Tivoli",
+"pin": "town",
+"region": "Denmark"
 },
 {
 "closed_only": true,
@@ -9813,6 +3723,95 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Alpen Blitz",
+"refs": [
+{
+"ref": "Alpen Blitz (Gorky Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Russia",
+"lat": 55.73135,
+"location": "Moscow",
+"lon": 37.60464,
+"park": "Gorky Park",
+"pin": "wikidata Q126877",
+"region": "Russia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Ottovolante",
+"refs": [
+{
+"ref": "Ottovolante",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Italy",
+"lat": 45.59132,
+"location": "Limbiate, Lombardy",
+"lon": 9.10688,
+"park": "Greenland (Limbiate)",
+"pin": null,
+"region": "Italy",
+"source_park": "Greenland"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Harcourt Sands)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "UK",
+"lat": 50.72542,
+"location": "Ryde, Isle of Wight, England",
+"lon": -1.13367,
+"park": "Harcourt Sands",
+"pin": null,
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Blue Flash",
+"refs": [
+{
+"ref": "Blue Flash (Haunted Hoochie)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+}
+],
+"country": "USA",
+"lat": 39.98991,
+"location": "Pataskala",
+"lon": -82.74765,
+"park": "Haunted Hoochie",
+"pin": null,
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Hullámvasút",
 "refs": [
 {
@@ -9857,10 +3856,10 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Kiddie Koaster",
+"name": "Wild Bill",
 "refs": [
 {
-"ref": "Kiddie Koaster (Joyland Park)",
+"ref": "Wild Bill",
 "source": "coasterpedia"
 }
 ],
@@ -9868,12 +3867,56 @@
 }
 ],
 "country": "USA",
-"lat": 38.04641,
-"location": "Lexington",
-"lon": -84.49704,
-"park": "Joyland Park",
+"lat": 31.32333,
+"location": "Hattiesburg",
+"lon": -89.31583,
+"park": "Kamper Park",
+"pin": "wikidata Q49509279",
+"region": "Mississippi, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "unknown",
+"refs": [
+{
+"ref": "Unknown (Kid's World)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 40.3025,
+"location": "Long Branch",
+"lon": -73.9795,
+"park": "Kid's World",
+"pin": "wikidata Q6404405",
+"region": "New Jersey, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Kinkuna Country Fun Park and Zoo)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Australia",
+"lat": -37.8778,
+"location": "Lakes Entrance, Victoria",
+"lon": 148.00239,
+"park": "Kinkuna Country Fun Park and Zoo",
 "pin": "town",
-"region": "Kentucky, US"
+"region": "Australia"
 },
 {
 "closed_only": true,
@@ -9905,23 +3948,45 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Lightning Bolt",
+"name": "Toboggan Track",
 "refs": [
 {
-"ref": "Lightning Bolt (roller coaster)",
-"source": "enwiki"
+"ref": "Toboggan Track",
+"source": "coasterpedia"
 }
 ],
-"status": "Removed"
+"status": "defunct"
 }
 ],
-"country": null,
-"lat": 36.1067,
-"location": "MGM Grand Adventures Theme Park",
-"lon": -115.165,
-"park": "MGM Grand Adventures Theme Park",
-"pin": "wikidata Q2019207",
-"region": null
+"country": "Australia",
+"lat": -35.16162,
+"location": "Noarlunga, South Australia",
+"lon": 138.51192,
+"park": "Lakeside Leisure Park",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Leonardtown Volunteer Fire Department)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 39.78373,
+"location": "Leonhardthown",
+"lon": -100.44588,
+"park": "Leonardtown Volunteer Fire Department",
+"pin": "town",
+"region": "Maryland, US"
 },
 {
 "closed_only": true,
@@ -9995,6 +4060,50 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Deep Dip Racer",
+"refs": [
+{
+"ref": "Deep Dip Racer",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 40.79855,
+"location": "Canton",
+"lon": -81.37495,
+"park": "Meyer's Lake Park",
+"pin": "town",
+"region": "Ohio, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Wild Wind",
+"refs": [
+{
+"ref": "Wild Wind (Motor World)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 36.84966,
+"location": "Virginia Beach",
+"lon": -75.97608,
+"park": "Motor World",
+"pin": "town",
+"region": "Virginia, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Cyclops",
 "refs": [
 {
@@ -10047,6 +4156,60 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Unknown",
+"refs": [
+{
+"ref": "Unknown 4D Free Spin (Ocean Flower Island Fairyland)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+},
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Unknown Vekoma Firestorm (Ocean Flower Island Fairyland)",
+"source": "coasterpedia"
+}
+],
+"status": "standing but not operating"
+}
+],
+"country": "China",
+"lat": 19.67399,
+"location": "Danzhou, Hainan",
+"lon": 109.1811,
+"park": "Ocean Flower Island Fairyland",
+"pin": null,
+"region": "China"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Roller Coaster",
+"refs": [
+{
+"ref": "Roller Coaster (Okinawa Island Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Japan",
+"lat": 26.47499,
+"location": "Okinawa, Okinawa",
+"lon": 127.91153,
+"park": "Okinawa Island Park",
+"pin": "town",
+"region": "Japan"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Tip of the Tips",
 "refs": [
 {
@@ -10069,33 +4232,109 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Junker",
+"name": "Galaxi",
 "refs": [
 {
-"ref": "Junker (PowerLand)",
-"source": "dewiki"
+"ref": "Galaxi (Paragon Park)",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "defunct"
 },
 {
-"name": "Pitts Special",
+"name": "Wild Mouse",
 "refs": [
 {
-"ref": "Pitts Special (PowerLand)",
-"source": "dewiki"
+"ref": "Wild Mouse (Paragon Park)",
+"source": "coasterpedia"
 }
 ],
-"status": null
+"status": "defunct"
 }
 ],
-"country": null,
-"lat": 53.45154,
-"location": null,
-"lon": 14.54052,
-"park": "PowerLand",
-"pin": "osm",
-"region": null
+"country": "USA",
+"lat": 43.18976,
+"location": "Hull",
+"lon": -96.13388,
+"park": "Paragon Park",
+"pin": "town",
+"region": "Massachusetts, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Formula One",
+"refs": [
+{
+"ref": "Formula One (Pattaya Park Funny Land)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Thailand",
+"lat": 12.9077,
+"location": "Pattaya City, Chon Buri",
+"lon": 100.86345,
+"park": "Pattaya Park",
+"pin": null,
+"region": "Thailand"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Coaster Flyer",
+"refs": [
+{
+"ref": "Coaster Flyer (Paxtang Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Jack Rabbit",
+"refs": [
+{
+"ref": "Jack Rabbit (Paxtang Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 40.2562,
+"location": "Harrisburg",
+"lon": -76.832,
+"park": "Paxtang Park",
+"pin": "wikidata Q16919785",
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Playtown Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 37.19607,
+"location": "Morton",
+"lon": -101.80995,
+"park": "Playtown Park",
+"pin": "town",
+"region": "Pennsylvania, US"
 },
 {
 "closed_only": true,
@@ -10124,7 +4363,7 @@
 "name": "Einschienenbahn",
 "refs": [
 {
-"ref": "Einschienenbahn",
+"ref": "Einschienenbahn (Prater)",
 "source": "coasterpedia"
 }
 ],
@@ -10213,6 +4452,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Lightning Racer",
+"refs": [
+{
+"ref": "Lightning Racer (Redondo Beach Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 33.83983,
+"location": "Redondo Beach",
+"lon": -118.38459,
+"park": "Redondo Beach Park",
+"pin": "town",
+"region": "California, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Giant Dip",
 "refs": [
 {
@@ -10275,33 +4536,161 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Bobs",
+"name": "Devil's Backbone",
 "refs": [
 {
-"ref": "Bobs (roller coaster)",
-"source": "enwiki"
+"ref": "Devil's Backbone (Rose Island Amusement Park)",
+"source": "coasterpedia"
 }
 ],
-"status": "Removed"
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 42.37787,
+"location": "Charlestown",
+"lon": -71.062,
+"park": "Rose Island Amusement Park",
+"pin": "town",
+"region": "Indiana, US"
 },
 {
-"name": "Jetstream",
+"closed_only": true,
+"coasters": [
+{
+"name": "Bobsled",
 "refs": [
 {
-"ref": "Jetstream (roller coaster)",
-"source": "enwiki"
+"ref": "Bobsled (Samford Grass Ski Park)",
+"source": "coasterpedia"
 }
 ],
-"status": "Removed"
+"status": "defunct"
 }
 ],
-"country": null,
-"lat": 40.39119,
-"location": "Riverview Park",
-"lon": -75.95086,
-"park": "Riverview Park",
-"pin": "wikidata Q6109292",
-"region": "Pennsylvania, US"
+"country": "Australia",
+"lat": -27.35022,
+"location": "Brisbane, New South Wales",
+"lon": 152.8841,
+"park": "Samford Grass Ski Park",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Bobsled",
+"refs": [
+{
+"ref": "Bobsled (Santa's Village; USA-California-Scotts Valley)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 37.06536,
+"location": "Scotts Valley",
+"lon": -121.9965,
+"park": "Santa's Village (Scotts Valley)",
+"pin": null,
+"region": "California, US",
+"source_park": "Santa's Village"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Bobsled",
+"refs": [
+{
+"ref": "Bobsled (Santa's Village; USA-California-Skyforest)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 34.23258,
+"location": "Skyforest",
+"lon": -117.16917,
+"park": "Santa's Village (Skyforest)",
+"pin": null,
+"region": "California, US",
+"source_park": "Santa's Village"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Candy Cane Coaster",
+"refs": [
+{
+"ref": "Candy Cane Coaster (Santa's Workshop, 1960s)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 26.34007,
+"location": "Cascada",
+"lon": -98.26761,
+"park": "Santa's Workshop",
+"pin": "town",
+"region": "Colorado, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Orphan Rocker",
+"refs": [
+{
+"ref": "Orphan Rocker",
+"source": "coasterpedia"
+},
+{
+"ref": "Orphan Rocker",
+"source": "dewiki"
+}
+],
+"status": "Standing but not operating"
+}
+],
+"country": "Australia",
+"lat": -33.7289,
+"location": "Katoomba, New South Wales",
+"lon": 150.3011,
+"park": "Scenic World",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Pippin",
+"refs": [
+{
+"ref": "Pippin (Seccaium Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 40.76639,
+"location": "Bucyrus",
+"lon": -82.88389,
+"park": "Seccaium Park",
+"pin": "wikidata Q49559292",
+"region": "Ohio, US"
 },
 {
 "closed_only": true,
@@ -10329,20 +4718,58 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Scenic",
+"name": "Skyscraper",
 "refs": [
 {
-"ref": "Scenic (Willow Grove Park)",
+"ref": "Skyscraper (Skyplex)",
+"source": "dewiki"
+},
+{
+"ref": "Skyscraper (roller coaster)",
+"source": "enwiki"
+}
+],
+"status": null
+}
+],
+"country": null,
+"lat": 26.54657,
+"location": "Skyplex",
+"lon": -81.75437,
+"park": "SkyPlex",
+"pin": "town",
+"region": "Florida, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Unknown",
+"refs": [
+{
+"ref": "Unknown (Spelen bij Beelen Schwarzkopf Wildcat)",
 "source": "coasterpedia"
 }
 ],
 "status": "defunct"
+}
+],
+"country": "Netherlands",
+"lat": 51.89444,
+"location": "Rotterdam, Zuid-Holland",
+"lon": 4.47375,
+"park": "Spelen bij Beelen",
+"pin": "osm",
+"region": "Netherlands"
 },
 {
-"name": "Thunderbolt",
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure Eight",
 "refs": [
 {
-"ref": "Thunderbolt (Willow Grove Amusement Park)",
+"ref": "Figure Eight (Spring Grove Park)",
 "source": "coasterpedia"
 }
 ],
@@ -10350,56 +4777,12 @@
 }
 ],
 "country": "USA",
-"lat": 39.95272,
-"location": "Philadelphia",
-"lon": -75.16353,
-"park": "Six Gun Territory",
+"lat": 39.79902,
+"location": "Springfield",
+"lon": -89.64396,
+"park": "Spring Grove Park",
 "pin": "town",
-"region": "Pennsylvania, US"
-},
-{
-"closed_only": true,
-"coasters": [
-{
-"name": "Indy's Lost World",
-"refs": [
-{
-"ref": "Indy's Lost World",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-}
-],
-"country": "UK",
-"lat": null,
-"location": "Southport, Mserseyside, England",
-"lon": null,
-"park": "Southport Pleasureland",
-"pin": null,
-"region": "United Kingdom"
-},
-{
-"closed_only": true,
-"coasters": [
-{
-"name": "Cornstalk Load Goldmine - Runaway Mine Cars",
-"refs": [
-{
-"ref": "Cornstalk Load Goldmine - Runaway Mine Cars",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-}
-],
-"country": "USA",
-"lat": 42.00616,
-"location": "Onsted",
-"lon": -84.18994,
-"park": "Stage Coach Stop USA",
-"pin": "town",
-"region": "Michigan, US"
+"region": "Ohio, US"
 },
 {
 "closed_only": true,
@@ -10422,6 +4805,116 @@
 "park": "Stratosphere Las Vegas",
 "pin": null,
 "region": null
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Streamland Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 34.02019,
+"location": "Pico Rivera",
+"lon": -118.07208,
+"park": "Streamland Park",
+"pin": null,
+"region": "California, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Swatara Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 41.56232,
+"location": "Middletown",
+"lon": -72.65091,
+"park": "Swatara Park",
+"pin": "town",
+"region": "Pennsylvania, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dino Coaster",
+"refs": [
+{
+"ref": "Dino Coaster (T-Rex Park Campinas)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Brazil",
+"lat": -22.90564,
+"location": "Campinas, São Paulo",
+"lon": -47.05956,
+"park": "T-Rex Park Campinas",
+"pin": "town",
+"region": "Brazil"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Alpine Bobled",
+"refs": [
+{
+"ref": "Alpine Bobsled (Thredbo Alpine Resort)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Australia",
+"lat": -36.50294,
+"location": "Thredbo, New South Wales",
+"lon": 148.3058,
+"park": "Thredbo Alpine Resort",
+"pin": null,
+"region": "Australia"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Dragon",
+"refs": [
+{
+"ref": "Dragon (Tir Prince Fun Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "UK",
+"lat": 52.58611,
+"location": "Towyn, Gwynedd, Wales",
+"lon": -4.08559,
+"park": "Tir Prince Fun Park",
+"pin": "town",
+"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -10459,6 +4952,28 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Little Dipper",
+"refs": [
+{
+"ref": "Little Dipper (Uncle Ben's Kiddyland)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 34.18482,
+"location": "Van Nuys",
+"lon": -118.45132,
+"park": "Uncle Ben's Kiddyland",
+"pin": null,
+"region": "California, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Revenge of the Mummy",
 "refs": [
 {
@@ -10476,6 +4991,117 @@
 "park": "Universal Orlando Resort",
 "pin": "wikidata Q778011",
 "region": null
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Giant Skyrocket",
+"refs": [
+{
+"ref": "Giant Skyrocket",
+"source": "enwiki"
+}
+],
+"status": "Removed"
+}
+],
+"country": null,
+"lat": 39.37651,
+"location": "Venice Park",
+"lon": -74.44515,
+"park": "Venice Park",
+"pin": "wikidata Q122565733",
+"region": "New Jersey, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Westcoaster Slide",
+"refs": [
+{
+"ref": "Westcoaster Slide",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Canada",
+"lat": 50.11492,
+"location": "Whistler, British Columbia",
+"lon": -122.94771,
+"park": "Whistler Blackcomb",
+"pin": null,
+"region": "Canada"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Figure 8",
+"refs": [
+{
+"ref": "Figure 8 (White City)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "USA",
+"lat": 48.7544,
+"location": "Bellingham",
+"lon": -122.47884,
+"park": "White City",
+"pin": "town",
+"region": "Washington, US"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Windsor Safari Park)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "UK",
+"lat": 51.50706,
+"location": "Windsor, Berkshire, England",
+"lon": -1.53412,
+"park": "Windsor Safari Park",
+"pin": "town",
+"region": "United Kingdom"
+},
+{
+"closed_only": true,
+"coasters": [
+{
+"name": "unknown",
+"refs": [
+{
+"ref": "Unknown (Wonderland Amusement Park Singapore)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Singapore",
+"lat": 1.31113,
+"location": "Kallang",
+"lon": 103.86654,
+"park": "Wonderland Amusement Park (Kallang)",
+"pin": "town",
+"region": "Singapore",
+"source_park": "Wonderland Amusement Park"
 },
 {
 "closed_only": true,
@@ -11108,7 +5734,7 @@
 "lat": 51.646722,
 "lon": 5.051608,
 "name": "Joris en de Draak",
-"park": "Efteling | Kaatsheuvel | Efteling",
+"park": "Efteling | Efteling | Kaatsheuvel",
 "ref": "Q1130871"
 },
 {
@@ -11465,7 +6091,7 @@
 "lat": 52.957282,
 "lon": 6.33441746,
 "name": "Q122460534",
-"park": "Duinen Zathe Amusement Park | Appelscha | Duinen Zathe Amusement Park",
+"park": "Appelscha | Duinen Zathe Amusement Park | Duinen Zathe Amusement Park",
 "ref": "Q122460534"
 },
 {
@@ -11528,7 +6154,7 @@
 "lat": 52.956915,
 "lon": 6.33473665,
 "name": "Q122460758",
-"park": "Duinen Zathe Amusement Park | Duinen Zathe Amusement Park | Appelscha",
+"park": "Duinen Zathe Amusement Park | Appelscha | Duinen Zathe Amusement Park",
 "ref": "Q122460758"
 },
 {
@@ -12571,7 +7197,7 @@
 "lat": null,
 "lon": null,
 "name": "Snoopy's Flying Ace Adventure",
-"park": "Universal Wonderland | Universal Studios Japan",
+"park": "Universal Studios Japan | Universal Wonderland",
 "ref": "Q137998858"
 },
 {
@@ -12725,7 +7351,7 @@
 "lat": 48.8668,
 "lon": 2.77642,
 "name": "RC Racer",
-"park": "Toy Story Playland (Disney Adventure World) | RC Racer | Disney Adventure World",
+"park": "RC Racer | Toy Story Playland (Disney Adventure World) | Disney Adventure World",
 "ref": "Q140363359"
 },
 {
@@ -12914,7 +7540,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Over Georgia | Six Flags Great America | Six Flags Magic Mountain",
+"park": "Six Flags Great America | Six Flags Magic Mountain | Six Flags Over Georgia",
 "ref": "Q1427260"
 },
 {
@@ -17961,7 +12587,7 @@
 "lat": 51.652222,
 "lon": 5.0525,
 "name": "Vogel Rok",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q586556"
 },
 {
@@ -18031,7 +12657,7 @@
 "lat": 51.648055555,
 "lon": 5.047222222,
 "name": "Max & Moritz",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q59799476"
 },
 {
@@ -18227,7 +12853,7 @@
 "lat": 51.64805,
 "lon": 5.047392,
 "name": "De Vliegende Hollander",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q636333"
 },
 {
@@ -18514,7 +13140,7 @@
 "lat": 51.646944,
 "lon": 5.051944,
 "name": "Pegasus",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q674369"
 },
 {
@@ -19487,14 +14113,14 @@
 "lat": 43.83871111,
 "lon": -79.54118056,
 "name": "Backlot Stunt Coaster",
-"park": "Kings Dominion | Canada's Wonderland",
+"park": "Canada's Wonderland | Kings Dominion",
 "ref": "Q798461"
 },
 {
 "lat": 43.83871111,
 "lon": -79.54118056,
 "name": "Backlot Stunt Coaster",
-"park": "Kings Dominion | Canada's Wonderland",
+"park": "Canada's Wonderland | Kings Dominion",
 "ref": "Q798461"
 },
 {
@@ -20026,7 +14652,7 @@
 "lat": 51.64805,
 "lon": 5.047392,
 "name": "Bobbaan",
-"park": "Efteling | Kaatsheuvel | Efteling",
+"park": "Efteling | Efteling | Kaatsheuvel",
 "ref": "Q888394"
 },
 {
@@ -20361,340 +14987,683 @@
 ],
 "suggestions": [
 {
-"coaster_id": 349,
-"reason": "similar name, at the park",
-"ref": "Dragon Slayer",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 350,
-"reason": "similar name, at the park",
-"ref": "Monster (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 351,
-"reason": "similar name, at the park",
-"ref": "Tornado (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 352,
-"reason": "similar name, at the park",
-"ref": "Outlaw (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 353,
-"reason": "similar name, at the park",
-"ref": "Phoenix (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 368,
-"reason": "similar name, at the park",
-"ref": "Steeplechase (Luna Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 368,
-"reason": "similar name, within 5 km",
-"ref": "way/952516012",
-"score": 0.99,
+"coaster_id": 4312,
+"reason": "tagged with the same Wikidata item",
+"ref": "node/748170122",
+"score": 1.0,
 "source": "osm"
 },
 {
-"coaster_id": 818,
-"reason": "similar name, at the park",
-"ref": "Flying Viking",
-"score": 0.99,
-"source": "coasterpedia"
+"coaster_id": 4596,
+"reason": "tagged with the same Wikidata item",
+"ref": "way/300960364",
+"score": 1.0,
+"source": "osm"
 },
 {
-"coaster_id": 1212,
+"coaster_id": 92,
 "reason": "similar name, at the park",
-"ref": "Big Thunder Mountain (Disneyland Park, France)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1213,
-"reason": "similar name, at the park",
-"ref": "Casey Jr. – le Petit Train du Cirque",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1287,
-"reason": "similar name, at the park",
-"ref": "Dragon (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1289,
-"reason": "similar name, at the park",
-"ref": "Fireball (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1290,
-"reason": "similar name, at the park",
-"ref": "Rattlesnake Coaster (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1291,
-"reason": "similar name, at the park",
-"ref": "Turbulence (Adventureland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3186,
-"reason": "similar name, at the park",
-"ref": "Flight of the Himalayan Eagle Music Roller Coaster",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 3188,
-"reason": "similar name, at the park",
-"ref": "Extreme Rusher",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 3693,
-"reason": "similar name, at the park",
-"ref": "Wood Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3773,
-"reason": "similar name, at the park",
-"ref": "Flip Flap Railway",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3773,
-"reason": "similar name, at the park",
-"ref": "Flip Flap Railway",
+"ref": "Phantom's Revenge",
 "score": 0.99,
 "source": "enwiki"
 },
 {
-"coaster_id": 3773,
+"coaster_id": 284,
 "reason": "similar name, at the park",
-"ref": "Q15044164",
+"ref": "Wind Chaser",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 366,
+"reason": "similar name, at the park",
+"ref": "Thunderbolt (George Moran)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 366,
+"reason": "similar name, at the park",
+"ref": "Thunderbolt (Luna Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 366,
+"reason": "similar name, within 5 km",
+"ref": "way/405891528",
+"score": 0.99,
+"source": "osm"
+},
+{
+"coaster_id": 366,
+"reason": "similar name, within 5 km",
+"ref": "Q1500904",
 "score": 0.99,
 "source": "wikidata"
 },
 {
-"coaster_id": 3853,
+"coaster_id": 366,
 "reason": "similar name, at the park",
-"ref": "Flip Flap Railway",
+"ref": "Q17033480",
 "score": 0.99,
-"source": "coasterpedia"
+"source": "wikidata"
 },
 {
-"coaster_id": 3853,
+"coaster_id": 382,
 "reason": "similar name, at the park",
-"ref": "Flip Flap Railway",
+"ref": "Q1135493",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 705,
+"reason": "similar name, at the park",
+"ref": "X-Coaster",
 "score": 0.99,
 "source": "enwiki"
 },
 {
-"coaster_id": 4084,
-"reason": "similar name, within 5 km",
-"ref": "Wood Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4104,
-"reason": "similar name, within 5 km",
-"ref": "Steeplechase (Luna Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4104,
+"coaster_id": 808,
 "reason": "similar name, at the park",
-"ref": "Steeplechase (Steeplechase Park)",
+"ref": "The Joker Funhouse Coaster",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 1217,
+"reason": "similar name, at the park",
+"ref": "Scenic Railway (Luna Park)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 1616,
+"reason": "similar name, at the park",
+"ref": "Royal Scotsman",
 "score": 0.99,
 "source": "coasterpedia"
 },
 {
-"coaster_id": 4104,
+"coaster_id": 1616,
 "reason": "similar name, within 5 km",
-"ref": "way/952516012",
+"ref": "node/748170122",
 "score": 0.99,
 "source": "osm"
 },
 {
-"coaster_id": 5,
+"coaster_id": 2289,
+"reason": "similar name, at the park",
+"ref": "Circus Roller Coaster",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3072,
+"reason": "similar name, at the park",
+"ref": "Bulldog Coaster (Brean Leisure Park)",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3102,
+"reason": "similar name, at the park",
+"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Texas)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3630,
+"reason": "similar name, at the park",
+"ref": "Afterburner (Fun Spot Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3630,
+"reason": "similar name, within 5 km",
+"ref": "Q2131335",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 3710,
+"reason": "similar name, at the park",
+"ref": "Twist n' Shout",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3794,
+"reason": "similar name, at the park",
+"ref": "Cyclone (Revere Beach)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3795,
+"reason": "similar name, within 5 km",
+"ref": "Q5261501",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4123,
+"reason": "similar name, at the park",
+"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Texas)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4123,
+"reason": "similar name, at the park",
+"ref": "Screamin' Centipede (Tom Foolerys Adventure Park; USA-Virginia)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4135,
+"reason": "similar name, within 5 km",
+"ref": "Afterburner (Fun Spot Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4135,
+"reason": "similar name, at the park",
+"ref": "Q2131335",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4136,
+"reason": "similar name, at the park",
+"ref": "Lightning Bolt",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4139,
+"reason": "similar name, at the park",
+"ref": "Wild Mouse (Cedar Point; opened 2023)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4139,
+"reason": "similar name, within 5 km",
+"ref": "way/1468567012",
+"score": 0.99,
+"source": "osm"
+},
+{
+"coaster_id": 4139,
+"reason": "similar name, within 5 km",
+"ref": "way/1468567013",
+"score": 0.99,
+"source": "osm"
+},
+{
+"coaster_id": 4139,
+"reason": "similar name, within 5 km",
+"ref": "way/1468567014",
+"score": 0.99,
+"source": "osm"
+},
+{
+"coaster_id": 4205,
+"reason": "similar name, at the park",
+"ref": "Disaster Transport",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4205,
+"reason": "similar name, at the park",
+"ref": "Disaster Transport",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4208,
+"reason": "similar name, at the park",
+"ref": "Disaster Transport",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4222,
+"reason": "similar name, at the park",
+"ref": "Circus Roller Coaster",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4253,
+"reason": "similar name, at the park",
+"ref": "Kikkerachtbaan",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4256,
+"reason": "similar name, at the park",
+"ref": "Q888394",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4258,
+"reason": "similar name, at the park",
+"ref": "Q888394",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4287,
+"reason": "similar name, at the park",
+"ref": "Nightmare Mine (Frontier City; opened 1980)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4287,
+"reason": "similar name, at the park",
+"ref": "Nightmare Mine (Frontier City; opened 1999)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4288,
+"reason": "similar name, at the park",
+"ref": "Nightmare Mine (Frontier City; opened 1980)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4312,
+"reason": "similar name, at the park",
+"ref": "Royal Scotsman",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4323,
+"reason": "similar name, at the park",
+"ref": "Toboggans",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4361,
+"reason": "similar name, at the park",
+"ref": "The Bat (Kings Island 1981)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4361,
+"reason": "similar name, at the park",
+"ref": "The Bat (Kings Island 1993)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4361,
+"reason": "similar name, at the park",
+"ref": "Q1242578",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4361,
+"reason": "similar name, at the park",
+"ref": "Q1364392",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4414,
+"reason": "similar name, at the park",
+"ref": "Scenic Railway (Luna Park)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 4458,
+"reason": "similar name, within 5 km",
+"ref": "Lightning Bolt",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4502,
+"reason": "similar name, at the park",
+"ref": "Airplane Coaster",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4521,
+"reason": "similar name, at the park",
+"ref": "Cyclone (Revere Beach)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4522,
+"reason": "similar name, at the park",
+"ref": "Derby Racer",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4522,
+"reason": "similar name, within 5 km",
+"ref": "Q5261501",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4529,
+"reason": "similar name, at the park",
+"ref": "Q1135493",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4587,
+"reason": "similar name, within 5 km",
+"ref": "Thunderbolt (George Moran)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4587,
+"reason": "similar name, within 5 km",
+"ref": "Thunderbolt (Luna Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4587,
+"reason": "similar name, within 5 km",
+"ref": "way/405891528",
+"score": 0.99,
+"source": "osm"
+},
+{
+"coaster_id": 4587,
+"reason": "similar name, within 5 km",
+"ref": "Q1500904",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4587,
+"reason": "similar name, within 5 km",
+"ref": "Q17033480",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4659,
+"reason": "similar name, at the park",
+"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4659,
+"reason": "similar name, at the park",
+"ref": "Unknown B&M Wing Coaster (Hot Go Dreamworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4660,
+"reason": "similar name, at the park",
+"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4660,
+"reason": "similar name, at the park",
+"ref": "Unknown B&M Wing Coaster (Hot Go Dreamworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4661,
+"reason": "similar name, at the park",
+"ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4661,
+"reason": "similar name, at the park",
+"ref": "Unknown B&M Wing Coaster (Hot Go Dreamworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 272,
 "reason": "carries a former name, at the park",
-"ref": "Q3094227",
+"ref": "Powder Keg: A Blast into the Wilderness",
+"score": 0.95,
+"source": "enwiki"
+},
+{
+"coaster_id": 297,
+"reason": "carries a former name, at the park",
+"ref": "The Bat (Kings Island 1981)",
+"score": 0.95,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 297,
+"reason": "carries a former name, at the park",
+"ref": "The Bat (Kings Island 1993)",
+"score": 0.95,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 297,
+"reason": "carries a former name, at the park",
+"ref": "Q1242578",
 "score": 0.95,
 "source": "wikidata"
 },
 {
-"coaster_id": 348,
+"coaster_id": 297,
 "reason": "carries a former name, at the park",
-"ref": "Underground",
+"ref": "Q1364392",
 "score": 0.95,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3260,
-"reason": "similar name, within 5 km",
-"ref": "node/4025863750",
-"score": 0.93,
-"source": "osm"
-},
-{
-"coaster_id": 3261,
-"reason": "similar name, within 5 km",
-"ref": "way/415103741",
-"score": 0.92,
-"source": "osm"
-},
-{
-"coaster_id": 3321,
-"reason": "similar name, within 5 km",
-"ref": "node/13827319639",
-"score": 0.91,
-"source": "osm"
-},
-{
-"coaster_id": 3751,
-"reason": "similar name, within 5 km",
-"ref": "Q7354832",
-"score": 0.9,
 "source": "wikidata"
 },
 {
-"coaster_id": 3853,
+"coaster_id": 1020,
+"reason": "carries a former name, at the park",
+"ref": "Batgirl Batarang",
+"score": 0.95,
+"source": "enwiki"
+},
+{
+"coaster_id": 297,
 "reason": "one of several candidates",
-"ref": "Q15044164",
+"ref": "The Bat (Kings Island)",
 "score": 0.9,
-"source": "wikidata"
+"source": "dewiki"
 },
 {
-"coaster_id": 3992,
+"coaster_id": 4127,
 "reason": "one of several candidates",
-"ref": "Q3094227",
+"ref": "Q7718972",
 "score": 0.9,
 "source": "wikidata"
 },
 {
-"coaster_id": 3238,
+"coaster_id": 4128,
+"reason": "one of several candidates",
+"ref": "Q6189183",
+"score": 0.9,
+"source": "wikidata"
+},
+{
+"coaster_id": 4140,
+"reason": "one of several candidates",
+"ref": "Wind Chaser",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4140,
+"reason": "one of several candidates",
+"ref": "Q971592",
+"score": 0.9,
+"source": "wikidata"
+},
+{
+"coaster_id": 4141,
+"reason": "one of several candidates",
+"ref": "Wind Chaser",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4141,
+"reason": "one of several candidates",
+"ref": "Q971592",
+"score": 0.9,
+"source": "wikidata"
+},
+{
+"coaster_id": 4188,
+"reason": "one of several candidates",
+"ref": "Bulldog Coaster (Brean Leisure Park)",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4208,
+"reason": "one of several candidates",
+"ref": "Disaster Transport",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4351,
+"reason": "one of several candidates",
+"ref": "Phantom's Revenge",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4361,
+"reason": "one of several candidates",
+"ref": "The Bat (Kings Island)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 4408,
+"reason": "one of several candidates",
+"ref": "Twist n' Shout",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4414,
+"reason": "one of several candidates",
+"ref": "Q2229119",
+"score": 0.9,
+"source": "wikidata"
+},
+{
+"coaster_id": 4545,
+"reason": "one of several candidates",
+"ref": "Powder Keg: A Blast into the Wilderness",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4567,
+"reason": "one of several candidates",
+"ref": "Batgirl Batarang",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4573,
+"reason": "one of several candidates",
+"ref": "The Joker Funhouse Coaster",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4424,
 "reason": "similar name, within 5 km",
-"ref": "way/830416959",
-"score": 0.89,
+"ref": "way/834655078",
+"score": 0.86,
 "source": "osm"
 },
 {
-"coaster_id": 3478,
-"reason": "similar name, within 5 km",
-"ref": "node/9646615862",
-"score": 0.89,
-"source": "osm"
-},
-{
-"coaster_id": 2424,
-"reason": "similar name, within 5 km",
-"ref": "way/1547051144",
-"score": 0.88,
-"source": "osm"
-},
-{
-"coaster_id": 2710,
-"reason": "similar name, within 5 km",
-"ref": "way/1549326271",
-"score": 0.88,
-"source": "osm"
-},
-{
-"coaster_id": 349,
+"coaster_id": 4291,
 "reason": "similar name, at the park",
-"ref": "Dragon (Adventureland)",
+"ref": "Q74403368",
+"score": 0.85,
+"source": "wikidata"
+},
+{
+"coaster_id": 4405,
+"reason": "similar name, at the park",
+"ref": "Bergbanan (Liseberg)",
 "score": 0.85,
 "source": "coasterpedia"
 },
 {
-"coaster_id": 1287,
+"coaster_id": 4410,
 "reason": "similar name, at the park",
-"ref": "Dragon Slayer",
+"ref": "Dip the Dips (Coney Island - 1918)",
 "score": 0.85,
 "source": "coasterpedia"
 },
 {
-"coaster_id": 3562,
+"coaster_id": 4415,
 "reason": "similar name, at the park",
-"ref": "Crystal Beach Cyclone",
+"ref": "Gravity Pleasure Switch Back Railway",
+"score": 0.85,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4571,
+"reason": "similar name, at the park",
+"ref": "Cyclone (Six Flags New England)",
 "score": 0.85,
 "source": "dewiki"
 },
 {
-"coaster_id": 3562,
+"coaster_id": 4632,
 "reason": "similar name, at the park",
-"ref": "Crystal Beach Cyclone",
+"ref": "Q1609030",
 "score": 0.85,
-"source": "enwiki"
+"source": "wikidata"
 },
 {
-"coaster_id": 4080,
-"reason": "similar name, at the park",
-"ref": "Hurricane (Myrtle Beach Pavilion)",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 2948,
+"coaster_id": 3794,
 "reason": "similar name, within 5 km",
-"ref": "way/1572318436",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 3320,
-"reason": "similar name, within 5 km",
-"ref": "node/11390236920",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 3373,
-"reason": "similar name, within 5 km",
-"ref": "node/14276380871",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 3562,
-"reason": "similar name, within 5 km",
-"ref": "Q523479",
+"ref": "Q15047489",
 "score": 0.8,
 "source": "wikidata"
 },
 {
-"coaster_id": 4010,
+"coaster_id": 4521,
 "reason": "similar name, within 5 km",
-"ref": "node/7770213448",
+"ref": "Q15047489",
 "score": 0.8,
-"source": "osm"
+"source": "wikidata"
 }
 ]
 }
