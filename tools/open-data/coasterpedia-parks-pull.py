@@ -160,7 +160,9 @@ for i in range(0, len(titles), 50):
                 for h, v in zip(hdr, c):
                     if not h or 'rcdb' in h: continue
                     if h == 'name': row['link'] = link_of(v)
-                    val = clean(v)
+                    # A stray cell separator ("||Name" split one short) left a
+                    # leading "|" on three names (2026-11-30, migration 285).
+                    val = clean(v).lstrip('| ').strip()
                     if val and 'rcdb' not in val.lower(): row[h] = val
                 if row.get('name'): rows.append(row)
         if rows:
