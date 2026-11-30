@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-11-30T19:38:29Z",
-   "text": "Pressing Enter in search now opens a full results page, grouped into coasters, parks, manufacturers, models, places and riders. Global rankings show each ride's country flag beside its rank."
+   "at": "2026-11-30T19:55:02Z",
+   "text": "Pressing Enter in search now opens a full results page, grouped into coasters, parks, manufacturers, models, places and riders. Top 10s and rankings show each ride's country flag beside its rank, linking to that country's page, which now shows its flag too."
   },
   {
    "at": "2026-11-29T23:24:43Z",

@@ -12,7 +12,7 @@
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
 <link rel="stylesheet" href="/style.css?v=20261129a">
-<link rel="stylesheet" href="/lists.css?v=20261130a">
+<link rel="stylesheet" href="/lists.css?v=20261130b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20260924b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20260924b" sizes="32x32" type="image/png">
@@ -138,6 +138,10 @@
   .trow{padding-top:10px;padding-bottom:10px}
   .trow .pos{font-family:var(--display);font-stretch:112%;font-weight:850;font-size:1.45rem;min-width:2.1em;text-align:left;color:var(--steel)}
   .trow[data-tp="wd"] .pos{color:var(--wood)}
+  /* The ride's country flag after the rank, as on Home's top 10 (Carter,
+     2026-11-30; app.js flagFor, lists.css .cflag). A tie ("1–2") widens it. */
+  .trow .pos.fl{display:inline-flex;align-items:center;gap:6px}
+  .trow .pos.fl .rn{min-width:1.62em}
   .trow .n b{font-family:var(--display);font-stretch:92%;font-weight:800;font-size:1rem;letter-spacing:-.01em}
   .toplist .cx{padding-left:calc(2.1em + 16px)}
   .toplist .cx .among{font-style:normal;font-weight:400;color:var(--muted);font-size:.8em;margin-right:8px}
@@ -615,7 +619,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261130b"></script>
+<script src="/app.js?v=20261130c"></script>
 <script src="/profile-edit.js?v=20261031a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1185,7 +1189,7 @@ function render(s){
           ? ('all '+nf(known.length)+' &rarr;') : 'the whole list &rarr;') + '</span>';
     document.getElementById('toplist').innerHTML=ten.map(function(r){
       var c=r.c;
-      return '<a class="trow" data-tp="'+(c.type==='Wood'?'wd':'st')+'" data-cid="'+c.id+'" href="'+esc(CoasterHub.coasterHref(c))+'"><span class="pos">'+(r.to>r.from?r.from+'\u2013'+r.to:r.from)+'</span>'
+      return '<a class="trow" data-tp="'+(c.type==='Wood'?'wd':'st')+'" data-cid="'+c.id+'" href="'+esc(CoasterHub.coasterHref(c))+'"><span class="pos fl"><span class="rn">'+(r.to>r.from?r.from+'\u2013'+r.to:r.from)+'</span>'+CoasterHub.flagFor(c)+'</span>'
         +'<span class="n"><b>'+esc(r.label||c.name)+'</b><span class="sub">'
         +'<span class="pl">'+esc(c.park||'')+(((s.parks||{})[c.park]||{}).region?' \u00b7 '+esc(s.parks[c.park].region):'')+'</span>'
         +(CoasterHub.maker(c)?'<span class="mk">'+esc(CoasterHub.maker(c))+'</span>':'')

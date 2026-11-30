@@ -215,6 +215,7 @@ a.crow.open{background:var(--soft);border-bottom-color:transparent}
    a little smaller on phones (Carter, 2026-11-30). */
 .ranksec a.crow .rk.fl{display:inline-flex;align-items:center;gap:8px}
 .ranksec a.crow .rk.fl .rn{display:inline-block;min-width:1.9em}
+.cfl{flex:none;display:block}
 .cflag{flex:none;display:block;width:22px;height:16.5px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
 @media (max-width:680px){
   .ranksec a.crow .rk.fl{gap:6px}

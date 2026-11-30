@@ -3656,10 +3656,18 @@
   // flag-icons (MIT, flags/LICENSE), vendored as /flags/<iso>.svg because
   // Windows draws emoji flags as two letters. "" when the country is unknown.
   var FLAG_ISO = {"Afghanistan":"af","Albania":"al","Algeria":"dz","Andorra":"ad","Angola":"ao","Argentina":"ar","Australia":"au","Austria":"at","Azerbaijan":"az","Bahrain":"bh","Bangladesh":"bd","Belarus":"by","Belgium":"be","Bolivia":"bo","Botswana":"bw","Brazil":"br","Brunei":"bn","Bulgaria":"bg","Canada":"ca","Chile":"cl","China":"cn","Colombia":"co","Costa Rica":"cr","Croatia":"hr","Cuba":"cu","Cyprus":"cy","Czechia":"cz","Denmark":"dk","Dominican Republic":"do","Ecuador":"ec","Egypt":"eg","Estonia":"ee","Ethiopia":"et","Finland":"fi","France":"fr","Georgia":"ge","Germany":"de","Greece":"gr","Guatemala":"gt","Haiti":"ht","Hong Kong":"hk","Hungary":"hu","India":"in","Indonesia":"id","Iraq":"iq","Ireland":"ie","Israel":"il","Italy":"it","Jamaica":"jm","Japan":"jp","Jordan":"jo","Kazakhstan":"kz","Kosovo":"xk","Kuwait":"kw","Kyrgyzstan":"kg","Latvia":"lv","Lithuania":"lt","Malaysia":"my","Malta":"mt","Mauritius":"mu","Mexico":"mx","Moldova":"md","Mongolia":"mn","Montenegro":"me","Morocco":"ma","Myanmar":"mm","Netherlands":"nl","New Zealand":"nz","North Korea":"kp","Norway":"no","Oman":"om","Pakistan":"pk","Peru":"pe","Philippines":"ph","Poland":"pl","Portugal":"pt","Qatar":"qa","Russia":"ru","Saudi Arabia":"sa","Serbia":"rs","Singapore":"sg","Slovakia":"sk","South Africa":"za","South Korea":"kr","Spain":"es","Sri Lanka":"lk","Sweden":"se","Switzerland":"ch","Taiwan":"tw","Thailand":"th","Togo":"tg","Trinidad and Tobago":"tt","Tunisia":"tn","Turkey":"tr","Turkmenistan":"tm","Ukraine":"ua","United Arab Emirates":"ae","United Kingdom":"gb","United States":"us","Uruguay":"uy","Uzbekistan":"uz","Venezuela":"ve","Vietnam":"vn","Yemen":"ye"};
+  // The flag for a country name ("United States" for the US), or "".
+  function flagImg(name, cls) {
+    var iso = FLAG_ISO[name];
+    return iso ? '<img class="' + (cls || "cflag") + '" src="/flags/' + iso + '.svg" alt="' + searchEsc(name) + '" title="' + searchEsc(name) + '" width="20" height="15" loading="lazy" decoding="async">' : "";
+  }
+  // In a row, the flag goes to the country's page the way the park name goes
+  // to the park's (Carter, 2026-11-30): a data-href span, followed once the
+  // row is open, like ctxLinks' links.
   function flagFor(c) {
     var reg = String((PARKS_SEEN[c.park] || {}).region || "");
-    var name = /, US$/.test(reg) ? "United States" : reg, iso = FLAG_ISO[name];
-    return iso ? '<img class="cflag" src="/flags/' + iso + '.svg" alt="' + searchEsc(name) + '" title="' + searchEsc(name) + '" width="20" height="15" loading="lazy" decoding="async">' : "";
+    var us = /, US$/.test(reg) || reg === "US", name = us ? "United States" : reg, img = flagImg(name);
+    return img ? '<span class="lnk cfl" data-href="' + (us ? "/location/us" : locationHref(name)) + '">' + img + '</span>' : "";
   }
   function ctxLinks(c, kind) {
     var E = searchEsc, parts = [];
@@ -4049,7 +4057,7 @@
       var body;
       if (st.view === "mine") {
         body = mine.length ? '<div class="panel">' + cut(mine).map(function (c) {
-          return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk">' + R[c.id] + '</span>'
+          return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + flagFor(c) + '</span>'
             + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             + (opts.model !== false && c.model ? '<span class="md">' + E(modelLabel(c.model)) + '</span>' : '') + '</a>';
         }).join("") + '</div>' + more(mine.length)
@@ -4501,7 +4509,7 @@
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
-              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor,
+              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
