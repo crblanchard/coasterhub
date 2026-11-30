@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-11-30T19:11:49Z",
+   "text": "Typing in search and pressing Enter now opens a full results page, grouped into coasters, parks, manufacturers, models, places and riders. Picking a row with the arrow keys still opens it straight away."
+  },
+  {
    "at": "2026-11-29T23:24:43Z",
    "text": "Refreshing a page no longer flashes a red \"couldn't load\" box for a moment before the page comes back. Top-bar titles are all in Title Case, like Trip Planner."
   },

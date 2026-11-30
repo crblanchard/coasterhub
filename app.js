@@ -4288,7 +4288,7 @@
     }
     return sum;
   }
-  function searchFor(items, q) {
+  function searchFor(items, q, max) {
     var nq = norm(q), cq = nq.replace(/ /g, "");
     if (!nq) return [];
     var toks = nq.split(" ");
@@ -4331,7 +4331,7 @@
     // keeps whichever matched better (the sort put it first).
     var seen = {};
     hits = hits.filter(function (h) { if (seen[h.it.h]) return false; seen[h.it.h] = 1; return true; });
-    return hits.slice(0, 40).map(function (h) { return h.it; });
+    return hits.slice(0, max || 40).map(function (h) { return h.it; });
   }
   var searchEl = null;
   // Haversine, in miles (Earth radius 3958.8mi) — the same sum log.html does.
@@ -4393,7 +4393,7 @@
         });
       };
       var row = function (h, i) {
-        return '<a class="srchrow' + (i === 0 && input.value ? " hi" : "") + (h.gone ? " gone" : "") + '" role="option" href="' + searchEsc(h.h) + '"'
+        return '<a class="srchrow' + (h.gone ? " gone" : "") + '" role="option" href="' + searchEsc(h.h) + '"'
           + ' data-t="' + searchEsc(h.t) + '" data-sub="' + searchEsc(h.sub || "") + '" data-k="' + searchEsc(h.k) + '">'
           + '<span class="st"><b>' + searchEsc(h.t) + '</b><span>' + searchEsc(h.sub)
           + (h.was ? ' <i class="srchtag">formerly ' + searchEsc(h.was) + '</i>' : '')
@@ -4413,16 +4413,24 @@
               : '<p class="srchhint">Nothing called that.</p>';
         });
       };
-      input.addEventListener("input", draw);
+      input.addEventListener("input", function () { input._picked = false; draw(); });
       input.addEventListener("keydown", function (e) {
-        // ↑ ↓ move the highlight; Enter opens the highlighted row.
+        // ↑ ↓ move the highlight. Enter opens /search with everything that
+        // matched (Carter, 2026-11-30: "if you type a name and hit enter can we
+        // generate a search results page ... rather than having to choose
+        // within the search box"); a row picked with the arrows opens that row.
         var rows = res.querySelectorAll(".srchrow"), at = Array.prototype.indexOf.call(rows, res.querySelector(".srchrow.hi"));
         if ((e.key === "ArrowDown" || e.key === "ArrowUp") && rows.length) {
           e.preventDefault();
           var to = Math.max(0, Math.min(rows.length - 1, at + (e.key === "ArrowDown" ? 1 : -1)));
           if (rows[at]) rows[at].classList.remove("hi");
           rows[to].classList.add("hi"); rows[to].scrollIntoView({ block: "nearest", behavior: "instant" });
-        } else if (e.key === "Enter") { var a = rows[at] || rows[0]; if (a) a.click(); }
+          input._picked = true;
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (input._picked && rows[at]) rows[at].click();
+          else if (norm(input.value)) location.href = "/search?q=" + encodeURIComponent(input.value.trim());
+        }
         else if (e.key === "Escape") closeSearch();
       });
       searchEl.querySelector(".srchx").addEventListener("click", closeSearch);
