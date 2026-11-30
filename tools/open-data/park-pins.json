@@ -159,6 +159,14 @@
 "lon": 113.7333,
 "state": "Guangdong"
 },
+"American Adventure Theme Park|Ilkeston, Derbyshire, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "wikidata Q2842839",
+"lat": 52.9947,
+"lon": -1.335,
+"state": "England"
+},
 "American Adventures|Marietta": {
 "at": "2026-11-19",
 "country": "United States",
@@ -223,6 +231,14 @@
 "lon": -63.74579,
 "state": "Nova Scotia"
 },
+"Atlantis Family Amusement Park|Scarborough, North Yorkshire, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "town",
+"lat": 54.282,
+"lon": -0.40119,
+"state": "England"
+},
 "Au Paradis des Enfants|Trappes, Île-de-France": {
 "at": "2026-11-19",
 "country": "France",
@@ -230,6 +246,14 @@
 "lat": 48.78235,
 "lon": 2.00706,
 "state": "Ile-de-France"
+},
+"Ayr Amusement Park|Ayr, Scotland": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "town",
+"lat": 55.4628,
+"lon": -4.63025,
+"state": "Scotland"
 },
 "Babylon Park|Belgrade": {
 "at": "2026-11-19",
@@ -495,6 +519,14 @@
 "lon": -111.60381,
 "state": "Idaho"
 },
+"Bowcraft Playland|Scotch Plains": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 40.65538,
+"lon": -74.38987,
+"state": "New Jersey"
+},
 "Boys Land|Khamis Mushait, 'Asir": {
 "at": "2026-11-19",
 "country": "Saudi Arabia",
@@ -517,6 +549,22 @@
 "how": "wikidata Q4959732",
 "lat": 51.2857,
 "lon": -3.00966,
+"state": "England"
+},
+"Bridlington Fun Park|Bridlington, East Riding of Yorkshire, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "town",
+"lat": 54.08224,
+"lon": -0.19086,
+"state": "England"
+},
+"Brighton Aquarium Amusement Park|Brighton, East Sussex, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "town",
+"lat": 50.78866,
+"lon": 0.30629,
 "state": "England"
 },
 "Britannia Pier|Great Yarmouth, Norfolk, England": {
@@ -719,6 +767,14 @@
 "lon": -79.3737,
 "state": "Ontario"
 },
+"Century of Progress|Chicago": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q300347",
+"lat": 41.86,
+"lon": -87.61,
+"state": "Illinois"
+},
 "Ch'ti Parc|Avion, Hauts-de-France": {
 "at": "2026-11-19",
 "country": "France",
@@ -742,6 +798,14 @@
 "lat": 39.10128,
 "lon": -84.51274,
 "state": "Ohio"
+},
+"Chiba Zoological Park|Chiba, Chiba": {
+"at": "2026-11-30",
+"country": "Japan",
+"how": "wikidata Q11405998",
+"lat": 35.64444,
+"lon": 140.1255,
+"state": null
 },
 "Children's World|Ashgabat": {
 "at": "2026-11-19",
@@ -1039,6 +1103,14 @@
 "lon": 139.7335,
 "state": null
 },
+"Donley's Wild West Town|Union": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 40.97455,
+"lon": -77.07859,
+"state": "Pennsylvania"
+},
 "Doodle-Bug Park|Trevorton": {
 "at": "2026-11-30",
 "country": "United States",
@@ -1062,6 +1134,14 @@
 "lat": 40.6526,
 "lon": -73.94972,
 "state": "New York"
+},
+"Dreamland|Minsk": {
+"at": "2026-11-30",
+"country": "Belarus",
+"how": "town",
+"lat": 53.90247,
+"lon": 27.56182,
+"state": null
 },
 "Dreamwood|Yalta, Crimea": {
 "at": "2026-11-19",
@@ -1143,6 +1223,14 @@
 "lon": -92.33287,
 "state": "Iowa"
 },
+"Elf Provinciën|Hellendoorn, Overijssel": {
+"at": "2026-11-30",
+"country": "Netherlands",
+"how": "osm",
+"lat": 52.38974,
+"lon": 6.43627,
+"state": "Overijssel"
+},
 "Elise's Family Fun Center|Winnie": {
 "at": "2026-11-19",
 "country": "United States",
@@ -1182,6 +1270,14 @@
 "lat": 45.67217,
 "lon": 6.8933,
 "state": "Auvergne-Rhône-Alpes"
+},
+"Excelsior Amusement Park|Excelsior": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q5419465",
+"lat": 44.90333,
+"lon": -93.5625,
+"state": "Minnesota"
 },
 "Expo '35|Brussels": {
 "at": "2026-11-19",
@@ -1591,6 +1687,22 @@
 "lon": 7.73238,
 "state": "Baden-Württemberg"
 },
+"Funpark|Lempäälä, Pirkanmaa": {
+"at": "2026-11-30",
+"country": "Finland",
+"how": "town",
+"lat": 61.31363,
+"lon": 23.75477,
+"state": "Pirkanmaa"
+},
+"Funtasia|Bettystown, County Meath": {
+"at": "2026-11-30",
+"country": "Ireland",
+"how": "wikidata Q5509411",
+"lat": 53.7051,
+"lon": -6.3635,
+"state": null
+},
 "Funtown Pier|Seaside Park": {
 "at": "2026-11-19",
 "country": "United States",
@@ -1719,6 +1831,14 @@
 "lon": 55.30626,
 "state": "Dubai Emirate"
 },
+"Go Bonkers Now|Arlington Heights": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 42.08116,
+"lon": -87.98022,
+"state": "Illinois"
+},
 "Golden City|Venyovsky, Tula": {
 "at": "2026-11-19",
 "country": null,
@@ -1831,6 +1951,14 @@
 "lon": 120.12888,
 "state": "Zhejiang"
 },
+"Hanna-Barbera Land|Spring": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 30.07098,
+"lon": -95.40134,
+"state": "Texas"
+},
 "Happiness Expert|Xiangfang, Harbin, Heilongjiang": {
 "at": "2026-11-19",
 "country": "China",
@@ -1910,6 +2038,22 @@
 "lat": 39.75463,
 "lon": -105.22058,
 "state": "Colorado"
+},
+"Hillcrest Park|Lemont": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 41.67371,
+"lon": -88.00163,
+"state": "Illinois"
+},
+"Hocus Pocus Park|Knoxville": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 35.96039,
+"lon": -83.92103,
+"state": "Tennessee"
 },
 "Hofis Erlebnispark|Dasing, Bavaria": {
 "at": "2026-11-19",
@@ -2279,6 +2423,14 @@
 "lon": 139.75231,
 "state": null
 },
+"Krazy City|West Nyack": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 41.09013,
+"lon": -73.97049,
+"state": "New York"
+},
 "Kurpfalz Park|Wachenheim, Rhineland-Palatinate": {
 "at": "2026-11-19",
 "country": "Germany",
@@ -2613,6 +2765,14 @@
 "how": "town",
 "lat": 28.95071,
 "lon": -95.28743,
+"state": "Texas"
+},
+"Magic Landing|El Paso": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q6730746",
+"lat": 31.6708,
+"lon": -106.257,
 "state": "Texas"
 },
 "Magic Park Verden|Verden, Lower Saxony": {
@@ -2959,6 +3119,14 @@
 "lon": 10.68616,
 "state": null
 },
+"Moxahala Amusement Park|Zanesville": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 39.94014,
+"lon": -82.00502,
+"state": "Ohio"
+},
 "Muskego Beach Amusement Park|Muskego": {
 "at": "2026-11-30",
 "country": "United States",
@@ -3229,6 +3397,14 @@
 "how": "none",
 "lat": null,
 "lon": null,
+"state": null
+},
+"Otaru Dynalecx|Otaru, Shiribeshi, Hokkaido": {
+"at": "2026-11-30",
+"country": "Japan",
+"how": "town",
+"lat": 43.19068,
+"lon": 140.9946,
 "state": null
 },
 "Oyama Yuenchi|Oyama, Tochigi": {
@@ -3543,6 +3719,14 @@
 "lon": -3.05547,
 "state": "England"
 },
+"Pleasure Island Family Theme Park|Cleethorpes, Lincolnshire, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "wikidata Q3392187",
+"lat": 53.5434,
+"lon": -0.00819,
+"state": "England"
+},
 "Plopsa Indoor Coevorden|Dalen, Coevorden, Drenthe": {
 "at": "2026-11-19",
 "country": "Netherlands",
@@ -3559,6 +3743,14 @@
 "lon": 5.36167,
 "state": "Limburg"
 },
+"Pluton Park|": {
+"at": "2026-11-30",
+"country": "Spain",
+"how": "town",
+"lat": 39.32607,
+"lon": -4.83798,
+"state": null
+},
 "Pokeyland|Féy, Grand Est": {
 "at": "2026-11-19",
 "country": "France",
@@ -3566,6 +3758,14 @@
 "lat": 49.02184,
 "lon": 6.1023,
 "state": "Great East"
+},
+"Pokémon The Park 2005|Nagoya, Aichi": {
+"at": "2026-11-30",
+"country": "Japan",
+"how": "town",
+"lat": 35.1851,
+"lon": 136.89984,
+"state": null
 },
 "Pola Park|Santa Pola, Alicante, Valencian Community": {
 "at": "2026-11-19",
@@ -3815,6 +4015,14 @@
 "lon": -71.062,
 "state": "Massachusetts"
 },
+"Roseland Park|Canandaigua": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q7368226",
+"lat": 42.87498,
+"lon": -77.26207,
+"state": "New York"
+},
 "Royal Adelaide Show|Adelaide, South Australia": {
 "at": "2026-11-19",
 "country": "Australia",
@@ -4022,6 +4230,14 @@
 "lat": 42.75244,
 "lon": -84.74636,
 "state": "Michigan"
+},
+"Shady Lake|Streetsboro": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q7460939",
+"lat": 41.24722,
+"lon": -81.35833,
+"state": "Ohio"
 },
 "Shanghai Joypolis|Putuo, Shanghai": {
 "at": "2026-11-19",
@@ -4351,6 +4567,14 @@
 "lon": -79.4508,
 "state": "Ontario"
 },
+"Suseong Land|Sang-dong, Suseong-gu, Daegu": {
+"at": "2026-11-30",
+"country": "South Korea",
+"how": "osm",
+"lat": 35.82758,
+"lon": 128.6124,
+"state": null
+},
 "Suseong World|Sang-dong, Suseong-gu, Daegu": {
 "at": "2026-11-30",
 "country": "South Korea",
@@ -4366,6 +4590,14 @@
 "lat": 41.56232,
 "lon": -72.65091,
 "state": "Connecticut"
+},
+"Symonds Yat Leisure Park|Ross-on-Wye, Herefordshire, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "town",
+"lat": 51.91408,
+"lon": -2.58384,
+"state": "England"
 },
 "Syndicat Mixte des Monts Jura|Mijoux, Auvergne-Rhône-Alpes": {
 "at": "2026-11-19",
@@ -4391,6 +4623,14 @@
 "lon": 135.36087,
 "state": null
 },
+"Takarazuka Sin-Onsen Yuenchi|Takarazuka, Hyōgo": {
+"at": "2026-11-30",
+"country": "Japan",
+"how": "town",
+"lat": 34.80047,
+"lon": 135.36087,
+"state": null
+},
 "Tangxia Guanguang Park|Tangxia, Dongguan, Guangdong": {
 "at": "2026-11-30",
 "country": "China",
@@ -4399,6 +4639,14 @@
 "lon": 114.06734,
 "state": "Guangdong"
 },
+"Teignmouth Pier|Teignmouth, Devon, England": {
+"at": "2026-11-30",
+"country": "United Kingdom",
+"how": "osm",
+"lat": 50.54453,
+"lon": -3.49382,
+"state": "England"
+},
 "The Great Escape Fun Park|Queensbury": {
 "at": "2026-11-19",
 "country": "United States",
@@ -4406,6 +4654,14 @@
 "lat": 43.36185,
 "lon": -73.66525,
 "state": "New York"
+},
+"The STRAT SkyPod|Las Vegas": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "town",
+"lat": 36.16743,
+"lon": -115.14841,
+"state": "Nevada"
 },
 "Thrill Valley|Gotemba, Shizuoka": {
 "at": "2026-11-30",
@@ -4726,6 +4982,22 @@
 "lat": 38.25424,
 "lon": -85.75941,
 "state": "Kentucky"
+},
+"White Swan Park|Coraopolis": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q17064913",
+"lat": 40.468,
+"lon": -80.2,
+"state": "Pennsylvania"
+},
+"Wild Island|Sparks": {
+"at": "2026-11-30",
+"country": "United States",
+"how": "wikidata Q8000693",
+"lat": 39.5308,
+"lon": -119.714,
+"state": "Nevada"
 },
 "Wild West World|Valley Center": {
 "at": "2026-11-30",
