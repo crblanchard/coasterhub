@@ -38,6 +38,7 @@
   // and remembers them for the head script, which puts them on before paint.
   // Home's own sky script (index.html) uses skyNow and sunTimes from here.
   var CHSky = (function () {
+    var FROZEN = true;   // see skyNow
     var SKIES = {
       sunrise:  '#8fb6e3 0%,#f3c7a8 62%,#fde3c3 100%',
       day:      '#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%',
@@ -78,6 +79,11 @@
       now = now || new Date();
       var q = null; try { q = new URLSearchParams(location.search).get("sky"); } catch (e) {}
       if (q && SKIES[q]) return q;
+      // Paused: one sky in each theme, and no seasonal touches on Home
+      // (Carter, 2026-11-30: for App Store review the app should look like its
+      // screenshots; "want to bring it back soon"). FROZEN = false brings back
+      // the time of day and the seasons; ?sky= still previews any of them.
+      if (FROZEN) return light ? "day" : "night";
       var h = now.getHours() + now.getMinutes() / 60, sun = sunTimes(now), rise = sun.rise, set = sun.set;
       if (light) return h >= rise - 0.5 && h < rise + 1.5 ? "sunrise" : h >= rise + 1.5 && h < set - 1.5 ? "day" : h >= set - 1.5 && h < set + 0.33 ? "golden" : "twilight";
       return h >= rise - 1 && h < rise + 1 ? "predawn" : h >= rise + 1 && h < set - 1 ? "deep" : h >= set - 1 && h < set + 1 ? "dusk" : "night";
@@ -90,7 +96,7 @@
       r.setAttribute("data-skyl", l); r.setAttribute("data-skyd", d);
       try { window.localStorage.setItem("ch_sky", JSON.stringify({ t: Date.now(), l: l, d: d, gl: grad(l), gd: grad(d) })); } catch (e) {}
     }
-    return { SKIES: SKIES, sunTimes: sunTimes, skyNow: skyNow, grad: grad, apply: apply };
+    return { SKIES: SKIES, sunTimes: sunTimes, skyNow: skyNow, grad: grad, apply: apply, frozen: FROZEN };
   })();
   if (typeof document !== "undefined" && typeof window !== "undefined") {
     window.CHSky = CHSky;

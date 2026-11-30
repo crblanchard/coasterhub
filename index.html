@@ -618,7 +618,7 @@ window.HERO_V = '2026-11-29b';
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261130g"></script>
+<script src="/app.js?v=20261130h"></script>
 <script src="/changes-feed.js?v=20261120b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1178,7 +1178,8 @@ function photoTone(url, done){
   function pick(){
     var light = document.documentElement.getAttribute('data-theme') === 'light';
     var now = new Date(), h = now.getHours() + now.getMinutes() / 60, m = now.getMonth() + 1;
-    var season = Q.get('season') || (m === 10 ? 'oct' : m === 12 ? 'dec' : m <= 3 ? 'winter' : 'none');
+    // No seasons while the sky is paused (app.js CHSky FROZEN, 2026-11-30).
+    var season = Q.get('season') || (window.CHSky && CHSky.frozen ? 'none' : m === 10 ? 'oct' : m === 12 ? 'dec' : m <= 3 ? 'winter' : 'none');
     var sky = Q.get('sky');
     if (!SKIES[sky]) {
       // Around the real sunrise and sunset for the date (Carter, 2026-11-26:
