@@ -29,7 +29,9 @@ they're separate entries"*. **`site-updates.json`** feeds the "Site update" rows
   everything done"). When folding into an entry, REWRITE it to two sentences — never
   append a third. Minor changes get a fragment, not a sentence, and only the
   couple that riders would notice ("Also: relocated rides list their other
-  stops, park search handles typos"; Carter, 2026-12-01). `at` is UTC ISO
+  stops, park search handles typos"; Carter, 2026-12-01). Keep it to about
+  200 characters so it shows whole in the two lines Home gives it, with no
+  "..." (Carter, 2026-12-01: "Keep it two lines"). `at` is UTC ISO
   (`date -u +%Y-%m-%dT%H:%M:%SZ`). Skip handoff/CLAUDE.md-only commits.
 - **No new parks or coasters in it** (Carter, 2026-10-17: "remove new parks from the
   /updates site updates"). Data additions already show on /updates as their own
