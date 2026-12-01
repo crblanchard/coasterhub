@@ -26,8 +26,20 @@
   .adtile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .adtile b{display:block;font-size:1.55rem;line-height:1.1;font-variant-numeric:tabular-nums}
   .adtile span{color:var(--muted);font-size:.8rem}
-  .adtile.use i{display:block;font-style:normal;font-weight:600;font-size:.88rem;margin-top:4px}
-  .adtile.use span{display:block}
+  .adtile i{display:block;font-style:normal;font-weight:600;font-size:.88rem;margin-top:4px}
+  .adtile span{display:block}
+  /* Who is behind a tile: on hover, or a tap on a phone. */
+  .adtile.hastip{position:relative;cursor:pointer}
+  .adtile.hastip i::after{content:" \203A";color:var(--muted)}
+  .adtip{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);z-index:20;min-width:220px;max-height:320px;overflow-y:auto;
+    padding:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 30px -10px rgba(0,0,0,.35)}
+  @media (hover:hover){ .adtile.hastip:hover .adtip{display:block} }
+  .adtile.open .adtip,.adtile.hastip:focus-within .adtip{display:block}
+  .adtile.hastip:hover,.adtile.open{z-index:21}
+  .adtip a{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:.88rem;font-weight:600}
+  .adtip a:hover{background:var(--soft)}
+  .adtip a em{font-style:normal;font-weight:500;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .adtip small{display:block;padding:4px 8px 2px;color:var(--muted)}
   .adhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
   .adhead h2{font-size:1.15rem;margin:0}
   .adwho{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -120,30 +132,62 @@ function day(s){ var d = when(s); return d ? d.toLocaleDateString(undefined, { m
 var DATA = null, SORT = 'seen';
 function draw(){
   var t = DATA.totals;
+  var R = DATA.riders, N = R.length;
+  var cnt = function(f){ return R.filter(f).length; };
+  var sum = function(k){ return R.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
+  var withCredits = R.filter(function(r){ return r.credits > 0; });
+  var monthAgo = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  var since = function(ms){ return function(r){ var d = when(r.seen); return d && Date.now() - d.getTime() < ms; }; };
+  // Who is behind a tile, on hover or tap (Carter, 2026-12-01: "hover over
+  // stats to see which users"). top(): the ten highest by a number; who(): a
+  // filtered list with a note per rider.
+  var top = function(val, lab){ return R.filter(function(r){ return val(r) > 0; })
+    .sort(function(a, b){ return val(b) - val(a); }).map(function(r){ return [r, nf(val(r)) + (lab ? ' ' + lab : '')]; }); };
+  var who = function(f, note, order){ var l = R.filter(f); if (order) l.sort(order);
+    return l.map(function(r){ return [r, note ? note(r) : '']; }); };
+  var bySeen = function(a, b){ return (b.seen || '').localeCompare(a.seen || ''); };
+  var seenNote = function(r){ return ago(when(r.seen)); };
+  var tile = function(num, sub, label, list){
+    var tip = '';
+    if (list && list.length) tip = '<div class="adtip">' + list.slice(0, 10).map(function(x){
+        return '<a href="/user/' + encodeURIComponent(x[0].slug) + '">' + esc(x[0].name || x[0].slug) + '<em>' + esc(x[1]) + '</em></a>'; }).join('')
+      + (list.length > 10 ? '<small>+' + nf(list.length - 10) + ' more</small>' : '') + '</div>';
+    return '<div class="adtile' + (tip ? ' hastip' : '') + '"' + (tip ? ' tabindex="0"' : '') + '><b>' + num + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '<i>' + label + '</i>' + tip + '</div>';
+  };
+  // The numbers that matter most: who is here and how much is logged.
   $('tiles').innerHTML = [
-    [t.active.day, 'active today'], [t.active.week, 'active this week'], [t.active.month, 'active this month'],
-    [t.accounts, 'accounts'], [t.riders, 'riders'], [t.rides, 'rides logged'],
-    [t.coasters, 'coasters'], [t.parks, 'parks']
-  ].map(function(x){ return '<div class="adtile"><b>' + nf(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('');
-  var acc = DATA.riders, N = acc.length;
-  var cnt = function(f){ return acc.filter(f).length; };
-  var sum = function(list, k){ return list.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
-  var withCredits = acc.filter(function(r){ return r.credits > 0; });
-  var of = function(n){ return '<b>' + nf(n) + '</b><span>of ' + nf(N) + ' riders' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : '') + '</span>'; };
+    tile(nf(t.active.day), '', 'active today', who(since(864e5), seenNote, bySeen)),
+    tile(nf(t.active.week), '', 'active this week', who(since(7 * 864e5), seenNote, bySeen)),
+    tile(nf(t.active.month), '', 'active this month', who(since(30 * 864e5), seenNote, bySeen)),
+    tile(nf(N), '', 'riders', who(function(){ return true; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); })),
+    tile(nf(sum('credits')), '', 'credits logged', top(function(r){ return r.credits; }, 'credits')),
+    tile(nf(t.rides), '', 'rides logged', top(function(r){ return r.rides; }, 'rides')),
+    tile(nf(sum('days')), '', 'park days logged', top(function(r){ return r.days; }, 'days')),
+    tile(nf(sum('ranked')), '', 'coasters ranked', top(function(r){ return r.ranked; }, 'ranked')),
+    tile(nf(t.follows), '', 'follows', top(function(r){ return r.following; }, 'following')),
+    tile(nf(withCredits.length ? Math.round(sum('credits') / withCredits.length) : 0), '', 'average credits', top(function(r){ return r.credits; }, 'credits')),
+    tile(nf(t.coasters), '', 'coasters', null),
+    tile(nf(t.parks), '', 'parks', null)
+  ].join('');
+  // How riders use it, as shares of all riders.
+  var of = function(n){ return 'of ' + nf(N) + ' riders' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : ''); };
+  var share = function(f, label, list){ var n = cnt(f); return tile(nf(n), of(n), label, list); };
   $('use').innerHTML = [
-    [of(cnt(function(r){ return r.following > 0; })), 'follow someone'],
-    [of(cnt(function(r){ return r.followers > 0; })), 'have a follower'],
-    [of(cnt(function(r){ return r.rides > r.credits; })), 'log re-rides, not just credits'],
-    [of(cnt(function(r){ return r.dated > 0; })), 'log dated park days'],
-    [of(cnt(function(r){ return !r.credits; })), 'have nothing logged'],
-    [of(cnt(function(r){ return !r.ranked; })), 'have nothing ranked'],
-    [of(cnt(function(r){ return r.ranked >= 10; })), 'ranked 10 or more'],
-    ['<b>' + nf(sum(DATA.riders, 'credits')) + '</b><span>all riders</span>', 'credits logged'],
-    ['<b>' + nf(t.rides) + '</b><span>all riders</span>', 'rides logged'],
-    ['<b>' + nf(sum(DATA.riders, 'ranked')) + '</b><span>all riders</span>', 'coasters ranked'],
-    ['<b>' + nf(t.follows) + '</b><span>between riders</span>', 'follows'],
-    ['<b>' + nf(withCredits.length ? Math.round(sum(withCredits, 'credits') / withCredits.length) : 0) + '</b><span>riders with any</span>', 'average credits']
-  ].map(function(x){ return '<div class="adtile use">' + x[0] + '<i>' + x[1] + '</i></div>'; }).join('');
+    share(function(r){ return r.following > 0; }, 'follow someone', top(function(r){ return r.following; }, 'following')),
+    share(function(r){ return r.followers > 0; }, 'have a follower', top(function(r){ return r.followers; }, 'followers')),
+    share(function(r){ return r.rides > r.credits; }, 'log re-rides, not just credits', top(function(r){ return r.rides - r.credits; }, 're-rides')),
+    share(function(r){ return r.dated > 0; }, 'log dated park days', top(function(r){ return r.days; }, 'days')),
+    share(function(r){ return r.lastride && r.lastride >= monthAgo; }, 'rode in the last 30 days', who(function(r){ return r.lastride && r.lastride >= monthAgo; }, function(r){ return day(r.lastride); }, function(a, b){ return b.lastride.localeCompare(a.lastride); })),
+    share(function(r){ return !r.credits; }, 'have nothing logged', who(function(r){ return !r.credits; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); })),
+    share(function(r){ return !r.ranked; }, 'have nothing ranked', who(function(r){ return !r.ranked && r.credits; }, function(r){ return nf(r.credits) + ' credits'; }, function(a, b){ return b.credits - a.credits; })),
+    share(function(r){ return r.ranked >= 10; }, 'ranked 10 or more', top(function(r){ return r.ranked >= 10 ? r.ranked : 0; }, 'ranked'))
+  ].join('');
+  // A tap opens a tile's list on a phone; a tap elsewhere closes it.
+  [].forEach.call(document.querySelectorAll('.adtile.hastip'), function(el){
+    el.onclick = function(e){ if (e.target.closest('a')) return; var o = el.classList.contains('open');
+      [].forEach.call(document.querySelectorAll('.adtile.open'), function(x){ x.classList.remove('open'); });
+      if (!o) el.classList.add('open'); };
+  });
   var list = DATA.riders.slice();
   list.sort(function(a, b){
     if (SORT === 'credits') return b.credits - a.credits;

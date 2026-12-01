@@ -2160,6 +2160,70 @@ async function coasterPhotos(env, id, all, skipPick, max) {
 // for "the biggest riser this week, by how many points". The first run on or
 // after 10:00 UTC each Monday saves it (the cron fires every 15 minutes); the
 // week's key makes a second run a no-op. The table makes itself.
+// /admin's numbers: totals, and every rider with their counts (Carter,
+// 2026-12-01). Shared by the page and by the daily snapshot below.
+async function adminOverview(env) {
+  const riders = await env.DB.prepare(
+    "SELECT u.slug AS slug, u.name AS name, a.id IS NOT NULL AS account, a.created AS joined, " +
+    "a.seen AS seen, a.is_admin AS admin, " +
+    "(SELECT COUNT(DISTINCT coaster_id) FROM rides r WHERE r.user_slug = u.slug) AS credits, " +
+    "(SELECT COUNT(*) FROM rides r WHERE r.user_slug = u.slug) AS rides, " +
+    "(SELECT MAX(d) FROM rides r WHERE r.user_slug = u.slug) AS lastride, " +
+    "(SELECT COUNT(*) FROM rides r WHERE r.user_slug = u.slug AND r.d IS NOT NULL) AS dated, " +
+    "(SELECT COUNT(DISTINCT d) FROM rides r WHERE r.user_slug = u.slug AND r.d IS NOT NULL) AS days, " +
+    "(SELECT COUNT(*) FROM rankings k WHERE k.user_slug = u.slug) AS ranked " +
+    "FROM users u LEFT JOIN accounts a ON a.slug = u.slug " +
+    "ORDER BY a.seen IS NULL, a.seen DESC, u.name COLLATE NOCASE").all();
+  const one = (sql) => env.DB.prepare(sql).first().then((r) => (r && r.n) || 0);
+  const [coasters, parks, rides, accounts, d1, d7, d30] = await Promise.all([
+    one("SELECT COUNT(*) AS n FROM coasters"),
+    one("SELECT COUNT(*) AS n FROM parks"),
+    one("SELECT COUNT(*) AS n FROM rides"),
+    one("SELECT COUNT(*) AS n FROM accounts"),
+    one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-1 day')"),
+    one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-7 day')"),
+    one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-30 day')"),
+  ]);
+  // Who follows whom, per rider. Its own query, so a database without the
+  // follows table still gets the rest.
+  const following = {}, followers = {};
+  let follows = 0;
+  try {
+    for (const f of (await env.DB.prepare("SELECT follower, followee FROM follows").all()).results || []) {
+      following[f.follower] = (following[f.follower] || 0) + 1;
+      followers[f.followee] = (followers[f.followee] || 0) + 1;
+      follows++;
+    }
+  } catch (e) { /* before 010-follows */ }
+  return { ok: true, now: new Date().toISOString(),
+    totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides, follows,
+              active: { day: d1, week: d7, month: d30 } },
+    riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin,
+      following: following[r.slug] || 0, followers: followers[r.slug] || 0 })) };
+}
+// Once a day, /admin's numbers saved (migrations/295-admin-stats.sql), so they
+// can be charted later (Carter, 2026-12-01: "tracking all the admin stats so I
+// can do charts"). One row per UTC day, the first cron run of the day; the
+// table missing means nothing is saved, never an error.
+async function adminDaily(env, t) {
+  const day = new Date(t).toISOString().slice(0, 10);
+  try { if (await env.DB.prepare("SELECT 1 FROM admin_stats WHERE day = ?").bind(day).first()) return; }
+  catch (e) { return; }
+  const o = await adminOverview(env), R = o.riders, N = R.length;
+  const cnt = (f) => R.filter(f).length, sum = (k) => R.reduce((a, r) => a + (r[k] || 0), 0);
+  const withCredits = R.filter((r) => r.credits > 0);
+  const data = {
+    riders: N, accounts: o.totals.accounts, coasters: o.totals.coasters, parks: o.totals.parks,
+    active_day: o.totals.active.day, active_week: o.totals.active.week, active_month: o.totals.active.month,
+    credits: sum("credits"), rides: o.totals.rides, days: sum("days"), ranked: sum("ranked"), follows: o.totals.follows,
+    follow_someone: cnt((r) => r.following > 0), have_follower: cnt((r) => r.followers > 0),
+    log_rerides: cnt((r) => r.rides > r.credits), log_dated: cnt((r) => r.dated > 0),
+    nothing_logged: cnt((r) => !r.credits), nothing_ranked: cnt((r) => !r.ranked), ranked_10: cnt((r) => r.ranked >= 10),
+    avg_credits: withCredits.length ? Math.round(sum("credits") / withCredits.length) : 0,
+  };
+  await env.DB.prepare("INSERT OR IGNORE INTO admin_stats (day, at, data) VALUES (?, ?, ?)")
+    .bind(day, new Date(t).toISOString(), JSON.stringify(data)).run();
+}
 async function weeklyRankSnapshot(env, t) {
   const d = new Date(t);
   if (d.getUTCDay() !== 1 || d.getUTCHours() < 10) return;
@@ -3188,6 +3252,7 @@ export default {
   async scheduled(event, env, ctx) {
     const t = event && event.scheduledTime || Date.now();
     ctx.waitUntil(weeklyRankSnapshot(env, t).catch(() => {}));
+    ctx.waitUntil(adminDaily(env, t).catch(() => {}));
   },
 
   async fetch(request, env, ctx) {
@@ -4586,43 +4651,14 @@ export default {
       // address is one lookup away in D1 when it is actually needed.
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");
-        const riders = await env.DB.prepare(
-          "SELECT u.slug AS slug, u.name AS name, a.id IS NOT NULL AS account, a.created AS joined, " +
-          "a.seen AS seen, a.is_admin AS admin, " +
-          "(SELECT COUNT(DISTINCT coaster_id) FROM rides r WHERE r.user_slug = u.slug) AS credits, " +
-          "(SELECT COUNT(*) FROM rides r WHERE r.user_slug = u.slug) AS rides, " +
-          "(SELECT MAX(d) FROM rides r WHERE r.user_slug = u.slug) AS lastride, " +
-          "(SELECT COUNT(*) FROM rides r WHERE r.user_slug = u.slug AND r.d IS NOT NULL) AS dated, " +
-          "(SELECT COUNT(*) FROM rankings k WHERE k.user_slug = u.slug) AS ranked " +
-          "FROM users u LEFT JOIN accounts a ON a.slug = u.slug " +
-          "ORDER BY a.seen IS NULL, a.seen DESC, u.name COLLATE NOCASE").all();
-        const one = (sql) => env.DB.prepare(sql).first().then((r) => (r && r.n) || 0);
-        const [coasters, parks, rides, accounts, d1, d7, d30] = await Promise.all([
-          one("SELECT COUNT(*) AS n FROM coasters"),
-          one("SELECT COUNT(*) AS n FROM parks"),
-          one("SELECT COUNT(*) AS n FROM rides"),
-          one("SELECT COUNT(*) AS n FROM accounts"),
-          one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-1 day')"),
-          one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-7 day')"),
-          one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-30 day')"),
-        ]);
-        // Who follows whom, per rider, for the engagement tiles (Carter,
-        // 2026-12-01: "how many people follow anyone"). Its own query, so a
-        // database without the follows table still gets the rest.
-        const following = {}, followers = {};
-        let follows = 0;
+        return json(await adminOverview(env));
+      }
+      // Every day's saved numbers (adminDaily), oldest first, for charts.
+      if (request.method === "GET" && path === "/api/admin/history") {
         try {
-          for (const f of (await env.DB.prepare("SELECT follower, followee FROM follows").all()).results || []) {
-            following[f.follower] = (following[f.follower] || 0) + 1;
-            followers[f.followee] = (followers[f.followee] || 0) + 1;
-            follows++;
-          }
-        } catch (e) { /* before 010-follows */ }
-        return json({ ok: true, now: new Date().toISOString(),
-          totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides, follows,
-                    active: { day: d1, week: d7, month: d30 } },
-          riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin,
-            following: following[r.slug] || 0, followers: followers[r.slug] || 0 })) });
+          const rows = (await env.DB.prepare("SELECT day, data FROM admin_stats ORDER BY day").all()).results || [];
+          return json({ ok: true, days: rows.map((r) => ({ day: r.day, ...JSON.parse(r.data) })) });
+        } catch (e) { return err(503, "run migrations/295-admin-stats.sql first"); }
       }
 
       // Invite an existing rider to claim their count. Admin only, and it hands
