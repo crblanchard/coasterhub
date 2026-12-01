@@ -6555,3 +6555,35 @@ Reverted the same day (Carter: "undo the photo headers"): the two calls are gone
 - `trainRun()` sends the skyline train round once after a new credit (or `?train=1`).
 - The sky follows the real sunrise and sunset (sunTimes: longitude from the time zone, latitude by region) in the current theme, plus seasons (Oct bats/pumpkin and a fright-night sky in dark mode, Dec lift-hill lights, Jan–Mar snow and a frosted day). Preview with `?sky=sunrise|day|golden|twilight|frost|predawn|deep|dusk|night|fright` and `?season=oct|dec|winter|none`.
 - Featured card: rank number and a bottom bar take the track's colour (`photoTone`): wood coasters always the wood colour; steel skips sky, greys and foliage and needs a plentiful strong colour, else steel colour.
+
+## 2026-12-01: the skyline is Cedar Point, to scale
+
+Carter: "a skyline ... that has steel vengeance top thrill dragster and millennium
+force at actual dimensions and angles. And a 300 ft S&S shot tower with three
+triangular posts ... they should overlap a bit because they're so large." Then,
+after the first draft: "Correct millennium force supports, remove over bank, move
+steel vengeance closer, widen TTD and put the train on top."
+
+- `tools/make-skyline.py` is rewritten: everything is laid out in FEET at one
+  scale (0.445 picture units a foot; Dragster's 420 ft fills the height), same
+  662 x 200 picture, so no CSS size changed. Nothing is stretched to fit; the
+  rides overlap. The Magnum / Ferris wheel / Power Tower / WindSeeker version is
+  in git history.
+- Steel Vengeance: 205 ft, 90 degree drop, speed hill, 116 ft outward-banked hill,
+  timber in the wood colour. Its lift angle (45) is an estimate; no source gives it.
+- Millennium Force: 45 degree lift, broad crest, drop steepening to 80 degrees, on
+  LATTICE TOWERS (four under the lift, one past the crest, a pylon and strut on the
+  drop, a truss tying them a third of the way up), measured off a side-on photo.
+  No overbanked turn (Carter); the track pulls out into the trees.
+- Top Thrill Dragster: seen along the launch, so the top hat is an arch. It tapers
+  (about 100 ft across at the ground, 60 at the shoulders), six platforms, a train
+  on top. The rails cross where the track twists (90 up, 270 down).
+- S&S tower: three lattice masts on a triangle, pointed crown, 300 ft.
+- Reference photos: this sandbox blocks most image hosts, but Coasterpedia's
+  `https://coasterpedia.net/w/thumb.php?f=<File name>&width=900` is reachable
+  (its images.* host is not). Carter: "Feel free to find reference photos of all
+  cedar point roller coasters online." Never rcdb.
+- index.html reads the picture by name now: `data-k="rail"` (Millennium Force's
+  track, what `trainRun` drives the train along) and `data-k="train"` (its parked
+  train). The December lights and the star use the two lines the generator
+  prints (`lift`, `spire`); paste them in again if the layout moves.
