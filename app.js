@@ -4230,6 +4230,15 @@
     e.preventDefault(); e.stopPropagation();
     var all = b.nextElementSibling; if (all) { all.hidden = false; b.hidden = true; }
   }, true);
+  if (typeof document !== "undefined") document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".wplaces .wplmore");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var rest = b.previousElementSibling, open = rest && rest.hidden;
+    if (rest) rest.hidden = !open;
+    var n = rest ? rest.children.length : 0;
+    b.textContent = open ? 'Show less' : 'Show ' + n + ' more place' + (n === 1 ? '' : 's');
+  }, true);
   // Who you follow, for the Ranked by lists below: loaded once per page as
   // soon as app.js knows who is signed in (and waited for by globalTally, which
   // most of those lists already wait on). Empty signed out.
@@ -4248,7 +4257,7 @@
   function whoByPlace(who, meSlug) {
     var E = searchEsc, by = {};
     (who || []).forEach(function (w) { (by[w.pos] = by[w.pos] || []).push(w); });
-    return '<div class="wplaces">' + Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
+    var lines = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
       var list = by[p].sort(function (a, b) {
         return (b.slug === meSlug) - (a.slug === meSlug) || String(a.name).localeCompare(String(b.name)); });
       var link = function (w) {
@@ -4262,7 +4271,14 @@
         + rest.length + ' rider' + (rest.length === 1 ? '' : 's') + '</button>'
         + '<span class="wall" hidden>' + (named.length ? ', ' : '') + rest.map(link).join(', ') + '</span>';
       return '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>';
-    }).join('') + '</div>';
+    });
+    // Three places, then the rest behind a tap (Carter, 2026-12-01: "should be
+    // consolidated to three lines").
+    var FOLD = 3, more = lines.length - FOLD;
+    return '<div class="wplaces">' + lines.slice(0, FOLD).join('')
+      + (more > 0 ? '<div class="wrest" hidden>' + lines.slice(FOLD).join('') + '</div>'
+        + '<button type="button" class="wplmore">Show ' + more + ' more place' + (more === 1 ? '' : 's') + '</button>' : '')
+      + '</div>';
   }
 
   // The footer's contributor links: Add new for anyone signed in (adding a
