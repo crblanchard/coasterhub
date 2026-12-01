@@ -58,7 +58,7 @@
   
   function icon(kind){
     var k = kind === 'ride_removed' ? 'removed'
-          : kind === 'coaster_added' ? 'newcoaster'
+          : kind === 'coaster_added' || kind === 'coaster_bulk' ? 'newcoaster'
           : kind === 'user_added' ? 'added'
           : kind === 'coaster_edited' || kind === 'coaster_renamed' ? 'edited'
           : kind === 'coaster_merged' ? 'merged'
@@ -209,6 +209,7 @@
         // critique, 2026-11-17).
         + (d.total && !(d.added === d.total && !d.removed) ? ' <span class="sub">(' + d.total + ' ranked)</span>' : '');
     }
+    if (e.kind === 'coaster_bulk')    return esc(Number(e.n).toLocaleString()) + ' coasters added to the site';
     if (e.kind === 'coaster_added')   return (sub ? rideLink(e.subject, park, sub) : 'A coaster')
       + ' was added' + (d.park ? ' at ' + parkLink(d.park, esc(d.park)) : '');
     if (e.kind === 'coaster_renamed') return (d.from ? esc(d.from) : 'A coaster')
@@ -380,6 +381,29 @@
     return out;
   }
 
+  // A batch of new coasters (5 or more, each within an hour of the next) is one
+  // line, "339 coasters added to the site", not 339 (Carter, 2026-12-01). Merges,
+  // renames and other one-off changes keep their own lines.
+  var ADD_RUN = 5;
+  function foldAdds(list){
+    var out = [], run = [];
+    function flush(){
+      if (run.length >= ADD_RUN) out.push({ kind: 'coaster_bulk', at: run[0].at, n: run.length, detail: {} });
+      else out.push.apply(out, run);
+      run = [];
+    }
+    list.forEach(function(e){
+      if (e.kind === 'coaster_added') {
+        var prev = run[run.length - 1];
+        if (prev && (isDayOnly(e.at) || isDayOnly(prev.at) || atTime(prev.at) - atTime(e.at) >= GROUP_MS)) flush();
+        run.push(e); return;
+      }
+      flush(); out.push(e);
+    });
+    flush();
+    return out;
+  }
+
   function mount(opts) {
     var feedEl = opts && opts.feed;
     if (!feedEl) return null;
@@ -409,6 +433,7 @@
         if (FILTER === 'database') return !RIDER_KINDS[e.kind] && e.kind !== 'site_update';
         return true;
       }));
+      list = foldAdds(list);
       if (limit) list = list.slice(0, limit);
       if (!list.length){
         feedEl.innerHTML = '<div class="empty">' + esc(opts.empty || 'Nothing here yet.') + '</div>';
@@ -461,10 +486,18 @@
         : Promise.resolve([]);
       // Riders you blocked (2026-10-30) drop out of your feed entirely.
       var me = global.CoasterHub && global.CoasterHub.me ? global.CoasterHub.me().catch(function(){ return null; }) : Promise.resolve(null);
-      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(40, limit * 8) : 300) + (WHO ? '&riders=1' : ''))
-        .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); }), site, me])
+      // The full page also reads riders' rows on their own: a batch of a few
+      // hundred new coasters filled the 300 newest rows, and the Users filter
+      // came up empty (Carter, 2026-12-01).
+      var full = !limit && !WHO && !NOT;
+      var riders = full ? fetch('/api/activity?limit=300&riders=1').then(function(r){ return r.ok ? r.json() : { events: [] }; }).catch(function(){ return { events: [] }; })
+                        : Promise.resolve({ events: [] });
+      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(40, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1' : ''))
+        .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); }), site, me, riders])
         .then(function(both){
           var j = both[0], blocked = (both[2] && both[2].blocked) || [];
+          var seenId = {}; (j.events || []).forEach(function(e){ seenId[e.id] = 1; });
+          j.events = (j.events || []).concat((both[3].events || []).filter(function(e){ return !seenId[e.id]; }));
           if (blocked.length) j.events = (j.events || []).filter(function(e){ return blocked.indexOf(e.actor) < 0; });
           // Sort here rather than trusting the order back: the two `at` formats are
           // sorted as strings by SQL, which interleaves them. See atTime above.
