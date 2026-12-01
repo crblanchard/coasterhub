@@ -73,8 +73,8 @@
   <div id="gate" class="gate" data-loading>Loading&hellip;</div>
   <div id="dash" hidden>
     <div class="adtiles" id="tiles"></div>
-    <!-- How riders use the site (Carter, 2026-12-01): out of the accounts, so
-         a rider page nobody has claimed does not count as someone idle. -->
+    <!-- How riders use the site (Carter, 2026-12-01). Every rider has an
+         account now (no unclaimed imported lists), so it is out of all riders. -->
     <div class="adhead"><h2>How riders use it</h2></div>
     <div class="adtiles" id="use"></div>
     <div class="adhead">
@@ -125,11 +125,11 @@ function draw(){
     [t.accounts, 'accounts'], [t.riders, 'riders'], [t.rides, 'rides logged'],
     [t.coasters, 'coasters'], [t.parks, 'parks']
   ].map(function(x){ return '<div class="adtile"><b>' + nf(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('');
-  var acc = DATA.riders.filter(function(r){ return r.account; }), N = acc.length;
+  var acc = DATA.riders, N = acc.length;
   var cnt = function(f){ return acc.filter(f).length; };
   var sum = function(list, k){ return list.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
   var withCredits = acc.filter(function(r){ return r.credits > 0; });
-  var of = function(n){ return '<b>' + nf(n) + '</b><span>of ' + nf(N) + ' accounts' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : '') + '</span>'; };
+  var of = function(n){ return '<b>' + nf(n) + '</b><span>of ' + nf(N) + ' riders' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : '') + '</span>'; };
   $('use').innerHTML = [
     [of(cnt(function(r){ return r.following > 0; })), 'follow someone'],
     [of(cnt(function(r){ return r.followers > 0; })), 'have a follower'],
@@ -142,7 +142,7 @@ function draw(){
     ['<b>' + nf(t.rides) + '</b><span>all riders</span>', 'rides logged'],
     ['<b>' + nf(sum(DATA.riders, 'ranked')) + '</b><span>all riders</span>', 'coasters ranked'],
     ['<b>' + nf(t.follows) + '</b><span>between riders</span>', 'follows'],
-    ['<b>' + nf(withCredits.length ? Math.round(sum(withCredits, 'credits') / withCredits.length) : 0) + '</b><span>accounts with any</span>', 'average credits']
+    ['<b>' + nf(withCredits.length ? Math.round(sum(withCredits, 'credits') / withCredits.length) : 0) + '</b><span>riders with any</span>', 'average credits']
   ].map(function(x){ return '<div class="adtile use">' + x[0] + '<i>' + x[1] + '</i></div>'; }).join('');
   var list = DATA.riders.slice();
   list.sort(function(a, b){
