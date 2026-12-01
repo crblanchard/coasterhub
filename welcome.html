@@ -409,7 +409,9 @@ function vCoasters(){
     $('when').innerHTML =
       (split ? '' : '<label class="f" for="pdate">First ridden</label><div class="wrow">'
         +'<input type="date" id="pdate" max="'+today+'" value="'+esc(S.pdate[p.i]||'')+'">'
-        +'<span class="small muted">Leave blank if you don&rsquo;t know.</span></div>')
+        // Our own "No date" beside the field: the iPhone's picker only offers
+        // "Reset", which nobody reads as "unknown" (Carter, 2026-12-01).
+        +(S.pdate[p.i] ? '<button type="button" class="link small" id="pnodate">No date</button>' : '<span class="small muted">Leave blank if you don&rsquo;t know.</span>')+'</div>')
       +((split||S.counts) && picked.length ? '<div class="per'+(split?' split':'')+'">'+picked.map(function(c){
           return '<div class="pr"><b>'+esc(c.name)+'</b>'
             +(split?'<input type="date" data-cd="'+c.id+'" max="'+today+'" value="'+esc(S.cd[c.id]||'')+'" aria-label="First rode '+esc(c.name)+'">':'')
@@ -418,7 +420,8 @@ function vCoasters(){
         : (split||S.counts) ? '<p class="small muted" style="margin:10px 0 0">Check a coaster to fill these in.</p>' : '')
       +'<div class="wlinks"><button type="button" class="link small" id="splitbtn">'+(split?'One date for the whole park':'Different date for each')+'</button>'
       +'<button type="button" class="link small" id="countbtn">'+(S.counts?'Hide ride counts':'Add ride counts')+'</button></div>';
-    if($('pdate')) $('pdate').onchange=function(){ S.pdate[p.i]=this.value; };
+    if($('pdate')) $('pdate').onchange=function(){ S.pdate[p.i]=this.value; when(); };
+    if($('pnodate')) $('pnodate').onclick=function(e){ e.stopPropagation(); S.pdate[p.i]=''; when(); };
     $('when').oninput=function(e){ var t=e.target;
       if(t.dataset.cd) S.cd[t.dataset.cd]=t.value;
       if(t.dataset.cn) S.cn[t.dataset.cn]=t.value; };
