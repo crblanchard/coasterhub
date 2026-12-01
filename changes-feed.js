@@ -209,7 +209,7 @@
         // critique, 2026-11-17).
         + (d.total && !(d.added === d.total && !d.removed) ? ' <span class="sub">(' + d.total + ' ranked)</span>' : '');
     }
-    if (e.kind === 'coaster_bulk')    return esc(Number(e.n).toLocaleString()) + ' coasters added to the site';
+    if (e.kind === 'coaster_bulk')    return bulkLine(e);
     if (e.kind === 'coaster_added')   return (sub ? rideLink(e.subject, park, sub) : 'A coaster')
       + ' was added' + (d.park ? ' at ' + parkLink(d.park, esc(d.park)) : '');
     if (e.kind === 'coaster_renamed') return (d.from ? esc(d.from) : 'A coaster')
@@ -381,27 +381,42 @@
     return out;
   }
 
-  // A batch of new coasters (5 or more, each within an hour of the next) is one
-  // line, "339 coasters added to the site", not 339 (Carter, 2026-12-01). Merges,
-  // renames and other one-off changes keep their own lines.
-  var ADD_RUN = 5;
+  // A batch of database changes is one line (Carter, 2026-12-01): every coaster
+  // added, merged, relocated, renamed, removed or updated within 15 minutes of
+  // the newest of them, when there are 10 or more, reads "339 coasters added,
+  // 12 merged and 3 relocated". Park merges and renames and model changes keep
+  // their own lines; so does anything riders did.
+  var FOLD_MS = 15 * 60 * 1000, FOLD_MIN = 10;
+  var FOLD = { coaster_added: 'added', coaster_merged: 'merged', same_ride_set: 'relocated', coaster_renamed: 'renamed',
+               coaster_deleted: 'removed', coaster_edited: 'updated', model_assigned: 'updated', clone_set: 'categorized' };
+  var FOLD_ORDER = ['added', 'merged', 'relocated', 'renamed', 'removed', 'updated', 'categorized'];
   function foldAdds(list){
-    var out = [], run = [];
-    function flush(){
-      if (run.length >= ADD_RUN) out.push({ kind: 'coaster_bulk', at: run[0].at, n: run.length, detail: {} });
-      else out.push.apply(out, run);
-      run = [];
-    }
-    list.forEach(function(e){
-      if (e.kind === 'coaster_added') {
-        var prev = run[run.length - 1];
-        if (prev && (isDayOnly(e.at) || isDayOnly(prev.at) || atTime(prev.at) - atTime(e.at) >= GROUP_MS)) flush();
-        run.push(e); return;
+    var cluster = new Array(list.length), groups = [];
+    for (var i = 0; i < list.length; i++) {
+      if (cluster[i] != null || !FOLD[list[i].kind] || isDayOnly(list[i].at)) continue;
+      var anchor = atTime(list[i].at), g = { first: i, members: [] };
+      for (var k = i; k < list.length; k++) {
+        var e = list[k];
+        if (!isDayOnly(e.at) && anchor - atTime(e.at) > FOLD_MS) break;
+        if (FOLD[e.kind] && cluster[k] == null && !isDayOnly(e.at)) { cluster[k] = groups.length; g.members.push(e); }
       }
-      flush(); out.push(e);
+      groups.push(g);
+    }
+    var out = [];
+    list.forEach(function(e, idx){
+      var c = cluster[idx];
+      if (c == null || groups[c].members.length < FOLD_MIN) { out.push(e); return; }
+      if (groups[c].first !== idx) return;
+      var counts = {}; groups[c].members.forEach(function(m){ var t = FOLD[m.kind]; counts[t] = (counts[t] || 0) + 1; });
+      out.push({ kind: 'coaster_bulk', at: e.at, n: groups[c].members.length, detail: { counts: counts } });
     });
-    flush();
     return out;
+  }
+  function bulkLine(e){
+    var c = (e.detail && e.detail.counts) || { added: e.n }, parts = [];
+    FOLD_ORDER.forEach(function(t){ if (c[t]) parts.push(Number(c[t]).toLocaleString() + ' ' + (parts.length ? '' : (c[t] === 1 ? 'coaster ' : 'coasters ')) + t); });
+    var last = parts.pop();
+    return esc((parts.length ? parts.join(', ') + ' and ' : '') + last);
   }
 
   function mount(opts) {
