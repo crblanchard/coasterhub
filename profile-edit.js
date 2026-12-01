@@ -414,6 +414,15 @@
         location.href = "/?deleted=1";
       });
 
+    // Admin, for admins only (Carter, 2026-12-01: "how to get to admin from
+    // app" — the app has no address bar, and nothing linked to /admin).
+    if (window.CoasterHub && CoasterHub.me) CoasterHub.me().then(function (a) {
+      if (!a || !a.admin || !el.signout || root.querySelector("[data-el=admin]")) return;
+      var ad = document.createElement("button");   // a button, so it wears the menu's own button style
+      ad.type = "button"; ad.className = "ghost"; ad.setAttribute("data-el", "admin"); ad.textContent = "Admin";
+      ad.onclick = function () { location.href = "/admin"; };
+      el.signout.parentNode.insertBefore(ad, el.signout);
+    }).catch(function () {});
     el.signout.addEventListener("click", function () {
       el.signout.disabled = true;
       Promise.resolve(window.CoasterHub && CoasterHub.pushForget ? CoasterHub.pushForget() : null)
