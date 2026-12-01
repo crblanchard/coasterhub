@@ -197,7 +197,7 @@ var DATED=false;     // any dates at all?
 // Parks is where the page opens (Carter, 2026-09-20). It is the shortest of
 // the three — a few dozen rows rather than hundreds — and it is the one you can
 // read without filtering first.
-var view='parks', page=0;
+var view='parks', page=0, PARKS_MAP={};
 // Day cards per page, newest first.
 var DAYS=30;   // day cards per page; the park list is not paged at all
 var COMBINED=false;  // true on /count with no rider selected = everyone
@@ -293,7 +293,7 @@ return Promise.all([
   // Signed out is not a failure here, it is an answer: no ticks, no fraction.
   CoasterHub.me().catch(function(){ return null; })
 ]).then(function(res){
-    var logs=res[0], coasters=res[1].coasters, parks=res[2], acct=res[3];
+    var logs=res[0], coasters=res[1].coasters, parks=res[2], acct=res[3]; PARKS_MAP=parks||{};
     var byId={}; coasters.forEach(function(c){byId[c.id]=c;});
 
     // Everyone is one row per ride now, so there is no stored mode to read.
@@ -730,7 +730,8 @@ function renderParks(rows){
     // "make everything more consistent"): the park, where it is and how many
     // visits in grey, your ridden / its coasters (defunct ones included — a
     // credit on a torn-down ride is still a credit), a chevron.
-    var sub=[(all[0]&&all[0].loc)||list[0].loc||''].concat((days.length && !COMBINED) ? [days.length+' visit'+(days.length===1?'':'s')] : []).filter(Boolean).join(' \u00b7 ');
+    // A travelling show says so first (Carter, 2026-12-01), as on /parks.
+    var sub=[CoasterHub.traveling(PARKS_MAP[park]||{})?'Fair operator':'', (all[0]&&all[0].loc)||list[0].loc||''].concat((days.length && !COMBINED) ? [days.length+' visit'+(days.length===1?'':'s')] : []).filter(Boolean).join(' \u00b7 ');
     // The body is deliberately EMPTY here. Every park at once means 247 rows,
     // and filling each one costs its whole coaster list — parkBody() fills one
     // when it is opened.
