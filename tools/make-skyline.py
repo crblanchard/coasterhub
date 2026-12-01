@@ -65,7 +65,7 @@ def poly(pts): return 'M'+' L'.join('%.1f %.1f'%(X(x),Y(h)) for x,h in pts)
 def plen(pts): return sum(math.dist((X(a),Y(b)),(X(c),Y(d))) for (a,b),(c,d) in zip(pts,pts[1:]))
 
 # ---- Steel Vengeance ----
-SV_X=294
+SV_X=332
 _c=183+22*math.cos(math.radians(45))                 # where the lift meets the crest
 SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',22,-135),                                   # the crest, over to straight down
@@ -86,7 +86,7 @@ MF_LIFT=(MF[0],(MF_X+(_c-12),_c))                    # the straight of the lift,
 MF_AP=MF_X+(_c-12)+95*math.sin(math.radians(45))     # under the top of the crest
 # ---- Top Thrill Dragster and the tower ----
 TD_X=SV_X+1052
-ST_X=SV_X+1148
+ST_X=SV_X+318                                        # between Steel Vengeance's drop and Millennium Force's lift (Carter, 2026-12-01)
 
 
 def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
@@ -263,7 +263,7 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # ---------- treeline: low along the floor, a little higher between the rides ----------
     def env(x):
         return (4+3.5*math.exp(-((x-X(SV_X+30))/16)**2)+3*math.exp(-((x-X(SV_X+600))/22)**2)
-                +5*math.exp(-((x-X(MF_AP+282))/9)**2)+4*math.exp(-((x-X(ST_X-60))/16)**2))
+                +5*math.exp(-((x-X(MF_AP+282))/9)**2)+4*math.exp(-((x-X(TD_X+110))/14)**2))
     tr=[]; x=-4; k=0
     while x<W+8:
         r=2.2+((k*37)%7)*.4; k+=1
