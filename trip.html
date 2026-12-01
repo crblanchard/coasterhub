@@ -309,7 +309,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     var p=P[c.park] || (P[c.park]={ name:c.park, lat:null, lon:null, region:'', open:[], soon:[] });
     if(!c.closed) (c.building ? p.soon : p.open).push(c);
   });
-  function soonLabel(c){ var y=String(c.opened||c.yr||'').slice(0,4); return /^\d{4}$/.test(y) ? 'Opening '+y : 'Opening future'; }
+  function soonLabel(c){ var y=String(c.opened||c.yr||'').slice(0,4); return /^\d{4}$/.test(y) ? 'Opening '+y : 'Opening soon'; }
   function soonRows(p){
     return (p.soon||[]).slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(c){
       var mdl=CoasterHub.maker(c);
