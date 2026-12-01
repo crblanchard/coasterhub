@@ -176,6 +176,10 @@
     </div>
   </div>
 
+  <!-- Help with an import that won't go in (Carter, 2026-12-01). The address
+       is put together in script, as on Home, so it isn't in the page source. -->
+  <p class="imphelp" style="margin:22px 0 0;font-size:.9rem;color:var(--muted)">Having issues? <a id="fb_link" rel="nofollow" style="color:var(--accent2);font-weight:600;text-decoration:none">Let us know</a></p>
+
 </div></section>
 
 <footer class="site"><div class="container foot-inner">
@@ -187,6 +191,12 @@
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('log');
+(function(){
+  var a=document.getElementById('fb_link'); if(!a) return;
+  var to=['coasterhubofficial','gmail.com'].join('@');
+  a.href='mailto:'+to+'?subject='+encodeURIComponent('Coaster Hub import issue')
+    +'&body='+encodeURIComponent('\n\n---\nSent from '+location.href);
+})();
 
 // FIXES remembers every park/ride picked by hand, keyed by the source line, so
 // re-checking the list, saving, or reloading the database never makes anyone do
