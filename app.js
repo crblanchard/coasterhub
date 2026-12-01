@@ -3859,7 +3859,9 @@
         + '</small><b>' + (+q[2]) + '</b><small>' + q[0] + '</small></span>';
     }
     return '<details class="mdl visit' + (stub ? ' tk' : '') + '"><summary>' + stub
-      + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span></span>'
+      + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span>'
+      // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
+      + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '') + '</span>'
       // "15 rides · 13 coasters": one line here, stacked on a phone so the park keeps its width.
       + '<span class="ct vct">' + String(o.right || "").split(" \u00b7 ").map(function (x) { return '<span>' + E(x) + '</span>'; }).join('<i> \u00b7 </i>') + '</span>' + chev + '</summary>'
       // Park by park on a day with two (Carter, 2026-10-23: Rocky Top Mountain
