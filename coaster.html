@@ -91,8 +91,11 @@
              display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--accent2)}
   .morehd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .morehd span{min-width:0}
+  /* The model and the park in the heading go to their pages too (Carter, 2026-12-01). */
+  .morehd span a{color:inherit;text-decoration:none}
+  @media (hover:hover){ .morehd span a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px} }
   #more_wrap .rest[hidden]{display:none}
-  .morehd a{color:var(--accent2);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap}
+  .morehd > a{color:var(--accent2);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap}
 
   /* Past locations (Carter, 2026-11-17, from the mockups: renamed from
      History, the current park kept at the top): a line with a stop per park,
@@ -629,12 +632,12 @@ function more(S){
     if(S.manu && S.model){
       seen={};
       var mo=pick(function(x){ return x.manu===S.manu && x.model===S.model; });
-      if(mo.length) html+='<div class="sect morehd"><span>More '+esc(plural(S.model))+'</span><a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">Model page &rarr;</a></div>'
+      if(mo.length) html+='<div class="sect morehd"><span>More <a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">'+esc(plural(S.model))+'</a></span><a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">Model page &rarr;</a></div>'
         +fold(mo, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'place'}); });
     }
     seen={};
     var at=pick(function(x){ return x.park===C.park; });
-    if(at.length) html+='<div class="sect morehd"><span>More at '+esc(C.park)+'</span><a href="'+esc(CoasterHub.parkHref(C.park))+'">Park page &rarr;</a></div>'
+    if(at.length) html+='<div class="sect morehd"><span>More at <a href="'+esc(CoasterHub.parkHref(C.park))+'">'+esc(C.park)+'</a></span><a href="'+esc(CoasterHub.parkHref(C.park))+'">Park page &rarr;</a></div>'
       +fold(at, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'model'}); });
     if(html){
       $('more_wrap').innerHTML=html; $('more_wrap').hidden=false;
