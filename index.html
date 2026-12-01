@@ -324,8 +324,6 @@
   @media (max-width:640px){
     html .hero.home .heroyou p.hy_geo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:max-content;
       margin:12px 0 0;padding:7px 12px;border-radius:12px;font-size:.8rem;line-height:1.25}
-    /* Solid at night, so Steel Vengeance's lift passes behind it, not through the words (2026-12-01). */
-    :root:not([data-theme="light"]) .hero.home .heroyou p.hy_geo{position:relative;z-index:1;background-color:#1a1f40}
     .hero.home .heroyou p.hy_geo span + span::before{content:none}
     .hero.home .heroyou p.hy_geo b{display:inline-block;min-width:2.1em;text-align:right;margin-right:5px}
     .hero.home .heroyou:has(#hy_geo:not([hidden])){padding-bottom:14px}
