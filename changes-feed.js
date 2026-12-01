@@ -276,10 +276,9 @@
         + (d.from ? ' moved from ' + esc(d.from) + ' to ' : ' given the model ') + sub
       : plural(e.n || 0, 'coaster') + ' no longer '
         + ((e.n || 0) === 1 ? 'carries' : 'carry') + ' a model';
-    // The rider's name and the address of their page both go to it. Two links
-    // to one place in a sentence of six words, and that is right: whichever of
-    // the two somebody reads as the name of the person, it is the way there.
-    var at = e.actor ? ' ' + riderLink(e.actor, '<span class="sub">/user/' + esc(e.actor) + '</span>') : '';
+    // Just the linked name: the /user/... path after it repeated the link and
+    // read as plumbing (Carter, 2026-12-01, from Kyle's note).
+    var at = '';
     if (e.kind === 'user_added')      return (sub ? riderLink(e.actor, sub) : 'A rider') + ' joined' + at;
     if (e.kind === 'claimed')         return (sub ? riderLink(e.actor, sub) : 'A rider')
       + ' created an account' + at;
