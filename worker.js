@@ -1312,6 +1312,8 @@ const OPEN_MAKER_SAME = new Map([
   ["vekoma", "vekomarides", "vekomaridesmanufacturing", "vekomaridesmanufacturingbv"],
   ["mackrides", "mack", "mackridesgmbh"], ["dinncorporation", "dinn"], ["chancerides", "chancemorgan", "chance"],
   ["premierrides", "premier"], ["gerstlauer", "gerstlauerelektro", "gerstlauerametimesgmbh"],
+  // Dynamic Structures' rides business became Dynamic Attractions (Carter, 2026-12-01: merge, 301).
+  ["dynamicattractions", "dynamicstructures", "dynamicstructuresltd"],
 ].flatMap((names, i) => names.map(n => [n, i + 1])));
 // Small typos ("Philidelphia", "Widsom") are the same name: an edit distance
 // of at most 2 on names of 8+ letters.
