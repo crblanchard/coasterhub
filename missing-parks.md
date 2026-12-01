@@ -7,6 +7,7 @@ give you real coords for all of them eventually." Colorado and Hong Kong got
 Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
 (143), and Carter sent Keansburg and Old Town. Still guessed:
 
+- Canyon Coaster Adventure Park (700 E Route 66, Williams, Arizona; from the address) — 292
 - Parque de Atracciones de Montjuïc (Barcelona; site now Jardins de Joan Brossa) — 163
 - Playcenter São Paulo (closed 2012; site by the Marginal Tietê) — 164
 - E-World (Daegu; by 83 Tower) — 166
