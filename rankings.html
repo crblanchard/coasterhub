@@ -1467,9 +1467,11 @@ function statsFor(id){
 // A racing pair (Carter, 2026-09-28): both sides' stats, each under its name.
 function racingStats(b){
   if(!STATOPEN[b.ids[0]]) return '';
-  return '<div class="rstats">'+b.ids.map(function(id){
+  // Both sides in one block, so the photo beside them spans the pair rather
+  // than pushing the second side below it (Carter, 2026-12-01: "why so much space").
+  return '<div class="rstats"><div class="rsides">'+b.ids.map(function(id){
     return '<div class="rname">'+esc((BYID[id]||{}).name||'')+'</div>'+factsFor(id);
-  }).join('')+'</div>';
+  }).join('')+'</div></div>';
 }
 function factsFor(id){
   var c=BYID[id]||{};
