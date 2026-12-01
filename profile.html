@@ -132,6 +132,8 @@
     .trow .n .mk::before{content:none}
   }
   .toplist .cx{padding-left:calc(1.7em + 16px);border-bottom:1px solid var(--line)}
+  /* Open row: the name goes to the coaster page, as on Home (Carter, 2026-12-01). */
+  .toplist a.trow.open .cn{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
   /* Like Home's Global top ten (Carter, 2026-11-24: "bold and bigger"): big
      rank numbers in the display face, steel or wood by the ride, and the name
      in the display face too. */
@@ -1198,7 +1200,7 @@ function render(s){
     document.getElementById('toplist').innerHTML=ten.map(function(r){
       var c=r.c;
       return '<a class="trow" data-tp="'+(c.type==='Wood'?'wd':'st')+'" data-cid="'+c.id+'" href="'+esc(CoasterHub.coasterHref(c))+'"><span class="pos fl"><span class="rn">'+(r.to>r.from?r.from+'\u2013'+r.to:r.from)+'</span>'+CoasterHub.flagFor(c)+'</span>'
-        +'<span class="n"><b>'+esc(r.label||c.name)+'</b><span class="sub">'
+        +'<span class="n"><b class="cn">'+esc(r.label||c.name)+'</b><span class="sub">'
         +'<span class="pl">'+esc(c.park||'')+(((s.parks||{})[c.park]||{}).region?' \u00b7 '+esc(s.parks[c.park].region):'')+'</span>'
         +(CoasterHub.maker(c)?'<span class="mk">'+esc(CoasterHub.maker(c))+'</span>':'')
         +'</span></span></a>';
