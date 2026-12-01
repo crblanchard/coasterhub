@@ -4441,6 +4441,18 @@
     hits = hits.filter(function (h) { if (seen[h.it.h]) return false; seen[h.it.h] = 1; return true; });
     return hits.slice(0, max || 40).map(function (h) { return h.it; });
   }
+  // Where Enter should go without a results page: the one hit, or a park the
+  // search named (Carter, 2026-12-01: "if you search a park name ... just open
+  // that park") — its exact name, or a park whose only company in the hits is
+  // its own coasters. null means show the list.
+  function searchTarget(hits, q) {
+    if (!hits || !hits.length) return null;
+    if (hits.length === 1) return hits[0].h;
+    var t = hits[0], park = t.k === "park" || t.k === "fair";
+    if (!park) return null;
+    if (norm(t.t) === norm(q || "")) return t.h;
+    return hits.slice(1).every(function (h) { return h.h === t.h || (h.k === "coaster" && h.sub === t.t); }) ? t.h : null;
+  }
   var searchEl = null;
   // Haversine, in miles (Earth radius 3958.8mi) — the same sum log.html does.
   function milesBetween(a, b, c, d) {
@@ -4517,6 +4529,7 @@
             var rec = recent().filter(function (x) { return x && x.h && SEARCH_KINDS[x.k]; });
             return emptyBox(rec).then(function (h) { if (!norm(input.value)) res.innerHTML = h; });
           }
+          input._hits = hits;
           res.innerHTML = hits.length
               ? hits.map(row).join("")
               : '<p class="srchhint">Nothing called that.</p>';
@@ -4540,6 +4553,7 @@
           // One result: straight to it (Carter, 2026-11-30).
           if (input._picked && rows[at]) rows[at].click();
           else if (rows.length === 1 && norm(input.value)) rows[0].click();
+          else if (norm(input.value) && searchTarget(input._hits, input.value)) location.href = searchTarget(input._hits, input.value);
           else if (norm(input.value)) location.href = "/search?q=" + encodeURIComponent(input.value.trim());
         }
         else if (e.key === "Escape") closeSearch();
@@ -4601,7 +4615,7 @@
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
-              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, flagFor: flagFor, flagImg: flagImg,
+              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
