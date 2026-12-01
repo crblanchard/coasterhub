@@ -185,7 +185,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261201q"></script>
+<script src="/app.js?v=20261201r"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('count');
@@ -210,7 +210,7 @@ var BYPARK={}, MINE=null;
 // Which ride in the log was a rider's FIRST on its coaster — the ones a day
 // card marks as new credits. Keyed rider|coaster, value the date of that first
 // ride. Built from the whole log rather than the filtered rows, so a year or a
-// park filter can never promote a re-ride into a first.
+// park filter can never promote a reride into a first.
 var FIRST={};
 
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -331,7 +331,7 @@ return Promise.all([
         var row=shape(byId[r.c]||{}, r.c);
         row.i=r.i; row.d=r.d||null; row.rider=log.user; row.rep=repeats;
         // The credit key: a relocated ride's rows share one, so riding it at
-        // its new park is a re-ride, not a new credit (023-same-ride.sql).
+        // its new park is a reride, not a new credit (023-same-ride.sql).
         row.k=CoasterHub.rideKey(byId[r.c])||r.c;
         LOG.push(row);
       });
@@ -371,7 +371,7 @@ return Promise.all([
     // A day-by-day view only means something when the entries carry dates —
     // that is the whole test now. Someone who ticked a list off with dates on
     // some of it gets the day view for the part that has them, and the cards
-    // read "N new credits" rather than "N rides" because no re-ride is implied.
+    // read "N new credits" rather than "N rides" because no reride is implied.
     // Hide just that button, not the whole switch — the other two are always
     // there, and Coaster list is the one that reads as a credit list.
     // Nothing to put on a calendar: the Rides button goes. The view does not
@@ -624,11 +624,11 @@ function renderDays(rows){
     // The parks keep the order they were ridden in; the sort is inside each.
     uniqRows.sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });   // your day, A–Z (no defunct-last on your own lists)
     var pk=[...new Set(list.map(function(r){return r.park;}))];
-    // Without a re-ride anywhere in their log, "8 rides · 8 coasters" would be
+    // Without a reride anywhere in their log, "8 rides · 8 coasters" would be
     // saying the same thing twice — these are 8 credits picked up that day.
     var isRides=list[0].rep;
-    // Which rows were credits picked up THAT DAY, as opposed to re-rides —
-    // only worth saying on a log that has re-rides in it.
+    // Which rows were credits picked up THAT DAY, as opposed to rerides —
+    // only worth saying on a log that has rerides in it.
     var nNew=isRides ? uniqRows.filter(isNew).length : 0;
     // The same row as the profile's Recent visits (CoasterHub.visitRow,
     // Carter 2026-09-28): the park, the date, how much, opening to the day's

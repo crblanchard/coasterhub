@@ -110,7 +110,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261201q"></script>
+<script src="/app.js?v=20261201r"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('admin');
@@ -175,7 +175,7 @@ function draw(){
   $('use').innerHTML = [
     share(function(r){ return r.following > 0; }, 'follow someone', top(function(r){ return r.following; }, 'following')),
     share(function(r){ return r.followers > 0; }, 'have a follower', top(function(r){ return r.followers; }, 'followers')),
-    share(function(r){ return r.rides > r.credits; }, 'log re-rides, not just credits', top(function(r){ return r.rides - r.credits; }, 're-rides')),
+    share(function(r){ return r.rides > r.credits; }, 'log rerides, not just credits', top(function(r){ return r.rides - r.credits; }, 'rerides')),
     share(function(r){ return r.dated > 0; }, 'log dated park days', top(function(r){ return r.days; }, 'days')),
     share(function(r){ return r.lastride && r.lastride >= monthAgo; }, 'rode in the last 30 days', who(function(r){ return r.lastride && r.lastride >= monthAgo; }, function(r){ return day(r.lastride); }, function(a, b){ return b.lastride.localeCompare(a.lastride); })),
     share(function(r){ return !r.credits; }, 'have nothing logged', who(function(r){ return !r.credits; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); })),

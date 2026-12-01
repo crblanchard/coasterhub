@@ -15,7 +15,7 @@ ranked list of favorites, and see how their count and rankings compare with
 other riders'.
 
 ## Product Purpose
-Coaster Hub is one place for a rider's whole coaster life: every credit and re-ride,
+Coaster Hub is one place for a rider's whole coaster life: every credit and reride,
 every park visited, a ranked list of favorites, and a shared database of parks and
 coasters behind it. Success is a rider who keeps their count here instead of in a
 spreadsheet or on another site, and who comes back to rank, compare and log.
@@ -46,7 +46,7 @@ spreadsheet) do not combine:
   pages, /map, /changes, /sitemap, /install.
 - Stack is fixed: static HTML/CSS/vanilla JS on Cloudflare Workers with D1 and R2.
   No framework, no build step.
-- Terminology: "credit" = a distinct coaster ridden; "ride" = one ride, re-rides
+- Terminology: "credit" = a distinct coaster ridden; "ride" = one ride, rerides
   included; "defunct" = closed coaster (shown last, in grey); "operating".
 - Dates read "Sep 27, 2026"; lists default to A–Z.
 - Laps are hidden sitewide until there is a standard for them (open decision).

@@ -565,7 +565,7 @@
       <!-- Carter, 2026-09-27: say that a ride on a new coaster adds the credit.
            It used to be a paragraph above the park box; it belongs where you
            save. -->
-      <p class="totnote" id="totnote">Re-rides count. A coaster new to you joins your credits too.</p>
+      <p class="totnote" id="totnote">Rerides count. A coaster new to you joins your credits too.</p>
       <!-- The date sits at the end because it is the last thing you decide: pick
            a park, stage the rides, then say which day they were. -->
       <div class="fld" id="datefld" style="margin:0 0 12px">
@@ -614,7 +614,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261201q"></script>
+<script src="/app.js?v=20261201r"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -1768,7 +1768,7 @@ function renderList(){
   }
   function rowHtml(c){
     var n=basket[c.id]||0, owned=!!OWNED[c.id];
-    // Day mode: a stepper, because you can re-ride something you already have.
+    // Day mode: a stepper, because you can reride something you already have.
     // List mode: a tick, and coasters already counted are shown but inert —
     // there is nothing to add, and hiding them would look like missing data.
     var ctrl;

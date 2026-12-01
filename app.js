@@ -15,7 +15,7 @@
    so the UI shows only what is actually supported and dashboards otherwise look
    the same (richer data just adds panels):
      • firstDates  — some rows are dated -> timeline (cumulative + new-per-year)
-     • rideCounts  — a re-ride exists    -> total rides, most-ridden, re-ride distance
+     • rideCounts  — a reride exists    -> total rides, most-ridden, reride distance
      • activity    — both of the above   -> calendar heatmap, rides-per-year, biggest days
    None of them is stored; each turns itself on as a rider logs more.
    (Legacy: computeStats may also be called with a bare rides array.) */
@@ -202,7 +202,7 @@
       }
     });
 
-    // "Counts are known" means a re-ride has actually been recorded somewhere.
+    // "Counts are known" means a reride has actually been recorded somewhere.
     // A list built by ticking coasters off leaves exactly one row each, which
     // says nothing about how many times they were ridden — so ride totals,
     // miles and airtime stay hidden rather than quietly reporting the floor as
@@ -260,7 +260,7 @@
       parkCredits[c.park] = (parkCredits[c.park] || 0) + 1;
     });
 
-    // ---- Ride-count aggregates (need per-credit counts; re-rides included) ---
+    // ---- Ride-count aggregates (need per-credit counts; rerides included) ---
     var totalRides = 0, distFt = 0, invExp = 0, rideSec = 0;
     if (hasCounts) {
       Object.keys(placeCount).forEach(function (id) {

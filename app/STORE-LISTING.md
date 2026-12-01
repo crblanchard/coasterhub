@@ -32,7 +32,7 @@ Track every coaster you've ridden in one place. Log a park day in seconds, rank 
 Coaster Hub is the home to track your roller coaster count, rank your favorite rides, and compare stats with your friends.
 
 LOG A PARK DAY IN SECONDS
-Open the app at the park and it already knows where you are. Tap + once per ride, re-rides included, and your day is saved, even with no signal. It sends itself when you're back online.
+Open the app at the park and it already knows where you are. Tap + once per ride, rerides included, and your day is saved, even with no signal. It sends itself when you're back online.
 
 RANK YOUR FAVORITE COASTERS
 No dragging 500 rides into order. Rank more asks one question at a time: which was better? Each answer narrows down where the coaster goes, until it lands in exactly one spot. Near-identical rides like Boomerangs and SLCs share one spot, so you rank the design once.

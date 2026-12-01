@@ -607,7 +607,7 @@
   <h2>Rides over time</h2>
   <div class="chart-grid">
     <div class="panel wide"><h3>Credits over time</h3><div class="cap" id="cCumCap">Cumulative new coasters ridden by year</div><div class="cwrap"><canvas id="cCum"></canvas></div></div>
-    <div class="panel" id="panel_rides_year"><h3>Rides per year</h3><div class="cap">Total rides incl. re-rides</div><div class="cwrap"><canvas id="cRides"></canvas></div></div>
+    <div class="panel" id="panel_rides_year"><h3>Rides per year</h3><div class="cap">Total rides incl. rerides</div><div class="cwrap"><canvas id="cRides"></canvas></div></div>
     <div class="panel"><h3>New credits per year</h3><div class="cap">First-time coasters</div><div class="cwrap"><canvas id="cNew"></canvas></div></div>
   </div>
 </div></section>
@@ -635,7 +635,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261201q"></script>
+<script src="/app.js?v=20261201r"></script>
 <script src="/profile-edit.js?v=20261201b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1312,7 +1312,7 @@ function render(s){
   document.getElementById('k_parks').textContent=k.parks;
   document.getElementById('k_geo').textContent=k.states+' · '+k.countries;
 
-  // Distance tile: total (with re-rides) when counts exist, else unique track.
+  // Distance tile: total (with rerides) when counts exist, else unique track.
   if(has.rideCounts){
     document.getElementById('k_miles').textContent=nf(k.miles)+' mi';
     document.getElementById('k_miles_lbl').textContent='Distance ridden';
