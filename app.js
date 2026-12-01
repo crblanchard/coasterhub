@@ -3897,13 +3897,15 @@
     // auto-scale if say 200 people had rankings rather than 20" -> "might as
     // well do it now"). Calibrated so today's numbers do not move:
     //   - MIN, the lists a ride needs for a Global place: 2, until there are
-    //     40+ lists, then one in twenty of them (10 at 200).
+    //     60+ lists, then one in twenty of them, rounded down (10 at 200).
     //   - m, the extra vote at the average: a quarter of a typical list when a
     //     typical ride (the median one with a place) is on 4 lists, as on
     //     2026-11-04, and in proportion after that — at a median of 20 it is
     //     worth more than a whole list, so three superfans no longer outrank
     //     sixty riders who all loved something.
-    var MIN = Math.max(2, Math.ceil(ws.length / 20));
+    // Rounded DOWN (Carter, 2026-12-01: "keep it rounded down so it's 3 right
+    // now. I want obscure coasters up there"): 62 lists is 3, not 4.
+    var MIN = Math.max(2, Math.floor(ws.length / 20));
     var cnts = Object.keys(t).map(function (k) { return t[k].n; }).filter(function (n) { return n >= MIN; })
       .sort(function (a, b) { return a - b; });
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;
