@@ -1406,7 +1406,7 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .unitsw button.on{color:var(--fg);border-color:var(--line);background-color:var(--panel)}
 .unitsw button:hover:not(.on){color:var(--fg)}
 .unitsw i{font-style:normal;color:var(--muted)}
-.footunits{flex-basis:100%;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.footunits{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .profedit .acctunits{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:var(--muted);font-size:.9rem}
 /* A long follow list in columns on a desktop (profile.html drawList). */
 @media (min-width:700px){
