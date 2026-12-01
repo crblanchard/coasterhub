@@ -1408,3 +1408,17 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .unitsw i{font-style:normal;color:var(--muted)}
 .footunits{flex-basis:100%;display:flex;align-items:center;gap:6px;color:var(--muted)}
 .profedit .acctunits{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:var(--muted);font-size:.9rem}
+/* A long follow list in columns on a desktop (profile.html drawList). */
+@media (min-width:700px){
+  .followlist.cols2,.followlist.cols3{display:grid;column-gap:28px;max-width:none}
+  .followlist.cols2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+  .followlist.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .followlist.cols2 .fr,.followlist.cols3 .fr{border-bottom:1px solid var(--soft)}
+  .followlist.cols2 .fr,.followlist.cols3 .fr{min-width:0}
+  /* Wider than the bio column it hangs under, so each name fits on one line. */
+  .followlist.cols2{width:min(760px,calc(100vw - 64px))}
+  .followlist.cols3{width:min(1040px,calc(100vw - 64px))}
+  .followlist.cols2 .fr a,.followlist.cols3 .fr a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .followlist.cols2 .fr .u,.followlist.cols3 .fr .u{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.followlist[hidden]{display:none}
