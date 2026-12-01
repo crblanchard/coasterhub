@@ -1378,7 +1378,7 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
   .gmv.open .gmvtip,.gmv:focus-visible .gmvtip{display:block}
 /* The row with an open bubble sits above its neighbours, so the bubble is not
    covered by the row before it; /rankings keeps a fixed slot for the arrow. */
-.srow:has(.gmv.open),a.crow:has(.gmv.open){position:relative;z-index:4;overflow:visible}
+.srow:has(.gmv.open),a.crow:has(.gmv.open),.srow:has(.gmv:hover),a.crow:has(.gmv:hover){position:relative;z-index:4;overflow:visible}
 .pmv{display:inline-flex;justify-content:center;width:14px;margin-right:5px;vertical-align:1px}
 
 /* A page's "couldn't load" box (#err) waits a second before it shows. A
