@@ -3635,19 +3635,26 @@
   }
   // A long list shows its first n and opens to the rest in place ("Show all N"
   // / "Show fewer"). Leaves short lists alone.
+  // Safe to call again after the list is redrawn (a park page switching whose
+  // ticks it shows, Carter 2026-12-01): the old button goes, and the list
+  // stays open or folded the way it was left.
   function foldList(el, n) {
     if (!el) return;
+    var old = el.nextElementSibling, wasOpen = el.dataset.foldOpen === "1";
+    if (old && old.classList.contains("foldp")) old.remove();
+    el.classList.remove("isfolded");
     var kids = Array.prototype.slice.call(el.children);
     if (kids.length <= n + 2) return;
     kids.slice(n).forEach(function (k) { k.classList.add("folded"); });
-    el.classList.add("isfolded");
+    if (!wasOpen) el.classList.add("isfolded");
     var p = document.createElement("p"); p.className = "rnone foldp";
     var more = kids.length - n;
-    p.innerHTML = '<a class="rmore" href="#">Show ' + more + ' more</a>';
+    p.innerHTML = '<a class="rmore" href="#">' + (wasOpen ? "Show fewer" : "Show " + more + " more") + '</a>';
     el.parentNode.insertBefore(p, el.nextSibling);
     p.firstChild.onclick = function (e) {
       e.preventDefault();
       var shut = el.classList.toggle("isfolded");
+      el.dataset.foldOpen = shut ? "" : "1";
       p.firstChild.textContent = shut ? "Show " + more + " more" : "Show fewer";
     };
   }
