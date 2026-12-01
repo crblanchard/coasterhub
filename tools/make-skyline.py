@@ -7,8 +7,8 @@
 #
 # So everything here is laid out in FEET and drawn at one scale (S_ units a foot,
 # Top Thrill Dragster's 420 ft filling the picture's height). Left to right:
-#   - Steel Vengeance, side on: 205 ft lift, 200 ft drop at 90 degrees, the speed
-#     hill and the 116 ft outward-banked hill, on Mean Streak's timber structure
+#   - Steel Vengeance, side on: 205 ft lift, 200 ft drop at 90 degrees, and the speed
+#     hill, on Mean Streak's timber structure
 #     (the lift's 45 degrees is an estimate; no source gives it);
 #   - Millennium Force, side on: 310 ft, a 45 degree cable lift, a broad crest
 #     and a 300 ft drop that steepens to 80 degrees, standing on its lattice
@@ -20,7 +20,7 @@
 #     twists 90 degrees going up and 270 coming down, so the top hat stands ACROSS
 #     the launch: from here it is a tall arch, and the pull-up and pull-out are
 #     end on. The sides are straight up, 80 ft
-#     apart, with six platforms, cross-bracing between them and a train on top;
+#     apart, with six platforms, cross-bracing between them, and a half circle over the top;
 #   - a 300 ft S&S tower complex: three lattice masts on a triangle (the back one
 #     drawn lighter) under a pointed crown, a carriage on each.
 # Pull-out radii come from the rides' speeds at about 4 g; nothing is stretched to
@@ -71,9 +71,7 @@ SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',22,-135),                                   # the crest, over to straight down
     ('L',63),('A',115,90),                           # 200 ft at 90 degrees; out at 74 mph
     ('A',130,28),('L',20),('A',110,-56),('L',20),    # the speed hill
-    ('A',120,70),('L',(116-75*(1-math.cos(math.radians(42)))-37.0)/math.sin(math.radians(42))),
-    ('A',75,-84),                                    # the outward-banked hill, 116 ft
-    ('L',10)])                                       # and down the far side as it turns away
+    ('A',120,28),('L',16)])                          # and level, away into the trees
 # ---- Millennium Force ----
 MF_X=SV_X+400
 cr=lambda r,a0,a1: r*(math.cos(math.radians(a0))-math.cos(math.radians(a1)))   # height lost on an arc
@@ -178,7 +176,7 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
 
     # ---------- Top Thrill Dragster ----------
     use('struct')
-    c=TD_X; SH=385                                        # the sides lean in up to the shoulders at SH, then the top hat
+    c=TD_X; SH=380                                        # the sides lean in up to the shoulders at SH, then the top hat
     hw=lambda hh: 40                                      # half the arch's width: the sides are straight up, 80 ft apart (Carter, 2026-12-01)
     for sg in (-1,1):
         S(ln(c+sg*(hw(0)-7),0,c+sg*(hw(SH)-7),SH+6),1.25)  # the tower's two columns, inside the track
@@ -203,12 +201,11 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # going up, on the left: face on, then a quarter turn between 230 and 330 ft
     S(rails(-1,4,230,0,0)+' '+rails(-1,230,330,0,90),1.05)
     S(ln(c-hw(330),330,c-hw(SH),SH),1.5)
-    arch=[(c-40*math.cos(math.radians(a)),SH+35*math.sin(math.radians(a))) for a in range(0,181,3)]
+    arch=[(c-40*math.cos(math.radians(a)),SH+40*math.sin(math.radians(a))) for a in range(0,181,3)]
     S(poly(arch),1.5)
     # coming down, on the right: three quarter turns from 330 ft, then face on
     S(ln(c+hw(SH),SH,c+hw(330),330),1.5)
     S(rails(1,330,128,90,360)+' '+rails(1,128,4,0,0),1.05)
-    train(list(reversed(arch)),plen(arch)/S_/2-22.1,5)    # the train on top, going over
     if light:
         L(ln(c-hw(4),4,c-hw(SH),SH),X(SH-4),part='coaster'); L(poly(arch),plen(arch),part='coaster'); L(ln(c+hw(SH),SH,c+hw(4),4),X(SH-4),part='coaster')
         beacons.append((X(c),Y(432)-2))

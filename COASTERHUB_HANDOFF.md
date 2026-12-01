@@ -6588,3 +6588,4 @@ steel vengeance closer, widen TTD and put the train on top."
   track, what `trainRun` drives the train along) and `data-k="train"` (its parked
   train). The December lights and the star use the two lines the generator
   prints (`lift`, `spire`); paste them in again if the layout moves.
+- Later the same day (Carter): Steel Vengeance's second (116 ft) hill is removed; Dragster's top is a perfect half circle with no train on it.
