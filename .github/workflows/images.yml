@@ -71,9 +71,11 @@ jobs:
         run: |
           # Each park's Wikidata item: the one most of its linked coasters are
           # "part of" (P361) or located at (P276). Read from D1, output to a
-          # file, not the log.
+          # file, not the log. Plus park-qids-extra.json: parks matched to
+          # their own Wikidata item by name within 5 km (2026-12-01), for the
+          # parks none of whose coasters is linked to Wikidata.
           npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT park, value AS q, value_label AS lbl FROM (SELECT c.park, w.value, w.value_label, ROW_NUMBER() OVER (PARTITION BY c.park ORDER BY COUNT(DISTINCT c.id) DESC) rk FROM coasters c JOIN open_links l ON l.coaster_id = c.id AND l.source = 'wikidata' JOIN wd_claims w ON w.qid = l.ref AND w.pid IN ('P361','P276') GROUP BY c.park, w.value) WHERE rk = 1" > "$RUNNER_TEMP/parkq.json" 2> "$RUNNER_TEMP/parkq.err"
-          python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); json.dump(d[0]["results"], open("tools/open-data/park-qids.json","w"), indent=0, ensure_ascii=False); print(len(d[0]["results"]), "parks")' "$RUNNER_TEMP/parkq.json"
+          python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); r=d[0]["results"]; have={x["park"] for x in r}; r+=[x for x in json.load(open("tools/open-data/park-qids-extra.json")) if x["park"] not in have]; json.dump(r, open("tools/open-data/park-qids.json","w"), indent=0, ensure_ascii=False); print(len(r), "parks")' "$RUNNER_TEMP/parkq.json"
           python3 -I tools/open-data/park-photos-pull.py
           python3 -I tools/open-data/build-park-gallery-sql.py > migrations/240-open-data-park-gallery.sql
 
