@@ -4073,9 +4073,14 @@
       } else if (st.glob === "loading") {
         body = '<p class="rnone">Loading&hellip;</p>';
       } else {
-        var seen = {}, rows = [], one = 0;
+        var seen = {}, rows = [], one = 0, csById = {};
+        cs.forEach(function (c) { csById[c.id] = c; });
         cs.forEach(function (c) {
           var k = rideKey(c); if (seen[k]) return; seen[k] = 1;
+          // A relocated ride is shown as its home, the row running now (Quimera
+          // at Aztlán is All American Triple Loop at Indiana Beach: Carter,
+          // 2026-12-01), when the home is in this list.
+          if (csById[k]) c = csById[k];
           var g = st.glob[k]; if (!g) return;
           // No Global place (fewer lists than the bar, st.glob.min, which rises
           // with the site: 3 from 41 lists): left out. Testing n < 2 let rides
