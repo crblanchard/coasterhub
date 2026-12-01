@@ -272,6 +272,7 @@ createServer(async (req, res) => {
   if (rd) { res.writeHead(301, { location: (rd[1] || "") + "/credits" + url.search }); res.end(); return; }
   if (p === "/stats") { res.writeHead(301, { location: "/" }); res.end(); return; }
   if (p === "/home" || p === "/riders") { res.writeHead(301, { location: "/" }); res.end(); return; }
+  if (p === "/changes") { res.writeHead(301, { location: "/updates" }); res.end(); return; }
   if (p === "/database") { res.writeHead(301, { location: "/qc" }); res.end(); return; }
   if (p === "/rankings/all") { res.writeHead(301, { location: "/rankings" }); res.end(); return; }
   if (["/cutover", "/open-compare", "/open-cleanup", "/open-review", "/open-cutover"].includes(p)) { res.writeHead(301, { location: "/sources/review" }); res.end(); return; }

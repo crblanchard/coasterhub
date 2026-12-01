@@ -16,12 +16,12 @@ propose it and wait. Fixes and small improvements still go straight to `main`.
 And keep replies short: say what changed once,
 and leave out the local test-harness narration (still run the checks; just don't report them).
 
-## Write a site update for /changes, every session
+## Write a site update for /updates, every session
 
 Carter, 2026-09-27: *"after every session write a short summary of changes made to the
 site. say if i'm in here making changes within 2 hrs they're grouped together otherwise
 they're separate entries"*. **`site-updates.json`** feeds the "Site update" rows on
-/changes (and its Site filter). With each push that changes what riders see:
+/updates (and its Site filter). With each push that changes what riders see:
 - If the newest entry's `at` is within 2 hours of now, fold your change into its `text`
   and move its `at` to now. Otherwise put a new `{at, text}` on top.
 - `text` is **at most two sentences, major highlights only** (Carter, 2026-09-27: "Always
@@ -30,7 +30,7 @@ they're separate entries"*. **`site-updates.json`** feeds the "Site update" rows
   append a third. `at` is UTC ISO
   (`date -u +%Y-%m-%dT%H:%M:%SZ`). Skip handoff/CLAUDE.md-only commits.
 - **No new parks or coasters in it** (Carter, 2026-10-17: "remove new parks from the
-  /changes site updates"). Data additions already show on /changes as their own
+  /updates site updates"). Data additions already show on /updates as their own
   activity rows; a site update is for what changed about the site itself.
 
 ## The impeccable design skill
@@ -79,7 +79,7 @@ any UPDATE/DELETE, verify after, and start the Sync static JSON action. SQL
 skips the Worker, so add the `activity` rows it would have written
 (coaster_added {id, park}, coaster_renamed {id, from, park}, coaster_merged
 {from, to, fromName, park}, park_renamed …) or the change never reaches
-/changes — Carter wants every data change there.
+/updates — Carter wants every data change there.
 
 The GitHub connector can also start Actions, which matters for the next section.
 
@@ -223,7 +223,7 @@ No `site-updates.json` entry for data (see above).
   review's add path does this itself for a source name of Q123 / "unknown…" /
   "unnamed…" (worker `openName`, Carter 2026-11-30).
 - Filling in stats or a maker on an EXISTING coaster gets no activity row (Carter,
-  2026-11-05: those "don't need /changes additions").
+  2026-11-05: those "don't need /updates additions").
 
 **Coordinates:** look them up yourself (Wikipedia/Wikidata via WebSearch; never
 RCDB). If you can only estimate, place the pin anyway and add the park to the

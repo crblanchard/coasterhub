@@ -610,7 +610,7 @@ document.addEventListener('click', e => {
 });
 async function bulkAdd(only) {
   const list = only || LIST.filter(ticked);
-  if (!list.length || !confirm('Add ' + list.length + ' coasters to the site? Each shows on /changes. This runs in batches and takes a little while.')) return;
+  if (!list.length || !confirm('Add ' + list.length + ' coasters to the site? Each shows on /updates. This runs in batches and takes a little while.')) return;
   const b = $('bulk'); b.disabled = true;
   // bulk: one that can't go in (already there, closed with no date) is skipped
   // and counted rather than stopping the run.
@@ -658,7 +658,7 @@ document.addEventListener('change', e => {
 async function bulkParks() {
   const list = LIST.filter(parkTicked).map(parkBody).filter(b => b.coasters.length);
   const n = list.reduce((a, b) => a + b.coasters.length, 0);
-  if (!list.length || !confirm('Add ' + list.length + ' parks with ' + n + ' coasters to the site? Each coaster shows on /changes. This runs in batches and takes a while; keep the page open.')) return;
+  if (!list.length || !confirm('Add ' + list.length + ' parks with ' + n + ' coasters to the site? Each coaster shows on /updates. This runs in batches and takes a while; keep the page open.')) return;
   const b = $('bulk'); b.disabled = true;
   let done = 0; const failed = [];
   for (let i = 0; i < list.length; i += 3) {

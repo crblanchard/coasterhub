@@ -4,6 +4,8 @@
 /home                 /           301
 # The add-to-home-screen guide, retired 2026-10-30 for the real apps.
 /install              /           301
+# The activity page was /changes until 2026-12-01 (Carter: "call it updates").
+/changes              /updates    301
 
 # Pretty per-user URLs -> serve the page (JS reads the name from the path).
 # 200 = rewrite (browser keeps the pretty URL). Destinations use the CLEAN paths
