@@ -26,6 +26,8 @@
   .adtile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .adtile b{display:block;font-size:1.55rem;line-height:1.1;font-variant-numeric:tabular-nums}
   .adtile span{color:var(--muted);font-size:.8rem}
+  .adtile.use i{display:block;font-style:normal;font-weight:600;font-size:.88rem;margin-top:4px}
+  .adtile.use span{display:block}
   .adhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
   .adhead h2{font-size:1.15rem;margin:0}
   .adwho{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -71,6 +73,10 @@
   <div id="gate" class="gate" data-loading>Loading&hellip;</div>
   <div id="dash" hidden>
     <div class="adtiles" id="tiles"></div>
+    <!-- How riders use the site (Carter, 2026-12-01): out of the accounts, so
+         a rider page nobody has claimed does not count as someone idle. -->
+    <div class="adhead"><h2>How riders use it</h2></div>
+    <div class="adtiles" id="use"></div>
     <div class="adhead">
       <h2>Riders</h2>
       <div class="seg" id="sort">
@@ -119,6 +125,25 @@ function draw(){
     [t.accounts, 'accounts'], [t.riders, 'riders'], [t.rides, 'rides logged'],
     [t.coasters, 'coasters'], [t.parks, 'parks']
   ].map(function(x){ return '<div class="adtile"><b>' + nf(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('');
+  var acc = DATA.riders.filter(function(r){ return r.account; }), N = acc.length;
+  var cnt = function(f){ return acc.filter(f).length; };
+  var sum = function(list, k){ return list.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
+  var withCredits = acc.filter(function(r){ return r.credits > 0; });
+  var of = function(n){ return '<b>' + nf(n) + '</b><span>of ' + nf(N) + ' accounts' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : '') + '</span>'; };
+  $('use').innerHTML = [
+    [of(cnt(function(r){ return r.following > 0; })), 'follow someone'],
+    [of(cnt(function(r){ return r.followers > 0; })), 'have a follower'],
+    [of(cnt(function(r){ return r.rides > r.credits; })), 'log re-rides, not just credits'],
+    [of(cnt(function(r){ return r.dated > 0; })), 'log dated park days'],
+    [of(cnt(function(r){ return !r.credits; })), 'have nothing logged'],
+    [of(cnt(function(r){ return !r.ranked; })), 'have nothing ranked'],
+    [of(cnt(function(r){ return r.ranked >= 10; })), 'ranked 10 or more'],
+    ['<b>' + nf(sum(DATA.riders, 'credits')) + '</b><span>all riders</span>', 'credits logged'],
+    ['<b>' + nf(t.rides) + '</b><span>all riders</span>', 'rides logged'],
+    ['<b>' + nf(sum(DATA.riders, 'ranked')) + '</b><span>all riders</span>', 'coasters ranked'],
+    ['<b>' + nf(t.follows) + '</b><span>between riders</span>', 'follows'],
+    ['<b>' + nf(withCredits.length ? Math.round(sum(withCredits, 'credits') / withCredits.length) : 0) + '</b><span>accounts with any</span>', 'average credits']
+  ].map(function(x){ return '<div class="adtile use">' + x[0] + '<i>' + x[1] + '</i></div>'; }).join('');
   var list = DATA.riders.slice();
   list.sort(function(a, b){
     if (SORT === 'credits') return b.credits - a.credits;
@@ -127,7 +152,7 @@ function draw(){
   });
   $('who').innerHTML = list.map(function(r){
     var d = when(r.seen), fresh = d && Date.now() - d.getTime() < 864e5;
-    var bits = [nf(r.credits) + ' credits', nf(r.ranked) + ' ranked'];
+    var bits = [nf(r.credits) + ' credits', nf(r.ranked) + ' ranked', 'follows ' + nf(r.following), nf(r.followers) + ' followers'];
     if (r.lastride) bits.push('last ride ' + day(r.lastride));
     if (r.joined) bits.push('joined ' + day(r.joined));
     if (r.admin) bits.push('admin');

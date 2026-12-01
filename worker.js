@@ -4592,6 +4592,7 @@ export default {
           "(SELECT COUNT(DISTINCT coaster_id) FROM rides r WHERE r.user_slug = u.slug) AS credits, " +
           "(SELECT COUNT(*) FROM rides r WHERE r.user_slug = u.slug) AS rides, " +
           "(SELECT MAX(d) FROM rides r WHERE r.user_slug = u.slug) AS lastride, " +
+          "(SELECT COUNT(*) FROM rides r WHERE r.user_slug = u.slug AND r.d IS NOT NULL) AS dated, " +
           "(SELECT COUNT(*) FROM rankings k WHERE k.user_slug = u.slug) AS ranked " +
           "FROM users u LEFT JOIN accounts a ON a.slug = u.slug " +
           "ORDER BY a.seen IS NULL, a.seen DESC, u.name COLLATE NOCASE").all();
@@ -4605,10 +4606,23 @@ export default {
           one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-7 day')"),
           one("SELECT COUNT(*) AS n FROM accounts WHERE seen > datetime('now','-30 day')"),
         ]);
+        // Who follows whom, per rider, for the engagement tiles (Carter,
+        // 2026-12-01: "how many people follow anyone"). Its own query, so a
+        // database without the follows table still gets the rest.
+        const following = {}, followers = {};
+        let follows = 0;
+        try {
+          for (const f of (await env.DB.prepare("SELECT follower, followee FROM follows").all()).results || []) {
+            following[f.follower] = (following[f.follower] || 0) + 1;
+            followers[f.followee] = (followers[f.followee] || 0) + 1;
+            follows++;
+          }
+        } catch (e) { /* before 010-follows */ }
         return json({ ok: true, now: new Date().toISOString(),
-          totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides,
+          totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides, follows,
                     active: { day: d1, week: d7, month: d30 } },
-          riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin })) });
+          riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin,
+            following: following[r.slug] || 0, followers: followers[r.slug] || 0 })) });
       }
 
       // Invite an existing rider to claim their count. Admin only, and it hands
