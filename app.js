@@ -4152,15 +4152,32 @@
   // Who put a ride where, one line per place: "#1  Firepheonix, Keltan,
   // Tyler" (Carter, 2026-10-04: fourteen chips were a wall now that so many
   // riders rank). Each name goes to that rider's list; you are in bold.
+  if (typeof document !== "undefined") document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".wpl .wmore");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var all = b.nextElementSibling; if (all) { all.hidden = false; b.hidden = true; }
+  }, true);
   function whoByPlace(who, meSlug) {
     var E = searchEsc, by = {};
     (who || []).forEach(function (w) { (by[w.pos] = by[w.pos] || []).push(w); });
     return '<div class="wplaces">' + Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
-      return '<div class="wpl"><b>#' + p + '</b><span>' + by[p].sort(function (a, b) {
-        return (b.slug === meSlug) - (a.slug === meSlug) || String(a.name).localeCompare(String(b.name)); }).map(function (w) {
+      var list = by[p].sort(function (a, b) {
+        return (b.slug === meSlug) - (a.slug === meSlug) || String(a.name).localeCompare(String(b.name)); });
+      var link = function (w) {
         return '<a href="' + E(userPageHref(w.slug, "rankings")) + '"' + (w.slug === meSlug ? ' class="me"' : '') + '>'
           + (w.slug === meSlug ? 'You' : E(w.name || w.slug)) + '</a>';
-      }).join(', ') + '</span></div>';
+      };
+      var names = list.map(link).join(', ');
+      // More than three at one place: a count instead of a wall of names,
+      // "6 riders", or "You, 4 other riders" when you are among them; tap the
+      // count for the names (Carter, 2026-12-01).
+      if (list.length > 3) {
+        var mine = list[0].slug === meSlug, n = list.length - (mine ? 1 : 0);
+        names = (mine ? link(list[0]) + ', ' : '') + '<button type="button" class="wmore">' + n + (mine ? ' other' : '') + ' riders</button>'
+          + '<span class="wall" hidden>' + list.slice(mine ? 1 : 0).map(link).join(', ') + '</span>';
+      }
+      return '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>';
     }).join('') + '</div>';
   }
 

@@ -1388,3 +1388,7 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
    failure still shows, a moment later. */
 #err{animation:cherrin 0s linear 1.2s both}
 @keyframes cherrin{from{visibility:hidden}to{visibility:visible}}
+
+/* A place in "Ranked by" held by more than three riders: a count you tap for the names (app.js whoByPlace). */
+.wpl .wmore{padding:0;border-style:none;background-color:transparent;font-family:inherit;font-size:inherit;font-weight:600;color:var(--fg);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.wpl .wmore[hidden],.wpl .wall[hidden]{display:none}
