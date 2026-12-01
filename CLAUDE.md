@@ -248,6 +248,12 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
 
 ## Traps that have each cost a deploy
 
+- **Show a height, length or speed through the units helpers** (2026-12-01):
+  `CoasterHub.fmtLen(ft)` / `fmtSpd(mph)` for "94 m", or `lenVal`/`spdVal` plus
+  `lenUnit()`/`spdUnit()` for a number and its label. The data stays in feet
+  and mph; riders pick ft or m in the footer or Account menu (default: metres
+  outside the US). A bare `Math.round(c.h)+' ft'` shows feet to a metric rider.
+
 - **The iPhone status-bar strip follows a light/dark flip only on the next page
   load** (2026-10-01, Carter's phone, both Safari and the home-screen app). The
   theme-color code in applyTheme (since 2026-08-03) is unchanged from when it

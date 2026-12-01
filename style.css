@@ -1399,3 +1399,12 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .facts .fwas a:hover{color:var(--accent2)}
 .facts .fwas .nw{white-space:nowrap}
 .facts .fwas + .fwas{margin-top:4px}
+
+/* The ft . m switch (app.js unitsSwitch): two small buttons, the chosen one solid. */
+.unitsw{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.unitsw button{background-color:transparent;border:1px solid transparent;color:var(--muted);font-family:inherit;font-size:inherit;font-weight:600;padding:2px 7px;border-radius:999px;cursor:pointer;line-height:1.3}
+.unitsw button.on{color:var(--fg);border-color:var(--line);background-color:var(--panel)}
+.unitsw button:hover:not(.on){color:var(--fg)}
+.unitsw i{font-style:normal;color:var(--muted)}
+.footunits{flex-basis:100%;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.profedit .acctunits{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:var(--muted);font-size:.9rem}

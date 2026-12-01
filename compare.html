@@ -11,7 +11,7 @@
 <base href="/">
 <title>Compare riders — Coaster Hub</title>
 <meta name="description" content="Two riders head to head: shared credits, manufacturers, records and how much their rankings agree.">
-<link rel="stylesheet" href="/style.css?v=20261201h">
+<link rel="stylesheet" href="/style.css?v=20261201i">
 <link rel="stylesheet" href="/lists.css?v=20261130b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20260924b" type="image/svg+xml">
@@ -123,10 +123,10 @@
 
 <footer class="site"><div class="container foot-inner">
   <div>&copy; <span id="y"></span> Coaster Hub &middot; coasterhub.org</div>
-  <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
+  <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261201n"></script>
+<script src="/app.js?v=20261201o"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('compare');
@@ -259,14 +259,15 @@ Promise.all([
     // Records: each rider's biggest of each, the winner in full colour.
     var best=function(R, f){ var w=null; Object.keys(R.keys).forEach(function(k){ var c=R.rep[k], v=f(c); if(v!=null && v>0 && (!w || v>w.v)) w={ c:c, v:v }; }); return w; };
     var oldest=function(c){ var y=c.opened?Number(String(c.opened).slice(0,4)):(c.yr?Number(c.yr):null); return y ? 3000-y : null; };
-    var RECS=[['Tallest',function(c){ return c.h; },' ft'],['Fastest',function(c){ return c.s; },' mph'],['Longest',function(c){ return c.l; },' ft'],
+    var RECS=[['Tallest',function(c){ return c.h; },'len'],['Fastest',function(c){ return c.s; },'spd'],['Longest',function(c){ return c.l; },'len'],
               ['Most inversions',function(c){ return c.inv; },''],['Oldest',oldest,'']];
     var rr=RECS.map(function(R){
       var x=best(A,R[1]), y=best(B,R[1]); if(!x && !y) return '';
       var cell=function(w, side, other){
         if(!w) return '<div class="c '+side+'"><b>&mdash;</b></div>';
-        // Feet to the foot; speed keeps its decimal (149.1 mph).
-        var v = R[0]==='Oldest' ? String(3000-w.v) : (R[2]===' ft' ? Math.round(w.v) : Number(w.v)).toLocaleString()+R[2];
+        // In the rider's units (CoasterHub.fmtLen / fmtSpd); feet keep the foot, mph its decimal (149.1 mph).
+        var v = R[0]==='Oldest' ? String(3000-w.v) : R[2]==='len' ? CoasterHub.fmtLen(w.v)
+          : R[2]==='spd' ? (CoasterHub.units()==='m' ? CoasterHub.fmtSpd(w.v) : Number(w.v).toLocaleString()+' mph') : Number(w.v).toLocaleString();
         return '<div class="c '+side+(other && other.v>w.v?' lose':'')+'"><b>'+esc(v)+'</b><a href="'+esc(CoasterHub.coasterHref(w.c))+'">'+esc(w.c.name)+'</a></div>';
       };
       return '<div class="r"><div class="h">'+R[0]+'</div>'+cell(x,'a',y)+cell(y,'b',x)+'</div>';

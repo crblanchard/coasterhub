@@ -368,9 +368,9 @@
       top_locations: topN(loc, 12, "loc", "credits"),
       records: {
         // The park too (Carter, 2026-11-25): "Jack Rabbit" alone is nine rides.
-        tallest: tallest && { name: tallest.name, park: tallest.park, val: tallest.h, unit: "ft" },
-        fastest: fastest && { name: fastest.name, park: fastest.park, val: fastest.s, unit: "mph" },
-        longest: longest && { name: longest.name, park: longest.park, val: longest.l, unit: "ft" },
+        tallest: tallest && { name: tallest.name, park: tallest.park, val: lenVal(tallest.h), unit: lenUnit() },
+        fastest: fastest && { name: fastest.name, park: fastest.park, val: metric() ? spdVal(fastest.s) : fastest.s, unit: spdUnit() },
+        longest: longest && { name: longest.name, park: longest.park, val: lenVal(longest.l), unit: lenUnit() },
         oldest: oldest && { name: oldest.name, park: oldest.park, val: curYear - oldest.yr, unit: "yrs" },
         most_ridden: mostRiddenId && { name: byId[rep[mostRiddenId]].name, park: byId[rep[mostRiddenId]].park, val: creditCount[mostRiddenId], unit: "rides" },
         most_visited_park: mostVisitedPark && { name: mostVisitedPark, val: parkVisitDays[mostVisitedPark], unit: "visits" }
@@ -2677,6 +2677,7 @@
     // 2026-09-27: "change footer to home / coasters / parks / manufacturers /
     // locations / map"). Add new, Edit and QC are at /add, /edit and /qc.
     // footerContrib();
+    footerUnits();
   }
 
   // The controls every header carries on its right: search and whoever is
@@ -3108,9 +3109,9 @@
     else if (c.building) kv(info, "Future", "Opening");
     if (c.closed) kv(info, E(when(c.closed, c.closedPrec)), "Closed");
     if (c.closing) kv(info, '<span style="color:var(--bad)">' + E(when(c.closing, c.closingPrec)) + '</span>', "Closing");
-    if (c.h != null) kv(nums, Math.round(c.h), "Height (ft)");
-    if (c.s != null) kv(nums, Math.round(c.s), "Speed (mph)");
-    if (c.l != null) kv(nums, Math.round(c.l).toLocaleString(), "Length (ft)");
+    if (c.h != null) kv(nums, lenVal(c.h), "Height (" + lenUnit() + ")");
+    if (c.s != null) kv(nums, spdVal(c.s), "Speed (" + spdUnit() + ")");
+    if (c.l != null) kv(nums, lenVal(c.l).toLocaleString(), "Length (" + lenUnit() + ")");
     if (c.inv != null) kv(nums, E(c.inv), "Inversions");
     if (c.dur != null) { var d = Math.round(c.dur), mm = Math.floor(d / 60), r = d % 60; kv(nums, mm ? (mm + ":" + (r < 10 ? "0" : "") + r) : (d + "s"), "Ride time"); }
     // No "Laps" (Carter, 2026-09-28): the numbers were inconsistent; hidden
@@ -3635,6 +3636,40 @@
   }
   // A long list shows its first n and opens to the rest in place ("Show all N"
   // / "Show fewer"). Leaves short lists alone.
+  // Feet or metres (Carter, 2026-12-01: "Should we make a toggle for ft/m?").
+  // Stored per device in ch_units; with no choice made, riders outside the US
+  // get metres and km/h. The data stays in feet and mph; only what is shown
+  // changes, through these helpers. Switching reloads the page.
+  function units() {
+    try { var u = localStorage.getItem("ch_units"); if (u === "m" || u === "ft") return u; } catch (e) {}
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
+      if (tz && !/^(America\/|Pacific\/Honolulu|US\/)/.test(tz)) return "m";
+      var loc = (navigator.languages && navigator.languages[0]) || navigator.language || "", region = (loc.split("-")[1] || "").toUpperCase();
+      return !region || region === "US" ? "ft" : "m";
+    } catch (e) { return "ft"; }
+  }
+  function setUnits(u) { try { localStorage.setItem("ch_units", u === "m" ? "m" : "ft"); } catch (e) {} location.reload(); }
+  function metric() { return units() === "m"; }
+  function lenUnit() { return metric() ? "m" : "ft"; }
+  function spdUnit() { return metric() ? "km/h" : "mph"; }
+  // Rounded numbers in the chosen units: a height or length (from feet), a speed (from mph).
+  function lenVal(ft) { return ft == null || ft === "" ? null : Math.round(metric() ? +ft * 0.3048 : +ft); }
+  function spdVal(mph) { return mph == null || mph === "" ? null : Math.round(metric() ? +mph * 1.609344 : +mph); }
+  function fmtLen(ft) { var v = lenVal(ft); return v == null ? "" : v.toLocaleString() + " " + lenUnit(); }
+  function fmtSpd(mph) { var v = spdVal(mph); return v == null ? "" : v.toLocaleString() + " " + spdUnit(); }
+  // The switch itself, as a little "ft · m" pair: the footer and the Account menu.
+  function unitsSwitch(cls) {
+    var u = units();
+    return '<span class="' + (cls || "unitsw") + '" role="group" aria-label="Units">'
+      + '<button type="button" data-units="ft"' + (u === "ft" ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>ft</button>'
+      + '<i aria-hidden="true">\u00b7</i>'
+      + '<button type="button" data-units="m"' + (u === "m" ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>m</button></span>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-units]");
+    if (b && b.getAttribute("data-units") !== units()) setUnits(b.getAttribute("data-units"));
+  });
   // Safe to call again after the list is redrawn (a park page switching whose
   // ticks it shows, Carter 2026-12-01): the old button goes, and the list
   // stays open or folded the way it was left.
@@ -4218,6 +4253,11 @@
   // The footer's contributor links: Add new for anyone signed in (adding a
   // coaster is open to riders), Edit and QC for admins only. Everyone else's
   // footer is just the ways around the site.
+  // The ft · m switch, on every page's footer (Carter, 2026-12-01).
+  function footerUnits() {
+    var fi = document.querySelector("footer.site .foot-inner");
+    if (fi && !fi.querySelector(".unitsw")) fi.insertAdjacentHTML("beforeend", '<div class="footunits">Units ' + unitsSwitch() + '</div>');
+  }
   function footerContrib() {
     var el = document.querySelector("footer.site [data-contrib]");
     if (!el) return;
@@ -4618,7 +4658,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
+              riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);

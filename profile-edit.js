@@ -159,7 +159,10 @@
       + '<div class="ownrow">'
       +   '<button class="ghost" data-el="pwbtn">Change password</button>'
       +   '<button class="ghost" data-el="signout">Sign out</button>'
-      + '</div></details>'
+      + '</div>'
+      // Feet or metres, the same switch as the footer's (Carter, 2026-12-01).
+      + (window.CoasterHub && CoasterHub.unitsSwitch ? '<p class="acctunits">Units ' + CoasterHub.unitsSwitch() + '</p>' : '')
+      + '</details>'
       + '<div class="msg" data-msg="out"></div>';
   }
 

@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-01T22:12:28Z",
-   "text": "Ranking lists, Global included, now show each ride's country flag beside bigger rank numbers, and a new Fairs page lists fairs and the operators who run them. Also: search a fair to find its operator, park search handles typos and former names."
+   "at": "2026-12-01T22:31:40Z",
+   "text": "Stats now come in feet or metres: riders outside the US get metres and km/h, and a switch in the footer or Account menu changes it. Also: a new Fairs page, search opens a park when you type its name."
   },
   {
    "at": "2026-12-01T07:32:32Z",
