@@ -19,8 +19,8 @@
 #   - Top Thrill Dragster's 420 ft top hat, seen along the launch track. The track
 #     twists 90 degrees going up and 270 coming down, so the top hat stands ACROSS
 #     the launch: from here it is a tall arch, and the pull-up and pull-out are
-#     end on. The tower tapers, about 100 ft across at the ground and 60 at the
-#     shoulders, with six platforms, cross-bracing between them and a train on top;
+#     end on. The sides are straight up, 80 ft
+#     apart, with six platforms, cross-bracing between them and a train on top;
 #   - a 300 ft S&S tower complex: three lattice masts on a triangle (the back one
 #     drawn lighter) under a pointed crown, a carriage on each.
 # Pull-out radii come from the rides' speeds at about 4 g; nothing is stretched to
@@ -65,7 +65,7 @@ def poly(pts): return 'M'+' L'.join('%.1f %.1f'%(X(x),Y(h)) for x,h in pts)
 def plen(pts): return sum(math.dist((X(a),Y(b)),(X(c),Y(d))) for (a,b),(c,d) in zip(pts,pts[1:]))
 
 # ---- Steel Vengeance ----
-SV_X=170
+SV_X=294
 _c=183+22*math.cos(math.radians(45))                 # where the lift meets the crest
 SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',22,-135),                                   # the crest, over to straight down
@@ -73,9 +73,9 @@ SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',130,28),('L',20),('A',110,-56),('L',20),    # the speed hill
     ('A',120,70),('L',(116-75*(1-math.cos(math.radians(42)))-37.0)/math.sin(math.radians(42))),
     ('A',75,-84),                                    # the outward-banked hill, 116 ft
-    ('L',30)])                                       # and down the far side as it turns away
+    ('L',10)])                                       # and down the far side as it turns away
 # ---- Millennium Force ----
-MF_X=SV_X+430
+MF_X=SV_X+400
 cr=lambda r,a0,a1: r*(math.cos(math.radians(a0))-math.cos(math.radians(a1)))   # height lost on an arc
 _c=310-cr(95,0,45)                                   # where the lift meets the crest
 _d=310-cr(75,0,40)-cr(110,40,65)-cr(250,65,80)       # where the drop reaches 80 degrees
@@ -83,12 +83,12 @@ MF=run(MF_X,12,45,[('L',(_c-12)/math.sin(math.radians(45))),
     ('A',95,-45),('A',75,-40),('A',110,-25),('A',250,-15),   # the broad crest, steepening to 80 degrees
     ('L',(_d-(10+cr(165,0,80)))/math.sin(math.radians(80))),
     ('A',165,80),                                    # out at 93 mph, 10 ft off the ground
-    ('L',20),('A',90,-8),('L',14)])                  # and away into the trees
+    ('L',8),('A',90,-8),('L',8)])                  # and away into the trees
 MF_LIFT=(MF[0],(MF_X+(_c-12),_c))                    # the straight of the lift, for the lights
 MF_AP=MF_X+(_c-12)+95*math.sin(math.radians(45))     # under the top of the crest
 # ---- Top Thrill Dragster and the tower ----
-TD_X=SV_X+1146
-ST_X=SV_X+1272
+TD_X=SV_X+1052
+ST_X=SV_X+1148
 
 
 def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
@@ -179,7 +179,7 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # ---------- Top Thrill Dragster ----------
     use('struct')
     c=TD_X; SH=385                                        # the sides lean in up to the shoulders at SH, then the top hat
-    hw=lambda hh: 50-20*min(hh,SH)/SH                     # half the arch's width at a height: 50 ft at the ground, 30 at the shoulders
+    hw=lambda hh: 40                                      # half the arch's width: the sides are straight up, 80 ft apart (Carter, 2026-12-01)
     for sg in (-1,1):
         S(ln(c+sg*(hw(0)-7),0,c+sg*(hw(SH)-7),SH+6),1.25)  # the tower's two columns, inside the track
         S(ln(c+sg*hw(150),150,c+sg*(hw(0)+26),0),.9,.9)   # a leg under the pull-up / pull-out
@@ -203,7 +203,7 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # going up, on the left: face on, then a quarter turn between 230 and 330 ft
     S(rails(-1,4,230,0,0)+' '+rails(-1,230,330,0,90),1.05)
     S(ln(c-hw(330),330,c-hw(SH),SH),1.5)
-    arch=[(c-30*math.cos(math.radians(a)),SH+35*math.sin(math.radians(a))) for a in range(0,181,3)]
+    arch=[(c-40*math.cos(math.radians(a)),SH+35*math.sin(math.radians(a))) for a in range(0,181,3)]
     S(poly(arch),1.5)
     # coming down, on the right: three quarter turns from 330 ft, then face on
     S(ln(c+hw(SH),SH,c+hw(330),330),1.5)
@@ -266,7 +266,7 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # ---------- treeline: low along the floor, a little higher between the rides ----------
     def env(x):
         return (4+3.5*math.exp(-((x-X(SV_X+30))/16)**2)+3*math.exp(-((x-X(SV_X+600))/22)**2)
-                +6*math.exp(-((x-X(MF_AP+296))/11)**2)+4*math.exp(-((x-X(ST_X-60))/16)**2))
+                +5*math.exp(-((x-X(MF_AP+282))/9)**2)+4*math.exp(-((x-X(ST_X-60))/16)**2))
     tr=[]; x=-4; k=0
     while x<W+8:
         r=2.2+((k*37)%7)*.4; k+=1

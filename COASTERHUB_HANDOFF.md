@@ -6575,9 +6575,10 @@ steel vengeance closer, widen TTD and put the train on top."
   LATTICE TOWERS (four under the lift, one past the crest, a pylon and strut on the
   drop, a truss tying them a third of the way up), measured off a side-on photo.
   No overbanked turn (Carter); the track pulls out into the trees.
-- Top Thrill Dragster: seen along the launch, so the top hat is an arch. It tapers
-  (about 100 ft across at the ground, 60 at the shoulders), six platforms, a train
-  on top. The rails cross where the track twists (90 up, 270 down).
+- Top Thrill Dragster: seen along the launch, so the top hat is an arch. Its sides
+  are straight up, 80 ft apart (Carter, same day: "TTD track should be completely
+  vertical"; a tapered draft was rejected), six platforms, a train on top. The
+  rides were also pulled closer together ("they can be closer together"). The rails cross where the track twists (90 up, 270 down).
 - S&S tower: three lattice masts on a triangle, pointed crown, 300 ft.
 - Reference photos: this sandbox blocks most image hosts, but Coasterpedia's
   `https://coasterpedia.net/w/thumb.php?f=<File name>&width=900` is reachable
