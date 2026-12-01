@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-11-25",
+"retrieved": "2026-12-01",
 "images": [
 {
 "source": "enwiki",
@@ -70720,6 +70720,38 @@
 "nonfree": 0,
 "page": "https://coasterpedia.net/wiki/File:Imst_alpine_coaster.jpg",
 "taken": "2020-08-03"
+},
+{
+"source": "coasterpedia",
+"ref": "Cornwall Coaster",
+"kind": "image",
+"file": "Cornwall Coaster (Hansa-Park) 2026 04.png",
+"url": "https://images.coasterpedia.net/e/e5/Cornwall_Coaster_%28Hansa-Park%29_2026_04.png",
+"thumb": "https://images.coasterpedia.net/thumb/e/e5/Cornwall_Coaster_%28Hansa-Park%29_2026_04.png/1200px-Cornwall_Coaster_%28Hansa-Park%29_2026_04.png.webp",
+"width": 1200,
+"height": 675,
+"author": "Xomos",
+"license": "cc-by-3.0",
+"license_url": null,
+"nonfree": 0,
+"page": "https://coasterpedia.net/wiki/File:Cornwall_Coaster_(Hansa-Park)_2026_04.png",
+"taken": "2026-05-26"
+},
+{
+"source": "wikidata",
+"ref": "Q85847212",
+"kind": "image",
+"file": "Silver Bullet (Frontier City) 3.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Silver_Bullet_%28Frontier_City%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Silver_Bullet_%28Frontier_City%29_3.jpg/1280px-Silver_Bullet_%28Frontier_City%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 800,
+"author": "Jeremy Thompson",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Silver_Bullet_(Frontier_City)_3.jpg",
+"taken": "2021-12-19"
 }
 ]
 }

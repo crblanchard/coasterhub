@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-11-25",
+"retrieved": "2026-12-01",
 "done": [
 "Q100324831",
 "Q101193542",
@@ -779,6 +779,7 @@
 "Q8564121",
 "Q85750456",
 "Q85754903",
+"Q85847212",
 "Q85847862",
 "Q858766",
 "Q859001",
@@ -166890,6 +166891,81 @@
 "page": "https://commons.wikimedia.org/wiki/File:Kentucky_Rumbler_2.jpg",
 "score": 8,
 "taken": "2023-06-05"
+},
+{
+"ref": "Q85847212",
+"file": "Frontier City.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Frontier_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Frontier_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"width": 1200,
+"height": 900,
+"author": "Kevin",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Frontier_City.jpg",
+"score": 6,
+"taken": "2007-03-22"
+},
+{
+"ref": "Q85847212",
+"file": "Silver Bullet (Frontier City) 1.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Silver_Bullet_%28Frontier_City%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Silver_Bullet_%28Frontier_City%29_1.jpg/1280px-Silver_Bullet_%28Frontier_City%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 900,
+"author": "Martin Lewison from Forest Hills, NY, U.S.A.",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Silver_Bullet_(Frontier_City)_1.jpg",
+"score": 8,
+"taken": "2013-08-14"
+},
+{
+"ref": "Q85847212",
+"file": "Silver Bullet (Frontier City) 2.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Silver_Bullet_%28Frontier_City%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Silver_Bullet_%28Frontier_City%29_2.jpg/1280px-Silver_Bullet_%28Frontier_City%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 633,
+"author": "peggydavis66",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Silver_Bullet_(Frontier_City)_2.jpg",
+"score": 8,
+"taken": "2008-03-14"
+},
+{
+"ref": "Q85847212",
+"file": "Silver Bullet (Frontier City) 3.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Silver_Bullet_%28Frontier_City%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Silver_Bullet_%28Frontier_City%29_3.jpg/1280px-Silver_Bullet_%28Frontier_City%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 800,
+"author": "Jeremy Thompson",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Silver_Bullet_(Frontier_City)_3.jpg",
+"score": 8,
+"taken": "2021-12-19"
+},
+{
+"ref": "Q85847212",
+"file": "Silver Bullet (Frontier City) 3 (cropped).jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Silver_Bullet_%28Frontier_City%29_3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Silver_Bullet_%28Frontier_City%29_3_%28cropped%29.jpg/1280px-Silver_Bullet_%28Frontier_City%29_3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 1201,
+"author": "Jeremy Thompson",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Silver_Bullet_(Frontier_City)_3_(cropped).jpg",
+"score": 5,
+"taken": "2021-12-19"
 }
 ]
 }

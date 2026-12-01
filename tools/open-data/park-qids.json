@@ -30,6 +30,11 @@
 "lbl": "Alabama Adventure & Splash Adventure"
 },
 {
+"park": "Alpyland Mottarone",
+"q": "Q926621",
+"lbl": "Mottarone"
+},
+{
 "park": "Alton Towers",
 "q": "Q443909",
 "lbl": "Alton Towers"
@@ -80,6 +85,11 @@
 "lbl": "Bellewaerde"
 },
 {
+"park": "Boardwalk Fun Park",
+"q": "Q4931452",
+"lbl": "Boardwalk Fun Park"
+},
+{
 "park": "Bobbejaanland",
 "q": "Q888402",
 "lbl": "Bobbejaanland"
@@ -121,8 +131,8 @@
 },
 {
 "park": "Camden Park",
-"q": "Q5025799",
-"lbl": "Camden Park"
+"q": "Q953752",
+"lbl": "Kings Island"
 },
 {
 "park": "Camelot Theme Park",
@@ -145,9 +155,9 @@
 "lbl": "Carowinds"
 },
 {
-"park": "Cavallino Matto",
-"q": "Q940673",
-"lbl": "Canada's Wonderland"
+"park": "Casino Pier",
+"q": "Q5048868",
+"lbl": "Casino Pier"
 },
 {
 "park": "Cedar Point",
@@ -175,14 +185,29 @@
 "lbl": "China Dinosaurs Park"
 },
 {
+"park": "Clementon Park",
+"q": "Q5131502",
+"lbl": "Clementon Amusement Park"
+},
+{
 "park": "Cliff's Amusement Park",
 "q": "Q5132509",
 "lbl": "Cliff's Amusement Park"
 },
 {
+"park": "Codona's Amusement Park",
+"q": "Q36405",
+"lbl": "Aberdeen"
+},
+{
 "park": "Columbus Zoo and Aquarium",
 "q": "Q5150169",
 "lbl": "Columbus Zoo and Aquarium"
+},
+{
+"park": "Conneaut Lake Park",
+"q": "Q5161353",
+"lbl": "Conneaut Lake Park"
 },
 {
 "park": "Dai Nam Wonderland",
@@ -380,6 +405,11 @@
 "lbl": "Fun Sport America-Kissimmee"
 },
 {
+"park": "Fun Spot Amusement Park & Zoo",
+"q": "Q5508689",
+"lbl": "Fun Spot Amusement Park & Zoo"
+},
+{
 "park": "Fun Spot Park",
 "q": "Q5508689",
 "lbl": "Fun Spot Amusement Park & Zoo"
@@ -470,7 +500,7 @@
 "lbl": "Hersheypark"
 },
 {
-"park": "Holiday World",
+"park": "Holiday World & Splashin' Safari",
 "q": "Q1624689",
 "lbl": "Holiday World & Splashin' Safari"
 },
@@ -563,6 +593,11 @@
 "park": "Kongeparken",
 "q": "Q4588838",
 "lbl": "Kongeparken"
+},
+{
+"park": "Kuwait Entertainment City",
+"q": "Q6855278",
+"lbl": "Kuwait Entertainment City"
 },
 {
 "park": "La Ronde",
@@ -661,13 +696,18 @@
 },
 {
 "park": "Luna Park",
-"q": "Q628201",
-"lbl": "Coney Island"
+"q": "Q823531",
+"lbl": "St Kilda"
 },
 {
 "park": "Luna Park (Melbourne)",
 "q": "Q823531",
 "lbl": "St Kilda"
+},
+{
+"park": "MGM Grand Adventures Theme Park",
+"q": "Q2019207",
+"lbl": "MGM Grand Adventures Theme Park"
 },
 {
 "park": "Magic Kingdom",
@@ -703,6 +743,11 @@
 "park": "Michigan's Adventure",
 "q": "Q3311504",
 "lbl": "Michigan's Adventure"
+},
+{
+"park": "Mid America Adventure",
+"q": "Q261618",
+"lbl": "Mid America Adventure"
 },
 {
 "park": "Mirabilandia",
@@ -816,13 +861,18 @@
 },
 {
 "park": "Phantasialand",
-"q": "Q2151241",
-"lbl": "Wuze Town"
+"q": "Q819530",
+"lbl": "Phantasialand"
 },
 {
 "park": "Playland",
 "q": "Q3392121",
 "lbl": "Playland"
+},
+{
+"park": "Playland Park",
+"q": "Q22024896",
+"lbl": "Playland Park"
 },
 {
 "park": "Pleasure Beach Resort",
@@ -863,6 +913,11 @@
 "park": "Quassy Amusement Park",
 "q": "Q12066678",
 "lbl": "Quassy Amusement Park"
+},
+{
+"park": "Riverview Park",
+"q": "Q2389341",
+"lbl": "Riverview Park"
 },
 {
 "park": "Riverview Park (Chicago)",
@@ -918,6 +973,11 @@
 "park": "Seabreeze",
 "q": "Q7440208",
 "lbl": "Seabreeze Amusement Park"
+},
+{
+"park": "Serengeti-Park",
+"q": "Q874796",
+"lbl": "Serengeti Park"
 },
 {
 "park": "Sesame Place (PA)",
@@ -1015,11 +1075,6 @@
 "lbl": "Qiddiya"
 },
 {
-"park": "Six Flags St. Louis",
-"q": "Q261618",
-"lbl": "Mid America Adventure"
-},
-{
 "park": "Skara Sommarland",
 "q": "Q2800195",
 "lbl": "Skara Sommarland"
@@ -1035,9 +1090,19 @@
 "lbl": "Mondo Verde, Landgraaf"
 },
 {
+"park": "Sochi Park",
+"q": "Q17333518",
+"lbl": "Sochi Park"
+},
+{
 "park": "Speelpark Oud Valkeveen",
 "q": "Q729566",
 "lbl": "Oud Valkeveen"
+},
+{
+"park": "Steeplechase Park",
+"q": "Q19864620",
+"lbl": "Luna Park"
 },
 {
 "park": "Story Land",
@@ -1048,6 +1113,11 @@
 "park": "Stratosphere Tower",
 "q": "Q845846",
 "lbl": "The STRAT Hotel, Casino & SkyPod"
+},
+{
+"park": "Sunway Lagoon",
+"q": "Q3341433",
+"lbl": "Nigloland"
 },
 {
 "park": "Särkänniemi",
@@ -1135,6 +1205,11 @@
 "lbl": "Vidám Park"
 },
 {
+"park": "Výstaviště Praha",
+"q": "Q1389717",
+"lbl": "Výstaviště Praha"
+},
+{
 "park": "Waldameer",
 "q": "Q3565299",
 "lbl": "Waldameer Park"
@@ -1180,6 +1255,11 @@
 "lbl": "Wild Adventures"
 },
 {
+"park": "Wildlands Adventure Zoo Emmen",
+"q": "Q18088915",
+"lbl": "Wildlands"
+},
+{
 "park": "Wonderland Amusement Park",
 "q": "Q2370456",
 "lbl": "Wonderland Park"
@@ -1218,5 +1298,10 @@
 "park": "Zoosafari Fasanolandia",
 "q": "Q3576064",
 "lbl": "Zoosafari Fasanolandia"
+},
+{
+"park": "Đầm Sen Park",
+"q": "Q2056423",
+"lbl": "Dam Sen Cultural Park"
 }
 ]
