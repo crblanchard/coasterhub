@@ -539,7 +539,9 @@
     });
     return r;
   }
-  function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing); }
+  // The last list fetched, for the "Formerly ..." line in an opened row.
+  var COASTERS_SEEN = [];
+  function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) COASTERS_SEEN = l.coasters; return l; }); }
   // "Closing soon" in red, for any status spot (see markClosing).
   var CLOSING_SOON = '<span class="stat soon" style="color:var(--bad)">Closing soon</span>';
   // And yellow for one not open yet (see markClosing).
@@ -3114,13 +3116,25 @@
     // No "Laps" (Carter, 2026-09-28): the numbers were inconsistent; hidden
     // sitewide until there is a standard for what one counts.
     (extra || []).forEach(function (x) { kv(mine, x[0], x[1]); });
+    // Where else this ride has run (Carter, 2026-12-01): "Formerly Magnum Force
+    // at Flamingo Land (2000–2005) and Quimera at Aztlán Parque Urbano
+    // (2007–2019)", and "Later ..." for stops after this one.
+    var moved = sameRideRows(COASTERS_SEEN, c), was = [], then = [];
+    var yr0 = function (x) { return String(x.opened || x.yr || "").slice(0, 4); };
+    moved.forEach(function (x) {
+      var a = yr0(x), b = x.closed ? (String(x.closed) === "?" ? "?" : String(x.closed).slice(0, 4)) : "now";
+      var t = '<a href="' + E(coasterHref(x)) + '">' + E(x.name) + '</a> at <a href="' + E(parkHref(x.park)) + '">' + E(x.park) + '</a>' + (a ? ' <span class="nw">(' + E(a) + '–' + E(b) + ')</span>' : '');
+      (yr0(c) && a && a > yr0(c) ? then : was).push(t);
+    });
+    var join = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
+    var movedLine = (was.length || then.length) ? '<p class="fwas">' + (was.length ? 'Formerly ' + join(was) + '.' : '') + (then.length ? (was.length ? ' ' : '') + 'Later ' + join(then) + '.' : '') + '</p>' : '';
     if (!info.length && !nums.length && !mine.length) return '<p class="facts none">No stats on file yet.</p>' + (link ? '<div class="fgo">' + link + '</div>' : '');
     // Yours (rides, first ridden, rank) under the left column on a wide
     // screen (Carter, 2026-09-25); last of all on a phone.
     // No numbers on file: one column, not a blank right half.
     return '<div class="facts' + (nums.length ? '' : ' nonum') + '"><div class="fcol">' + info.join("") + '</div>' + (nums.length ? '<div class="fcol fnum">' + nums.join("") + '</div>' : '')
       + (mine.length ? '<div class="fme">' + mine.join("") + '</div>' : '')
-      + (link ? '<div class="fgo">' + link + '</div>' : '') + '</div>';
+      + movedLine + (link ? '<div class="fgo">' + link + '</div>' : '') + '</div>';
   }
 
   // Coaster rows that open in place (2026-09-25, Carter: every list should
