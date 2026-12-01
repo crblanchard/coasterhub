@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coaster Hub">
+<title>Fairs — Coaster Hub</title>
+<meta name="description" content="Fairs and festivals on Coaster Hub, and the fair operators who bring the rides.">
+<link rel="stylesheet" href="/style.css?v=20261201h">
+<link rel="stylesheet" href="/lists.css?v=20261130b">
+<script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
+<link rel="icon" href="/favicon.svg?v=20260924b" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=20260924b" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=20260924b" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260924b">
+<meta property="og:title" content="Coaster Hub — Fairs">
+<meta property="og:image" content="https://coasterhub.org/og-image.png?v=4">
+<style>
+  /* Every fair on the site and who runs its midway (Carter, 2026-12-01:
+     "generate /fairs which is a viewable list but still link to operator park
+     pages"). A fair has no page of its own: each row goes to its operator. */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .filters input[type=search]{flex:1 1 220px;min-width:0}
+  .filters select{flex:0 1 auto;min-width:0;max-width:100%;cursor:pointer}
+  /* Same look as /parks' filters. background-COLOR, never the shorthand. */
+  .filters input,.filters select{background-color:var(--panel);border:1px solid var(--line);color:var(--fg);
+    padding:10px 12px;border-radius:10px;font-size:.9rem}
+  @media (max-width:680px){ .filters select{flex:1 1 100%} }
+  .shown{color:var(--muted);font-size:.84rem;margin:0 0 10px}
+  .shown b{color:var(--fg)}
+  .more{color:var(--muted);font-size:.86rem;padding:12px 14px}
+  .frow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 14px;border-top:1px solid var(--line)}
+  .frow:first-child{border-top:0}
+  .frow .fn{min-width:0}
+  .frow .fn b{display:block;font-weight:650;line-height:1.3}
+  .frow .fn span{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:1px}
+  .frow .op{flex:none;text-align:right;font-size:.88rem;line-height:1.5;max-width:50%}
+  .frow .op a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .frow .op a:hover{text-decoration:underline}
+  @media (max-width:560px){ .frow{flex-direction:column;gap:3px} .frow .op{text-align:left;max-width:none} }
+</style>
+</head>
+<body>
+<header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/">
+    <img src="/mark.svg?v=20260924b" alt="" class="brand-mark" width="40" height="40">
+    <span class="brand-text">Coaster <b>Hub</b></span>
+  </a>
+  <nav class="links">
+    <a href="/" data-nav="riders">Home</a>
+    <a href="/explore" data-nav="explore">Explore</a>
+    <a href="/log" data-nav="log" class="navlog">+ Log</a>
+    <a href="/rankings" data-nav="rankings">Rankings</a>
+    <a href="/account" data-nav="profile">Me</a>
+  </nav>
+  <div class="people" id="people"></div>
+</div></header>
+
+<section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
+  <h1 class="wide">Fairs</h1>
+  <p class="wide" id="hero_sub">&nbsp;</p>
+</div></section>
+
+<section class="block" style="padding-top:20px"><div class="container">
+  <div id="err" style="display:none"><strong>Couldn&rsquo;t load the data.</strong> This page reads external data files, so it needs to be served over the web.</div>
+  <div id="loading">Loading&hellip;</div>
+  <div id="ui" style="display:none">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search fairs, places or operators&hellip;" autocomplete="off">
+      <select id="f_op"><option value="">Every operator</option></select>
+    </div>
+    <p class="shown" id="shown"></p>
+    <div class="panel" id="rows"></div>
+  </div>
+</div></section>
+
+<footer class="site"><div class="container foot-inner">
+  <div>&copy; <span id="y"></span> Coaster Hub &middot; coasterhub.org</div>
+  <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
+</div></footer>
+
+<script src="/app.js?v=20261201k"></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+CoasterHub.initNav('fairs');
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function $(id){return document.getElementById(id);}
+function fail(e){ console.error(e); $('loading').style.display='none'; $('err').style.display='block'; }
+var F=[];
+Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function(r){
+  var parks=r[1]||{}, by={};
+  // One row per fair, with every operator recorded at it (Oktoberfest has three).
+  ((r[0]&&r[0].fairs)||[]).forEach(function(a){
+    if(!a||!a.f||!a.p) return;
+    var x=by[a.f]||(by[a.f]={ fair:a.f, place:a.w||'', ops:[] });
+    if(!x.place && a.w) x.place=a.w;
+    x.ops.push({ name:a.p, years:a.y||'', known:!!parks[a.p] });
+  });
+  F=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return a.fair.localeCompare(b.fair); });
+  var ops={}; F.forEach(function(f){ f.ops.forEach(function(o){ ops[o.name]=1; }); });
+  $('f_op').innerHTML+=Object.keys(ops).sort(function(a,b){ return a.localeCompare(b); }).map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('');
+  $('hero_sub').innerHTML=F.length.toLocaleString()+' fairs and the fair operators who run them. <a href="/parks?fairs=1" style="color:var(--accent2);text-decoration:none;font-weight:600">All fair operators &rarr;</a>';
+  ['q','f_op'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+  $('loading').style.display='none'; $('ui').style.display='block';
+  var op=new URLSearchParams(location.search).get('op'); if(op && ops[op]) $('f_op').value=op;
+  draw();
+}).catch(fail);
+function draw(){
+  var q=$('q').value.trim().toLowerCase(), op=$('f_op').value;
+  var list=F.filter(function(f){
+    if(op && !f.ops.some(function(o){ return o.name===op; })) return false;
+    if(q && (f.fair+' '+f.place+' '+f.ops.map(function(o){ return o.name; }).join(' ')).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  $('shown').innerHTML='<b>'+list.length.toLocaleString()+'</b> fair'+(list.length===1?'':'s');
+  $('rows').innerHTML=list.map(function(f){
+    return '<div class="frow"><span class="fn"><b>'+esc(f.fair)+'</b>'+(f.place?'<span>'+esc(f.place)+'</span>':'')+'</span>'
+      +'<span class="op">'+f.ops.map(function(o){
+        var n=o.known ? '<a href="'+esc(CoasterHub.parkHref(o.name))+'">'+esc(o.name)+'</a>' : esc(o.name);
+        return n+(o.years?' <span style="color:var(--muted)">('+esc(o.years)+')</span>':'');
+      }).join('<br>')+'</span></div>';
+  }).join('') || '<div class="more">Nothing matches.</div>';
+}
+</script>
+</body>
+</html>

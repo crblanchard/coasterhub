@@ -646,7 +646,7 @@ async function getAliases(env) {
     env.DB.prepare("SELECT park, former_name FROM park_aliases").all(),
     // The fairs each fair operator works (299-fair-events.sql), so searching a
     // fair finds who runs it. Empty until that migration has run.
-    env.DB.prepare("SELECT operator, fair, place FROM fair_events ORDER BY operator, fair").all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT operator, fair, place, years FROM fair_events ORDER BY operator, fair").all().catch(() => ({ results: [] })),
   ]);
   return {
     // Only a rename recorded WITH its real date carries one ("renamed"); the
@@ -656,7 +656,7 @@ async function getAliases(env) {
       ? { c: r.coaster_id, n: r.former_name, d: r.added }
       : { c: r.coaster_id, n: r.former_name }),
     parkAliases: p.results.map(r => ({ p: r.park, n: r.former_name })),
-    fairs: f.results.map(r => r.place ? { p: r.operator, f: r.fair, w: r.place } : { p: r.operator, f: r.fair }),
+    fairs: f.results.map(r => Object.assign({ p: r.operator, f: r.fair }, r.place ? { w: r.place } : {}, r.years ? { y: r.years } : {})),
   };
 }
 
@@ -809,7 +809,7 @@ const RESERVED_SLUGS = new Set(["api","user","users","admin","new","all","everyo
   // "park" and "coaster" joined the list when /park/<park>/<coaster> landed:
   // a rider called Park would shadow every one of those pages.
   "park", "coaster", "ride",
-  "home","stats","rides","count","credits","rankings","coasters","parks","log","add","edit","import",
+  "home","stats","rides","count","credits","rankings","coasters","parks","fairs","log","add","edit","import",
   "changes","updates","database","qc","sitemap","index","account","accounts","login","logout",
   "signup","signin","profile","riders","me","auth","session","settings",
   // Pages at the site root that a rider slug would shadow (2026-09-27).

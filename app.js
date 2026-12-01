@@ -1921,7 +1921,7 @@
   // or "Patrick's Profile"; the rest a fixed name. null means the big title
   // itself reads fine up there — a park, a coaster, a maker, a place.
   var BAR_WHOSE = { profile: "Profile", count: "Credits", rankings: "Rankings", map: "Map" };
-  var BAR_FIXED = { explore: "Explore", log: "Log", updates: "Updates", coasters: "Coasters", parks: "Parks",
+  var BAR_FIXED = { explore: "Explore", log: "Log", updates: "Updates", coasters: "Coasters", parks: "Parks", fairs: "Fairs",
                     categories: "Categories", compare: "Compare", trip: "Trip Planner", users: "Riders",
                     sitemap: "Sitemap", account: "Your Profile", "how-rankings": "How Rankings Work",
                     terms: "Terms of Use", privacy: "Privacy Policy" };
