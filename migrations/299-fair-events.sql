@@ -1,0 +1,13 @@
+-- STATUS: run on D1 2026-12-01. Carter: "Add associated fairs to fair
+-- operators so when you search for a fair it shows the operator ... to start
+-- just assign a list of fairs to each operator" and "search 'San Mateo county
+-- fair' and get butler amusements ... don't want a San Mateo county fair page
+-- to start but want it to say on butler that they operate SM".
+--
+-- One row per operator and fair. `operator` is parks.name (travel = 1);
+-- `place` is the town or county, which search also reads ("san mateo fair");
+-- `years` is for later, when operators that changed hands need dates. Which
+-- rides went to which fair is not recorded (Carter: maybe later).
+-- worker.js getAliases sends these with /api/coasters as `fairs`; a park
+-- rename carries them to the new name. The rows themselves go in 300.
+CREATE TABLE IF NOT EXISTS fair_events (operator TEXT NOT NULL, fair TEXT NOT NULL, place TEXT, years TEXT, note TEXT, added TEXT, PRIMARY KEY (operator, fair));

@@ -167,7 +167,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261201i"></script>
+<script src="/app.js?v=20261201j"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 var $=function(id){ return document.getElementById(id); };
@@ -274,7 +274,7 @@ function findParks(q){
   var out=[], seen={};
   CoasterHub.searchFor(PIDX, q, 80).forEach(function(it){
     var p=by[it.t]; if(!p || seen[p.name]) return;
-    seen[p.name]=1; out.push(p); if(it.was) WAS[p.name]=it.was;
+    seen[p.name]=1; out.push(p); if(it.was||it.runs) WAS[p.name]=it.was ? 'Formerly '+it.was : 'Operates '+it.runs;
   });
   plain.forEach(function(p){ if(!seen[p.name]){ seen[p.name]=1; out.push(p); } });
   return out;
@@ -282,7 +282,7 @@ function findParks(q){
 function parkRow(p){
   var on=S.parks.indexOf(p)>=0;
   return '<button type="button" class="item'+(on?' on':'')+'" data-p="'+p.i+'"><span class="tick"></span>'
-    +'<span class="tx"><b>'+esc(p.name)+'</b><span>'+(WAS[p.name]?'Formerly '+esc(WAS[p.name])+' · ':'')+esc(p.region?regionLabel(p.region):'')+(p.region?' · ':'')+plural(p.open,'operating coaster')
+    +'<span class="tx"><b>'+esc(p.name)+'</b><span>'+(WAS[p.name]?esc(WAS[p.name])+' · ':'')+esc(p.region?regionLabel(p.region):'')+(p.region?' · ':'')+plural(p.open,'operating coaster')
     +(S.near&&p.lat!=null?' · '+miles(p)+' mi':'')
     +(ADD&&p.have?' · '+p.have+' in your count':'')+'</span></span></button>';
 }

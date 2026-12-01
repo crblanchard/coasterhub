@@ -4307,6 +4307,15 @@
         out.push({ k: traveling(parks[a.p] || {}) ? "fair" : "park", t: a.p, sub: r, h: parkHref(a.p), n: norm(a.n),
                    ini: initials(norm(a.n)), gone: false, was: a.n, moved: null, w: words(a.n, r) });
       });
+      // A fair finds the operators who work it, labelled with the fair (Carter,
+      // 2026-12-01: "search 'San Mateo county fair' and get butler amusements").
+      // No page for the fair itself; the operator's page lists its fairs.
+      (((res[0] && res[0].fairs) || [])).forEach(function (a) {
+        if (!a || !a.p || !a.f || !parks[a.p]) return;
+        var r = (parks[a.p] && parks[a.p].region) || "";
+        out.push({ k: "fair", t: a.p, sub: r, h: parkHref(a.p), n: norm(a.f), ini: initials(norm(a.f)), gone: false,
+                   was: null, runs: a.f, moved: null, w: words(a.f, a.w || "") });
+      });
       Object.keys(parks).forEach(function (p) {
         var r = (parks[p] && parks[p].region) || "";
         if (r) locs[r] = (locs[r] || 0) + 1;
@@ -4476,6 +4485,7 @@
           + ' data-t="' + searchEsc(h.t) + '" data-sub="' + searchEsc(h.sub || "") + '" data-k="' + searchEsc(h.k) + '">'
           + '<span class="st"><b>' + searchEsc(h.t) + '</b><span>' + searchEsc(h.sub)
           + (h.was ? ' <i class="srchtag">formerly ' + searchEsc(h.was) + '</i>' : '')
+          + (h.runs ? ' <i class="srchtag">operates ' + searchEsc(h.runs) + '</i>' : '')
           + (h.moved ? ' <i class="srchtag">now ' + searchEsc(h.moved) + '</i>' : '')
           + '</span></span>'
           + '<span class="sk">' + SEARCH_KINDS[h.k] + '</span></a>';

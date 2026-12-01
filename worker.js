@@ -641,9 +641,12 @@ async function getCoasters(env) {
 // rather than create a second row — no string matcher bridges a retheme, which
 // is how most of this table's duplicates got in.
 async function getAliases(env) {
-  const [c, p] = await Promise.all([
+  const [c, p, f] = await Promise.all([
     env.DB.prepare("SELECT coaster_id, former_name, note, added FROM coaster_aliases").all(),
     env.DB.prepare("SELECT park, former_name FROM park_aliases").all(),
+    // The fairs each fair operator works (299-fair-events.sql), so searching a
+    // fair finds who runs it. Empty until that migration has run.
+    env.DB.prepare("SELECT operator, fair, place FROM fair_events ORDER BY operator, fair").all().catch(() => ({ results: [] })),
   ]);
   return {
     // Only a rename recorded WITH its real date carries one ("renamed"); the
@@ -653,6 +656,7 @@ async function getAliases(env) {
       ? { c: r.coaster_id, n: r.former_name, d: r.added }
       : { c: r.coaster_id, n: r.former_name }),
     parkAliases: p.results.map(r => ({ p: r.park, n: r.former_name })),
+    fairs: f.results.map(r => r.place ? { p: r.operator, f: r.fair, w: r.place } : { p: r.operator, f: r.fair }),
   };
 }
 
@@ -5471,6 +5475,8 @@ export default {
             "DELETE FROM park_aliases WHERE rowid NOT IN " +
             "(SELECT MIN(rowid) FROM park_aliases GROUP BY park, former_name)"),
         ]);
+        // An operator's fairs follow it to its new name (none before 299 ran).
+        try { await env.DB.prepare("UPDATE OR IGNORE fair_events SET operator = ? WHERE operator = ?").bind(to, from).run(); } catch (e) { /* table not there yet */ }
 
         await recordActivity(env, merged ? "park_merged" : "park_renamed",
           { subject: to, n: (had && had.n) || 0, detail: { from: from } });
