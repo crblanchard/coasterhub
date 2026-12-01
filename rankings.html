@@ -148,7 +148,7 @@
   @media (prefers-reduced-motion: reduce){ .rrow .chev{transition:none} }
   .rrow .mrow .grip{font-size:.85rem;opacity:.8}
   .rrow .mrow.drag{opacity:.45}
-  .rrow .pos.rng{min-width:auto;font-size:.82rem;letter-spacing:-.02em}
+  .rrow .pos.rng{min-width:auto;font-size:.9rem;letter-spacing:-.02em}
   .rrow .rfl{flex:none;display:flex;align-items:center;margin:0 2px 0 -3px}
   .rrow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
   @media (max-width:560px){ .rrow .rfl .cflag{width:17px;height:12.75px} }
@@ -485,11 +485,19 @@
   @media (hover:hover){ .stog:hover{background:var(--tint)} }
   .srow .pos{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent2);
              min-width:2.2em;text-align:right;flex:none;font-size:.95rem;margin-top:1px}
+  .srow .rfl{flex:none;display:flex;align-items:center;height:1.4em;margin:0 -2px 0 -4px}
   .srow .n{flex:1;min-width:0}
   /* Rank numbers painted steel or wood by the ride, in the display face, as
      on Home's top ten (Carter, 2026-11-22). */
   .srow[data-tp] .pos,.rrow[data-tp] .pos{font-family:var(--display);font-stretch:112%;font-weight:850;color:var(--steel)}
   .srow[data-tp="wd"] .pos,.rrow[data-tp="wd"] .pos{color:var(--wood)}
+  /* As big as Home's top ten, and wide enough for three digits so 100+ lines
+     up with the rest (Carter, 2026-12-01). */
+  .rrow .pos,.srow .pos{font-size:1.08rem;min-width:2.5em}
+  .rrow .pos.rng{font-size:.9rem;min-width:auto}
+  @media (max-width:560px){ .rrow .pos,.srow .pos{font-size:1.12rem} .rrow .pos.rng{font-size:.92rem} }
+  .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+  @media (max-width:560px){ .srow .rfl .cflag{width:17px;height:12.75px} }
   /* A category is all steel or all wood (Carter, 2026-11-22: "there aren't gonna be any
      that are a combo"), so its row is washed and edged in the paint of its members
      instead of the generic blue; the first member says which. */
@@ -608,7 +616,7 @@
        "manage spacing text size better to fill it"). */
     .rrow .nm b{font-size:1rem}
     .rrow .nm .sub{font-size:.78rem}
-    .rrow .pos{font-size:1.05rem}
+    .rrow .pos{font-size:1.12rem}
     #mine.readonly .rrow{padding-top:9px;padding-bottom:9px}
     .rrow .glob b{font-size:.84rem}
     .rrow .glob i{font-size:.72rem}
@@ -1106,7 +1114,7 @@ if(!slug){
         // what it says.
         return '<div class="srow" data-k="'+esc(t.id)+'" data-tp="'+(c&&c.type==='Wood'?'wd':'st')+'">'
           +'<div class="stog" role="button" tabindex="0" aria-expanded="false">'
-            +'<span class="pos">'+(i+1)+'</span>'
+            +'<span class="pos">'+(i+1)+'</span>'+rflag([t.id])
             // Up or down since last week (Carter, 2026-11-27: "on global rankings add the arrows too").
             +srowName(c, mk, label)
             // Avg on top, everywhere (Carter, 2026-09-28).
