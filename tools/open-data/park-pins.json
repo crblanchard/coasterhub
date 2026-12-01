@@ -151,6 +151,14 @@
 "lon": -97.20689,
 "state": "Texas"
 },
+"Alpincenter Bottrop|Bottrop, North Rhine-Westphalia": {
+"at": "2026-12-01",
+"country": "Germany",
+"how": "wikidata Q265505",
+"lat": 51.5242,
+"lon": 6.96611,
+"state": "North Rhine-Westphalia"
+},
 "Amazing World|Wanjiang, Dongguan, Guangdong": {
 "at": "2026-11-19",
 "country": "China",
@@ -286,6 +294,14 @@
 "lat": 25.02037,
 "lon": 67.31168,
 "state": "Sindh"
+},
+"Bal Parc|Tournehem-sur-la-Hem, Hauts-de-France": {
+"at": "2026-12-01",
+"country": "France",
+"how": "osm",
+"lat": 50.80868,
+"lon": 2.05304,
+"state": "Hauts-de-France"
 },
 "Bali Safari|Gianyar, Bali": {
 "at": "2026-11-19",
@@ -751,6 +767,14 @@
 "lon": -75.76524,
 "state": "Pennsylvania"
 },
+"Celoron Park|Jamestown": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 37.20892,
+"lon": -76.7783,
+"state": "Virginia"
+},
 "Central Park|Kharkiv, Kharkiv": {
 "at": "2026-11-19",
 "country": "Ukraine",
@@ -879,6 +903,14 @@
 "lon": 69.18506,
 "state": "Kabul Province"
 },
+"Clifton Hill|Niagara Falls, Ontario": {
+"at": "2026-12-01",
+"country": "Canada",
+"how": "wikidata Q5133241",
+"lat": 43.0912,
+"lon": -79.0745,
+"state": "Ontario"
+},
 "Columbia Gardens|Butte": {
 "at": "2026-11-19",
 "country": "United States",
@@ -942,6 +974,14 @@
 "lat": 39.73833,
 "lon": -75.55275,
 "state": "Delaware"
+},
+"Courtown Harbour Amusement Park|Courtown, County Wexford": {
+"at": "2026-12-01",
+"country": "Ireland",
+"how": "town",
+"lat": 52.64482,
+"lon": -6.22782,
+"state": null
 },
 "Crab Island Children's Theme Park|Chaoyang, Beijing": {
 "at": "2026-11-19",
@@ -1127,6 +1167,14 @@
 "lon": -87.63046,
 "state": "Illinois"
 },
+"Dream World|Thanyaburi, Pathum Thani": {
+"at": "2026-12-01",
+"country": "Thailand",
+"how": "wikidata Q3039270",
+"lat": 13.9875,
+"lon": 100.675,
+"state": null
+},
 "Dreamland|Brooklyn": {
 "at": "2026-11-19",
 "country": "United States",
@@ -1239,6 +1287,14 @@
 "lon": -94.32216,
 "state": "Texas"
 },
+"Enjoy Animal Kingdom|Xinmi, Zhengzhou, Henan": {
+"at": "2026-12-01",
+"country": "China",
+"how": "town",
+"lat": 34.53073,
+"lon": 113.37612,
+"state": "Henan"
+},
 "Episodia Gliwice|Gliwice, Silezië": {
 "at": "2026-11-19",
 "country": "Poland",
@@ -1271,6 +1327,14 @@
 "lon": 6.8933,
 "state": "Auvergne-Rhône-Alpes"
 },
+"Euro Park|Vias, Occitanie": {
+"at": "2026-12-01",
+"country": "France",
+"how": "town",
+"lat": 43.31077,
+"lon": 3.42016,
+"state": "Occitania"
+},
 "Excelsior Amusement Park|Excelsior": {
 "at": "2026-11-30",
 "country": "United States",
@@ -1286,6 +1350,14 @@
 "lat": 50.84674,
 "lon": 4.35249,
 "state": null
+},
+"Expo '86|Vancouver, British Columbia": {
+"at": "2026-12-01",
+"country": "Canada",
+"how": "wikidata Q1384656",
+"lat": 49.2886,
+"lon": -123.111,
+"state": "British Columbia"
 },
 "Exposition Park|Aurora": {
 "at": "2026-11-30",
@@ -1334,6 +1406,14 @@
 "lat": 41.8836,
 "lon": 12.42489,
 "state": "Lazio"
+},
+"Fantasialand|Morsbronn-les-Bains, Grand Est": {
+"at": "2026-12-01",
+"country": "France",
+"how": "town",
+"lat": 48.90087,
+"lon": 7.74307,
+"state": "Great East"
 },
 "Fantasiland|Barranquilla, Atlántico": {
 "at": "2026-11-19",
@@ -1447,6 +1527,14 @@
 "lon": 3.78762,
 "state": "Occitania"
 },
+"Flamingo Park|Hastings, East Sussex, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "osm",
+"lat": 50.85538,
+"lon": 0.59024,
+"state": "England"
+},
 "Flippolino|Kirchen, Rhineland-Palatinate": {
 "at": "2026-11-19",
 "country": "Germany",
@@ -1486,6 +1574,14 @@
 "lat": 25.14472,
 "lon": 121.39028,
 "state": null
+},
+"Fort Fun Amusement Park|Eastbourne, East Sussex, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "town",
+"lat": 50.76644,
+"lon": 0.27815,
+"state": "England"
 },
 "Foton World Fantasia|Muscat": {
 "at": "2026-11-19",
@@ -1727,6 +1823,14 @@
 "lon": 135.77681,
 "state": null
 },
+"Future Kid Yarmouk Co-Op|Kuwait City, Al Asimah": {
+"at": "2026-12-01",
+"country": "Kuwait",
+"how": "town",
+"lat": 29.37965,
+"lon": 47.97342,
+"state": "Capital Governorate"
+},
 "Future World|Rangsit": {
 "at": "2026-11-19",
 "country": "Thailand",
@@ -1815,6 +1919,14 @@
 "lon": -74.57625,
 "state": "New Jersey"
 },
+"Glen Haven|Rochester": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 43.15729,
+"lon": -77.61521,
+"state": "New York"
+},
 "Glendale Park|Nashville": {
 "at": "2026-11-30",
 "country": "United States",
@@ -1854,6 +1966,14 @@
 "lat": 35.78842,
 "lon": -83.55433,
 "state": "Tennessee"
+},
+"Gordon Gardens|Cleveland": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 41.49966,
+"lon": -81.69368,
+"state": "Ohio"
 },
 "Gorky Park|Moscow": {
 "at": "2026-11-19",
@@ -2031,6 +2151,14 @@
 "lon": -88.08862,
 "state": "Illinois"
 },
+"Helter Skelter Fun Park|Weymouth, Dorset, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "town",
+"lat": 50.60963,
+"lon": -2.45434,
+"state": "England"
+},
 "Heritage Amusement Park|Golden": {
 "at": "2026-11-30",
 "country": "United States",
@@ -2111,6 +2239,14 @@
 "lon": 15.38884,
 "state": "West Pomeranian Voivodeship"
 },
+"House of Kicks|Chicago": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 41.87556,
+"lon": -87.62442,
+"state": "Illinois"
+},
 "Hull Zoological Gardens|Kingston upon Hull, East Riding of Yorkshire, England, United Kingdom": {
 "at": "2026-11-19",
 "country": "United Kingdom",
@@ -2118,6 +2254,14 @@
 "lat": 52.53102,
 "lon": -1.26491,
 "state": "England"
+},
+"Idlewood Amusement Park|Richmond": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 37.53851,
+"lon": -77.43428,
+"state": "Virginia"
 },
 "Idora Park|Youngstown": {
 "at": "2026-11-19",
@@ -2414,6 +2558,14 @@
 "lat": 43.76833,
 "lon": 7.48927,
 "state": "Provence-Alpes-Côte d'Azur"
+},
+"Kokomo's Family Fun Center|Saginaw": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "osm",
+"lat": 43.48272,
+"lon": -83.98609,
+"state": "Michigan"
 },
 "Korakuen Yuenchi|Bunkyo, Tokyo": {
 "at": "2026-11-19",
@@ -2727,6 +2879,14 @@
 "lon": 19.45699,
 "state": "Łódź Voivodeship"
 },
+"Luneur|Rome, Lazio": {
+"at": "2026-12-01",
+"country": "Italy",
+"how": "wikidata Q3840616",
+"lat": 41.83735,
+"lon": 12.47612,
+"state": "Lazio"
+},
 "MGM Grand Adventures Theme Park|MGM Grand Adventures Theme Park": {
 "at": "2026-11-19",
 "country": null,
@@ -2926,6 +3086,14 @@
 "lat": 37.23333,
 "lon": -121.68463,
 "state": "California"
+},
+"Marvels Amusement Park|Scarborough, North Yorkshire, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "town",
+"lat": 54.282,
+"lon": -0.40119,
+"state": "England"
 },
 "Massanutten Family Adventure Park|Massanutten": {
 "at": "2026-11-19",
@@ -3175,6 +3343,14 @@
 "lon": 120.85401,
 "state": "Jiangsu"
 },
+"Nashville Valley Amusement Park|Nashville": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 36.16228,
+"lon": -86.7743,
+"state": "Tennessee"
+},
 "Natural World Amusement Park|Yangon, Yangon": {
 "at": "2026-11-19",
 "country": "Myanmar",
@@ -3390,6 +3566,14 @@
 "lat": null,
 "lon": null,
 "state": null
+},
+"Oriental Heritage Hunan|Ningxiang, Changsha, Hunan": {
+"at": "2026-12-01",
+"country": "China",
+"how": "town",
+"lat": 28.14042,
+"lon": 112.36524,
+"state": "Hunan"
 },
 "Ostdeutsche Austellung 1911|Ostdeutsche Austellung 1911": {
 "at": "2026-11-19",
@@ -3671,6 +3855,14 @@
 "lon": -80.47423,
 "state": "North Carolina"
 },
+"Planet Fun|Bradenton": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 27.49893,
+"lon": -82.57482,
+"state": "Florida"
+},
 "Play DXB Dubai Mall|Dubai": {
 "at": "2026-11-19",
 "country": "United Arab Emirates",
@@ -3895,6 +4087,14 @@
 "lon": -72.8578,
 "state": "New York"
 },
+"Rexford Park|Rexford": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 39.47167,
+"lon": -100.74348,
+"state": "Kansas"
+},
 "Rides At Adventure Cove|Rides At Adventure Cove": {
 "at": "2026-11-19",
 "country": "United States",
@@ -4023,6 +4223,14 @@
 "lon": -77.26207,
 "state": "New York"
 },
+"Route 66 Carousel Park|Joplin": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 37.08418,
+"lon": -94.51334,
+"state": "Missouri"
+},
 "Royal Adelaide Show|Adelaide, South Australia": {
 "at": "2026-11-19",
 "country": "Australia",
@@ -4061,6 +4269,14 @@
 "how": "town",
 "lat": 41.03429,
 "lon": 28.68011,
+"state": null
+},
+"Sagamiko Resort|Sagamiko, Kanagawa": {
+"at": "2026-12-01",
+"country": "Japan",
+"how": "town",
+"lat": 35.6174,
+"lon": 139.18849,
 "state": null
 },
 "Saigon Zoo And Botanical Garden|Ho Chi Minh City": {
@@ -4391,6 +4607,22 @@
 "lon": -80.1913,
 "state": "Florida"
 },
+"South Parade Pier|Portsmouth, Hampshire, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "wikidata Q7568136",
+"lat": 50.7783,
+"lon": -1.0761,
+"state": "England"
+},
+"South Shore Holiday Village|Bridlington, East Riding of Yorkshire, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "osm",
+"lat": 54.06385,
+"lon": -0.21402,
+"state": "England"
+},
 "Southport Pleasureland|Southport, Mserseyside, England": {
 "at": "2026-11-19",
 "country": null,
@@ -4551,6 +4783,14 @@
 "lon": -81.51848,
 "state": "Ohio"
 },
+"Sun Fun Park|North Myrtle Beach": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 33.82784,
+"lon": -78.68003,
+"state": "South Carolina"
+},
 "Sunac Cultural Tourism City|Haiyan, Jiaxing, Zhejiang": {
 "at": "2026-11-30",
 "country": "China",
@@ -4615,6 +4855,14 @@
 "lon": -47.05956,
 "state": "São Paulo"
 },
+"Taipei Children's Amusement Park|Taipei": {
+"at": "2026-12-01",
+"country": "Taiwan",
+"how": "wikidata Q21139624",
+"lat": 25.0972,
+"lon": 121.515,
+"state": null
+},
 "Takarazuka Garden Fields|Takarazuka, Hyogo": {
 "at": "2026-11-19",
 "country": "Japan",
@@ -4645,6 +4893,14 @@
 "how": "osm",
 "lat": 50.54453,
 "lon": -3.49382,
+"state": "England"
+},
+"Telford Park Funfair|Telford, Shropshire, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "town",
+"lat": 52.67728,
+"lon": -2.40047,
 "state": "England"
 },
 "The Great Escape Fun Park|Queensbury": {
@@ -4702,6 +4958,14 @@
 "lat": 61.17516,
 "lon": 24.56492,
 "state": "Kanta-Häme"
+},
+"Tivoli Pier|Atlantic City": {
+"at": "2026-12-01",
+"country": "United States",
+"how": "town",
+"lat": 39.36429,
+"lon": -74.42294,
+"state": "New Jersey"
 },
 "Tolchester Beach Park|Tolchester Beach Park": {
 "at": "2026-11-19",
@@ -4942,6 +5206,14 @@
 "lat": 30.02528,
 "lon": -90.11667,
 "state": "Louisiana"
+},
+"West Midland Safari and Leisure Park|Bewdley, Worcestershire, England": {
+"at": "2026-12-01",
+"country": "United Kingdom",
+"how": "town",
+"lat": 52.37548,
+"lon": -2.31624,
+"state": "England"
 },
 "West Point Park|West Point": {
 "at": "2026-11-19",
@@ -5254,6 +5526,14 @@
 "lat": 41.63361,
 "lon": 12.45667,
 "state": "Lazio"
+},
+"Zoosafari Fasalondia|Fasano, Apulia": {
+"at": "2026-12-01",
+"country": "Italy",
+"how": "town",
+"lat": 40.83443,
+"lon": 17.3584,
+"state": "Apulia"
 },
 "iPlay America|Freehold": {
 "at": "2026-11-19",

@@ -19,6 +19,31 @@
 "coaster_id": 836,
 "method": "name+park",
 "qid": "Q2182970"
+},
+{
+"coaster_id": 5212,
+"method": "name+park",
+"qid": "Q38252218"
+},
+{
+"coaster_id": 1662,
+"method": "name+park",
+"qid": "Q7537977"
+},
+{
+"coaster_id": 5358,
+"method": "name+park",
+"qid": "Q7537977"
+},
+{
+"coaster_id": 1836,
+"method": "name+park",
+"qid": "Q3353664"
+},
+{
+"coaster_id": 5425,
+"method": "name+park",
+"qid": "Q3353664"
 }
 ],
 "matches": {
@@ -1436,7 +1461,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Morgan"
 },
 "type": {
 "cites_rcdb": false,
@@ -18577,30 +18602,6 @@
 "osm": null,
 "qid": "Q106560562"
 },
-"1662": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "TOGO"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "year",
-"v": "1985"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Freestyle",
-"method": "name+park",
-"osm": null,
-"qid": "Q7537977"
-},
 "1667": {
 "captainCoaster": null,
 "facts": {
@@ -19533,45 +19534,6 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q85845890"
-},
-"1836": {
-"captainCoaster": null,
-"facts": {
-"dur": {
-"cites_rcdb": false,
-"prec": null,
-"v": 33
-},
-"h": {
-"cites_rcdb": false,
-"prec": null,
-"v": 137.8
-},
-"l": {
-"cites_rcdb": false,
-"prec": null,
-"v": 849.1
-},
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Schwarzkopf"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "year",
-"v": "1978"
-},
-"s": {
-"cites_rcdb": false,
-"prec": null,
-"v": 60.0
-}
-},
-"label": "Greezed Lightnin'",
-"method": "name+park",
-"osm": null,
-"qid": "Q3353664"
 },
 "1839": {
 "captainCoaster": null,
@@ -23437,7 +23399,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Dinn Corporation"
+"v": "Intamin"
 },
 "opened": {
 "cites_rcdb": false,
@@ -25166,7 +25128,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -25217,6 +25179,41 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q1529557"
+},
+"5136": {
+"captainCoaster": null,
+"facts": {},
+"label": "Tweestryd",
+"method": "name+park",
+"osm": null,
+"qid": "Q48540252"
+},
+"5392": {
+"captainCoaster": null,
+"facts": {},
+"label": "Bullet",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1004335"
+},
+"5541": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Batman The Escape",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2261217"
 }
 },
 "records": {
@@ -29805,7 +29802,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -39788,7 +39785,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Morgan"
 },
 "type": {
 "cites_rcdb": false,
@@ -39940,7 +39937,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Dinn Corporation"
+"v": "Intamin"
 },
 "opened": {
 "cites_rcdb": false,
