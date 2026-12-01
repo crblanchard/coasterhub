@@ -1398,3 +1398,4 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .facts .fwas a{color:var(--fg);text-decoration:none;font-weight:600}
 .facts .fwas a:hover{color:var(--accent2)}
 .facts .fwas .nw{white-space:nowrap}
+.facts .fwas + .fwas{margin-top:4px}

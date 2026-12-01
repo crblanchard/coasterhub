@@ -3127,7 +3127,7 @@
       (yr0(c) && a && a > yr0(c) ? then : was).push(t);
     });
     var join = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
-    var movedLine = (was.length || then.length) ? '<p class="fwas">' + (was.length ? 'Formerly ' + join(was) + '.' : '') + (then.length ? (was.length ? ' ' : '') + 'Later ' + join(then) + '.' : '') + '</p>' : '';
+    var movedLine = (was.length || then.length) ? (was.length ? '<p class="fwas">Formerly ' + join(was) + '.</p>' : '') + (then.length ? '<p class="fwas">Later ' + join(then) + '.</p>' : '') : '';
     if (!info.length && !nums.length && !mine.length) return '<p class="facts none">No stats on file yet.</p>' + (link ? '<div class="fgo">' + link + '</div>' : '');
     // Yours (rides, first ridden, rank) under the left column on a wide
     // screen (Carter, 2026-09-25); last of all on a phone.
