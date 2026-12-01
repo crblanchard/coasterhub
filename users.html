@@ -58,6 +58,11 @@
       <div class="riderlist suglist" id="sug"></div>
     </div>
     <div class="tiles" id="tiles"></div>
+    <!-- Sort the riders (Carter, 2026-12-01: "make all users sortable by
+         name/username/number of credits/number ranked"). -->
+    <div class="usort"><span>Sort by</span><div class="seg" id="usort">
+      <button type="button" data-s="name">Name</button><button type="button" data-s="slug">Username</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button>
+    </div></div>
     <div class="riderlist" id="list"></div>
   </div>
 </div></section>
@@ -67,6 +72,11 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/coasters">Coasters</a> &nbsp;&middot;&nbsp; <a href="/parks">Parks</a> &nbsp;&middot;&nbsp; <a href="/manufacturers">Manufacturers</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
+<style>
+  .usort{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+  .usort > span{font-size:.85rem;font-weight:600;color:var(--muted)}
+  @media (max-width:430px){ .usort div.seg > button{padding:7px 11px;font-size:.84rem} }
+</style>
 <script src="/app.js?v=20261130h"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -81,8 +91,6 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   var blocked=(r[3]&&r[3].blocked)||[];
   var users=(CoasterHub.USERS||[]).filter(function(u){ return blocked.indexOf(u.slug)<0; }), sum=r[1]||[], ranks=r[2]||[];
   var by={}; sum.forEach(function(x){ by[x.slug]=x; });
-  // A–Z by username (Carter, 2026-09-29).
-  users.sort(function(a,b){ return String(a.slug).localeCompare(String(b.slug)); });
   var distinct={}; ranks.forEach(function(x){ (x.order||[]).forEach(function(id){ distinct[id]=1; }); });
   var started=0, credits=0, rides=0;
   users.forEach(function(u){
@@ -98,8 +106,24 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
     +tile(nf(Object.keys(distinct).length),'Coasters ranked')
     +tile(nf(credits),'Credits logged')
     +tile(nf(rides),'Rides logged');
-  $('list').innerHTML=users.map(function(u){ var x=by[u.slug]||{};
-    return CoasterHub.riderRow(u, x.credits||0, x.rides==null?null:x.rides, x.ranked||0); }).join('');
+  // Username A–Z by default (Carter, 2026-09-29); name A–Z, or most credits
+  // or most ranked first. The choice is remembered on this device.
+  var SORTS={
+    slug:function(a,b){ return String(a.slug).localeCompare(String(b.slug)); },
+    name:function(a,b){ return String(a.name||a.slug).localeCompare(String(b.name||b.slug),undefined,{sensitivity:'base'}) || SORTS.slug(a,b); },
+    credits:function(a,b){ return ((by[b.slug]||{}).credits||0)-((by[a.slug]||{}).credits||0) || SORTS.slug(a,b); },
+    ranked:function(a,b){ return ((by[b.slug]||{}).ranked||0)-((by[a.slug]||{}).ranked||0) || SORTS.slug(a,b); }
+  };
+  var sortBy='slug'; try{ var k=localStorage.getItem('ch_usort'); if(SORTS[k]) sortBy=k; }catch(e){}
+  function drawList(){
+    users.sort(SORTS[sortBy]);
+    $('usort').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-s')===sortBy); });
+    $('list').innerHTML=users.map(function(u){ var x=by[u.slug]||{};
+      return CoasterHub.riderRow(u, x.credits||0, x.rides==null?null:x.rides, x.ranked||0); }).join('');
+  }
+  $('usort').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
+    sortBy=b.getAttribute('data-s'); try{ localStorage.setItem('ch_usort', sortBy); }catch(x){} drawList(); };
+  drawList();
   $('loading').style.display='none'; $('ui').style.display='';
   CoasterHub.suggestFriends($('sug'), $('sug_wrap'), 5);
 }).catch(function(e){

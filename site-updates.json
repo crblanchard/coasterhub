@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-01T02:32:35Z",
-   "text": "The Updates section on Home and the /changes page are now headed \"Site activity\". On phones, a profile's Records list is more compact, with each ride's park beside its name."
+   "at": "2026-12-01T02:39:46Z",
+   "text": "The Riders page can now be sorted by name, username, credits or rankings, and Home's Updates and /changes are headed \"Site activity\". On phones, a profile's Records list is more compact, with each ride's park beside its name."
   },
   {
    "at": "2026-12-01T01:32:14Z",
