@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-01T21:26:44Z",
-   "text": "Ranking lists, Global included, show each ride's country flag beside bigger rank numbers, and an opened coaster says where a relocated ride ran before or after. Log asks newer riders whether they're riding today, and Updates no longer print each new rider's /user address."
+   "at": "2026-12-01T21:38:06Z",
+   "text": "Ranking lists, Global included, show each ride's country flag beside bigger rank numbers, and an opened coaster says where a relocated ride ran before or after. Adding credits now finds parks through typos and former names, and Log asks newer riders whether they're riding today."
   },
   {
    "at": "2026-12-01T07:32:32Z",

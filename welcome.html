@@ -257,10 +257,32 @@ function vAccount(){
 }
 
 // ---- 2. parks --------------------------------------------------------------
+// Typed parks go through the site search (Carter, 2026-12-01: "keep
+// near-match park finding here where typos and past names still work"), so
+// "six flags st louis" finds Mid America Adventure and "kigns island" Kings
+// Island. Until that index has loaded, a plain substring match stands in.
+var PIDX=null, WAS={};
+CoasterHub.searchIndex().then(function(items){
+  PIDX=items.filter(function(it){ return it.k==='park' || it.k==='fair'; });
+  if($('pq') && $('pq').value.trim()) $('pq').dispatchEvent(new Event('input'));
+}).catch(function(){});
+function findParks(q){
+  WAS={};
+  var plain=PARKS.filter(function(p){ return (p.name+' '+p.region).toLowerCase().indexOf(q)>=0; });
+  if(!PIDX) return plain;
+  var by={}; PARKS.forEach(function(p){ by[p.name]=p; });
+  var out=[], seen={};
+  CoasterHub.searchFor(PIDX, q, 80).forEach(function(it){
+    var p=by[it.t]; if(!p || seen[p.name]) return;
+    seen[p.name]=1; out.push(p); if(it.was) WAS[p.name]=it.was;
+  });
+  plain.forEach(function(p){ if(!seen[p.name]){ seen[p.name]=1; out.push(p); } });
+  return out;
+}
 function parkRow(p){
   var on=S.parks.indexOf(p)>=0;
   return '<button type="button" class="item'+(on?' on':'')+'" data-p="'+p.i+'"><span class="tick"></span>'
-    +'<span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.region?regionLabel(p.region):'')+(p.region?' · ':'')+plural(p.open,'operating coaster')
+    +'<span class="tx"><b>'+esc(p.name)+'</b><span>'+(WAS[p.name]?'Formerly '+esc(WAS[p.name])+' · ':'')+esc(p.region?regionLabel(p.region):'')+(p.region?' · ':'')+plural(p.open,'operating coaster')
     +(S.near&&p.lat!=null?' · '+miles(p)+' mi':'')
     +(ADD&&p.have?' · '+p.have+' in your count':'')+'</span></span></button>';
 }
@@ -309,8 +331,9 @@ function vParks(){
   }
   function draw(){
     var q=$('pq').value.trim().toLowerCase();
+    if(!q) WAS={};
     var regs=Object.keys(S.regions), inReg=function(p){ return (!regs.length || S.regions[p.region]) && (!ADD || S.visited || !p.have); };
-    var rows = q ? PARKS.filter(function(p){ return inReg(p) && (p.name+' '+p.region).toLowerCase().indexOf(q)>=0; }).slice(0,40)
+    var rows = q ? findParks(q).filter(inReg).slice(0,40)
              : regs.length ? PARKS.filter(inReg)
              : S.near ? nearest()
              : ADD && !S.visited ? PARKS.filter(inReg).sort(function(a,b){ return b.riders-a.riders || b.coasters.length-a.coasters.length; }).slice(0,16)
@@ -322,7 +345,12 @@ function vParks(){
       : S.near ? 'Nearest to you'
       : ADD && !S.visited ? 'Popular parks you haven’t logged'
       : 'Popular with Coaster Hub riders';
-    $('plist').innerHTML = rows.map(parkRow).join('') || '<div class="empty">No park called that yet. Try part of the name, or the city.</div>';
+    // A park the search found but the list hides because it is already in the
+    // count says so, rather than claiming there is no such park.
+    var hid = q && !rows.length && ADD && !S.visited && findParks(q).some(function(p){ return p.have; });
+    $('plist').innerHTML = rows.map(parkRow).join('') || '<div class="empty">'+(hid
+      ? 'That park is already in your count. Tick <b>Include parks I&rsquo;ve logged</b> to add more from it.'
+      : 'No park called that yet. Try part of the name, or the city.')+'</div>';
     $('picked').innerHTML = S.parks.map(function(p){ return '<button type="button" class="chip" data-x="'+p.i+'">'+esc(p.name)+' <i>&times;</i></button>'; }).join('');
     $('pnext').disabled = !S.parks.length;
     $('pnext').textContent = S.parks.length ? 'Next: check coasters at '+plural(S.parks.length,'park') : 'Pick at least one park';
