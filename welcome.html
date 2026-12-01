@@ -75,6 +75,16 @@
   @media (max-width:680px){
     #wel .sticky{bottom:calc(74px + env(safe-area-inset-bottom,0px));padding-bottom:30px;background:linear-gradient(to top,var(--bg) 80%,transparent)}
   }
+  /* In a phone's browser (not the app), Safari's own bars leave too little
+     room: the floating buttons covered the date box and the credits pill sat
+     on the progress bars (Carter, 2026-12-01: "way too compact in a browser").
+     There the buttons sit at the end of the page and the pill floats just
+     above the tab bar. The app keeps both as they were. */
+  @media (max-width:680px){
+    html:not(.inapp) #wel .sticky{position:static;padding:16px 0 8px;background:none}
+    html:not(.inapp) #wel{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+    html:not(.inapp) #live{top:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  }
   /* When: one "first ridden" per park, or one per coaster, and an optional
      ride-count estimate (Carter, 2026-09-27). Quiet, under the lists. */
   #wel .when{margin:18px 0 0;padding:14px;border:1px dashed var(--line);border-radius:14px}
