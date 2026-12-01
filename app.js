@@ -3105,7 +3105,7 @@
     // shortened in model ... but not manufacturer"); the short one stays in models.
     if (c.model) kv(info, amg(among && among.model) + (c.manu ? '<a href="' + E(makerHref(c.manu, c.model)) + '">' + E(modelLabel(c.model)) + '</a>' : E(modelLabel(c.model))), "Model");
     if (c.opened) kv(info, E(when(c.opened, c.openedPrec)), c.building ? "Opening" : "Opened"); else if (c.yr) kv(info, E(c.yr), c.building ? "Opening" : "Opened");
-    else if (c.building) kv(info, "Soon", "Opening");
+    else if (c.building) kv(info, "Future", "Opening");
     if (c.closed) kv(info, E(when(c.closed, c.closedPrec)), "Closed");
     if (c.closing) kv(info, '<span style="color:var(--bad)">' + E(when(c.closing, c.closingPrec)) + '</span>', "Closing");
     if (c.h != null) kv(nums, Math.round(c.h), "Height (ft)");
