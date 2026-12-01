@@ -1752,7 +1752,7 @@ function renderRank(){
     r.addEventListener('click', function(ev){
       var a=ev.target.closest('a');
       // Editing: the row is for dragging; its name is not a way off the page.
-      if(!$('mine').classList.contains('readonly')){ if(a && a.closest('.nm')) ev.preventDefault(); return; }
+      if(!$('mine').classList.contains('readonly')){ if(a && a.closest('.nm,.rfl')) ev.preventDefault(); return; }
       if(ev.target.closest('button')) return;
       var id=+r.dataset.stat;
       // Closed, a tap anywhere opens it — the name and park included. Open,
@@ -3313,11 +3313,14 @@ function srowName(c, mk, label){
 // its page — live only once the row is open (see the click handlers).
 // The country's flag beside the number on every row of a rider's list, yours
 // or anyone's (Carter, 2026-12-01). A group gets one only when every ride in
-// it is in the same country. Not a link: tapping a row opens it.
+// it is in the same country.
 function rflag(ids){
   var f=ids.map(function(id){ return CoasterHub.flagFor(BYID[id]||{}); });
   if(!f[0] || f.some(function(x){ return x!==f[0]; })) return '';
-  return '<span class="rfl">'+f[0].replace(/^<span[^>]*>|<\/span>$/g,'')+'</span>';
+  // A link to the country, like the park name beside it: a closed row opens
+  // on the first tap, an open one follows it (Carter, 2026-12-01).
+  var h=/data-href="([^"]*)"/.exec(f[0]);
+  return '<a class="rfl" href="'+(h?h[1]:'#')+'">'+f[0].replace(/^<span[^>]*>|<\/span>$/g,'')+'</a>';
 }
 function headLinks(c, name){
   var L=function(t,h){ return h ? '<a href="'+esc(h)+'">'+esc(t)+'</a>' : esc(t); };
