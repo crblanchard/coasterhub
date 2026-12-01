@@ -1012,7 +1012,7 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
   /* A rider's own header has its buttons where the rides would stand, and
      Log's band has the day chip there: those keep the plain sky. */
   html.pg-log .hero,html:not(.pg-riders) .hero:has(.herotop){background-image:var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:100% 100%!important;background-position:0 0!important;padding-bottom:var(--hero-b,84px)!important}
-  :root[data-theme="light"].pg-log .hero,:root[data-theme="light"]:not(.pg-riders) .hero:has(.herotop){background-image:var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
+  :root[data-theme="light"].pg-log .hero,:root[data-theme="light"]:not(.pg-riders) .hero:has(.herotop){background-image:var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important;background-size:100% 100%!important;background-position:0 0!important}
 
   footer.site{display:none}
 
