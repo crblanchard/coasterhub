@@ -4100,8 +4100,8 @@
             // Up or down since last week, just before the score (Carter,
             // 2026-11-28: "flip score numbers and up/down arrows"; it sat after
             // it from 2026-11-27), inside the score's line so it sits right beside it.
-            + '<span class="gmeta"><b title="Global score, out of 100">'
-            + (opts.moves && st.glob.since && moveMark(r.g, st.glob.since) ? '<span class="pmv">' + moveMark(r.g, st.glob.since) + '</span>' : '') + scoreText(r.score) + '</b>'
+            + '<span class="gmeta"><b>'
+            + (opts.moves && st.glob.since && moveMark(r.g, st.glob.since) ? '<span class="pmv">' + moveMark(r.g, st.glob.since) + '</span>' : '') + '<span title="Global score, out of 100">' + scoreText(r.score) + '</span></b>'
             + (me ? '<span class="gy">your #' + me + '</span>' : (opts.lists === false ? '' : r.n + ' lists'))
             + '</span>'
             + chev + '</a>';
