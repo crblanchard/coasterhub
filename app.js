@@ -4414,7 +4414,20 @@
       items.forEach(function (it) {
         if (seenH[it.h] || !it.w) return;
         var m = wordsMiss(toks, toks.length > 1 ? it.w : it.n.split(" "), true);
-        if (m > 0) hits.push({ it: it, sc: 5 + m });
+        if (m > 0) { hits.push({ it: it, sc: 5 + m }); seenH[it.h] = 1; }
+      });
+    }
+    // Spaces in the wrong place (Carter, 2026-12-01: "cedar poi nt" found
+    // nothing): the query and the name compared with every space taken out,
+    // a typo or two allowed against the start of the name. Last resort, so
+    // it only fills in when everything above found little.
+    if (hits.length < 3 && cq.length >= 4) {
+      var tol = cq.length >= 9 ? 2 : 1;
+      items.forEach(function (it) {
+        if (seenH[it.h]) return;
+        var sq = it.sq || (it.sq = it.n.replace(/ /g, ""));
+        var d = sq.indexOf(cq) >= 0 ? 0 : Math.min(editDist(cq, sq.slice(0, cq.length), tol), editDist(cq, sq.slice(0, cq.length + 1), tol), editDist(cq, sq, tol));
+        if (d <= tol) { hits.push({ it: it, sc: 6 + d }); seenH[it.h] = 1; }
       });
     }
     hits.sort(function (a, b) {
