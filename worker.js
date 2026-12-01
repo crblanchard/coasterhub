@@ -1664,7 +1664,7 @@ async function getPostLaunch(env) {
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results).catch(() => []);
   const [srcRows, reviews, adds, rides, same, items, cut] = await Promise.all([
     q("SELECT coaster_id, field, source FROM coaster_sources"),
-    q("SELECT kind, source, ref, coaster_id, decision FROM open_reviews WHERE kind IN ('value', 'add', 'park')"),
+    q("SELECT kind, source, ref, coaster_id, decision, note FROM open_reviews WHERE kind IN ('value', 'add', 'park')"),
     q("SELECT park, name, status, refs FROM open_adds ORDER BY park, name"),
     q("SELECT DISTINCT coaster_id, user_slug FROM rides"),
     q("SELECT coaster, ride FROM same_ride"),
@@ -1673,7 +1673,18 @@ async function getPostLaunch(env) {
   ]);
   const liveSrc = new Map(srcRows.map(r => [r.coaster_id + "|" + r.field, r.source]));
   const skipped = new Set(reviews.filter(r => r.kind === "value").map(r => r.coaster_id + "|" + r.source + "|" + r.ref));
-  const addDone = new Set(reviews.filter(r => r.kind === "add").map(r => r.source + "|" + r.ref));
+  // A ride left off because the source had it in storage (decision 'storage',
+  // migration 298) stays off only while the source still says the same thing:
+  // its note is the source's status/closed/opened/fate/section as they stood,
+  // and once a re-import changes them it is up for review again (Carter,
+  // 2026-12-01: "just want to get it back if status changes on coasterpedia").
+  const stored = reviews.filter(r => r.kind === "add" && r.decision === "storage");
+  const nowFp = new Map();
+  if (stored.length) {
+    const raw = await q("SELECT r.source, r.ref, r.k, r.v FROM open_raw r JOIN open_reviews o ON o.kind = 'add' AND o.decision = 'storage' AND o.source = r.source AND o.ref = r.ref WHERE r.k IN ('closed','fate','opened','section','status') ORDER BY r.k");
+    for (const x of raw) { const k = x.source + "|" + x.ref; nowFp.set(k, (nowFp.has(k) ? nowFp.get(k) + "|" : "") + x.k + "=" + (x.v == null ? "" : x.v)); }
+  }
+  const addDone = new Set(reviews.filter(r => r.kind === "add" && (r.decision !== "storage" || (nowFp.get(r.source + "|" + r.ref) || "") === (r.note || ""))).map(r => r.source + "|" + r.ref));
   const home = new Map(same.map(s => [s.coaster, s.ride]));
   const riders = new Map();
   for (const r of rides) { const g = home.get(r.coaster_id) || r.coaster_id; riders.set(g, (riders.get(g) || 0) + 1); }
