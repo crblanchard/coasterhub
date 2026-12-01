@@ -66,6 +66,7 @@
     <div class="filters">
       <input id="q" type="search" placeholder="Search parks&hellip;" autocomplete="off">
       <select id="f_loc"><option value="">Location</option></select>
+      <select id="f_kind"><option value="">Parks &amp; fairs</option><option value="park">Parks only</option><option value="fair">Fair operators</option></select>
       <select id="f_mine" hidden><option value="">Visited</option><option value="y">Visited only</option><option value="n">Not visited</option></select>
       <select id="f_sort"><option value="name">A–Z</option><option value="most">Most coasters</option><option value="near">Nearest to me</option></select>
     </div>
@@ -105,10 +106,11 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.you
   // A way to the map from here (Carter, 2026-09-28).
   $('hero_sub').innerHTML=P.length.toLocaleString()+' parks on the site. <a href="/map" style="color:var(--accent2);text-decoration:none;font-weight:600">View them all on the map &rarr;</a>';
   var locs={}; P.forEach(function(p){ if(p.region) locs[p.region]=1; });
-  // Fair operators (traveling shows) first: they have a country but no place in it.
-  $('f_loc').innerHTML+='<option value="~trav">Fair operators</option>'+Object.keys(locs).sort(function(a,b){ return a.localeCompare(b); }).map(function(m){ return '<option value="'+esc(m)+'">'+esc(m)+'</option>'; }).join('');
+  // Fair operators are their own filter now (Carter, 2026-12-01: "so I can
+  // filter by fairs and loc"), so a country's fairs are one pick of each.
+  $('f_loc').innerHTML+=Object.keys(locs).sort(function(a,b){ return a.localeCompare(b); }).map(function(m){ return '<option value="'+esc(m)+'">'+esc(m)+'</option>'; }).join('');
   if(MINE) $('f_mine').hidden=false;
-  ['q','f_loc','f_mine'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+  ['q','f_loc','f_kind','f_mine'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
   $('f_sort').addEventListener('change', function(){
     if($('f_sort').value!=='near' || HERE) return draw();
     if(!navigator.geolocation){ $('f_sort').value='name'; return draw(); }
@@ -116,6 +118,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.you
     navigator.geolocation.getCurrentPosition(function(g){ HERE={lat:g.coords.latitude, lon:g.coords.longitude}; draw(); },
       function(){ $('f_sort').value='name'; draw(); }, {timeout:8000, maximumAge:300000});
   });
+  if(new URLSearchParams(location.search).get('fairs')==='1') $('f_kind').value='fair';
   $('loading').style.display='none'; $('ui').style.display='block';
   draw();
   // Explore's "Near me" (2026-10-31) opens here sorted by distance.
@@ -139,10 +142,11 @@ function parkBody(name){
       .map(function(c){ return CoasterHub.coasterRow(c, { mine:MINE, ctx:'model' }); }).join('');
 }
 function draw(){
-  var q=$('q').value.trim().toLowerCase(), lc=$('f_loc').value, mn=$('f_mine').value, so=$('f_sort').value;
+  var q=$('q').value.trim().toLowerCase(), lc=$('f_loc').value, kd=$('f_kind').value, mn=$('f_mine').value, so=$('f_sort').value;
   var list=P.filter(function(p){
     if(q && p.name.toLowerCase().indexOf(q)<0) return false;
-    if(lc==='~trav' ? !p.trav : lc && p.region!==lc) return false;
+    if(lc && p.region!==lc) return false;
+    if(kd==='fair' ? !p.trav : kd==='park' && p.trav) return false;
     if(MINE && mn==='y' && !p.been) return false;
     if(MINE && mn==='n' && p.been) return false;
     return true;
