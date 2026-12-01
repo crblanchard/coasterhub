@@ -69,6 +69,8 @@
   #wel .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
   #wel .chip{display:inline-flex;align-items:center;gap:6px;background:var(--tint2);color:var(--fg);border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;cursor:pointer}
   #wel .chip i{font-style:normal;color:var(--muted)}
+  #wel .pmore{display:block;width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:var(--accent2);font:inherit;font-weight:700;padding:14px 16px;cursor:pointer;text-align:center}
+  #wel .pmore i{font-style:normal;font-weight:400;color:var(--muted);margin-left:6px;font-size:.88rem}
   #wel .sticky{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
   /* On a phone the site's tab bar sits at the bottom, and its + disc stands
      20px above it: the buttons ride above both. */
@@ -196,7 +198,7 @@ var ME=null, PREVIEW=false, HAD=0, OLD_ORDER=[];
 // counting your whole count, and only the new checks saved. No count screen,
 // no ranking; it ends on where to go next.
 var ADD=false, OWNED={}, OWNKEY={};
-var PARKS=[], CO=[], BYID={}, POPULAR=[], REGIONS={us:[],rest:[],count:{}};
+var MODE='', SHOWN=0, PARKS=[], CO=[], BYID={}, POPULAR=[], REGIONS={us:[],rest:[],count:{}};
 
 function regionLabel(r){ return r==='US' ? 'United States (no state)' : /, US$/.test(r) ? r.replace(/, US$/,'') : r; }
 
@@ -304,7 +306,7 @@ function miles(p){
 }
 function nearest(){
   return PARKS.filter(function(p){ return p.lat!=null && (!ADD || S.visited || !p.have); }).map(function(p){ return {p:p, m:+String(miles(p)).replace(/,/g,'')}; })
-    .sort(function(a,b){ return a.m-b.m; }).slice(0,20).map(function(x){ return x.p; });
+    .sort(function(a,b){ return a.m-b.m; }).map(function(x){ return x.p; });
 }
 function vParks(){
   $('view').innerHTML =
@@ -342,11 +344,17 @@ function vParks(){
     var q=$('pq').value.trim().toLowerCase();
     if(!q) WAS={};
     var regs=Object.keys(S.regions), inReg=function(p){ return (!regs.length || S.regions[p.region]) && (!ADD || S.visited || !p.have); };
-    var rows = q ? findParks(q).filter(inReg).slice(0,40)
+    // Every list goes on past its first screen with See more (Carter,
+    // 2026-12-01: "so people can doom scroll and go through everything"):
+    // the whole list is worked out, and SHOWN extra rows past the first cut.
+    var all = q ? findParks(q).filter(inReg)
              : regs.length ? PARKS.filter(inReg)
              : S.near ? nearest()
-             : ADD && !S.visited ? PARKS.filter(inReg).sort(function(a,b){ return b.riders-a.riders || b.coasters.length-a.coasters.length; }).slice(0,16)
-             : POPULAR;
+             : PARKS.filter(inReg).sort(function(a,b){ return b.riders-a.riders || b.coasters.length-a.coasters.length || a.name.localeCompare(b.name); });
+    var mode = q+'|'+regs.join(',')+'|'+(S.near?1:0)+'|'+(S.visited?1:0);
+    if(mode!==MODE){ MODE=mode; SHOWN=0; }
+    var base = q ? 40 : regs.length ? 40 : S.near ? 20 : 16;
+    var rows = all.slice(0, base+SHOWN);
     $('locbtn').textContent = regs.length ? 'Locations · '+regs.length : 'Locations';
     $('locbtn').classList.toggle('on', regs.length>0);
     $('ph').textContent = q ? (rows.length?'Matching parks':'')
@@ -360,6 +368,10 @@ function vParks(){
     $('plist').innerHTML = rows.map(parkRow).join('') || '<div class="empty">'+(hid
       ? 'That park is already in your count. Tick <b>Include parks I&rsquo;ve logged</b> to add more from it.'
       : 'No park called that yet. Try part of the name, or the city.')+'</div>';
+    if(all.length>rows.length){
+      $('plist').insertAdjacentHTML('beforeend','<button type="button" class="pmore" id="pmore">See more parks <i>'+(all.length-rows.length).toLocaleString()+' more</i></button>');
+      $('pmore').onclick=function(){ SHOWN+=30; draw(); };
+    }
     $('picked').innerHTML = S.parks.map(function(p){ return '<button type="button" class="chip" data-x="'+p.i+'">'+esc(p.name)+' <i>&times;</i></button>'; }).join('');
     $('pnext').disabled = !S.parks.length;
     $('pnext').textContent = S.parks.length ? 'Next: check coasters at '+plural(S.parks.length,'park') : 'Pick at least one park';
