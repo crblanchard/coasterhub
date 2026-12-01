@@ -6595,3 +6595,16 @@ steel vengeance closer, widen TTD and put the train on top."
 - Closer still (Carter: "the SV drop can overlap with MF lift hill a little bit. Better than overlapping with other stuff"): Steel Vengeance's drop crosses the foot of Millennium Force's lift, its speed hill under the lift; the left of the picture is empty, which keeps the rides clear of the hero's text and boxes.
 - Then (Carter: "tiny bit further apart but MF tiny bit closer to TTD and MF goes into second hill before it disappears"): 210 ft between the lifts' feet, Dragster 590 ft past MF's lift, and MF's track climbs into a 169 ft second hill behind Dragster and runs off the right edge.
 - The solid night fill on the parks/states box was taken back out (Carter: "remove solid box for card on left"); with the rides moved right it is clear of them.
+
+## Saved for later (Carter's ideas, not built yet)
+
+- **"Ranked by" shows only you and friends** (2026-12-01, "maybe later when we
+  have more riders"): in an opened ride's Ranked by list (CoasterHub.whoByPlace),
+  name only you (bold) and the riders you follow; everyone else at that place
+  becomes a count, "1 rider" or "Cole +1 rider", tap to see the names. Needs the
+  signed-in rider's follow list loaded before the lists draw (follows(me.slug)).
+- **Search a fair and a year to see its coasters** (2026-12-01, "huuuuuge
+  task"): fair_events has a years column; what's missing is which rides were at
+  which fair in which year. Start with fairs riders actually go to.
+- **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
+  build it once there is more usage.
