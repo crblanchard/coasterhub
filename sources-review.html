@@ -616,9 +616,13 @@ async function bulkAdd(only) {
   // and counted rather than stopping the run.
   const skipped = [];
   try {
-    for (let i = 0; i < list.length; i += 20) {
-      b.textContent = 'Adding… ' + Math.min(i + 20, list.length) + ' / ' + list.length;
-      const r = await post('/api/cutover/apply', { bulk: true, many: list.slice(i, i + 20).map(a => ({ kind: 'add', park: a.park, name: RENAME[akey(a)] || a.name, refs: a.refs.map(r => ({ source: r.source, ref: r.ref })) })) });
+    // Five at a time with a breath between (Carter, 2026-12-01: twenty at a
+    // time, back to back, kept the database too busy for riders on launch
+    // night). Slower to finish; nobody else notices it running.
+    for (let i = 0; i < list.length; i += 5) {
+      if (i) await new Promise(r => setTimeout(r, 1500));
+      b.textContent = 'Adding… ' + Math.min(i + 5, list.length) + ' / ' + list.length;
+      const r = await post('/api/cutover/apply', { bulk: true, many: list.slice(i, i + 5).map(a => ({ kind: 'add', park: a.park, name: RENAME[akey(a)] || a.name, refs: a.refs.map(r => ({ source: r.source, ref: r.ref })) })) });
       ((r && (r.done || r.out)) || []).forEach(x => { if (x && x.skipped) skipped.push(x.skipped + ' (' + x.why + ')'); });
     }
     if (skipped.length) alert('Added ' + (list.length - skipped.length) + '. Skipped ' + skipped.length + ':\n' + skipped.slice(0, 30).join('\n') + (skipped.length > 30 ? '\n…' : ''));
@@ -661,6 +665,7 @@ async function bulkParks() {
     b.textContent = 'Adding parks… ' + Math.min(i + 3, list.length) + ' / ' + list.length;
     for (const one of list.slice(i, i + 3)) {
       try { await post('/api/cutover/apply', one); done++; } catch (err) { failed.push(one.park + ': ' + err); }
+      await new Promise(r => setTimeout(r, 1500));   // a breath between parks, as bulkAdd (2026-12-01)
     }
   }
   b.disabled = false;

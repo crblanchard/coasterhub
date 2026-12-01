@@ -2704,7 +2704,7 @@ async function recordActivity(env, kind, { actor = null, subject = null, n = nul
   // Every feed row is a notification to the admins (pushAdmins), sent after
   // the answer through the request's own waitUntil.
   const ctx = REQ.getStore();
-  if (ctx && env.FCM_SERVICE_ACCOUNT) ctx.waitUntil(pushAdmins(env, kind, actor, subject, n).catch(() => {}));
+  if (ctx && !ctx.quietPush && env.FCM_SERVICE_ACCOUNT) ctx.waitUntil(pushAdmins(env, kind, actor, subject, n).catch(() => {}));
 }
 
 // Ranking arrives in bursts. Building a list is fifty small saves — drag one
@@ -3853,6 +3853,12 @@ export default {
       if (request.method === "POST" && path === "/api/cutover/apply") {
         if (!adminOk(request, env, acct)) return err(401, "admins only");
         let b; try { b = await request.json(); } catch (e) { return err(400, "bad JSON"); }
+        // Review decisions write many /changes rows at once (a bulk add is
+        // dozens of coasters). They are an admin's own, so pushAdmins would only
+        // look up the admins to skip them: one extra query per row that the
+        // database was short of on launch night (Carter, 2026-12-01: adding
+        // through the review was what slowed the site). Quiet for this request.
+        const qs = REQ.getStore(); if (qs) qs.quietPush = true;
         return applyPostLaunch(env, acct, b, ctx, request);
       }
       // A decision on /open-review. Admins only; open dataset only.
