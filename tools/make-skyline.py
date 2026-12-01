@@ -63,7 +63,7 @@ def poly(pts): return 'M'+' L'.join('%.1f %.1f'%(X(x),Y(h)) for x,h in pts)
 def plen(pts): return sum(math.dist((X(a),Y(b)),(X(c),Y(d))) for (a,b),(c,d) in zip(pts,pts[1:]))
 
 # ---- Steel Vengeance ----
-SV_X=347
+SV_X=567
 _c=183+22*math.cos(math.radians(45))                 # where the lift meets the crest
 SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',22,-135),                                   # the crest, over to straight down
@@ -71,7 +71,7 @@ SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',130,28),('L',20),('A',110,-56),('L',20),    # the speed hill
     ('A',120,28),('L',16)])                          # and level, away into the trees
 # ---- Millennium Force ----
-MF_X=SV_X+400
+MF_X=SV_X+180                                       # SV's drop crosses the foot of the lift (Carter, 2026-12-01)
 cr=lambda r,a0,a1: r*(math.cos(math.radians(a0))-math.cos(math.radians(a1)))   # height lost on an arc
 _c=310-cr(95,0,45)                                   # where the lift meets the crest
 _d=310-cr(75,0,40)-cr(110,40,65)-cr(250,65,80)       # where the drop reaches 80 degrees
@@ -83,7 +83,7 @@ MF=run(MF_X,12,45,[('L',(_c-12)/math.sin(math.radians(45))),
 MF_LIFT=(MF[0],(MF_X+(_c-12),_c))                    # the straight of the lift, for the lights
 MF_AP=MF_X+(_c-12)+95*math.sin(math.radians(45))     # under the top of the crest
 # ---- Top Thrill Dragster and the tower ----
-TD_X=SV_X+1052
+TD_X=SV_X+832
 
 
 def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
