@@ -1486,9 +1486,12 @@ function lfDraw(){
   ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var l=locOf(id); if(!l) return;
     n[l]=(n[l]||0)+1; if(/, US$/.test(l)) n['United States']=(n['United States']||0)+1; });
   var names=Object.keys(n).filter(function(m){ return !q || m.toLowerCase().indexOf(q)>=0; })
-    .sort(function(a,b){ return (LSEL[b]?1:0)-(LSEL[a]?1:0) || n[b]-n[a] || a.localeCompare(b); });
+    // Countries first, then US states as "Ohio, US", each by how many rides;
+    // a ticked one stays where it is rather than jumping to the front
+    // (Carter, 2026-12-01).
+    .sort(function(a,b){ var sa=/, US$/.test(a)?1:0, sb=/, US$/.test(b)?1:0; return sa-sb || n[b]-n[a] || a.localeCompare(b); });
   $('lflist').innerHTML=names.map(function(m){
-    return '<label><input type="checkbox" data-l="'+esc(m)+'"'+(LSEL[m]?' checked':'')+'><span>'+esc(m.replace(/, US$/,''))+'</span><i>'+n[m]+'</i></label>';
+    return '<label><input type="checkbox" data-l="'+esc(m)+'"'+(LSEL[m]?' checked':'')+'><span>'+esc(m)+'</span><i>'+n[m]+'</i></label>';
   }).join('') || '<p class="mfnote" style="margin:6px 0">Nowhere called that in this list.</p>';
   var k=Object.keys(LSEL).length;
   $('lfn').textContent = k ? String(k) : '';
@@ -1499,7 +1502,7 @@ function mfDraw(){
   var q=($('mfq').value||'').trim().toLowerCase(), n={}, seen={};
   ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var m=CoasterHub.maker(BYID[id]||{}); if(m) n[m]=(n[m]||0)+1; });
   var names=Object.keys(n).filter(function(m){ return !q || m.toLowerCase().indexOf(q)>=0; })
-    .sort(function(a,b){ return (MSEL[b]?1:0)-(MSEL[a]?1:0) || n[b]-n[a] || a.localeCompare(b); });
+    .sort(function(a,b){ return n[b]-n[a] || a.localeCompare(b); });   // ticked ones stay put (Carter, 2026-12-01)
   $('mflist').innerHTML=names.map(function(m){
     return '<label><input type="checkbox" data-m="'+esc(m)+'"'+(MSEL[m]?' checked':'')+'><span>'+esc(m)+'</span><i>'+n[m]+'</i></label>';
   }).join('') || '<p class="mfnote" style="margin:6px 0">No model called that in this list.</p>';
