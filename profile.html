@@ -1442,7 +1442,7 @@ function render(s){
     if(top && Object.keys(parkDays[top]).length>1) lines.push('Most visited: '+plink(top)+' &middot; '+Object.keys(parkDays[top]).length+' days');
     if(newParks) lines.push('<b>'+newParks+'</b> first-time park'+(newParks===1?'':'s'));
     var last=Object.keys(days).sort().pop();
-    document.getElementById('season').innerHTML='<div class="shd"><h2>'+(done?Y+' in review':'Your '+Y).replace('Your ',mine?'Your ':esc(s.userName||'Their')+'\u2019s ')+'</h2>'
+    document.getElementById('season').innerHTML='<div class="shd"><h2>'+(done?Y+' in review':'Your '+Y+' Passport').replace('Your ',mine?'Your ':esc(s.userName||'Their')+'\u2019s ')+'</h2>'
       +(done?'':'<span>Last day '+fmt(last)+'</span>')+'</div>'
       +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+f[1]+'</span></div>'; }).join('')+'</div>'
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
