@@ -133,6 +133,12 @@
   }
   .toplist .cx{padding-left:calc(1.7em + 16px);border-bottom:1px solid var(--line)}
   /* Open row: the name goes to the coaster page, as on Home (Carter, 2026-12-01). */
+  .toplist .pairs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 3px}
+  @media (min-width:561px){ .toplist .pairs{flex:none;margin:0;align-self:center} }
+  .toplist .pairs i{font-style:normal;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .toplist .pairs .pc{color:var(--fg);background-color:var(--steel-tint)}
+  .toplist .pairs .ps{color:var(--muted);border:1px solid var(--line)}
+  .toplist .pairs .ps em{font-style:normal;color:var(--accent2)}
   .toplist a.trow.open .cn{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
   /* Like Home's Global top ten (Carter, 2026-11-24: "bold and bigger"): big
      rank numbers in the display face, steel or wood by the ride, and the name
@@ -1186,8 +1192,8 @@ function render(s){
     var fam=CoasterHub.racingFamilies(s.coasters||[]), rows=[], at={};
     known.forEach(function(c,i){
       var f=fam[c.id], r=f && at[f.key];
-      if(r){ if(r.to===i) r.to=i+1; r.label=f.name; return; }
-      r={c:c, from:i+1, to:i+1, label:null}; rows.push(r); if(f) at[f.key]=r;
+      if(r){ if(r.to===i) r.to=i+1; r.label=f.name; r.sides.push([f.side,i+1]); return; }
+      r={c:c, from:i+1, to:i+1, label:null, sides:f?[[f.side,i+1]]:[]}; rows.push(r); if(f) at[f.key]=r;
     });
     var ten=rows.slice(0,10);
     var slug=CoasterHub.currentUser();
@@ -1200,7 +1206,12 @@ function render(s){
     document.getElementById('toplist').innerHTML=ten.map(function(r){
       var c=r.c;
       return '<a class="trow" data-tp="'+(c.type==='Wood'?'wd':'st')+'" data-cid="'+c.id+'" href="'+esc(CoasterHub.coasterHref(c))+'"><span class="pos fl"><span class="rn">'+(r.to>r.from?r.from+'\u2013'+r.to:r.from)+'</span>'+CoasterHub.flagFor(c)+'</span>'
-        +'<span class="n"><b class="cn">'+esc(r.label||c.name)+'</b><span class="sub">'
+        // A racing pair is two credits (Carter, 2026-12-01: "should more
+        // visually show two different credits"): a "2 credits" tag by the
+        // name, and each side with its own place under it.
+        +'<span class="n"><b class="cn">'+esc(r.label||c.name)+'</b>'
+        +(r.sides.length>1?'<span class="pairs"><i class="pc">'+r.sides.length+' credits</i>'+r.sides.map(function(x){ return '<i class="ps"><em>#'+x[1]+'</em> '+esc(x[0].split('/')[0])+'</i>'; }).join('')+'</span>':'')
+        +'<span class="sub">'
         +'<span class="pl">'+esc(c.park||'')+(((s.parks||{})[c.park]||{}).region?' \u00b7 '+esc(s.parks[c.park].region):'')+'</span>'
         +(CoasterHub.maker(c)?'<span class="mk">'+esc(CoasterHub.maker(c))+'</span>':'')
         +'</span></span></a>';
