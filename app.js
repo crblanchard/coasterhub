@@ -2678,6 +2678,7 @@
     // locations / map"). Add new, Edit and QC are at /add, /edit and /qc.
     // footerContrib();
     footerUnits();
+    loadFriends();
   }
 
   // The controls every header carries on its right: search and whoever is
@@ -4057,7 +4058,7 @@
   })();
   function scoreText(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function globalTally() {
-    if (!globalTallyP) globalTallyP = Promise.all([fetchCoasters(), fetchAllRankings(), fetchSummary(), fetchRankSnapshot()]).then(function (r) {
+    if (!globalTallyP) globalTallyP = Promise.all([fetchCoasters(), fetchAllRankings(), fetchSummary(), fetchRankSnapshot(), loadFriends()]).then(function (r) {
       var byId = {}, cr = {};
       (r[0].coasters || []).forEach(function (c) { byId[c.id] = c; });
       (r[2] || []).forEach(function (u) { cr[u.slug] = u.credits || 0; });
@@ -4229,6 +4230,21 @@
     e.preventDefault(); e.stopPropagation();
     var all = b.nextElementSibling; if (all) { all.hidden = false; b.hidden = true; }
   }, true);
+  // Who you follow, for the Ranked by lists below: loaded once per page as
+  // soon as app.js knows who is signed in (and waited for by globalTally, which
+  // most of those lists already wait on). Empty signed out.
+  var FRIEND_SET = {}, friendsP = null;
+  function loadFriends() {
+    if (!friendsP) friendsP = me().then(function (a) {
+      return a && a.slug ? follows(a.slug).then(function (j) {
+        ((j && j.following) || []).forEach(function (f) { if (f && f.slug) FRIEND_SET[f.slug] = 1; });
+      }) : null;
+    }).catch(function () {});
+    return friendsP;
+  }
+  // One line per place: you (bold) and the riders you follow by name, everyone
+  // else as a count you can tap open — "Cole +1 rider", "1 rider" (Carter,
+  // 2026-12-01: "always show your friends but no other riders").
   function whoByPlace(who, meSlug) {
     var E = searchEsc, by = {};
     (who || []).forEach(function (w) { (by[w.pos] = by[w.pos] || []).push(w); });
@@ -4239,15 +4255,12 @@
         return '<a href="' + E(userPageHref(w.slug, "rankings")) + '"' + (w.slug === meSlug ? ' class="me"' : '') + '>'
           + (w.slug === meSlug ? 'You' : E(w.name || w.slug)) + '</a>';
       };
-      var names = list.map(link).join(', ');
-      // More than three at one place: a count instead of a wall of names,
-      // "6 riders", or "You, 4 other riders" when you are among them; tap the
-      // count for the names (Carter, 2026-12-01).
-      if (list.length > 3) {
-        var mine = list[0].slug === meSlug, n = list.length - (mine ? 1 : 0);
-        names = (mine ? link(list[0]) + ', ' : '') + '<button type="button" class="wmore">' + n + (mine ? ' other' : '') + ' riders</button>'
-          + '<span class="wall" hidden>' + list.slice(mine ? 1 : 0).map(link).join(', ') + '</span>';
-      }
+      var named = list.filter(function (w) { return w.slug === meSlug || FRIEND_SET[w.slug]; });
+      var rest = list.filter(function (w) { return !(w.slug === meSlug || FRIEND_SET[w.slug]); });
+      var names = named.map(link).join(', ');
+      if (rest.length) names += (named.length ? ' ' : '') + '<button type="button" class="wmore">' + (named.length ? '+' : '')
+        + rest.length + ' rider' + (rest.length === 1 ? '' : 's') + '</button>'
+        + '<span class="wall" hidden>' + (named.length ? ', ' : '') + rest.map(link).join(', ') + '</span>';
       return '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>';
     }).join('') + '</div>';
   }
@@ -4658,7 +4671,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

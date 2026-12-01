@@ -6598,11 +6598,7 @@ steel vengeance closer, widen TTD and put the train on top."
 
 ## Saved for later (Carter's ideas, not built yet)
 
-- **"Ranked by" shows only you and friends** (2026-12-01, "maybe later when we
-  have more riders"): in an opened ride's Ranked by list (CoasterHub.whoByPlace),
-  name only you (bold) and the riders you follow; everyone else at that place
-  becomes a count, "1 rider" or "Cole +1 rider", tap to see the names. Needs the
-  signed-in rider's follow list loaded before the lists draw (follows(me.slug)).
+- ~~"Ranked by" shows only you and friends~~ — built 2026-12-01 (Carter changed his mind the same day): whoByPlace + loadFriends in app.js.
 - **Search a fair and a year to see its coasters** (2026-12-01, "huuuuuge
   task"): fair_events has a years column; what's missing is which rides were at
   which fair in which year. Start with fairs riders actually go to.
