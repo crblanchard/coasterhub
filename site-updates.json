@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-01T20:47:16Z",
-   "text": "Log now asks newer riders whether they're riding today or adding past coasters, and the save bar names the date it will save on. An opened coaster now says where a relocated ride ran before or after, with years."
+   "at": "2026-12-01T21:07:07Z",
+   "text": "Log now asks newer riders whether they're riding today or adding past coasters, and the save bar names the date it will save on. Ranking lists show each ride's country flag, and an opened coaster says where a relocated ride ran before or after."
   },
   {
    "at": "2026-12-01T07:32:32Z",

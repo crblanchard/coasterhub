@@ -149,6 +149,9 @@
   .rrow .mrow .grip{font-size:.85rem;opacity:.8}
   .rrow .mrow.drag{opacity:.45}
   .rrow .pos.rng{min-width:auto;font-size:.82rem;letter-spacing:-.02em}
+  .rrow .rfl{flex:none;display:flex;align-items:center;margin:0 2px 0 -3px}
+  .rrow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+  @media (max-width:560px){ .rrow .rfl .cflag{width:17px;height:12.75px} }
   .rrow .nm b .cnt{color:var(--accent2);font-weight:800;font-size:.8rem;margin-left:7px}
   .rrow .acts .exp{font-weight:700}
   /* `flex: 0 0 100%` is NOT 100%: min-width defaults to auto, so this panel
@@ -1625,7 +1628,7 @@ function renderRank(){
       +'<button class="del lone" data-del="'+i+'" title="Remove from your ranking" aria-label="Remove from your ranking">\u00d7</button>'
       +'<span class="grip" data-grip="'+i+'" aria-hidden="true">\u283f</span>'
       +'<button class="swdel" data-del="'+i+'" tabindex="-1">Remove</button>'
-      +'<span class="pos rng">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'
+      +'<span class="pos rng">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'+rflag(b.ids)
       +headLinks(one, b.g.name)
       // Its better side's Global place, as the wide row below shows it
       // (Carter, 2026-11-02: Gemini read blank where its number should be).
@@ -1640,11 +1643,11 @@ function renderRank(){
     // unchanged — you just answer for it once.
     var head = b.g
       ? '<span class="pos rng">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'
-        +'<span class="nm"><b>'+esc(b.g.name)+'<span class="cnt">\u00d7'+b.ids.length+'</span>'
+        +rflag(b.ids)+'<span class="nm"><b>'+esc(b.g.name)+'<span class="cnt">\u00d7'+b.ids.length+'</span>'
         +CHEV+'</b>'
         +'<span class="sub"><span class="pl">'+esc(b.g.note||'the same ride at '+b.ids.length+' parks')+'</span>'
         +'</span></span>'
-      : '<span class="pos">'+(b.from+1)+'</span>'
+      : '<span class="pos">'+(b.from+1)+'</span>'+rflag(b.ids)
         +headLinks(one);
     var key = b.g ? catKey(b.g) : '';
     var numbered = b.g ? !!NUMS[key] : false;
@@ -3300,6 +3303,14 @@ function srowName(c, mk, label){
 }
 // A ranked row's head: the coaster, park, location and maker, each a link to
 // its page — live only once the row is open (see the click handlers).
+// The country's flag beside the number on every row of a rider's list, yours
+// or anyone's (Carter, 2026-12-01). A group gets one only when every ride in
+// it is in the same country. Not a link: tapping a row opens it.
+function rflag(ids){
+  var f=ids.map(function(id){ return CoasterHub.flagFor(BYID[id]||{}); });
+  if(!f[0] || f.some(function(x){ return x!==f[0]; })) return '';
+  return '<span class="rfl">'+f[0].replace(/^<span[^>]*>|<\/span>$/g,'')+'</span>';
+}
 function headLinks(c, name){
   var L=function(t,h){ return h ? '<a href="'+esc(h)+'">'+esc(t)+'</a>' : esc(t); };
   var mk=CoasterHub.maker(c);
