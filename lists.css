@@ -300,7 +300,7 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 /* The ×3 re-ride count was 3.6:1 in amber on white (critique, 2026-10-02). */
 :root[data-theme="light"] a.crow .lap{color:#93600f}
 /* Who ranked a Global ride where (CoasterHub.whoByPlace): one line per place. */
-.wplaces{display:flex;flex-direction:column;gap:5px;margin:4px 0 12px;font-size:.88rem;line-height:1.4}
+.wplaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 14px;margin:4px 0 12px;font-size:.88rem;line-height:1.4}
 .wpl{display:flex;gap:10px;align-items:baseline}
 .wpl b{flex:none;min-width:2.4em;color:var(--accent2);font-weight:800;font-variant-numeric:tabular-nums}
 .wpl span{min-width:0;color:var(--muted)}
@@ -353,6 +353,4 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 .mlist .visit .vloc{display:block;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.35;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* A ticket row with a place under the park stacks the two (Carter, 2026-12-01: "below park names"). */
 .mlist .visit .mtwo:has(.vloc){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
-.wplaces .wrest{display:flex;flex-direction:column;gap:5px}
-.wplaces .wrest[hidden]{display:none}
-.wplaces .wplmore{align-self:flex-start;padding:0;margin-top:2px;border-style:none;background-color:transparent;font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);cursor:pointer}
+@media (max-width:420px){.wplaces{grid-template-columns:repeat(2,minmax(0,1fr))}}

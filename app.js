@@ -4230,15 +4230,6 @@
     e.preventDefault(); e.stopPropagation();
     var all = b.nextElementSibling; if (all) { all.hidden = false; b.hidden = true; }
   }, true);
-  if (typeof document !== "undefined") document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".wplaces .wplmore");
-    if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    var rest = b.previousElementSibling, open = rest && rest.hidden;
-    if (rest) rest.hidden = !open;
-    var n = rest ? rest.children.length : 0;
-    b.textContent = open ? 'Show less' : 'Show ' + n + ' more place' + (n === 1 ? '' : 's');
-  }, true);
   // Who you follow, for the Ranked by lists below: loaded once per page as
   // soon as app.js knows who is signed in (and waited for by globalTally, which
   // most of those lists already wait on). Empty signed out.
@@ -4272,13 +4263,8 @@
         + '<span class="wall" hidden>' + (named.length ? ', ' : '') + rest.map(link).join(', ') + '</span>';
       return '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>';
     });
-    // Three places, then the rest behind a tap (Carter, 2026-12-01: "should be
-    // consolidated to three lines").
-    var FOLD = 3, more = lines.length - FOLD;
-    return '<div class="wplaces">' + lines.slice(0, FOLD).join('')
-      + (more > 0 ? '<div class="wrest" hidden>' + lines.slice(FOLD).join('') + '</div>'
-        + '<button type="button" class="wplmore">Show ' + more + ' more place' + (more === 1 ? '' : 's') + '</button>' : '')
-      + '</div>';
+    // In three columns (Carter, 2026-12-01: "I meant three columns not three rows").
+    return '<div class="wplaces">' + lines.join('') + '</div>';
   }
 
   // The footer's contributor links: Add new for anyone signed in (adding a
