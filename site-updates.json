@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-01T01:32:14Z",
+   "text": "Home's top 10 is tidier, without the extra line under its heading."
+  },
+  {
    "at": "2026-11-30T23:14:05Z",
    "text": "Pressing Enter in search opens a full results page, search finds parks by their former names, and top 10s show each ride's country flag beside its rank. Country and state pages open with their flag and a map of their parks, and park pages show the flag beside their location."
   },
