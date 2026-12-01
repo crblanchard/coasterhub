@@ -46,3 +46,11 @@ PRODUCT.md
 .git
 .dev.db
 .dev.db-*
+
+# More internal files that were being served (2026-12-01): the GitHub workflow
+# files, wrangler's local scratch folder, and the models to-do list. robots.txt
+# also lost its long comments that day: it is public, and the notes about
+# crawler costs belong in COASTERHUB_HANDOFF.md, not on the site.
+.github/
+.wrangler/
+missing-models.md
