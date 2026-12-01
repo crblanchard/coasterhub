@@ -238,19 +238,6 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   if(meta.lat!=null && meta.lon!=null && !CoasterHub.traveling(meta))
     $('crumb').insertAdjacentHTML('beforeend','<a class="crumbmap" href="/map?park='+encodeURIComponent(CoasterHub.slugify(PARK))+'">Map</a>');
   CoasterHub.youStrip($('you'), mine);
-  // Where this park sits among the reader's parks, ranked from their coaster
-  // ranking (CoasterHub.parkRanks, 2026-11-17). Joins the "you" line; nothing
-  // when they have ranked nothing here.
-  CoasterHub.you().then(function(y){
-    if(!y || !y.ranked) return;
-    return CoasterHub.fetchCoasters().then(function(r){
-      var byId={}; (r.coasters||[]).forEach(function(c){ byId[c.id]=c; });
-      var P=CoasterHub.parkRanks(y.rank, byId), at=-1;
-      P.forEach(function(p,i){ if(at<0 && p.park===PARK) at=i; });
-      var el=$('you'); if(at<0 || !el || el.hidden) return;
-      el.innerHTML+=' \u00b7 your <a href="'+CoasterHub.userPageHref(y.slug,'rankings')+'#parks" style="color:inherit"><b>#'+(at+1)+'</b> park</a> of '+P.length;
-    });
-  }).catch(function(){});
   var open=mine.filter(function(c){return !c.closed;}).length;
   var gone=mine.length-open;
   // The list heading used to add "· oldest opened 1990"; that went with the

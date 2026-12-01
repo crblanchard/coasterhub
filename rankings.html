@@ -327,21 +327,6 @@
   .gfilt[hidden],.findbar[hidden],.srow[hidden]{display:none}
   /* Parks ranked from the list (2026-11-17): a quiet link under the list, and
      a view of its own in place of the list. */
-  .parkslink{margin:18px 0 0;font-size:.88rem}
-  .parkslink a{color:var(--accent2);font-weight:600;text-decoration:none}
-  .parkslink[hidden],#pane_parks[hidden],#mine:not(.readonly) .parkslink{display:none}
-  .pkback{margin:0 0 6px;font-size:.88rem}
-  .pkback a{color:var(--accent2);font-weight:600;text-decoration:none}
-  .pkr{border-top:1px solid var(--line)}
-  .pkr .pk{display:flex;gap:14px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line)}
-  .pkr .pk .pos{flex:none;width:2.2em;font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums}
-  .pkr .pk .pn{flex:1;min-width:0}
-  .pkr .pk .pn a.pkn{color:var(--fg);font-weight:700;font-size:.95rem;text-decoration:none}
-  .pkr .pk .pn a.pkn:hover{color:var(--accent2)}
-  .pkr .pk .pn .rg{color:var(--muted);font-size:.8rem;font-weight:600;margin-left:6px;white-space:nowrap}
-  .pkr .pk .pn .rs{display:block;color:var(--muted);font-size:.85rem;line-height:1.5;margin-top:2px}
-  .pkr .pk .pn .rs a{color:var(--fg);font-weight:500;text-decoration:none}
-  .pkr .pk .pn .rs a:hover{color:var(--accent2)}
   .catpill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);
            border:1px solid var(--line);border-radius:99px;padding:7px 14px;margin:0;
            color:var(--fg);font-size:.85rem;font-weight:600;text-decoration:none}
@@ -845,14 +830,8 @@
       <p class="edithint">Drag the handle, or tap a number to move it to a spot.<span class="swhint"> Swipe left to remove.</span></p>
       <div class="rank" id="ranklist"></div>
       <div class="hint" id="rank_empty" style="display:none">Nothing ranked yet.</div>
-      <p class="parkslink" id="parkslink" hidden><a href="#parks">See parks ranked &rarr;</a></p>
     </div>
 
-    <div id="pane_parks" hidden>
-      <p class="pkback"><a href="#" id="pkback">&larr; Back to the list</a></p>
-      <p class="mfnote" id="pk_sub"></p>
-      <div class="pkr" id="pkr"></div>
-    </div>
 
     <div id="pane_add" style="display:none">
       <div class="bar">
@@ -1265,48 +1244,15 @@ if(!slug){
     document.title=nm+'’s Rankings — Coaster Hub';
 
     $('loading').style.display='none'; $('mine').style.display='block'; $('howfoot').hidden=false;
-    wire(); mfWire(); renderRank(); renderAdd(); loadGlobal(); compareWithMe(nm); parksWire(nm);
+    wire(); mfWire(); renderRank(); renderAdd(); loadGlobal(); compareWithMe(nm);
     // And again once everything is drawn: whichever of these two runs last is
     // the one that finds both the categories and the ownership in place.
     maybeOfferJoins();
   }).catch(function(e){ console.error(e); $('loading').textContent='Couldn’t load your coasters.'; });
 }
 
-// Parks ranked from this list (Carter, 2026-11-17: "don't want to make it super
-// prominent"): a small link under the list opens #parks, which takes the
-// list's place until Back. Scored by CoasterHub.parkRanks — a park's best
-// ride counts in full, its second half, its third a quarter.
-function parksWire(nm){
-  var cameFromList=false;
-  function draw(){
-    var rank={}; ORDER.forEach(function(id,i){ rank[id]=i+1; });
-    var P=CoasterHub.parkRanks(rank, BYID);
-    $('pk_sub').innerHTML=(OWN?'Your':nm+'&rsquo;s')+' parks, from where their best three rides sit on '+(OWN?'your':'this')+' list.';
-    $('pkr').innerHTML=P.map(function(p,i){
-      var top=p.rides.slice(0,3).map(function(r){ var c=BYID[r.id]||{}; return '<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name||'')+'</a> #'+r.rank; }).join(' &middot; ')
-        +(p.n>3?' &middot; +'+(p.n-3)+' more':'');
-      var rg=(BYID[p.rides[0].id]||{}).loc||'';
-      return '<div class="pk"><span class="pos">'+(i+1)+'</span><div class="pn"><a class="pkn" href="'+esc(CoasterHub.parkHref(p.park))+'">'+esc(p.park)+'</a>'
-        +(rg?'<span class="rg">'+esc(rg.replace(/, US$/,''))+'</span>':'')+'<span class="rs">'+top+'</span></div></div>';
-    }).join('');
-  }
-  function show(){
-    var on=location.hash==='#parks' && ORDER.length>0;
-    $('pane_parks').hidden=!on;
-    $('pane_rank').style.display = on ? 'none' : (view==='rank' ? 'block' : 'none');
-    var bar=document.querySelector('#mine > .bar'); if(bar) bar.style.display = on ? 'none' : '';
-    if(on){ draw(); window.scrollTo({top:0, behavior:'instant'}); }
-  }
-  $('parkslink').hidden = ORDER.length<5;
-  // A full path, not a bare "#parks": this page has <base href="/">, which
-  // would send a bare hash to the home page.
-  var go=$('parkslink').querySelector('a');
-  go.href=location.pathname+location.search+'#parks';
-  go.addEventListener('click', function(){ cameFromList=true; });
-  $('pkback').onclick=function(e){ e.preventDefault(); if(cameFromList) history.back(); else { history.replaceState(null,'',location.pathname+location.search); show(); } };
-  window.addEventListener('hashchange', show);
-  show();
-}
+// Parks ranked from a list (#parks) were removed 2026-12-01 (Carter: "just
+// complicated and not super useful").
 
 // On someone else's list: how much you agree, and the ride you split on most
 // (Carter, 2026-10-05, "Compare with a friend"). Agreement is the share of
