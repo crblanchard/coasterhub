@@ -1056,6 +1056,7 @@ const ADMIN_WORDS = {
   import: (n) => "imported " + (n || "") + " rides",
   user_renamed: (n, s) => "renamed to " + (s || "something new"),
   report: (n, s) => "reported " + (s || "a rider"),
+  followed: (n, s) => "followed " + (s || "someone"),
   came_on: () => "is on Coaster Hub",
   signed_in: () => "signed in",
 };
@@ -1066,12 +1067,14 @@ function notifyOn(env, slug, kind) {
   const ctx = REQ.getStore();
   if (ctx && env.FCM_SERVICE_ACCOUNT && slug) ctx.waitUntil(pushAdmins(env, kind, slug, null, null).catch(() => {}));
 }
-async function pushAdmins(env, kind, actor, subject, n) {
+// `skip`: an admin who already got their own notification for this (the one
+// being followed), so they are not told twice.
+async function pushAdmins(env, kind, actor, subject, n, skip) {
   if (!env.FCM_SERVICE_ACCOUNT) return;
   let admins = [];
   try { admins = (await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results.map(r => r.slug); }
   catch (e) { return; }
-  admins = admins.filter(a => a !== actor);
+  admins = admins.filter(a => a !== actor && a !== skip);
   if (!admins.length) return;
   let who = actor || "Someone";
   if (actor) { try { const u = await env.DB.prepare("SELECT name FROM users WHERE slug = ?").bind(actor).first(); if (u && u.name) who = u.name; } catch (e) {} }
@@ -4000,6 +4003,10 @@ export default {
           if (fresh && fresh.meta && fresh.meta.changes) {
             ctx.waitUntil(sendPush(env, [slug], { title: (acct.name || acct.slug) + " followed you",
               body: "See their count and follow them back.", url: "/user/" + acct.slug }).catch(() => {}));
+            // Every follow, to the admins too (Carter, 2026-12-01: "Do I get
+            // notifications if anyone follows anyone else ... Just me"). An
+            // admin being followed already has the "followed you" one above.
+            ctx.waitUntil(pushAdmins(env, "followed", acct.slug, them.name || slug, null, slug).catch(() => {}));
           }
         } else {
           await env.DB.prepare("DELETE FROM follows WHERE follower = ? AND followee = ?")

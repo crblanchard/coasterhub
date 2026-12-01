@@ -3088,6 +3088,14 @@ async function main() {
     db.exec("INSERT INTO coasters (id,name,park,type) VALUES (996,'Q','Push Park','Steel')");
     r = await pushCall("POST", "/api/rides", { cookie: ann, body: { user: a, d: today, entries: [{ c: 996, n: 1 }] } });
     check("...but not about the admin's own", !r.sent.some(m => m.token === "t-ann"), JSON.stringify(r.sent));
+    // Follows between two other riders reach the admin too (2026-12-01); a
+    // follow OF the admin is the one "followed you", not two.
+    const carl = await signedUp(db, "pc@x.y", "Push Carl");
+    r = await pushCall("POST", "/api/follow/" + b, { cookie: carl, body: {} });
+    check("admin: someone following someone else notifies the admin",
+      r.sent.some(m => m.token === "t-ann" && m.notification.title === "Push Carl followed Push Bob"), JSON.stringify(r.sent));
+    r = await pushCall("POST", "/api/follow/" + a, { cookie: bob, body: {} });
+    check("...and the admin being followed hears it once", r.sent.filter(m => m.token === "t-ann").length === 1, JSON.stringify(r.sent));
 
     // Someone coming on (2026-11-03): after 3+ hours away, once, to the admins.
     db.exec("UPDATE accounts SET seen = datetime('now','-5 hours') WHERE email = 'pb@x.y'");
