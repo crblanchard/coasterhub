@@ -121,7 +121,7 @@ nav.links a.navlog:hover,nav.links a.navlog.active{color:var(--onaccent);filter:
   --panel:rgba(255,255,255,.12); --soft:rgba(255,255,255,.10); --tint:rgba(255,255,255,.12); --tint2:rgba(255,255,255,.20);
   color:var(--fg);
   background-color:#050b1b;
-  background-image:url(/skyline-night.svg?v=21);
+  background-image:url(/skyline-night.svg?v=22);
   background-repeat:no-repeat;background-position:right max(24px,calc(50vw - 516px)) bottom 0;background-size:auto min(150px,80%,max(58px,calc(30.7vw - 167px)))}
 /* A little park skyline — Steel Vengeance, Millennium Force, Top Thrill Dragster and an to scale (2026-12-01; it was a Magnum-style coaster, a Ferris wheel, a
    drop tower and swings (Carter, 2026-09-29); tools/make-skyline.py) — standing on the band's floor at the right,
@@ -151,7 +151,7 @@ section.hero br.ph{display:none}
 :root[data-theme="light"] .hero{background-color:#d3e8f9;
   --fg:#16181b; --muted:#43505a; --accent2:#0a6aa0; --line:rgba(10,80,110,.22);
   --panel:rgba(255,255,255,.55); --soft:rgba(10,106,160,.06); --tint:rgba(10,106,160,.08); --tint2:rgba(10,106,160,.14);
-  background-image:url(/skyline-day.svg?v=21),linear-gradient(180deg,#cfe5f9,#e6f2fc);
+  background-image:url(/skyline-day.svg?v=22),linear-gradient(180deg,#cfe5f9,#e6f2fc);
   background-size:auto min(150px,80%,max(58px,calc(30.7vw - 167px))),100% 100%;
   background-position:right max(24px,calc(50vw - 516px)) bottom 0,0 0}
 :root[data-theme="light"] .hero:has(.herotop){background-image:linear-gradient(180deg,#cfe5f9,#e6f2fc)!important;background-size:100% 100%!important;background-position:0 0!important}
@@ -1197,20 +1197,20 @@ body{background-image:none}
    and timber (skyline-paint-*.svg, tools/make-skyline.py). Same sizes and
    places as before, so the phone rules above still apply. */
 .hero{background-color:#070b22;
-  background-image:url(/skyline-paint-night.svg?v=7),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
+  background-image:url(/skyline-paint-night.svg?v=8),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
   background-size:auto min(150px,80%,max(58px,calc(30.7vw - 167px))),100% 100%;
   background-position:right max(24px,calc(50vw - 516px)) bottom 0,0 0}
 /* Desktop: the park fills more of the band (Carter, 2026-11-27: "on desktop make
    the skyline bigger for sure"). */
 @media (min-width:900px){ .hero{background-size:auto min(190px,96%,max(58px,calc(30.7vw - 167px))),100% 100%} }
 :root[data-theme="light"] .hero{background-color:#9fd2f7;
-  background-image:url(/skyline-paint-day.svg?v=7),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
+  background-image:url(/skyline-paint-day.svg?v=8),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
   --muted:#33424e;--line:rgba(10,60,90,.22)}
 .hero:has(.herotop){background-image:var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:100% 100%!important;background-position:0 0!important}
 /* The profile's night band gets the lit park back (Carter, 2026-11-25), small
    and low at the right, under the count; day stays plain sky. Not on a phone,
    where it would sit behind the count and the buttons. */
-@media (min-width:641px){ html.pg-profile:not([data-theme="light"]) .hero:has(.herotop){background-image:url(/skyline-paint-night.svg?v=7),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
+@media (min-width:641px){ html.pg-profile:not([data-theme="light"]) .hero:has(.herotop){background-image:url(/skyline-paint-night.svg?v=8),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
 /* The rider badge on the light sky was 3.6:1; a deeper blue reads (critique). */
 :root[data-theme="light"] .hero .badge,:root[data-theme="light"] .hero .profedit .un,:root[data-theme="light"] .hero .profedit button.edit.un{color:#074a75;border-color:rgba(7,74,117,.35)}
 :root[data-theme="light"] .hero:has(.herotop){background-image:var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
