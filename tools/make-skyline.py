@@ -20,9 +20,7 @@
 #     twists 90 degrees going up and 270 coming down, so the top hat stands ACROSS
 #     the launch: from here it is a tall arch, and the pull-up and pull-out are
 #     end on. The sides are straight up, 80 ft
-#     apart, with six platforms, cross-bracing between them, and a half circle over the top;
-#   - a 300 ft S&S tower complex: three lattice masts on a triangle (the back one
-#     drawn lighter) under a pointed crown, a carriage on each.
+#     apart, with six platforms, cross-bracing between them, and a half circle over the top.
 # Pull-out radii come from the rides' speeds at about 4 g; nothing is stretched to
 # fit, the rides overlap instead. A low treeline hides the feet.
 # index.html's train run and December lights read the 'rail' and 'train' paths
@@ -65,7 +63,7 @@ def poly(pts): return 'M'+' L'.join('%.1f %.1f'%(X(x),Y(h)) for x,h in pts)
 def plen(pts): return sum(math.dist((X(a),Y(b)),(X(c),Y(d))) for (a,b),(c,d) in zip(pts,pts[1:]))
 
 # ---- Steel Vengeance ----
-SV_X=332
+SV_X=347
 _c=183+22*math.cos(math.radians(45))                 # where the lift meets the crest
 SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',22,-135),                                   # the crest, over to straight down
@@ -86,7 +84,6 @@ MF_LIFT=(MF[0],(MF_X+(_c-12),_c))                    # the straight of the lift,
 MF_AP=MF_X+(_c-12)+95*math.sin(math.radians(45))     # under the top of the crest
 # ---- Top Thrill Dragster and the tower ----
 TD_X=SV_X+1052
-ST_X=SV_X+318                                        # between Steel Vengeance's drop and Millennium Force's lift (Carter, 2026-12-01)
 
 
 def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
@@ -242,24 +239,6 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     train(SV,plen(SV[:1])+sum(math.dist(a,b) for a,b in zip(SV[:drop],SV[1:drop]))+212,6)   # a train over the speed hill
     if light: L(poly(SV),plen(SV),part='coaster')
 
-    # ---------- the S&S tower: three masts on a triangle ----------
-    use('tower')
-    t=ST_X; MT=258                                        # the masts' tops; crown and spire reach 300 ft
-    def mast(mx,a):
-        S(ln(mx-4,0,mx-4,MT)+' '+ln(mx+4,0,mx+4,MT),.75,a)
-        z='M%.1f %.1f'%(X(mx-4),Y(0)); y=0; f=1
-        while y<MT-8:
-            y+=9; z+=' L%.1f %.1f'%(X(mx+4*f),Y(y)); f=-f
-        S(z,.36,.6*a)
-    car=lambda mx,hh: F('M%.1f %.1f h%.1f v%.1f h-%.1f Z'%(X(mx-8.5),Y(hh+10),X(17),X(10),X(17)))
-    mast(t,.7); car(t,148)                                # the far mast, lighter
-    for mx,hh in ((t-23,222),(t+23,58)): mast(mx,1); car(mx,hh)
-    S(ln(t-29,MT,t+29,MT)+' '+ln(t-29,MT+7,t+29,MT+7)+' '+ln(t-29,MT,t-29,MT+7)+' '+ln(t+29,MT,t+29,MT+7),.9)
-    crown='M%.1f %.1f L%.1f %.1f L%.1f %.1f'%(X(t-29),Y(MT+7),X(t),Y(290),X(t+29),Y(MT+7))
-    S(crown,.9); S(ln(t-12,MT+7,t,290)+' '+ln(t+12,MT+7,t,290),.4,.7); S(ln(t,290,t,300),.7)
-    if light:
-        L(crown,2*math.hypot(X(29),X(290-MT-7)),4.5,part='tower'); beacons.append((X(t),Y(300)-2))
-
     # ---------- treeline: low along the floor, a little higher between the rides ----------
     def env(x):
         return (4+3.5*math.exp(-((x-X(SV_X+30))/16)**2)+3*math.exp(-((x-X(SV_X+600))/22)**2)
@@ -289,7 +268,6 @@ DAY=dict(track='#0e6f78',struct='#4b8c9c',train='#16181b',wood='#b4581f',tower='
 open(out+'/skyline-paint-day.svg','w').write(build('#4b8c9c',.9,trees=('#2f6f5a',.2),bg='#fbe3c4',paint=DAY))
 open(out+'/skyline-paint-night.svg','w').write(build('#ffffff',.36,'#ffcc1f',trees=('#000000',.45),bg='#0b0f2a',
     paint=dict(wood='#ffd9b8'),bulbs=dict(tower='#ffad5c')))
-# What index.html needs (the December lights along the lift, the star on the spire):
+# What index.html needs (the December lights along Millennium Force's lift):
 (ax,ah),(bx,bh)=MF_LIFT
 print('lift  %.1f %.1f -> %.1f %.1f'%(X(ax),Y(ah),X(bx),Y(bh)))
-print('spire %.1f %.1f'%(X(ST_X),Y(300)))

@@ -6590,3 +6590,4 @@ steel vengeance closer, widen TTD and put the train on top."
   prints (`lift`, `spire`); paste them in again if the layout moves.
 - Later the same day (Carter): Steel Vengeance's second (116 ft) hill is removed; Dragster's top is a perfect half circle with no train on it.
 - And the S&S tower stands between Steel Vengeance and Millennium Force (Carter: "put power tower between sv and Millie? Then that's good"), so left to right: Steel Vengeance, tower, Millennium Force, Dragster.
+- Final (Carter): the S&S tower is removed, "just have the three coasters". Left to right: Steel Vengeance, Millennium Force, Top Thrill Dragster. The December star went with it.
