@@ -168,6 +168,13 @@
     #records .rec .tag{width:auto;justify-self:start;padding:3px 10px}
     #records .rec .rval{grid-column:2;grid-row:1}
     #records .rec .rname{grid-column:1 / -1;grid-row:2}
+    /* Tighter on a phone, the park on the name's line (Carter, 2026-12-01:
+       "shrink this on mobile put parks next to coaster names"). */
+    #records .rec{gap:3px 10px;padding:7px 2px}
+    #records .rec .tag{padding:2px 8px;font-size:.6rem}
+    #records .rec .rname{font-size:.9rem}
+    #records .rec .rval{font-size:.88rem}
+    #records .rec .rname .rsub{display:inline;margin-left:6px;font-size:.78rem}
   }
   /* On this day's "park · N yrs ago" can be long ("Nickelodeon Universe Theme
      Park · 7 yrs ago"); as an unwrappable column beside the name it pushed the
