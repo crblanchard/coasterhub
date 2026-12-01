@@ -4075,7 +4075,11 @@
         cs.forEach(function (c) {
           var k = rideKey(c); if (seen[k]) return; seen[k] = 1;
           var g = st.glob[k]; if (!g) return;
-          if (g.n < 2) { one++; return; }
+          // No Global place (fewer lists than the bar, st.glob.min, which rises
+          // with the site: 3 from 41 lists): left out. Testing n < 2 let rides
+          // on exactly 2 lists in with no place, and their undefined pos broke
+          // the sort, so Home's top 10 showed #1, #2, #3, #14... (2026-12-01).
+          if (!g.pos) { one++; return; }
           if (g.under) return;   // the pair's other side: shown inside its row
           rows.push({ c: c, n: g.n, score: g.score, who: g.who, pos: g.pos, g: g });
         });
