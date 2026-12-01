@@ -4106,7 +4106,9 @@
             + '</span>'
             + chev + '</a>';
         }).join("") + '</div>' + more(rows.length) : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet. Rank yours and it could be the first.</p>')
-          + (one && !opts.moreHref ? '<p class="rnone">' + one + ' more on only one list.</p>' : '');
+          // Rides ranked but short of the bar for a Global place (st.glob.min,
+          // 3 at 60+ lists), not "only one list" (Carter, 2026-12-01).
+          + (one && !opts.moreHref ? '<p class="rnone">' + one + ' more on fewer than ' + ((st.glob && st.glob.min) || 2) + ' lists.</p>' : '');
       }
       el.innerHTML = '<div class="sect rhead"><span>' + E(opts.title ? opts.title(st.view) : "Rankings") + '</span>' + sw + '</div>' + body;
       Array.prototype.forEach.call(el.querySelectorAll("[data-rv]"), function (a) {
