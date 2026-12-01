@@ -120,7 +120,7 @@
     background-position:right max(20px,calc(50vw - 520px)) bottom 0,0 0;
     --muted:#33424e;--line:rgba(10,60,90,.22)}
   @media (max-width:640px){
-    section.hero.home,:root[data-theme="light"] section.hero.home{background-size:auto 80px,100% 100%!important;background-position:right 10px bottom 0,0 0!important}
+    section.hero.home,:root[data-theme="light"] section.hero.home{background-size:auto 112px,100% 100%!important;background-position:right 6px bottom 0,0 0!important}
     section.hero.home{padding-bottom:var(--hero-b,4px)}
   }
   .hero.home h1.wide,.hero.home .heroyou h1{font-family:var(--display);font-stretch:118%;font-weight:850;
@@ -149,11 +149,11 @@
   section.hero.home .skydeco{position:absolute;bottom:0;right:max(20px,calc(50vw - 520px));height:min(190px,82%,max(64px,calc(36vw - 190px)));aspect-ratio:662/200;pointer-events:none;z-index:0}
   section.hero.home .skydeco svg,section.hero.home .skysnow svg{display:block;width:100%;height:100%}
   section.hero.home .skysnow{position:absolute;inset:0;pointer-events:none;z-index:0}
-  @media (max-width:640px){ section.hero.home .skydeco{right:10px;height:80px} }
+  @media (max-width:640px){ section.hero.home .skydeco{right:6px;height:112px} }
   section.hero.home .trainrun{position:absolute;bottom:0;right:max(20px,calc(50vw - 520px));height:min(190px,82%,max(64px,calc(36vw - 190px)));aspect-ratio:662/200;pointer-events:none;z-index:0}
   section.hero.home .trainrun svg{display:block;width:100%;height:100%}
   section.hero.home > .container{position:relative;z-index:1}
-  @media (max-width:640px){ section.hero.home .trainrun{right:10px;height:80px} }
+  @media (max-width:640px){ section.hero.home .trainrun{right:6px;height:112px} }
   /* The split-flap count (Carter, 2026-11-26): each digit a dark tile with
      the seam across its middle; .flip folds the top half down. */
   .hero.home .heroyou h1 .n{display:inline-flex;align-items:stretch;gap:.06em;vertical-align:baseline}
@@ -275,10 +275,11 @@
      the page was tried the same day and taken out: "I don't really like it".) */
   section.hero.home{position:relative}
   section.hero.home > .container{position:relative;z-index:1}
-  section.hero.home::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;pointer-events:none;
+  section.hero.home::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;pointer-events:none;
     /* Eased, so the sky thins into the page instead of passing through a grey
        band where half-sky meets half-paper (critique, 2026-11-27). */
-    background-image:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent) 0%,color-mix(in srgb,var(--bg) 18%,transparent) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 60%,color-mix(in srgb,var(--bg) 85%,transparent) 82%,var(--bg) 100%)}
+    /* Short, so the rides stay clear above it (Carter, 2026-12-01: "make the fade less prominent"). */
+    background-image:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent) 0%,color-mix(in srgb,var(--bg) 35%,transparent) 50%,color-mix(in srgb,var(--bg) 80%,transparent) 85%,var(--bg) 100%)}
   /* The rank card as a ticket: notched sides, a dashed tear, the action on the stub.
      .park-scoped so these beat the plain card rules further down the sheet. */
   .park .rankcta{gap:0;flex-wrap:nowrap;padding:0 0 0 22px;border:0;border-radius:10px;
@@ -323,6 +324,8 @@
   @media (max-width:640px){
     html .hero.home .heroyou p.hy_geo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:max-content;
       margin:12px 0 0;padding:7px 12px;border-radius:12px;font-size:.8rem;line-height:1.25}
+    /* Solid at night, so Steel Vengeance's lift passes behind it, not through the words (2026-12-01). */
+    :root:not([data-theme="light"]) .hero.home .heroyou p.hy_geo{position:relative;z-index:1;background-color:#1a1f40}
     .hero.home .heroyou p.hy_geo span + span::before{content:none}
     .hero.home .heroyou p.hy_geo b{display:inline-block;min-width:2.1em;text-align:right;margin-right:5px}
     .hero.home .heroyou:has(#hy_geo:not([hidden])){padding-bottom:14px}

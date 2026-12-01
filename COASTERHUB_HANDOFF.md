@@ -6591,3 +6591,4 @@ steel vengeance closer, widen TTD and put the train on top."
 - Later the same day (Carter): Steel Vengeance's second (116 ft) hill is removed; Dragster's top is a perfect half circle with no train on it.
 - And the S&S tower stands between Steel Vengeance and Millennium Force (Carter: "put power tower between sv and Millie? Then that's good"), so left to right: Steel Vengeance, tower, Millennium Force, Dragster.
 - Final (Carter): the S&S tower is removed, "just have the three coasters". Left to right: Steel Vengeance, Millennium Force, Top Thrill Dragster. The December star went with it.
+- Phones (Carter, same day: "sizing is weird make it bigger and make the fade less prominent"): Home's skyline is 112px tall (was 80), the mist under the hero is 28px (was 72), and the parks/states box is solid at night so the lift passes behind it.
