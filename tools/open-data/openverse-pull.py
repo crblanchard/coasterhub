@@ -11,8 +11,7 @@ fixed parks with no photo from any other source.
 For each, one search: "<ride> <park>" (a park: its name). A result counts only
 when its title or tags name BOTH the ride and the park (a park: the park) —
 "Boomerang" alone matches hundreds of rides — and only under a licence that
-allows commercial use and changes (CC0, public domain, BY, BY-SA; never NC or
-ND). Up to 10 per coaster or park, wide and large first. Author, licence, its
+allows commercial use (CC0, public domain, BY, BY-SA, BY-ND; never NC). Up to 10 per coaster or park, wide and large first. Author, licence, its
 link and the photo's own page are kept for the credit line.
 
 Writes tools/open-data/openverse.json:
@@ -29,7 +28,7 @@ UA = 'CoasterHubBot/1.0 (https://coasterhub.org)'
 API = 'https://api.openverse.org/v1/images/'
 IN = 'tools/open-data/openverse-wanted.json'
 OUT = 'tools/open-data/openverse.json'
-OK_LIC = {'cc0', 'pdm', 'by', 'by-sa'}
+OK_LIC = {'cc0', 'pdm', 'by', 'by-sa', 'by-nd'}   # ND too (Carter, 2026-12-02); never NC
 GENERIC = {'park', 'parks', 'amusement', 'theme', 'the', 'and', 'of', 'de', 'la', 'le', 'resort', 'fun', 'parc', 'parque',
            'freizeitpark', 'attractiepark', 'pleasure', 'family', 'land', 'world', 'adventure', 'city', 'water', 'beach',
            'kingdom', 'amusements', 'pier', 'gardens', 'garden', 'center', 'centre', 'zoo', 'shows', 'show', 'inc'}
@@ -70,7 +69,7 @@ def thumb_of(url):
 
 
 def search(q):
-    url = API + '?' + urllib.parse.urlencode({'q': q, 'license_type': 'commercial,modification', 'page_size': 20,
+    url = API + '?' + urllib.parse.urlencode({'q': q, 'license_type': 'commercial', 'page_size': 20,
                                                 'mature': 'false'})
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:

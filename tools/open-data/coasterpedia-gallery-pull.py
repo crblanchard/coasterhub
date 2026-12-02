@@ -160,7 +160,7 @@ for i in range(0, len(titles), 50):
                 m = ii.get('extmetadata') or {}
                 mv = lambda k: (m.get(k) or {}).get('value')
                 lic = text(mv('LicenseShortName'))
-                nonfree = 1 if str(mv('NonFree') or '').lower() == 'true' or not lic or re.search(r'fair use|non-free|copyright|\bnc\b|\bnd\b|-nc|-nd', lic, re.I) else 0
+                nonfree = 1 if str(mv('NonFree') or '').lower() == 'true' or not lic or re.search(r'fair use|non-free|copyright|\bnc\b|-nc', lic, re.I) else 0
                 th, tw, thh = cpthumb(ii.get('url'), ii.get('width'), ii.get('height'))
                 for ref in files.get(f, files.get(f.replace('_', ' '), [])):
                     photos.append({'source': 'coasterpedia', 'ref': ref, 'kind': 'image', 'file': f, 'park': PARKMAP.get(ref),

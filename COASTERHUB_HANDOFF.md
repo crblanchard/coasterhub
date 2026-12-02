@@ -6618,7 +6618,7 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   and ref = the coaster id (worker `coasterPhotos` reads them by id, last); a
   park's into `open_park_gallery` with q `openverse`, score 0. Anonymous
   Openverse is 1,000 searches a day: capped at 800 a run, stops on a 429.
-- NC and ND licences are marked nonfree (not shown) for Coasterpedia too.
+- NC licences are marked nonfree (not shown); ND ones are shown (Carter, 2026-12-02).
 - The credit line names where a photo is from by its page (`photoFrom` in
   app.js): Coasterpedia, Flickr, Wikimedia, or the host.
 - **Coasterpedia park pages** (same script with `--parks`, pages matched to our

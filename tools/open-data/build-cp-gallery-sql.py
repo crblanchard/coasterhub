@@ -5,9 +5,10 @@ images-pull.py puts there. Loaded straight AFTER 233-open-data-images.sql,
 whose DELETE empties the table each run, so a photo taken off Coasterpedia
 goes from the site at the next refresh.
 
-Non-commercial (NC) and no-derivatives (ND) licences are marked nonfree and
-never shown (Carter, 2026-12-01: commercial-use licences only); worked out
-here from the licence name, so a stricter rule needs no new pull.
+Non-commercial (NC) licences are marked nonfree and never shown; no-
+derivatives (ND) ones are shown (Carter, 2026-12-02: "Use the ND photos skip
+the rest" — shown whole with credit, never altered). Worked out here from the
+licence name alone, so a change of rule needs no new pull.
 Usage: python3 -I tools/open-data/build-cp-gallery-sql.py > migrations/233b-open-data-cp-gallery.sql
        python3 -I tools/open-data/build-cp-gallery-sql.py --parks > migrations/240c-open-data-cp-park-gallery.sql
 --parks: the park pages' photos (coasterpedia-park-gallery.json) into
@@ -21,11 +22,11 @@ PARKS = '--parks' in sys.argv
 d = json.load(open('tools/open-data/coasterpedia-park-gallery.json' if PARKS else 'tools/open-data/coasterpedia-gallery.json'))
 q = lambda v: 'NULL' if v is None or v == '' else (str(v) if isinstance(v, (int, float)) else "'" + str(v).replace("'", "''") + "'")
 cols = ['source', 'ref', 'kind', 'file', 'url', 'thumb', 'width', 'height', 'author', 'license', 'license_url', 'nonfree', 'page', 'taken']
-BAD_LIC = re.compile(r'fair use|non-free|copyright|\bnc\b|\bnd\b|-nc|-nd', re.I)
+BAD_LIC = re.compile(r'fair use|non-free|copyright|\bnc\b|-nc', re.I)
 rows = []
 for r in d['photos']:
     r = dict(r)
-    r['nonfree'] = 1 if r.get('nonfree') or not r.get('license') or BAD_LIC.search(r['license']) else 0
+    r['nonfree'] = 1 if not r.get('license') or BAD_LIC.search(r['license']) else 0
     rows.append(r)
 if PARKS:
     main = {}
