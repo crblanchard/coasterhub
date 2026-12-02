@@ -996,7 +996,7 @@ CoasterHub.fetchUsers().then(function(){
       var mine = rows.filter(function(x){ return inF[x.u.slug] || x.u.slug === fol.me; });
       var anyF = mine.some(function(x){ return x.u.slug !== fol.me; });
       document.getElementById('friends').innerHTML = html(mine)
-        + (anyF ? '' : '<p class="hint">Follow riders to see their counts here. A few who share your credits:</p><div class="suglist" id="fsug"></div>');
+        + (anyF ? '' : '<p class="hint">Follow riders to see their stats here. See some users below who share your credits:</p><div class="suglist" id="fsug"></div>');
       // Following nobody: three suggested riders right here (Carter, 2026-12-02).
       if (!anyF) CoasterHub.suggestFriends(document.getElementById('fsug'), null, 3);
       document.getElementById('friends_wrap').hidden = false;
