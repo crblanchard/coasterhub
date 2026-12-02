@@ -26,6 +26,14 @@ UA = 'CoasterHubBot/1.0 (https://coasterhub.org)'
 API = 'https://coasterpedia.net/w/api.php'
 SRC = 'tools/open-data/coasterpedia/infoboxes.jsonl'
 OUT = 'tools/open-data/coasterpedia-gallery.json'
+# --parks: the same for PARK pages (Carter, 2026-12-02: "park photos"), the
+# ones matched to a park here in coasterpedia-park-map.json (page -> park),
+# into coasterpedia-park-gallery.json; build-cp-gallery-sql.py --parks makes
+# open_park_gallery rows of them.
+PARKS = '--parks' in sys.argv
+PARKMAP = json.load(open('tools/open-data/coasterpedia-park-map.json')) if PARKS else {}
+if PARKS:
+    OUT = 'tools/open-data/coasterpedia-park-gallery.json'
 PHOTO = re.compile(r'\.(jpe?g|png|webp)$', re.I)
 # Not a photo of the ride: flags, wiki icons, logos, maps, plans, signs, tickets.
 BAD = re.compile(r'logo|\bmap\b|karte|plan\b|diagram|\bsign\b|schild|ticket|poster|brochure|icon|flag|banner|'
@@ -98,7 +106,7 @@ def save():
 
 
 titles = []
-for line in open(SRC):
+for line in ([json.dumps({'title': t}) for t in sorted(PARKMAP)] if PARKS else open(SRC)):
     t = json.loads(line).get('title')
     if t and done.get(t, '') < week_ago:
         titles.append(t)
@@ -155,7 +163,7 @@ for i in range(0, len(titles), 50):
                 nonfree = 1 if str(mv('NonFree') or '').lower() == 'true' or not lic or re.search(r'fair use|non-free|copyright|\bnc\b|\bnd\b|-nc|-nd', lic, re.I) else 0
                 th, tw, thh = cpthumb(ii.get('url'), ii.get('width'), ii.get('height'))
                 for ref in files.get(f, files.get(f.replace('_', ' '), [])):
-                    photos.append({'source': 'coasterpedia', 'ref': ref, 'kind': 'image', 'file': f,
+                    photos.append({'source': 'coasterpedia', 'ref': ref, 'kind': 'image', 'file': f, 'park': PARKMAP.get(ref),
                                    'url': ii.get('url'), 'thumb': th, 'width': tw, 'height': thh,
                                    'author': text(mv('Artist')), 'license': lic, 'license_url': text(mv('LicenseUrl')),
                                    'nonfree': nonfree, 'page': ii.get('descriptionurl'), 'taken': taken(mv('DateTimeOriginal'))})

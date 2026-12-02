@@ -6621,8 +6621,14 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
 - NC and ND licences are marked nonfree (not shown) for Coasterpedia too.
 - The credit line names where a photo is from by its page (`photoFrom` in
   app.js): Coasterpedia, Flickr, Wikimedia, or the host.
-- Still to try: Coasterpedia's PARK pages' photos (parks gain most), and linking
-  more coasters to Wikidata (no link, no Commons photos).
+- **Coasterpedia park pages** (same script with `--parks`, pages matched to our
+  parks in `coasterpedia-park-map.json` by most of their coasters, else the same
+  name -> `240c-open-data-cp-park-gallery.sql` into `open_park_gallery`, q
+  `coasterpedia`; the park infobox picture scores 6, the rest 2). First pull
+  2026-12-02: 4,964 photos, 3,416 showable, 700 parks. Former park names from the
+  same pages went in as migration 309 (210 park_aliases, note 'coasterpedia').
+- Still to try: linking more coasters to Wikidata (no link, no Commons photos);
+  POV videos (Coasterpedia `video` = a YouTube id only; channel via oEmbed).
 
 ## Saved for later (Carter's ideas, not built yet)
 
