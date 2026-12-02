@@ -794,7 +794,7 @@ function riders(){
 // none, and then the section stays hidden. A still first; the player (the
 // privacy-enhanced youtube-nocookie one) only once it is tapped.
 function showPov(c){
-  fetch('/api/coaster-pov?id='+encodeURIComponent(c.id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+  fetch('/api/coaster-pov?v=2&id='+encodeURIComponent(c.id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     var p=j && j.pov; if(!p || !/^[A-Za-z0-9_-]{11}$/.test(p.video||'')) return;
     var w=$('pov_wrap');
     w.innerHTML='<div class="sect">POV</div>'

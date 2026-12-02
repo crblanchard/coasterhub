@@ -3552,19 +3552,26 @@ export default {
         // the video Coasterpedia names.
         try {
           pov = await env.DB.prepare(
-            "SELECT video, title, channel, channel_url FROM open_povs_yt WHERE channel IN (" + POV_CHANNELS.map(() => "?").join(",") + ") " +
-            "AND (coaster_id = CAST(?1 AS TEXT) OR coaster_id IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) " +
-            "ORDER BY (coaster_id = CAST(?1 AS TEXT)) DESC, published DESC LIMIT 1"
-          ).bind(id, ...POV_CHANNELS).first();
+            // Every placeholder numbered: a bare "?" before ?1 in the text took
+            // index 1 and compared the channel with the coaster id, so no POV
+            // ever showed (2026-12-02).
+            "SELECT video, title, channel, channel_url FROM open_povs_yt WHERE channel IN (" + POV_CHANNELS.map((_, i) => "?" + (i + 2)).join(",") + ") " +
+            // The id as TEXT bound from JS ("463"), never CAST(?1 AS TEXT): a
+            // number can bind as a REAL and cast to "463.0" (2026-12-02).
+            "AND (coaster_id = ?" + (POV_CHANNELS.length + 2) + " OR coaster_id IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) " +
+            "ORDER BY (coaster_id = ?" + (POV_CHANNELS.length + 2) + ") DESC, published DESC LIMIT 1"
+          ).bind(id, ...POV_CHANNELS, String(id)).first();
         } catch (e) { pov = null; }
         if (!pov) try {
           pov = await env.DB.prepare(
             "SELECT p.video, p.title, p.channel, p.channel_url FROM open_povs p JOIN open_links l ON l.source = p.source AND l.ref = p.ref " +
-            "WHERE p.channel IN (" + POV_CHANNELS.map(() => "?").join(",") + ") AND (l.coaster_id = ?1 OR l.coaster_id IN " +
+            "WHERE p.channel IN (" + POV_CHANNELS.map((_, i) => "?" + (i + 2)).join(",") + ") AND (l.coaster_id = ?1 OR l.coaster_id IN " +
             "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC LIMIT 1"
           ).bind(id, ...POV_CHANNELS).first();
         } catch (e) { pov = null; }
-        return json({ pov }, 200, { "cache-control": "public, max-age=3600" });
+        // A found POV may be kept an hour; "none" is not kept, so a POV loaded
+        // later shows on the next visit (2026-12-02: Untamed stayed blank).
+        return json({ pov }, 200, pov ? { "cache-control": "public, max-age=3600" } : {});
       }
       if (request.method === "GET" && path === "/api/coaster-photo") {
         const id = +(url.searchParams.get("id") || 0);
