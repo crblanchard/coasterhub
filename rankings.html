@@ -487,6 +487,14 @@
   #ranklist .rrow .pos,#shared .srow .pos{min-width:calc(var(--pd,3) * .78em);text-align:center}
   /* Further left still, past the start of the separator lines (Carter, 2026-12-02: "fine if it bleeds over"). */
   #mine.readonly #ranklist .rrow .pos,#shared .srow .pos{margin-left:-14px}
+  /* An empty flag slot, the flag's width. */
+  .rfl0{width:20px;height:1px}
+  @media (max-width:560px){ .rfl0{width:17px} }
+  /* A range ("51–56") is wider than the column: it keeps the column's width
+     and spills to the LEFT (flex-end overflows toward the start), so the flag
+     and name stay in line with every other row. */
+  #ranklist .rrow .pos.rng{width:calc(var(--pd,3) * .78 * 1.08rem);min-width:0;flex:none;display:flex;justify-content:flex-end;white-space:nowrap}
+  @media (max-width:560px){ #ranklist .rrow .pos.rng{width:calc(var(--pd,3) * .78 * 1.12rem)} }
   .rrow .pos.rng{font-size:.9rem;min-width:auto}
   @media (max-width:560px){ .rrow .pos,.srow .pos{font-size:1.12rem} .rrow .pos.rng{font-size:.92rem} }
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
@@ -3284,7 +3292,9 @@ function srowName(c, mk, label){
 // it is in the same country.
 function rflag(ids){
   var f=ids.map(function(id){ return CoasterHub.flagFor(BYID[id]||{}); });
-  if(!f[0] || f.some(function(x){ return x!==f[0]; })) return '';
+  // No one country (a category of rides): an empty slot the flag's width,
+  // so the name lines up with the rows that have one (Carter, 2026-12-02).
+  if(!f[0] || f.some(function(x){ return x!==f[0]; })) return '<span class="rfl rfl0" aria-hidden="true"></span>';
   // A link to the country, like the park name beside it: a closed row opens
   // on the first tap, an open one follows it (Carter, 2026-12-01).
   var h=/data-href="([^"]*)"/.exec(f[0]);
