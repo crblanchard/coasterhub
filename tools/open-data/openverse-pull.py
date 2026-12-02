@@ -12,7 +12,7 @@ For each, one search: "<ride> <park>" (a park: its name). A result counts only
 when its title or tags name BOTH the ride and the park (a park: the park) —
 "Boomerang" alone matches hundreds of rides — and only under a licence that
 allows commercial use and changes (CC0, public domain, BY, BY-SA; never NC or
-ND). Up to 6 per coaster or park, wide and large first. Author, licence, its
+ND). Up to 10 per coaster or park, wide and large first. Author, licence, its
 link and the photo's own page are kept for the credit line.
 
 Writes tools/open-data/openverse.json:
@@ -34,7 +34,7 @@ GENERIC = {'park', 'parks', 'amusement', 'theme', 'the', 'and', 'of', 'de', 'la'
            'freizeitpark', 'attractiepark', 'pleasure', 'family', 'land', 'world', 'adventure', 'city', 'water', 'beach',
            'kingdom', 'amusements', 'pier', 'gardens', 'garden', 'center', 'centre', 'zoo', 'shows', 'show', 'inc'}
 BAD = re.compile(r'\blogo\b|\bmap\b|\bsign\b|ticket|poster|brochure|screenshot', re.I)
-PER = 6
+PER = 10   # up to 10 each, to choose from (Carter, 2026-12-02)
 MAXQ = next((int(a.split('=')[1]) for a in sys.argv if a.startswith('--max=')), 800)
 
 
