@@ -479,6 +479,10 @@
   /* As big as Home's top ten, and wide enough for three digits so 100+ lines
      up with the rest (Carter, 2026-12-01). */
   .rrow .pos,.srow .pos{font-size:1.08rem;min-width:2.5em}
+  /* No wider than the list's longest number (--pd digits, set by the page), and
+     centred in it, so a short number leaves no gap before the flag (Carter,
+     2026-12-02). A tie's range still grows past it. */
+  #ranklist .rrow .pos,#shared .srow .pos{min-width:calc(var(--pd,3) * .78em);text-align:center}
   .rrow .pos.rng{font-size:.9rem;min-width:auto}
   @media (max-width:560px){ .rrow .pos,.srow .pos{font-size:1.12rem} .rrow .pos.rng{font-size:.92rem} }
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
@@ -1085,6 +1089,8 @@ if(!slug){
       $('shared_sub').innerHTML='Coasters ranked by '+(GT.min||2)+'+ users &middot; <a class="howrank" href="/how-rankings-work">How it&rsquo;s scored</a>';
       // All of it: the separate /rankings/all page that held the rest is gone.
       var mineAt={}; shared.forEach(function(t){ t.who.forEach(function(w){ if(ME && w.slug===ME.slug) mineAt[t.id]=w.pos; }); });
+      // The number column as wide as this list's longest number (Carter, 2026-12-02).
+      $('shared').style.setProperty('--pd', String(shared.length).length);
       $('shared').innerHTML=shared.map(function(t,i){
         var c=BYID[t.id], mk=CoasterHub.maker(c), G=GT[t.id];
         // A racing pair is one row under its own name, at its better side's
@@ -1580,6 +1586,7 @@ function renderRank(){
   if(FQ) what.push('&ldquo;'+esc(FQ)+'&rdquo;');
   var note = mf ? '<p class="mfnote">'+(shown ? 'Showing '+shown+(OWN?' of your credits':' of '+(slug?'their':'the')+' rides') : 'Nothing in this list matches')+' &middot; '+what.join(' &middot; ')
     +' &middot; <a href="#" id="mfoff" style="color:var(--accent2)">show all</a></p>' : '';
+  el.style.setProperty('--pd', String(Math.max(ORDER.length,1)).length);
   el.innerHTML=note+bs.map(function(b,i){
     if(mf && !mfMatch(b)) return '';
     var one=BYID[b.ids[0]]||{};
