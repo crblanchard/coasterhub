@@ -3505,8 +3505,26 @@
           }
         }
         photoInto(inner, id, { cls: "cxphoto", w: cxW(), first: true });
+        if (opts.pov) povInto(inner, id);   // the trip planner only (Carter, 2026-12-02)
       });
     });
+  }
+  // The ride's POV in an opened row, on the trip planner only (Carter,
+  // 2026-12-02: openableCoasters' opts.pov): a "Watch POV" button under the facts,
+  // the player loaded in place only when tapped. Nothing when there is none.
+  function povInto(box, id) {
+    fetch("/api/coaster-pov?v=2&id=" + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var p = j && j.pov; if (!p || !/^[A-Za-z0-9_-]{11}$/.test(p.video || "") || !box.isConnected) return;
+      var d = document.createElement("div"); d.className = "cxpov";
+      d.innerHTML = '<button type="button" class="cxpovb"><span class="pl" aria-hidden="true"></span>Watch POV</button>'
+        + '<small>by ' + searchEsc(p.channel || "") + '</small>';
+      box.appendChild(d);
+      d.querySelector(".cxpovb").onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        d.innerHTML = '<div class="cxpovf"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '?autoplay=1&rel=0" title="POV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+          + '<small>' + (p.title ? searchEsc(p.title) + ' &middot; ' : '') + 'by ' + searchEsc(p.channel || "") + '</small>';
+      };
+    }).catch(function () {});
   }
 
   // Your lines on an opened coaster: "Your ranking #6 of 610", "First ridden",
