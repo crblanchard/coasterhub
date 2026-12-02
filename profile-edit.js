@@ -159,9 +159,10 @@
       + '<div class="ownrow">'
       +   '<button class="ghost" data-el="pwbtn">Change password</button>'
       +   '<button class="ghost" data-el="signout">Sign out</button>'
+      // Feet or metres, the same switch as the footer's (Carter, 2026-12-01),
+      // inside the menu's panel (2026-12-02: it sat loose beside it on a desktop).
+      +   (window.CoasterHub && CoasterHub.unitsSwitch ? '<p class="acctunits">Units ' + CoasterHub.unitsSwitch() + '</p>' : '')
       + '</div>'
-      // Feet or metres, the same switch as the footer's (Carter, 2026-12-01).
-      + (window.CoasterHub && CoasterHub.unitsSwitch ? '<p class="acctunits">Units ' + CoasterHub.unitsSwitch() + '</p>' : '')
       + '</details>'
       + '<div class="msg" data-msg="out"></div>';
   }
