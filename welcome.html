@@ -203,7 +203,7 @@ var MODE='', SHOWN=0, PARKS=[], CO=[], BYID={}, POPULAR=[], REGIONS={us:[],rest:
 function regionLabel(r){ return r==='US' ? 'United States (no state)' : /, US$/.test(r) ? r.replace(/, US$/,'') : r; }
 
 var S;
-function fresh(){ S={ pdate:{}, split:{}, counts:false, cd:{}, cn:{}, near:null, regions:{}, regOpen:false, step:'account', parks:[], pi:0, ridden:{}, ranked:[], queue:[], cmp:null, cmps:0, total:0, saved:false }; }
+function fresh(){ S={ pdate:{}, split:{}, counts:false, cd:{}, cn:{}, near:null, regions:{}, regOpen:false, step:'account', parks:[], pi:0, ridden:{}, ranked:[], queue:[], cmp:null, cmps:0, total:0, saved:false, savedIds:{} }; }
 fresh();
 
 // Credits are RIDES, not rows: a coaster that moved parks is one credit
@@ -214,7 +214,35 @@ function credits(){ var seen={}; return checked().filter(function(c){ if(seen[c.
 function total(){ var n=Object.keys(OWNKEY).length; credits().forEach(function(c){ if(!OWNKEY[c.key]) n++; }); return n; }
 
 var STEP_ORDER={account:0,parks:1,coasters:2,count:2,rank:3,done:4};
-function go(step){ S.step=step; render(); window.scrollTo({top:0,behavior:'instant'}); }
+function go(step){ S.step=step; render(); window.scrollTo({top:0,behavior:'instant'}); saveDraft(); }
+// Where you are, kept on this device (Carter, 2026-12-02: 15 of 78 new riders
+// signed up and left with nothing saved): the parks you picked, your checks,
+// dates and counts, and the park you are on. Reopening /welcome carries on
+// from there. Gone once the credits are all saved.
+function draftKey(){ return ME && ME.slug ? 'ch_welcome_'+ME.slug : null; }
+function saveDraft(){
+  var k=draftKey(); if(!k || PREVIEW) return;
+  try {
+    if(S.step!=='parks' && S.step!=='coasters'){ if(S.saved) localStorage.removeItem(k); return; }
+    var by=function(o){ var r={}; Object.keys(o).forEach(function(i){ var p=PARKS[i]; if(p) r[p.name]=o[i]; }); return r; };
+    localStorage.setItem(k, JSON.stringify({ v:1, t:Date.now(), add:!!ADD, step:S.step, pi:S.pi,
+      parks:S.parks.map(function(p){ return p.name; }), ridden:S.ridden, pdate:by(S.pdate), split:by(S.split),
+      cd:S.cd, cn:S.cn, counts:S.counts, savedIds:S.savedIds }));
+  } catch (e) {}
+}
+function loadDraft(){
+  var k=draftKey(); if(!k) return false;
+  try {
+    var d=JSON.parse(localStorage.getItem(k)||'null');
+    if(!d || d.v!==1 || !!d.add!==!!ADD || Date.now()-d.t>14*864e5) return false;
+    var byName={}; PARKS.forEach(function(p){ byName[p.name]=p; });
+    var parks=(d.parks||[]).map(function(n){ return byName[n]; }).filter(Boolean); if(!parks.length) return false;
+    var un=function(o){ var r={}; Object.keys(o||{}).forEach(function(n){ if(byName[n]) r[byName[n].i]=o[n]; }); return r; };
+    S.parks=parks; S.pi=Math.min(d.pi||0, parks.length-1); S.ridden=d.ridden||{}; S.pdate=un(d.pdate); S.split=un(d.split);
+    S.cd=d.cd||{}; S.cn=d.cn||{}; S.counts=!!d.counts; S.savedIds=d.savedIds||{};
+    return d.step==='coasters' ? 'coasters' : 'parks';
+  } catch (e) { return false; }
+}
 
 var lastLive=-1;
 function live(){
@@ -482,11 +510,18 @@ function vCoasters(){
   $('view').onclick=function(e){
     var r=e.target.closest('[data-c]'); if(!r) return;
     var id=+r.dataset.c; if(S.ridden[id]) delete S.ridden[id]; else S.ridden[id]=1;
-    r.classList.toggle('on',!!S.ridden[id]); tally();
+    r.classList.toggle('on',!!S.ridden[id]); tally(); saveDraft();
   };
   if($('all')) $('all').onclick=function(e){ e.stopPropagation(); open.forEach(function(c){ if(!(ADD&&OWNED[c.id])) S.ridden[c.id]=1; }); vCoasters(); };
   $('cback').onclick=function(e){ e.stopPropagation(); if(S.pi>0){ S.pi--; vCoasters(); window.scrollTo({top:0,behavior:'instant'}); } else go('parks'); };
-  $('cnext').onclick=function(e){ e.stopPropagation(); if(!last){ S.pi++; vCoasters(); window.scrollTo({top:0,behavior:'instant'}); } else saveCredits(); };
+  $('cnext').onclick=function(e){ e.stopPropagation(); if(last){ saveCredits(); return; }
+    // This park's checks are saved now, not only after the last park (Carter,
+    // 2026-12-02): leave halfway and what you checked is still in your count.
+    var mine=p.coasters.filter(function(c){ return S.ridden[c.id] && !S.savedIds[c.id]; });
+    var btn=$('cnext'); btn.disabled=true; btn.textContent='Saving…';
+    saveList(mine).then(function(){ S.pi++; vCoasters(); window.scrollTo({top:0,behavior:'instant'}); saveDraft(); })
+      .catch(function(err){ btn.disabled=false; btn.textContent='Try again'; $('ctally').textContent='Could not save this park: '+(err.message||err); });
+  };
   tally();
 }
 
@@ -495,14 +530,25 @@ function vCoasters(){
 // call /log's "Add credits" list makes, which adds nothing for a coaster the
 // rider already has.
 function saveCredits(){
-  var cs=checked();
   var after=ADD?'added':'count';
-  if(PREVIEW || !cs.length){ go(after); return; }
+  var cs=checked().filter(function(c){ return !S.savedIds[c.id]; });
+  if(PREVIEW || !cs.length){ if(!PREVIEW && checked().length){ S.saved=true; } go(after); return; }
   $('cnext').disabled=true; $('cnext').textContent='Saving…';
-  // A dated first ride goes in on its day; everything else — undated credits,
-  // and every ride past the first from the estimate — goes in one undated call
-  // (`extra`, which the worker adds on top). Days first, so the undated call's
-  // "only if new" guard skips the coasters those just added.
+  saveList(cs).then(function(){ S.saved=true; CoasterHub.noteWrite(); go(after); })
+    .catch(function(e){
+      $('cnext').disabled=false; $('cnext').textContent='Try again';
+      $('ctally').textContent='Could not save your credits: '+(e.message||e);
+    });
+}
+// Saves a list of checked coasters (a park's on Next park, the rest at the
+// end) and marks each saved, so none is sent twice. A dated first ride goes in
+// on its day; everything else — undated credits, and every ride past the
+// first from the estimate — goes in one undated call (`extra`, which the
+// worker adds on top). Days first, so the undated call's "only if new" guard
+// skips the coasters those just added. A retry carries on from the call that
+// failed: re-sending a day that already saved would log its rides twice.
+function saveList(cs){
+  if(PREVIEW || !cs.length) return Promise.resolve();
   var byDay={}, undated=[];
   cs.forEach(function(c){
     var d=(S.split[c.park.i] ? S.cd[c.id] : S.pdate[c.park.i]) || '';
@@ -513,19 +559,16 @@ function saveCredits(){
   });
   var calls=Object.keys(byDay).sort().map(function(d){ return {user:ME.slug, d:d, entries:byDay[d]}; });
   if(undated.length) calls.push({user:ME.slug, d:null, entries:undated});
-  // A retry after a failure carries on from the call that failed: re-sending
-  // a day that already saved would log its rides twice.
-  if(S.pend) calls=S.pend; S.pend=calls;
-  calls.slice().reduce(function(chain, body){
+  if(S.pend && S.pendFor===cs.map(function(c){ return c.id; }).join(',')) calls=S.pend;
+  S.pend=calls; S.pendFor=cs.map(function(c){ return c.id; }).join(',');
+  return calls.slice().reduce(function(chain, body){
     return chain.then(function(){ return send('POST','/api/rides',body).then(function(r){
       if(!r.ok) throw new Error(r.data.error||('error '+r.status));
       S.pend.shift(); }); });
   }, Promise.resolve()).then(function(){
-    S.pend=null;
-    S.saved=true; CoasterHub.noteWrite(); go(after);
-  }).catch(function(e){
-    $('cnext').disabled=false; $('cnext').textContent='Try again';
-    $('ctally').textContent='Could not save your credits: '+(e.message||e);
+    S.pend=null; S.pendFor=null;
+    cs.forEach(function(c){ S.savedIds[c.id]=1; });
+    CoasterHub.noteWrite(); saveDraft();
   });
 }
 
@@ -686,6 +729,10 @@ Promise.all([
       document.title='Add credits — Coaster Hub';
     }
     PREVIEW = !ADD && (HAD>0 || qs.get('preview')==='1');
+    // A sign-up left halfway carries on, saved parks and all (2026-12-02),
+    // even though those saved parks mean the count is no longer empty.
+    var resume = qs.get('preview')==='1' ? false : loadDraft();
+    if(resume) PREVIEW=false;
     if(PREVIEW){
       $('preview').hidden=false;
       $('preview').innerHTML='<b>Preview.</b> '+(HAD?'Your count already has '+plural(HAD,'coaster')+', so nothing':'Nothing')
@@ -693,7 +740,7 @@ Promise.all([
     }
     return fetch('/api/rankings/'+encodeURIComponent(acct.slug),{cache:'no-store',credentials:'same-origin'})
       .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
-      .then(function(k){ OLD_ORDER=(k&&k.order)||[]; go('parks'); });
+      .then(function(k){ OLD_ORDER=(k&&k.order)||[]; go(resume || 'parks'); });
   });
 }).catch(function(e){
   $('view').innerHTML='<p class="msg">Could not load the coaster list ('+esc(e&&e.message||e)+'). Try reloading.</p>';
