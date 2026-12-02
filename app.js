@@ -3124,8 +3124,12 @@
     var moved = sameRideRows(COASTERS_SEEN, c), was = [], then = [];
     var yr0 = function (x) { return String(x.opened || x.yr || "").slice(0, 4); };
     moved.forEach(function (x) {
-      var a = yr0(x), b = x.closed ? (String(x.closed) === "?" ? "?" : String(x.closed).slice(0, 4)) : "now";
-      var t = '<a href="' + E(coasterHref(x)) + '">' + E(x.name) + '</a> at <a href="' + E(parkHref(x.park)) + '">' + E(x.park) + '</a>' + (a ? ' <span class="nw">(' + E(a) + '–' + E(b) + ')</span>' : '');
+      // Not open yet: "(opening 2028)"; opened this year: "(2026–)"; else
+      // "(2018–now)" (Carter, 2026-12-02).
+      var a = yr0(x), nowY = String(new Date().getFullYear());
+      var b = x.closed ? (String(x.closed) === "?" ? "?" : String(x.closed).slice(0, 4)) : a === nowY ? "" : "now";
+      var span = !a ? "" : (!x.closed && a > nowY) ? "opening " + a : a + "–" + b;
+      var t = '<a href="' + E(coasterHref(x)) + '">' + E(x.name) + '</a> at <a href="' + E(parkHref(x.park)) + '">' + E(x.park) + '</a>' + (span ? ' <span class="nw">(' + E(span) + ')</span>' : '');
       (yr0(c) && a && a > yr0(c) ? then : was).push(t);
     });
     var join = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
