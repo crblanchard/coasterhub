@@ -3479,6 +3479,17 @@
           // opts.more(c): what a page adds under the facts (the park page's
           // former names and riders), the same panel otherwise.
           + (opts.more ? '<div class="cxmore" data-more="' + id + '">' + opts.more(c) + '</div>' : '');
+        // Your own credit list: take it off from here (Carter, 2026-12-02).
+        if (opts.remove && opts.remove() && y && y.rides[id]) {
+          var go = inner.querySelector("a.go");
+          if (go) {
+            go.insertAdjacentHTML("afterend", '<button type="button" class="cxrm">Remove from my credits</button>');
+            inner.querySelector(".cxrm").onclick = function (e) {
+              e.preventDefault(); e.stopPropagation();
+              confirmRemove(c, y.slug, y.rides[id].n).then(function (ok) { if (ok) location.reload(); });
+            };
+          }
+        }
         photoInto(inner, id, { cls: "cxphoto", w: cxW(), first: true });
       });
     });

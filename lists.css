@@ -358,3 +358,5 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 /* At most two inside an opened list row (it shares its width with the photo) and on a phone. */
 .whol .wplaces.cols3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}
 @media (max-width:420px){.wplaces.cols3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
+.cx .cxrm{display:block;margin-top:10px;padding:0;border-style:none;background-color:transparent;font-family:inherit;font-size:.86rem;font-weight:600;color:var(--bad);cursor:pointer}
+.cx .cxrm:hover{text-decoration:underline}
