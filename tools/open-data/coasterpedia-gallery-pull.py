@@ -33,11 +33,11 @@ BAD = re.compile(r'logo|\bmap\b|karte|plan\b|diagram|\bsign\b|schild|ticket|post
 MINW = 600   # thumbnails and screenshots out
 
 
-def get(params):
+def get(params, tries=3, wait=60):
     url = API + '?' + urllib.parse.urlencode(dict(params, format='json', formatversion=2))
-    for attempt in range(3):
+    for attempt in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=wait) as r:
                 return json.load(r)
         except Exception as e:
             print('retry', attempt + 1, e, file=sys.stderr, flush=True)
@@ -119,36 +119,40 @@ for i in range(0, len(titles), 50):
     names = sorted(files)
     for j in range(0, len(names), 25):
         sub = names[j:j + 25]
-        d = get({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1200,
+        q = lambda fs, **kw: get({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1200,
                  # Only the fields used: the full set is what made Coasterpedia time out.
                  'iiextmetadatafilter': 'Artist|LicenseShortName|LicenseUrl|DateTimeOriginal|NonFree',
-                 'titles': '|'.join('File:' + f for f in sub)})
+                 'titles': '|'.join('File:' + f for f in fs)}, **kw)
+        # One try for the batch; if it times out (a big original whose 1200px
+        # copy is being made), each file on its own, once, so one slow photo
+        # costs only itself (it is asked again next week).
+        d = q(sub, tries=1, wait=40)
+        answers = [d] if d is not None else [x for x in (q([f], tries=1, wait=40) for f in sub) if x is not None]
         time.sleep(1)
-        if d is None:
-            continue
-        norm = {n['to']: n['from'] for n in d.get('query', {}).get('normalized', [])}
-        for p in d.get('query', {}).get('pages', []):
-            ii = (p.get('imageinfo') or [None])[0]
-            if not ii or (ii.get('width') or 0) < MINW:
-                continue
-            f = norm.get(p['title'], p['title']).split(':', 1)[1]
-            m = ii.get('extmetadata') or {}
-            mv = lambda k: (m.get(k) or {}).get('value')
-            lic = text(mv('LicenseShortName'))
-            nonfree = 1 if str(mv('NonFree') or '').lower() == 'true' or not lic or re.search(r'fair use|non-free|copyright|\bnc\b|\bnd\b|-nc|-nd', lic, re.I) else 0
-            for ref in files.get(f, files.get(f.replace('_', ' '), [])):
-                photos.append({'source': 'coasterpedia', 'ref': ref, 'kind': 'image', 'file': f,
-                               'url': ii.get('url'), 'thumb': ii.get('thumburl') or ii.get('url'),
-                               'width': ii.get('thumbwidth') or ii.get('width'), 'height': ii.get('thumbheight') or ii.get('height'),
-                               'author': text(mv('Artist')), 'license': lic, 'license_url': text(mv('LicenseUrl')),
-                               'nonfree': nonfree, 'page': ii.get('descriptionurl'), 'taken': taken(mv('DateTimeOriginal'))})
-                have.add((ref, f))
+        for d in answers:
+            norm = {n['to']: n['from'] for n in d.get('query', {}).get('normalized', [])}
+            for p in d.get('query', {}).get('pages', []):
+                ii = (p.get('imageinfo') or [None])[0]
+                if not ii or (ii.get('width') or 0) < MINW:
+                    continue
+                f = norm.get(p['title'], p['title']).split(':', 1)[1]
+                m = ii.get('extmetadata') or {}
+                mv = lambda k: (m.get(k) or {}).get('value')
+                lic = text(mv('LicenseShortName'))
+                nonfree = 1 if str(mv('NonFree') or '').lower() == 'true' or not lic or re.search(r'fair use|non-free|copyright|\bnc\b|\bnd\b|-nc|-nd', lic, re.I) else 0
+                for ref in files.get(f, files.get(f.replace('_', ' '), [])):
+                    photos.append({'source': 'coasterpedia', 'ref': ref, 'kind': 'image', 'file': f,
+                                   'url': ii.get('url'), 'thumb': ii.get('thumburl') or ii.get('url'),
+                                   'width': ii.get('thumbwidth') or ii.get('width'), 'height': ii.get('thumbheight') or ii.get('height'),
+                                   'author': text(mv('Artist')), 'license': lic, 'license_url': text(mv('LicenseUrl')),
+                                   'nonfree': nonfree, 'page': ii.get('descriptionurl'), 'taken': taken(mv('DateTimeOriginal'))})
+                    have.add((ref, f))
     done.update({t: today for t in batch})
     save()
     if minutes and time.time() - t0 > minutes * 60:
         print('time is up; the next run carries on', file=sys.stderr)
         break
-    if (i // 50) % 10 == 0:
+    if True:
         print(i + len(batch), '/', len(titles), 'pages,', len(photos), 'photos', file=sys.stderr, flush=True)
 
 save()
