@@ -75,9 +75,6 @@ def pname(p):
     return norm(re.sub(r'\s*\([^)]*\)\s*$', '', p)).strip()
 
 
-SIDES = ('left', 'right', 'red', 'blue', 'green', 'yellow', 'human', 'cylon', 'fire', 'ice', 'chill', 'thrill')
-
-
 def match(vids, coasters, park_aliases, coaster_aliases):
     """Each POV video goes to at most one coaster: first the park(s) the title
     names (a park's or former park's WHOLE name; the longest wins, so "Six
@@ -116,12 +113,22 @@ def match(vids, coasters, park_aliases, coaster_aliases):
         cands = []
         for park in parks:
             for c in by_park[park]:
+                # a video from over a year before the ride opened is not its
+                # POV (official pre-opening POVs, Steel Vengeance's, are fine)
+                op = str(c.get('opened') or c.get('yr') or '')[:4]
+                if v.get('published') and op.isdigit() and int(v['published'][:4]) < int(op) - 1:
+                    continue
                 names = [c['name']] + coaster_aliases.get(str(c['id']), [])
-                for n in names:
-                    side = re.search(r'\(([^)]+)\)\s*$', n)
-                    base = pname(re.sub(r'\s*\((old|\d+)\)\s*$', '', n, flags=re.I))
+                for i, n in enumerate(names):
+                    # A racing side is the ride's OWN trailing "(Left)" etc.; a
+                    # former name's brackets are a note ("Mystery Mine (-2020)",
+                    # "Racer (Lifthill right)") and "(Old)" is no side either.
+                    side = re.search(r'\(([^)]+)\)\s*$', n) if i == 0 else None
+                    if side and re.fullmatch(r'old|\d+', side.group(1), re.I):
+                        side = None
+                    base = pname(re.sub(r'\s*\((old|\d+)\)\s*$', '', n, flags=re.I)) if i == 0 else pname(n)
                     if len(base) >= 3 and (' ' + base + ' ') in t:
-                        cands.append((len(base), c, side.group(1).lower() if side else None))
+                        cands.append((len(base), c, side.group(1).lower() if side else None, t.replace(' ' + base + ' ', ' ', 1)))
         if not cands:
             continue
         # One coaster per video (Carter, 2026-12-02): two different rides named
@@ -131,10 +138,17 @@ def match(vids, coasters, park_aliases, coaster_aliases):
             continue
         top = max(x[0] for x in cands)
         cands = [x for x in cands if x[0] == top]
-        sides_in_title = [w for w in SIDES if (' ' + w + ' ') in t]
+        # "Big Thunder Mountain Railroad" and its "(Old)" row: the one that
+        # was running when the video went up (a row closed before is out).
+        if len({x[1]['id'] for x in cands}) > 1 and v.get('published'):
+            live = [x for x in cands if not (x[1].get('closed') and x[1]['closed'] != '?' and x[1]['closed'][:10] < v['published'])]
+            if live and len({x[1]['id'] for x in live}) == 1 and not live[0][2]:
+                cands = live
         if len({x[1]['id'] for x in cands}) > 1 or any(x[2] for x in cands):
-            # racing pair: keep the side the title names, else skip
-            cands = [x for x in cands if x[2] and x[2].split()[0] in sides_in_title]
+            # racing pair: keep the side the title names, else skip. Any side
+            # word the ride's own name has, not a fixed list, so Space
+            # Mountain (Alpha) / (Omega) match too (2026-12-02).
+            cands = [x for x in cands if x[2] and (' ' + norm(x[2]).split()[0] + ' ') in x[3]]   # outside the ride's name ("Lightning Racer at night" is no side)
             if len({x[1]['id'] for x in cands}) != 1:
                 continue
         c = cands[0][1]
