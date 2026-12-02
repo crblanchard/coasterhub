@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-02T08:08:57Z",
+   "text": "Coaster pages now play a CoasterForce POV for about 900 rides. Also: sign-up saves each park as you go, Home suggests riders to follow."
+  },
+  {
    "at": "2026-12-02T03:35:22Z",
    "text": "Coaster pages rank the top 10 tallest, fastest and longest separately for steel and wood, alpine coasters left out of length. Also: more photo sources, profile map parks link to their pages."
   },
