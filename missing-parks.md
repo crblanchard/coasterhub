@@ -49,6 +49,12 @@ Fantasy Farm Amusement Park (OH), Fun Pier, Nickel's Midway Pier, Sportland Pier
 
 ### Town-estimated pins from the 2026-11-19 closed-coaster pass
 
+**2026-12-02 (migration 314):** 16 of these had landed in the wrong state or country (a
+same-named town elsewhere: Paragon Park in Hull, Iowa; Celoron Park in Virginia; Aberdeen
+Beach in Essex) and now sit at the right town, or at Wikidata's pin where it has the park;
+five more moved to Wikidata pins. Mellors Group is a travelling showman now (no pin). Found by
+flagging every park far from the rest of its region; re-run that check after an import.
+
 No source placed these parks; each is pinned at its town (tools/open-data/park-pins.json, how: town). Real coordinates welcome:
 
 - Action City Fun Center (Wisconsin, US)
@@ -267,6 +273,18 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Ô Parc (France)
 
 ## Former homes of relocated coasters (not in the database yet)
+
+**Checked 2026-12-02 (migration 315).** Most stops below are on the site now and their
+rides linked. Newly linked: Boblo Island's Nightmare = Wonderland's Hornet, Fantasilandia's
+Cyclon = VulQano's Krákaton. **Waiting on Carter (makers disagree):** Funland's Euro Coaster
+(Interpark) vs South Sabahiya's (SBF Visa); Big Play's Biloxi Beach Hurricane (SBF Visa) vs
+Jenkinson's Tornado (Zamperla). Also a stray duplicate: "Wonderland Park" (UK, Manchester pin)
+holds only a copy of Wonderland Amusement Park's Hornet (Texas), no riders — delete once
+Carter says so. **Still not on the site:** Saginaw County Fairgrounds, Fun Plex, Jester FEC,
+Alpen Park, Ita Park, HotZone, Playland Osasco, Wild Willy's, Zao Island, Keller's Flea
+Market, Wet'n'Wild Water World, International Dream Exchange Fair, Dixie Landin', Coney
+Island Park, Divertido, Luna Park Glenelg, Royal Agricultural Society Showground, Tivoli
+Karolinelund (Family Fun's Looping/Boomerang come from there).
 
 From Carter's RCDB screenshots, 2026-11-05. Adding one lets its coaster be
 linked as the same ride (one credit across parks).

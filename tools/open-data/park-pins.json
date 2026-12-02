@@ -10,10 +10,10 @@
 "Aberdeen Beach Amusements|Aberdeen, Grampian, Scotland": {
 "at": "2026-11-19",
 "country": "United Kingdom",
-"how": "town",
-"lat": 51.5426,
-"lon": 0.69988,
-"state": "England"
+"how": "town (fixed, migration 314)",
+"lat": 57.1555,
+"lon": -2.079,
+"state": "Scotland"
 },
 "Action City Fun Center|Eau Claire": {
 "at": "2026-11-19",
@@ -738,10 +738,10 @@
 "Carousel Village at Indian Walk|Newton": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 30.8119,
-"lon": -93.7405,
-"state": "Texas"
+"how": "town (fixed, migration 314)",
+"lat": 40.229,
+"lon": -74.9368,
+"state": "Pennsylvania"
 },
 "Casino de la Arrabassada|Barcelona, Barcelona, Catalonia": {
 "at": "2026-11-19",
@@ -770,10 +770,10 @@
 "Celoron Park|Jamestown": {
 "at": "2026-12-01",
 "country": "United States",
-"how": "town",
-"lat": 37.20892,
-"lon": -76.7783,
-"state": "Virginia"
+"how": "wikidata (fixed, migration 314)",
+"lat": 42.1097,
+"lon": -79.2861,
+"state": "New York"
 },
 "Central Park|Kharkiv, Kharkiv": {
 "at": "2026-11-19",
@@ -970,10 +970,10 @@
 "Cool World|Wilmington": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 39.73833,
-"lon": -75.55275,
-"state": "Delaware"
+"how": "town (fixed, migration 314)",
+"lat": 34.2257,
+"lon": -77.9447,
+"state": "North Carolina"
 },
 "Courtown Harbour Amusement Park|Courtown, County Wexford": {
 "at": "2026-12-01",
@@ -1130,10 +1130,10 @@
 "Don Hanson's Amusement Park|Harvey's Lake": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 44.29382,
-"lon": -72.13655,
-"state": "Vermont"
+"how": "town (fixed, migration 314)",
+"lat": 41.3826,
+"lon": -76.0249,
+"state": "Pennsylvania"
 },
 "Don Quijote|Roppongi, Minato, Tokyo": {
 "at": "2026-11-19",
@@ -1146,10 +1146,10 @@
 "Donley's Wild West Town|Union": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 40.97455,
-"lon": -77.07859,
-"state": "Pennsylvania"
+"how": "town (fixed, migration 314)",
+"lat": 42.2314,
+"lon": -88.5426,
+"state": "Illinois"
 },
 "Doodle-Bug Park|Trevorton": {
 "at": "2026-11-30",
@@ -1306,10 +1306,10 @@
 "Erieview Park|Geneva": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 31.08629,
-"lon": -85.80301,
-"state": "Alabama"
+"how": "town (fixed, migration 314)",
+"lat": 41.8595,
+"lon": -80.954,
+"state": "Ohio"
 },
 "Escape Theme Park|Pasir Ris": {
 "at": "2026-11-19",
@@ -2194,10 +2194,10 @@
 "Holiday Beach|Douglas": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 39.76284,
-"lon": -88.21705,
-"state": "Illinois"
+"how": "town (fixed, migration 314)",
+"lat": 31.5088,
+"lon": -82.8499,
+"state": "Georgia"
 },
 "Holiday World|Maspalomas, Las Palmas, Canaries": {
 "at": "2026-11-19",
@@ -2754,10 +2754,10 @@
 "Leonardtown Volunteer Fire Department|Leonhardthown": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 39.78373,
-"lon": -100.44588,
-"state": null
+"how": "town (fixed, migration 314)",
+"lat": 38.2912,
+"lon": -76.6358,
+"state": "Maryland"
 },
 "Les Carroz|Arâches-la-Frasse, Auvergne-Rhône-Alpes": {
 "at": "2026-11-19",
@@ -2786,9 +2786,9 @@
 "Lincoln Park|North Dartmouth": {
 "at": "2026-11-19",
 "country": "United States",
-"how": "town",
-"lat": 41.63899,
-"lon": -70.97032,
+"how": "wikidata (fixed, migration 314)",
+"lat": 41.6363,
+"lon": -71.0422,
 "state": "Massachusetts"
 },
 "Llandudno Pier|Llandudno, Conwy, Wales": {
@@ -3618,10 +3618,10 @@
 "Paradise Lake|Salesville": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 36.24535,
-"lon": -92.26516,
-"state": "Arkansas"
+"how": "wikidata (fixed, migration 314)",
+"lat": 40.0475,
+"lon": -81.3379,
+"state": "Ohio"
 },
 "Paradise of Dreams|Oran, Oran": {
 "at": "2026-11-19",
@@ -3634,10 +3634,10 @@
 "Paragon Park|Hull": {
 "at": "2026-11-19",
 "country": "United States",
-"how": "town",
-"lat": 43.18976,
-"lon": -96.13388,
-"state": "Iowa"
+"how": "wikidata (fixed, migration 314)",
+"lat": 42.2685,
+"lon": -70.8547,
+"state": "Massachusetts"
 },
 "Parc d'attractions Odet Loisirs|Elliant, Brittany": {
 "at": "2026-11-19",
@@ -3850,10 +3850,10 @@
 "Pirate's Fun Park|Salisbury": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 35.67097,
-"lon": -80.47423,
-"state": "North Carolina"
+"how": "town (fixed, migration 314)",
+"lat": 42.8418,
+"lon": -70.8195,
+"state": "Massachusetts"
 },
 "Planet Fun|Bradenton": {
 "at": "2026-12-01",
@@ -3882,10 +3882,10 @@
 "Playtown Park|Morton": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 37.19607,
-"lon": -101.80995,
-"state": "Kansas"
+"how": "town (fixed, migration 314)",
+"lat": 39.9093,
+"lon": -75.3296,
+"state": "Pennsylvania"
 },
 "Plaza de Juegos|Córdoba City, Córdoba": {
 "at": "2026-11-19",
@@ -4090,10 +4090,10 @@
 "Rexford Park|Rexford": {
 "at": "2026-12-01",
 "country": "United States",
-"how": "town",
-"lat": 39.47167,
-"lon": -100.74348,
-"state": "Kansas"
+"how": "town (fixed, migration 314)",
+"lat": 42.8495,
+"lon": -73.879,
+"state": "New York"
 },
 "Rides At Adventure Cove|Rides At Adventure Cove": {
 "at": "2026-11-19",
@@ -4330,10 +4330,10 @@
 "Santa's Workshop|Cascada": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 26.34007,
-"lon": -98.26761,
-"state": "Texas"
+"how": "wikidata (fixed, migration 314)",
+"lat": 38.9047,
+"lon": -104.977,
+"state": "Colorado"
 },
 "Saratoga Resort|Lehi": {
 "at": "2026-11-19",
@@ -5234,26 +5234,26 @@
 "Wheeling Coney Island Park|Wheeling": {
 "at": "2026-11-30",
 "country": "United States",
-"how": "town",
-"lat": 42.13889,
-"lon": -87.93109,
-"state": "Illinois"
+"how": "town (fixed, migration 314)",
+"lat": 40.064,
+"lon": -80.7209,
+"state": "West Virginia"
 },
 "White City|Bellingham": {
 "at": "2026-11-19",
 "country": "United States",
-"how": "town",
-"lat": 48.7544,
-"lon": -122.47884,
+"how": "wikidata (fixed, migration 314)",
+"lat": 48.766777,
+"lon": -122.414611,
 "state": "Washington"
 },
 "White City|Louisville": {
 "at": "2026-11-19",
 "country": "United States",
-"how": "town",
-"lat": 38.25424,
-"lon": -85.75941,
-"state": "Kentucky"
+"how": "wikidata (fixed, migration 314)",
+"lat": 48.766777,
+"lon": -122.414611,
+"state": "Washington"
 },
 "White Swan Park|Coraopolis": {
 "at": "2026-11-30",
