@@ -479,6 +479,8 @@
   /* As big as Home's top ten, and wide enough for three digits so 100+ lines
      up with the rest (Carter, 2026-12-01). */
   .rrow .pos,.srow .pos{font-size:1.08rem;min-width:2.5em}
+  #hero_h1 .h1who{color:inherit;text-decoration:none}
+  #hero_h1 .h1who:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
   /* No wider than the list's longest number (--pd digits, set by the page), and
      centred in it, so a short number leaves no gap before the flag (Carter,
      2026-12-02). A tie's range still grows past it. */
@@ -1250,7 +1252,8 @@ if(!slug){
     MINE=Object.keys(seen).map(function(k){ return seen[k]; });
 
     var nm=esc(user.user||slug);
-    $('hero_h1').textContent=(user.user||slug)+'’s rankings.';
+    // The name goes to their profile (Carter, 2026-12-02).
+    $('hero_h1').innerHTML='<a class="h1who" href="'+esc(CoasterHub.userPageHref(slug,'profile'))+'">'+nm+'</a>’s rankings.';
     // Your own page says "Your rankings." (Carter, 2026-11-21).
     CoasterHub.me().then(function(me){ if(me && me.slug===slug){ $('hero_h1').textContent='Your rankings.'; document.title='Your Rankings — Coaster Hub'; } }).catch(function(){});
     $('hero_p').textContent='';
