@@ -483,6 +483,8 @@
      centred in it, so a short number leaves no gap before the flag (Carter,
      2026-12-02). A tie's range still grows past it. */
   #ranklist .rrow .pos,#shared .srow .pos{min-width:calc(var(--pd,3) * .78em);text-align:center}
+  /* Further left still, past the start of the separator lines (Carter, 2026-12-02: "fine if it bleeds over"). */
+  #mine.readonly #ranklist .rrow .pos,#shared .srow .pos{margin-left:-14px}
   .rrow .pos.rng{font-size:.9rem;min-width:auto}
   @media (max-width:560px){ .rrow .pos,.srow .pos{font-size:1.12rem} .rrow .pos.rng{font-size:.92rem} }
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
