@@ -131,7 +131,7 @@
       <label class="onlymine" id="f_mine_wrap" style="display:none">
         <input type="checkbox" id="f_mine"> Only parks I&rsquo;ve visited
       </label>
-      <button id="reset">Reset</button>
+      <button id="reset">Clear filters</button>
     </div>
     <div class="count" id="count"></div>
     <div id="dayview" class="mlist vlist"></div>
@@ -163,7 +163,7 @@
           <option value="yr|-1">Sort: Newest first</option>
           <option value="yr|1">Sort: Oldest first</option>
         </select>
-        <button id="c_reset">Reset</button>
+        <button id="c_reset">Clear filters</button>
       </div>
       <div class="controls" id="c_filters">
         <select id="c_f_status"><option value="">Status</option><option value="Operating">Operating</option><option value="Defunct">Defunct</option></select>
@@ -594,6 +594,8 @@ function render(){
   document.getElementById('dayview').style.display = view==='day'?'block':'none';
   document.getElementById('parkview').style.display = view==='parks'?'block':'none';
   if(view==='parks') renderParks(rows); else renderDays(rows);
+  // Only while something is filtered (Carter, 2026-12-02: "what does reset do").
+  document.getElementById('reset').style.display = view==='day' && ['q','f_rider','f_year','f_park','f_loc'].some(function(id){ return document.getElementById(id).value; }) ? '' : 'none';
 }
 function renderDays(rows){
   // A day out belongs to one person, so in the combined view key the cards by
@@ -921,6 +923,7 @@ var CreditList=(function(){
     return out;
   }
   function draw(){
+    $('c_reset').style.display = FILTS.some(function(id){ return $(id).value; }) || sortKey!=='name' || sortDir!==1 ? '' : 'none';
     var r=rows();
     $('c_count').innerHTML='Showing <b>'+r.length.toLocaleString()+'</b> of '+DATA.length.toLocaleString()+' coasters';
     // The site's one coaster row (Carter, 2026-09-28: "make everything more
