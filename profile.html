@@ -359,6 +359,8 @@
   .badgerow .sharebtn{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:29px;padding:0 4px;
     color:var(--muted);background-color:transparent;border-style:none;cursor:pointer}
   .badgerow .sharebtn:hover{color:var(--fg)}
+  /* Phones only (Carter, 2026-12-02: "remove the share button from desktop"); a desktop has the address bar. */
+  @media (min-width:641px){ .badgerow .sharebtn{display:none} }
   .hero .profedit .blocknote{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
   .hero .blocknote .linkbtn{font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);background-color:transparent;border-style:none;padding:0;cursor:pointer}
   @media (max-width:680px){ .badgerow{margin-bottom:14px} }
