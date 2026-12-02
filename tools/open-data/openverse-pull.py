@@ -68,6 +68,14 @@ def thumb_of(url):
     return m.group(1) + '/thumb/' + m.group(2) + '/' + m.group(3) + '/' + m.group(4) + '/1280px-' + m.group(4)
 
 
+def keep(title, text, x):
+    t = norm(title)
+    if not names_ride(t, x['name']) or not names_park(text, x['park']):
+        return False
+    short = len(norm(re.sub(r'\s*\([^)]*\)\s*$', '', x['name'])).strip()) < 8
+    return not short or names_park(t, x['park'])
+
+
 def search(q):
     url = API + '?' + urllib.parse.urlencode({'q': q, 'license_type': 'commercial', 'page_size': 20,
                                                 'mature': 'false'})
@@ -92,7 +100,9 @@ searched, photos = st.get('searched', {}), st.get('photos', [])
 want = json.load(open(IN))
 today = time.strftime('%Y-%m-%d')
 stale = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 28 * 86400))
-jobs = [('c:' + str(c['id']), c) for c in want.get('coasters', [])] + [('p:' + p['park'], p) for p in want.get('parks', [])]
+# Coasters only (2026-12-02): a park name alone matched anything sharing a
+# word with it ("Go Bananas" -> photos of bananas), so parks are not searched.
+jobs = [('c:' + str(c['id']), c) for c in want.get('coasters', [])]
 jobs = [(k, x) for k, x in jobs if searched.get(k, '') < stale]
 print(len(jobs), 'to search', file=sys.stderr, flush=True)
 
@@ -101,6 +111,10 @@ def save():
     json.dump({'retrieved': today, 'searched': searched, 'photos': photos}, open(OUT, 'w'), indent=0, ensure_ascii=False)
 
 
+# Old finds re-checked against the current rule (titles are kept; tags are
+# not, so a find needs its park in the title or a long ride name).
+WANT = {('c:' + str(c['id'])): c for c in want.get('coasters', [])}
+photos = [p for p in photos if p['kind'] == 'coaster' and (p['key'] not in WANT or keep(p.get('title') or '', norm(p.get('title') or ''), WANT[p['key']]))]
 asked = 0
 for key, x in jobs:
     if asked >= MAXQ:
@@ -122,7 +136,10 @@ for key, x in jobs:
             continue
         title = r.get('title') or ''
         text = norm(title + ' ' + ' '.join(t.get('name', '') for t in (r.get('tags') or [])))
-        if BAD.search(title) or not names_park(text, x['park']) or (is_c and not names_ride(text, x['name'])):
+        # The ride's name must be in the TITLE (tags alone let a Ferris wheel
+        # through), and the park in the title or tags; a short ride name
+        # ("Race", "Snake") needs the park in the title too.
+        if BAD.search(title) or not keep(title, text, x):
             continue
         w, h = r.get('width') or 0, r.get('height') or 0
         if w and w < 640:

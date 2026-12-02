@@ -6609,6 +6609,10 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   6 days; known files are not asked again. Time-boxed to 40 minutes a run.
   Coasterpedia 504s on imageinfo with the full extmetadata: ask only the five
   fields (`iiextmetadatafilter`), 25 files a request.
+- **Openverse, coasters only since 2026-12-02 night**: park searches matched any
+  photo sharing a word with the park (Go Bananas -> bananas, 5,601 park photos,
+  all deleted); a coaster find now needs the ride's name in the photo's TITLE
+  and the park in title or tags (in the title too for a name under 8 letters).
 - **Openverse** (`openverse-pull.py` -> `build-openverse-sql.py` ->
   `migrations/240b-open-data-openverse.sql`): for operating coasters and fixed
   parks with no photo from anything else (the job asks D1 and writes

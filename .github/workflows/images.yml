@@ -10,8 +10,8 @@ name: Coaster photos from the open sources
 # Since 2026-12-02 (Carter: "check every week ... on mondays"), two more:
 # every photo in each coaster's Coasterpedia gallery, not only its infobox one
 # (coasterpedia-gallery-pull.py -> 233b, re-listed weekly), and an Openverse
-# search (openverse-pull.py -> 240b) for each operating coaster and fixed park
-# still without a photo, re-searched every 28 days (and since the same night,
+# search (openverse-pull.py -> 240b) for each operating coaster (parks dropped
+# 2026-12-02: their names matched unrelated photos) still without a photo, re-searched every 28 days (and since the same night,
 # each Coasterpedia PARK page's photos -> 240c); a photo counts only when
 # its title or tags name both the ride and the park, commercial-use licences
 # only (CC0, PD, BY, BY-SA).
