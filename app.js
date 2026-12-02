@@ -3657,7 +3657,8 @@
   // the top"), so `mine` is accepted and ignored.
   function needFirst(mine) {
     return function (a, b) {
-      return (!!a.closed - !!b.closed) || String(a.name).localeCompare(String(b.name));
+      // Same name (every Batman: The Ride): by park, A-Z (Carter, 2026-12-02).
+      return (!!a.closed - !!b.closed) || String(a.name).localeCompare(String(b.name)) || String(a.park || "").localeCompare(String(b.park || ""));
     };
   }
   // A long list shows its first n and opens to the rest in place ("Show all N"

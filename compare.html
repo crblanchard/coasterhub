@@ -126,7 +126,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261202i"></script>
+<script src="/app.js?v=20261202j"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('compare');
@@ -233,9 +233,17 @@ Promise.all([
       var rep=function(k){ return A.rep[k] || B.rep[k] || byId[k]; };
       var link=function(k){ var c=rep(k); return '<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'; };
       var pos=function(k){ return '<span><b class="ka">#'+(RA.o[k]+1)+'</b> &middot; <b class="kb">#'+(RB.o[k]+1)+'</b></span>'; };
-      var split=sh.map(function(k){ return { k:k, d:Math.abs(RA.o[k]/RA.n - RB.o[k]/RB.n) }; }).sort(function(x,y){ return y.d-x.d; }).filter(function(x){ return x.d>=0.15; }).slice(0,3);
       var love=sh.filter(function(k){ return RA.o[k] < Math.max(10, RA.n*0.1) && RB.o[k] < Math.max(10, RB.n*0.1); })
         .sort(function(x,y){ return (RA.o[x]+RB.o[x])-(RA.o[y]+RB.o[y]); }).slice(0,5);
+      // Splits by order among the rides BOTH ranked, not place in each whole
+      // list: 610 rides against 58 made X2 at #8 and #9 look like a split
+      // (Carter, 2026-12-02). A third of the shared list apart at least, and
+      // never a ride already under Both love.
+      var oa=sh.slice().sort(function(x,y){ return RA.o[x]-RA.o[y]; }), ob=sh.slice().sort(function(x,y){ return RB.o[x]-RB.o[y]; });
+      var ia={}, ib={}; oa.forEach(function(k,i){ ia[k]=i; }); ob.forEach(function(k,i){ ib[k]=i; });
+      var split=sh.filter(function(k){ return love.indexOf(k)<0; })
+        .map(function(k){ return { k:k, d:Math.abs(ia[k]-ib[k])/(sh.length-1) }; })
+        .sort(function(x,y){ return y.d-x.d; }).filter(function(x){ return x.d>=0.34; }).slice(0,3);
       h+='<div class="agree"><div class="big">'+Math.round(same/pairs*100)+'%<small>agreement on '+sh.length+' rides both ranked</small></div>'
         +(love.length?'<h4>Both love</h4><ul>'+love.map(function(k){ return '<li>'+link(k)+pos(k)+'</li>'; }).join('')+'</ul>':'')
         +(split.length?'<h4>Biggest splits</h4><ul>'+split.map(function(x){ return '<li>'+link(x.k)+pos(x.k)+'</li>'; }).join('')+'</ul>':'')
