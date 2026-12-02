@@ -1,3 +1,5 @@
+-- STATUS: NOT RUN YET. Only ArieForce One was set by hand (2026-12-02);
+-- the bulk statement below waits for Carter's go-ahead.
 -- 312: closing dates with no precision (44 rides, ArieForce One among them:
 -- closed 2026-08-02, Carter 2026-12-02) get it from how much of the date is
 -- there: YYYY-MM-DD day, YYYY-MM month, YYYY year. Idempotent.
