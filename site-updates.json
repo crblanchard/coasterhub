@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-02T08:32:47Z",
-   "text": "Coaster pages and the trip planner now play an on-ride POV for over 1,000 rides. Also: sign-up saves each park as you go, Home suggests riders to follow."
+   "at": "2026-12-02T08:39:07Z",
+   "text": "Coaster pages and every opened coaster now show an on-ride POV for over 1,000 rides. Also: sign-up saves each park as you go, Home suggests riders to follow."
   },
   {
    "at": "2026-12-02T03:35:22Z",
