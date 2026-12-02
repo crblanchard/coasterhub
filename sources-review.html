@@ -261,6 +261,11 @@ const TABS = {
   models: { t: 'Models', h: 'Coasters with no model',
     p: 'A model for each, from the sources (Coasterpedia&rsquo;s product, Wikipedia&rsquo;s model) written the site&rsquo;s way with the maker in front, or estimated from a coaster by the same maker with the same height and length. &ldquo;On the site&rdquo; means it matches a model you already have; &ldquo;new&rdquo; would start one. Edit the box before using it if the name is off; Skip leaves the coaster without a model and it won&rsquo;t come back.',
     f: [['', 'All'], ['have', 'Matches a model on the site'], ['new', 'Would be a new model'], ['est', 'Estimates from stats'], ['open', 'Operating only']] },
+  // Coasters riders added with Add (Carter, 2026-12-02): approve leaves it,
+  // reject deletes it (and the credit, from whoever logged it).
+  riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
+    p: 'Every coaster a rider put on the list with Add, newest first. Approve leaves it as it is (fix its details on its page with Edit) and takes it off this list; Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
+    f: [['', 'All'], ['bare', 'Name only (no maker or dates)']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
     p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no maker, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article, and they arrive here on the next Monday refresh.',
     f: [['ridden', 'Ridden by someone here'], ['bare', 'Name only'], ['', 'All'], ['nolink', 'No open source at all']] },
@@ -401,6 +406,7 @@ function rows() {
     .map((x, i) => [x, i]).sort((a, b) => ((a[0].lat == null) - (b[0].lat == null)) || a[1] - b[1]).map(a => a[0]);
   if (tab === 'models') return (D.models || []).filter(x => !q || ((x.name || '') + ' ' + (x.park || '') + ' ' + (x.manu || '') + ' ' + (x.suggest || '')).toLowerCase().includes(q))
     .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'open' ? !x.closed : true);
+  if (tab === 'riderAdds') return (D.riderAdds || []).filter(has).filter(x => f !== 'bare' || (!x.manu && !x.opened && x.h == null));
   return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }
 function render() {
@@ -517,6 +523,12 @@ const VIEW = {
       + nearParks(p).map(n => '<button class="small near" data-pick="' + esc(n.name) + '">' + esc(n.name) + ' <small>' + (n.km < 1 ? '&lt;1' : Math.round(n.km)) + ' km</small></button>').join('')
       + '<div class="np-have"></div></div></div>';
   }).join('') + '</div>',
+  riderAdds: list => '<div class="cards">' + list.map(x => '<div class="card ra" data-id="' + x.id + '"><div class="one">'
+    + '<a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '" target="_blank"><b>' + esc(x.name) + '</b></a> <small>' + esc(x.park)
+    + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
+    + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
+    + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'nobody has it saved') + '</small>'
+    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>Approve</button><button type="button" class="ghost sm" data-rano>Reject</button></div></div>').join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
     '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
     + '<a class="go" target="_blank" rel="noopener" href="https://coasterpedia.net/w/index.php?search=' + encodeURIComponent(r.name) + '">Coasterpedia</a> · '
@@ -582,6 +594,16 @@ document.addEventListener('change', e => {
 });
 // Models: Use / Skip one, or Use all shown (each box as it reads now).
 document.addEventListener('input', e => { if (e.target.classList.contains('md-in')) MEDIT[e.target.closest('.mdc').dataset.id] = e.target.value; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-raok],[data-rano]'); if (!b) return;
+  const id = +b.closest('.ra').dataset.id, x = (D.riderAdds || []).find(r => r.id === id); if (!x) return;
+  if (b.hasAttribute('data-raok')) return after(post('/api/admin/rider-add-review', { id, decision: 'approve' }), b);
+  if (!confirm('Delete ' + x.name + ' (' + x.park + ')?' + (x.riders.length ? '\n\n' + x.riders.join(', ') + ' will lose the credit.' : ''))) return;
+  b.disabled = true;
+  after(fetch('/api/coaster/' + id + '?dropRides=1', { method: 'DELETE', credentials: 'same-origin' })
+    .then(r => r.json().then(j => r.ok ? j : Promise.reject(j.error || r.status)))
+    .then(() => post('/api/admin/rider-add-review', { id, decision: 'reject' })), b);
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-muse],[data-mskip]'); if (!b) return;
   const card = b.closest('.mdc'), id = +card.dataset.id, m = card.querySelector('.md-in').value.trim();

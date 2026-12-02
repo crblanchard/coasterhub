@@ -1756,10 +1756,40 @@ async function getPostLaunch(env) {
   const wantMakers = new Set(models.map(m => m.manu).filter(Boolean));
   for (const c of cs) if (c.manu && c.model && wantMakers.has(c.manu)) { const m = makerModels[c.manu] || (makerModels[c.manu] = {}); m[c.model] = (m[c.model] || 0) + 1; }
   for (const k in makerModels) makerModels[k] = Object.entries(makerModels[k]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([model, n]) => ({ model, n }));
-  return { fields: OPEN_FIELDS, gaps, changed, matches: cut.changes, decided: cut.decided, adds: adds2, nosource, newParks: parks2, models, makerModels,
+  const riderAdds = await getRiderAdds(env).catch(() => []);
+  return { fields: OPEN_FIELDS, gaps, changed, matches: cut.changes, decided: cut.decided, adds: adds2, nosource, newParks: parks2, models, makerModels, riderAdds,
            counts: { gaps: gaps.length, changed: changed.length, matches: cut.changes.length,
                      // Every one still to decide, closed ones too (Carter, 2026-11-25).
-                     adds: adds2.length, newParks: parks2.length, nosource: nosource.length, models: models.length } };
+                     adds: adds2.length, newParks: parks2.length, nosource: nosource.length, models: models.length,
+                     riderAdds: riderAdds.length } };
+}
+
+// Coasters riders put on the list themselves with Add (Carter, 2026-12-02: "a
+// tab on sources review where I see rides added by users and I have the
+// option to 'approve'/leave it or reject it"). An add since November by anyone
+// who is not an admin, still on the site, not yet decided. Adds made before
+// the activity row named who (actor NULL until 2026-12-02) count when the
+// coaster has no open-source link — every migration and review-page add has
+// one — and is not at a travelling operator (the fair imports). Decisions live
+// in rider_add_reviews; "reject" is recorded after the page deletes the row.
+async function getRiderAdds(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_add_reviews (coaster_id INTEGER PRIMARY KEY, decision TEXT NOT NULL, by TEXT, at TEXT)").run();
+  let admins = [];
+  try { admins = ((await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results || []).map(r => r.slug); } catch (e) { admins = []; }
+  const rows = (await env.DB.prepare(
+    "SELECT a.at, a.actor, c.id, c.name, c.park, c.type, c.manu, c.model, c.h, c.s, c.l, c.inv, c.opened, c.closed, " +
+    "(SELECT group_concat(DISTINCT r.user_slug) FROM rides r WHERE r.coaster_id = c.id) AS riders " +
+    "FROM activity a JOIN coasters c ON c.id = json_extract(a.detail, '$.id') " +
+    "WHERE a.kind = 'coaster_added' AND a.at >= '2026-11-01' " +
+    "AND NOT EXISTS (SELECT 1 FROM rider_add_reviews v WHERE v.coaster_id = c.id) " +
+    // Unnamed adds only from 1 December (Pacific): before that, unnamed adds
+    // were mostly migrations of Carter's screenshots, already reviewed.
+    "AND (a.actor IS NOT NULL OR (a.at >= '2026-12-01T08:00' AND NOT EXISTS (SELECT 1 FROM open_links l WHERE l.coaster_id = c.id) " +
+    "AND NOT EXISTS (SELECT 1 FROM parks p WHERE p.name = c.park AND p.travel = 1))) " +
+    "ORDER BY a.at DESC LIMIT 500").all()).results || [];
+  const seen = new Set();
+  return rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id))
+    .map(r => ({ ...r, riders: r.riders ? String(r.riders).split(",") : [] }));
 }
 
 // Models to suggest (Carter, 2026-11-25: "what other coasters don't have
@@ -4672,6 +4702,17 @@ export default {
       // of the site. Admin only (the gate above covers every /api/admin/ path,
       // GETs included). Emails stay out of it: the page lists people, and an
       // address is one lookup away in D1 when it is actually needed.
+      // A decision on a rider's add (getRiderAdds): {id, decision: approve|reject}.
+      // Reject is recorded after the page has deleted the coaster.
+      if (request.method === "POST" && path === "/api/admin/rider-add-review") {
+        const b = await request.json().catch(() => ({}));
+        const id = Number(b.id), dec = b.decision === "reject" ? "reject" : b.decision === "approve" ? "approve" : null;
+        if (!id || !dec) return err(400, "need id and decision");
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_add_reviews (coaster_id INTEGER PRIMARY KEY, decision TEXT NOT NULL, by TEXT, at TEXT)").run();
+        await env.DB.prepare("INSERT OR REPLACE INTO rider_add_reviews (coaster_id, decision, by, at) VALUES (?, ?, ?, ?)")
+          .bind(id, dec, acct ? acct.slug : "password", new Date().toISOString()).run();
+        return json({ ok: true });
+      }
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");
         return json(await adminOverview(env));
@@ -4978,8 +5019,10 @@ export default {
         ).bind(id, b.name??null, b.park??null, b.type??"Steel", b.manu??null, b.model??null,
           b.h??null, b.s??null, b.l??null, b.inv??null, b.dur??null, b.laps??1, b.yr??null,
           b.opened??null, b.openedPrec??null, b.closed??null, b.closedPrec??null).run();
+        // Who added it (2026-12-02): a rider's add goes to the Sources review's
+        // "Added by riders" tab, and that tab wants to say whose it was.
         await recordActivity(env, "coaster_added",
-          { subject: b.name ?? null, detail: { id: id, park: b.park ?? null } });
+          { actor: acct ? acct.slug : null, subject: b.name ?? null, detail: { id: id, park: b.park ?? null } });
         return afterWrite(ctx, env, request, json({ ok: true, id }));
       }
 
