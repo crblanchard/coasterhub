@@ -4266,7 +4266,9 @@
     // Columns only once the list is long, as the follower lists do (Carter,
     // 2026-12-02): up to 8 places one column, 9-16 two, 17+ three.
     var n = lines.length, cols = n > 16 ? ' cols3' : n > 8 ? ' cols2' : '';
-    return '<div class="wplaces' + cols + '">' + lines.join('') + '</div>';
+    // Down each column, then the next (Carter, 2026-12-02); the rows for two
+    // and three columns both, since CSS picks two in a narrow spot.
+    return '<div class="wplaces' + cols + '" style="--r2:' + Math.ceil(n / 2) + ';--r3:' + Math.ceil(n / 3) + '">' + lines.join('') + '</div>';
   }
 
   // The footer's contributor links: Add new for anyone signed in (adding a
