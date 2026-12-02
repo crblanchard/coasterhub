@@ -6596,6 +6596,34 @@ steel vengeance closer, widen TTD and put the train on top."
 - Then (Carter: "tiny bit further apart but MF tiny bit closer to TTD and MF goes into second hill before it disappears"): 210 ft between the lifts' feet, Dragster 590 ft past MF's lift, and MF's track climbs into a 169 ft second hill behind Dragster and runs off the right edge.
 - The solid night fill on the parks/states box was taken back out (Carter: "remove solid box for card on left"); with the rides moved right it is clear of them.
 
+## 2026-12-02: more photo sources, checked every Monday
+
+Carter: "Coasterpedia galleries ... then Openverse" and "check every week ...
+on mondays. Like we check coasterpedia for new coasters and new stats". Both are
+steps in `.github/workflows/images.yml`, after the existing pulls:
+
+- **Coasterpedia galleries** (`tools/open-data/coasterpedia-gallery-pull.py` ->
+  `build-cp-gallery-sql.py` -> `migrations/233b-open-data-cp-gallery.sql`): every
+  photo on each Coasterpedia page, not only the infobox one, into `open_images`
+  (source coasterpedia) right after 233 empties it. Each page is re-listed after
+  6 days; known files are not asked again. Time-boxed to 40 minutes a run.
+  Coasterpedia 504s on imageinfo with the full extmetadata: ask only the five
+  fields (`iiextmetadatafilter`), 25 files a request.
+- **Openverse** (`openverse-pull.py` -> `build-openverse-sql.py` ->
+  `migrations/240b-open-data-openverse.sql`): for operating coasters and fixed
+  parks with no photo from anything else (the job asks D1 and writes
+  `openverse-wanted.json`), one search each, re-searched after 28 days. Kept only
+  when the title/tags name BOTH the ride and the park, licence CC0/PD/BY/BY-SA
+  (never NC or ND). A coaster's go into `open_images` with source `openverse`
+  and ref = the coaster id (worker `coasterPhotos` reads them by id, last); a
+  park's into `open_park_gallery` with q `openverse`, score 0. Anonymous
+  Openverse is 1,000 searches a day: capped at 800 a run, stops on a 429.
+- NC and ND licences are marked nonfree (not shown) for Coasterpedia too.
+- The credit line names where a photo is from by its page (`photoFrom` in
+  app.js): Coasterpedia, Flickr, Wikimedia, or the host.
+- Still to try: Coasterpedia's PARK pages' photos (parks gain most), and linking
+  more coasters to Wikidata (no link, no Commons photos).
+
 ## Saved for later (Carter's ideas, not built yet)
 
 - ~~"Ranked by" shows only you and friends~~ — built 2026-12-01 (Carter changed his mind the same day): whoByPlace + loadFriends in app.js.

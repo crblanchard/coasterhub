@@ -7,6 +7,14 @@ name: Coaster photos from the open sources
 # and loads it into open_images on D1. Nothing is downloaded: the site shows
 # Commons pictures straight from Commons, which allows that.
 #
+# Since 2026-12-02 (Carter: "check every week ... on mondays"), two more:
+# every photo in each coaster's Coasterpedia gallery, not only its infobox one
+# (coasterpedia-gallery-pull.py -> 233b, re-listed weekly), and an Openverse
+# search (openverse-pull.py -> 240b) for each operating coaster and fixed park
+# still without a photo, re-searched every 28 days; a photo counts only when
+# its title or tags name both the ride and the park, commercial-use licences
+# only (CC0, PD, BY, BY-SA).
+#
 # Runs here because Wikipedia/Commons refuse the cloud sandbox (429). The pull
 # is resumable (images.json keeps what was already fetched), so later runs
 # only ask about new files. Weekly after the open-data refresh, or by hand.
@@ -57,6 +65,12 @@ jobs:
           python3 -I tools/open-data/build-images-sql.py > migrations/233-open-data-images.sql
           python3 -I -c 'import json,collections; d=json.load(open("tools/open-data/images.json"))["images"]; print(len(d), "pictures", dict(collections.Counter(x["source"]+"/"+x["kind"] for x in d)))'
 
+      - name: Pull Coasterpedia gallery photos
+        run: |
+          # Resumable and time-boxed: the first full listing takes a few runs.
+          python3 -I tools/open-data/coasterpedia-gallery-pull.py --minutes=40
+          python3 -I tools/open-data/build-cp-gallery-sql.py > migrations/233b-open-data-cp-gallery.sql
+
       - name: Pull Commons category photos
         if: ${{ inputs.gallery != 'no' }}
         run: |
@@ -79,11 +93,27 @@ jobs:
           python3 -I tools/open-data/park-photos-pull.py
           python3 -I tools/open-data/build-park-gallery-sql.py > migrations/240-open-data-park-gallery.sql
 
+      - name: Search Openverse for rides and parks with no photo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Operating coasters and fixed parks with no photo from any other
+          # source (an Openverse one does not count, so it is searched again
+          # after 28 days). Output to a file, not the log.
+          npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT c.id, c.name, c.park FROM coasters c WHERE c.closed IS NULL AND NOT EXISTS (SELECT 1 FROM open_links l WHERE l.coaster_id = c.id AND (EXISTS (SELECT 1 FROM open_images i WHERE i.source = l.source AND i.ref = l.ref AND i.kind = 'image' AND i.nonfree = 0) OR (l.source = 'wikidata' AND EXISTS (SELECT 1 FROM open_gallery g WHERE g.ref = l.ref AND g.nonfree = 0)))) AND NOT EXISTS (SELECT 1 FROM coaster_photo_pick p WHERE p.coaster_id = c.id) ORDER BY c.id" > "$RUNNER_TEMP/ovc.json" 2> "$RUNNER_TEMP/ovc.err"
+          npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT p.name AS park FROM parks p WHERE COALESCE(p.travel, 0) = 0 AND NOT EXISTS (SELECT 1 FROM open_park_gallery g WHERE g.park = p.name AND g.nonfree = 0 AND COALESCE(g.q, '') <> 'openverse') ORDER BY p.name" > "$RUNNER_TEMP/ovp.json" 2> "$RUNNER_TEMP/ovp.err"
+          python3 -I -c 'import json,sys; c=json.load(open(sys.argv[1]))[0]["results"]; p=json.load(open(sys.argv[2]))[0]["results"]; json.dump({"coasters": c, "parks": p}, open("tools/open-data/openverse-wanted.json","w"), indent=0, ensure_ascii=False); print(len(c), "coasters,", len(p), "parks with no photo")' "$RUNNER_TEMP/ovc.json" "$RUNNER_TEMP/ovp.json"
+          python3 -I tools/open-data/openverse-pull.py --max=800
+          python3 -I tools/open-data/build-openverse-sql.py > migrations/240b-open-data-openverse.sql
+
       - name: Commit
         run: |
           git add tools/open-data/images.json migrations/233-open-data-images.sql
           [ -f tools/open-data/gallery.json ] && git add tools/open-data/gallery.json migrations/235-open-data-gallery.sql || true
           [ -f tools/open-data/park-gallery.json ] && git add tools/open-data/park-qids.json tools/open-data/park-gallery.json migrations/240-open-data-park-gallery.sql || true
+          [ -f tools/open-data/coasterpedia-gallery.json ] && git add tools/open-data/coasterpedia-gallery.json migrations/233b-open-data-cp-gallery.sql || true
+          [ -f tools/open-data/openverse.json ] && git add tools/open-data/openverse.json tools/open-data/openverse-wanted.json migrations/240b-open-data-openverse.sql || true
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -100,7 +130,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for FILE in migrations/233-open-data-images.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql; do
+          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240b-open-data-openverse.sql; do
           [ -f "$FILE" ] || continue
           if grep -vE '^\s*(--|$)' "$FILE" | grep -viE '^(CREATE (TABLE|INDEX) IF NOT EXISTS open_|DELETE FROM open_|INSERT OR REPLACE INTO open_)' | grep -q .; then
             echo "::error::$FILE touches something other than open_* tables"; exit 1

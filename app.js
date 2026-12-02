@@ -3197,6 +3197,16 @@
   // taken, who took it, the licence, the whole line a link to the photo's own
   // page (where the full credit and licence live). Date and licence only when
   // known. max: how much of a long author name to show.
+  // Where a photo is from, by its source or, for an Openverse find, the host
+  // of its own page (Flickr mostly; Carter, 2026-12-01).
+  function photoFrom(p) {
+    if (p.source === "coasterpedia") return "Coasterpedia";
+    var pg = String(p.page || "");
+    if (/flickr\.com/i.test(pg)) return "Flickr";
+    if (/wikimedia\.org|wikipedia\.org/i.test(pg) || p.source !== "openverse") return "Wikimedia";
+    var m = /^https?:\/\/(?:www\.)?([^\/]+)/i.exec(pg);
+    return m ? m[1] : "Openverse";
+  }
   function photoCredit(p, max, cls) {
     var E = searchEsc, who = String(p.author || "unknown").trim();
     if (max && who.length > max) who = who.slice(0, max - 3) + "\u2026";
@@ -3204,7 +3214,7 @@
     var lic = String(p.license || "").trim();
     if (/^cc/i.test(lic)) lic = lic.toUpperCase().replace(/\s+\d+(\.\d+)*$/, "").replace(/\s+/g, "-");
     var t = (d ? d + ", " : "") + who + "." + (lic ? " " + lic + "." : "")   // no "Photo:" (Carter: "very clear")
-      + (p.source === "coasterpedia" ? " Coasterpedia." : " Wikimedia.");  // where it's from, short (Carter, 2026-11-26)
+      + " " + photoFrom(p) + ".";  // where it's from, short (Carter, 2026-11-26)
     var c = cls ? ' class="' + cls + '"' : "";
     return p.page ? '<a' + c + ' href="' + E(p.page) + '" target="_blank" rel="noopener">' + E(t) + "</a>" : "<span" + c + ">" + E(t) + "</span>";
   }
