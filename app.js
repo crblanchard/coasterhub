@@ -4263,8 +4263,10 @@
         + '<span class="wall" hidden>' + (named.length ? ', ' : '') + rest.map(link).join(', ') + '</span>';
       return '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>';
     });
-    // In three columns (Carter, 2026-12-01: "I meant three columns not three rows").
-    return '<div class="wplaces">' + lines.join('') + '</div>';
+    // Columns only once the list is long, as the follower lists do (Carter,
+    // 2026-12-02): up to 8 places one column, 9-16 two, 17+ three.
+    var n = lines.length, cols = n > 16 ? ' cols3' : n > 8 ? ' cols2' : '';
+    return '<div class="wplaces' + cols + '">' + lines.join('') + '</div>';
   }
 
   // The footer's contributor links: Add new for anyone signed in (adding a
