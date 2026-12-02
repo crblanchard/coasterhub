@@ -155,6 +155,10 @@
   .tlph .dot{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background-color:var(--tint2);color:var(--accent2);font-size:.75rem;font-weight:800}
   .tlr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:6px 14px 6px 46px;font-size:.92rem}
   .tlr:last-child{padding-bottom:12px}
+  .tlr[data-cid]{cursor:pointer}
+  @media (hover:hover){ .tlr[data-cid]:hover{background-color:var(--soft)} }
+  .tlist .cx{margin:0 14px 12px 46px}
+  @media (max-width:560px){ .tlist .cx{margin:0 10px 10px 14px} }
   .tln{flex:1 1 220px;min-width:0}
   .tln a{color:var(--fg);text-decoration:none;font-weight:600}
   .tln a:hover{color:var(--accent2)}
@@ -443,9 +447,6 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   }
   function drawStops(){
     var el=$('stopwrap');
-    // A stop's coasters open like everywhere else: facts, photo and POV
-    // (Carter, 2026-12-02). Delegated on the wrapper, so redraws keep it.
-    CoasterHub.openableCoasters(el, { pov: true });
     if(!STOPS.length){
       el.innerHTML='<div class="empty">Search above or tap a park on the map to start a trip'+(navigator.geolocation?'.<br><button type="button" class="tbtn" id="b_here">Parks near me</button>':'.')+'</div>';
       var b=$('b_here'); if(b) b.onclick=nearMe;
@@ -596,6 +597,10 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   function ordinal(n){ return '#'+n.toLocaleString(); }
   function drawList(){
     var el=$('triplist');
+    // The credit list's rows open the standard coaster card, with its POV
+    // (Carter, 2026-12-02: "i wanted to be able to click down here").
+    // Delegated on the wrapper, so redraws keep it.
+    CoasterHub.openableCoasters(el, { pov: true });
     if(!STOPS.length){ el.innerHTML=''; return; }
     var seen={}, cnt=RIDERS.map(function(R){ return R.n; }), total=0;
     var mile=function(n){ return n<100 ? n%25===0 : n%100===0; };
@@ -614,7 +619,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
           // Only when it's new to some of you: new to everyone needs no label.
           var whoTxt = RIDERS.length>1 && who.length<RIDERS.length ? who.map(function(R){ return R.you?'You':esc(R.name); }).join(', ') : '';
           var mdl=CoasterHub.maker(c);
-          return '<div class="tlr"><span class="tln"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(mdl?'<small>'+esc(mdl)+'</small>':'')+'</span>'
+          return '<div class="tlr" data-cid="'+c.id+'"><span class="tln"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(mdl?'<small>'+esc(mdl)+'</small>':'')+'</span>'
             +(flags.length?'<span class="tlflags">'+flags.join('')+'</span>':'')
             +(whoTxt?'<span class="tlwho">'+whoTxt+'</span>':'')+'</div>';
         }).join('')+soon+'</div>';
