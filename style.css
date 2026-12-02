@@ -1371,7 +1371,7 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
   :root:not([data-theme="light"]) .gmv.up{color:#7cc7a1}
   :root:not([data-theme="light"]) .gmv.nw{color:var(--yellow,#ffcc1f)}
   .gmvtip{display:none;position:absolute;right:-4px;bottom:calc(100% + 4px);z-index:5;white-space:nowrap;
-    padding:5px 9px;border-radius:8px;background-color:var(--fg);color:var(--bg);font-size:.78rem;font-weight:700;letter-spacing:0;
+    padding:5px 9px;border-radius:8px;background-color:var(--fg);color:var(--bg);font-size:.78rem;font-weight:700;letter-spacing:0;text-transform:none;
     box-shadow:0 6px 18px -8px rgba(0,0,0,.45);pointer-events:none}
   .gmvtip::after{content:"";position:absolute;right:10px;top:100%;border:5px solid transparent;border-top-color:var(--fg)}
   @media (hover:hover){ .gmv:hover .gmvtip{display:block} }

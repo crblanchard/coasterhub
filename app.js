@@ -4054,7 +4054,7 @@
     var d = g.prev ? g.prev - g.pos : null;
     if (d === 0) return "";
     var wk = "since last week";
-    var t = d === null ? "new " + wk : (d > 0 ? "+" : "−") + Math.abs(d) + " " + wk;
+    var t = d === null ? "New " + wk : (d > 0 ? "+" : "−") + Math.abs(d) + " " + wk;
     var cls = d === null ? "nw" : d > 0 ? "up" : "dn";
     var mark = d === null ? "★" : d > 0 ? "▲" : "▼";
     return '<span class="gmv ' + cls + '" role="button" tabindex="0" aria-label="' + t + '">' + mark + '<span class="gmvtip" aria-hidden="true">' + t + '</span></span>';
