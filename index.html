@@ -306,6 +306,12 @@
   #friends .riderrow .nums span{font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:3px}
   #friends .riderrow .nm{font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1.08rem;letter-spacing:-.01em}
   @media (max-width:560px){ #friends .riderrow{--sw:78px} #friends .riderrow .nums{margin:-8px -14px -8px 0;padding:8px 6px} }
+  /* Suggested riders under an empty Friends list (2026-12-02): a plain panel,
+     not tickets. */
+  #fsug{margin-top:10px;border:1px solid var(--line);border-radius:12px;background-color:var(--panel);overflow:hidden}
+  #fsug .riderrow{border:0;border-radius:0;background:none;overflow:visible}
+  #fsug .riderrow::before,#fsug .riderrow::after{content:none;display:none}
+  #fsug .sugrow{padding-right:12px}
   @media (max-width:560px){ .park .rankcta .btn{padding:0 12px;font-size:.86rem} .park .rankcta .rc-t{padding-right:10px} .park .rankcta .rc-t b{font-size:1.02rem} }
 
   /* ---- Home, round two (Carter, 2026-11-20: "all 1-8 please"). */
@@ -616,7 +622,7 @@ window.HERO_V = '2026-11-29b';
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261202j"></script>
+<script src="/app.js?v=20261202k"></script>
 <script src="/changes-feed.js?v=20261201c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -990,7 +996,9 @@ CoasterHub.fetchUsers().then(function(){
       var mine = rows.filter(function(x){ return inF[x.u.slug] || x.u.slug === fol.me; });
       var anyF = mine.some(function(x){ return x.u.slug !== fol.me; });
       document.getElementById('friends').innerHTML = html(mine)
-        + (anyF ? '' : '<p class="hint">Follow riders to see their counts here.</p>');
+        + (anyF ? '' : '<p class="hint">Follow riders to see their counts here. A few who share your credits:</p><div class="suglist" id="fsug"></div>');
+      // Following nobody: three suggested riders right here (Carter, 2026-12-02).
+      if (!anyF) CoasterHub.suggestFriends(document.getElementById('fsug'), null, 3);
       document.getElementById('friends_wrap').hidden = false;
       // You and the people you follow (Carter, 2026-09-26: "also show my own
       // changes in there too") — so it shows whenever you are signed in.

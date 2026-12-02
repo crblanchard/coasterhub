@@ -3563,7 +3563,17 @@
         if (!mine) return;
         var fol = {}; (mine.following || []).forEach(function (f) { fol[f.slug] = f.name || f.slug; });
         var keys = Object.keys(fol);
-        return Promise.all(keys.map(followsOf)).then(function (theirs) {
+        // Following nobody yet: no mutual friends to go on, so the riders who
+        // share the most credits with you lead (Carter, 2026-12-02).
+        var sharedP = keys.length ? Promise.resolve(null) : fetchAllRides().catch(function () { return null; });
+        return Promise.all([Promise.all(keys.map(followsOf)), sharedP]).then(function (pr) {
+          var theirs = pr[0], all = pr[1], shared = {};
+          if (all) {
+            var mineSet = {}, rs = all.filter(function (x) { return x.slug === who.slug; })[0];
+            ((rs && rs.rides) || []).forEach(function (x) { mineSet[x.c] = 1; });
+            all.forEach(function (x) { if (x.slug === who.slug) return; var seen = {}, n = 0;
+              (x.rides || []).forEach(function (y) { if (mineSet[y.c] && !seen[y.c]) { seen[y.c] = 1; n++; } }); shared[x.slug] = n; });
+          }
           var via = {};
           theirs.forEach(function (t, i) { if (!t) return;
             (t.following || []).forEach(function (f) { (via[f.slug] = via[f.slug] || []).push(fol[keys[i]]); }); });
@@ -3575,14 +3585,21 @@
           // People your friends follow first; then whoever joined most
           // recently (Carter, 2026-10-05: "if you don't have any show
           // 'Joined recently' with most recent users").
+          if (all) {
+            var sh = function (u) { return shared[u.slug] || 0; };
+            var withShared = cands.filter(function (u) { return sh(u) > 0; })
+              .sort(function (a, b) { return sh(b) - sh(a) || (x(b).ranked || 0) - (x(a).ranked || 0) || a.name.localeCompare(b.name); });
+            if (withShared.length) cands = withShared, via = {};
+          }
           var mutual = cands.filter(function (u) { return m(u) > 0; })
             .sort(function (a, b) { return m(b) - m(a) || (x(b).ranked || 0) - (x(a).ranked || 0) || a.name.localeCompare(b.name); });
           // Mixed (Carter, 2026-10-31): mutual friends take at most three of
           // the five, so somebody new is always among them once mutuals are
           // plentiful; with fewer of either, the other fills the gap.
           var lim = limit || 5, NEWS = Math.min(2, lim - 1), took = {};
-          var recent = cands.filter(function (u) { return m(u) === 0; })
-            .sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")) || a.name.localeCompare(b.name); });
+          var recent = cands.filter(function (u) { return m(u) === 0; });
+          if (!all || !Object.keys(shared).some(function (k) { return shared[k] > 0; }))
+            recent.sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")) || a.name.localeCompare(b.name); });
           var picked = mutual.slice(0, Math.max(lim - Math.min(NEWS, recent.length), 0));
           picked = picked.concat(recent.slice(0, lim - picked.length));
           picked.forEach(function (u) { took[u.slug] = 1; });
@@ -3598,7 +3615,7 @@
               // Always five, always "Suggested for you"; the line says why
               // (Carter, 2026-10-05: "X mutual friends or 'Joined recently' no
               // specific date").
-              : "Joined recently";
+              : (all && shared[u.slug] ? "<b>" + nf(shared[u.slug]) + " credit" + (shared[u.slug] > 1 ? "s" : "") + " in common</b>" : "Joined recently");
             var pic = u.avatar ? '<span class="av" style="background-image:url(/avatars/' + encodeURIComponent(u.avatar) + ')"></span>'
                                : '<span class="av">' + E((u.name || "?").charAt(0).toUpperCase()) + "</span>";
             return '<div class="sugrow"><a class="riderrow" href="' + userPageHref(u.slug, "profile") + '">' + pic
