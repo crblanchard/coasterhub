@@ -68,7 +68,14 @@ def thumb_of(url):
     return m.group(1) + '/thumb/' + m.group(2) + '/' + m.group(3) + '/' + m.group(4) + '/1280px-' + m.group(4)
 
 
+def keep_park(title, park):
+    n = norm(re.sub(r'\s*\([^)]*\)\s*$', '', park)).strip()   # "Happy Valley (Shanghai)" -> "happy valley"
+    return len(n) >= 6 and (' ' + n + ' ') in norm(title)
+
+
 def keep(title, text, x):
+    if 'id' not in x:
+        return keep_park(title, x['park'])
     t = norm(title)
     if not names_ride(t, x['name']) or not names_park(text, x['park']):
         return False
@@ -97,24 +104,29 @@ try:
 except Exception:
     st = {'searched': {}, 'photos': []}
 searched, photos = st.get('searched', {}), st.get('photos', [])
+# Parks searched under the old one-word rule are searched again under this one.
+if not st.get('park_rule_exact'):
+    searched = {k: v for k, v in searched.items() if not k.startswith('p:')}
 want = json.load(open(IN))
 today = time.strftime('%Y-%m-%d')
 stale = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 28 * 86400))
-# Coasters only (2026-12-02): a park name alone matched anything sharing a
-# word with it ("Go Bananas" -> photos of bananas), so parks are not searched.
-jobs = [('c:' + str(c['id']), c) for c in want.get('coasters', [])]
+# Parks: the park's WHOLE name must be in the photo's title (Carter,
+# 2026-12-02: "exact park name only"); matching one word of it let "Go
+# Bananas" bring in photos of bananas.
+jobs = [('c:' + str(c['id']), c) for c in want.get('coasters', [])] + [('p:' + p['park'], p) for p in want.get('parks', [])]
 jobs = [(k, x) for k, x in jobs if searched.get(k, '') < stale]
 print(len(jobs), 'to search', file=sys.stderr, flush=True)
 
 
 def save():
-    json.dump({'retrieved': today, 'searched': searched, 'photos': photos}, open(OUT, 'w'), indent=0, ensure_ascii=False)
+    json.dump({'retrieved': today, 'searched': searched, 'photos': photos, 'park_rule_exact': 1}, open(OUT, 'w'), indent=0, ensure_ascii=False)
 
 
 # Old finds re-checked against the current rule (titles are kept; tags are
 # not, so a find needs its park in the title or a long ride name).
 WANT = {('c:' + str(c['id'])): c for c in want.get('coasters', [])}
-photos = [p for p in photos if p['kind'] == 'coaster' and (p['key'] not in WANT or keep(p.get('title') or '', norm(p.get('title') or ''), WANT[p['key']]))]
+WANT.update({('p:' + p['park']): p for p in want.get('parks', [])})
+photos = [p for p in photos if p['key'] not in WANT or keep(p.get('title') or '', norm(p.get('title') or ''), WANT[p['key']])]
 asked = 0
 for key, x in jobs:
     if asked >= MAXQ:

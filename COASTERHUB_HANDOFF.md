@@ -6611,7 +6611,8 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   fields (`iiextmetadatafilter`), 25 files a request.
 - **Openverse, coasters only since 2026-12-02 night**: park searches matched any
   photo sharing a word with the park (Go Bananas -> bananas, 5,601 park photos,
-  all deleted); a coaster find now needs the ride's name in the photo's TITLE
+  all deleted; parks came back the same night with the park's WHOLE name
+  required in the title, Carter: "exact park name only"); a coaster find now needs the ride's name in the photo's TITLE
   and the park in title or tags (in the title too for a name under 8 letters).
 - **Openverse** (`openverse-pull.py` -> `build-openverse-sql.py` ->
   `migrations/240b-open-data-openverse.sql`): for operating coasters and fixed
