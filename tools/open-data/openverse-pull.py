@@ -68,14 +68,47 @@ def thumb_of(url):
     return m.group(1) + '/thumb/' + m.group(2) + '/' + m.group(3) + '/' + m.group(4) + '/1280px-' + m.group(4)
 
 
-def keep_park(title, park):
+# A park photo must also be about rides: the whole park name alone let in
+# "Greenland" (a glacier), "Central Park" (Manhattan), "Lakewood Park" (a
+# skyline) (2026-12-02). Unless the park's own name already says it is an
+# attraction ("Branson Mountain Adventure Park").
+RIDEWORDS = re.compile(r'\b(roller ?coasters?|coasters?|rides?|amusements?|theme park|amusement park|funfair|fun ?fair|'
+                       r'carousels?|ferris|log flume|achterbahn|freizeitpark|montana rusa|attraction|midway|thrill)\b', re.I)
+PARKWORDS = re.compile(r'\b(amusement|adventure|theme|fun|entertainment|coaster|kiddie|playland|funland|wonderland|'
+                       r'freizeitpark|attractiepark|pretpark|parque de atracciones|luna park|pleasure beach)\b', re.I)
+
+
+# Park names that are part of another park's name ("Magic Mountain" in "Six
+# Flags Magic Mountain") or shared by several ("Fantawild Adventure (Zhengzhou)",
+# "(Zhuzhou)", ...): such a photo must name the qualifier, or is not taken.
+try:
+    _ALL = [norm(re.sub(r'\s*\([^)]*\)\s*$', '', p)).strip() for p in json.load(open('parks.json'))]
+except Exception:
+    _ALL = []
+
+
+def keep_park(title, text, park):
     n = norm(re.sub(r'\s*\([^)]*\)\s*$', '', park)).strip()   # "Happy Valley (Shanghai)" -> "happy valley"
-    return len(n) >= 6 and (' ' + n + ' ') in norm(title)
+    if len(n) < 6 or (' ' + n + ' ') not in norm(title):
+        return False
+    # A name made only of everyday park words ("Funland", "Luna Park", "Family
+    # Fun", "Adventure City") belongs to many places: no Openverse photos.
+    common = GENERIC | {'luna', 'playland', 'funland', 'kiddieland', 'kiddie', 'fun', 'family', 'adventure', 'adventures',
+                        'land', 'city', 'park', 'gardens', 'island', 'village', 'center', 'centre', 'zone', 'mountain', 'valley'}
+    if not [w for w in n.split() if len(w) >= 3 and w not in common]:
+        return False
+    q = re.search(r'\(([^)]*)\)\s*$', park)
+    if q and norm(q.group(1)).strip() not in norm(text):
+        return False
+    shared = sum(1 for a in _ALL if a == n or (' ' + n + ' ') in (' ' + a + ' ')) > 1
+    if shared and not q:
+        return False
+    return bool(RIDEWORDS.search(text) or PARKWORDS.search(park))
 
 
 def keep(title, text, x):
     if 'id' not in x:
-        return keep_park(title, x['park'])
+        return keep_park(title, text, x['park'])
     t = norm(title)
     if not names_ride(t, x['name']) or not names_park(text, x['park']):
         return False
