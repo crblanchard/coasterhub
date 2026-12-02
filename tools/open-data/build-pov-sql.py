@@ -25,7 +25,8 @@ yt_rows = []
 try:
     y = json.load(open('tools/open-data/yt-povs.json'))
     for cid, v in sorted(y.get('matches', {}).items()):
-        yt_rows.append((cid, v['video'], v.get('title'), y.get('channel'), 'https://www.youtube.com/@' + y.get('channel', ''), v.get('published')))
+        ch = v.get('channel') or y.get('channel')
+        yt_rows.append((cid, v['video'], v.get('title'), ch, 'https://www.youtube.com/@' + (ch or ''), v.get('published')))
 except FileNotFoundError:
     pass
 print('-- ... and ' + str(len(yt_rows)) + ' matched from the channel itself (yt-pov-pull.py).')

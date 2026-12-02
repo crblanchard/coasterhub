@@ -101,7 +101,7 @@ const SUMMARY_CACHE = { "cache-control": "public, max-age=60" };
 // touched in its own try.
 // The YouTube channels whose POVs the coaster page shows, as YouTube names them
 // (Carter, 2026-12-02: one channel, so they are consistent).
-const POV_CHANNELS = ["CoasterForce"];
+const POV_CHANNELS = ["CoasterForce", "MasaneMiyaPA"];   // MasaneMiyaPA only where CoasterForce has none (yt-pov-pull.py picks)
 
 const KEYED_BY_COASTER = [
   ["rankings", "coaster_id"],
@@ -3566,7 +3566,7 @@ export default {
           pov = await env.DB.prepare(
             "SELECT p.video, p.title, p.channel, p.channel_url FROM open_povs p JOIN open_links l ON l.source = p.source AND l.ref = p.ref " +
             "WHERE p.channel IN (" + POV_CHANNELS.map((_, i) => "?" + (i + 2)).join(",") + ") AND (l.coaster_id = ?1 OR l.coaster_id IN " +
-            "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC LIMIT 1"
+            "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC, (p.channel = ?2) DESC LIMIT 1"
           ).bind(id, ...POV_CHANNELS).first();
         } catch (e) { pov = null; }
         // A found POV may be kept an hour; "none" is not kept, so a POV loaded

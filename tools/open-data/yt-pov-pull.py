@@ -19,7 +19,9 @@ ref = the coaster id). Never RCDB."""
 import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 KEY = os.environ.get('YOUTUBE_API_KEY')
-HANDLE = 'CoasterForce'
+# In order of preference: a coaster gets CoasterForce's POV when there is one,
+# else MasaneMiyaPA's (Carter, 2026-12-02: China has none from CoasterForce).
+HANDLES = ['CoasterForce', 'MasaneMiyaPA']
 OUT = 'tools/open-data/yt-povs.json'
 API = 'https://www.googleapis.com/youtube/v3/'
 # Not a single-coaster POV (Carter, 2026-12-02: "some videos that are all
@@ -50,8 +52,8 @@ def get(path, params):
     raise SystemExit('YouTube did not answer')
 
 
-def uploads():
-    ch = get('channels', {'part': 'contentDetails', 'forHandle': HANDLE})
+def uploads(handle):
+    ch = get('channels', {'part': 'contentDetails', 'forHandle': handle})
     pl = ch['items'][0]['contentDetails']['relatedPlaylists']['uploads']
     vids, tok = [], None
     while True:
@@ -63,7 +65,7 @@ def uploads():
             sn = it['snippet']
             vid = (sn.get('resourceId') or {}).get('videoId')
             if vid and sn.get('title') not in ('Private video', 'Deleted video'):
-                vids.append({'id': vid, 'title': sn['title'], 'published': (sn.get('publishedAt') or '')[:10]})
+                vids.append({'id': vid, 'title': sn['title'], 'published': (sn.get('publishedAt') or '')[:10], 'channel': handle})
         tok = d.get('nextPageToken')
         if not tok:
             return vids
@@ -90,9 +92,9 @@ def match(vids, coasters, park_aliases, coaster_aliases):
     pnames = []                               # (normalized name, park)
     for park in by_park:
         for n in [park] + park_aliases.get(park, []):
-            pn = pname(n)
-            if len(pn) >= 4:
-                pnames.append((pn, park))
+            for pn in {pname(n), norm(n).strip()}:   # "happy valley" and "happy valley tianjin"
+                if len(pn) >= 4:
+                    pnames.append((pn, park))
     best = {}
     for v in vids:
         if not POVWORD.search(v['title']) or NOTPOV.search(v['title']):
@@ -137,8 +139,10 @@ def match(vids, coasters, park_aliases, coaster_aliases):
                 continue
         c = cands[0][1]
         cur = best.get(c['id'])
-        if not cur or v['published'] > cur['published']:
-            best[c['id']] = {'video': v['id'], 'title': v['title'], 'published': v['published']}
+        rank = HANDLES.index(v.get('channel')) if v.get('channel') in HANDLES else len(HANDLES)
+        key = lambda r, pub: (r, -int(pub.replace('-', '')) if pub else 0)   # preferred channel, then newest
+        if not cur or key(rank, v['published']) < key(cur['rank'], cur['published']):
+            best[c['id']] = {'video': v['id'], 'title': v['title'], 'published': v['published'], 'channel': v.get('channel'), 'rank': rank}
     return best
 
 
@@ -155,8 +159,12 @@ if __name__ == '__main__':
     for a in data.get('aliases') or []:              # [{c: coaster id, n: former name}]
         if a.get('c') and a.get('n'):
             coaster_aliases.setdefault(str(a['c']), []).append(a['n'])
-    vids = uploads()
+    vids = []
+    for h in HANDLES:
+        vids += uploads(h)
     m = match(vids, coasters, park_aliases, coaster_aliases)
-    json.dump({'retrieved': time.strftime('%Y-%m-%d'), 'channel': HANDLE, 'videos': vids,
+    for v in m.values():
+        v.pop('rank', None)
+    json.dump({'retrieved': time.strftime('%Y-%m-%d'), 'channels': HANDLES, 'videos': vids,
                'matches': {str(k): v for k, v in sorted(m.items())}}, open(OUT, 'w'), indent=0, ensure_ascii=False)
     print(len(vids), 'videos on the channel,', sum(1 for v in vids if POVWORD.search(v['title'])), 'POVs,', len(m), 'coasters matched', file=sys.stderr)
