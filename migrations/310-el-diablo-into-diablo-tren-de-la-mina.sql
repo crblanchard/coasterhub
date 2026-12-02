@@ -20,3 +20,6 @@ UPDATE OR IGNORE open_links SET coaster_id = (SELECT id FROM coasters WHERE name
 DELETE FROM open_links WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'El Diablo' AND park = 'PortAventura Park');
 DELETE FROM coaster_sources WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'El Diablo' AND park = 'PortAventura Park');
 DELETE FROM coasters WHERE name = 'El Diablo' AND park = 'PortAventura Park' AND id NOT IN (SELECT coaster_id FROM rides);
+-- Then (Carter, same night: "remove formerly el diablo i don't think that's
+-- right"): the alias goes; El Diablo was a rider's duplicate, not a past name.
+DELETE FROM coaster_aliases WHERE former_name = 'El Diablo' AND coaster_id = (SELECT id FROM coasters WHERE name = 'Diablo - Tren de la Mina' AND park = 'PortAventura Park');
