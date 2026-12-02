@@ -1,0 +1,37 @@
+name: POV video channels
+
+# Which YouTube channel posted each POV video Coasterpedia names
+# (tools/open-data/pov-pull.py -> tools/open-data/pov.json), so the site can
+# show only one channel's POVs (Carter, 2026-12-02: "use Coasterforce videos
+# only"). By hand for now; nothing is loaded into D1 yet.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pov
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look up channels
+        run: python3 -I tools/open-data/pov-pull.py
+      - name: Commit
+        run: |
+          git add tools/open-data/pov.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qm "Open data: POV video channels"
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break
+              [ "$i" = 5 ] && exit 1; sleep $((i * 10))
+            done
+          fi
