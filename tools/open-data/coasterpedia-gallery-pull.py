@@ -45,6 +45,17 @@ def get(params, tries=3, wait=60):
     return None
 
 
+def cpthumb(url, w, h):
+    """Coasterpedia's 1200px copy of a file, at the address MediaWiki gives it
+    (images.coasterpedia.net/thumb/a/ab/F.jpg/1200px-F.jpg.webp, made on the first
+    visit); a file no wider than that is used as it is. -> (thumb, width, height)"""
+    m = re.match(r'^(https://images\.coasterpedia\.net)/([0-9a-f])/([0-9a-f]{2})/([^/]+)$', url or '')
+    if not m or not w or w <= 1200:
+        return url, w, h
+    f = m.group(4)
+    return m.group(1) + '/thumb/' + m.group(2) + '/' + m.group(3) + '/' + f + '/1200px-' + f + '.webp', 1200, round(h * 1200 / w) if h else None
+
+
 def text(v):
     v = re.sub(r'<[^>]+>', '', v or '')
     return re.sub(r'\s+', ' ', html.unescape(v)).strip() or None
@@ -119,7 +130,9 @@ for i in range(0, len(titles), 50):
     names = sorted(files)
     for j in range(0, len(names), 25):
         sub = names[j:j + 25]
-        q = lambda fs, **kw: get({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': 1200,
+        q = lambda fs, **kw: get({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime',
+                 # No iiurlwidth: making the 1200px copy while we wait is what timed
+                 # out; its address follows a fixed pattern (cpthumb), so it is built here.
                  # Only the fields used: the full set is what made Coasterpedia time out.
                  'iiextmetadatafilter': 'Artist|LicenseShortName|LicenseUrl|DateTimeOriginal|NonFree',
                  'titles': '|'.join('File:' + f for f in fs)}, **kw)
@@ -140,10 +153,10 @@ for i in range(0, len(titles), 50):
                 mv = lambda k: (m.get(k) or {}).get('value')
                 lic = text(mv('LicenseShortName'))
                 nonfree = 1 if str(mv('NonFree') or '').lower() == 'true' or not lic or re.search(r'fair use|non-free|copyright|\bnc\b|\bnd\b|-nc|-nd', lic, re.I) else 0
+                th, tw, thh = cpthumb(ii.get('url'), ii.get('width'), ii.get('height'))
                 for ref in files.get(f, files.get(f.replace('_', ' '), [])):
                     photos.append({'source': 'coasterpedia', 'ref': ref, 'kind': 'image', 'file': f,
-                                   'url': ii.get('url'), 'thumb': ii.get('thumburl') or ii.get('url'),
-                                   'width': ii.get('thumbwidth') or ii.get('width'), 'height': ii.get('thumbheight') or ii.get('height'),
+                                   'url': ii.get('url'), 'thumb': th, 'width': tw, 'height': thh,
                                    'author': text(mv('Artist')), 'license': lic, 'license_url': text(mv('LicenseUrl')),
                                    'nonfree': nonfree, 'page': ii.get('descriptionurl'), 'taken': taken(mv('DateTimeOriginal'))})
                     have.add((ref, f))
