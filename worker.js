@@ -99,6 +99,10 @@ const SUMMARY_CACHE = { "cache-control": "public, max-age=60" };
 // an id with no coaster behind it is the "#137" bug (see the merge route).
 // Several belong to migrations a database may not have run yet, so each one is
 // touched in its own try.
+// The YouTube channels whose POVs the coaster page shows, as YouTube names them
+// (Carter, 2026-12-02: one channel, so they are consistent).
+const POV_CHANNELS = ["CoasterForce"];
+
 const KEYED_BY_COASTER = [
   ["rankings", "coaster_id"],
   ["clone_members", "coaster"],
@@ -3534,6 +3538,24 @@ export default {
       // the same ride's other rows (a relocated ride is one track), Coasterpedia
       // before Wikipedia; free-licensed photos only, never a logo. With the
       // table not there yet, no photo rather than an error.
+      // A coaster's POV video (Carter, 2026-12-02: "use Coasterforce videos
+      // only"): the first Coasterpedia-named video, from a channel in
+      // POV_CHANNELS, of this ride or its other rows (a relocated ride is one
+      // track). open_povs comes from tools/open-data/pov-pull.py. No table yet
+      // or no such video: { pov: null }.
+      if (request.method === "GET" && path === "/api/coaster-pov") {
+        const id = +(url.searchParams.get("id") || 0);
+        if (!id) return err(400, "need ?id=");
+        let pov = null;
+        try {
+          pov = await env.DB.prepare(
+            "SELECT p.video, p.title, p.channel, p.channel_url FROM open_povs p JOIN open_links l ON l.source = p.source AND l.ref = p.ref " +
+            "WHERE p.channel IN (" + POV_CHANNELS.map(() => "?").join(",") + ") AND (l.coaster_id = ?1 OR l.coaster_id IN " +
+            "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC LIMIT 1"
+          ).bind(id, ...POV_CHANNELS).first();
+        } catch (e) { pov = null; }
+        return json({ pov }, 200, { "cache-control": "public, max-age=3600" });
+      }
       if (request.method === "GET" && path === "/api/coaster-photo") {
         const id = +(url.searchParams.get("id") || 0);
         if (!id) return err(400, "need ?id=");

@@ -177,6 +177,16 @@
   .cphoto .pgal.cpgal .pgs img{border:0;border-radius:0;aspect-ratio:auto;width:100%;height:100%}
   .cphoto .pgfoot{justify-content:space-between}
   .cphoto figcaption{margin-top:6px;color:var(--muted);font-size:.74rem;text-align:right}
+  /* The ride's POV (Carter, 2026-12-02: CoasterForce only): a still with a
+     play button; the YouTube player loads only when tapped. */
+  .povbox{position:relative;display:block;width:100%;max-width:480px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background-color:#000;cursor:pointer;padding:0}
+  .povbox img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .15s}
+  .povbox:hover img{opacity:1}
+  .povbox .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background-color:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
+  .povbox .play::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .povbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .povcap{margin:6px 0 0;color:var(--muted);font-size:.8rem}
+  .povcap a{color:var(--accent2);text-decoration:none}
   .cphoto figcaption a{color:inherit}
   .cpadmin{margin:6px 0 10px}
   .cpadmin[hidden],.cpgrid[hidden]{display:none}
@@ -290,6 +300,9 @@
     <div id="who_wrap" style="display:none">
       <div class="sect" id="who_h">Riders</div>
     </div>
+    <!-- The POV: under Rankings and Riders, above the other rides of the same
+         model and at the same park (Carter, 2026-12-02). -->
+    <div id="pov_wrap" hidden></div>
   </div>
   <div id="more_wrap" hidden></div>
   <!-- Notes on assumptions (coaster_notes): admins only for now. -->
@@ -372,6 +385,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     if(yc && me) CoasterHub.me().then(function(a){ if(!a || !a.slug){ yc.classList.remove('ycwait'); if(!yc.innerHTML) yc.hidden=true; } }).catch(function(){});
   })();
   showPhoto(C);
+  showPov(C);
   showNotes(C);
   document.title=C.name+' — '+C.park+' — Coaster Hub';
   // "Coaster · Cedar Point", as every database page reads (critique, 2026-10-02).
@@ -776,6 +790,24 @@ function riders(){
 // The photo: /api/coaster-photo picks a free-licensed one from the ride's
 // source records (or its other locations). The licences ask for credit, so
 // the line under it names the photographer, the licence and where it is from.
+// The POV: /api/coaster-pov gives one video from the chosen channel(s), or
+// none, and then the section stays hidden. A still first; the player (the
+// privacy-enhanced youtube-nocookie one) only once it is tapped.
+function showPov(c){
+  fetch('/api/coaster-pov?id='+encodeURIComponent(c.id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    var p=j && j.pov; if(!p || !/^[A-Za-z0-9_-]{11}$/.test(p.video||'')) return;
+    var w=$('pov_wrap');
+    w.innerHTML='<div class="sect">POV</div>'
+      +'<button type="button" class="povbox" aria-label="Play the POV video'+(p.title?': '+esc(p.title):'')+'">'
+      +'<img src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="play"></span></button>'
+      +'<p class="povcap">'+(p.title?esc(p.title)+' &middot; ':'')+'by '+(p.channel_url?'<a href="'+esc(p.channel_url)+'" target="_blank" rel="noopener">'+esc(p.channel)+'</a>':esc(p.channel))+'</p>';
+    w.hidden=false;
+    w.querySelector('.povbox').onclick=function(){
+      this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+p.video+'?autoplay=1&rel=0" title="POV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      this.onclick=null;
+    };
+  }).catch(function(){});
+}
 function showPhoto(c, fresh){
   // Every photo, to swipe through (Carter, 2026-11-25), the chosen one first.
   // fresh: straight after Change photo, past any cached answer.
