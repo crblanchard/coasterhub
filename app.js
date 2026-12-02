@@ -4126,7 +4126,8 @@
         body = mine.length ? '<div class="panel">' + cut(mine).map(function (c) {
           return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
             + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
-            + (opts.model !== false && c.model ? '<span class="md">' + E(modelLabel(c.model)) + '</span>' : '') + '</a>';
+            // The maker when there is no model (Carter, 2026-12-02).
+            + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '') + '</a>';
         }).join("") + '</div>' + more(mine.length)
           : '<p class="rnone">' + (R ? "You haven’t ranked any of these yet." : "Sign in to see where these sit in your rankings.") + '</p>';
       } else if (st.glob === "loading") {
@@ -4156,7 +4157,8 @@
           return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + r.pos + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
             + '<span class="two"><span class="cn">' + E((r.g.sides && r.g.sides.length > 1 && r.g.race) || c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The model too, as /rankings' Global list shows it (2026-09-28).
-            + (opts.model !== false && c.model ? '<span class="md">' + E(modelLabel(c.model)) + '</span>' : '')
+            // The maker when there is no model (Carter, 2026-12-02).
+            + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
             // Two lines, never three (Carter, 2026-10-02): the average in the
             // accent, and under it in grey "your #3" when you have ranked it —
             // on every Global list, every width (Carter, same day) — else how
