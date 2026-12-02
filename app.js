@@ -4652,11 +4652,24 @@
     document.documentElement.classList.add("srchopen");
     inp.focus();
     searchEl._draw();
+    fitSearch();
+    if (window.visualViewport) { visualViewport.addEventListener("resize", fitSearch); visualViewport.addEventListener("scroll", fitSearch); }
+  }
+  // An iPhone keyboard pans the page up under a fixed sheet, which pushed the
+  // search bar off the top (Carter, 2026-12-02). The sheet takes the part of
+  // the screen the keyboard leaves (visualViewport), so the bar stays put.
+  function fitSearch() {
+    if (!searchEl || searchEl.hidden || !window.visualViewport) return;
+    var v = window.visualViewport;
+    searchEl.style.top = v.offsetTop + "px";
+    searchEl.style.height = v.height + "px";
+    searchEl.style.bottom = "auto";
   }
   function closeSearch() {
     if (!searchEl) return;
     searchEl.hidden = true;
     document.documentElement.classList.remove("srchopen");
+    if (window.visualViewport) { visualViewport.removeEventListener("resize", fitSearch); visualViewport.removeEventListener("scroll", fitSearch); }
   }
   function buildSearchButton(host) {
     var b = document.createElement("button");
