@@ -25,12 +25,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Look up channels
+        run: python3 -I tools/open-data/pov-pull.py
+      # CoasterForce's whole upload list, matched to every coaster by title,
+      # the newest POV for each (Carter, 2026-12-02). Every Monday, so rides
+      # approved during the week get theirs. Skipped without the key.
+      - name: Match CoasterForce's channel
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
-          python3 -I tools/open-data/pov-pull.py
-          python3 -I tools/open-data/build-pov-sql.py > migrations/241b-open-data-povs.sql
+          if [ -n "$YOUTUBE_API_KEY" ]; then python3 -I tools/open-data/yt-pov-pull.py; else echo "no YOUTUBE_API_KEY; skipped"; fi
+      - name: Build the SQL
+        run: python3 -I tools/open-data/build-pov-sql.py > migrations/241b-open-data-povs.sql
       - name: Commit
         run: |
           git add tools/open-data/pov.json migrations/241b-open-data-povs.sql
+          [ -f tools/open-data/yt-povs.json ] && git add tools/open-data/yt-povs.json || true
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

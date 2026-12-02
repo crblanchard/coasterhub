@@ -19,6 +19,21 @@ for vid, v in sorted(d['videos'].items()):
 print('-- POV videos named by Coasterpedia, with their channel (pov-pull.py, ' + d.get('retrieved', '') + '): ' + str(len(rows)) + ' rows.')
 print('CREATE TABLE IF NOT EXISTS open_povs (source TEXT NOT NULL, ref TEXT NOT NULL, video TEXT NOT NULL, title TEXT, channel TEXT, channel_url TEXT, retrieved TEXT, PRIMARY KEY (source, ref, video));')
 print('DELETE FROM open_povs;')
+# CoasterForce's own channel, matched to coasters by title (yt-pov-pull.py):
+# source 'youtube', ref = the coaster id, with the publish date.
+yt_rows = []
+try:
+    y = json.load(open('tools/open-data/yt-povs.json'))
+    for cid, v in sorted(y.get('matches', {}).items()):
+        yt_rows.append((cid, v['video'], v.get('title'), y.get('channel'), 'https://www.youtube.com/@' + y.get('channel', ''), v.get('published')))
+except FileNotFoundError:
+    pass
+print('-- ... and ' + str(len(yt_rows)) + ' matched from the channel itself (yt-pov-pull.py).')
+print('CREATE TABLE IF NOT EXISTS open_povs_yt (coaster_id TEXT NOT NULL PRIMARY KEY, video TEXT NOT NULL, title TEXT, channel TEXT, channel_url TEXT, published TEXT);')
+print('DELETE FROM open_povs_yt;')
+for i in range(0, len(yt_rows), 50):
+    print('INSERT OR REPLACE INTO open_povs_yt (coaster_id, video, title, channel, channel_url, published) VALUES '
+          + ', '.join('(' + ', '.join(q(x) for x in r) + ')' for r in yt_rows[i:i + 50]) + ';')
 for i in range(0, len(rows), 50):
     print('INSERT OR REPLACE INTO open_povs (source, ref, video, title, channel, channel_url, retrieved) VALUES '
           + ', '.join("('coasterpedia', " + ', '.join(q(x) for x in r) + ', ' + q(d.get('retrieved')) + ')' for r in rows[i:i + 50]) + ';')

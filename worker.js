@@ -3547,7 +3547,17 @@ export default {
         const id = +(url.searchParams.get("id") || 0);
         if (!id) return err(400, "need ?id=");
         let pov = null;
+        // The channel's own list first (open_povs_yt, yt-pov-pull.py: the most
+        // recent POV matched to this ride or its other rows by title), then
+        // the video Coasterpedia names.
         try {
+          pov = await env.DB.prepare(
+            "SELECT video, title, channel, channel_url FROM open_povs_yt WHERE channel IN (" + POV_CHANNELS.map(() => "?").join(",") + ") " +
+            "AND (coaster_id = CAST(?1 AS TEXT) OR coaster_id IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) " +
+            "ORDER BY (coaster_id = CAST(?1 AS TEXT)) DESC, published DESC LIMIT 1"
+          ).bind(id, ...POV_CHANNELS).first();
+        } catch (e) { pov = null; }
+        if (!pov) try {
           pov = await env.DB.prepare(
             "SELECT p.video, p.title, p.channel, p.channel_url FROM open_povs p JOIN open_links l ON l.source = p.source AND l.ref = p.ref " +
             "WHERE p.channel IN (" + POV_CHANNELS.map(() => "?").join(",") + ") AND (l.coaster_id = ?1 OR l.coaster_id IN " +
