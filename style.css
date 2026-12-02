@@ -1425,3 +1425,14 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
   .followlist.cols2 .fr .u,.followlist.cols3 .fr .u{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 .followlist[hidden]{display:none}
+
+/* The POV thumbnail in an opened coaster (app.js povInto), on every page that opens one (2026-12-02). */
+.cxpov{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%}
+.cxpov small{color:var(--muted);font-size:.76rem}
+.cxpovf{position:relative;width:100%;max-width:480px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background-color:#000}
+.cxpovf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cxpovt{display:block;padding:0;border:1px solid var(--line);cursor:pointer;font-family:inherit;background-color:#000}
+.cxpovt img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .15s}
+.cxpovt:hover img{opacity:1}
+.cxpovt .pl{position:absolute;left:50%;top:50%;width:60px;height:42px;margin:-21px 0 0 -30px;border-radius:11px;background-color:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
+.cxpovt .pl::after{content:"";border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff;margin-left:4px}

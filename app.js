@@ -3505,12 +3505,12 @@
           }
         }
         photoInto(inner, id, { cls: "cxphoto", w: cxW(), first: true });
-        if (opts.pov) povInto(inner, id);   // the trip planner only (Carter, 2026-12-02)
+        povInto(inner, id);   // every page (Carter, 2026-12-02: "povs on every page")
       });
     });
   }
-  // The ride's POV in an opened row, on the trip planner only (Carter,
-  // 2026-12-02: openableCoasters' opts.pov): the video's thumbnail under the facts
+  // The ride's POV in an opened coaster, on every page (Carter, 2026-12-02,
+  // first the trip planner, then "povs on every page"): the video's thumbnail under the facts
   // (Carter, 2026-12-02), the player loaded in place only when tapped. Nothing when there is none.
   function povInto(box, id) {
     fetch("/api/coaster-pov?v=2&id=" + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -4272,6 +4272,7 @@
         box.innerHTML = coasterFacts(r.c, yl.extra, '<a class="go" href="' + E(coasterHref(r.c)) + '">Coaster page &rarr;</a>', yl.among)
           + '<div class="whol"><p class="lbl">Ranked by</p>' + (racingWho(r.g, st.glob, byId, st.me) || whoByPlace(r.who, st.me)) + '</div>';
         photoInto(box, r.c.id, { cls: "cxphoto", w: cxW(), first: true });
+        povInto(box, r.c.id);
       });
     });
     // Park · place beside each name, as /rankings reads.
@@ -4753,7 +4754,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
