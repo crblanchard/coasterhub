@@ -276,11 +276,10 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 
 **Checked 2026-12-02 (migration 315).** Most stops below are on the site now and their
 rides linked. Newly linked: Boblo Island's Nightmare = Wonderland's Hornet, Fantasilandia's
-Cyclon = VulQano's Krákaton. **Waiting on Carter (makers disagree):** Funland's Euro Coaster
-(Interpark) vs South Sabahiya's (SBF Visa); Big Play's Biloxi Beach Hurricane (SBF Visa) vs
-Jenkinson's Tornado (Zamperla). Also a stray duplicate: "Wonderland Park" (UK, Manchester pin)
-holds only a copy of Wonderland Amusement Park's Hornet (Texas), no riders — delete once
-Carter says so. **Still not on the site:** Saginaw County Fairgrounds, Fun Plex, Jester FEC,
+Cyclon = VulQano's Krákaton. **Done 2026-12-03 (migration 316, Carter: "link link delete, guess on the manufacturers"):**
+Funland's Euro Coaster = South Sabahiya's (maker guessed SBF Visa), Jenkinson's Tornado = Big
+Play's Biloxi Beach Hurricane (maker guessed Zamperla), and the stray UK "Wonderland Park"
+duplicate of Wonderland's Hornet deleted. **Still not on the site:** Saginaw County Fairgrounds, Fun Plex, Jester FEC,
 Alpen Park, Ita Park, HotZone, Playland Osasco, Wild Willy's, Zao Island, Keller's Flea
 Market, Wet'n'Wild Water World, International Dream Exchange Fair, Dixie Landin', Coney
 Island Park, Divertido, Luna Park Glenelg, Royal Agricultural Society Showground, Tivoli
