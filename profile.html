@@ -136,7 +136,6 @@
   .toplist .pairs{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 3px}
   @media (min-width:561px){ .toplist .pairs{flex:none;margin:0;align-self:center} }
   .toplist .pairs i{font-style:normal;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap}
-  .toplist .pairs .pc{color:var(--fg);background-color:var(--steel-tint)}
   .toplist .pairs .ps{color:var(--muted);border:1px solid var(--line)}
   .toplist .pairs .ps em{font-style:normal;color:var(--accent2)}
   .toplist a.trow.open .cn{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -1207,22 +1206,25 @@ function render(s){
       if(r){ if(r.to===i) r.to=i+1; r.label=f.name; r.sides.push([f.side,i+1]); return; }
       r={c:c, from:i+1, to:i+1, label:null, sides:f?[[f.side,i+1]]:[]}; rows.push(r); if(f) at[f.key]=r;
     });
-    var ten=rows.slice(0,10);
+    // Ten PLACES, not ten rows: a racing pair takes two (Carter, 2026-12-03:
+    // "only go to 10"), so a pair at 7-8 leaves room for 9 and 10 only.
+    var ten=rows.filter(function(r){ return r.from<=10; });
     var slug=CoasterHub.currentUser();
     var who=s.userName||'this rider';
     var h=document.getElementById('top_h');
     h.href=CoasterHub.userPageHref(slug,'rankings');
-    h.innerHTML = (ten.length<10 ? ('Top '+ten.length) : 'Top ten')
+    h.innerHTML = (known.length<10 ? ('Top '+known.length) : 'Top ten')
       + '<span class="arw">' + (rows.length>ten.length
           ? ('all '+nf(known.length)+' &rarr;') : 'the whole list &rarr;') + '</span>';
     document.getElementById('toplist').innerHTML=ten.map(function(r){
       var c=r.c;
       return '<a class="trow" data-tp="'+(c.type==='Wood'?'wd':'st')+'" data-cid="'+c.id+'" href="'+esc(CoasterHub.coasterHref(c))+'"><span class="pos fl"><span class="rn">'+(r.to>r.from?r.from+'\u2013'+r.to:r.from)+'</span>'+CoasterHub.flagFor(c)+'</span>'
         // A racing pair is two credits (Carter, 2026-12-01: "should more
-        // visually show two different credits"): a "2 credits" tag by the
-        // name, and each side with its own place under it.
+        // visually show two different credits"): each side with its own place
+        // under the name (the "2 credits" tag went 2026-12-03, Carter: "Hide
+        // the 2 credits text").
         +'<span class="n"><b class="cn">'+esc(r.label||c.name)+'</b>'
-        +(r.sides.length>1?'<span class="pairs"><i class="pc">'+r.sides.length+' credits</i>'+r.sides.map(function(x){ return '<i class="ps"><em>#'+x[1]+'</em> '+esc(x[0].split('/')[0])+'</i>'; }).join('')+'</span>':'')
+        +(r.sides.length>1?'<span class="pairs">'+r.sides.map(function(x){ return '<i class="ps"><em>#'+x[1]+'</em> '+esc(x[0].split('/')[0])+'</i>'; }).join('')+'</span>':'')
         +'<span class="sub">'
         +'<span class="pl">'+esc(c.park||'')+(((s.parks||{})[c.park]||{}).region?' \u00b7 '+esc(s.parks[c.park].region):'')+'</span>'
         +(CoasterHub.maker(c)?'<span class="mk">'+esc(CoasterHub.maker(c))+'</span>':'')
