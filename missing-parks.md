@@ -53,7 +53,7 @@ Fantasy Farm Amusement Park (OH), Fun Pier, Nickel's Midway Pier, Sportland Pier
 same-named town elsewhere: Paragon Park in Hull, Iowa; Celoron Park in Virginia; Aberdeen
 Beach in Essex) and now sit at the right town, or at Wikidata's pin where it has the park;
 five more moved to Wikidata pins. Mellors Group is a travelling showman now (no pin). Found by
-flagging every park far from the rest of its region; re-run that check after an import.
+flagging every park far from the rest of its region. 2026-12-03 (317): four more found by testing each pin against its state/country outline (`tools/check-park-pins.mjs`, re-run it after an import), and Drachental moved to Austria.
 
 No source placed these parks; each is pinned at its town (tools/open-data/park-pins.json, how: town). Real coordinates welcome:
 
