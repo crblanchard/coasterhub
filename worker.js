@@ -1843,7 +1843,7 @@ async function getModelSuggestions(env, cs, linked, ridersOf) {
     if (!c || c.model === s.model || (decidedAt.get(String(c.id)) || "") >= (s.at || "")) continue;
     picked.add(c.id);
     out.push({ id: c.id, name: c.name, park: c.park, manu: c.manu || null, suggest: s.model, existing: allModels.has(s.model) ? 1 : 0,
-               from: "Claude: " + (s.why || "matches the maker's other coasters"), now: c.model || null, mine: 1, closed: c.closed || null, riders: ridersOf ? ridersOf(c.id) : 0 });
+               from: /^Guess: /.test(s.why || "") ? "Claude’s guess: " + s.why.slice(7) : "Claude: " + (s.why || "matches the maker's other coasters"), now: c.model || null, mine: 1, closed: c.closed || null, riders: ridersOf ? ridersOf(c.id) : 0 });
   }
   for (const c of cs) {
     if (c.model || skip.has(String(c.id)) || picked.has(c.id)) continue;
