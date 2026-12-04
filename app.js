@@ -4292,6 +4292,8 @@
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var all = b.nextElementSibling; if (all) { all.hidden = false; b.hidden = true; }
+    // The space before "+1 rider" goes with it, or "Patrick , Hilte" (2026-12-04).
+    var sp = b.previousSibling; if (sp && sp.nodeType === 3) sp.nodeValue = sp.nodeValue.replace(/\s+$/, "");
   }, true);
   // Who you follow, for the Ranked by lists below: loaded once per page as
   // soon as app.js knows who is signed in (and waited for by globalTally, which
