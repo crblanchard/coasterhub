@@ -155,7 +155,10 @@ def match(vids, coasters, park_aliases, coaster_aliases):
         c = cands[0][1]
         cur = best.get(c['id'])
         rank = HANDLES.index(v.get('channel')) if v.get('channel') in HANDLES else len(HANDLES)
-        key = lambda r, pub: (r, -int(pub.replace('-', '')) if pub else 0)   # preferred channel, then newest
+        # Back seat only when there is no other (2026-12-04: "Prioritize front
+        # seat but if there is no front seat backseat is okay"), from either channel.
+        rank += len(HANDLES) * bool(re.search(r'\b(back|rear) ?(seat|row)\b', v['title'], re.I))
+        key = lambda r, pub: (r, -int(pub.replace('-', '')) if pub else 0)   # not back seat, preferred channel, then newest
         if not cur or key(rank, v['published']) < key(cur['rank'], cur['published']):
             best[c['id']] = {'video': v['id'], 'title': v['title'], 'published': v['published'], 'channel': v.get('channel'), 'rank': rank}
     return best
