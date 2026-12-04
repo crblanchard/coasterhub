@@ -20,4 +20,3 @@ UPDATE OR IGNORE open_links SET coaster_id = (SELECT id FROM coasters WHERE name
 DELETE FROM open_links WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
 DELETE FROM coaster_sources WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
 DELETE FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia' AND id NOT IN (SELECT coaster_id FROM rides);
--- Then (Carter, same night: "remove formerly el diablo i don't think that's
