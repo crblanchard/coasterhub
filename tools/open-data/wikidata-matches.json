@@ -26,24 +26,9 @@
 "qid": "Q38252218"
 },
 {
-"coaster_id": 1662,
-"method": "name+park",
-"qid": "Q7537977"
-},
-{
 "coaster_id": 5358,
 "method": "name+park",
 "qid": "Q7537977"
-},
-{
-"coaster_id": 1836,
-"method": "name+park",
-"qid": "Q3353664"
-},
-{
-"coaster_id": 5425,
-"method": "name+park",
-"qid": "Q3353664"
 }
 ],
 "matches": {
@@ -1197,25 +1182,6 @@
 "osm": "3635967895",
 "qid": "Q13629857"
 },
-"77": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Zamperla"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Road Runner Railway",
-"method": "name+coords",
-"osm": null,
-"qid": "Q2200640"
-},
 "78": {
 "captainCoaster": null,
 "facts": {
@@ -1461,7 +1427,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Morgan"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -8850,7 +8816,7 @@
 }
 },
 "label": "Monta\u00f1a Rusa",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q1471670"
 },
@@ -10590,7 +10556,7 @@
 }
 },
 "label": "X-Coaster",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q8041435"
 },
@@ -10604,7 +10570,7 @@
 }
 },
 "label": "Arkansas Twister",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q673114"
 },
@@ -11235,6 +11201,25 @@
 "method": "name+coords",
 "osm": "929404859",
 "qid": "Q689029"
+},
+"808": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Wile E. Coyote Canyon Blaster",
+"method": "name+coords",
+"osm": "1073708910",
+"qid": "Q2241984"
 },
 "809": {
 "captainCoaster": null,
@@ -18602,6 +18587,30 @@
 "osm": null,
 "qid": "Q106560562"
 },
+"1662": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "TOGO"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1985"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Freestyle",
+"method": "approved",
+"osm": null,
+"qid": "Q7537977"
+},
 "1667": {
 "captainCoaster": null,
 "facts": {
@@ -19535,6 +19544,45 @@
 "osm": null,
 "qid": "Q85845890"
 },
+"1836": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 33
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 137.8
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 849.1
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1978"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 60.0
+}
+},
+"label": "Greezed Lightnin'",
+"method": "approved",
+"osm": null,
+"qid": "Q3353664"
+},
 "1839": {
 "captainCoaster": null,
 "facts": {
@@ -20237,7 +20285,7 @@
 }
 },
 "label": "Oscar's Wacky Taxi",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q59587152"
 },
@@ -20256,7 +20304,7 @@
 }
 },
 "label": "Vapor Trail",
-"method": "name+coords",
+"method": "name+park",
 "osm": "2875931547",
 "qid": "Q42307228"
 },
@@ -23699,35 +23747,6 @@
 "osm": null,
 "qid": "Q16930998"
 },
-"4355": {
-"captainCoaster": null,
-"facts": {
-"l": {
-"cites_rcdb": false,
-"prec": null,
-"v": 2260.0
-},
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Vekoma"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "day",
-"v": "2004-04-10"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "The Gauntlet",
-"method": "name+coords",
-"osm": null,
-"qid": "Q96408757"
-},
 "4358": {
 "captainCoaster": null,
 "facts": {
@@ -24207,20 +24226,6 @@
 "osm": null,
 "qid": "Q1624900"
 },
-"4517": {
-"captainCoaster": null,
-"facts": {
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Wood"
-}
-},
-"label": "El Diablo",
-"method": "name+park",
-"osm": null,
-"qid": "Q387867"
-},
 "4521": {
 "captainCoaster": null,
 "facts": {
@@ -24664,25 +24669,6 @@
 "osm": null,
 "qid": "Q1147558"
 },
-"4573": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Chance Rides"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Wile E. Coyote Canyon Blaster",
-"method": "name+coords",
-"osm": "1073708910",
-"qid": "Q2241984"
-},
 "4579": {
 "captainCoaster": null,
 "facts": {},
@@ -24819,7 +24805,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Sartori"
+"v": "Sartori Rides"
 },
 "opened": {
 "cites_rcdb": true,
@@ -25050,30 +25036,6 @@
 "osm": "6508657491",
 "qid": "Q2112754"
 },
-"4646": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Schwarzkopf"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "day",
-"v": "1973-05-26"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Monta\u00f1a Rusa",
-"method": "name+coords",
-"osm": null,
-"qid": "Q8065664"
-},
 "4649": {
 "captainCoaster": null,
 "facts": {
@@ -25128,7 +25090,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -25140,45 +25102,6 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q14754866"
-},
-"4667": {
-"captainCoaster": null,
-"facts": {
-"dur": {
-"cites_rcdb": false,
-"prec": null,
-"v": 120
-},
-"h": {
-"cites_rcdb": false,
-"prec": null,
-"v": 88.6
-},
-"l": {
-"cites_rcdb": false,
-"prec": null,
-"v": 2066.9
-},
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Schwarzkopf"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "year",
-"v": "1979"
-},
-"s": {
-"cites_rcdb": false,
-"prec": null,
-"v": 49.7
-}
-},
-"label": "Teststrecke",
-"method": "name+park",
-"osm": null,
-"qid": "Q1529557"
 },
 "5136": {
 "captainCoaster": null,
@@ -25196,13 +25119,52 @@
 "osm": null,
 "qid": "Q1004335"
 },
-"5541": {
+"5425": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 33
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 137.8
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 849.1
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Schwarzkopf"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1978"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 60.0
+}
+},
+"label": "Greezed Lightnin'",
+"method": "approved",
+"osm": null,
+"qid": "Q3353664"
+},
+"5748": {
 "captainCoaster": null,
 "facts": {
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Intamin"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -25210,10 +25172,81 @@
 "v": "Steel"
 }
 },
-"label": "Batman The Escape",
+"label": "Big Bad Wolf",
 "method": "name+coords",
 "osm": null,
-"qid": "Q2261217"
+"qid": "Q590020"
+},
+"5751": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Zamperla"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Road Runner Railway",
+"method": "name+coords",
+"osm": null,
+"qid": "Q2200640"
+},
+"5797": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Gerstlauer"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Eurofighter",
+"method": "name+coords",
+"osm": null,
+"qid": "Q18354212"
+},
+"6233": {
+"captainCoaster": null,
+"facts": {
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1935"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Classic Coaster",
+"method": "name+park",
+"osm": null,
+"qid": "Q86663596"
+},
+"6461": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+}
+},
+"label": "Toboggan",
+"method": "name+park",
+"osm": null,
+"qid": "Q7811716"
 }
 },
 "records": {
@@ -29802,7 +29835,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -37970,7 +38003,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Sartori"
+"v": "Sartori Rides"
 },
 "opened": {
 "cites_rcdb": true,
@@ -39785,7 +39818,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Morgan"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -43497,5 +43530,5 @@
 }
 }
 },
-"retrieved": "2026-11-30"
+"retrieved": "2026-12-04"
 }

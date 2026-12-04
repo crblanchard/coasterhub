@@ -1703,6 +1703,14 @@
 "lon": -85.0298,
 "state": null
 },
+"Fun Tiki|Zahra, Hawalli": {
+"at": "2026-12-04",
+"country": "Kuwait",
+"how": "town",
+"lat": 29.27559,
+"lon": 47.99977,
+"state": "Hawalli Governorate"
+},
 "Fun Town at Micke Grove|Lodi": {
 "at": "2026-11-30",
 "country": "United States",
@@ -2303,6 +2311,14 @@
 "lon": 10.47914,
 "state": "Thuringia"
 },
+"Isaberg Mountain Resort|Hestra, Jönköping": {
+"at": "2026-12-04",
+"country": "Sweden",
+"how": "osm",
+"lat": 57.43491,
+"lon": 13.60975,
+"state": null
+},
 "Island of Adventure|": {
 "at": "2026-11-19",
 "country": null,
@@ -2791,6 +2807,14 @@
 "lon": -71.0422,
 "state": "Massachusetts"
 },
+"Lindvallen|Sälen, Dalarna": {
+"at": "2026-12-04",
+"country": "Sweden",
+"how": "wikidata Q3832641",
+"lat": 61.1619,
+"lon": 13.19156,
+"state": null
+},
 "Llandudno Pier|Llandudno, Conwy, Wales": {
 "at": "2026-11-19",
 "country": "United Kingdom",
@@ -2854,6 +2878,22 @@
 "lat": 43.62648,
 "lon": 10.29406,
 "state": "Tuscany"
+},
+"Luna Park|Brooklyn": {
+"at": "2026-12-04",
+"country": "United States",
+"how": "wikidata Q924944",
+"lat": 40.57778,
+"lon": -73.97861,
+"state": "New York"
+},
+"Luna Park|Cleveland": {
+"at": "2026-12-04",
+"country": "United States",
+"how": "town",
+"lat": 41.49966,
+"lon": -81.69368,
+"state": "Ohio"
 },
 "Lunapark Riccione|Riccione, Emilia-Romagna": {
 "at": "2026-11-19",
@@ -4902,6 +4942,14 @@
 "lat": 52.67728,
 "lon": -2.40047,
 "state": "England"
+},
+"The Falls|São Paulo": {
+"at": "2026-12-04",
+"country": "Brazil",
+"how": "town",
+"lat": -23.55065,
+"lon": -46.63338,
+"state": "São Paulo"
 },
 "The Great Escape Fun Park|Queensbury": {
 "at": "2026-11-19",
