@@ -634,7 +634,21 @@ async function getCoasters(env) {
   try {
     const { results } = await env.DB.prepare(
       "SELECT c.*, s.ride AS same FROM coasters c LEFT JOIN same_ride s ON s.coaster = c.id ORDER BY c.id").all();
-    return results.map(coasterRow);
+    const out = results.map(coasterRow);
+    // A ride with more than one model (332-coaster-models.sql: Objectif Mars is
+    // an Intamin Spinner and a Multi Dimension Coaster, Carter 2026-12-04):
+    // the others as xmodels, so it is listed under each model's page. Absent
+    // on every other ride, and on all of them before the migration.
+    const extra = await env.DB.prepare("SELECT coaster_id, model FROM coaster_models ORDER BY coaster_id, model").all()
+      .then(r => r.results).catch(() => []);
+    if (extra.length) {
+      const byId = new Map(out.map(c => [c.id, c]));
+      for (const x of extra) {
+        const c = byId.get(x.coaster_id);
+        if (c && x.model && x.model !== c.model) (c.xmodels = c.xmodels || []).push(x.model);
+      }
+    }
+    return out;
   } catch (e) {
     const { results } = await env.DB.prepare("SELECT * FROM coasters ORDER BY id").all();
     return results.map(coasterRow);

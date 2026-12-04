@@ -3342,6 +3342,20 @@ async function main() {
     check("SFGAm Demon keeps the photo in its own folder", b.length === 2 && b.includes("Demon Roller Coaster.jpg"), JSON.stringify(b));
   }
 
+  console.log("\nA ride with two models (2026-12-04)");
+  {
+    const db = freshDb();
+    db.exec(`DELETE FROM coasters;
+      INSERT INTO coasters (id, name, park, manu, model) VALUES (1, 'Objectif Mars', 'Futuroscope', 'Intamin', 'Intamin Spinner'), (2, 'Tornado', 'Bakken', 'Intamin', 'Intamin Spinner');`);
+    let r = await callNoPassword(db, "GET", "/api/coasters");
+    check("before the migration: no xmodels, list still loads", r.status === 200 && r.data.coasters.length === 2 && !r.data.coasters.some(c => c.xmodels), JSON.stringify(r.data.coasters));
+    db.exec(readFileSync(new URL("../migrations/332-coaster-models.sql", import.meta.url), "utf8"));
+    r = await callNoPassword(db, "GET", "/api/coasters");
+    const om = r.data.coasters.find(c => c.id === 1), tn = r.data.coasters.find(c => c.id === 2);
+    check("Objectif Mars carries its second model", om && om.model === "Intamin Spinner" && JSON.stringify(om.xmodels) === '["Intamin Multi Dimension Coaster"]', JSON.stringify(om));
+    check("other rides carry none", tn && !tn.xmodels, JSON.stringify(tn));
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

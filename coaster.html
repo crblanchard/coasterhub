@@ -465,6 +465,11 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   if(S.manu) kind.push('<a href="'+esc(CoasterHub.makerHref(S.manu))+'" title="'+esc(S.manu)+'">'+esc(manuShow)+'</a>');
   var mshow=!mlab ? mlab : S.manu && mlab.indexOf(S.manu+' ')===0 ? mlab.slice(S.manu.length+1) : manuShow && mlab.indexOf(manuShow+' ')===0 ? mlab.slice(manuShow.length+1) : mlab;
   if(S.model) kind.push(S.manu ? '<a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">'+esc(mshow)+'</a>' : '<span>'+esc(S.model)+'</span>');
+  // Any more models it is (coaster_models), each a link the same way.
+  (S.xmodels||[]).forEach(function(xm){
+    var xl=CoasterHub.modelLabel(xm), xs=S.manu && xl.indexOf(S.manu+' ')===0 ? xl.slice(S.manu.length+1) : manuShow && xl.indexOf(manuShow+' ')===0 ? xl.slice(manuShow.length+1) : xl;
+    kind.push('<span class="dim">&middot;</span> '+(S.manu ? '<a href="'+esc(CoasterHub.makerHref(S.manu,xm))+'">'+esc(xs)+'</a>' : '<span>'+esc(xm)+'</span>'));
+  });
   if(S.type) kind.push('<span class="dim">'+esc(S.type)+'</span>');
   $('kindline').innerHTML=kind.join(' ');
   if(!facts.length) $('factline').style.display='none';
@@ -665,12 +670,14 @@ function more(S){
       }).sort(function(a,b){ return (!!a.closed-!!b.closed) || String(a.name).localeCompare(String(b.name)); });
     }
     var html='';
-    if(S.manu && S.model){
+    // One section per model, its own first (Carter, 2026-12-04: "just one
+    // category then the other" for a ride with two models).
+    if(S.manu) [S.model].concat(S.xmodels||[]).filter(Boolean).forEach(function(M){
       seen={};
-      var mo=pick(function(x){ return x.manu===S.manu && x.model===S.model; });
-      if(mo.length) html+='<div class="sect morehd"><span>More <a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">'+esc(plural(S.model))+'</a></span><a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">Model page &rarr;</a></div>'
+      var mo=pick(function(x){ return x.manu===S.manu && (x.model===M || (x.xmodels||[]).indexOf(M)>=0); });
+      if(mo.length) html+='<div class="sect morehd"><span>More <a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">'+esc(plural(M))+'</a></span><a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">Model page &rarr;</a></div>'
         +fold(mo, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'place'}); });
-    }
+    });
     seen={};
     var at=pick(function(x){ return x.park===C.park; });
     if(at.length) html+='<div class="sect morehd"><span>More at <a href="'+esc(CoasterHub.parkHref(C.park))+'">'+esc(C.park)+'</a></span><a href="'+esc(CoasterHub.parkHref(C.park))+'">Park page &rarr;</a></div>'
