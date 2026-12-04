@@ -601,6 +601,12 @@
      split what is left. */
   #mine.readonly .rrow .rstats{padding-left:calc(1.8em + 15px)}
   .rrow.grp{background:var(--tint);border-radius:8px;border-bottom-color:transparent;margin:2px 0}
+  /* A folded family's wash reaches past the numbers on its left (they sit 14px out
+     and a range like 608\u2013609 further still), so the whole number is on the
+     colour (Carter, 2026-12-04). Margin out, padding back in: nothing inside moves.
+     On a phone it stops just short of the screen edge. */
+  #mine.readonly .rrow.grp{margin-left:-28px;padding-left:32px}
+  @media (max-width:560px){ #mine.readonly .rrow.grp{margin-left:-22px;padding-left:26px} }
   .stog{padding:8px 4px;align-items:center}
   .stog .pos{margin-top:0}
   @media (min-width:561px){
