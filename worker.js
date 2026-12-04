@@ -1807,11 +1807,17 @@ async function getRiderAdds(env) {
 // length (within 1.5 ft / 2%). Decided ones (open_reviews kind 'model') stay gone.
 async function getModelSuggestions(env, cs, linked, ridersOf) {
   const q = (sql) => env.DB.prepare(sql).all().then(r => r.results || []).catch(() => []);
-  const [raw, done] = await Promise.all([
+  const [raw, done, mine] = await Promise.all([
     q("SELECT r.source, r.ref, r.v FROM open_raw r WHERE (r.source = 'coasterpedia' AND r.k = 'product') OR (r.source = 'enwiki' AND r.k = 'model') OR (r.source = 'dewiki' AND r.k = 'modell')"),
-    q("SELECT ref FROM open_reviews WHERE kind = 'model'"),
+    q("SELECT ref, at FROM open_reviews WHERE kind = 'model'"),
+    // Claude's own picks (model_suggestions, 2026-12-04: "update models as you
+    // think and list those on the sources review model page ... to make
+    // everything consistent"), for blank models and for ones that differ from
+    // the rest of the maker's. No table yet: none, and the sources' still show.
+    q("SELECT coaster_id, model, why, at FROM model_suggestions"),
   ]);
   const skip = new Set(done.map(d => String(d.ref)));
+  const decidedAt = new Map(done.map(d => [String(d.ref), d.at || ""]));
   const said = new Map(raw.map(r => [r.source + "|" + r.ref, r.v]));
   const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   // Each maker's models, and the prefix its models share ("B&M", "SBF Visa").
@@ -1828,8 +1834,19 @@ async function getModelSuggestions(env, cs, linked, ridersOf) {
   };
   const prefixes = new Map();
   const out = [];
+  const byId = new Map(cs.map(c => [c.id, c]));
+  const allModels = new Set(cs.map(c => c.model).filter(Boolean));
+  const picked = new Set();
+  for (const s of mine) {
+    const c = byId.get(s.coaster_id);
+    // Gone once the coaster has it, or once decided after the pick was made.
+    if (!c || c.model === s.model || (decidedAt.get(String(c.id)) || "") >= (s.at || "")) continue;
+    picked.add(c.id);
+    out.push({ id: c.id, name: c.name, park: c.park, manu: c.manu || null, suggest: s.model, existing: allModels.has(s.model) ? 1 : 0,
+               from: "Claude: " + (s.why || "matches the maker's other coasters"), now: c.model || null, mine: 1, closed: c.closed || null, riders: ridersOf ? ridersOf(c.id) : 0 });
+  }
   for (const c of cs) {
-    if (c.model || skip.has(String(c.id))) continue;
+    if (c.model || skip.has(String(c.id)) || picked.has(c.id)) continue;
     const L = linked.get(c.id) || {};
     let from = null, val = null;
     for (const [src, label] of [["coasterpedia", "Coasterpedia product"], ["enwiki", "Wikipedia model"], ["dewiki", "German Wikipedia model"]]) {
@@ -1933,12 +1950,15 @@ async function applyPostLaunch(env, acct, b, ctx, request) {
         .bind(refs[0].source, refs[0].ref, x.kind === "add" ? "approve" : "reject", (x.name || "") + " @ " + (x.park || ""), by, new Date().toISOString()).run();
     } else if (x.kind === "model" || x.kind === "nomodel") {
       // A model suggestion (getModelSuggestions): use it (as typed, if Carter
-      // edited it) or leave the coaster without one. Only fills a blank model.
+      // edited it) or leave the coaster as it is.
       if (!id) return err(400, "id required");
       const m = String(x.model || "").replace(/\s+/g, " ").trim().slice(0, 80);
       if (x.kind === "model") {
         if (!m) return err(400, "model required");
-        await env.DB.prepare("UPDATE coasters SET model = ? WHERE id = ? AND (model IS NULL OR model = '')").bind(m, id).run();
+        // A blank model, or (a consistency fix from model_suggestions) the
+        // model the card showed as "Now", so a change made since is not lost.
+        const now = x.now ? String(x.now) : null;
+        await env.DB.prepare("UPDATE coasters SET model = ? WHERE id = ? AND (model IS NULL OR model = '' OR model = ?)").bind(m, id, now).run();
         out.push({ id, model: m });
       }
       await env.DB.prepare("INSERT OR REPLACE INTO open_reviews (kind, source, ref, coaster_id, decision, note, by, at) VALUES ('model', '', ?, ?, ?, ?, ?, ?)")

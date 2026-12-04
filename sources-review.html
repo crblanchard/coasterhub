@@ -100,15 +100,9 @@
   .mdc .mdtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
   .mdc .mdtag.have{color:var(--accent2)}
   .mdc .mdfrom{color:var(--muted);font-size:.8rem}
-  .mdc .mdchips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
-  .mdc .mdlbl{color:var(--muted);font-size:.72rem;font-weight:700;margin-right:2px}
-  .mdc .mdchip{font:inherit;font-size:.76rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
-  .mdc .mdchip i{font-style:normal;color:var(--muted);margin-left:2px}
-  .mdc .mdchip:hover,.mdc .mdchip.on{border-color:var(--accent2);color:var(--accent2)}
-  .mdc .mdmore{display:contents}
-  .mdc .mdmore summary{list-style:none;cursor:pointer;font-size:.76rem;color:var(--accent2);font-weight:600;padding:3px 4px}
-  .mdc .mdmore summary::-webkit-details-marker{display:none}
-  .mdc .mdmore[open] summary{display:none}
+  .mdc .md-sel{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--fg)}
+  .mdc .md-in[hidden]{display:none}
+  .mdc .mdnow{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
   .parkhead .parkall{float:right;margin:0 0 4px 10px;padding:6px 12px;border:1px solid var(--accent2);border-radius:999px;background:var(--panel);color:var(--accent2);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
   .parkhead .parkall:hover{background:var(--accent2);color:#fff}
   .parkhead small{color:var(--muted);font-size:.8rem;line-height:1.7}
@@ -258,9 +252,9 @@ const TABS = {
     f: [['', 'All, pinned first'], ['ready', 'Ready: pin, region and name'], ['pin', 'Has a map pin'], ['nopin', 'No map pin yet'], ['multi', 'Three or more coasters']] },
   // Models for coasters with none (Carter, 2026-11-25): from a source, put in
   // the site's form, or estimated from a twin's stats. Edit the box to change it.
-  models: { t: 'Models', h: 'Coasters with no model',
-    p: 'A model for each, from the sources (Coasterpedia&rsquo;s product, Wikipedia&rsquo;s model) written the site&rsquo;s way with the maker in front, or estimated from a coaster by the same maker with the same height and length. &ldquo;On the site&rdquo; means it matches a model you already have; &ldquo;new&rdquo; would start one. Edit the box before using it if the name is off; Skip leaves the coaster without a model and it won&rsquo;t come back.',
-    f: [['', 'All'], ['have', 'Matches a model on the site'], ['new', 'Would be a new model'], ['est', 'Estimates from stats'], ['open', 'Operating only']] },
+  models: { t: 'Models', h: 'Models to fill in or make consistent',
+    p: 'A model for each, from the sources (Coasterpedia&rsquo;s product, Wikipedia&rsquo;s model) written the site&rsquo;s way with the maker in front, or estimated from a coaster by the same maker with the same height and length, and Claude&rsquo;s own picks (kiddie coasters, Wacky Worms, a maker&rsquo;s spinner or wild mouse, and a few set models made to match the maker&rsquo;s others, shown with &ldquo;Now&rdquo;). The dropdown lists every model that maker&rsquo;s coasters use, or type a new one. &ldquo;On the site&rdquo; means it matches a model you already have; &ldquo;new&rdquo; would start one. Skip leaves the coaster as it is and it won&rsquo;t come back.',
+    f: [['', 'All'], ['have', 'Matches a model on the site'], ['new', 'Would be a new model'], ['est', 'Estimates from stats'], ['mine', 'Claude\u2019s picks'], ['fix', 'Changes a model already set'], ['open', 'Operating only']] },
   // Coasters riders added with Add (Carter, 2026-12-02): approve leaves it,
   // reject deletes it (and the credit, from whoever logged it).
   riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
@@ -405,7 +399,7 @@ function rows() {
     // Pinned parks first, always (Carter, 2026-11-24); the rest wait below a break.
     .map((x, i) => [x, i]).sort((a, b) => ((a[0].lat == null) - (b[0].lat == null)) || a[1] - b[1]).map(a => a[0]);
   if (tab === 'models') return (D.models || []).filter(x => !q || ((x.name || '') + ' ' + (x.park || '') + ' ' + (x.manu || '') + ' ' + (x.suggest || '')).toLowerCase().includes(q))
-    .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'open' ? !x.closed : true);
+    .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'mine' ? x.mine : f === 'fix' ? !!x.now : f === 'open' ? !x.closed : true);
   if (tab === 'riderAdds') return (D.riderAdds || []).filter(has).filter(x => f !== 'bare' || (!x.manu && !x.opened && x.h == null));
   return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }
@@ -450,29 +444,44 @@ const factLine = f => {
 // Likewise a source's own "unknown" / "Unknown Out-and-Back" (2026-11-30).
 const qName = n => /^(Q\d+|unknown\b.*|unnamed\b.*)$/i.test(String(n || '').trim()) ? 'Unknown' : n;
 const MEDIT = {};   // model boxes edited while the page is open
-// The models this maker's other coasters already use, most-used first; a tap
-// puts one in the box (Carter, 2026-11-26: "so i can match more easily").
-function makerChips(x) {
-  const ms = (D.makerModels || {})[x.manu] || [];
-  if (!ms.length) return '';
-  const chip = m => '<button type="button" class="mdchip" data-mpick="' + esc(m.model) + '">' + esc(m.model) + ' <i>' + m.n + '</i></button>';
-  return '<div class="mdchips"><span class="mdlbl">' + esc(x.manu) + '&rsquo;s models</span>' + ms.slice(0, 8).map(chip).join('')
-    + (ms.length > 8 ? '<details class="mdmore"><summary>+' + (ms.length - 8) + ' more</summary>' + ms.slice(8).map(chip).join('') + '</details>' : '') + '</div>';
+// A dropdown per card (Carter, 2026-12-04: "a dropdown to choose other models
+// from said manufacturer or type in new"): the suggestion, then every model the
+// maker's other coasters use (most-used first), then "Type a new model…".
+const MNEW = '\u0001new';
+function modelPick(x) {
+  const cur = MEDIT[x.id] != null ? MEDIT[x.id] : x.suggest;
+  const ms = ((D.makerModels || {})[x.manu] || []).filter(m => m.model !== x.suggest);
+  const known = cur === x.suggest || ms.some(m => m.model === cur);
+  const opt = (v, label) => '<option value="' + esc(v) + '"' + (known && v === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
+  return '<select class="md-sel" aria-label="Model for ' + esc(x.name) + '">' + opt(x.suggest, x.suggest + (x.existing ? '' : ' (new)'))
+    + (ms.length ? '<optgroup label="' + esc(x.manu) + '’s models">' + ms.map(m => opt(m.model, m.model + ' (' + m.n + ')')).join('') + '</optgroup>' : '')
+    + '<option value="' + MNEW + '"' + (known ? '' : ' selected') + '>Type a new model…</option></select>'
+    + '<input class="md-in" type="text" maxlength="80" placeholder="New model name" value="' + esc(known ? '' : cur) + '"' + (known ? ' hidden' : '') + '>';
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-mpick]'); if (!b) return;
-  const card = b.closest('.mdc'), inp = card.querySelector('.md-in');
-  inp.value = b.getAttribute('data-mpick'); MEDIT[card.dataset.id] = inp.value;
-  const tag = card.querySelector('.mdtag'); if (tag) { tag.textContent = 'On the site'; tag.classList.add('have'); }
-  card.querySelectorAll('.mdchip.on').forEach(c => c.classList.remove('on')); b.classList.add('on');
+function modelOf(card) {
+  const sel = card.querySelector('.md-sel');
+  return (sel.value === MNEW ? card.querySelector('.md-in').value : sel.value).trim();
+}
+function modelTag(card) {
+  const m = modelOf(card), tag = card.querySelector('.mdtag');
+  const have = Object.values(D.makerModels || {}).some(l => l.some(o => o.model === m)) || (D.models || []).some(x => x.suggest === m && x.existing);
+  if (tag) { tag.textContent = !m ? '' : have ? 'On the site' : 'New'; tag.classList.toggle('have', have); }
+}
+document.addEventListener('change', e => {
+  if (!e.target.classList.contains('md-sel')) return;
+  const card = e.target.closest('.mdc'), inp = card.querySelector('.md-in');
+  if (e.target.value === MNEW) { inp.hidden = false; inp.focus(); MEDIT[card.dataset.id] = inp.value; }
+  else { inp.hidden = true; MEDIT[card.dataset.id] = e.target.value; }
+  modelTag(card);
 });
 const VIEW = {
   models: list => '<div class="cards">' + list.map(x => '<div class="card mdc" data-id="' + x.id + '"><div class="one">'
     + '<a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '" target="_blank"><b>' + esc(x.name) + '</b></a> <small>' + esc(x.park) + (x.manu ? ' &middot; ' + esc(x.manu) : '') + (x.closed ? ' &middot; closed' : '') + (x.riders ? ' &middot; ' + x.riders + ' rider' + (x.riders === 1 ? '' : 's') : '') + '</small></div>'
-    + '<div class="mdrow"><input class="md-in" type="text" maxlength="80" value="' + esc(MEDIT[x.id] != null ? MEDIT[x.id] : x.suggest) + '">'
+    + (x.now ? '<small class="mdnow">Now: ' + esc(x.now) + '</small>' : '')
+    + '<div class="mdrow">' + modelPick(x)
     + '<span class="mdtag' + (x.existing ? ' have' : '') + '">' + (x.existing ? 'On the site' : 'New') + '</span>'
     + '<button type="button" class="btn sm" data-muse>Use</button><button type="button" class="ghost sm" data-mskip>Skip</button></div>'
-    + '<small class="mdfrom">' + esc(x.from || '') + '</small>' + makerChips(x) + '</div>').join('') + '</div>',
+    + '<small class="mdfrom">' + esc(x.from || '') + '</small></div>').join('') + '</div>',
   gaps: list => '<div class="tbl-wrap"><table class="mm"><thead><tr><th>Coaster</th><th>Source says</th><th></th></tr></thead><tbody>' + list.map(g =>
     '<tr><td class="nm"><span class="fld">' + NAMES[g.field] + '</span>' + coaster(g) + '</td><td>' + val(g.field, g.value) + ' ' + srcTag(g.source) + '</td><td class="todo">'
     + btn('Use', { a: 'value', id: g.id, f: g.field, s: g.source }, 'small yes') + btn('Skip', { a: 'skip', id: g.id, f: g.field, s: g.source, v: g.value }, 'small') + '</td></tr>').join('') + '</tbody></table></div>',
@@ -593,7 +602,7 @@ document.addEventListener('change', e => {
   $('bulk').textContent = 'Add all ticked (' + fmt(LIST.filter(ticked).length) + ')';
 });
 // Models: Use / Skip one, or Use all shown (each box as it reads now).
-document.addEventListener('input', e => { if (e.target.classList.contains('md-in')) MEDIT[e.target.closest('.mdc').dataset.id] = e.target.value; });
+document.addEventListener('input', e => { if (e.target.classList.contains('md-in')) { const card = e.target.closest('.mdc'); MEDIT[card.dataset.id] = e.target.value; modelTag(card); } });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-raok],[data-rano]'); if (!b) return;
   const id = +b.closest('.ra').dataset.id, x = (D.riderAdds || []).find(r => r.id === id); if (!x) return;
@@ -606,15 +615,15 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-muse],[data-mskip]'); if (!b) return;
-  const card = b.closest('.mdc'), id = +card.dataset.id, m = card.querySelector('.md-in').value.trim();
+  const card = b.closest('.mdc'), id = +card.dataset.id, m = modelOf(card), x = (D.models || []).find(o => o.id === id) || {};
   if (b.hasAttribute('data-muse') && !m) return;
   b.disabled = true;
-  post('/api/cutover/apply', b.hasAttribute('data-muse') ? { kind: 'model', id, model: m } : { kind: 'nomodel', id })
+  post('/api/cutover/apply', b.hasAttribute('data-muse') ? { kind: 'model', id, model: m, now: x.now || null } : { kind: 'nomodel', id })
     .then(() => { D.models = D.models.filter(x => x.id !== id); D.counts.models = D.models.length; render(); })
     .catch(err => { b.disabled = false; alert('Could not save: ' + err); });
 });
 async function bulkModels() {
-  const list = LIST.map(x => ({ kind: 'model', id: x.id, model: String(MEDIT[x.id] != null ? MEDIT[x.id] : x.suggest).trim() })).filter(x => x.model);
+  const list = LIST.map(x => ({ kind: 'model', id: x.id, model: String(MEDIT[x.id] != null ? MEDIT[x.id] : x.suggest).trim(), now: x.now || null })).filter(x => x.model);
   if (!list.length || !confirm('Set the model on ' + list.length + ' coasters as shown?')) return;
   const b = $('bulk'); b.disabled = true;
   try { for (let i = 0; i < list.length; i += 100) { b.textContent = 'Saving… ' + Math.min(i + 100, list.length) + ' / ' + list.length; await post('/api/cutover/apply', { many: list.slice(i, i + 100) }); } }
