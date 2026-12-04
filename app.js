@@ -1963,31 +1963,19 @@
     if (inner && brand && !inner.querySelector(".navback")) {
       var back = document.createElement("button");
       back.type = "button"; back.className = "navback"; back.setAttribute("aria-label", "Back");
-      // Back is the logo's pin, turned to point left (Carter, 2026-10-30: the
-      // pin is always at the top left, as the logo on a tab page and as Back on
-      // a page you went into). A 44px target, Apple's minimum.
-      var mk = brand.querySelector("img");
-      back.innerHTML = '<img class="backmark" alt="" width="34" height="34" src="' + (mk ? mk.getAttribute("src") : "/mark.svg") + '">';
+      // Back is a plain arrow (Carter, 2026-12-04: the CH logo "doesn't work as
+      // a back arrow"; it was the old pin turned sideways). A 44px target,
+      // Apple's minimum.
+      back.innerHTML = '<svg class="backmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
       var going = false;
       back.onclick = function () {
         if (going) return;
         going = true;
-        // The pin spins back upright first, then you go (Carter, 2026-10-30:
-        // "make it spin back when you click on it").
-        var img = back.querySelector(".backmark");
-        if (img && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-          img.classList.add("unturn");
-          setTimeout(goBack, 420);
-        } else goBack();
+        goBack();
       };
-      // Forward again restores this page from the browser's cache as it was
-      // left: pin upright, button locked. Turn it back round.
-      window.addEventListener("pageshow", function (e) {
-        if (!e.persisted) return;
-        going = false;
-        var img = back.querySelector(".backmark");
-        if (img) { img.classList.remove("unturn"); img.style.animation = "none"; void img.offsetWidth; img.style.animation = ""; }
-      });
+      // Forward again restores this page from the browser's cache with the
+      // button locked; unlock it.
+      window.addEventListener("pageshow", function (e) { if (e.persisted) going = false; });
       var goBack = function (quiet) {
         var fromHere = document.referrer && document.referrer.indexOf(location.origin) === 0;
         // quiet: the swipe already slid the page away; the next must not slide in.
@@ -2017,7 +2005,9 @@
       });
       var title = document.createElement("span");
       title.className = "navtitle"; title.setAttribute("aria-hidden", "true");
-      title.innerHTML = 'Coaster <b>Hub</b>';
+      // The wordmark beside Back until the page's name scrolls up (2026-12-04).
+      var bt = brand.querySelector(".brand-text"), WORD = bt ? bt.innerHTML : 'Coaster <b>Hub</b>';
+      title.innerHTML = WORD;
       brand.insertAdjacentElement("afterend", back);
       back.insertAdjacentElement("afterend", title);
       // The page's big title shrinks into the top bar once it scrolls under it.
@@ -2039,7 +2029,7 @@
           // Until the page's name scrolls up into it, the bar says Coaster Hub
           // beside the Back pin (Carter, 2026-10-30).
           if (gone) setTitle(named || (h1 ? h1.textContent : ""));
-          else { title.innerHTML = 'Coaster <b>Hub</b>'; title.classList.remove("small"); }
+          else { title.innerHTML = WORD; title.classList.remove("small"); }
           root.classList.toggle("navscrolled", gone);
           // A switch in the band (Rankings' Mine | Global) stays in reach: it
           // takes the title's place in the top bar (Carter, 2026-10-30: "YES!!!

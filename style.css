@@ -96,9 +96,10 @@ header.nav{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-i
 /* The wordmark (Carter, 2026-12-04: "Push it but make the space between
    Coaster and Hub a little bigger"): white lettering on the dark theme, black
    on the light one. The pin stays in the markup, hidden, for Back to use. */
-.brand:has(.brand-word) .brand-mark{display:none}
+.brand-mark{display:none}
 .brand-word{height:34px;width:auto;display:block}
 .brand-text:has(.brand-word){display:flex;align-items:center}
+.navtitle .brand-word{height:28px}
 .brand-word.lt{display:none}
 :root[data-theme="light"] .brand-word.dk{display:none}
 :root[data-theme="light"] .brand-word.lt{display:block}
@@ -984,7 +985,11 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
   /* Scrolled, the wordmark gives way to the page name; the pin stays. */
   html.navscrolled:not(.pg-riders) .brand-text{display:none}
   html.navscrolled:not(.pg-riders) .brand{flex:none}
-  .brand-mark{width:34px;height:34px}
+  /* ...and the CH mark takes its place (Carter, 2026-12-04). */
+  .brand-mark{width:auto;height:34px}
+  html.navscrolled:not(.pg-riders) .brand-mark.dk{display:block}
+  html[data-theme="light"].navscrolled:not(.pg-riders) .brand-mark.dk{display:none}
+  html[data-theme="light"].navscrolled:not(.pg-riders) .brand-mark.lt{display:block}
   html:not(.navscrolled):not(.detail) .navtitle{flex:0 0 0}
   /* On a page with Back, the wordmark sits beside the pin until the page's
      name replaces it. */
@@ -1125,12 +1130,9 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 @keyframes lpmenu{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lpshade,.lpcard,.lpmenu{animation:none}}
 
-/* Back is the logo's pin, turned to point left (app.js phoneShell, 2026-10-30). */
-.backmark{display:block;width:34px;height:34px;transform:rotate(90deg);animation:pinturn .65s cubic-bezier(.3,1.35,.5,1) both}
-.backmark.unturn{animation:pinunturn .45s cubic-bezier(.3,1.35,.5,1) both}
-@keyframes pinunturn{from{transform:rotate(90deg)}to{transform:rotate(0)}}
-@keyframes pinturn{from{transform:rotate(0)}to{transform:rotate(90deg)}}
-@media (prefers-reduced-motion:reduce){.backmark,.backmark.unturn{animation:none}}
+/* Back is a plain arrow since the CH logo (Carter, 2026-12-04: the CH "doesn't
+   work as a back arrow"); it was the old pin turned sideways. */
+.backmark{display:block;width:26px;height:26px}
 
 /* Page transitions, phones only (2026-10-30). Cross-document view transitions:
    Safari 18.2+, Chrome 126+; anything older just changes page as before. The
