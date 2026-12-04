@@ -2019,7 +2019,14 @@
         title.classList.remove("small");
         if (title.scrollWidth > title.clientWidth + 1) title.classList.add("small");
       };
-      var setTitle = function (t) { title.textContent = t; fit(); };
+      // The CH mark beside the page's name (Carter, 2026-12-04: "put the CH
+      // icon next to other text like your rankings"); CSS shows it only on
+      // pages with Back, where the logo's own CH is not already there.
+      var setTitle = function (t) {
+        title.innerHTML = '<img class="ttlmark dk" alt="" src="/ch-mark-dark.png?v=20261204a" width="28" height="24"><img class="ttlmark lt" alt="" src="/ch-mark.png?v=20261204a" width="28" height="24">';
+        title.appendChild(document.createTextNode(t || ""));
+        fit();
+      };
       window.addEventListener("resize", fit);
       barTitle(page, urlSlug).then(function (t) { named = t; if (t && root.classList.contains("navscrolled")) setTitle(t); });
       if (band && window.IntersectionObserver) {

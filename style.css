@@ -100,6 +100,10 @@ header.nav{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-i
 .brand-word{height:34px;width:auto;display:block}
 .brand-text:has(.brand-word){display:flex;align-items:center}
 .navtitle .brand-word{height:28px}
+.ttlmark{display:none;height:24px;width:auto;vertical-align:-5px;margin-right:8px}
+html.detail .ttlmark.dk{display:inline-block}
+html.detail[data-theme="light"] .ttlmark.dk{display:none}
+html.detail[data-theme="light"] .ttlmark.lt{display:inline-block}
 .brand-word.lt{display:none}
 :root[data-theme="light"] .brand-word.dk{display:none}
 :root[data-theme="light"] .brand-word.lt{display:block}
