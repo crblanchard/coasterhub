@@ -1,0 +1,23 @@
+-- 320: "Wile E. Coyote Canyon Blaster" at Six Flags Over Georgia is the past
+-- name of "Joker Funhouse Coaster", the same Chance kiddie coaster (Carter,
+-- 2026-12-04: "Wile e sfog is past name of joker funhouse ... the same ride").
+-- The same steps as 310 (what /api/merge does), by name + park: the Wile E.
+-- name becomes a former name (note 'rcdb'), rides/rankings/categories/links
+-- move over, each rider keeps one credit (5 of its 6 riders had both rows),
+-- /updates gets a coaster_merged row. A second run finds no Wile E. row.
+INSERT OR IGNORE INTO coaster_aliases (coaster_id, former_name, note, added) SELECT r.id, 'Wile E. Coyote Canyon Blaster', 'rcdb', date('now') FROM coasters r WHERE r.name = 'Joker Funhouse Coaster' AND r.park = 'Six Flags Over Georgia' AND EXISTS (SELECT 1 FROM coasters m WHERE m.name = 'Wile E. Coyote Canyon Blaster' AND m.park = 'Six Flags Over Georgia');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_merged', 'Joker Funhouse Coaster', NULL, json_object('from', m.id, 'to', r.id, 'fromName', 'Wile E. Coyote Canyon Blaster', 'park', 'Six Flags Over Georgia') FROM coasters m, coasters r WHERE m.name = 'Wile E. Coyote Canyon Blaster' AND m.park = 'Six Flags Over Georgia' AND r.name = 'Joker Funhouse Coaster' AND r.park = 'Six Flags Over Georgia';
+UPDATE coasters SET type = COALESCE(coasters.type, o.type), manu = COALESCE(coasters.manu, o.manu), model = COALESCE(coasters.model, o.model), h = COALESCE(coasters.h, o.h), s = COALESCE(coasters.s, o.s), l = COALESCE(coasters.l, o.l), inv = COALESCE(coasters.inv, o.inv), dur = COALESCE(coasters.dur, o.dur), yr = COALESCE(coasters.yr, o.yr), opened = COALESCE(coasters.opened, o.opened), openedPrec = COALESCE(coasters.openedPrec, o.openedPrec) FROM (SELECT type, manu, model, h, s, l, inv, dur, yr, opened, openedPrec FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia') o WHERE coasters.name = 'Joker Funhouse Coaster' AND coasters.park = 'Six Flags Over Georgia';
+UPDATE rides SET coaster_id = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM rides WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') AND d IS NULL AND id NOT IN (SELECT MIN(id) FROM rides WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') AND d IS NULL GROUP BY user_slug);
+UPDATE OR IGNORE rankings SET coaster_id = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM rankings WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+UPDATE OR IGNORE clone_members SET coaster = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') WHERE coaster = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM clone_members WHERE coaster = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+UPDATE OR IGNORE rider_category_members SET coaster = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') WHERE coaster = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM rider_category_members WHERE coaster = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+UPDATE OR IGNORE open_links SET coaster_id = (SELECT id FROM coasters WHERE name = 'Joker Funhouse Coaster' AND park = 'Six Flags Over Georgia') WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM open_links WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM coaster_sources WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia');
+DELETE FROM coasters WHERE name = 'Wile E. Coyote Canyon Blaster' AND park = 'Six Flags Over Georgia' AND id NOT IN (SELECT coaster_id FROM rides);
+-- Then (Carter, same night: "remove formerly el diablo i don't think that's
