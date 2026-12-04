@@ -13,7 +13,8 @@ session was started on a feature branch. **Except major changes — ask first** 
 such as bottom bar on mobile. It's pretty good as is so just looking for improvements"*).
 Navigation, page structure, a redesign of a whole page, anything that moves where things live:
 propose it and wait. Fixes and small improvements still go straight to `main`.
-And keep replies short: say what changed once,
+And keep replies short: say what changed once (no migration numbers in replies;
+Carter, 2026-12-04: "I don't need migration number every time"),
 and leave out the local test-harness narration (still run the checks; just don't report them).
 
 ## Write a site update for /updates, every session
