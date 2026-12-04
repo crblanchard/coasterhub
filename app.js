@@ -3513,7 +3513,7 @@
   // first the trip planner, then "povs on every page"): the video's thumbnail under the facts
   // (Carter, 2026-12-02), the player loaded in place only when tapped. Nothing when there is none.
   function povInto(box, id) {
-    fetch("/api/coaster-pov?v=2&id=" + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch("/api/coaster-pov?v=3&id=" + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       var p = j && j.pov; if (!p || !/^[A-Za-z0-9_-]{11}$/.test(p.video || "") || !box.isConnected) return;
       var d = document.createElement("div"); d.className = "cxpov";
       var cap = '<small>' + (p.title ? searchEsc(p.title) + ' &middot; ' : '') + 'by ' + searchEsc(p.channel || "") + '</small>';

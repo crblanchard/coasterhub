@@ -3565,7 +3565,8 @@ export default {
         if (!pov) try {
           pov = await env.DB.prepare(
             "SELECT p.video, p.title, p.channel, p.channel_url FROM open_povs p JOIN open_links l ON l.source = p.source AND l.ref = p.ref " +
-            "WHERE p.channel IN (" + POV_CHANNELS.map((_, i) => "?" + (i + 2)).join(",") + ") AND (l.coaster_id = ?1 OR l.coaster_id IN " +
+            // No horizon-levelled videos (2026-12-04), as yt-pov-pull.py skips them.
+            "WHERE p.channel IN (" + POV_CHANNELS.map((_, i) => "?" + (i + 2)).join(",") + ") AND IFNULL(p.title, '') NOT LIKE '%horizon%' AND (l.coaster_id = ?1 OR l.coaster_id IN " +
             "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC, (p.channel = ?2) DESC LIMIT 1"
           ).bind(id, ...POV_CHANNELS).first();
         } catch (e) { pov = null; }
