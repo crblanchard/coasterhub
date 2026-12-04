@@ -176,7 +176,7 @@ a.crow.mk .yrs{color:var(--muted)}
 .mlist .visit.tk summary .ct{align-self:center;padding-right:14px}
 @media (max-width:560px){ .mlist details.mdl.visit.tk{--sw:58px} .visit.tk .vstub b{font-size:1.45rem} .mlist .visit.tk .mtwo{padding-left:12px;align-items:flex-start;justify-content:center} .mlist .visit.tk summary .ct{padding-right:12px} }
 a.crow .lap{color:var(--accent);font-size:.84rem;font-weight:600;font-variant-numeric:tabular-nums}
-a.crow .nw{color:var(--accent2);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+a.crow .nw:not(.gmv){color:var(--accent2);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .vlist .vfoot{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;padding:8px 16px 10px 28px;border-top:1px solid var(--soft)}
 /* Your own day only (CoasterHub.visitRow o.edit): opens /log on it. Padded so
    a thumb can hit it; the negative margin keeps the line's height. */
