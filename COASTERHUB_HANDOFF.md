@@ -6134,6 +6134,7 @@ Carter asked whether the "pull toward the middle" auto-scales from 20 to 200
 rankers; it did not (m was a fixed quarter of a typical list, and the cut-off a
 fixed 2 lists). Now, in `globalScores`:
 - `MIN` lists for a Global place = max(2, ceil(lists / 20)) — 2 until 40 lists.
+  Now (2026-12-04, Carter): `2 + floor(lists / 50)` — 3 at 50-99 lists, 4 at 100.
 - `m` = max(0.25, median lists-per-placed-ride / 16) × mean list weight. On
   2026-11-04 the median was 4, so m is exactly what it was; checked old vs new
   on real lists: zero rows changed.

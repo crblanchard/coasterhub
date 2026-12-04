@@ -4024,7 +4024,9 @@
     //     sixty riders who all loved something.
     // Rounded DOWN (Carter, 2026-12-01: "keep it rounded down so it's 3 right
     // now. I want obscure coasters up there"): 62 lists is 3, not 4.
-    var MIN = Math.max(2, Math.floor(ws.length / 20));
+    // Since 2026-12-04 (Carter: "2 for first 50 then +1 for each 50"): 2 under
+    // 50 lists, 3 at 50-99, 4 at 100-149, and so on. The lines above are history.
+    var MIN = 2 + Math.floor(ws.length / 50);
     var cnts = Object.keys(t).map(function (k) { return t[k].n; }).filter(function (n) { return n >= MIN; })
       .sort(function (a, b) { return a - b; });
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;
