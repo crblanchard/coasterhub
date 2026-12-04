@@ -93,6 +93,15 @@ header.nav{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-i
 .brand-mark{height:40px;width:40px;display:block;flex:none}
 .brand-text{font-weight:800;font-size:1.3rem;letter-spacing:-.01em;color:var(--fg);white-space:nowrap}
 .brand-text b{color:var(--accent2);font-weight:800}
+/* The wordmark (Carter, 2026-12-04: "Push it but make the space between
+   Coaster and Hub a little bigger"): white lettering on the dark theme, black
+   on the light one. The pin stays in the markup, hidden, for Back to use. */
+.brand:has(.brand-word) .brand-mark{display:none}
+.brand-word{height:34px;width:auto;display:block}
+.brand-text:has(.brand-word){display:flex;align-items:center}
+.brand-word.lt{display:none}
+:root[data-theme="light"] .brand-word.dk{display:none}
+:root[data-theme="light"] .brand-word.lt{display:block}
 nav.links{display:flex;gap:26px;flex:0 0 auto;justify-content:center}
 /* Between phone and wide desktop (a zoomed or half-width window) the wordmark
    shrank to nothing and "Hub" ran under "Home" (2026-11-17). It keeps its width;
@@ -575,13 +584,15 @@ button,input,select,textarea{font-family:inherit}
   .people{flex:none;justify-content:flex-end}
   .brand{flex:1 1 auto;min-width:0}
   .brand-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .brand-word{height:30px}
   .themetoggle,.acctlink,.srchbtn{width:31px;height:31px}
   .themetoggle svg,.acctlink svg,.srchbtn svg{width:16px;height:16px}
 }
 /* Below ~375px even that isn't enough, and an ellipsised "Coaster H…" reads
    worse than no wordmark. The mark stays, and it still links home. */
 @media (max-width:374px){
-  .brand-text{display:none}
+  .brand-text:not(:has(.brand-word)){display:none}
+  .brand-word{height:26px}
 }
 /* Back to phone-wide: the bottom tab bar and the body padding that keeps the
    footer clear of it. These MUST stay in the 680px query — nesting them in the
