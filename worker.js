@@ -2011,6 +2011,17 @@ async function addOpenCoaster(env, acct, park, name, refs, day) {
   const nid = ((await env.DB.prepare("SELECT MAX(id) AS m FROM coasters").first()) || {}).m + 1;
   const g = k => facts[k] ? facts[k].value : null, num = k => facts[k] ? +facts[k].value : null;
   const opened = g("opened"), closed = g("closed");
+  // The maker in the site's own spelling when it is a company the site already
+  // names another way ("Arrow Development" -> "Arrow Dynamics"; Carter,
+  // 2026-12-04: "Merge all arrow development into arrow dynamics").
+  if (facts.manu) {
+    const grp = OPEN_MAKER_SAME.get(openSquash(facts.manu.value));
+    if (grp) {
+      const used = (await env.DB.prepare("SELECT manu, COUNT(*) AS n FROM coasters WHERE manu IS NOT NULL GROUP BY manu ORDER BY n DESC").all()).results;
+      const hit = used.find(m => OPEN_MAKER_SAME.get(openSquash(m.manu)) === grp);
+      if (hit) facts.manu = { ...facts.manu, value: hit.manu };
+    }
+  }
   // The model only in Carter's own spelling: an existing model of the same
   // manufacturer that the source's name matches ("Boomerang" -> "Vekoma
   // Boomerang"); otherwise none, rather than a new near-duplicate spelling.
