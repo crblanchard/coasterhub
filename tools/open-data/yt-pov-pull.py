@@ -25,10 +25,11 @@ HANDLES = ['CoasterForce', 'MasaneMiyaPA']
 OUT = 'tools/open-data/yt-povs.json'
 API = 'https://www.googleapis.com/youtube/v3/'
 # Not a single-coaster POV (Carter, 2026-12-02: "some videos that are all
-# off-ride or compilations of everything at a park").
+# off-ride or compilations of everything at a park"). Horizon-levelled POVs
+# too (2026-12-04: "Horizon locked POVs are weird"): the next video wins.
 NOTPOV = re.compile(r'off-?ride|compilation|all (the )?(roller ?)?coasters|every (roller ?)?coaster|coasters? at|'
                     r'ridercam|rider cam|park tour|tour of|walkthrough|walk-?through|review|top \d+|vlog|trip report|highlights|'
-                    r'\bmontage\b|\b(and|&)\b.*\bpov\b.*\b(and|&)\b', re.I)
+                    r'\bmontage\b|horizon|\b(and|&)\b.*\bpov\b.*\b(and|&)\b', re.I)
 POVWORD = re.compile(r'\b(pov|on-?ride|onride|front seat|back seat|front row)\b', re.I)
 GENERIC = {'park', 'parks', 'amusement', 'theme', 'the', 'and', 'of', 'de', 'la', 'le', 'resort', 'fun', 'parc', 'parque',
            'freizeitpark', 'attractiepark', 'pleasure', 'family', 'land', 'world', 'adventure', 'city', 'kingdom',
