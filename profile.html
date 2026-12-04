@@ -368,8 +368,13 @@
      2026-11-25, from the mock: "finger-sized are good"). */
   .badgerow .sharebtn,.badgerow .morebtn2{min-width:44px;min-height:44px;border:1px solid var(--line);border-style:solid;border-radius:12px;background-color:var(--panel);color:var(--fg)}
   .badgerow .sharebtn:hover,.badgerow .morebtn2:hover{border-color:var(--accent2)}
-  .badgerow .acctmenu summary{min-height:44px;display:inline-flex;align-items:center}
-  .hero .badgerow .riderbadge .badge{min-height:44px;padding:0 18px;font-size:.9rem}
+  /* The rider switcher and Account go finger-sized on phones only; a mouse
+     gets the smaller pill (Carter, 2026-12-04: "big on the app because touch
+     but can be shrunk here"). */
+  @media (max-width:640px){
+    .badgerow .acctmenu summary{min-height:44px;display:inline-flex;align-items:center}
+    .hero .badgerow .riderbadge .badge{min-height:44px;padding:0 18px;font-size:.9rem}
+  }
   /* A phone: Account at the far right, its menu opening leftwards. */
   @media (max-width:640px){
     .badgerow{justify-content:space-between}
