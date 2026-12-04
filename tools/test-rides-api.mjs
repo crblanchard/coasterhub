@@ -3314,6 +3314,34 @@ async function main() {
     check("an admin sees every note, with its coaster", r.data.notes.length === 2 && r.data.notes[0].name, JSON.stringify(r.data));
   }
 
+  console.log("\nCoaster photos: one copy each, none of another park's ride (2026-12-04)");
+  {
+    const db = freshDb();
+    db.exec(`DELETE FROM coasters; CREATE TABLE IF NOT EXISTS same_ride (coaster INTEGER, ride INTEGER);
+      CREATE TABLE IF NOT EXISTS open_links (source TEXT, ref TEXT, coaster_id INTEGER);
+      CREATE TABLE open_gallery (source TEXT, ref TEXT, file TEXT, url TEXT, thumb TEXT, width INTEGER, height INTEGER, author TEXT, license TEXT, license_url TEXT, nonfree INTEGER DEFAULT 0, page TEXT, score INTEGER, retrieved TEXT, taken TEXT);
+      CREATE TABLE open_images (source TEXT, ref TEXT, kind TEXT, file TEXT, url TEXT, thumb TEXT, width INTEGER, height INTEGER, author TEXT, license TEXT, license_url TEXT, nonfree INTEGER DEFAULT 0, page TEXT, retrieved TEXT, taken TEXT);
+      INSERT INTO coasters (id, name, park) VALUES (38, 'Demon', 'California''s Great America'), (154, 'Demon', 'Six Flags Great America');
+      INSERT OR IGNORE INTO parks (name) VALUES ('California''s Great America'), ('Six Flags Great America');
+      INSERT INTO open_links (source, ref, coaster_id) VALUES ('wikidata','Q1',38), ('enwiki','Demon (roller coaster)',38), ('coasterpedia','D CGA',38), ('wikidata','Q2',154);`);
+    const u = (f, q) => "https://upload.wikimedia.org/wikipedia/commons/x/xx/" + encodeURIComponent(f.replace(/ /g, "_")) + "?utm_source=" + q;
+    const g = db.prepare("INSERT INTO open_gallery (source, ref, file, url, thumb, width, height, score) VALUES ('wikidata', ?, ?, ?, ?, 100, 50, 9)");
+    for (const [r, f] of [["Q1", "California's Great America (1).jpg"], ["Q1", "Demon (California's Great America) 1.jpg"], ["Q1", "Demon (Six Flags Great America) 9.jpg"],
+                          ["Q2", "Demon Roller Coaster.jpg"], ["Q2", "Demon (Six Flags Great America) 1.jpg"]]) g.run(r, f, u(f, "commons"), u(f, "commons"));
+    const im = db.prepare("INSERT INTO open_images (source, ref, kind, file, url, thumb, width, height) VALUES (?, ?, 'image', ?, ?, ?, 100, 50)");
+    im.run("wikidata", "Q1", "Demon Roller Coaster.jpg", u("Demon Roller Coaster.jpg", "commons"), "t");
+    im.run("enwiki", "Demon (roller coaster)", "Demon Roller Coaster.jpg", u("Demon Roller Coaster.jpg", "en.wikipedia.org"), "t");
+    im.run("coasterpedia", "D CGA", "Demon (California's Great America) 1.jpg", "https://images.coasterpedia.net/f/fe/Demon_%28California%27s_Great_America%29_1.jpg", "t");
+    im.run("coasterpedia", "D CGA", "Demon 2026.jpg", "https://images.coasterpedia.net/f/fe/Demon_2026.jpg", "t");
+    const names = r => (r.data.photos || []).map(p => decodeURIComponent(p.url.split("?")[0].split("/").pop()).replace(/_/g, " "));
+    let r = await callNoPassword(db, "GET", "/api/coaster-photo?id=38&many=1");
+    const a = names(r);
+    check("CGA Demon: its own photos, each once", a.length === 3 && a.includes("California's Great America (1).jpg") && a.includes("Demon (California's Great America) 1.jpg") && a.includes("Demon 2026.jpg"), JSON.stringify(a));
+    r = await callNoPassword(db, "GET", "/api/coaster-photo?id=154&many=1");
+    const b = names(r);
+    check("SFGAm Demon keeps the photo in its own folder", b.length === 2 && b.includes("Demon Roller Coaster.jpg"), JSON.stringify(b));
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

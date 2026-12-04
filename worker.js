@@ -2168,6 +2168,24 @@ const OPEN_SOURCE_ORDER = { coasterpedia: 0, enwiki: 1, dewiki: 2, wikidata: 3, 
 // other rows count (a relocated ride is one track). Free licences only, never
 // a logo. `all` lists everything for the picker; `skipPick` ignores the pick.
 // Tables not there yet give fewer candidates, never an error.
+// A photo's file name, the same whichever site or ?utm_source it came by:
+// "Demon Roller Coaster.jpg" (open_gallery.file's form, spaces not underscores).
+function photoFile(u) {
+  let f = String(u || "").split("?")[0].split("/").pop();
+  try { f = decodeURIComponent(f); } catch (e) { /* as it is */ }
+  return f.replace(/^\d+px-/, "").replace(/_/g, " ");
+}
+const photoNorm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+// Every park's name, normalized, for spotting a photo of somewhere else. Long
+// enough to mean something (6+ letters); kept for ten minutes per Worker.
+let PARK_NAMES = null, PARK_NAMES_AT = 0;
+async function parkNames(env) {
+  if (PARK_NAMES && Date.now() - PARK_NAMES_AT < 600000) return PARK_NAMES;
+  const rs = (await env.DB.prepare("SELECT name FROM parks").all()).results || [];
+  PARK_NAMES = [...new Set(rs.map(r => photoNorm(r.name)).filter(n => n.length >= 6))];
+  PARK_NAMES_AT = Date.now();
+  return PARK_NAMES;
+}
 async function coasterPhotos(env, id, all, skipPick, max) {
   const own = "(l.coaster_id = ?1 OR l.coaster_id IN (SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1))";
   const safe = async (sql) => { try { return (await env.DB.prepare(sql).bind(id).all()).results || []; } catch (e) { if (/no such table/i.test(String(e && e.message || e))) return []; throw e; } };
@@ -2192,9 +2210,38 @@ async function coasterPhotos(env, id, all, skipPick, max) {
   // A gallery photo beats the sources' main photo only when it scores well:
   // wide, large and named after the ride, or named as a wide shot.
   const best = gal.filter(g => g.score >= 8), rest = gal.filter(g => g.score < 8);
+  // One photo once (Carter, 2026-12-04: "a lot of duplicate photos"): the same
+  // file comes from Commons, Wikipedia and Coasterpedia under addresses that
+  // differ only in their ?utm_source or host, so it is matched by file name.
   const list = [], seen = new Set();
-  const add = (p, extra) => { if (p && p.url && p.url !== "none" && !seen.has(p.url)) { seen.add(p.url); list.push(Object.assign({}, p, extra || {})); } };
+  const add = (p, extra) => { const k = photoFile(p && p.url); if (p && p.url && p.url !== "none" && !seen.has(k)) { seen.add(k); list.push(Object.assign({}, p, extra || {})); } };
   best.forEach(p => add(p)); img.forEach(p => add(p)); rest.forEach(p => add(p));
+  // Another ride's photo (2026-12-04: "some from false parks eg demon at
+  // California's great America and six flags great America are mixed up"):
+  // a file in another coaster's Commons folder and not in this one's (CGA
+  // Demon's Wikidata photo is in SFGAm Demon's folder), or one whose name
+  // names another park and not this ride's (its own, a former name, or a
+  // park the ride stood at before) goes.
+  try {
+    const files = list.map(p => photoFile(p.url));
+    const rows = (await env.DB.prepare("SELECT g.file, MAX(CASE WHEN " + own + " THEN 1 ELSE 0 END) AS mine, COUNT(*) AS n FROM open_gallery g " +
+      "JOIN open_links l ON l.source = 'wikidata' AND l.ref = g.ref WHERE g.file IN (SELECT value FROM json_each(?2)) GROUP BY g.file").bind(id, JSON.stringify(files)).all()).results || [];
+    const theirs = new Set(rows.filter(r => !r.mine).map(r => r.file));
+    const ownParks = ((await env.DB.prepare("SELECT DISTINCT park FROM coasters WHERE id = ?1 OR id IN (SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1) " +
+      "UNION SELECT former_name FROM park_aliases WHERE park IN (SELECT park FROM coasters WHERE id = ?1)").bind(id).all()).results || []).map(r => r.park).filter(Boolean);
+    const parks = await parkNames(env);
+    const mine = new Set();
+    for (const p of ownParks) { mine.add(photoNorm(p)); mine.add(photoNorm(p.replace(/\s*\([^)]*\)\s*$/, ""))); }
+    const elsewhere = f => {
+      const t = " " + photoNorm(f) + " ";
+      let hits = [...mine].filter(n => n.length >= 6 && t.includes(" " + n + " ")).map(n => [n, 1])
+        .concat(parks.filter(n => !mine.has(n) && t.includes(" " + n + " ")).map(n => [n, 0]));
+      hits = hits.filter(([n]) => !hits.some(([m]) => m !== n && (" " + m + " ").includes(" " + n + " ")));
+      return hits.length > 0 && !hits.some(h => h[1]);
+    };
+    const keep = list.filter(p => { const f = photoFile(p.url); return !theirs.has(f) && !elsewhere(f); });
+    list.splice(0, list.length, ...keep);
+  } catch (e) { /* keep them all */ }
   // A ride rebuilt or renamed whose Commons folder is still the OLD ride's
   // (Carter, 2026-11-25: Wind Chaser's photos were all of Twisted Twins, the
   // ride its structure came from). When few of the photos name the ride as it
