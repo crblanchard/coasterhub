@@ -143,7 +143,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   var cs=r[0].coasters||[], parks=r[1]||{};
   $('x_parks').textContent=nf(Object.keys(parks).length)+' parks';
   // The same words the pages they open use (critique, 2026-10-02).
-  $('x_coasters').textContent=nf(cs.length)+' coasters';
+  // Operating and defunct rather than one total (Carter, 2026-12-04); rides
+  // still being built count as neither.
+  var op=0, gone=0;
+  cs.forEach(function(c){ if(c.closed) gone++; else if(!c.building) op++; });
+  // Two lines: one runs out of room on a phone.
+  $('x_coasters').innerHTML=nf(op)+' operating<br>'+nf(gone)+' defunct';
 }).catch(function(){ /* the cards still link; they just go without numbers */ });
 
 // How many riders, for the Users card. The list itself is /users.
