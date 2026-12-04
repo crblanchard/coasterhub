@@ -589,6 +589,10 @@
      the sheet on purpose: these override the card rules above, one for one. */
   .rank,.shared{gap:0}
   .rrow,.srow{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  /* No box any more, so nothing to clip: the Global list's numbers sit 14px left of the
+     row and a three-digit one (650) lost its first digit to the old card's overflow
+     (Carter, 2026-12-04). */
+  .srow{overflow:visible}
   .rrow{padding:7px 4px}
   .rrow.over{box-shadow:inset 0 2px 0 var(--accent2)}
   /* An opened row's facts start under the coaster's name, not under its number
