@@ -13,7 +13,7 @@
 <meta name="description" content="Rank your favorite coasters, and see how everyone's lists combine — Coaster Hub.">
 <link rel="stylesheet" href="/style.css?v=20261204d">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
-<link rel="icon" href="/favicon.svg?v=20261204a" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-16.png?v=20261204a" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204a">
@@ -497,6 +497,9 @@
   @media (max-width:560px){ #ranklist .rrow .pos.rng{width:calc(var(--pd,3) * .78 * 1.12rem)} }
   .rrow .pos.rng{font-size:.9rem;min-width:auto}
   @media (max-width:560px){ .rrow .pos,.srow .pos{font-size:1.12rem} .rrow .pos.rng{font-size:.92rem} }
+  /* A three-digit range ("140–148") spilled past the window's left edge (Carter,
+     2026-12-04): narrower and smaller, so it overhangs the column by no more than the gutter. */
+  .rrow .pos.rng.long{font-size:.76rem;font-stretch:100%;letter-spacing:-.045em}
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
   @media (max-width:560px){ .srow .rfl .cflag{width:17px;height:12.75px} }
   /* A category is all steel or all wood (Carter, 2026-11-22: "there aren't gonna be any
@@ -1612,7 +1615,7 @@ function renderRank(){
       +'<button class="del lone" data-del="'+i+'" title="Remove from your ranking" aria-label="Remove from your ranking">\u00d7</button>'
       +'<span class="grip" data-grip="'+i+'" aria-hidden="true">\u283f</span>'
       +'<button class="swdel" data-del="'+i+'" tabindex="-1">Remove</button>'
-      +'<span class="pos rng">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'+rflag(b.ids)
+      +'<span class="pos rng'+(b.to>=99?' long':'')+'">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'+rflag(b.ids)
       +headLinks(one, b.g.name)
       // Its better side's Global place, as the wide row below shows it
       // (Carter, 2026-11-02: Gemini read blank where its number should be).
@@ -1626,7 +1629,7 @@ function renderRank(){
     // the span it occupies. It still holds five positions — the list saved is
     // unchanged — you just answer for it once.
     var head = b.g
-      ? '<span class="pos rng">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'
+      ? '<span class="pos rng'+(b.to>=99?' long':'')+'">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'
         +rflag(b.ids)+'<span class="nm"><b>'+esc(b.g.name)+'<span class="cnt">\u00d7'+b.ids.length+'</span>'
         +CHEV+'</b>'
         +'<span class="sub"><span class="pl">'+esc(b.g.note||'the same ride at '+b.ids.length+' parks')+'</span>'
