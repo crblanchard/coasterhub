@@ -1966,7 +1966,8 @@
       // Back is a plain arrow (Carter, 2026-12-04: the CH logo "doesn't work as
       // a back arrow"; it was the old pin turned sideways). A 44px target,
       // Apple's minimum.
-      back.innerHTML = '<svg class="backmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      // In the logo's orange-to-red (Carter, 2026-12-05: "arrow a").
+      back.innerHTML = '<svg class="backmark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="chbackg" x1="0" y1="3" x2="0" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb001"/><stop offset=".5" stop-color="#ff6a01"/><stop offset="1" stop-color="#ff1401"/></linearGradient></defs><path d="M15.5 4.5L8 12l7.5 7.5" stroke="url(#chbackg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var going = false;
       back.onclick = function () {
         if (going) return;
@@ -2006,10 +2007,30 @@
       var title = document.createElement("span");
       title.className = "navtitle"; title.setAttribute("aria-hidden", "true");
       // The wordmark beside Back until the page's name scrolls up (2026-12-04).
-      var bt = brand.querySelector(".brand-text"), WORD = bt ? bt.innerHTML : 'Coaster <b>Hub</b>';
+      var WORD;
+      // The wordmark that folds into CH as the page's name scrolls up (Carter,
+      // 2026-12-05, version B: the letters slide back into the C as its track
+      // does a lap, the H closes up, the name fades in). One sprite per theme,
+      // a letter per row; style.css draws it, phones only. Where it is drawn
+      // the bar's title holds just the page's name.
+      var logo = document.createElement("span");
+      logo.className = "chlogo"; logo.setAttribute("role", "img"); logo.setAttribute("aria-label", "Coaster Hub");
+      var LET = [["c", 0, 95], ["o", 95, 145], ["a", 145, 196], ["s", 196, 234], ["t", 234, 261], ["e", 261, 309],
+                 ["r", 309, 345], ["H", 345, 404], ["u", 404, 452], ["b", 452, 502]], S = 30 / 120;
+      logo.innerHTML = '<span class="g">' + LET.map(function (L, i) {
+        var mid = (L[1] + L[2]) / 2, k = L[0] === "c" ? "ring" : L[0] === "H" ? "h" : "x";
+        return '<i class="' + k + '" style="background-position:0 ' + (-30 * i) + 'px;--dx:' + (-(mid - 60) * S * 0.8).toFixed(1)
+          + 'px;--dc:' + Math.round((502 - mid) / 502 * 50) + 'ms;--de:' + Math.round(80 + (mid - 60) / 502 * 120) + 'ms"></i>';
+      }).join("") + '</span>';
+      logo.addEventListener("click", function () { if (!root.classList.contains("detail")) brand.click(); });
+      root.classList.add("chanim", "chstill");
+      WORD = "";
       title.innerHTML = WORD;
       brand.insertAdjacentElement("afterend", back);
-      back.insertAdjacentElement("afterend", title);
+      back.insertAdjacentElement("afterend", logo);
+      logo.insertAdjacentElement("afterend", title);
+      // No animation for the first answer (a page that opens scrolled down).
+      setTimeout(function () { root.classList.remove("chstill"); }, 400);
       // The page's big title shrinks into the top bar once it scrolls under it.
       // Watched on the band, not the h1: some pages redraw their hero, which
       // would leave an observer holding a heading that is no longer there.
@@ -2023,8 +2044,7 @@
       // icon next to other text like your rankings"); CSS shows it only on
       // pages with Back, where the logo's own CH is not already there.
       var setTitle = function (t) {
-        title.innerHTML = '<img class="ttlmark dk" alt="" src="/ch-mark-dark.png?v=20261204a" width="28" height="24"><img class="ttlmark lt" alt="" src="/ch-mark.png?v=20261204a" width="28" height="24">';
-        title.appendChild(document.createTextNode(t || ""));
+        title.textContent = t || "";
         fit();
       };
       window.addEventListener("resize", fit);
@@ -2038,6 +2058,7 @@
           if (gone) setTitle(named || (h1 ? h1.textContent : ""));
           else { title.innerHTML = WORD; title.classList.remove("small"); }
           root.classList.toggle("navscrolled", gone);
+          root.classList.toggle("chc", gone && page !== "riders");
           // A switch in the band (Rankings' Mine | Global) stays in reach: it
           // takes the title's place in the top bar (Carter, 2026-10-30: "YES!!!
           // hide the other title stuff if necessary").
