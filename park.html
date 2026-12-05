@@ -83,6 +83,9 @@
   .who a:hover{border-color:var(--accent2)}
   .who a{align-items:center}
   .who a i{font-style:normal;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+  .who .rest{display:contents}
+  .who .rest[hidden]{display:none}
+  .who button.more{font:inherit;font-size:.9rem;font-weight:600;color:var(--accent2);background:none;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
   .who a.on{border-color:var(--accent2);box-shadow:inset 0 0 0 1px var(--accent2)}
   .viewnote{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:var(--tint);font-size:.88rem;color:var(--muted)}
   .viewnote[hidden]{display:none}
@@ -151,7 +154,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261205a"></script>
+<script src="/app.js?v=20261205b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('park');
@@ -415,21 +418,37 @@ function elsewhere(c){
 // Who has been here, as chips with pictures, you first (2026-10-01). Drawn
 // again once we know who you are, whichever lands first.
 var WHOLIST=null, WHOMAX=0;
-function youFirst(list){ return ME ? list.filter(function(w){ return w.slug===ME; }).concat(list.filter(function(w){ return w.slug!==ME; })) : list; }
+// You, then the riders you follow, then everyone else, each by how many of
+// the park's coasters (Carter, 2026-12-05: "Always show friends first").
+function youFirst(list){
+  var me=list.filter(function(w){ return w.slug===ME; }),
+      fr=list.filter(function(w){ return w.slug!==ME && CoasterHub.isFriend(w.slug); }),
+      rest=list.filter(function(w){ return w.slug!==ME && !CoasterHub.isFriend(w.slug); });
+  return me.concat(fr, rest);
+}
+// Twelve chips, then "+8 more", as the coaster page's riders read (Carter, 2026-12-05).
+var WHOCAP=12;
 function drawWho(){
   if(!WHOLIST) return;
-  $('who').innerHTML=youFirst(WHOLIST).map(function(p){
+  var chips=youFirst(WHOLIST).map(function(p){
     var isMe=p.slug===ME;
     var on=(VIEW||ME)===p.slug;
     return '<a class="'+(isMe?'me':'')+(on?' on':'')+'" data-slug="'+esc(p.slug)+'" href="'+esc(CoasterHub.userPageHref(p.slug,'count'))+'" title="Show '+(isMe?'your':esc(p.name)+'\u2019s')+' credits here">'+CoasterHub.riderFace(p.slug,p.name)
       +(isMe?'You':esc(p.name))+'<i>'+p.n+'</i></a>';   // just their credits here (Carter, 2026-11-26): "of 10" counted defunct rides too
-  }).join('');
+  });
+  // Open already when it was opened, or when the rider being shown is past the fold.
+  var on=(VIEW||ME), past=youFirst(WHOLIST).slice(WHOCAP).some(function(p){ return p.slug===on; });
+  var more=(chips.length>WHOCAP+1 && !drawWho.open && !past) ? chips.length-WHOCAP : 0;
+  $('who').innerHTML=more ? chips.slice(0,WHOCAP).join('')+'<span class="rest" hidden>'+chips.slice(WHOCAP).join('')+'</span><button type="button" class="more">+'+more+' more</button>' : chips.join('');
+  var b=$('who').querySelector('button.more');
+  if(b) b.onclick=function(){ drawWho.open=true; b.previousElementSibling.hidden=false; b.remove(); };
 }
 function riders(mine){
   var here={}; mine.forEach(function(c){ here[c.id]=1; });
   // Who rode what here, in ONE request (/api/park-riders, 2026-09-25); if that
   // cannot answer, every rider's log as before.
   CoasterHub.fetchUsers().then(drawWho).catch(function(){});
+  CoasterHub.loadFriends().then(drawWho).catch(function(){});
   return fetch('/api/park-riders?park='+encodeURIComponent(PARK)).then(function(r){ return r.ok ? r.json() : null; })
     .catch(function(){ return null; }).then(function(j){
       if(!j || !j.riders) return ridersSlow(mine, here);
