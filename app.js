@@ -4038,15 +4038,23 @@
     // "just show the highest rank of the 2 in lists. Then you open and see
     // both"): the lower side gets the same number, .under its partner, and is
     // left out of lists; the leader carries .sides, best first.
-    var fam = racingFamilies(Object.keys(byId).map(function (id) { return byId[id]; })), lead = {}, n = 0;
+    var fam = racingFamilies(Object.keys(byId).map(function (id) { return byId[id]; })), lead = {}, n = 0, units = [];
     Object.keys(t).filter(function (k) { return t[k].n >= MIN; })
       .sort(function (a, b) { var x = t[a], y = t[b]; return y.score - x.score || y.n - x.n || x.name.localeCompare(y.name); })
       .forEach(function (k) {
         var f = fam[k];
-        if (f && lead[f.key]) { var L = t[lead[f.key]]; t[k].pos = L.pos; t[k].under = lead[f.key]; L.sides.push(k); return; }
-        t[k].pos = ++n;
+        if (f && lead[f.key]) { var L = t[lead[f.key]]; t[k].under = lead[f.key]; L.sides.push(k); return; }
+        units.push(k);
         if (f) { lead[f.key] = k; t[k].sides = [k]; t[k].race = f.name; }
       });
+    // Since 2026-12-05 (Carter: "make it say 25-26"), each side holds its own
+    // place, one after the other: the row reads 25–26 (.to), the open panel
+    // #25 and #26, and the next ride is 27.
+    units.forEach(function (k) {
+      t[k].pos = ++n;
+      (t[k].sides || []).slice(1).forEach(function (s) { t[s].pos = ++n; });
+      if (t[k].sides && t[k].sides.length > 1) t[k].to = n;
+    });
     // Not a ride: how many lists a Global place takes, for the "2+" wording.
     Object.defineProperty(t, "min", { value: MIN, enumerable: false });
     return t;
@@ -4077,7 +4085,7 @@
     var fam = racingFamilies(g.sides.map(function (k) { return byId[k]; }).filter(Boolean));
     return g.sides.map(function (k) {
       var x = glob[k], c = byId[k] || {}, f = fam[k];
-      return '<div class="wside" style="font-weight:700;margin:10px 0 2px">' + searchEsc(f ? f.side : c.name || "")
+      return '<div class="wside" style="font-weight:700;margin:10px 0 2px">' + (x.pos ? '<span style="color:var(--accent2)">#' + x.pos + '</span> ' : '') + searchEsc(f ? f.side : c.name || "")
         + ' <span style="color:var(--muted);font-weight:600">&middot; ' + scoreText(x.score) + '</span></div>'
         + whoByPlace(x.who, meSlug);
     }).join("");
@@ -4213,7 +4221,7 @@
         st.rows = {};
         body = (rows.length ? '<div class="panel">' + cut(rows).map(function (r, i) {
           var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
-          return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + r.pos + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
+          return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn' + (r.g.to ? ' rng' : '') + '">' + r.pos + (r.g.to ? '&ndash;' + r.g.to : '') + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
             + '<span class="two"><span class="cn">' + E((r.g.sides && r.g.sides.length > 1 && r.g.race) || c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The model too, as /rankings' Global list shows it (2026-09-28).
             // The maker when there is no model (Carter, 2026-12-02).
