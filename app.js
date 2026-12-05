@@ -3629,9 +3629,11 @@
           var mutual = cands.filter(function (u) { return m(u) > 0; })
             .sort(function (a, b) { return m(b) - m(a) || (x(b).ranked || 0) - (x(a).ranked || 0) || a.name.localeCompare(b.name); });
           // Mixed (Carter, 2026-10-31): mutual friends take at most three of
-          // the five, so somebody new is always among them once mutuals are
-          // plentiful; with fewer of either, the other fills the gap.
-          var lim = limit || 5, NEWS = Math.min(2, lim - 1), took = {};
+          // the five; with fewer of either, the other fills the gap. Since
+          // 2026-12-05, five or more mutuals take all five (below).
+          // All mutuals once there are enough to fill the list (Carter,
+          // 2026-12-05: "make all 5 based on mutual friends if you have 5+").
+          var lim = limit || 5, NEWS = mutual.length >= lim ? 0 : Math.min(2, lim - 1), took = {};
           var recent = cands.filter(function (u) { return m(u) === 0; });
           if (!all || !Object.keys(shared).some(function (k) { return shared[k] > 0; }))
             recent.sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")) || a.name.localeCompare(b.name); });
