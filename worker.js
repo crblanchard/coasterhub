@@ -1042,13 +1042,12 @@ async function dailyRecap(env, now = Date.now()) {
 }
 
 // A milestone of a friend's (Carter, 2026-10-31: "3 is good too"): crossing
-// 100, 250, 500, 750, 1,000 credits and every 250 after, to their followers.
+// every 100 credits (Carter, 2026-12-05: "For milestones do every 100"; it was
+// 100, 250, 500, 750, then every 250), to their followers. A big import that
+// crosses several says the highest.
 function milestoneCrossed(was, now) {
-  const marks = [100, 250, 500, 750];
-  for (let m = 1000; m <= now; m += 250) marks.push(m);
-  let hit = null;
-  for (const m of marks) if (was < m && now >= m) hit = m;
-  return hit;
+  const hit = Math.floor(now / 100) * 100;
+  return hit >= 100 && was < hit ? hit : null;
 }
 async function pushMilestone(env, slug, was, now) {
   const m = milestoneCrossed(was, now);
