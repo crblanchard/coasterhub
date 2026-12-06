@@ -2947,7 +2947,7 @@ function askRacing(id){
   var done=function(){ $('join').style.display='none'; $('join_no').textContent='Not now';
                        $('join_no').onclick=closeJoins; };
   $('join_ok').onclick=function(){ done();
-    if(ranked.length){ foldInto(id,g); setView('rank'); }
+    if(ranked.length){ foldInto(id,g); setView('rank'); if(RQ) setTimeout(nextRQ,0); }
     else openHH(id, unranked, g); };
   $('join_no').onclick=function(){ done();
     PULLED[id]=1; CATS.pulled=(CATS.pulled||[]).concat([id]); delete CLONE[id];
@@ -2964,7 +2964,17 @@ function openHH(id, mates, g){
     if(splitCats()[fam.id] && !fam.racing){
       regroup=fam; g=fam;
       mates=MINE.filter(function(x){ return x!==id && CLONE[x]===fam && ORDER.indexOf(x)<0; });
+    } else if(fam.racing){
+      // One side of a racing pair already ranked: ask, together beside it or
+      // on its own, as the Add list does (Keltan, 2026-12-06: Rank more folded
+      // the second side in without asking).
+      return askRacing(id);
     } else { foldInto(id, fam); setView('rank'); if(RQ) setTimeout(nextRQ,0); return; }
+  } else if(fam && !g && fam.racing){
+    // The first side of a racing pair, with the other side ridden too: ask
+    // first. Rank more used to place this side alone, so the pair was split
+    // without a question and showed under two names.
+    if(MINE.some(function(x){ return x!==id && CLONE[x]===fam && ORDER.indexOf(x)<0; })) return askRacing(id);
   } else if(fam && !g && !fam.racing){
     // Others of it ridden: ask first, together or just this one (askRacing).
     if(MINE.some(function(x){ return x!==id && CLONE[x]===fam && ORDER.indexOf(x)<0; })) return askRacing(id);
@@ -3033,6 +3043,10 @@ function stepHH(){
     var rode=MINE.filter(function(x){ return CLONE[x]===g; }).length || ids.length;
     // A racing pair is one park and says so; a real category always says how
     // many you have ridden, even when that is one (Carter, 2026-10-05).
+    // One side of a pair on its own is that side, by its own name — the
+    // family name ("Winja's") for a ride ranked as "Winja's (Fear)" read as
+    // a different coaster (Keltan, 2026-12-06).
+    if(g.racing && ids.length===1) return {name:cs[0].name||g.name, sub:cs[0].park||'', mdl:CoasterHub.maker(cs[0])};
     return (one && g.racing) ? {name:g.name, sub:Object.keys(parks)[0], mdl:mdl}
                : {name:g.name, sub:'You\u2019ve ridden '+rode, mdl:mdl};
   };
