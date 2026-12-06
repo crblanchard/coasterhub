@@ -592,10 +592,33 @@
         var u = null;
         for (var i = 0; i < USERS.length; i++) if (USERS[i].slug === slug) { u = USERS[i]; break; }
         if (j && u && u.name) j.user = u.name;
-        return j;
+        return withTheirCoasters(j);
       });
     p.catch(function () { if (ridesMemo[slug] === p) delete ridesMemo[slug]; });
     return p;
+  }
+  // A log can name a coaster added minutes ago, newer than the saved coaster
+  // list the page has (Carter, 2026-12-06: a new park's three rides showed as
+  // "#6487"). Then the list is asked for again, fresh, once per page, and the
+  // missing rows are added to the SAME list every part of the page already
+  // holds, before the log is handed over.
+  var freshCoastersP = null;
+  function withTheirCoasters(j) {
+    if (!j || !j.rides || !j.rides.length) return j;
+    return fetchCoasters().then(function (l) {
+      if (!l || !l.coasters) return j;
+      var have = {};
+      l.coasters.forEach(function (c) { have[c.id] = 1; });
+      if (!j.rides.some(function (r) { return !have[r.c]; })) return j;
+      if (!freshCoastersP) freshCoastersP = fetch("/api/coasters", LIVE).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      return freshCoastersP.then(function (f) {
+        if (f && f.coasters) {
+          markClosing(f);
+          f.coasters.forEach(function (c) { if (!have[c.id]) { have[c.id] = 1; l.coasters.push(c); } });
+        }
+        return j;
+      });
+    }).catch(function () { return j; });
   }
   // Every rider's ranking in one request (/api/rankings-all, 2026-09-28) — it
   // was one request per rider. [{slug, user, order}]. Falls back to the old
