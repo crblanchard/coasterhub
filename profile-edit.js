@@ -426,6 +426,11 @@
       ad.type = "button"; ad.className = "ghost"; ad.setAttribute("data-el", "admin"); ad.textContent = "Admin";
       ad.onclick = function () { location.href = "/admin"; };
       el.signout.parentNode.insertBefore(ad, el.signout);
+      // And the sources review beside it (Carter, 2026-12-06).
+      var sr = document.createElement("button");
+      sr.type = "button"; sr.className = "ghost"; sr.setAttribute("data-el", "srcreview"); sr.textContent = "Sources review";
+      sr.onclick = function () { location.href = "/sources/review"; };
+      el.signout.parentNode.insertBefore(sr, el.signout);
     }).catch(function () {});
     el.signout.addEventListener("click", function () {
       el.signout.disabled = true;
