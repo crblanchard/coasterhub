@@ -2115,6 +2115,96 @@ async function linkMovedRide(env, acct, nid, refs) {
   return null;
 }
 
+// A coaster added by hand or by a rider is matched against the open sources
+// at once, rather than at the Monday refresh (Carter, 2026-12-06: "Do you auto
+// check other sources (coasterpedia/stuff) to try to find a match whenever
+// something new is added? Pls do if not."). The same rule as
+// tools/open-data/match-sources.py, over the records already in D1: the names
+// agree once squashed (a racing side matches its pair's record; "(Old)" and a
+// year stay distinct) AND the park agrees (either name contains the other) or
+// the record sits within 3 km of our park. One record per source, and none
+// another coaster already has; two that fit in one source are left for the
+// review. A link copies that record's facts (open_facts), and every field the
+// new coaster left blank is filled from the best of them, in 331's order,
+// with where it came from (coaster_sources). Never fails the add.
+function sqName(s) {
+  s = String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/^the\s+/, "").replace(/&/g, "and");
+  return s.replace(/[^a-z0-9]/g, "");
+}
+function baseName(n) {
+  const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(n || "");
+  if (!m || /^(old|new|\d{4})$/i.test(m[2].trim())) return n || "";
+  return m[1];
+}
+const OPEN_ORDER = ["coasterpedia", "enwiki", "dewiki", "wikidata", "osm"];
+async function matchNewCoaster(env, id) {
+  try {
+    const c = await env.DB.prepare("SELECT * FROM coasters WHERE id = ?").bind(id).first();
+    // An unnamed ride ("Unknown") would match every unnamed record at the park.
+    if (!c || !c.name || !c.park || /^unknown\b/i.test(c.name)) return 0;
+    const p = await env.DB.prepare("SELECT lat, lon FROM parks WHERE name = ?").bind(c.park).first();
+    const d = 0.03;
+    const near = p && p.lat != null && p.lon != null;
+    const { results } = await env.DB.prepare(
+      "SELECT i.source, i.ref, i.name, i.park, i.lat, i.lon FROM open_items i " +
+      "WHERE NOT EXISTS (SELECT 1 FROM open_links l WHERE l.source = i.source AND l.ref = i.ref) " +
+      // Narrowed in SQL by the name's start (SQLite cannot fold accents, so the
+      // park is compared below, folded), or by sitting near the park.
+      "AND (lower(i.name) LIKE ? OR lower(i.name) LIKE ?" +
+      (near ? " OR (i.lat BETWEEN ? AND ? AND i.lon BETWEEN ? AND ?)" : "") + ")")
+      .bind(...[c.name.slice(0, 2).toLowerCase() + "%", "the " + c.name.slice(0, 2).toLowerCase() + "%"]
+        .concat(near ? [p.lat - d, p.lat + d, p.lon - d, p.lon + d] : [])).all();
+    const want = sqName(c.name), side = sqName(baseName(c.name)), sp = sqName(c.park);
+    const km = (a, b, x, y) => { const r = Math.PI / 180;
+      return 6371 * Math.acos(Math.max(-1, Math.min(1, Math.sin(a * r) * Math.sin(x * r) + Math.cos(a * r) * Math.cos(x * r) * Math.cos((b - y) * r)))); };
+    const by = {};
+    for (const i of results) {
+      const n = sqName(i.name);
+      if (n !== want && n !== side) continue;
+      const pk = sqName(i.park);
+      const parkOk = pk && sp && (pk.includes(sp) || sp.includes(pk));
+      if (!parkOk && !(near && i.lat != null && i.lon != null && km(p.lat, p.lon, i.lat, i.lon) <= 3)) continue;
+      (by[i.source] = by[i.source] || []).push(i);
+    }
+    const have = new Set((await env.DB.prepare("SELECT source FROM open_links WHERE coaster_id = ?").bind(id).all()).results.map(r => r.source));
+    const picks = Object.keys(by).filter(s => by[s].length === 1 && !have.has(s)).map(s => by[s][0]);
+    if (!picks.length) return 0;
+    const day = new Date().toISOString().slice(0, 10), st = [];
+    for (const i of picks) {
+      st.push(env.DB.prepare("INSERT OR IGNORE INTO open_links (coaster_id, source, ref, method, added) VALUES (?, ?, ?, 'on add', ?)").bind(id, i.source, i.ref, day));
+      st.push(env.DB.prepare("INSERT OR REPLACE INTO open_facts (coaster_id, field, value, prec, source, ref, cites_rcdb, retrieved) " +
+        "SELECT ?, field, value, prec, source, ref, cites_rcdb, ? FROM open_record_facts WHERE source = ? AND ref = ?").bind(id, day, i.source, i.ref));
+    }
+    await env.DB.batch(st);
+    // The blanks, from the best source that has each.
+    const facts = (await env.DB.prepare("SELECT field, value, prec, source, ref FROM open_facts WHERE coaster_id = ? AND value IS NOT NULL AND value <> ''").bind(id).all()).results;
+    const rank = (s) => { const k = OPEN_ORDER.indexOf(s); return k < 0 ? 9 : k; };
+    facts.sort((a, b) => rank(a.source) - rank(b.source));
+    const sets = [], vals = [], src = [];
+    const NUM = { h: 1, s: 1, l: 1, inv: 1, dur: 1 };
+    for (const f of ["type", "manu", "h", "s", "l", "inv", "dur", "opened", "closed"]) {
+      if (c[f] != null && c[f] !== "") continue;
+      const x = facts.find(y => y.field === f && !(f === "manu" && /\(designer\)/i.test(y.value)));
+      if (!x) continue;
+      const v = NUM[f] ? Number(x.value) : x.value;
+      if (NUM[f] && !isFinite(v)) continue;
+      sets.push(f + " = ?"); vals.push(v); src.push(x);
+      if (f === "opened" || f === "closed") {
+        sets.push(f + "Prec = ?");
+        vals.push(x.prec || (String(x.value).length === 4 ? "year" : String(x.value).length === 7 ? "month" : "day"));
+        if (f === "opened" && c.yr == null && /^\d{4}/.test(x.value)) { sets.push("yr = ?"); vals.push(Number(String(x.value).slice(0, 4))); }
+      }
+    }
+    if (sets.length) {
+      const up = [env.DB.prepare("UPDATE coasters SET " + sets.join(", ") + " WHERE id = ?").bind(...vals, id)];
+      for (const x of src) up.push(env.DB.prepare("INSERT OR REPLACE INTO coaster_sources (coaster_id, field, source, ref) VALUES (?, ?, ?, ?)").bind(id, x.field, x.source, x.ref));
+      await env.DB.batch(up);
+    }
+    return picks.length;
+  } catch (e) { return 0; }   // the open tables not there (tests, a fresh database): no match, no harm
+}
+
 // Decisions on /cutover. Changes only the open dataset: open_reviews, and for
 // a match the coaster's open_links / open_facts for that source, copied from
 // open_record_facts so the effect shows at once. decision null undoes.
@@ -5154,7 +5244,10 @@ export default {
         // "Added by riders" tab, and that tab wants to say whose it was.
         await recordActivity(env, "coaster_added",
           { actor: acct ? acct.slug : null, subject: b.name ?? null, detail: { id: id, park: b.park ?? null } });
-        return afterWrite(ctx, env, request, json({ ok: true, id }));
+        // Matched against Coasterpedia, Wikipedia, Wikidata and OSM straight
+        // away, blanks filled from them (matchNewCoaster, 2026-12-06).
+        const linked = await matchNewCoaster(env, id);
+        return afterWrite(ctx, env, request, json({ ok: true, id, linked }));
       }
 
       // update coaster fields

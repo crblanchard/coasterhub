@@ -3356,6 +3356,38 @@ async function main() {
     check("other rides carry none", tn && !tn.xmodels, JSON.stringify(tn));
   }
 
+  console.log("\nA new coaster is matched to the open sources at once (2026-12-06)");
+  {
+    const db = freshDb();
+    db.exec(`CREATE TABLE IF NOT EXISTS open_items (source TEXT NOT NULL, ref TEXT NOT NULL, name TEXT, park TEXT, lat REAL, lon REAL, retrieved TEXT, PRIMARY KEY (source, ref));
+      CREATE TABLE IF NOT EXISTS open_record_facts (source TEXT NOT NULL, ref TEXT NOT NULL, field TEXT NOT NULL, value TEXT, prec TEXT, cites_rcdb INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (source, ref, field));
+      DROP TABLE IF EXISTS open_links;
+      CREATE TABLE open_links (coaster_id INTEGER NOT NULL, source TEXT NOT NULL, ref TEXT NOT NULL, method TEXT, added TEXT, PRIMARY KEY (coaster_id, source));
+      CREATE TABLE IF NOT EXISTS open_facts (coaster_id INTEGER NOT NULL, field TEXT NOT NULL, value TEXT, prec TEXT, source TEXT NOT NULL, ref TEXT, cites_rcdb INTEGER NOT NULL DEFAULT 0, retrieved TEXT, PRIMARY KEY (coaster_id, field, source));
+      CREATE TABLE IF NOT EXISTS coaster_sources (coaster_id INTEGER NOT NULL, field TEXT NOT NULL, source TEXT, ref TEXT, PRIMARY KEY (coaster_id, field));
+      INSERT OR REPLACE INTO parks (name, lat, lon, region) VALUES ('Parque Bicentenário', 19.43, -99.2, 'Mexico');
+      INSERT INTO open_items VALUES ('coasterpedia', 'Gusano (Bicentenario)', 'Gusano', 'Parque Bicentenario', NULL, NULL, '2026-12-01'),
+        ('osm', 'way/1', 'Gusano', '', 19.431, -99.201, '2026-12-01'),
+        ('wikidata', 'Q1', 'Gusano', 'Six Flags Mexico', 19.29, -99.21, '2026-12-01'),
+        ('coasterpedia', 'Unknown (Bicentenario)', 'Unknown', 'Parque Bicentenario', NULL, NULL, '2026-12-01');
+      INSERT INTO open_record_facts VALUES ('coasterpedia', 'Gusano (Bicentenario)', 'manu', 'Wisdom Rides', NULL, 0),
+        ('coasterpedia', 'Gusano (Bicentenario)', 'h', '12', NULL, 0), ('coasterpedia', 'Gusano (Bicentenario)', 'opened', '2012-05', 'month', 0),
+        ('osm', 'way/1', 'manu', 'Somebody Else', NULL, 0), ('osm', 'way/1', 'l', '200', NULL, 0);`);
+    let r = await call(db, "POST", "/api/coaster", { token: PW, body: { name: "Gusano", park: "Parque Bicentenário", type: "Steel" } });
+    const id = r.data && r.data.id;
+    check("the add answers with how many sources it linked", r.status === 200 && r.data.linked === 2, JSON.stringify(r.data));
+    const links = db.prepare("SELECT source FROM open_links WHERE coaster_id = ? ORDER BY source").all(id).map(x => x.source).join(",");
+    check("...Coasterpedia by park name (accents aside) and OSM by distance, not a namesake 25 km off", links === "coasterpedia,osm", links);
+    const c = db.prepare("SELECT manu, h, l, opened, openedPrec, yr FROM coasters WHERE id = ?").get(id);
+    check("blanks filled, Coasterpedia's maker winning over OSM's", c.manu === "Wisdom Rides" && c.h === 12 && c.l === 200 && c.opened === "2012-05" && c.openedPrec === "month" && c.yr === 2012, JSON.stringify(c));
+    const src = db.prepare("SELECT field || ':' || source AS x FROM coaster_sources WHERE coaster_id = ? ORDER BY field").all(id).map(x => x.x).join(",");
+    check("...each with where it came from", src === "h:coasterpedia,l:osm,manu:coasterpedia,opened:coasterpedia", src);
+    r = await call(db, "POST", "/api/coaster", { token: PW, body: { name: "Unknown", park: "Parque Bicentenário" } });
+    check("an unnamed ride is not matched to an unnamed record", r.data.linked === 0, JSON.stringify(r.data));
+    r = await call(db, "POST", "/api/coaster", { token: PW, body: { name: "Gusano", park: "Parque Bicentenário" } });
+    check("a record already linked to another coaster is not taken again", r.data.linked === 0, JSON.stringify(r.data));
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }
