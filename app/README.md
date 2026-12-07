@@ -1,6 +1,6 @@
 # Coaster Hub app
 
-The iPhone (and later Android) app: a [Capacitor](https://capacitorjs.com) 8
+The iPhone and Android app: a [Capacitor](https://capacitorjs.com) 8
 shell that opens **https://coasterhub.org** (`capacitor.config.json`
 `server.url`). The app IS the site, so every push to `main` reaches the app
 with no store update. A store update is only needed when something in this
@@ -16,6 +16,12 @@ folder changes (icon, permissions, plugins) — about once a year.
   `limitsNavigationsToAppBoundDomains`.
 - `ios/` — the Xcode project, from `npx cap add ios`. iPhone only, portrait
   only. Icon and launch screen: `node tools/render-app-icons.mjs`.
+- `android/` — the Android Studio project, from `npx cap add android`
+  (2026-12-07). Portrait only. Icons, splash and the notification
+  silhouette are cut from the iPhone icon: `python3 tools/render-android-icons.py`.
+  `android/app/google-services.json` is a copy of `android-config/`'s (not a
+  secret). Android's back button/gesture is handled in app.js appShell; the
+  page's own edge swipe (CHSwipe in the user agent) is iPhone only.
 - The site knows it is in the app through `CoasterHub.inApp()` (app.js): the
   status bar follows light/dark natively, and links off coasterhub.org open
   in an in-app browser sheet. `<html class="inapp">` is there for CSS.
@@ -24,6 +30,10 @@ No Mac needed: `.github/workflows/ios.yml` builds it on GitHub's Macs, and
 uploads to TestFlight when run by hand with "Send to TestFlight" ticked. The
 secrets it needs are listed at the top of that file.
 
+`.github/workflows/android.yml` builds Android on GitHub's Linux machines:
+a debug APK to install on a phone, and the .aab for Google Play (signed
+once the upload-key secrets listed at the top of that file exist).
+
 After changing `capacitor.config.json` or adding a plugin:
 
-    cd app && npm install && npx cap sync ios
+    cd app && npm install && npx cap sync

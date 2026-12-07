@@ -1,0 +1,81 @@
+name: Android app
+
+# The Android app (app/android, 2026-12-07): the same Capacitor shell as the
+# iPhone one, built on GitHub's Linux machines, so nobody needs Android Studio.
+#
+# Every run (each push that touches app/, or by hand):
+#   - a debug APK: install it straight on an Android phone to try the app
+#     (Actions -> this run -> Artifacts -> coasterhub-debug-apk; unzip, open
+#     the .apk on the phone, allow "install unknown apps" once).
+#   - a release bundle (.aab), the file Google Play takes. Signed with the
+#     upload key when these repository secrets exist (Settings -> Secrets and
+#     variables -> Actions; never pasted into a chat):
+#       ANDROID_KEYSTORE_B64       the upload keystore, base64
+#       ANDROID_KEYSTORE_PASSWORD  its password
+#       ANDROID_KEY_ALIAS          the key's alias inside it
+#     Without them the bundle is unsigned: proof it builds, not uploadable.
+#
+# The first bundle goes to Play by hand (Play Console -> Testing -> Internal
+# testing -> Create release, drop in the .aab). versionCode is this
+# workflow's run number, which only ever goes up, as Play requires.
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install and sync
+        working-directory: app
+        run: npm ci && npx cap sync android
+      - name: Upload key, if the secrets are set
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            printf '%s' "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "ANDROID_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "Signing the bundle with the upload key"
+          else
+            echo "::notice::No ANDROID_KEYSTORE_B64 secret: the bundle is unsigned (see the top of android.yml)"
+          fi
+      - name: Build
+        working-directory: app/android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coasterhub-debug-apk
+          path: app/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coasterhub-release-aab
+          path: app/android/app/build/outputs/bundle/release/*.aab
+          retention-days: 30
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"

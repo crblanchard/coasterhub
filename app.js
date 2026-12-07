@@ -1403,6 +1403,20 @@
         if (u.hostname === "coasterhub.org" && u.pathname + u.search !== location.pathname + location.search) location.href = u.pathname + u.search + u.hash;
       } catch (e) {}
     });
+    // Android's back button and back gesture (2026-12-07). An open sheet or
+    // menu closes first (they all close on Escape); a page you went into goes
+    // back the way the Back arrow does; a tab page goes Home; Home leaves the app.
+    if (ap && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android") ap.addListener("backButton", function () {
+      var open = document.querySelector(".chdlg:not([hidden]), .rbmenu.open, .rbmenu.sheet:not([hidden]), [role=dialog]:not([hidden])");
+      var shown = function (el) { return el && document.contains(el) && el.getClientRects().length > 0; };
+      if (shown(open)) {
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        if (!shown(open)) return;
+      }
+      if (document.documentElement.classList.contains("detail") && window.__chBack) { window.__chBack(); return; }
+      if (location.pathname !== "/") { markTransition("tab"); location.href = "/"; return; }
+      ap.exitApp();
+    });
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || e.defaultPrevented) return;

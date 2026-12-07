@@ -36,5 +36,9 @@
         }
       }
     }
+  },
+  "android": {
+    "appendUserAgent": "CoasterHubApp",
+    "backgroundColor": "#0b1022"
   }
 }
