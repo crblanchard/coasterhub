@@ -6904,7 +6904,7 @@
 "attraction:minheight:escorted": "0.9",
 "minimum_height_requirement": "0.9",
 "name": "LikeMe coaster",
-"tourism": "attraction"
+"old_name": "Viktor's Race;Dongo's Race;De Keverbaan"
 },
 "type": "node"
 },
@@ -7818,8 +7818,7 @@
 "attraction:minheight": "1.2",
 "attraction:minheight:escorted": "0.9",
 "minimum_height_requirement": "0.9",
-"name": "K3 Roller Skater",
-"tourism": "attraction"
+"name": "K3 Roller Skater"
 },
 "type": "node"
 },
@@ -10281,7 +10280,6 @@
 "min_age": "3",
 "minimum_height_requirement": "0.96",
 "name": "Draconis",
-"tourism": "attraction",
 "type": "multipolygon",
 "wheelchair": "no"
 },
@@ -12965,7 +12963,6 @@
 "building": "yes",
 "minimum_height_requirement": "1.25",
 "name": "Anubis The Ride",
-"tourism": "attraction",
 "wikidata": "Q612257"
 },
 "type": "way"
@@ -16109,18 +16106,6 @@
 "building": "yes",
 "name": "Sea Serpent",
 "roller_coaster": "station",
-"tourism": "attraction"
-},
-"type": "way"
-},
-{
-"id": 421300331,
-"lat": 51.0812411,
-"lon": 2.596168,
-"tags": {
-"attraction": "roller_coaster",
-"name": "Viktor's race",
-"roller_coaster": "track",
 "tourism": "attraction"
 },
 "type": "way"
@@ -24832,8 +24817,7 @@
 "building": "yes",
 "minimum_height_requirement": "1.3",
 "name": "The Ride to Happiness",
-"operator": "Plopsaland",
-"tourism": "attraction"
+"operator": "Plopsaland"
 },
 "type": "way"
 },
@@ -28474,8 +28458,7 @@
 "building": "yes",
 "layer": "1",
 "minimum_height_requirement": "1.2",
-"name": "Heidi The Ride",
-"tourism": "attraction"
+"name": "Heidi The Ride"
 },
 "type": "way"
 },
@@ -29953,6 +29936,16 @@
 "type": "way"
 },
 {
+"id": 1467704520,
+"lat": 52.7827282,
+"lon": -0.8573577,
+"tags": {
+"attraction": "roller_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1468567012,
 "lat": 41.4822554,
 "lon": -82.6805322,
@@ -30952,6 +30945,27 @@
 "lon": 131.3751458,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1590174180,
+"lat": 52.7834679,
+"lon": -0.8569732,
+"tags": {
+"attraction": "roller_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1590344525,
+"lat": 52.7834656,
+"lon": -0.856973,
+"tags": {
+"attraction": "roller_coaster",
+"layer": "1",
+"roller_coaster": "track"
 },
 "type": "way"
 }

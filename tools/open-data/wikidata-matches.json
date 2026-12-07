@@ -26,6 +26,11 @@
 "qid": "Q38252218"
 },
 {
+"coaster_id": 6482,
+"method": "name+park",
+"qid": "Q2229119"
+},
+{
 "coaster_id": 5358,
 "method": "name+park",
 "qid": "Q7537977"
@@ -7053,7 +7058,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Vekoma"
 },
 "opened": {
 "cites_rcdb": false,
@@ -15197,6 +15202,20 @@
 "osm": "13989236618",
 "qid": "Q136469159"
 },
+"1232": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "AlpenFury",
+"method": "name+coords",
+"osm": null,
+"qid": "Q129677385"
+},
 "1233": {
 "captainCoaster": null,
 "facts": {
@@ -15410,6 +15429,20 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q140244808"
+},
+"1273": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Penguin Trek",
+"method": "name+coords",
+"osm": null,
+"qid": "Q130478573"
 },
 "1281": {
 "captainCoaster": null,
@@ -20197,6 +20230,20 @@
 "osm": null,
 "qid": "Q1455457"
 },
+"1951": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Draken",
+"method": "name+coords",
+"osm": null,
+"qid": "Q106696201"
+},
 "1952": {
 "captainCoaster": null,
 "facts": {
@@ -20521,6 +20568,20 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q1147556"
+},
+"2032": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Jungle Rush",
+"method": "name+coords",
+"osm": null,
+"qid": "Q131696308"
 },
 "2033": {
 "captainCoaster": null,
@@ -25090,7 +25151,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -25215,6 +25276,25 @@
 "osm": null,
 "qid": "Q18354212"
 },
+"6069": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Pinfari"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "RC70",
+"method": "approved",
+"osm": null,
+"qid": "Q92557468"
+},
 "6233": {
 "captainCoaster": null,
 "facts": {
@@ -25247,6 +25327,25 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q7811716"
+},
+"6478": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Zamperla"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Thunderbolt",
+"method": "name+park",
+"osm": "405891528",
+"qid": "Q17033480"
 }
 },
 "records": {
@@ -25791,6 +25890,13 @@
 "prec": null,
 "v": 31.1
 },
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"Q106696201": {
 "type": {
 "cites_rcdb": false,
 "prec": null,
@@ -27790,6 +27896,20 @@
 "Q128218343": {},
 "Q1283422": {},
 "Q128996138": {},
+"Q129262061": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"Q129321477": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q1294688": {
 "manu": {
 "cites_rcdb": false,
@@ -27819,7 +27939,21 @@
 "v": "Steel"
 }
 },
+"Q129567202": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q129642471": {},
+"Q129677385": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q130130645": {
 "manu": {
 "cites_rcdb": false,
@@ -27881,6 +28015,13 @@
 }
 },
 "Q130349483": {},
+"Q130478573": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q130492765": {
 "h": {
 "cites_rcdb": true,
@@ -28124,6 +28265,13 @@
 "v": "Steel"
 }
 },
+"Q131696308": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q131700590": {},
 "Q1317783": {
 "h": {
@@ -28167,6 +28315,13 @@
 "cites_rcdb": false,
 "prec": "day",
 "v": "1955-07-09"
+}
+},
+"Q132451297": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
 }
 },
 "Q132452158": {
@@ -29030,6 +29185,13 @@
 "v": "2026"
 }
 },
+"Q140320659": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q140321068": {},
 "Q140337447": {
 "h": {
@@ -29835,7 +29997,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -30830,7 +30992,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Vekoma"
 },
 "opened": {
 "cites_rcdb": false,
@@ -43530,5 +43692,5 @@
 }
 }
 },
-"retrieved": "2026-12-04"
+"retrieved": "2026-12-07"
 }

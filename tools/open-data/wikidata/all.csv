@@ -457,6 +457,8 @@ http://www.wikidata.org/entity/Q106696200,P31,http://www.wikidata.org/entity/Q23
 http://www.wikidata.org/entity/Q106696200,P361,http://www.wikidata.org/entity/Q950545,Fraispertuis City,,,,http://wikiba.se/ontology#NormalRank,true
 http://www.wikidata.org/entity/Q106696200,P973,https://www.fraispertuis-city.fr/dans-le-parc/grand-canyon/,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696200,P973,https://www.fraispfan.fr/presentation/attractions/grand-canyon/,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q106696201,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q106696201,P625,Point(129.2831 35.838),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696202,P17,http://www.wikidata.org/entity/Q27,Ireland,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696202,P276,http://www.wikidata.org/entity/Q20971849,Emerald Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696202,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2287,6 +2289,10 @@ http://www.wikidata.org/entity/Q1283422,P625,Point(150.30136389 -33.72901667),,,
 http://www.wikidata.org/entity/Q128996138,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q128996138,P373,Gold Rush (Drayton Manor),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q128996138,P625,Point(-1.713831 52.610723),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129262061,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129262061,P373,Georgia Gold Rusher,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129321477,P10689,1409518036,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129321477,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1294688,P11693,12583439141,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1294688,P131,http://www.wikidata.org/entity/Q1400,Pennsylvania,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1294688,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2346,10 +2352,15 @@ http://www.wikidata.org/entity/Q1295262,P625,Point(138.780842 35.48842),,,,,http
 http://www.wikidata.org/entity/Q1295262,P646,/m/0d_q2z,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1295262,P646,/m/0d_q2z,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1295262,P646,/m/0d_q2z,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129567202,P10689,1495972517,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129567202,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q129642471,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Phoenix%20Rising%20Chain%20Lift%20Hill.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q129642471,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q129642471,P373,Phoenix Rising (roller coaster),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q129642471,P625,Point(-82.422383333 28.038519444),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129677385,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129677385,P373,AlpenFury,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q129677385,P625,Point(-79.543055555 43.841666666),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130130645,P10689,1525612727,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130130645,P131,http://www.wikidata.org/entity/Q1204,Illinois,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130130645,P1619,2025-05-31T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
@@ -2413,6 +2424,8 @@ http://www.wikidata.org/entity/Q130349483,P276,http://www.wikidata.org/entity/Q8
 http://www.wikidata.org/entity/Q130349483,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130349483,P361,http://www.wikidata.org/entity/Q874796,Serengeti Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130349483,P625,Point(9.622444444 52.750166666),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q130478573,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q130478573,P625,Point(-81.459861111 28.411888888),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130492765,P131,http://www.wikidata.org/entity/Q489685,Günzburg,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130492765,P1619,2003-06-01T00:00:00Z,,,,10,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q130492765,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2615,6 +2628,9 @@ http://www.wikidata.org/entity/Q131686270,P373,Falcon's Flight (roller coaster),
 http://www.wikidata.org/entity/Q131686270,P373,Falcon's Flight (roller coaster),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q131686270,P625,Point(46.333333333 24.5875),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q131686270,P625,Point(46.333333333 24.5875),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q131696308,P17,http://www.wikidata.org/entity/Q408,Australia,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q131696308,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q131696308,P625,Point(153.318138888 -27.863972222),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q131700590,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Orochi%20-%20Parc%20du%20Bocasse.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q131700590,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1317783,P138,http://www.wikidata.org/entity/Q22647,Troy,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2639,6 +2655,7 @@ http://www.wikidata.org/entity/Q132174212,P31,http://www.wikidata.org/entity/Q20
 http://www.wikidata.org/entity/Q132174212,P361,http://www.wikidata.org/entity/Q564646,Tokyo Dome City Attractions,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q132174212,P571,1955-07-09T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q132174212,P576,1967-08-31T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q132451297,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q132452158,P131,http://www.wikidata.org/entity/Q1370,Virginia,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q132452158,P1619,2025-05-01T00:00:00Z,,,,10,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q132452158,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
@@ -3276,6 +3293,7 @@ http://www.wikidata.org/entity/Q140303628,P31,http://www.wikidata.org/entity/Q20
 http://www.wikidata.org/entity/Q140303628,P361,http://www.wikidata.org/entity/Q961917,Särkänniemi,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q140303628,P373,Konect,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q140303628,P571,2026-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q140320659,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q140321068,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q140337447,P1619,2002-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q140337447,P1619,2002-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
@@ -3472,8 +3490,8 @@ http://www.wikidata.org/entity/Q141638334,P973,https://www.fraispfan.fr/presenta
 http://www.wikidata.org/entity/Q141638334,P973,https://www.fraispfan.fr/presentation/attractions/fireline_redwood/,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q141638334,P973,https://www.parktrips.fr/en/fraispertuis-city/post-2732.html,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q141638334,P973,https://www.parktrips.fr/en/fraispertuis-city/post-2732.html,,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q141638415,P131,http://www.wikidata.org/entity/Q6829,Speyer,,,,http://wikiba.se/ontology#NormalRank,true
-http://www.wikidata.org/entity/Q141638415,P131,http://www.wikidata.org/entity/Q6829,Speyer,,,,http://wikiba.se/ontology#NormalRank,true
+http://www.wikidata.org/entity/Q141638415,P131,http://www.wikidata.org/entity/Q6829,,,,,http://wikiba.se/ontology#NormalRank,true
+http://www.wikidata.org/entity/Q141638415,P131,http://www.wikidata.org/entity/Q6829,,,,,http://wikiba.se/ontology#NormalRank,true
 http://www.wikidata.org/entity/Q141638415,P1619,2006-04-01T00:00:00Z,,,,10,http://wikiba.se/ontology#NormalRank,true
 http://www.wikidata.org/entity/Q141638415,P1619,2006-04-01T00:00:00Z,,,,10,http://wikiba.se/ontology#NormalRank,true
 http://www.wikidata.org/entity/Q141638415,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,true
