@@ -6646,4 +6646,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   task"): fair_events has a years column; what's missing is which rides were at
   which fair in which year. Start with fairs riders actually go to.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
-  build it once there is more usage.
+  build it once there is more usage. **Started 2026-12-07** (Carter: "Android app
+  time lets go"): app/android, android.yml (debug APK + .aab, signed once the
+  ANDROID_KEYSTORE_B64/_PASSWORD/ANDROID_KEY_ALIAS secrets exist), icons via
+  tools/render-android-icons.py, back button in app.js appShell. Android's UA
+  has no CHSwipe (system back gesture instead). Next: Carter's Play account,
+  the upload key, first internal-test upload by hand.
