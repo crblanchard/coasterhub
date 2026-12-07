@@ -4145,7 +4145,7 @@
     if (!since || !g || g.prev == null) return "";
     var d = g.prev ? g.prev - g.pos : null;
     if (d === 0) return "";
-    var wk = "since last week";
+    var wk = "in the last week";   // the copy from seven days ago (Carter, 2026-12-07)
     var t = d === null ? "New " + wk : (d > 0 ? "+" : "−") + Math.abs(d) + " " + wk;
     var cls = d === null ? "nw" : d > 0 ? "up" : "dn";
     var mark = d === null ? "★" : d > 0 ? "▲" : "▼";

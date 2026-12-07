@@ -2462,12 +2462,18 @@ async function adminDaily(env, t) {
   await env.DB.prepare("INSERT OR IGNORE INTO admin_stats (day, at, data) VALUES (?, ?, ?)")
     .bind(day, new Date(t).toISOString(), JSON.stringify(data)).run();
 }
+// Daily since 2026-12-07 (Carter: the arrows should mean "moved in the last
+// seven days", not "since Monday"), so /api/rank-snapshot can hand back the copy
+// from exactly a week ago. The column is still called week; it is the day.
+// Day copies older than three weeks go, except Mondays.
 async function weeklyRankSnapshot(env, t) {
   const d = new Date(t);
-  if (d.getUTCDay() !== 1 || d.getUTCHours() < 10) return;
+  if (d.getUTCHours() < 10) return;
   const week = d.toISOString().slice(0, 10);
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS rank_snapshots (week TEXT PRIMARY KEY, at TEXT NOT NULL, data TEXT NOT NULL)").run();
   if (await env.DB.prepare("SELECT 1 FROM rank_snapshots WHERE week = ?").bind(week).first()) return;
+  const old = new Date(t - 21 * 864e5).toISOString().slice(0, 10);
+  await env.DB.prepare("DELETE FROM rank_snapshots WHERE week < ? AND strftime('%w', week) <> '1'").bind(old).run();
   const rankings = await getAllRankings(env);
   const credits = Object.fromEntries(((await env.DB.prepare("SELECT user_slug, COUNT(DISTINCT coaster_id) AS n FROM rides GROUP BY user_slug").all()).results || []).map(r => [r.user_slug, r.n]));
   await env.DB.prepare("INSERT OR IGNORE INTO rank_snapshots (week, at, data) VALUES (?, ?, ?)")
@@ -3701,7 +3707,13 @@ export default {
       // (2026-11-27). Null until the first Monday's run makes the table.
       if (request.method === "GET" && path === "/api/rank-snapshot") {
         let row = null;
-        try { row = await env.DB.prepare("SELECT week, at, data FROM rank_snapshots ORDER BY week DESC LIMIT 1").first(); } catch (e) { row = null; }
+        // The copy from seven days ago (or the nearest before it); while the
+        // daily copies are newer than that, the oldest there is.
+        const ago = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+        try {
+          row = await env.DB.prepare("SELECT week, at, data FROM rank_snapshots WHERE week <= ? ORDER BY week DESC LIMIT 1").bind(ago).first()
+             || await env.DB.prepare("SELECT week, at, data FROM rank_snapshots ORDER BY week LIMIT 1").first();
+        } catch (e) { row = null; }
         let snap = null;
         if (row) { try { snap = Object.assign({ week: row.week, at: row.at }, JSON.parse(row.data)); } catch (e) { snap = null; } }
         return json({ snapshot: snap }, 200, { "cache-control": "public, max-age=600" });

@@ -110,7 +110,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261206a"></script>
+<script src="/app.js?v=20261207a"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('admin');
@@ -137,19 +137,7 @@ function draw(){
   var sum = function(k){ return R.reduce(function(a, r){ return a + (r[k] || 0); }, 0); };
   var withCredits = R.filter(function(r){ return r.credits > 0; });
   var monthAgo = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-  // Today, this week and this month are calendar ones in Pacific time: since
-  // midnight, since Monday, since the 1st (Carter, 2026-12-07: "this week"
-  // counted the last seven days and never reset on Monday).
-  var pacStart = function(kind){
-    var now = Date.now(), p = {};
-    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hourCycle: 'h23', year: 'numeric', month: 'numeric',
-      day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', weekday: 'short' })
-      .formatToParts(new Date(now)).forEach(function(x){ p[x.type] = x.value; });
-    var off = now - Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
-    var back = kind === 'week' ? (['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday)) : 0;
-    return Date.UTC(+p.year, p.month - 1, kind === 'month' ? 1 : +p.day - back) + off - (off % 1000);
-  };
-  var since = function(kind){ var t0 = pacStart(kind); return function(r){ var d = when(r.seen); return d && d.getTime() >= t0; }; };
+  var since = function(ms){ return function(r){ var d = when(r.seen); return d && Date.now() - d.getTime() < ms; }; };
   // Who is behind a tile, on hover or tap (Carter, 2026-12-01: "hover over
   // stats to see which users"). top(): the ten highest by a number; who(): a
   // filtered list with a note per rider.
@@ -168,9 +156,9 @@ function draw(){
   };
   // The numbers that matter most: who is here and how much is logged.
   $('tiles').innerHTML = [
-    tile(nf(cnt(since('day'))), '', 'active today', who(since('day'), seenNote, bySeen)),
-    tile(nf(cnt(since('week'))), '', 'active this week', who(since('week'), seenNote, bySeen)),
-    tile(nf(cnt(since('month'))), '', 'active this month', who(since('month'), seenNote, bySeen)),
+    tile(nf(t.active.day), '', 'active today', who(since(864e5), seenNote, bySeen)),
+    tile(nf(t.active.week), '', 'active this week', who(since(7 * 864e5), seenNote, bySeen)),
+    tile(nf(t.active.month), '', 'active this month', who(since(30 * 864e5), seenNote, bySeen)),
     tile(nf(N), '', 'riders', who(function(){ return true; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); })),
     tile(nf(sum('credits')), '', 'credits logged', top(function(r){ return r.credits; }, 'credits')),
     tile(nf(t.rides), '', 'rides logged', top(function(r){ return r.rides; }, 'rides')),

@@ -3226,7 +3226,10 @@ async function main() {
     const snap = rows(db, "SELECT week, data FROM rank_snapshots");
     check("one snapshot that Monday, with every list", snap.length === 1 && snap[0].week === "2026-11-30" && Array.isArray(JSON.parse(snap[0].data).rankings), JSON.stringify(snap.map(x => x.week)));
     await run("2026-12-01T10:00:00Z");
-    check("...and none on a Tuesday", rows(db, "SELECT 1 FROM rank_snapshots").length === 1);
+    check("...and one each day after (2026-12-07: the arrows mean the last seven days)", rows(db, "SELECT 1 FROM rank_snapshots").length === 2);
+    for (let i = 2; i <= 30; i++) await run(new Date(Date.parse("2026-11-30T10:00:00Z") + i * 864e5).toISOString());
+    const kept = rows(db, "SELECT week FROM rank_snapshots ORDER BY week").map(r => r.week);
+    check("day copies older than three weeks go, Mondays stay", kept[0] === "2026-11-30" && kept.indexOf("2026-12-01") < 0 && kept.indexOf("2026-12-29") >= 0 && kept.length === 24, JSON.stringify(kept));
   }
 
   // Trip links (Carter, 2026-11-25): coasterhub.org/trip/<name or code>, trips only.
