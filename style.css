@@ -1185,7 +1185,10 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
   /* Frosted glass does not survive the snapshot (the bar went pale mid-slide):
      solid bars while a transition runs. */
   html:active-view-transition header.nav,html:active-view-transition .tabbar{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:var(--bg)}
-  ::view-transition-group(topbar),::view-transition-group(tabbar){animation:none}
+  /* Above the page going away on Back: its z-index:2 put it over the bars in
+     the app, so the top bar seemed to slide off with the page (Carter,
+     2026-12-07: fine on swipe, which skips this, not on the back button). */
+  ::view-transition-group(topbar),::view-transition-group(tabbar){animation:none;z-index:10}
   ::view-transition-old(topbar),::view-transition-old(tabbar){animation:none;opacity:0}
   ::view-transition-new(topbar),::view-transition-new(tabbar){animation:none}
 }
