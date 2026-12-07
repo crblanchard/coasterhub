@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-07T13:35:59Z",
-   "text": "In the app, the top bar now stays put when you tap back, as it already did on a swipe."
+   "at": "2026-12-07T13:41:49Z",
+   "text": "In the app, the back button works again on scrolled pages, and the top bar now stays put when you tap it."
   },
   {
    "at": "2026-12-06T17:57:06Z",

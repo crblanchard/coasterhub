@@ -1158,6 +1158,10 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
   html.chc .chlogo i.x{opacity:0;transform:translateX(var(--dx)) scaleX(.4);transition-delay:var(--dc),var(--dc)}
   html.chc .chlogo i.h{transform:translateX(-63.1px);transition-delay:70ms}
   html.chc .chlogo i.ring{transform:rotate(-360deg)}
+  /* The faded letters slide left over Back as they fold: invisible, but they
+     took its taps on any scrolled page (Carter, 2026-12-07). Taps go to the
+     logo itself. */
+  .chlogo i,.chlogo .g{pointer-events:none}
   /* The name: hidden while the wordmark is out, in after the letters go. */
   html.chanim .navtitle{transform:translateX(14px);transition:opacity .2s ease,transform .3s cubic-bezier(.3,.7,.2,1)}
   html.chanim.chc .navtitle{opacity:1;transform:none;transition-delay:.22s}
