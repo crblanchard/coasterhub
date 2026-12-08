@@ -367,6 +367,9 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
   push actually deployed (the commit's "Workers Builds" check), and test with
   `npx wrangler deploy --dry-run --outdir /tmp/x` — it reports what the real
   build would choke on.
+- **No `--` inside an XML comment** (Android `res/*.xml`): Gradle's resource merger
+  rejects it, and a `--bg` in splash_colors.xml failed every Android build for a day
+  (2026-12-08) without anyone noticing. Push emails were the only sign.
 - **Code that needs a migration must degrade to a 503 naming the file**, never a
   500, because there is always a window where the code is live and the migration
   isn't.
