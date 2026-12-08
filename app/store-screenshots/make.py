@@ -1,8 +1,9 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-U='/root/.claude/uploads/4713fb76-a332-53c2-bedd-8d3426d4659f/'
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-U='/root/.claude/uploads/4713fb76-a332-53c2-bedd-8d3426d4659f/'
-OUT='/workspace/coasterhub/app/store-screenshots/'
+import os
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'
+# The phone screenshots with today's header and skyline (patch-brand.py, 2026-12-08).
+U=HERE+'patched/'
+OUT=HERE
 SHOTS=[('07c48284','All your credits,','in one place',1.0),
        ('1b1158a2','Log a park day','in seconds',1.0),
        ('4dccc93a','Rank your favorites,','one pick at a time',0.925),
@@ -13,7 +14,7 @@ SHOTS=[('07c48284','All your credits,','in one place',1.0),
        ('da0484cb','Plan a trip around','new credits',1.0),
        ('9f97c8e6','Relive every','park day',1.0)]
 def font(size, wght=850, wdth=112):
-    f=ImageFont.truetype('archivo.ttf', size)
+    f=ImageFont.truetype(HERE+'../../fonts/archivo-latin.woff2', size)
     try: f.set_variation_by_axes([wght, wdth])
     except Exception as e: print(e)
     return f
@@ -66,4 +67,12 @@ def make(W,H,idx,key,l1,l2,bot=1.0):
     bg.save(OUT+'%dx%d-%d.png'%(W,H,idx))
 for i,(k,a,b,bot) in enumerate(SHOTS,1):
     make(1206,2622,i,k,a,b,bot); make(1320,2868,i,k,a,b,bot)
+# Google Play: the long side may be at most twice the short one, and these are
+# 2.17:1 — each is fitted into 1206x2412, the side strips filled from its own edge.
+for i in range(1,10):
+    im=Image.open(OUT+'1206x2622-%d.png'%i).convert('RGB'); nh=2412; nw=round(1206*nh/2622)
+    s_=im.resize((nw,nh),Image.LANCZOS); c=Image.new('RGB',(1206,2412)); off=(1206-nw)//2
+    c.paste(s_.crop((0,0,1,nh)).resize((off,nh)),(0,0)); c.paste(s_,(off,0))
+    c.paste(s_.crop((nw-1,0,nw,nh)).resize((1206-nw-off,nh)),(off+nw,0))
+    c.save(HERE+'../play-assets/phone-%d.png'%i)
 print('ok')
