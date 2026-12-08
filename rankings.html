@@ -392,8 +392,12 @@
   button.facettog.on{color:var(--fg);border-color:var(--accent2);background:var(--tint)}
 
   /* head to head */
-  .hh{position:fixed;inset:0;background:var(--veil2);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
-  .hhbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:520px;width:100%}
+  /* Scrolls when the box is taller than the screen, so its buttons are never
+     out of reach (2026-12-08: Done sat below a phone's screen after Rank 10).
+     margin:auto centres it when it fits; align-items:center would clip it. */
+  .hh{position:fixed;inset:0;background:var(--veil2);z-index:50;display:flex;align-items:flex-start;justify-content:center;
+      padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+  .hhbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:520px;width:100%;margin:auto 0}
   .hhbox h3{font-size:1.05rem;margin-bottom:4px}
   .hhbox .sub{color:var(--muted);font-size:.85rem;margin-bottom:16px}
   /* Which is better, on a computer: much wider, so each ride's photo is big
@@ -3186,12 +3190,24 @@ function rankMore(n, only){
   RQ={ids:ids, all:ids.slice(), done:0, total:ids.length, fromRead:fromRead};
   nextRQ();
 }
+// One save at a time during a run; a placement made while one is out saves
+// again once it lands, so a slow early answer can never overwrite a later order.
+var RS={busy:false, again:false};
+function runSave(){
+  if(RS.busy){ RS.again=true; return; }
+  RS.busy=true; var t=RS.n=(RS.n||0)+1;
+  save(function(){ RS.busy=false; if(RS.again && dirty){ RS.again=false; runSave(); } });
+  setTimeout(function(){ if(RS.n===t) RS.busy=false; }, 15000);   // a failed save never answers `then`
+}
 function nextRQ(){
   if(!RQ) return;
   var id=RQ.ids.shift();
   // Already placed alongside its category earlier in this run.
   while(id!=null && ORDER.indexOf(id)>=0) id=RQ.ids.shift();
   if(id==null){ var r=RQ; RQ=null; finishRQ(r); return; }
+  // Each placement saves as the run goes (2026-12-08: a rider's buttons were
+  // off-screen, they reloaded, and a whole Rank 10 run was gone).
+  if(RQ.done>0 && dirty) runSave();
   RQ.done++;
   openHH(id);
 }
