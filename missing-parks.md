@@ -404,4 +404,4 @@ Page 4: done.
 - Méga Parc (Quebec City): pin estimated at Galeries de la Capitale (2026-12-08).
 - Dinosaur Dream Factory (Daye, Hubei): pin estimated on the Daye Lake shore (2026-12-08).
 - Glorious Orient (Hongze): pin estimated by Hongze Lake from the address, No. 1 Fantawild Avenue (2026-12-08).
-- Glorious Orient (Ningbo, Cixi): pin estimated beside Oriental Heritage (Ningbo) (2026-12-08).
+- Fanta Park Glorious Orient (Ningbo, Cixi): pin estimated beside Oriental Heritage (Ningbo) (2026-12-08).
