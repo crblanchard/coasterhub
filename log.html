@@ -78,8 +78,10 @@
     background-color:var(--panel);border:1px solid var(--line)}
   .pastask[hidden]{display:none}
   .pastask b{flex:1 1 220px;font-size:.95rem}
-  .pastask div{display:flex;gap:8px;flex:1 1 100%}
-  .pastask div button{flex:1 1 0;padding-left:8px;padding-right:8px}
+  .pastask div{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+  /* auto basis + wrap: with a big system font (Android) the second button drops
+     to its own row instead of running out of the card */
+  .pastask div button{flex:1 1 auto;padding-left:8px;padding-right:8px}
   .pastask button{white-space:nowrap}
   /* Whose count, as a sentence. A second pill beside the header's rider picker
      was the thing that made this page confusing; a line of text is not. */
