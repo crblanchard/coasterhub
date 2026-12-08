@@ -18,11 +18,12 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else "."
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "patched")
 os.makedirs(OUT, exist_ok=True)
 
-HEADER = {  # screenshot -> header render ('' = no header, a full-screen sheet)
-    "07c48284": "tab", "1b1158a2": "tab", "eff9312f": "tab", "bfb5c7a3": "tab",
-    "2298be65": "kondaa-scr", "4f201867": "kondaa-top", "905c69ac": "kondaa-top",
-    "da0484cb": "trip", "9f97c8e6": "credits", "4dccc93a": "", "b0643753": "kondaa-top",
+HEADER = {  # every screenshot gets the plain wordmark header (Carter, 2026-12-08:
+            # "replace them all with the new formatting for header")
+    k: "tab" for k in ("07c48284 1b1158a2 eff9312f bfb5c7a3 2298be65 4f201867 "
+                       "905c69ac da0484cb 9f97c8e6 4dccc93a b0643753").split()
 }
+SHEET = {"4dccc93a": (52, 258, 1154)}  # a sheet over the page: the header shows faintly above and beside it
 TOP = 186                  # the header starts under the status bar
 AV = (1086, 274, 52)       # the rider's picture: centre x, y, radius — kept
 
@@ -71,6 +72,12 @@ for f in sorted(os.listdir(SRC)):
         x, y, r = AV
         ImageDraw.Draw(m).ellipse([x - r, y - r, x + r, y + r], fill=255)
         im.paste(orig, (0, 0), m)
+        if key in SHEET:   # dimmed under the sheet's scrim, and the sheet stays on top
+            x0, y0, x1 = SHEET[key]
+            im = Image.blend(orig, im, 0.10)
+            keep = Image.new("L", im.size, 0)
+            ImageDraw.Draw(keep).rounded_rectangle([x0, y0, x1, im.size[1]], 40, fill=255)
+            im.paste(orig, (0, 0), keep)
     if key in SKY:
         s = SKY[key]
         row_fill(im, s["boxes"])
