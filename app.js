@@ -1401,10 +1401,12 @@
         + 'px;--dc:' + Math.round((520 - mid) / 520 * 50) + 'ms;--de:' + Math.round(80 + (mid - 60) / 520 * 120) + 'ms"></i>';
     }).join("") + '</span>';
   }
-  // The app's launch screen (Carter, 2026-12-08: "coaster hub big but animation
-  // goes into ch"): once per cold start, the wordmark big on the page's own
-  // light or dark background (the splash's, too) folds into CH the way the phone header's does, then fades into the
-  // page. The native splash is hidden the moment this is drawn over the page.
+  // The app's launch screen: once per cold start, CH big on the page's own light
+  // or dark background (the native splash's, too) unfolds into the Coaster Hub
+  // wordmark — the phone header's fold played backwards — then fades into the
+  // page (Carter, 2026-12-08: "small to big", reversing the first cut, which
+  // folded the wordmark into CH). The native splash is hidden the moment this
+  // is drawn over the page.
   // ?launch=1 shows it in a browser.
   var LAUNCH_CSS = "#chlaunch{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#080e20);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}"
     + "#chlaunch.out{opacity:0;pointer-events:none}"
@@ -1412,7 +1414,7 @@
     + "#chlaunch.go .w{transform:scale(2.2) translateX(44.5px)}"
     + "#chlaunch .g{position:absolute;left:0;top:0;width:130px;height:30px;transform-origin:15px 15px;transition:transform .42s cubic-bezier(.3,.7,.2,1) .06s}"
     + "#chlaunch i{position:absolute;left:0;top:0;width:130px;height:30px;background-image:url(/ch-launch-letters.png?v=20261208b);background-repeat:no-repeat;background-size:130px 300px;"
-    + "transition:transform .34s cubic-bezier(.5,0,.3,1) var(--de),opacity .16s ease var(--de)}"
+    + "transition:transform .34s cubic-bezier(.5,0,.3,1) var(--de),opacity .2s ease calc(var(--de) + 150ms)}"
     + ":root[data-theme=light] #chlaunch i{background-image:url(/ch-launch-letters-light.png?v=20261208b)}"
     + "#chlaunch i.ring{transform-origin:15.4px 15px;transition:transform .7s cubic-bezier(.45,0,.2,1)}"
     + "#chlaunch i.h{transition:transform .34s cubic-bezier(.5,0,.3,1)}"
@@ -1428,15 +1430,15 @@
     }
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var st = document.createElement("style"); st.textContent = LAUNCH_CSS; document.head.appendChild(st);
-    var ov = document.createElement("div"); ov.id = "chlaunch"; ov.setAttribute("aria-hidden", "true");
+    var ov = document.createElement("div"); ov.id = "chlaunch"; ov.className = "go"; ov.setAttribute("aria-hidden", "true");
     ov.innerHTML = '<span class="w">' + chLetters() + '</span>';
     document.body.appendChild(ov);
     var sp = nativePlugin("SplashScreen");
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       if (sp && sp.hide) try { var h = sp.hide({ fadeOutDuration: 150 }); if (h && h.catch) h.catch(function () {}); } catch (e) {}
       var t = still ? 0 : 450;
-      if (!still) setTimeout(function () { ov.classList.add("go"); }, t);
-      setTimeout(function () { ov.classList.add("out"); setTimeout(function () { ov.remove(); st.remove(); }, 400); }, t + 950);
+      if (!still) setTimeout(function () { ov.classList.remove("go"); }, t);
+      setTimeout(function () { ov.classList.add("out"); setTimeout(function () { ov.remove(); st.remove(); }, 400); }, t + 1100);
     }); });
   }
   function appShell() {
