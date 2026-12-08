@@ -19,5 +19,22 @@ def widen(path, out=None):
     new.save(out or path, optimize=True)
     print(path, im.size, "->", new.size)
 
+def narrow(path, units=9, at=354, width=520):
+    """Take `units` back out of the gap (Carter, later 2026-12-08: "a little
+    too big. Just want it to clearly be a space"): drops the columns from `at`
+    to `at + units` (of `width`), which widen() left fully transparent."""
+    im = Image.open(path).convert("RGBA")
+    k = im.width / width
+    a, b = round(at * k), round((at + units) * k)
+    assert im.crop((a, 0, b, im.height)).getextrema()[3][1] == 0, path + ": gap is not blank"
+    new = Image.new("RGBA", (im.width - (b - a), im.height), (0, 0, 0, 0))
+    new.paste(im.crop((0, 0, a, im.height)), (0, 0))
+    new.paste(im.crop((b, 0, im.width, im.height)), (a, 0))
+    new.save(path, optimize=True)
+    print(path, im.size, "->", new.size)
+
 if __name__ == "__main__":
-    for p in sys.argv[1:]: widen(p)
+    if sys.argv[1] == "--narrow":
+        for p in sys.argv[2:]: narrow(p)
+    else:
+        for p in sys.argv[1:]: widen(p)

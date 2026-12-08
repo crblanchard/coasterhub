@@ -6675,6 +6675,10 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   follow: the pages' brand-word img 147x34, .chlogo 131px / sprite 130px, H
   folds by -67.6px, chLetters() LET ends at 520. The store screenshots,
   banners, Play feature graphic and og-image.png were re-rendered with it.
+  Later that day Carter found it "a little too big. Just want it to clearly be a
+  space": `tools/wordmark-gap.py --narrow` took 9 of the 18 units back out (wordmark
+  511 units: brand-word img 145x34, .chlogo 129px / sprite 127.75px, H folds by
+  -65.35px, launch .w translateX 43.4px). Store images were not re-rendered.
 
 - **1.0.1 sent to TestFlight 2026-12-08** (ios.yml run 47994705847): CH icon, launch
   screen, swipe-back colour, errorPath. MARKETING_VERSION bumped to 1.0.1 because 1.0

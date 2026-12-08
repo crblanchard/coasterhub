@@ -1390,15 +1390,15 @@
     window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
   }
   // The wordmark as ten letters, one sprite row each, for the fold into CH
-  // (520 units wide since 2026-12-08, when Hub moved 18 further from Coaster):
+  // (511 units wide: Hub moved 18 further from Coaster on 2026-12-08, then 9 of those back):
   // the phone header's logo and the app's launch screen both draw it.
   function chLetters() {
     var LET = [["c", 0, 95], ["o", 95, 145], ["a", 145, 196], ["s", 196, 234], ["t", 234, 261], ["e", 261, 309],
-               ["r", 309, 345], ["H", 363, 422], ["u", 422, 470], ["b", 470, 520]], S = 30 / 120;
+               ["r", 309, 345], ["H", 354, 413], ["u", 413, 461], ["b", 461, 511]], S = 30 / 120;
     return '<span class="g">' + LET.map(function (L, i) {
       var mid = (L[1] + L[2]) / 2, k = L[0] === "c" ? "ring" : L[0] === "H" ? "h" : "x";
       return '<i class="' + k + '" style="background-position:0 ' + (-30 * i) + 'px;--dx:' + (-(mid - 60) * S * 0.8).toFixed(1)
-        + 'px;--dc:' + Math.round((520 - mid) / 520 * 50) + 'ms;--de:' + Math.round(80 + (mid - 60) / 520 * 120) + 'ms"></i>';
+        + 'px;--dc:' + Math.round((511 - mid) / 511 * 50) + 'ms;--de:' + Math.round(80 + (mid - 60) / 511 * 120) + 'ms"></i>';
     }).join("") + '</span>';
   }
   // The app's launch screen: once per cold start, CH big on the page's own light
@@ -1410,17 +1410,17 @@
   // ?launch=1 shows it in a browser.
   var LAUNCH_CSS = "#chlaunch{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#080e20);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}"
     + "#chlaunch.out{opacity:0;pointer-events:none}"
-    + "#chlaunch .w{position:relative;width:130px;height:30px;transform:scale(2.2);transition:transform .5s cubic-bezier(.3,.7,.2,1) .05s}"
-    + "#chlaunch.go .w{transform:scale(2.2) translateX(44.5px)}"
-    + "#chlaunch .g{position:absolute;left:0;top:0;width:130px;height:30px;transform-origin:15px 15px;transition:transform .42s cubic-bezier(.3,.7,.2,1) .06s}"
-    + "#chlaunch i{position:absolute;left:0;top:0;width:130px;height:30px;background-image:url(/ch-launch-letters.png?v=20261208b);background-repeat:no-repeat;background-size:130px 300px;"
+    + "#chlaunch .w{position:relative;width:127.75px;height:30px;transform:scale(2.2);transition:transform .5s cubic-bezier(.3,.7,.2,1) .05s}"
+    + "#chlaunch.go .w{transform:scale(2.2) translateX(43.4px)}"
+    + "#chlaunch .g{position:absolute;left:0;top:0;width:127.75px;height:30px;transform-origin:15px 15px;transition:transform .42s cubic-bezier(.3,.7,.2,1) .06s}"
+    + "#chlaunch i{position:absolute;left:0;top:0;width:127.75px;height:30px;background-image:url(/ch-launch-letters.png?v=20261208c);background-repeat:no-repeat;background-size:127.75px 300px;"
     + "transition:transform .34s cubic-bezier(.5,0,.3,1) var(--de),opacity .2s ease calc(var(--de) + 150ms)}"
-    + ":root[data-theme=light] #chlaunch i{background-image:url(/ch-launch-letters-light.png?v=20261208b)}"
+    + ":root[data-theme=light] #chlaunch i{background-image:url(/ch-launch-letters-light.png?v=20261208c)}"
     + "#chlaunch i.ring{transform-origin:15.4px 15px;transition:transform .7s cubic-bezier(.45,0,.2,1)}"
     + "#chlaunch i.h{transition:transform .34s cubic-bezier(.5,0,.3,1)}"
     + "#chlaunch.go .g{transform:scale(1.08)}"
     + "#chlaunch.go i.x{opacity:0;transform:translateX(var(--dx)) scaleX(.4);transition-delay:var(--dc),var(--dc)}"
-    + "#chlaunch.go i.h{transform:translateX(-67.6px);transition-delay:70ms}"
+    + "#chlaunch.go i.h{transform:translateX(-65.35px);transition-delay:70ms}"
     + "#chlaunch.go i.ring{transform:rotate(-360deg)}";
   function launchIntro() {
     var preview = /[?&]launch=1\b/.test(location.search);
