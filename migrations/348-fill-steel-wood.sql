@@ -22,3 +22,8 @@ UPDATE coasters SET type = 'Wood' WHERE type IS NULL AND coalesce(model, '') NOT
 -- blank (126 have no maker). Also: 11 rides stored the maker as the literal
 -- word "unknown", which made a fake "unknown" manufacturer page. Blank it.
 UPDATE coasters SET manu = NULL WHERE lower(manu) = 'unknown';
+
+-- Bad source stats seen while checking (Coasterpedia): a 63 m tall indoor
+-- kiddie coaster and a 10 m long family coaster.
+UPDATE coasters SET h = NULL, l = NULL WHERE id = 3282 AND name = 'Dragon Run' AND h > 200;
+UPDATE coasters SET l = NULL WHERE id = 839 AND park = 'Suzhou Amusement Land Forest World' AND l < 40;
