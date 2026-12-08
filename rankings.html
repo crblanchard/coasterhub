@@ -978,7 +978,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261208c"></script>
+<script src="/app.js?v=20261208d"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1206,6 +1206,7 @@ if(!slug){
   .then(function(res){
     var coasters=res[0].coasters, parks=res[1], user=res[2], rank=res[3];
     CATS = res[4];
+    DBL={}; ((user&&user.doubles)||[]).forEach(function(id){ DBL[id]=1; });
     addRacers(coasters);
     buildClone();
     // A ranking is one person's opinion, so only that person may change it —
@@ -1621,7 +1622,7 @@ function renderRank(){
   if(FQ) what.push('&ldquo;'+esc(FQ)+'&rdquo;');
   var note = mf ? '<p class="mfnote">'+(shown ? 'Showing '+shown+(OWN?' of your credits':' of '+(slug?'their':'the')+' rides') : 'Nothing in this list matches')+' &middot; '+what.join(' &middot; ')
     +' &middot; <a href="#" id="mfoff" style="color:var(--accent2)">show all</a></p>' : '';
-  el.style.setProperty('--pd', String(Math.max(ORDER.length,1)).length);
+  el.style.setProperty('--pd', String(Math.max(places(),1)).length);
   el.innerHTML=note+bs.map(function(b,i){
     if(mf && !mfMatch(b)) return '';
     var one=BYID[b.ids[0]]||{};
@@ -1634,7 +1635,7 @@ function renderRank(){
       +'<button class="del lone" data-del="'+i+'" title="Remove from your ranking" aria-label="Remove from your ranking">\u00d7</button>'
       +'<span class="grip" data-grip="'+i+'" aria-hidden="true">\u283f</span>'
       +'<button class="swdel" data-del="'+i+'" tabindex="-1">Remove</button>'
-      +'<span class="pos rng'+(b.to>=99?' long':'')+'">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'+rflag(b.ids)
+      +'<span class="pos rng'+(PT(b.to)>=100?' long':'')+'">'+PF(b.from)+'\u2013'+PT(b.to)+'</span>'+rflag(b.ids)
       +headLinks(one, b.g.name)
       // Its better side's Global place, as the wide row below shows it
       // (Carter, 2026-11-02: Gemini read blank where its number should be).
@@ -1648,12 +1649,16 @@ function renderRank(){
     // the span it occupies. It still holds five positions — the list saved is
     // unchanged — you just answer for it once.
     var head = b.g
-      ? '<span class="pos rng'+(b.to>=99?' long':'')+'">'+(b.from+1)+'\u2013'+(b.to+1)+'</span>'
+      ? '<span class="pos rng'+(PT(b.to)>=100?' long':'')+'">'+PF(b.from)+'\u2013'+PT(b.to)+'</span>'
         +rflag(b.ids)+'<span class="nm"><b>'+esc(b.g.name)+'<span class="cnt">\u00d7'+b.ids.length+'</span>'
         +CHEV+'</b>'
         +'<span class="sub"><span class="pl">'+esc(b.g.note||'the same ride at '+b.ids.length+' parks')+'</span>'
         +'</span></span>'
-      : '<span class="pos">'+(b.from+1)+'</span>'+rflag(b.ids)
+      : DBL[b.ids[0]]
+        // Counted as two credits: two places, held as one row.
+        ? '<span class="pos rng'+(PT(b.to)>=100?' long':'')+'">'+PF(b.from)+'\u2013'+PT(b.to)+'</span>'+rflag(b.ids)
+          +headLinks(one).replace('</b>','<span class="cnt">\u00d72</span></b>')
+        : '<span class="pos">'+PF(b.from)+'</span>'+rflag(b.ids)
         +headLinks(one);
     var key = b.g ? catKey(b.g) : '';
     var numbered = b.g ? !!NUMS[key] : false;
@@ -1776,9 +1781,12 @@ function renderRank(){
     ev.stopPropagation();
     var row=p.closest('.rrow'), bs=blocks(), at=+row.dataset.i, b=bs[at]; if(!b) return;
     var nm=b.g ? b.g.name : ((BYID[b.ids[0]]||{}).name||'this one');
-    var v=window.prompt('Move '+nm+' to which spot? (1–'+ORDER.length+')', String(b.from+1));
-    var n=parseInt(v,10); if(!n || n===b.from+1) return;
-    moveTo(at, Math.max(1, Math.min(n, ORDER.length)));
+    var v=window.prompt('Move '+nm+' to which spot? (1–'+places()+')', String(PF(b.from)));
+    var n=parseInt(v,10); if(!n || n===PF(b.from)) return;
+    // The spot as shown (a two-credit coaster holds two) back to a list index.
+    var k=0; while(k<ORDER.length-1 && PT(k)<n) k++;
+    if(k===b.from) return;
+    moveTo(at, k+1);
   }; });
   el.querySelectorAll('[data-down]').forEach(function(b){ b.onclick=function(){ move(+b.dataset.down,1); }; });
   // The whole card is the way in. Every control sitting on it stops the click,
@@ -1999,6 +2007,16 @@ function markPrefs(){ prefsDirty=true; markDirty(); }
 // through an existing list stays scattered until Gather is pressed, because
 // silently hauling somebody's ranking about on load is not a thing a page
 // should do.
+// Möbius coasters this rider counts as two credits (Carter, 2026-12-08): on
+// their own list each takes two places, "11–12", and the rest move down one.
+// ORDER itself keeps one entry per coaster (what Global reads); only the
+// numbers shown change. PF(i)/PT(i): the first/last place ORDER[i] shows.
+var DBL={};
+function PF(i){ var n=i+1; for(var k=0;k<i;k++) if(DBL[ORDER[k]]) n++; return n; }
+function PT(i){ return PF(i)+(DBL[ORDER[i]]?1:0); }
+function dblIn(list){ var n=0; (list||[]).forEach(function(id){ if(DBL[id]) n++; }); return n; }
+function places(){ return PF(ORDER.length-1)+(ORDER.length&&DBL[ORDER[ORDER.length-1]]?1:0); }
+
 function blocks(){
   var out=[], i=0;
   while(i<ORDER.length){
@@ -3169,7 +3187,8 @@ function moreButton(){
   // The hero's copy of it, and how much of the count is ranked.
   var h=$('h_rank');
   if(h){ h.hidden=b.hidden; h.textContent='Rank '+Math.min(5,n)+' more'; }
-  var all=MINE.length, done=all-unranked().length;
+  // A two-credit Möbius coaster is two credits, ranked or not.
+  var all=MINE.length+dblIn(MINE), done=all-unranked().length-dblIn(unranked());
   if(CANEDIT && all && $('rprog')){
     $('rprog_t').innerHTML='<b>'+done.toLocaleString()+'</b> of <b>'+all.toLocaleString()+'</b> credits ranked';
     $('rprog_b').style.width=Math.round(done/all*100)+'%';
@@ -3219,7 +3238,8 @@ function finishRQ(r){
   var at={}; ORDER.forEach(function(id,i){ var k=KEY(id); if(at[k]==null) at[k]=i+1; });
   var rows=r.all.map(function(id){ return {c:BYID[id]||{}, n:at[KEY(id)]}; }).filter(function(x){ return x.n; })
     .sort(function(a,b){ return a.n-b.n; });
-  var left=unranked().length, all=MINE.length;
+  var left=unranked().length, all=MINE.length+dblIn(MINE);
+  left+=dblIn(unranked());
   $('rqd_h').textContent = rows.length===1 ? 'Ranked 1 more' : 'Ranked '+rows.length+' more';
   $('rqd_list').innerHTML=rows.map(function(x){
     return '<div class="rqrow"><b>#'+x.n+'</b><span>'+esc(x.c.name||'')+'<i>'+esc(x.c.park||'')+'</i></span></div>'; }).join('');

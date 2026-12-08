@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-08T21:42:19Z",
-   "text": "The app now opens with CH unfolding into Coaster Hub, with a normal space between the words. Also: Rank 10 saves as you go, and its buttons stay reachable on small phones."
+   "at": "2026-12-08T23:03:25Z",
+   "text": "Möbius coasters like Racer and Grand National can count as two credits on your own total and list, and still count once on global lists. Also: the app opens with CH unfolding, and Rank 10 saves as you go."
   },
   {
    "at": "2026-12-08T03:39:52Z",

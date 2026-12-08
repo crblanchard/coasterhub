@@ -3392,6 +3392,39 @@ async function main() {
     check("a record already linked to another coaster is not taken again", r.data.linked === 0, JSON.stringify(r.data));
   }
 
+  console.log("\nLog as two credits on a Möbius coaster (380-mobius-two-credits.sql)");
+  {
+    const db = freshDb();
+    let r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "carter", coaster_id: 1, on: true } });
+    check("before the migration: a 503 naming the file", r.status === 503 && /380/.test(r.data.error), JSON.stringify(r.data));
+    db.exec(`ALTER TABLE coasters ADD COLUMN mobius INTEGER;
+      CREATE TABLE IF NOT EXISTS double_credits (user_slug TEXT NOT NULL, coaster_id INTEGER NOT NULL, PRIMARY KEY (user_slug, coaster_id));
+      UPDATE coasters SET mobius = 1 WHERE id = 1;
+      INSERT INTO rankings (user_slug, coaster_id, pos) VALUES ('carter', 1, 1), ('carter', 2, 2);`);
+    r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "carter", coaster_id: 2, on: true } });
+    check("only a Möbius coaster can be ticked", r.status === 400, JSON.stringify(r.data));
+    r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "carter", coaster_id: 1, on: true } });
+    check("ticked: the rider's total goes 2 -> 3", r.status === 200 && r.data.credits === 3 && r.data.doubles.join() === "1", JSON.stringify(r.data));
+    r = await call(db, "GET", "/api/summary");
+    const sc = (r.data.users || r.data).find(u => u.slug === "carter");
+    check("...on the leaderboard too, ranked 2 -> 3", sc && sc.credits === 3 && sc.ranked === 3, JSON.stringify(sc));
+    r = await call(db, "GET", "/api/user/carter");
+    check("...and the rider's file names it", (r.data.doubles || []).join() === "1", JSON.stringify(r.data.doubles));
+    r = await call(db, "GET", "/api/coasters");
+    const c1 = r.data.coasters.find(c => c.id === 1), c2 = r.data.coasters.find(c => c.id === 2);
+    check("the coaster list flags it, and only it", c1.mobius === 1 && !("mobius" in c2), JSON.stringify(c1));
+    r = await call(db, "GET", "/api/rankings/carter");
+    check("the stored ranking is still one place per coaster", JSON.stringify(r.data.order) === "[1,2]", JSON.stringify(r.data.order));
+    r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "max", coaster_id: 2, on: true } });
+    r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "cole", coaster_id: 3, on: true } });
+    check("not for a coaster the rider has not logged", r.status === 400, JSON.stringify(r.data));
+    r = await call(db, "DELETE", "/api/credit", { token: PW, body: { user: "carter", coaster_id: 1 } });
+    r = await call(db, "GET", "/api/summary");
+    const sc2 = (r.data.users || r.data).find(u => u.slug === "carter");
+    check("removing the credit takes the extra one with it", sc2.credits === 1, JSON.stringify(sc2));
+    check("...and its tick", !db.prepare("SELECT 1 FROM double_credits").get());
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

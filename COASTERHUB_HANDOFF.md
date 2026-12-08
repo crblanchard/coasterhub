@@ -6687,3 +6687,27 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   need the iOS 27 SDK (Xcode 27). ios.yml already picks the newest Xcode on the runner, but
   runs-on is macos-15; move both jobs to a macOS 26 image that carries Xcode 27 before the
   next build after that date. A warning only; 1.0.1 went through.
+
+## Möbius coasters: "Log as two credits" (2026-12-08)
+
+Carter: a Möbius coaster (one track, two stations; each ride covers half) is
+ONE coaster and one credit by default, with a "Log as two credits" checkbox
+on its page. Ticked, it counts twice in that rider's own stats only: credit
+total (Home, profile, /count, leaderboards via /api/summary), the collection
+breakdowns in computeStats, the "N ranked" counts, and the numbering of their
+own ranked list ("#4–5 Racer ×2", every place after it one lower). Global
+rankings, a coaster's rider count and site totals stay single.
+
+- Data: `coasters.mobius` (1 on Racer 96, Grand National 997, Master Thai
+  1629, Nitro 2454) and `double_credits (user_slug, coaster_id)`. Migration
+  380 also merged Grand National (Right) 1622 into 997; its three riders got
+  the tick, so no count moved. Twisted Colossus and West Coast Racers are
+  left out on purpose (one station, both halves in one ride).
+- Carter suggested hidden "Racer (2)" rows. The tick was chosen instead
+  because hidden rows would have needed filtering out of every park page,
+  search, map and global list.
+- Stored rankings stay one row per coaster. Only the displayed numbers shift:
+  `CoasterHub.rankPlaces`, rankings.html PF/PT, profile renderTop.
+- Worker: doublesOf/doubleCounts count a tick only while the rider still has
+  a ride on the coaster. PUT /api/double {user, coaster_id, on}. Adding
+  another Möbius coaster is `UPDATE coasters SET mobius = 1 WHERE id = ...`.

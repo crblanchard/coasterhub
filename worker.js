@@ -112,6 +112,7 @@ const KEYED_BY_COASTER = [
   // Its `ride` column holds coaster ids too; tidySameRide() below repairs a
   // set whose home was the one merged or deleted.
   ["same_ride", "coaster"],
+  ["double_credits", "coaster_id"],
 ];
 
 // Relocated-ride sets (023-same-ride.sql) after a merge or delete: a set whose
@@ -625,7 +626,38 @@ function coasterRow(r) {
   // counts as. Present on every member, the home included, and absent on the
   // other 99% — so `c.same || c.id` is a coaster's credit key everywhere.
   if (r.same != null) o.same = r.same;
+  // A Möbius coaster (380-mobius-two-credits.sql): one track ridden from two
+  // stations, so a rider may count it as two credits. Absent on the rest.
+  if (r.mobius) o.mobius = 1;
   return o;
+}
+
+// ---- "Log as two credits" (380-mobius-two-credits.sql) --------------------
+// A Möbius coaster (Racer, Grand National...) is one row and one credit on
+// every shared surface: Global rankings, a coaster's rider count, site totals.
+// A rider who rode both halves may tick it, and then THEIR stats count it
+// twice: credit totals (profile, Home, /count, leaderboards) and the numbering
+// of their own ranked list (Carter, 2026-12-08). Only rows the rider has a
+// ride on count, so removing the credit drops the extra one with it.
+// Silent (empty) before the migration.
+const DOUBLE_SQL =
+  "SELECT d.user_slug AS s, d.coaster_id AS c FROM double_credits d JOIN coasters k ON k.id = d.coaster_id AND k.mobius = 1 " +
+  "WHERE EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = d.user_slug AND r.coaster_id = d.coaster_id)";
+async function doublesOf(env, slug) {
+  try {
+    const { results } = await env.DB.prepare(DOUBLE_SQL + " AND d.user_slug = ? ORDER BY d.coaster_id").bind(slug).all();
+    return results.map(r => r.c);
+  } catch (e) { return []; }
+}
+async function doubleCounts(env) {
+  try {
+    // n: extra credits; k: how many of them are on the rider's ranked list,
+    // where a ticked coaster takes two places.
+    const { results } = await env.DB.prepare("SELECT x.s, COUNT(*) AS n, " +
+      "SUM(EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = x.s AND g.coaster_id = x.c)) AS k " +
+      "FROM (" + DOUBLE_SQL + ") x GROUP BY x.s").all();
+    return Object.fromEntries(results.map(r => [r.s, { n: r.n, k: r.k || 0 }]));
+  } catch (e) { return {}; }
 }
 
 async function getCoasters(env) {
@@ -752,9 +784,13 @@ async function getUser(env, slug) {
   // run and are simply undefined before that. Null rather than undefined in the
   // response, so the pages have one thing to test for.
   const claimed = await claimedSlugs(env);
-  return { user: u.name, slug: slug, bio: u.bio || null, avatar: u.avatar || null,
+  const out = { user: u.name, slug: slug, bio: u.bio || null, avatar: u.avatar || null,
            claimed: !!(claimed && claimed.has(slug)),
            rides: results.map(x => ({ c: x.coaster_id, d: x.d })) };
+  // Möbius coasters counted as two credits (see doublesOf); left out when none.
+  const dbl = await doublesOf(env, slug);
+  if (dbl.length) out.doubles = dbl;
+  return out;
 }
 
 // ---- Riders ---------------------------------------------------------------
@@ -781,12 +817,15 @@ async function getSummary(env) {
   try {
     rk = (await env.DB.prepare("SELECT user_slug AS s, COUNT(*) AS n FROM rankings GROUP BY user_slug").all()).results;
   } catch (e) { /* no rankings table: nobody has ranked anything */ }
-  const R = {}, K = {};
+  const R = {}, K = {}, D = await doubleCounts(env);
   rc.forEach((r) => { R[r.s] = r; });
   rk.forEach((r) => { K[r.s] = r.n; });
   return users.map((u) => {
     const r = R[u.slug] || { credits: 0, n: 0 };
-    return { ...u, credits: r.credits, rides: r.n > r.credits ? r.n : null, ranked: K[u.slug] || 0 };
+    // A ticked Möbius coaster is a second credit in the rider's own total.
+    const d = D[u.slug] || { n: 0, k: 0 };
+    const credits = r.credits + d.n;
+    return { ...u, credits, rides: r.n > credits ? r.n : null, ranked: (K[u.slug] || 0) + d.k };
   });
 }
 async function getAllRides(env) {
@@ -2692,7 +2731,11 @@ async function getRides(env, slug) {
   const { results } = await env.DB.prepare(
     "SELECT id, coaster_id, d FROM rides WHERE user_slug = ? ORDER BY d IS NULL, d, id"
   ).bind(slug).all();
-  return { user: u.name, rides: results.map(x => ({ i: x.id, c: x.coaster_id, d: x.d })) };
+  const out = { user: u.name, rides: results.map(x => ({ i: x.id, c: x.coaster_id, d: x.d })) };
+  // Möbius coasters this rider counts as two credits; left out when none.
+  const dbl = await doublesOf(env, slug);
+  if (dbl.length) out.doubles = dbl;
+  return out;
 }
 
 // D1 caps bound parameters per statement (SQLITE_MAX_VARIABLE_NUMBER, ~100), so
@@ -2727,7 +2770,8 @@ async function userTotal(env, slug) {
       "SELECT COUNT(DISTINCT coaster_id) AS credits, COUNT(*) AS rides FROM rides WHERE user_slug = ?"
     ).bind(slug).first();
   }
-  return t ? { credits: t.credits, rides: t.rides } : { credits: 0, rides: 0 };
+  if (!t) return { credits: 0, rides: 0 };
+  return { credits: t.credits + (await doublesOf(env, slug)).length, rides: t.rides };
 }
 
 // Add rides in one batch: { user, d:"YYYY-MM-DD"|null, entries:[{c,n}] }.
@@ -4875,7 +4919,32 @@ export default {
         const b = await request.json();
         if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
         await env.DB.prepare("DELETE FROM rides WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run();
+        try { await env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run(); } catch (e) {}
         return afterWrite(ctx, env, request, json({ ok: true }));
+      }
+      // "Log as two credits" on a Möbius coaster (see doublesOf): { user,
+      // coaster_id, on }. Only for a coaster flagged mobius that the rider has
+      // logged. No activity row: it is a way of counting, not a new ride.
+      if (request.method === "PUT" && path === "/api/double") {
+        const b = await request.json();
+        const cid = Number(b && b.coaster_id);
+        if (!b || !b.user || !Number.isInteger(cid)) return err(400, "need user + coaster_id");
+        if (!mayWriteRider(request, env, b.user, acct)) return err(401, "unauthorized");
+        let c;
+        try { c = await env.DB.prepare("SELECT mobius FROM coasters WHERE id = ?").bind(cid).first(); }
+        catch (e) { return err(503, "run migrations/380-mobius-two-credits.sql first"); }
+        if (!c) return err(404, "no such coaster");
+        if (!c.mobius) return err(400, "only a Möbius coaster can count as two credits");
+        try {
+          if (b.on) {
+            const has = await env.DB.prepare("SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ? LIMIT 1").bind(b.user, cid).first();
+            if (!has) return err(400, "log the coaster first");
+            await env.DB.prepare("INSERT OR IGNORE INTO double_credits (user_slug, coaster_id) VALUES (?, ?)").bind(b.user, cid).run();
+          } else {
+            await env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id = ?").bind(b.user, cid).run();
+          }
+        } catch (e) { return err(503, "run migrations/380-mobius-two-credits.sql first"); }
+        return afterWrite(ctx, env, request, json({ ok: true, doubles: await doublesOf(env, b.user), ...(await userTotal(env, b.user)) }));
       }
       // Undo a single mis-tapped ride (dated ride log only). The owner is on the
       // row, not in the body, so this reads first and authorizes second.

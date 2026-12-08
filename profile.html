@@ -646,7 +646,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261208c"></script>
+<script src="/app.js?v=20261208d"></script>
 <script src="/profile-edit.js?v=20261206a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1189,7 +1189,9 @@ function render(s){
     .then(function(r){ return r.ok ? r.json() : {order:[]}; })
     .then(function(d){
       // Nobody with an empty list gets a "0 ranked." headline (critique, 2026-11-21).
-      if((d.order||[]).length) line(nf((d.order||[]).length)+' ranked.','rankings');
+      // A Möbius coaster counted as two credits is two places (s.doubles).
+      var dbl=(s.doubles||[]).filter(function(id){ return (d.order||[]).indexOf(id)>=0; }).length;
+      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked.','rankings');
       renderTop(d.order||[]);
     })
     .catch(function(){ /* no ranking to report is better than a wrong one */ });
@@ -1205,11 +1207,15 @@ function render(s){
     if(!known.length) return;                  // stays display:none
     // A racing pair ranked together is one row, at the better side's place,
     // as on the rankings page (Carter, 2026-11-02).
-    var fam=CoasterHub.racingFamilies(s.coasters||[]), rows=[], at={};
+    // A Möbius coaster this rider counts as two credits takes two places,
+    // "11–12", and every place after it moves down one (CoasterHub.rankPlaces).
+    var fam=CoasterHub.racingFamilies(s.coasters||[]), rows=[], at={}, two={}, x=0;
+    (s.doubles||[]).forEach(function(id){ two[id]=1; });
     known.forEach(function(c,i){
+      var p=i+1+x; if(two[c.id]) x++;
       var f=fam[c.id], r=f && at[f.key];
-      if(r){ if(r.to===i) r.to=i+1; r.label=f.name; r.sides.push([f.side,i+1]); return; }
-      r={c:c, from:i+1, to:i+1, label:null, sides:f?[[f.side,i+1]]:[]}; rows.push(r); if(f) at[f.key]=r;
+      if(r){ if(r.to===p-1) r.to=p; r.label=f.name; r.sides.push([f.side,p]); return; }
+      r={c:c, from:p, to:p+(two[c.id]?1:0), label:null, sides:f?[[f.side,p]]:[]}; rows.push(r); if(f) at[f.key]=r;
     });
     // Ten PLACES, not ten rows: a racing pair takes two (Carter, 2026-12-03:
     // "only go to 10"), so a pair at 7-8 leaves room for 9 and 10 only.

@@ -239,11 +239,16 @@
   .youcard .ylab{font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1rem;margin-right:auto}
   .youcard .yacts{display:flex;gap:8px;flex-wrap:wrap}
   .youcard .btn{padding:9px 16px;font-size:.92rem;white-space:nowrap}
+  .youcard .ydbl{flex-basis:100%;display:flex;align-items:flex-start;gap:10px;padding-top:12px;border-top:1px solid var(--line);cursor:pointer}
+  .youcard .ydbl input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent2);flex:none;cursor:pointer}
+  .youcard .ydbl span{display:flex;flex-direction:column;gap:2px}
+  .youcard .ydbl b{font-size:.95rem}
+  .youcard .ydbl i{font-style:normal;font-size:.82rem;color:var(--muted)}
   /* A phone: "You" on top, the numbers in one row, Log across the bottom
      (Carter, 2026-11-21: "Formatting is weird on mobile coaster page"). */
   @media (max-width:560px){
     .youcard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:14px 16px}
-    .youcard .ylab,.youcard .yacts{grid-column:1 / -1}
+    .youcard .ylab,.youcard .yacts,.youcard .ydbl{grid-column:1 / -1}
     .youcard .yk{min-width:0}
     .youcard .yk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .youcard .yacts .btn{flex:1;text-align:center}
@@ -320,7 +325,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261208c"></script>
+<script src="/app.js?v=20261208d"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -612,18 +617,34 @@ function youLine(me, mine){
   // a Log button that opens Log on this coaster.
   var yc=$('youcard'); if(yc) yc.classList.remove('ycwait');
   var logBtn='<a class="btn" href="/log?c='+encodeURIComponent(C.id)+'">Log a ride</a>';
+  // Your place as your own list numbers it: a coaster you count twice is
+  // "#11–12", and one after it moves down a place (CoasterHub.rankPlaces).
+  var dbl=(me.doubles||[]).indexOf(C.id)>=0, pl=me.places&&me.places[C.id];
+  var myPlace=pl?CoasterHub.placeText(pl):(mine&&mine.pos?String(mine.pos):'');
+  var myOf=(mine&&mine.of?mine.of:(me.ranked||0))+(me.doubles||[]).filter(function(id){ return me.rank&&me.rank[id]; }).length;
   if(yc){
     if(r){
       yc.innerHTML='<span class="ylab">You</span>'
         // Your rank first, then rides, then first ride (Carter, 2026-11-21).
-        +(mine&&mine.pos?'<span class="yk" title="of '+mine.of+' you have ranked"><b>#'+mine.pos+'</b><span>of '+mine.of+'</span></span>':'')
+        +(myPlace?'<span class="yk" title="of '+myOf+' places on your list"><b>#'+myPlace+'</b><span>of '+myOf+'</span></span>':'')
         +'<span class="yk"><b>'+r+'</b><span>'+(r===1?'ride':'rides')+'</span></span>'
         +(first?'<span class="yk"><b>'+esc(String(first).slice(0,4))+'</b><span>first ride</span></span>':'')
-        +'<span class="yacts">'+logBtn+'</span>';
+        +'<span class="yacts">'+logBtn+'</span>'
+        // A Möbius coaster: one track, two stations (Carter, 2026-12-08). Off
+        // by default; ticked, it is two credits in YOUR count and two places
+        // on your own list, and still one everywhere global.
+        +(C.mobius?'<label class="ydbl"><input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
+          +'<span><b>Log as two credits</b><i>You rode both sides. Counts twice in your total and takes two places on your list.</i></span></label>':'');
     } else {
       yc.innerHTML='<span class="ylab">Not ridden yet</span><span class="yacts"><button type="button" class="btn alt" id="addme2">+ Add to credits</button>'+logBtn+'</span>';
     }
     yc.hidden=false;
+    if($('dblbox')) $('dblbox').onchange=function(){
+      var box=this; box.disabled=true;
+      CoasterHub.setDouble(me.slug, C.id, box.checked).then(function(){
+        location.reload();
+      }).catch(function(e){ box.checked=!box.checked; box.disabled=false; CoasterHub.toast ? CoasterHub.toast(String(e.message||'Could not save')) : alert(e.message); });
+    };
     if($('addme2')) $('addme2').onclick=function(){ CoasterHub.confirmAdd(C, me.slug).then(function(ok){ if(ok) location.reload(); }); };
     return;
   }

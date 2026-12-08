@@ -215,6 +215,13 @@
     var hasFirstDates = Object.keys(firstRidden).length > 0;
 
     var creditList = creditIds.map(function (k) { return byId[rep[k]]; });
+    // Möbius coasters this rider counts as two credits ("Log as two credits",
+    // 380-mobius-two-credits.sql): each adds one to their credit total and to
+    // the collection breakdowns below. Only for a credit they actually have.
+    var doubles = ((userInput && userInput.doubles) || []).filter(function (id) {
+      return byId[id] && byId[id].mobius && creditSet[keyOf(id)];
+    });
+    var countList = creditList.concat(doubles.map(function (id) { return byId[id]; }));
     // Every row ridden, a relocated ride's two included: what the park and
     // region counts read, because riding it in Ohio and then in Texas is two
     // places visited even though it is one credit.
@@ -225,6 +232,10 @@
     Object.keys(firstRidden).forEach(function (id) {
       var y = yearOf(firstRidden[id]);
       if (!isNaN(y)) { newByYear[y] = (newByYear[y] || 0) + 1; years.add(y); }
+    });
+    doubles.forEach(function (id) {
+      var y = firstRidden[keyOf(id)] ? yearOf(firstRidden[keyOf(id)]) : NaN;
+      if (!isNaN(y)) newByYear[y] = (newByYear[y] || 0) + 1;
     });
 
     // ---- Full-activity aggregates (need every dated ride) --------------------
@@ -250,11 +261,12 @@
 
     // ---- Collection aggregates (available to everyone) ----------------------
     var steel = 0, wood = 0, manu = {}, loc = {}, uniqueFt = 0, invUnique = 0, parkCredits = {};
-    creditList.forEach(function (c) {
+    countList.forEach(function (c) {
       if (c.type === "Wood") wood++; else steel++;
       if (c.manu) manu[c.manu] = (manu[c.manu] || 0) + 1;
-      uniqueFt += (c.l || 0); invUnique += (c.inv || 0);
     });
+    // Unique track is the same track however it is counted: no doubles here.
+    creditList.forEach(function (c) { uniqueFt += (c.l || 0); invUnique += (c.inv || 0); });
     placeList.forEach(function (c) {
       var lreg = parks[c.park] && parks[c.park].region; if (lreg) loc[lreg] = (loc[lreg] || 0) + 1;
       parkCredits[c.park] = (parkCredits[c.park] || 0) + 1;
@@ -345,7 +357,7 @@
         rideCounts: hasCounts
       },
       kpi: {
-        credits: creditList.length,
+        credits: countList.length,
         rides: hasCounts ? totalRides : null,
         visits: hasFullLog ? Object.keys(visitSet).length : null,
         steel: steel, wood: wood,
@@ -398,7 +410,9 @@
         });
         return m;
       })(),
-      coastersById: byId
+      coastersById: byId,
+      // Coaster ids counted twice (see `doubles` above).
+      doubles: doubles
     };
   }
 
@@ -651,10 +665,10 @@
       .catch(function () {
         return fetch("/" + slug + ".json").then(function (r) { return r.json(); }).then(function (u) {
           if (u.rides) {
-            return { user: u.user, mode: "rides",
+            return { user: u.user, mode: "rides", doubles: u.doubles,
                      rides: u.rides.map(function (r) { return { c: r.c, d: r.d == null ? null : r.d }; }) };
           }
-          return { user: u.user, mode: "credits", rides: (u.credits || []).map(function (c) {
+          return { user: u.user, mode: "credits", doubles: u.doubles, rides: (u.credits || []).map(function (c) {
             var o = { c: (typeof c === "object") ? c.c : c, d: null };
             if (typeof c === "object") {
               if (c.first != null) o.d = c.first;
@@ -3092,6 +3106,32 @@
   // Who you are, what you have ridden (id -> {n, first}) and where you rank
   // each coaster (id -> position), fetched once per page. null signed out.
   var youP = null;
+  // The places a rider's own list shows (Carter, 2026-12-08): a Möbius coaster
+  // they count as two credits takes two places, "#11–12", and everything after
+  // it moves down one. Stored rankings stay one row per coaster, which is what
+  // Global reads; only the numbers a rider sees on their own list change.
+  // Returns id -> [from, to] (to === from for a single place).
+  function rankPlaces(order, doubles) {
+    var d = {}, out = {}, p = 0;
+    (doubles || []).forEach(function (id) { d[id] = 1; });
+    (order || []).forEach(function (id) {
+      var from = p + 1; p += d[id] ? 2 : 1;
+      out[id] = [from, p];
+    });
+    return out;
+  }
+  function placeText(pl) { return pl ? (pl[1] > pl[0] ? pl[0] + "\u2013" + pl[1] : String(pl[0])) : ""; }
+
+  // Save or clear the "Log as two credits" tick (worker PUT /api/double).
+  // Resolves to the server's answer: {doubles, credits, rides}.
+  function setDouble(slug, id, on) {
+    return fetch("/api/double", { method: "PUT", credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ user: slug, coaster_id: id, on: !!on }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("api " + r.status)); return j; }); })
+      .then(function (j) { delete ridesMemo[slug]; youP = null; noteWrite(); return j; });
+  }
+
   function you() {
     if (!youP) youP = me().then(function (a) {
       if (!a || !a.slug) return null;
@@ -3105,7 +3145,9 @@
           m.n++; if (x.d && (!m.first || x.d < m.first)) m.first = x.d;
         });
         order.forEach(function (id, i) { rank[id] = i + 1; });
-        return { slug: a.slug, rides: rides, rank: rank, ranked: order.length };
+        var doubles = (r[0].doubles || []).slice();
+        return { slug: a.slug, rides: rides, rank: rank, ranked: order.length,
+                 doubles: doubles, places: rankPlaces(order, doubles) };
       });
     }).catch(function () { return null; });
     return youP;
@@ -4869,7 +4911,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
