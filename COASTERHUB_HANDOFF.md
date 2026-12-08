@@ -6711,3 +6711,10 @@ rankings, a coaster's rider count and site totals stay single.
 - Worker: doublesOf/doubleCounts count a tick only while the rider still has
   a ride on the coaster. PUT /api/double {user, coaster_id, on}. Adding
   another Möbius coaster is `UPDATE coasters SET mobius = 1 WHERE id = ...`.
+- 2026-12-08, later: ticking one is now the rider's default for every
+  Möbius coaster they have, now or later (users.mobius2). Unticking one after
+  that is a per-coaster no (double_credits.two = 0), and unticking the last
+  one clears the default (migration 381). The page copy is one quiet line:
+  "This is a Möbius coaster. Count it as two credits?", with the full
+  explanation in its tooltip. The three riders ticked automatically by 380
+  have no default set.

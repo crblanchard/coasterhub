@@ -239,11 +239,8 @@
   .youcard .ylab{font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1rem;margin-right:auto}
   .youcard .yacts{display:flex;gap:8px;flex-wrap:wrap}
   .youcard .btn{padding:9px 16px;font-size:.92rem;white-space:nowrap}
-  .youcard .ydbl{flex-basis:100%;display:flex;align-items:flex-start;gap:10px;padding-top:12px;border-top:1px solid var(--line);cursor:pointer}
-  .youcard .ydbl input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent2);flex:none;cursor:pointer}
-  .youcard .ydbl span{display:flex;flex-direction:column;gap:2px}
-  .youcard .ydbl b{font-size:.95rem}
-  .youcard .ydbl i{font-style:normal;font-size:.82rem;color:var(--muted)}
+  .youcard .ydbl{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:-4px;font-size:.84rem;color:var(--muted);cursor:pointer}
+  .youcard .ydbl input{width:16px;height:16px;margin:0;accent-color:var(--accent2);flex:none;cursor:pointer}
   /* A phone: "You" on top, the numbers in one row, Log across the bottom
      (Carter, 2026-11-21: "Formatting is weird on mobile coaster page"). */
   @media (max-width:560px){
@@ -633,8 +630,10 @@ function youLine(me, mine){
         // A Möbius coaster: one track, two stations (Carter, 2026-12-08). Off
         // by default; ticked, it is two credits in YOUR count and two places
         // on your own list, and still one everywhere global.
-        +(C.mobius?'<label class="ydbl"><input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
-          +'<span><b>Log as two credits</b><i>You rode both sides. Counts twice in your total and takes two places on your list.</i></span></label>':'');
+        // Ticking one ticks every Möbius coaster you have (worker DOUBLE_SQL).
+        +(C.mobius?'<label class="ydbl" title="One track, two stations: each ride covers half. Counted as two, it adds one to your count and takes two places on your list, for every Möbius coaster you have. Global lists still count it once.">'
+          +'<input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
+          +'<span>This is a Möbius coaster. Count it as two credits?</span></label>':'');
     } else {
       yc.innerHTML='<span class="ylab">Not ridden yet</span><span class="yacts"><button type="button" class="btn alt" id="addme2">+ Add to credits</button>'+logBtn+'</span>';
     }

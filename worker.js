@@ -639,25 +639,41 @@ function coasterRow(r) {
 // twice: credit totals (profile, Home, /count, leaderboards) and the numbering
 // of their own ranked list (Carter, 2026-12-08). Only rows the rider has a
 // ride on count, so removing the credit drops the extra one with it.
-// Silent (empty) before the migration.
+//
+// Ticking one turns it on for ALL your Möbius coasters (users.mobius2 = 1,
+// Carter 2026-12-08: "when you check one it defaults as on for all"); a box
+// unticked after that is a per-coaster no (double_credits.two = 0), and
+// unticking the last one turns the default back off (381-mobius-default.sql).
+// Silent (empty) before 380; before 381, explicit ticks only.
 const DOUBLE_SQL =
+  "SELECT u.slug AS s, k.id AS c FROM users u JOIN coasters k ON k.mobius = 1 " +
+  "LEFT JOIN double_credits d ON d.user_slug = u.slug AND d.coaster_id = k.id " +
+  "WHERE (d.two = 1 OR (d.two IS NULL AND u.mobius2 = 1)) " +
+  "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = k.id)";
+const DOUBLE_SQL_380 =
   "SELECT d.user_slug AS s, d.coaster_id AS c FROM double_credits d JOIN coasters k ON k.id = d.coaster_id AND k.mobius = 1 " +
+  "JOIN users u ON u.slug = d.user_slug " +
   "WHERE EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = d.user_slug AND r.coaster_id = d.coaster_id)";
+async function doubleRows(env, tail, bind) {
+  for (const q of [DOUBLE_SQL, DOUBLE_SQL_380]) {
+    try {
+      const st = env.DB.prepare(tail(q));
+      return (await (bind.length ? st.bind(...bind) : st).all()).results;
+    } catch (e) { /* the older shape, or nothing at all */ }
+  }
+  return null;
+}
 async function doublesOf(env, slug) {
-  try {
-    const { results } = await env.DB.prepare(DOUBLE_SQL + " AND d.user_slug = ? ORDER BY d.coaster_id").bind(slug).all();
-    return results.map(r => r.c);
-  } catch (e) { return []; }
+  const rows = await doubleRows(env, q => q + " AND u.slug = ? ORDER BY k.id", [slug]);
+  return (rows || []).map(r => r.c);
 }
 async function doubleCounts(env) {
-  try {
-    // n: extra credits; k: how many of them are on the rider's ranked list,
-    // where a ticked coaster takes two places.
-    const { results } = await env.DB.prepare("SELECT x.s, COUNT(*) AS n, " +
-      "SUM(EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = x.s AND g.coaster_id = x.c)) AS k " +
-      "FROM (" + DOUBLE_SQL + ") x GROUP BY x.s").all();
-    return Object.fromEntries(results.map(r => [r.s, { n: r.n, k: r.k || 0 }]));
-  } catch (e) { return {}; }
+  // n: extra credits; k: how many of them are on the rider's ranked list,
+  // where a ticked coaster takes two places.
+  const rows = await doubleRows(env, q => "SELECT x.s, COUNT(*) AS n, " +
+    "SUM(EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = x.s AND g.coaster_id = x.c)) AS k " +
+    "FROM (" + q + ") x GROUP BY x.s", []);
+  return Object.fromEntries((rows || []).map(r => [r.s, { n: r.n, k: r.k || 0 }]));
 }
 
 async function getCoasters(env) {
@@ -4932,18 +4948,30 @@ export default {
         if (!mayWriteRider(request, env, b.user, acct)) return err(401, "unauthorized");
         let c;
         try { c = await env.DB.prepare("SELECT mobius FROM coasters WHERE id = ?").bind(cid).first(); }
-        catch (e) { return err(503, "run migrations/380-mobius-two-credits.sql first"); }
+        catch (e) { return err(503, "run migrations/381-mobius-default.sql first"); }
         if (!c) return err(404, "no such coaster");
         if (!c.mobius) return err(400, "only a Möbius coaster can count as two credits");
+        // Ticking one is the rider's default for every Möbius coaster; a no
+        // after that is remembered per coaster, and no ticks left at all
+        // clears the default (see DOUBLE_SQL).
         try {
           if (b.on) {
             const has = await env.DB.prepare("SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ? LIMIT 1").bind(b.user, cid).first();
             if (!has) return err(400, "log the coaster first");
-            await env.DB.prepare("INSERT OR IGNORE INTO double_credits (user_slug, coaster_id) VALUES (?, ?)").bind(b.user, cid).run();
+            await env.DB.batch([
+              env.DB.prepare("UPDATE users SET mobius2 = 1 WHERE slug = ?").bind(b.user),
+              env.DB.prepare("INSERT OR REPLACE INTO double_credits (user_slug, coaster_id, two) VALUES (?, ?, 1)").bind(b.user, cid),
+            ]);
           } else {
-            await env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id = ?").bind(b.user, cid).run();
+            await env.DB.prepare("INSERT OR REPLACE INTO double_credits (user_slug, coaster_id, two) VALUES (?, ?, 0)").bind(b.user, cid).run();
+            if (!(await doublesOf(env, b.user)).length) {
+              await env.DB.batch([
+                env.DB.prepare("UPDATE users SET mobius2 = NULL WHERE slug = ?").bind(b.user),
+                env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ?").bind(b.user),
+              ]);
+            }
           }
-        } catch (e) { return err(503, "run migrations/380-mobius-two-credits.sql first"); }
+        } catch (e) { return err(503, "run migrations/381-mobius-default.sql first"); }
         return afterWrite(ctx, env, request, json({ ok: true, doubles: await doublesOf(env, b.user), ...(await userTotal(env, b.user)) }));
       }
       // Undo a single mis-tapped ride (dated ride log only). The owner is on the
