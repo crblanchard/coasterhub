@@ -3129,12 +3129,13 @@ async function main() {
     r = await pushCall("POST", "/api/auth/login", { body: { login: a, password: "riding-things" } });
     check("...but never the admin's own", !r.sent.some(m => m.token === "t-ann"), JSON.stringify(r.sent));
 
-    // Milestones: Bob at 99 credits logs one more.
+    // Milestones: Bob at 99 credits logs one more. Followers are NOT told any
+    // more (Carter, 2026-12-08: "Remove these notifs").
     const ins = db.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,NULL)");
     for (let k = 0; k < 98; k++) { db.prepare("INSERT INTO coasters (id,name,park,type) VALUES (?,?,'Mile Park','Steel')").run(5000 + k, 'M' + k); ins.run(b, 5000 + k); }
     db.exec("UPDATE accounts SET is_admin = 0");
     r = await pushCall("POST", "/api/rides", { cookie: bob, body: { user: b, d: today, entries: [{ c: 996, n: 1 }] } });
-    check("milestone: reaching 100 credits tells their followers", r.sent.some(m => m.token === "t-ann" && /Push Bob hit 100 credits/.test(m.notification.title)), JSON.stringify(r.sent));
+    check("milestone: reaching 100 credits sends followers nothing", r.status === 200 && !r.sent.some(m => /hit \d+ credits/.test(m.notification.title)), JSON.stringify(r.sent));
     r = await call(db, "DELETE", "/api/push/token", { body: { token: "t-ann" } });
     check("push: signing out removes the phone", r.status === 200 && rows(db, "SELECT 1 FROM push_tokens WHERE token='t-ann'").length === 0);
   }

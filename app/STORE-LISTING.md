@@ -41,7 +41,7 @@ SEE WHAT EVERYONE THINKS
 Every rider's list combines into the Global rankings, weighted to reflect the world's top coasters.
 
 FOLLOW YOUR FRIENDS
-See who rode what, where you agree, and where your lists split. Compare counts side by side. Notifications tell you when someone follows you and when a friend hits a milestone.
+See who rode what, where you agree, and where your lists split. Compare counts side by side. Notifications tell you when someone follows you.
 
 EVERY COASTER, EVERY PARK
 Height, speed, length, inversions, opening dates, manufacturer and model for each ride, with photos, maps of where you've been and which coasters are nearest. Every model has its own page, so you can see every B&M Hyper or Vekoma Boomerang in the world and which ones you've done.

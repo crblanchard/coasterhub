@@ -1047,26 +1047,6 @@ async function dailyRecap(env, now = Date.now()) {
   return { sent };
 }
 
-// A milestone of a friend's (Carter, 2026-10-31: "3 is good too"): crossing
-// every 100 credits (Carter, 2026-12-05: "For milestones do every 100"; it was
-// 100, 250, 500, 750, then every 250), to their followers. A big import that
-// crosses several says the highest.
-function milestoneCrossed(was, now) {
-  const hit = Math.floor(now / 100) * 100;
-  return hit >= 100 && was < hit ? hit : null;
-}
-async function pushMilestone(env, slug, was, now) {
-  const m = milestoneCrossed(was, now);
-  if (!m) return;
-  let fans = [];
-  try { fans = (await env.DB.prepare("SELECT follower FROM follows WHERE followee = ?").bind(slug).all()).results.map(r => r.follower); }
-  catch (e) { return; }
-  if (!fans.length) return;
-  const u = await env.DB.prepare("SELECT name FROM users WHERE slug = ?").bind(slug).first();
-  await sendPush(env, fans, { title: ((u && u.name) || slug) + " hit " + m.toLocaleString("en-US") + " credits",
-    body: "See their count.", url: "/user/" + slug });
-}
-
 // Everything anyone does, to the admins only (Carter, 2026-10-31: "every time
 // anyone does anything please notify me only"). Hooked into recordActivity,
 // so every new row of /changes is a notification; a ranking burst merges into
@@ -4865,9 +4845,8 @@ export default {
         if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
         const out = await addRides(env, b);
         if (out.bad) return err(out.bad[0], out.bad[1]);
-        if (out.added && out.credits != null && out.newCredits) {
-          ctx.waitUntil(pushMilestone(env, String(b.user).toLowerCase(), out.credits - out.newCredits, out.credits).catch(() => {}));
-        }
+        // No "X hit N credits" push to followers any more (Carter, 2026-12-08:
+        // "Remove these notifs"); one logged day could send three at once.
         return afterWrite(ctx, env, request, json({ ok: true, ...out }));
       }
       // Change a day that is already logged — see editDay. The body names the
