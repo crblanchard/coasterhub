@@ -399,3 +399,5 @@ Page 4: done.
 - Russia: Dream Island (Moscow), Divo Ostrov (St Petersburg)
 
 ## US / Canada (mostly covered)
+
+- The Funplex Myrtle Beach (SC): pin estimated from the street address, 1405 N Ocean Blvd (2026-12-08).
