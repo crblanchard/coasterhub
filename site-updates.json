@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-08T20:25:45Z",
+   "text": "The app now opens with CH unfolding into Coaster Hub, and the gap between the two words is back to a normal space. Also: every model category shows its model name under it."
+  },
+  {
    "at": "2026-12-08T03:39:52Z",
    "text": "The app opens with Coaster Hub folding into CH, in light or dark, and the wordmark now reads clearly as two words. Also: Log's past-rides buttons stay inside the card with large text."
   },
