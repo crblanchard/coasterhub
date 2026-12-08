@@ -6679,3 +6679,7 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
 - **1.0.1 sent to TestFlight 2026-12-08** (ios.yml run 47994705847): CH icon, launch
   screen, swipe-back colour, errorPath. MARKETING_VERSION bumped to 1.0.1 because 1.0
   is live on the App Store. Carter wants no fanfare: "What's New" one line only.
+- **Apple ITMS-90725 on build 50 (1.0.1):** built with the iOS 26.2 SDK; from April 2027 uploads
+  need the iOS 27 SDK (Xcode 27). ios.yml already picks the newest Xcode on the runner, but
+  runs-on is macos-15; move both jobs to a macOS 26 image that carries Xcode 27 before the
+  next build after that date. A warning only; 1.0.1 went through.
