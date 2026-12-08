@@ -2193,7 +2193,7 @@ async function matchNewCoaster(env, id) {
       if (f === "opened" || f === "closed") {
         sets.push(f + "Prec = ?");
         vals.push(x.prec || (String(x.value).length === 4 ? "year" : String(x.value).length === 7 ? "month" : "day"));
-        if (f === "opened" && c.yr == null && /^\d{4}/.test(x.value)) { sets.push("yr = ?"); vals.push(Number(String(x.value).slice(0, 4))); }
+        if (f === "opened" && /^\d{4}/.test(x.value)) { sets.push("yr = ?"); vals.push(Number(String(x.value).slice(0, 4))); }
       }
     }
     if (sets.length) {
@@ -5245,6 +5245,7 @@ export default {
       // create coaster (id = max+1)
       if (request.method === "POST" && path === "/api/coaster") {
         const b = await request.json();
+        if (typeof b.opened === "string" && /^\d{4}/.test(b.opened)) b.yr = Number(b.opened.slice(0, 4));
         const row = await env.DB.prepare("SELECT COALESCE(MAX(id),0)+1 AS nid FROM coasters").first();
         const id = row.nid;
         await env.DB.prepare(
@@ -5268,6 +5269,9 @@ export default {
         const id = Number(cm[1]);
         const b = await request.json();
         const sets = [], vals = [];
+        // yr follows the opening date's year whenever an opening date is sent
+        // (migration 347: the two had drifted apart on 403 rows).
+        if (typeof b.opened === "string" && /^\d{4}/.test(b.opened)) b.yr = Number(b.opened.slice(0, 4));
         for (const f of COASTER_FIELDS) if (f in b) { sets.push(f + " = ?"); vals.push(b[f]); }
         if (!sets.length) return err(400, "no fields");
         // Read the old name BEFORE the update — a rename is the moment a former
