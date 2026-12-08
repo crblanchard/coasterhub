@@ -1,18 +1,18 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Archivo;src:url(archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(../../fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
 html,body{margin:0}
 .b{position:relative;width:100vw;height:100vh;overflow:hidden;background:linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%)}
 .t{position:absolute;top:6vh;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:3vh}
-.t img{height:11vh;border-radius:22%;box-shadow:0 1vh 3vh -1vh rgba(10,40,80,.45)}
+.t img{height:13vh;width:auto}
 h1{margin:0;white-space:nowrap;font-family:Archivo;font-weight:850;font-stretch:115%;letter-spacing:-.035em;font-size:10vh;color:#16181b}
 h1 b{color:#0a6aa0}
 .p{position:absolute;top:24vh;left:50%;display:flex;gap:3.5vw;transform:translateX(-50%);align-items:flex-start}
 .p div{width:25vw;border-radius:3vw;overflow:hidden;box-shadow:0 3vh 7vh -2vh rgba(20,40,70,.45);background:#f5f5f3}
-.p div img{display:block;width:100%}
+.p div img{display:block;width:100%;margin-top:-15.42%} /* patched/ shots: skip the 186px status bar */
 .p div:nth-child(2){margin-top:4vh}
 .sky{position:absolute;bottom:0;right:-4%;height:22%;aspect-ratio:662/200;opacity:.6}
 </style></head><body><div class="b">
 <img class="sky" src="skyline-paint-day.svg">
-<div class="t"><img src="icon.png"><h1>Coaster <b>Hub</b></h1></div>
-<div class="p"><div><img src="s1.png"></div><div><img src="s2.png"></div><div><img src="s3.png"></div></div>
+<div class="t"><img src="wordmark.png" alt="Coaster Hub"></div>
+<div class="p"><div><img src="patched/07c48284-image.png"></div><div><img src="patched/eff9312f-image.png"></div><div><img src="patched/4dccc93a-image.png"></div></div>
 </div></body></html>
