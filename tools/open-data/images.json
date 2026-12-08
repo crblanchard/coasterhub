@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-12-02",
+"retrieved": "2026-12-08",
 "images": [
 {
 "source": "enwiki",
@@ -70752,6 +70752,54 @@
 "nonfree": 0,
 "page": "https://commons.wikimedia.org/wiki/File:Silver_Bullet_(Frontier_City)_3.jpg",
 "taken": "2021-12-19"
+},
+{
+"source": "coasterpedia",
+"ref": "Psyclone (Six Flags Magic Mountain)",
+"kind": "logo",
+"file": "Psyclone Six Flags Magic Mountain logo.png",
+"url": "https://images.coasterpedia.net/e/e7/Psyclone_Six_Flags_Magic_Mountain_logo.png",
+"thumb": "https://images.coasterpedia.net/e/e7/Psyclone_Six_Flags_Magic_Mountain_logo.png",
+"width": 625,
+"height": 775,
+"author": null,
+"license": null,
+"license_url": null,
+"nonfree": 1,
+"page": "https://coasterpedia.net/wiki/File:Psyclone_Six_Flags_Magic_Mountain_logo.png",
+"taken": null
+},
+{
+"source": "coasterpedia",
+"ref": "Stampbanan",
+"kind": "image",
+"file": "Stampbanan (Liseberg) 2013 01.jpg",
+"url": "https://images.coasterpedia.net/8/89/Stampbanan_%28Liseberg%29_2013_01.jpg",
+"thumb": "https://images.coasterpedia.net/thumb/8/89/Stampbanan_%28Liseberg%29_2013_01.jpg/1280px-Stampbanan_%28Liseberg%29_2013_01.jpg.webp",
+"width": 1200,
+"height": 900,
+"author": "Albin Olsson",
+"license": "cc-by-sa-3.0",
+"license_url": null,
+"nonfree": 0,
+"page": "https://coasterpedia.net/wiki/File:Stampbanan_(Liseberg)_2013_01.jpg",
+"taken": "2013-04-27"
+},
+{
+"source": "coasterpedia",
+"ref": "Rabalder",
+"kind": "image",
+"file": "Rabalder (Liseberg) 2012 01.jpg",
+"url": "https://images.coasterpedia.net/e/e5/Rabalder_%28Liseberg%29_2012_01.jpg",
+"thumb": "https://images.coasterpedia.net/thumb/e/e5/Rabalder_%28Liseberg%29_2012_01.jpg/1280px-Rabalder_%28Liseberg%29_2012_01.jpg.webp",
+"width": 1200,
+"height": 900,
+"author": "Albin Olsson",
+"license": "cc-by-sa-3.0",
+"license_url": null,
+"nonfree": 0,
+"page": "https://coasterpedia.net/wiki/File:Rabalder_(Liseberg)_2012_01.jpg",
+"taken": "2012-06-27"
 }
 ]
 }

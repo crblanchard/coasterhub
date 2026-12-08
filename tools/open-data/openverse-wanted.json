@@ -67,7 +67,7 @@
 },
 {
 "id": 252,
-"name": "Raton Loco",
+"name": "Ratón Loco",
 "park": "Mundo Divertido"
 },
 {
@@ -113,7 +113,7 @@
 {
 "id": 368,
 "name": "Steeplechase",
-"park": "Luna Park"
+"park": "Luna Park (New York)"
 },
 {
 "id": 370,
@@ -266,11 +266,6 @@
 "park": "Fun Time Shows"
 },
 {
-"id": 703,
-"name": "Twist 'n' Shout",
-"park": "Magic Springs Theme and Water Park"
-},
-{
 "id": 706,
 "name": "Diamond Mine Run",
 "park": "Magic Springs Theme and Water Park"
@@ -319,6 +314,11 @@
 "id": 765,
 "name": "Wacky Worm",
 "park": "Helm & Sons Amusements"
+},
+{
+"id": 771,
+"name": "Great Lego Race",
+"park": "Legoland Florida"
 },
 {
 "id": 772,
@@ -511,16 +511,6 @@
 "park": "Moonshine Mountain Coaster"
 },
 {
-"id": 1082,
-"name": "Crazy Mouse",
-"park": "Niagara Amusement Park & Splash World"
-},
-{
-"id": 1083,
-"name": "Max's Doggy Dog Coaster",
-"park": "Niagara Amusement Park & Splash World"
-},
-{
 "id": 1085,
 "name": "Tennessee Flyer Mountain Coaster",
 "park": "Ober Mountain"
@@ -639,11 +629,6 @@
 "id": 1197,
 "name": "Raptor Coaster",
 "park": "Helm & Sons Amusements"
-},
-{
-"id": 1222,
-"name": "Mini Mouse",
-"park": "Victorian Gardens"
 },
 {
 "id": 1227,
@@ -831,11 +816,6 @@
 "park": "Bellewaerde"
 },
 {
-"id": 1437,
-"name": "Sky Spin",
-"park": "Skyline Park"
-},
-{
 "id": 1440,
 "name": "Hummel Brummel",
 "park": "Schwaben Park"
@@ -886,16 +866,6 @@
 "park": "Emerald Park"
 },
 {
-"id": 1493,
-"name": "Treetops Coaster",
-"park": "Oakwood"
-},
-{
-"id": 1496,
-"name": "Crocodile Coaster",
-"park": "Oakwood"
-},
-{
 "id": 1501,
 "name": "Fforest Coaster",
 "park": "Zip World"
@@ -906,19 +876,9 @@
 "park": "West Midland Safari Park"
 },
 {
-"id": 1533,
-"name": "Air Bender",
-"park": "Camel Creek Adventure Park"
-},
-{
 "id": 1538,
 "name": "Betty's Beehive Coaster",
 "park": "Dreamland"
-},
-{
-"id": 1540,
-"name": "Cliffhanger",
-"park": "Blackgang Chine"
 },
 {
 "id": 1541,
@@ -993,11 +953,6 @@
 {
 "id": 1584,
 "name": "Family Coaster",
-"park": "Manning Family"
-},
-{
-"id": 1585,
-"name": "Alpine Thriller",
 "park": "Manning Family"
 },
 {
@@ -1468,6 +1423,11 @@
 {
 "id": 2062,
 "name": "Piraten Spinner",
+"park": "Freizeit-Land Geiselwind"
+},
+{
+"id": 2063,
+"name": "Silberpony Express",
 "park": "Freizeit-Land Geiselwind"
 },
 {
@@ -2362,7 +2322,7 @@
 },
 {
 "id": 2521,
-"name": "Unknown",
+"name": "Masters of Spinjitsu",
 "park": "Legoland Japan"
 },
 {
@@ -2439,6 +2399,11 @@
 "id": 2563,
 "name": "Wilde Maus",
 "park": "Taunus Wunderland"
+},
+{
+"id": 2568,
+"name": "Kålmasken",
+"park": "Tosselilla"
 },
 {
 "id": 2569,
@@ -2899,6 +2864,11 @@
 "id": 2724,
 "name": "Roller Coaster",
 "park": "Queens Land"
+},
+{
+"id": 2725,
+"name": "Nessi",
+"park": "Rhyl Children's Village"
 },
 {
 "id": 2726,
@@ -3988,7 +3958,7 @@
 {
 "id": 3118,
 "name": "Tony's Express",
-"park": "Luna Park"
+"park": "Luna Park (New York)"
 },
 {
 "id": 3119,
@@ -5211,11 +5181,6 @@
 "park": "Kennedy Space Center"
 },
 {
-"id": 4073,
-"name": "Black Witch",
-"park": "Magic Harbor"
-},
-{
 "id": 4074,
 "name": "Star Disney",
 "park": "Magic World"
@@ -5251,16 +5216,6 @@
 "park": "Tsentralʹnyy Park Kulʹtury"
 },
 {
-"id": 4157,
-"name": "Unknown",
-"park": "Amusementspark Tivoli"
-},
-{
-"id": 4161,
-"name": "Unknown",
-"park": "Avonturenpark Hellendoorn"
-},
-{
 "id": 4180,
 "name": "Indiacoaster",
 "park": "Bellewaerde"
@@ -5291,16 +5246,6 @@
 "park": "Codona's Amusement Park"
 },
 {
-"id": 4235,
-"name": "Looping Star",
-"park": "Codona's Amusement Park"
-},
-{
-"id": 4241,
-"name": "Unknown",
-"park": "De Waarbeek"
-},
-{
 "id": 4242,
 "name": "Best Coaster",
 "park": "Degousée Family"
@@ -5314,11 +5259,6 @@
 "id": 4263,
 "name": "Unknown",
 "park": "Emerald Park"
-},
-{
-"id": 4277,
-"name": "Unknown",
-"park": "Fantasiana"
 },
 {
 "id": 4278,
@@ -5351,26 +5291,6 @@
 "park": "Jaderpark"
 },
 {
-"id": 4356,
-"name": "Unknown",
-"park": "Kinderstad Heerlen"
-},
-{
-"id": 4357,
-"name": "Unknown (2)",
-"park": "Kinderstad Heerlen"
-},
-{
-"id": 4373,
-"name": "Unknown",
-"park": "La Récré des 3 Curés"
-},
-{
-"id": 4382,
-"name": "Little Leaper",
-"park": "Lakemont Park"
-},
-{
 "id": 4399,
 "name": "Dragon’s Spine",
 "park": "Lewa Adventure"
@@ -5384,16 +5304,6 @@
 "id": 4426,
 "name": "Cobra",
 "park": "Magic Park Land"
-},
-{
-"id": 4431,
-"name": "Unknown",
-"park": "Mega Speelstad"
-},
-{
-"id": 4434,
-"name": "Unknown",
-"park": "Mini Mundi"
 },
 {
 "id": 4437,
@@ -5411,16 +5321,6 @@
 "park": "Real Madrid World"
 },
 {
-"id": 4448,
-"name": "Unknown",
-"park": "Nara Dreamland"
-},
-{
-"id": 4449,
-"name": "Unknown (2)",
-"park": "Nara Dreamland"
-},
-{
 "id": 4470,
 "name": "Toboggan",
 "park": "Old Chicago"
@@ -5429,16 +5329,6 @@
 "id": 4473,
 "name": "Unknown",
 "park": "Papéa Parc"
-},
-{
-"id": 4479,
-"name": "Unknown",
-"park": "Parc Spirou Provence"
-},
-{
-"id": 4480,
-"name": "Unknown (2)",
-"park": "Parc Spirou Provence"
 },
 {
 "id": 4490,
@@ -5451,39 +5341,9 @@
 "park": "Peter Pan's Playground"
 },
 {
-"id": 4494,
-"name": "Geister Rikscha",
-"park": "Phantasialand"
-},
-{
-"id": 4510,
-"name": "Unknown",
-"park": "Plopsa Coo"
-},
-{
-"id": 4511,
-"name": "Unknown",
-"park": "Plopsa Indoor Coevorden"
-},
-{
-"id": 4512,
-"name": "Unknown",
-"park": "Plopsa Indoor Hasselt"
-},
-{
 "id": 4520,
 "name": "Looping Star",
 "park": "Ray Cammack Shows"
-},
-{
-"id": 4534,
-"name": "Unknown",
-"park": "Särkänniemi"
-},
-{
-"id": 4561,
-"name": "Big Fury",
-"park": "Six Flags Great Adventure"
 },
 {
 "id": 4583,
@@ -5504,11 +5364,6 @@
 "id": 4640,
 "name": "Mayan Mindbender",
 "park": "Wonderland Amusement Park"
-},
-{
-"id": 4646,
-"name": "Montaña Rusa",
-"park": "Worlds of Fun"
 },
 {
 "id": 4654,
@@ -5939,11 +5794,6 @@
 "id": 5041,
 "name": "Tropical Coaster",
 "park": "Wakayama Adventure World"
-},
-{
-"id": 5049,
-"name": "Unknown",
-"park": "Wonderla Amusement Park Bangalore"
 },
 {
 "id": 5050,
@@ -6521,11 +6371,6 @@
 "park": "Taipei Children's Amusement Park"
 },
 {
-"id": 5797,
-"name": "Eurofighter",
-"park": "Zoosafari Fasalondia"
-},
-{
 "id": 5851,
 "name": "Wacky Worm",
 "park": "Bundoran Adventure Park"
@@ -6991,34 +6836,9 @@
 "park": "Wade Shows"
 },
 {
-"id": 6185,
-"name": "Crazy Mouse",
-"park": "Amusements of America"
-},
-{
-"id": 6186,
-"name": "Go Gator",
-"park": "Amusements of America"
-},
-{
-"id": 6187,
-"name": "Flitzer",
-"park": "Deggeller Attractions"
-},
-{
-"id": 6188,
-"name": "Klondike",
-"park": "Deggeller Attractions"
-},
-{
 "id": 6189,
 "name": "RipTide",
 "park": "Deggeller Attractions"
-},
-{
-"id": 6190,
-"name": "Galaxy",
-"park": "Reithoffer Shows"
 },
 {
 "id": 6191,
@@ -7029,11 +6849,6 @@
 "id": 6192,
 "name": "Wild Mouse",
 "park": "Reithoffer Shows"
-},
-{
-"id": 6193,
-"name": "Zyklon",
-"park": "Strates Shows"
 },
 {
 "id": 6194,
@@ -7064,6 +6879,11 @@
 "id": 6201,
 "name": "Mon manège éternel",
 "park": "Guevar"
+},
+{
+"id": 6202,
+"name": "Aftershock",
+"park": "Golden Wheel Amusements"
 },
 {
 "id": 6203,
@@ -7171,6 +6991,11 @@
 "park": "Jardon"
 },
 {
+"id": 6234,
+"name": "Coco Beach",
+"park": "Kaiser Family"
+},
+{
 "id": 6235,
 "name": "Cosmic Coaster",
 "park": "Fantawild Oriental Legend (Ziyang)"
@@ -7184,6 +7009,11 @@
 "id": 6237,
 "name": "Crazy Cab Coaster",
 "park": "Trans Studio Mini Mataram"
+},
+{
+"id": 6238,
+"name": "Crazy Cab Coaster",
+"park": "Trans Studio Mini Palembang"
 },
 {
 "id": 6239,
@@ -7249,6 +7079,11 @@
 "id": 6253,
 "name": "Crazy Mouse",
 "park": "North American Midway Entertainment"
+},
+{
+"id": 6256,
+"name": "Der Wilde Clown",
+"park": "Hermann Kaiser"
 },
 {
 "id": 6257,
@@ -7384,6 +7219,11 @@
 "id": 6284,
 "name": "Everglade Gator Ride",
 "park": "Spencer Hall"
+},
+{
+"id": 6285,
+"name": "Ex-scream Machine",
+"park": "Butler Amusements"
 },
 {
 "id": 6286,
@@ -7561,6 +7401,16 @@
 "park": "Vorlop Family"
 },
 {
+"id": 6330,
+"name": "Höllenblitz",
+"park": "Mellors Group"
+},
+{
+"id": 6332,
+"name": "Infernal Toboggan",
+"park": "Lapere & Ropers Families"
+},
+{
 "id": 6333,
 "name": "Iron Dragon",
 "park": "Talley Amusements"
@@ -7621,6 +7471,11 @@
 "park": "Anthony Baillet"
 },
 {
+"id": 6345,
+"name": "Magic Dragon",
+"park": "Arnold Amusements"
+},
+{
 "id": 6346,
 "name": "Magic Loop",
 "park": "Parque Trombini"
@@ -7629,6 +7484,16 @@
 "id": 6348,
 "name": "Magic Mouse",
 "park": "Buwalda Family"
+},
+{
+"id": 6349,
+"name": "Magic Mouse",
+"park": "Crow Family"
+},
+{
+"id": 6350,
+"name": "Magic Pomme",
+"park": "Christian Chauvet"
 },
 {
 "id": 6351,
@@ -7706,6 +7571,11 @@
 "park": "Bañuls Atracciones"
 },
 {
+"id": 6369,
+"name": "Rebel Coaster",
+"park": "Chants Amusements"
+},
+{
 "id": 6370,
 "name": "Ring Renner",
 "park": "Frank Marx"
@@ -7746,6 +7616,11 @@
 "park": "Clayton Manning"
 },
 {
+"id": 6379,
+"name": "Runaway Train",
+"park": "Matthews Family"
+},
+{
 "id": 6380,
 "name": "Runaway Train",
 "park": "Darren Whyatt"
@@ -7779,6 +7654,11 @@
 "id": 6388,
 "name": "Runaway Train",
 "park": "Irvin Stringfellow"
+},
+{
+"id": 6389,
+"name": "Runaway Train",
+"park": "Jamie Whiting"
 },
 {
 "id": 6390,
@@ -7876,6 +7756,11 @@
 "park": "David Hughes Jnr."
 },
 {
+"id": 6412,
+"name": "Soaring Dragon",
+"park": "Fantawild Oriental Legend (Ziyang)"
+},
+{
 "id": 6413,
 "name": "Space Moon",
 "park": "Yupie Park"
@@ -7891,6 +7776,11 @@
 "park": "Marco Welte"
 },
 {
+"id": 6417,
+"name": "Spinning Coaster",
+"park": "Crow Family"
+},
+{
 "id": 6418,
 "name": "Spyro",
 "park": "Louis & Ellie Delforge"
@@ -7902,7 +7792,7 @@
 },
 {
 "id": 6421,
-"name": "Super Raton",
+"name": "Super Ratón",
 "park": "David Roca"
 },
 {
@@ -8001,6 +7891,11 @@
 "park": "Fred Proctor"
 },
 {
+"id": 6445,
+"name": "Wild Mouse",
+"park": "Abie Danter Jnr."
+},
+{
 "id": 6447,
 "name": "Wild Mouse",
 "park": "Joylands"
@@ -8036,6 +7931,11 @@
 "park": "Washington State Fair"
 },
 {
+"id": 6454,
+"name": "Wilde Maus",
+"park": "Göbel"
+},
+{
 "id": 6455,
 "name": "Wilder Clown",
 "park": "Hermann Kaiser"
@@ -8059,6 +7959,51 @@
 "id": 6460,
 "name": "Python Pit",
 "park": "Go Bananas"
+},
+{
+"id": 6476,
+"name": "Unknown",
+"park": "Julianatoren"
+},
+{
+"id": 6483,
+"name": "Spinning Coaster",
+"park": "Fun Tiki"
+},
+{
+"id": 6484,
+"name": "Rodelbana",
+"park": "Isaberg Mountain Resort"
+},
+{
+"id": 6485,
+"name": "Mountain Coaster",
+"park": "Lindvallen"
+},
+{
+"id": 6486,
+"name": "Magic Mountain Falls",
+"park": "The Falls"
+},
+{
+"id": 6487,
+"name": "Montaña Rusa",
+"park": "Parque Bicentenário"
+},
+{
+"id": 6488,
+"name": "Gusano",
+"park": "Parque Bicentenário"
+},
+{
+"id": 6489,
+"name": "Selva del Raton",
+"park": "Parque Bicentenário"
+},
+{
+"id": 6490,
+"name": "Ark Venture",
+"park": "Fantasy Valley"
 }
 ],
 "parks": [
@@ -8969,6 +8914,9 @@
 "park": "Fun Pier"
 },
 {
+"park": "Fun Tiki"
+},
+{
 "park": "Fun Town at Micke Grove"
 },
 {
@@ -9290,6 +9238,9 @@
 "park": "Inselsberg Funpark"
 },
 {
+"park": "Isaberg Mountain Resort"
+},
+{
 "park": "Isla San Marcos Parque Temático"
 },
 {
@@ -9602,6 +9553,9 @@
 "park": "Lincoln Park"
 },
 {
+"park": "Lindvallen"
+},
+{
 "park": "Lion Park Resort"
 },
 {
@@ -9626,10 +9580,13 @@
 "park": "Luna Farm"
 },
 {
-"park": "Luna Park"
+"park": "Luna Park (Melbourne)"
 },
 {
-"park": "Luna Park (Melbourne)"
+"park": "Luna Park (New York)"
+},
+{
+"park": "Luna Park (Ohio)"
 },
 {
 "park": "Luna Park La Palmyre"
@@ -9777,9 +9734,6 @@
 },
 {
 "park": "Mehliskopf"
-},
-{
-"park": "Mellors Group"
 },
 {
 "park": "Memphis' Incredible Pizza Company"
@@ -10077,6 +10031,9 @@
 },
 {
 "park": "Parque Acuatico Rey Park"
+},
+{
+"park": "Parque Bicentenário"
 },
 {
 "park": "Parque Borunda"
@@ -10679,6 +10636,9 @@
 "park": "The Branson Coaster"
 },
 {
+"park": "The Falls"
+},
+{
 "park": "The Great Escape Fun Park"
 },
 {
@@ -10944,9 +10904,6 @@
 },
 {
 "park": "Wonderland City"
-},
-{
-"park": "Wonderland Park"
 },
 {
 "park": "Wonderland Park (Amarillo)"

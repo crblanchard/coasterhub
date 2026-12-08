@@ -705,14 +705,24 @@
 "lbl": "Lotte World Adventure Busan"
 },
 {
-"park": "Luna Park",
+"park": "Luna Park (Melbourne)",
 "q": "Q823531",
 "lbl": "St Kilda"
 },
 {
-"park": "Luna Park (Melbourne)",
+"park": "Luna Park (New York)",
 "q": "Q823531",
 "lbl": "St Kilda"
+},
+{
+"park": "Lunapark",
+"q": "Q19864620",
+"lbl": "Luna Park"
+},
+{
+"park": "M&D's Scotland's Theme Park",
+"q": "Q6711809",
+"lbl": "M&D's"
 },
 {
 "park": "MGM Grand Adventures Theme Park",
@@ -1250,6 +1260,11 @@
 "lbl": "Warner Bros. Movie World"
 },
 {
+"park": "Washington State Fair",
+"q": "Q7262636",
+"lbl": "Washington State Fair"
+},
+{
 "park": "Waterville USA",
 "q": "Q7974547",
 "lbl": "Waterville USA"
@@ -1303,6 +1318,11 @@
 "park": "ZDT's Amusement Park",
 "q": "Q18589096",
 "lbl": "ZDT's Amusement Park"
+},
+{
+"park": "Zoosafari Fasalondia",
+"q": "Q3576064",
+"lbl": "Zoosafari Fasanolandia"
 },
 {
 "park": "Zoosafari Fasanolandia",
