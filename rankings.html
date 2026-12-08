@@ -1075,7 +1075,9 @@ if(!slug){
     $('figs').innerHTML=[
       fig(started.length+' <small style="font-size:.55em;color:var(--muted);font-weight:600">of '+lists.length+'</small>','Lists started'),
       fig(nf(ids.length),'Coasters ranked'),
-      fig(nf(shared.length),'On '+(GT.min||2)+'+ lists')
+      // Both sides of a racing pair hold a place (25–26), so count them both:
+      // this matches the list's last number, not its row count.
+      fig(nf(ids.filter(function(id){return GT[id] && GT[id].pos;}).length),'On '+(GT.min||2)+'+ lists')
     ].join('');
 
     // Longest list first (2026-09-16). Alphabetical put whoever is early in the
