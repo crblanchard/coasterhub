@@ -89,6 +89,11 @@ jobs:
           gh release view android-test >/dev/null 2>&1 || gh release create android-test --prerelease \
             --title "Android test build" --notes "The newest Android test build of Coaster Hub, replaced on every build. Open coaster-hub-test.apk on an Android phone to install it."
           gh release upload android-test "$RUNNER_TEMP/coaster-hub-test.apk" --clobber
+          # The signed bundle too, ready for Play Console (not secret: it is the app).
+          if [ -n "$ANDROID_KEYSTORE" ]; then
+            cp app/android/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/coaster-hub-play.aab"
+            gh release upload android-test "$RUNNER_TEMP/coaster-hub-play.aab" --clobber
+          fi
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/upload.jks"
