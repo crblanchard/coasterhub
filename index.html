@@ -11,7 +11,7 @@
 <base href="/">
 <title>Coaster Hub — Track your coaster count</title>
 <meta name="description" content="Keep track of your roller coaster count — every credit, every reride, every park — and see it as maps, records and charts.">
-<link rel="stylesheet" href="/style.css?v=20261208b">
+<link rel="stylesheet" href="/style.css?v=20261208c">
 <link rel="stylesheet" href="/lists.css?v=20261205a">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
@@ -111,11 +111,11 @@
   /* The hero: a real sky. Day is late afternoon, blue overhead warming to peach
      at the horizon, the rides painted steel and timber; night is the park lit up. */
   section.hero.home{background-color:#070b22;
-    background-image:url(/skyline-paint-night.svg?v=8),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
+    background-image:url(/skyline-paint-night.svg?v=9),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
     background-size:auto min(190px,82%,max(64px,calc(36vw - 190px))),100% 100%;
     background-position:right max(20px,calc(50vw - 520px)) bottom 0,0 0;background-repeat:no-repeat}
   :root[data-theme="light"] section.hero.home{background-color:#9fd2f7;
-    background-image:url(/skyline-paint-day.svg?v=8),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
+    background-image:url(/skyline-paint-day.svg?v=9),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
     background-size:auto min(190px,82%,max(64px,calc(36vw - 190px))),100% 100%;
     background-position:right max(20px,calc(50vw - 520px)) bottom 0,0 0;
     --muted:#33424e;--line:rgba(10,60,90,.22)}
@@ -1046,7 +1046,7 @@ function trainRun(){
   var hero = document.querySelector('section.hero.home'); if (!hero || hero.querySelector('.trainrun')) return;
   var light = document.documentElement.getAttribute('data-theme') === 'light';
   var skyimg = (hero.style.getPropertyValue('--skyimg') || '').replace(/^url\(|\)$/g, '');
-  fetch(skyimg || (light ? '/skyline-paint-day.svg?v=8' : '/skyline-paint-night.svg?v=8')).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(txt){
+  fetch(skyimg || (light ? '/skyline-paint-day.svg?v=9' : '/skyline-paint-night.svg?v=9')).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(txt){
     var doc = new DOMParser().parseFromString(txt, 'image/svg+xml'), svg = doc.documentElement;
     // Millennium Force's track and its parked train, named by tools/make-skyline.py.
     var rail = svg.querySelector('[data-k="rail"]'), parked = svg.querySelector('[data-k="train"]');
@@ -1162,7 +1162,7 @@ function photoTone(url, done){
 (function(){
   var hero = document.querySelector('section.hero.home'); if (!hero) return;
   var Q = new URLSearchParams(location.search);
-  var DAY = '/skyline-paint-day.svg?v=8', NIGHT = '/skyline-paint-night.svg?v=8';
+  var DAY = '/skyline-paint-day.svg?v=9', NIGHT = '/skyline-paint-night.svg?v=9';
   var SKIES = {
     sunrise:  [DAY,   '#8fb6e3 0%,#f3c7a8 62%,#fde3c3 100%'],
     day:      [DAY,   '#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%'],

@@ -179,16 +179,23 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     c=TD_X; SH=380                                        # the sides lean in up to the shoulders at SH, then the top hat
     hw=lambda hh: 40                                      # half the arch's width: the sides are straight up, 80 ft apart (Carter, 2026-12-01)
     for sg in (-1,1):
-        S(ln(c+sg*(hw(0)-7),0,c+sg*(hw(SH)-7),SH+6),1.25)  # the tower's two columns, inside the track
+        S(ln(c+sg*(hw(0)-7),0,c+sg*(hw(SH)-7),SH),1.25)    # the tower's two columns, inside the track, up to the cap
         S(ln(c+sg*hw(150),150,c+sg*(hw(0)+26),0),.9,.9)   # a leg under the pull-up / pull-out
         S(ln(c+sg*(hw(88)),88,c+sg*(hw(0)+14),40),.45,.75)
-    lev=[62*k for k in range(1,7)]                        # six platforms
+    lev=[62*k for k in range(1,6)]+[SH]                   # five platforms, then the cap (drawn below)
     for a,b in zip([0]+lev,lev):
         xa,xb=hw(a)-7,hw(b)-7
-        S(ln(c-xb,b,c+xb,b)+' '+ln(c-xb,b-5,c+xb,b-5),.6,.9)
+        if b<SH: S(ln(c-xb,b,c+xb,b)+' '+ln(c-xb,b-5,c+xb,b-5),.6,.9)
         S(ln(c-xa,a,c+xb,b-5)+' '+ln(c+xa,a,c-xb,b-5),.4,.7)
+    # Everything ties to the track (Carter, 2026-12-08: the supports "don't
+    # connect to anything at the top"): a cap across the tower at the shoulders
+    # that the arch stands on, a bracket out to the track at every platform,
+    # and the crest's struts rising from the cap's ends.
+    S(ln(c-hw(SH),SH,c+hw(SH),SH)+' '+ln(c-hw(SH),SH-5,c+hw(SH),SH-5),.75,.95)
+    for b in lev[:-1]: S(ln(c-hw(b)+7,b,c-hw(b),b)+' '+ln(c+hw(b)-7,b,c+hw(b),b),.6,.9)
     S(ln(c,0,c,420-3),.35,.7)                             # the mast up the middle
-    S(ln(c-hw(372)+7,372,c,420-4)+' '+ln(c+hw(372)-7,372,c,420-4),.45,.8)   # the struts under the crest
+    S(ln(c-hw(SH),SH,c,420-4)+' '+ln(c+hw(SH),SH,c,420-4),.45,.8)   # the struts under the crest
+    S(ln(c-hw(SH)*.7,SH+28,c+hw(SH)*.7,SH+28),.4,.8)                # a tie across the arch
     S(ln(c,420,c,432),.45)
     use('track')
     A_=3.0                                                # half the gauge as drawn (a little wide, to read)
