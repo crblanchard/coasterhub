@@ -402,3 +402,4 @@ Page 4: done.
 
 - The Funplex Myrtle Beach (SC): pin estimated from the street address, 1405 N Ocean Blvd (2026-12-08).
 - Méga Parc (Quebec City): pin estimated at Galeries de la Capitale (2026-12-08).
+- Dinosaur Dream Factory (Daye, Hubei): pin estimated on the Daye Lake shore (2026-12-08).
