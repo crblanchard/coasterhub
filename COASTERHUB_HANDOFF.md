@@ -6652,3 +6652,26 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   tools/render-android-icons.py, back button in app.js appShell. Android's UA
   has no CHSwipe (system back gesture instead). Next: Carter's Play account,
   the upload key, first internal-test upload by hand.
+
+## Launch screen, two-word wordmark, next App Store build (2026-12-08)
+
+- **Next App Store update ships the new icon** (Carter: "next time we push App
+  Store update we will do new icon"). The CH AppIcon has been in
+  app/ios/.../AppIcon.appiconset since 2026-12-04, unbuilt; the last TestFlight
+  run (ios.yml, workflow_dispatch with testflight) was 2026-11-26. The same
+  build also carries the new launch image, the underPageBackgroundColor and
+  errorPath changes noted above, and the splash colour.
+- **Launch screen**: native splash = the wordmark big on the page colour
+  (iOS Splash.imageset has a dark-appearance variant, tools/render-ios-splash.py;
+  Android 12+ = the icon on its dark circle over values/values-night
+  splash_background). Then app.js launchIntro draws the same wordmark over the
+  page, hides the native splash, and folds it into CH like the phone header
+  (once per cold start, sessionStorage ch_launched; `?launch=1` previews it in a
+  browser). Light/dark follow the site theme (ch-launch-letters-light.png).
+- **"Coaster" and "Hub" sit further apart everywhere** (Carter: "more space
+  between coaster and hub ... in all cases"): tools/wordmark-gap.py opened 18
+  units (of 502) before the H in logo-word*.png, ch-letters*.png,
+  ch-launch-letters*.png and app/store-screenshots/wordmark*.png. Widths that
+  follow: the pages' brand-word img 147x34, .chlogo 131px / sprite 130px, H
+  folds by -67.6px, chLetters() LET ends at 520. The store screenshots,
+  banners, Play feature graphic and og-image.png were re-rendered with it.

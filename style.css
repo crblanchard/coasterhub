@@ -1138,25 +1138,25 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
    Ten layers of one sprite, a letter each. Folded (html.chc): the letters
    after the C slide back into it and fade, the H closes up to the C, the C's
    track does one lap, and the page's name fades in beside CH. Phones only. */
-:root{--chletters:url(/ch-letters-dark.png?v=20261205a)}
-:root[data-theme="light"]{--chletters:url(/ch-letters.png?v=20261205a)}
+:root{--chletters:url(/ch-letters-dark.png?v=20261208a)}
+:root[data-theme="light"]{--chletters:url(/ch-letters.png?v=20261208a)}
 .chlogo{display:none}
 @media (max-width:680px){
   html.chanim .brand{display:none}
-  .chlogo{display:block;position:relative;flex:none;width:126px;height:30px;margin-right:10px;cursor:pointer;
+  .chlogo{display:block;position:relative;flex:none;width:131px;height:30px;margin-right:10px;cursor:pointer;
     transition:width .4s cubic-bezier(.3,.7,.2,1)}
   html.detail .chlogo{cursor:default;margin-left:2px}
   html.chc .chlogo{width:42px}
-  .chlogo .g{position:absolute;left:0;top:0;width:125.5px;height:30px;transform-origin:15px 15px;
+  .chlogo .g{position:absolute;left:0;top:0;width:130px;height:30px;transform-origin:15px 15px;
     transition:transform .42s cubic-bezier(.3,.7,.2,1) .06s}
-  .chlogo i{position:absolute;left:0;top:0;width:125.5px;height:30px;background-image:var(--chletters);
-    background-size:125.5px 300px;background-repeat:no-repeat;
+  .chlogo i{position:absolute;left:0;top:0;width:130px;height:30px;background-image:var(--chletters);
+    background-size:130px 300px;background-repeat:no-repeat;
     transition:transform .34s cubic-bezier(.5,0,.3,1) var(--de),opacity .16s ease var(--de)}
   .chlogo i.ring{transform-origin:15.4px 15px;transition:transform .7s cubic-bezier(.45,0,.2,1)}
   .chlogo i.h{transition:transform .34s cubic-bezier(.5,0,.3,1)}
   html.chc .chlogo .g{transform:scale(1.08)}
   html.chc .chlogo i.x{opacity:0;transform:translateX(var(--dx)) scaleX(.4);transition-delay:var(--dc),var(--dc)}
-  html.chc .chlogo i.h{transform:translateX(-63.1px);transition-delay:70ms}
+  html.chc .chlogo i.h{transform:translateX(-67.6px);transition-delay:70ms}
   html.chc .chlogo i.ring{transform:rotate(-360deg)}
   /* The faded letters slide left over Back as they fold: invisible, but they
      took its taps on any scrolled page (Carter, 2026-12-07). Taps go to the

@@ -1389,7 +1389,58 @@
     // Back here from the page cache, still slid out: put it back.
     window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
   }
+  // The wordmark as ten letters, one sprite row each, for the fold into CH
+  // (520 units wide since 2026-12-08, when Hub moved 18 further from Coaster):
+  // the phone header's logo and the app's launch screen both draw it.
+  function chLetters() {
+    var LET = [["c", 0, 95], ["o", 95, 145], ["a", 145, 196], ["s", 196, 234], ["t", 234, 261], ["e", 261, 309],
+               ["r", 309, 345], ["H", 363, 422], ["u", 422, 470], ["b", 470, 520]], S = 30 / 120;
+    return '<span class="g">' + LET.map(function (L, i) {
+      var mid = (L[1] + L[2]) / 2, k = L[0] === "c" ? "ring" : L[0] === "H" ? "h" : "x";
+      return '<i class="' + k + '" style="background-position:0 ' + (-30 * i) + 'px;--dx:' + (-(mid - 60) * S * 0.8).toFixed(1)
+        + 'px;--dc:' + Math.round((520 - mid) / 520 * 50) + 'ms;--de:' + Math.round(80 + (mid - 60) / 520 * 120) + 'ms"></i>';
+    }).join("") + '</span>';
+  }
+  // The app's launch screen (Carter, 2026-12-08: "coaster hub big but animation
+  // goes into ch"): once per cold start, the wordmark big on the page's own
+  // light or dark background (the splash's, too) folds into CH the way the phone header's does, then fades into the
+  // page. The native splash is hidden the moment this is drawn over the page.
+  // ?launch=1 shows it in a browser.
+  var LAUNCH_CSS = "#chlaunch{position:fixed;inset:0;z-index:2147483000;background:var(--bg,#080e20);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}"
+    + "#chlaunch.out{opacity:0;pointer-events:none}"
+    + "#chlaunch .w{position:relative;width:130px;height:30px;transform:scale(2.2);transition:transform .5s cubic-bezier(.3,.7,.2,1) .05s}"
+    + "#chlaunch.go .w{transform:scale(2.2) translateX(44.5px)}"
+    + "#chlaunch .g{position:absolute;left:0;top:0;width:130px;height:30px;transform-origin:15px 15px;transition:transform .42s cubic-bezier(.3,.7,.2,1) .06s}"
+    + "#chlaunch i{position:absolute;left:0;top:0;width:130px;height:30px;background-image:url(/ch-launch-letters.png?v=20261208b);background-repeat:no-repeat;background-size:130px 300px;"
+    + "transition:transform .34s cubic-bezier(.5,0,.3,1) var(--de),opacity .16s ease var(--de)}"
+    + ":root[data-theme=light] #chlaunch i{background-image:url(/ch-launch-letters-light.png?v=20261208b)}"
+    + "#chlaunch i.ring{transform-origin:15.4px 15px;transition:transform .7s cubic-bezier(.45,0,.2,1)}"
+    + "#chlaunch i.h{transition:transform .34s cubic-bezier(.5,0,.3,1)}"
+    + "#chlaunch.go .g{transform:scale(1.08)}"
+    + "#chlaunch.go i.x{opacity:0;transform:translateX(var(--dx)) scaleX(.4);transition-delay:var(--dc),var(--dc)}"
+    + "#chlaunch.go i.h{transform:translateX(-67.6px);transition-delay:70ms}"
+    + "#chlaunch.go i.ring{transform:rotate(-360deg)}";
+  function launchIntro() {
+    var preview = /[?&]launch=1\b/.test(location.search);
+    if (!preview) {
+      if (!inApp()) return;
+      try { if (sessionStorage.getItem("ch_launched")) return; sessionStorage.setItem("ch_launched", "1"); } catch (e) { return; }
+    }
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var st = document.createElement("style"); st.textContent = LAUNCH_CSS; document.head.appendChild(st);
+    var ov = document.createElement("div"); ov.id = "chlaunch"; ov.setAttribute("aria-hidden", "true");
+    ov.innerHTML = '<span class="w">' + chLetters() + '</span>';
+    document.body.appendChild(ov);
+    var sp = nativePlugin("SplashScreen");
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (sp && sp.hide) try { var h = sp.hide({ fadeOutDuration: 150 }); if (h && h.catch) h.catch(function () {}); } catch (e) {}
+      var t = still ? 0 : 450;
+      if (!still) setTimeout(function () { ov.classList.add("go"); }, t);
+      setTimeout(function () { ov.classList.add("out"); setTimeout(function () { ov.remove(); st.remove(); }, 400); }, t + 950);
+    }); });
+  }
   function appShell() {
+    launchIntro();
     if (!inApp()) return;
     document.documentElement.classList.add("inapp");
     edgeSwipe();
@@ -2052,13 +2103,7 @@
       // the bar's title holds just the page's name.
       var logo = document.createElement("span");
       logo.className = "chlogo"; logo.setAttribute("role", "img"); logo.setAttribute("aria-label", "Coaster Hub");
-      var LET = [["c", 0, 95], ["o", 95, 145], ["a", 145, 196], ["s", 196, 234], ["t", 234, 261], ["e", 261, 309],
-                 ["r", 309, 345], ["H", 345, 404], ["u", 404, 452], ["b", 452, 502]], S = 30 / 120;
-      logo.innerHTML = '<span class="g">' + LET.map(function (L, i) {
-        var mid = (L[1] + L[2]) / 2, k = L[0] === "c" ? "ring" : L[0] === "H" ? "h" : "x";
-        return '<i class="' + k + '" style="background-position:0 ' + (-30 * i) + 'px;--dx:' + (-(mid - 60) * S * 0.8).toFixed(1)
-          + 'px;--dc:' + Math.round((502 - mid) / 502 * 50) + 'ms;--de:' + Math.round(80 + (mid - 60) / 502 * 120) + 'ms"></i>';
-      }).join("") + '</span>';
+      logo.innerHTML = chLetters();
       logo.addEventListener("click", function () { if (!root.classList.contains("detail")) brand.click(); });
       root.classList.add("chanim", "chstill");
       WORD = "";

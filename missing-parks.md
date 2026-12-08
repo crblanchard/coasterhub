@@ -344,7 +344,7 @@ Page 4: done.
   Star Lake Amusement Park, Siam Amazing Park, Rafaela Padilla, Family Fun (Duhok),
   Trans Studio Bali, Trans Studio Cibubur, Al-Shallal Theme Park, Parque Diversiones,
   Tashkentland, Glasgow Garden Festival, Habtoorland, Wonderland Sydney, Wonderla Hyderabad.
-- Relocation stops not in the DB yet: Qingdao Boomerang -> Floraland Continent Park
+- Relocation stops not in the DB yet: Cobra and Express at M&D's Scotland's Theme Park (Angry Octopus / Creepy Crawler group, 2026-12-08; dates unknown); Qingdao Boomerang -> Floraland Continent Park
   (Whirly Roller Coaster); Glasgow Coca-Cola Roller -> American Adventure (Missile) ->
   Pleasurewood Wipeout (linked to Wipeout already); Habtoorland Colossus -> Wonderla Kochi
   (Recoil); Habtoorland Twister -> Wonderla Bhubaneswar (Spinning Coaster); Wonderland

@@ -15,7 +15,7 @@
     "SplashScreen": {
       "launchShowDuration": 1500,
       "launchAutoHide": true,
-      "backgroundColor": "#0b1020",
+      "backgroundColor": "#080e20",
       "showSpinner": false
     },
     "FirebaseMessaging": {
@@ -39,6 +39,6 @@
   },
   "android": {
     "appendUserAgent": "CoasterHubApp",
-    "backgroundColor": "#0b1022"
+    "backgroundColor": "#080e20"
   }
 }

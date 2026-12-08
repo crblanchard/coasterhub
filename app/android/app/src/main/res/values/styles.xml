@@ -17,10 +17,11 @@
         <item name="android:windowBackground">@color/ic_launcher_background</item>
     </style>
 
-    <!-- Android 12+: the app icon on the dark colour; older: drawable/splash. -->
+    <!-- Android 12+: the app icon (on its own dark circle) on the page colour, light or dark; older: drawable/splash. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
-        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

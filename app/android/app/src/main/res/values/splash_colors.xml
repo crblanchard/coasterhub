@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ launch screen page colour: the site's light --bg; values-night
+     has the dark one (2026-12-08, launch screen follows light/dark). -->
+<resources>
+    <color name="splash_background">#F5F5F3</color>
+</resources>

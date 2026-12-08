@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-08T03:24:49Z",
-   "text": "The \"Riding today or adding past rides?\" buttons on Log stay inside the card on phones with large text, wrapping to two lines only when they have to."
+   "at": "2026-12-08T03:39:52Z",
+   "text": "The app opens with Coaster Hub folding into CH, in light or dark, and the wordmark now reads clearly as two words. Also: Log's past-rides buttons stay inside the card with large text."
   },
   {
    "at": "2026-12-07T15:59:14Z",
