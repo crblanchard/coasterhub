@@ -78,11 +78,10 @@
     background-color:var(--panel);border:1px solid var(--line)}
   .pastask[hidden]{display:none}
   .pastask b{flex:1 1 220px;font-size:.95rem}
-  .pastask div{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
-  /* auto basis + wrap: with a big system font (Android) the second button drops
-     to its own row instead of running out of the card */
-  .pastask div button{flex:1 1 auto;padding-left:8px;padding-right:8px}
-  .pastask button{white-space:nowrap}
+  .pastask div{display:flex;gap:8px;flex:1 1 100%}
+  /* Side by side, one line each as a rule; with a big system font (Android) a
+     label wraps to two lines inside its button rather than running out of the card */
+  .pastask div button{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;white-space:normal;line-height:1.25}
   /* Whose count, as a sentence. A second pill beside the header's rider picker
      was the thing that made this page confusing; a line of text is not. */
   .riderline{color:var(--muted);font-size:var(--fs-s);margin:0 0 12px}
@@ -454,7 +453,7 @@
        count under 50 credits; answering "today" puts it away for good. -->
   <div class="pastask" id="pastask" hidden>
     <b>Riding today, or adding coasters you've ridden before?</b>
-    <div><button type="button" class="ghost" id="pa_today">I'm riding today</button><button type="button" class="ghost" id="pa_past">Adding past rides &rarr;</button></div>
+    <div><button type="button" class="ghost" id="pa_today">I'm riding today</button><button type="button" class="ghost" id="pa_past">Adding past rides&nbsp;&rarr;</button></div>
   </div>
   <!-- The "coaster or park not in the database? Add it here" line that used to
        sit here is gone (2026-09-17): the page was reading as a wall of text
