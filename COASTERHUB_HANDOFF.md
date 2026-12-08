@@ -6655,6 +6655,12 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
 
 ## Launch screen, two-word wordmark, next App Store build (2026-12-08)
 
+- **1.0.2: remind Carter to upload the new App Store header** (he asked,
+  2026-12-08). On a phone the store shows a ~1.55:1 centre crop, which put the
+  wordmark on the left edge; header.html now lays out inside that crop for the
+  Apple sizes (make-banners.mjs, `#safe`). Files: app/store-screenshots/
+  header-3840x1646.png, header-5244x2950.png. The Play feature graphic is unchanged.
+
 - **Next App Store update ships the new icon** (Carter: "next time we push App
   Store update we will do new icon"). The CH AppIcon has been in
   app/ios/.../AppIcon.appiconset since 2026-12-04, unbuilt; the last TestFlight
