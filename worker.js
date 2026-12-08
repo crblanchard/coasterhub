@@ -683,8 +683,14 @@ async function getAliases(env) {
 // reconstructed by hand from git history, which is not repeatable.
 // `when` (YYYY-MM-DD) is the day the park renamed it, given from /edit; with it
 // the alias is noted "renamed" and the coaster page shows the name's years.
+// A placeholder ("Unknown", "Unknown (2)", "Unnamed…", a Wikidata Q-id) is not a
+// name anyone knew the ride by, so it is never kept as a former name (Carter,
+// 2026-12-08: "don't want to show unknown").
+function placeholderName(n) {
+  return /^\s*(unknown|unnamed|untitled|tba|tbd|n\/a|none|\?+|-+)\s*(\(\d+\))?\s*$/i.test(n || "") || /^Q\d+$/.test(n || "");
+}
 function recordAlias(env, id, formerName, note, when) {
-  if (!formerName) return null;
+  if (!formerName || placeholderName(formerName)) return null;
   if (when) return env.DB.prepare(
     "INSERT INTO coaster_aliases (coaster_id, former_name, note, added) " +
     "SELECT ?, ?, 'renamed', ? WHERE NOT EXISTS " +
@@ -1651,7 +1657,7 @@ async function runCutover(env, acct, dry) {
     return env.DB.prepare("UPDATE coasters SET " + cols.map(k => k + " = ?").join(", ") + " WHERE id = ?").bind(...cols.map(k => set[k]), id);
   }));
   // 4. Renames keep the old name as a former name, so old links and lists still find it.
-  await run(renames.map(([id, from]) => env.DB.prepare("INSERT OR IGNORE INTO coaster_aliases (coaster_id, former_name, note, added) VALUES (?, ?, 'cutover', ?)").bind(id, from, new Date().toISOString().slice(0, 10))));
+  await run(renames.filter(([, from]) => !placeholderName(from)).map(([id, from]) => env.DB.prepare("INSERT OR IGNORE INTO coaster_aliases (coaster_id, former_name, note, added) VALUES (?, ?, 'cutover', ?)").bind(id, from, new Date().toISOString().slice(0, 10))));
   // 5. The removed coasters, and every row keyed by them.
   const ids = [...removeIds];
   const del = [];
