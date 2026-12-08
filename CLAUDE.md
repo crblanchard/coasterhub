@@ -38,6 +38,16 @@ they're separate entries"*. **`site-updates.json`** feeds the "Site update" rows
   /updates site updates"). Data additions already show on /updates as their own
   activity rows; a site update is for what changed about the site itself.
 
+## The iPhone and Android apps stay identical
+
+Carter, 2026-12-08: *"every time I ask for an iphone/google play update it applies
+to both because we want the apps to be exactly the same."* Any native change (icon,
+launch screen, plugin, version) goes into both `app/ios` and `app/android` in the
+same push, with the same version number (iOS MARKETING_VERSION = Android
+versionName). Building iOS (`ios.yml`, TestFlight) and Android (`android.yml`, .aab
+on the `android-test` release, uploaded to Play by hand) both follow. Carter plans one
+Play upload near the end of the 14-day closed test (7 of 12 testers on 2026-12-08).
+
 ## The impeccable design skill
 
 Paul Bakaus's **impeccable** (Apache 2.0, github.com/pbakaus/impeccable, copied at
