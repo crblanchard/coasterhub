@@ -1125,6 +1125,8 @@ const ADMIN_WORDS = {
 // Someone is on the site: to the admins, after the answer (the request's own
 // waitUntil, as recordActivity does). pushAdmins skips an admin's own visits.
 const COMEBACK_MS = 3 * 3600e3;
+// Who gets the admin activity pushes (see pushAdmins).
+const ADMIN_PUSH_TO = ["crblanchard"];
 function notifyOn(env, slug, kind) {
   const ctx = REQ.getStore();
   if (ctx && env.FCM_SERVICE_ACCOUNT && slug) ctx.waitUntil(pushAdmins(env, kind, slug, null, null).catch(() => {}));
@@ -1136,6 +1138,9 @@ async function pushAdmins(env, kind, actor, subject, n, skip) {
   let admins = [];
   try { admins = (await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results.map(r => r.slug); }
   catch (e) { return; }
+  // Carter only (2026-12-09: "i just don't want him getting so much keep them
+  // to me"): the other admins keep their admin rights, not the activity pushes.
+  admins = admins.filter(a => ADMIN_PUSH_TO.includes(a));
   admins = admins.filter(a => a !== actor && a !== skip);
   if (!admins.length) return;
   let who = actor || "Someone";
