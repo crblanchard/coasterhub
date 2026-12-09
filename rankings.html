@@ -511,6 +511,11 @@
      as wide as its widest number (--rw, measured), left-aligned, no overhang. */
   #ranklist.hasrng .rrow .pos,#ranklist.hasrng .rrow .pos.rng{width:var(--rw,calc((var(--pd,3) * 2 + 1) * .6rem));min-width:0;flex:none;display:flex;justify-content:flex-start;white-space:nowrap}
   #mine.readonly #ranklist.hasrng .rrow .pos{margin-left:0}
+  /* Global list: a range ("585–586") takes the room it needs and pushes that
+     row's flag and name right, rather than spilling out of the card (Carter,
+     2026-12-09: "okay if the flag/name push to the right only when necessary"). */
+  #shared .srow .pos.rng,#shared .srow .pos.rng.long{width:auto;min-width:calc(var(--pd,3) * .78 * 1.08rem);justify-content:flex-start}
+  @media (max-width:560px){ #shared .srow .pos.rng,#shared .srow .pos.rng.long{min-width:calc(var(--pd,3) * .78 * 1.12rem)} }
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
   @media (max-width:560px){ .srow .rfl .cflag{width:17px;height:12.75px} }
   /* A category is all steel or all wood (Carter, 2026-11-22: "there aren't gonna be any
