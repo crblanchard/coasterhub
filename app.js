@@ -4349,7 +4349,7 @@
       } else if (st.glob === "loading") {
         body = '<p class="rnone">Loading&hellip;</p>';
       } else {
-        var seen = {}, rows = [], one = 0, csById = {};
+        var seen = {}, rows = [], one = 0, low = [], csById = {};
         cs.forEach(function (c) { csById[c.id] = c; });
         cs.forEach(function (c) {
           var k = rideKey(c); if (seen[k]) return; seen[k] = 1;
@@ -4362,7 +4362,7 @@
           // with the site: 3 from 41 lists): left out. Testing n < 2 let rides
           // on exactly 2 lists in with no place, and their undefined pos broke
           // the sort, so Home's top 10 showed #1, #2, #3, #14... (2026-12-01).
-          if (!g.pos) { one++; return; }
+          if (!g.pos) { one++; low.push({ c: c, n: g.n, score: g.score }); return; }
           if (g.under) return;   // the pair's other side: shown inside its row
           rows.push({ c: c, n: g.n, score: g.score, who: g.who, pos: g.pos, g: g });
         });
@@ -4387,10 +4387,26 @@
             + (me ? '<span class="gy">your #' + me + '</span>' : (opts.lists === false ? '' : r.n + ' lists'))
             + '</span>'
             + chev + '</a>';
-        }).join("") + '</div>' + more(rows.length) : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet. Rank yours and it could be the first.</p>')
+        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet. Rank yours and it could be the first.</p>')
           // Rides ranked but short of the bar for a Global place (st.glob.min,
           // 3 at 60+ lists), not "only one list" (Carter, 2026-12-01).
-          + (one && !opts.moreHref ? '<p class="rnone">' + one + ' more on fewer than ' + ((st.glob && st.glob.min) || 2) + ' lists.</p>' : '');
+          + (one && !opts.moreHref ? lowList() : '');
+        // Rides short of the bar, listed rather than only counted (Carter,
+        // 2026-12-09, Colombia: "Can we see list here like we do at other
+        // spots"): no place number, by score, plain links to the coaster.
+        function lowList() {
+          var bar = (st.glob && st.glob.min) || 2;
+          low.sort(function (a, b) { return b.score - a.score || b.n - a.n; });
+          return '<p class="rnone">' + (rows.length ? one + ' more, on fewer than ' + bar + ' lists:' : 'No Global places here yet (that takes ' + bar + ' lists). Ranked so far:') + '</p>'
+            + '<div class="panel rlow">' + (st.allLow ? low : low.slice(0, FOLD)).map(function (r) {
+              var c = r.c, me = R && R[c.id];
+              return '<a class="crow" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">&ndash;</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
+                + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + '</span></span>'
+                + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
+                + '<span class="gmeta"><b></b>' + (me ? '<span class="gy">your #' + me + '</span>' : r.n + (r.n === 1 ? ' list' : ' lists')) + '</span></a>';
+            }).join("") + '</div>'
+            + (low.length > FOLD ? '<p class="rnone"><a class="rlowmore" href="#">' + (st.allLow ? "Show fewer" : "Show all " + low.length) + '</a></p>' : '');
+        }
       }
       el.innerHTML = '<div class="sect rhead"><span>' + E(opts.title ? opts.title(st.view) : "Rankings") + '</span>' + sw + '</div>' + body;
       Array.prototype.forEach.call(el.querySelectorAll("[data-rv]"), function (a) {
@@ -4398,6 +4414,8 @@
       });
       var mo = el.querySelector(".rmore");
       if (mo) mo.onclick = function (e) { e.preventDefault(); st.all = !st.all; draw(); };
+      var lm = el.querySelector(".rlowmore");
+      if (lm) lm.onclick = function (e) { e.preventDefault(); st.allLow = !st.allLow; draw(); };
     }
     // A Global row opens in place like every other coaster row, one at a time;
     // taps inside the open panel are openableCoasters' (links go, else close).
