@@ -3349,6 +3349,7 @@
   // of its own page (Flickr mostly; Carter, 2026-12-01).
   function photoFrom(p) {
     if (p.source === "coasterpedia") return "Coasterpedia";
+    if (p.source === "upload") return "Coaster Hub";   // a rider's own, approved on /photo-review
     var pg = String(p.page || "");
     if (/flickr\.com/i.test(pg)) return "Flickr";
     if (/wikimedia\.org|wikipedia\.org/i.test(pg) || p.source !== "openverse") return "Wikimedia";

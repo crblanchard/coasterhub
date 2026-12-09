@@ -2426,6 +2426,15 @@ async function coasterPhotos(env, id, all, skipPick, max) {
       }
     }
   } catch (e) { /* the plain order */ }
+  // Riders' own photos, approved on /photo-review (Carter, 2026-12-09), lead:
+  // they are of this ride as it stands, by someone who rode it. Newest first.
+  try {
+    const ups = (await env.DB.prepare("SELECT p.key, p.width, p.height, p.slug, p.at FROM photo_uploads p WHERE p.status = 'approved' AND (p.coaster_id = ?1 OR p.coaster_id IN (SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY p.reviewed_at DESC, p.id DESC LIMIT 24").bind(id).all()).results || [];
+    for (const u of ups.reverse()) {
+      list.unshift({ url: "/photos/" + u.key, thumb: "/photos/" + u.key, width: u.width || null, height: u.height || null,
+        author: "@" + u.slug, license: "", license_url: null, page: "/user/" + encodeURIComponent(u.slug), source: "upload", taken: null });
+    }
+  } catch (e) { /* no table yet: no uploads */ }
   if (pick) {
     const at = list.findIndex(p => p.url === pick.url), same = at >= 0 ? list[at] : null;
     if (at >= 0) list.splice(at, 1);
@@ -3581,7 +3590,7 @@ export default {
       const app = "CA3NDC8BLZ.org.coasterhub.app";
       return new Response(JSON.stringify({
         applinks: { details: [{ appIDs: [app], components: [
-          { "/": "/api/*", exclude: true }, { "/": "/avatars/*", exclude: true }, { "/": "/*" }] }] },
+          { "/": "/api/*", exclude: true }, { "/": "/avatars/*", exclude: true }, { "/": "/photos/*", exclude: true }, { "/": "/*" }] }] },
         webcredentials: { apps: [app] },
       }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
     }
@@ -3598,6 +3607,22 @@ export default {
       return new Response(obj.body, {
         headers: {
           "content-type": obj.httpMetadata && obj.httpMetadata.contentType || "image/png",
+          "cache-control": "public, max-age=31536000, immutable",
+        },
+      });
+    }
+
+    // Riders' uploaded coaster photos (Carter, 2026-12-09), from R2 like the
+    // avatars. The key carries a random token, so a pending photo is only seen
+    // by whoever has its address (the review page). Immutable: a key is never reused.
+    const ph = path.match(/^\/photos\/([A-Za-z0-9._-]{1,140})$/);
+    if (ph && request.method === "GET") {
+      if (!env.AVATARS) return new Response("not found", { status: 404 });
+      const obj = await env.AVATARS.get("photos/" + ph[1]);
+      if (!obj) return new Response("not found", { status: 404 });
+      return new Response(obj.body, {
+        headers: {
+          "content-type": obj.httpMetadata && obj.httpMetadata.contentType || "image/jpeg",
           "cache-control": "public, max-age=31536000, immutable",
         },
       });
@@ -3997,6 +4022,63 @@ export default {
           if (/no such table/i.test(String(e && e.message || e))) return err(503, "run migrations/236-coaster-photo-pick.sql first");
           throw e;
         }
+      }
+      // A rider's own photo of a coaster (Carter, 2026-12-09: "Upload photo ...
+      // photos must be taken by you ... set up a moderation page so I can review
+      // and approve photos before they go live"). Raw image body, already shrunk
+      // by the page; ?id= the coaster, ?w=&h= its size. It waits as 'pending'
+      // until an admin approves it on /photo-review. The table makes itself
+      // (migrations/389-photo-uploads.sql records it).
+      if (request.method === "POST" && path === "/api/photo-upload") {
+        if (!acct || !acct.slug) return err(401, "sign in first");
+        if (!env.AVATARS) return err(503, "photo uploads are not set up on this deployment yet");
+        const id = +url.searchParams.get("id");
+        if (!id) return err(400, "id required");
+        const c = await env.DB.prepare("SELECT id FROM coasters WHERE id = ?").bind(id).first();
+        if (!c) return err(404, "no such coaster");
+        const type = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+        const ext = AVATAR_TYPES[type];
+        if (!ext) return err(400, "that image has to be a PNG, JPEG or WebP");
+        const bytes = await request.arrayBuffer();
+        if (!bytes.byteLength) return err(400, "that image is empty");
+        if (bytes.byteLength > 6 * 1024 * 1024) return err(413, "that image is too big");
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS photo_uploads (id INTEGER PRIMARY KEY AUTOINCREMENT, coaster_id INTEGER NOT NULL, slug TEXT NOT NULL, key TEXT NOT NULL, width INTEGER, height INTEGER, status TEXT NOT NULL DEFAULT 'pending', at TEXT NOT NULL, reviewed_by TEXT, reviewed_at TEXT)").run();
+        // Twenty waiting at once is plenty for anyone; more is a flood.
+        const waiting = await env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE slug = ? AND status = 'pending'").bind(acct.slug).first();
+        if (waiting && waiting.n >= 20) return err(429, "you have 20 photos waiting for review already");
+        const w = Math.max(0, Math.min(20000, +url.searchParams.get("w") || 0)) || null, h = Math.max(0, Math.min(20000, +url.searchParams.get("h") || 0)) || null;
+        const key = id + "-" + randomToken().slice(0, 20) + "." + ext;
+        await env.AVATARS.put("photos/" + key, bytes, { httpMetadata: { contentType: type } });
+        await env.DB.prepare("INSERT INTO photo_uploads (coaster_id, slug, key, width, height, status, at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
+          .bind(id, acct.slug, key, w, h, new Date().toISOString()).run();
+        return json({ ok: true });
+      }
+      // The review queue (admins): ?status=pending (default), approved or rejected.
+      if (request.method === "GET" && path === "/api/photo-uploads") {
+        if (!adminOk(request, env, acct)) return err(401, "admins only");
+        const st = ["pending", "approved", "rejected"].includes(url.searchParams.get("status")) ? url.searchParams.get("status") : "pending";
+        try {
+          const rows = (await env.DB.prepare("SELECT p.id, p.coaster_id, p.slug, p.key, p.width, p.height, p.status, p.at, p.reviewed_by, p.reviewed_at, c.name, c.park FROM photo_uploads p LEFT JOIN coasters c ON c.id = p.coaster_id WHERE p.status = ? ORDER BY p.id " + (st === "pending" ? "ASC" : "DESC") + " LIMIT 200").bind(st).all()).results || [];
+          const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE status = 'pending'").first();
+          return json({ photos: rows.map(r => Object.assign(r, { url: "/photos/" + r.key })), pending: (n && n.n) || 0 });
+        } catch (e) {
+          if (/no such table/i.test(String(e && e.message || e))) return json({ photos: [], pending: 0 });
+          throw e;
+        }
+      }
+      // Approve or reject one (admins): {id, action: "approve" | "reject"}. A
+      // rejected photo's file is deleted; its row stays, so the queue shows it.
+      if (request.method === "POST" && path === "/api/photo-upload-review") {
+        if (!adminOk(request, env, acct)) return err(401, "admins only");
+        let b; try { b = await request.json(); } catch (e) { return err(400, "bad JSON"); }
+        const id = +b.id, act = b.action;
+        if (!id || (act !== "approve" && act !== "reject")) return err(400, "id and action (approve or reject) required");
+        let row; try { row = await env.DB.prepare("SELECT * FROM photo_uploads WHERE id = ?").bind(id).first(); } catch (e) { row = null; }
+        if (!row) return err(404, "no such photo");
+        await env.DB.prepare("UPDATE photo_uploads SET status = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ?")
+          .bind(act === "approve" ? "approved" : "rejected", (acct && acct.slug) || null, new Date().toISOString(), id).run();
+        if (act === "reject" && env.AVATARS) { try { await env.AVATARS.delete("photos/" + row.key); } catch (e) {} }
+        return json({ ok: true });
       }
       if (request.method === "GET" && path === "/api/park-riders") {
         const park = url.searchParams.get("park") || "";
