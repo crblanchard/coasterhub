@@ -721,6 +721,19 @@
     /* Names wrap rather than cut off: two "Big Thunder Mount…" were the same row. */
     .rrow .nm b{white-space:normal;overflow:visible}
   }
+  /* Editing on a phone: tighter rows and a × on the far right, after ↑ ↓,
+     to take a ride off the ranking (Carter, 2026-12-09: "compress everything
+     and put an x on the far right"). Swipe left still works too. */
+  @media (max-width:560px){
+    #mine:not(.readonly) .rrow{padding-top:4px;padding-bottom:4px;gap:7px}
+    #mine:not(.readonly) .rrow .nm b{font-size:.94rem}
+    #mine:not(.readonly) .rrow .nm .sub{font-size:.74rem}
+    #mine:not(.readonly) .rrow .acts button{width:30px;height:30px;font-size:.9rem}
+    #mine:not(.readonly) .rrow .acts{gap:3px}
+    #mine:not(.readonly) .rrow .del.lone{display:flex;order:99;width:30px;height:30px;margin-left:-4px;
+      border:1px solid var(--line);color:var(--muted);font-size:1.05rem}
+    #mine:not(.readonly) .swhint{display:none}
+  }
   .vsx{text-align:center}
   /* Who ranked a Global ride where (CoasterHub.whoByPlace) — the same rules
      as lists.css, which this page does not load. */
