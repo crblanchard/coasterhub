@@ -507,6 +507,10 @@
   #shared .srow .pos.rng{width:calc(var(--pd,3) * .78 * 1.08rem);min-width:0;flex:none;display:flex;justify-content:flex-end;white-space:nowrap;font-size:.9rem}
   @media (max-width:560px){ #shared .srow .pos.rng{width:calc(var(--pd,3) * .78 * 1.12rem);font-size:.92rem} }
   .rrow .pos.rng.long{font-size:.76rem;font-stretch:100%;letter-spacing:-.045em}
+  /* With a range in the list (JS adds .hasrng): one wider column for every row,
+     sized for "NN–NN", numbers right-aligned, no overhang. */
+  #ranklist.hasrng .rrow .pos,#ranklist.hasrng .rrow .pos.rng{width:calc((var(--pd,3) * 2 + 1) * .6rem);min-width:0;flex:none;display:flex;justify-content:flex-end;white-space:nowrap}
+  #mine.readonly #ranklist.hasrng .rrow .pos{margin-left:0}
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
   @media (max-width:560px){ .srow .rfl .cflag{width:17px;height:12.75px} }
   /* A category is all steel or all wood (Carter, 2026-11-22: "there aren't gonna be any
@@ -1747,6 +1751,11 @@ function renderRank(){
         
       +'</span>'+members+(b.g?'':statsFor(b.ids[0]))+'</div>';
   }).join('');
+  // A list with a tie or pair range ("82–83") widens the number column for
+  // every row so the range fits inside the card instead of spilling left
+  // past it (Carter, 2026-12-09: "number bleeds out of card"; this replaces
+  // the 2026-12-02 overhang).
+  el.classList.toggle('hasrng', !!el.querySelector('.pos.rng'));
   if($('mfoff')) $('mfoff').onclick=function(e){ e.preventDefault(); MSEL={}; LSEL={}; FQ=''; $('fq').value=''; mfDraw(); lfDraw(); renderRank(); };
   // The find box only earns its place on a list long enough to lose a ride in.
   $('findbar').hidden = ORDER.length < 15;
