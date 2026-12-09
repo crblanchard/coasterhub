@@ -417,3 +417,5 @@ Page 4: done.
   Still on a city centre, nothing better found: ShenZhen Children's Park, Jeddah Promenade, Village Theme
   Park (Kuwait), Moku Sphere (Chongqing), Helter Skelter Fun Park (Weymouth).
   Galaxy Park and Galaxy Park (Bolivia) share a pin and may be one park twice: ask Carter.
+- Alpine parks made by thetalbothound's adds (2026-12-09, migration 399), town-level pins: Montgenèvre,
+  La Colmiane, Val d'Allos, Risoul (France); Heimwehfluh, Kaisereggbahnen Schwarzsee, Jakobsbad (Switzerland).
