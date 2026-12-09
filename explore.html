@@ -71,6 +71,15 @@
     .xgrid.xsmall b{font-size:clamp(.8rem,3.5vw,1.02rem)}
     .xgrid.xsmall span{font-size:clamp(.68rem,3vw,.78rem)}
   }
+  .xtrip{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:16px 18px;border-radius:14px;
+    background-color:var(--tint2);border:1.5px solid var(--accent2);color:var(--fg);text-decoration:none}
+  .xtrip svg{flex:none;color:var(--accent2)}
+  .xtrip .xt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .xtrip b{font-size:1.2rem;font-weight:800}
+  .xtrip .xt span{color:var(--muted);font-size:.85rem}
+  .xtrip .xa{flex:none;color:var(--accent2);font-size:1.3rem;font-weight:700}
+  .xtrip:hover{background-color:var(--tint)}
+  .xgrid.xbig.x3.x2{grid-template-columns:1fr 1fr}
   .sughead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
   .sughead a{color:var(--accent2);font-weight:600;font-size:.9rem;text-decoration:none}
 </style>
@@ -108,10 +117,16 @@
          planner then second line is parks / coasters smaller than the top").
          Manufacturers and Locations stay a search away, on the sitemap and in
          the footer, and in every coaster's and park's own links. -->
-    <div class="xgrid xbig x3">
+    <!-- The Trip planner on its own, full width and lit (Carter, 2026-12-09:
+         "make trip planner more prominent"); Map and Near me under it. -->
+    <a class="xtrip" href="/trip">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span class="xt"><b>Trip planner</b><span>Pick parks and see how many new credits each one is worth</span></span>
+      <span class="xa" aria-hidden="true">&rarr;</span>
+    </a>
+    <div class="xgrid xbig x3 x2">
       <a href="/map"><b>Map</b><span>Every park</span></a>
       <a href="/parks?sort=near"><b>Near me</b><span>By distance</span></a>
-      <a href="/trip"><b>Trip planner</b><span>Plan a trip</span></a>
     </div>
     <div class="xgrid xsmall">
       <a href="/parks"><b>Parks</b><span id="x_parks">&nbsp;</span></a>
