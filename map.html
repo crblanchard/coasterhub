@@ -318,15 +318,18 @@ Promise.all([
   // the rider has any credit there. A closed one counts: it was still a visit.
   var P={};
   Object.keys(parks).forEach(function(name){
-    P[name]={ name:name, lat:parks[name].lat, lon:parks[name].lon, region:parks[name].region||'', open:[], closed:[] };
+    P[name]={ name:name, lat:parks[name].lat, lon:parks[name].lon, region:parks[name].region||'', open:[], closed:[], soon:[] };
   });
+  // A ride still being built is not operating (Carter, 2026-12-09: Magic
+  // Mountain's Thrill Glider and the 2028 one were in its operating list): it
+  // gets its own "under construction" list and stays out of every count.
   coasters.forEach(function(c){
     if(!c.park || !P[c.park]) return;
-    (c.closed ? P[c.park].closed : P[c.park].open).push(c);
+    (c.closed ? P[c.park].closed : c.building ? P[c.park].soon : P[c.park].open).push(c);
   });
   var all=Object.keys(P).map(function(k){ return P[k]; });
   all.forEach(function(p){
-    p.open.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.closed.sort(function(a,b){ return a.name.localeCompare(b.name); });
+    p.open.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.soon.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.closed.sort(function(a,b){ return a.name.localeCompare(b.name); });
     p.been = !!log && p.open.concat(p.closed).some(function(c){ return MINE[c.id]; });
   });
   var placed=all.filter(function(p){ return p.lat!=null && p.lon!=null; });
@@ -376,6 +379,7 @@ Promise.all([
     } else if(log) h+=' · '+ridden+' ridden';
     h+='</div>';
     if(p.open.length) h+='<ul>'+p.open.map(row).join('')+'</ul>';
+    if(p.soon.length) h+='<div class="n dead">'+p.soon.length+' under construction</div><ul class="dead">'+p.soon.map(row).join('')+'</ul>';
     if(p.closed.length) h+='<div class="n dead">'+p.closed.length+' defunct</div><ul class="dead">'+p.closed.map(row).join('')+'</ul>';
     return h+'</div>';
   }
