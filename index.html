@@ -410,6 +410,8 @@
   .otdcard .oyr:not(.open) .newc{display:none}
   .otdcard .oyr .newc{margin:8px 0 10px}
   .otdcard .oyr + .oyr{margin-top:6px}
+  .otdcard .oopen + .oyr{margin-top:6px}
+  .otdcard p.oopen{margin:0 0 6px}
   .otdcard .newc a{font-weight:600}
 
   /* Rank call to action: until you have ranked ten, a card instead of an empty top ten. */
@@ -802,8 +804,20 @@ CoasterHub.me().then(function(acct){
         var y = x.d.slice(0, 4), c = byId[x.c], b = (byYr[y] = byYr[y] || { n: 0, parks: {}, times: {}, order: [] }); b.n++;
         if (c) { b.parks[c.park] = 1; if (!b.times[x.c]) b.order.push(c); b.times[x.c] = (b.times[x.c] || 0) + 1; } });
       var yrs = Object.keys(byYr).sort().reverse().slice(0, 3);
-      if (yrs.length) {
-        $('otdcard').innerHTML = '<span class="lab2">On this day</span>' + yrs.map(function(y){
+      // And coasters you've ridden that opened on this date (Carter, 2026-12-09:
+      // "Ride opening dates would be cool"): only exact opening days, round
+      // anniversaries first (every 5 years), then the oldest; three at most.
+      var seenC = {}, opens = [];
+      log.forEach(function(x){ var c = byId[x.c]; if (!c || seenC[c.id]) return; seenC[c.id] = 1;
+        if (c.openedPrec !== 'day' || !c.opened || c.opened.slice(5) !== md) return;
+        var ago = now.getFullYear() - (+c.opened.slice(0, 4)); if (ago > 0) opens.push({ c: c, ago: ago }); });
+      opens.sort(function(a, b){ return ((b.ago % 5 === 0) - (a.ago % 5 === 0)) || b.ago - a.ago; });
+      opens = opens.slice(0, 3);
+      if (yrs.length || opens.length) {
+        $('otdcard').innerHTML = '<span class="lab2">On this day</span>' + opens.map(function(o){
+          return '<p class="oopen"><a href="' + CoasterHub.coasterHref(o.c) + '">' + esc(o.c.name) + '</a> opened <span class="ago">'
+            + o.ago + (o.ago === 1 ? ' year' : ' years') + ' ago</span> at <a href="' + CoasterHub.parkHref(o.c.park) + '">' + esc(o.c.park) + '</a></p>'; }).join('')
+          + yrs.map(function(y){
           var ago = now.getFullYear() - (+y), b = byYr[y];
           var dday = y + '-' + md;
           return '<div class="oyr"><p><span class="ago">' + ago + (ago === 1 ? ' year' : ' years') + ' ago</span> &middot; '
