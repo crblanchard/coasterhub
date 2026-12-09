@@ -723,7 +723,7 @@
   }
   /* Editing on a phone: tighter rows and a × on the far right, after ↑ ↓,
      to take a ride off the ranking (Carter, 2026-12-09: "compress everything
-     and put an x on the far right"). Swipe left still works too. */
+     and put an x on the far right"). Swipe left still works, and the hint says so. */
   @media (max-width:560px){
     #mine:not(.readonly) .rrow{padding-top:4px;padding-bottom:4px;gap:7px}
     #mine:not(.readonly) .rrow .nm b{font-size:.94rem}
@@ -732,7 +732,6 @@
     #mine:not(.readonly) .rrow .acts{gap:3px}
     #mine:not(.readonly) .rrow .del.lone{display:flex;order:99;width:30px;height:30px;margin-left:-4px;
       border:1px solid var(--line);color:var(--muted);font-size:1.05rem}
-    #mine:not(.readonly) .swhint{display:none}
   }
   .vsx{text-align:center}
   /* Who ranked a Global ride where (CoasterHub.whoByPlace) — the same rules
@@ -897,7 +896,7 @@
         <button class="ghost" type="button" id="gather">Gather them</button>
       </div>
       <div class="findbar" id="findbar" hidden><input type="search" id="fq" placeholder="Find in this list&hellip;" autocomplete="off" aria-label="Find in this list"></div>
-      <p class="edithint">Drag the handle, or tap a number to move it to a spot.<span class="swhint"> Swipe left to remove.</span></p>
+      <p class="edithint">Drag the handle, or tap a number to move it to a spot.<span class="swhint"> Swipe left to remove a ride from your ranking.</span></p>
       <div class="rank" id="ranklist"></div>
       <div class="hint" id="rank_empty" style="display:none">Nothing ranked yet.</div>
     </div>
