@@ -779,6 +779,17 @@ button,input,select,textarea{font-family:inherit}
 .followlist .fr .u{color:var(--muted);font-size:.8rem;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .followlist .none{color:var(--muted);font-size:.9rem;padding:7px 0}
+/* Name and @name: side by side on a computer, the @name under the name on a
+   phone, where a long list goes into two columns (profile.html drawList). */
+.followlist .fwho{display:contents}
+@media (max-width:699px){
+  .followlist .fwho{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+  .followlist .fwho a,.followlist .fwho .u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .followlist .fwho .u{font-size:.72rem}
+  .followlist.pcols{display:grid;column-gap:16px;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-flow:column;grid-template-rows:repeat(var(--rp,1),auto)}
+  .followlist.pcols .fr{min-width:0;border-bottom:1px solid var(--soft)}
+}
 .profedit .panel{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px;
   background:var(--well)}
 .profedit .panel .msg{margin-bottom:0}
