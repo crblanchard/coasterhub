@@ -404,12 +404,12 @@
     .hero.compact h1{font-size:1.65rem}
     /* Except the two buttons, which make the band taller so the small
        skyline stands in its bottom-right corner, under them. */
-    .hero.compact .container > p.loglinks:not([hidden]){display:flex;margin-top:10px}
+    .hero.compact .container > p.loglinks:not([hidden]){display:flex;margin-top:22px}
   }
   @media (max-width:680px){
-    html.pg-log .hero:has(#loglinks:not([hidden])){padding-bottom:calc(var(--hero-b,20px) + 8px)!important;
+    html.pg-log .hero:has(#loglinks:not([hidden])){padding-bottom:calc(var(--hero-b,20px) + 10px)!important;
       background-image:url(/skyline-paint-night.svg?v=11),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;
-      background-size:auto 52px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
+      background-size:auto 84px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
     :root[data-theme="light"].pg-log .hero:has(#loglinks:not([hidden])){
       background-image:url(/skyline-paint-day.svg?v=11),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
   }
