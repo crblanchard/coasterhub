@@ -3018,11 +3018,20 @@ function openHH(id, mates, g){
   } else if(fam && !g && !fam.racing){
     // Others of it ridden: ask first, together or just this one (askRacing).
     if(MINE.some(function(x){ return x!==id && CLONE[x]===fam && ORDER.indexOf(x)<0; })) return askRacing(id);
+    // The rest of it you already ranked on their own ("Just this one"): this one
+    // is ranked on its own too, by its own name. It used to come up as the
+    // category, "Batman clones · You've ridden 1" (Carter, 2026-12-09: "if
+    // you're ranking individual coasters this doesn't work").
+    if(fam.ids.some(function(x){ return x!==id && PULLED[x] && ORDER.indexOf(x)>=0; })){
+      PULLED[id]=1; CATS.pulled=(CATS.pulled||[]).concat([id]); delete CLONE[id];
+      markPrefs(); fam=null;
+    } else {
     // The first of a category: it is the category being placed, so the card
     // says "Vekoma Roller Skaters", not K3 (Carter, 2026-10-05), and every
     // other one you have ridden comes with it.
     g=fam;
     mates=MINE.filter(function(x){ return x!==id && CLONE[x]===fam && ORDER.indexOf(x)<0; });
+    }
   }
   if(!ORDER.length){ ORDER=ORDER.concat([id]).concat(mates);
     markDirty(); renderRank(); renderAdd(); setView('rank'); if(RQ) setTimeout(nextRQ,0); return; }
