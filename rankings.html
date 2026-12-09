@@ -3052,6 +3052,16 @@ function openHH(id, mates, g){
 }
 // Which entry to compare against next, or -1 when the spot is fully confirmed.
 function nextHH(){
+  // The first pick is a random row from the middle 20%, not the exact middle,
+  // so a run of new coasters doesn't open on the same one every time (Carter,
+  // 2026-12-09). Still close to halving, so it costs at most a pick.
+  if(hh.lo<hh.hi && hh.asked===0 && hh.hi-hh.lo>=5){
+    if(hh.first==null){
+      var span=hh.hi-hh.lo, a=hh.lo+Math.floor(span*0.4), z=hh.lo+Math.ceil(span*0.6)-1;
+      hh.first=a+Math.floor(Math.random()*(Math.max(z,a)-a+1));
+    }
+    return hh.first;
+  }
   if(hh.lo<hh.hi) return Math.floor((hh.lo+hh.hi)/2);
   if(hh.lo-1>=0 && hh.cmp[hh.lo-1]===undefined) return hh.lo-1;          // the one above
   if(hh.lo<hh.B.length && hh.cmp[hh.lo]===undefined) return hh.lo;        // the one below
