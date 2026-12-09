@@ -146,6 +146,11 @@
   .ctl.filt.shut .fbody{display:none}
   .ctl.filt .ftog:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
   .ctl.filt select + .closedbox, .ctl.filt label + .closedbox{margin-top:2px;padding-top:6px;border-top:1px solid var(--line)}
+  /* With a log, Closed parks sits under Not visited (or Neither of you): it only
+     ever adds parks nobody has been to (Carter, 2026-12-09), so it is that
+     box's sub-option, indented, and dimmed while that box is off. */
+  .ctl.filt label.closedbox.sub{margin-top:0;padding-top:0;border-top:0;padding-left:22px;font-size:.92em}
+  .ctl.filt label.closedbox.sub.off{opacity:.45}
   .ctl.filt select{display:block;width:100%;margin:5px 0 3px;background-color:var(--well);color:var(--fg);
     border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:.8rem;cursor:pointer}
   /* City names, drawn by the page (see drawCities). A dot and a name beside
@@ -618,22 +623,25 @@ Promise.all([
   filt.addTo(map);
   function drawFilt(){
     if(!fbox) return;
-    var h='';
+    var h='', parent=CMP ? 'neither' : 'not';
+    var nGone=placed.filter(gone).length;
+    var closed=function(sub){
+      return '<label class="closedbox'+(sub?' sub'+(SHOW[parent]?'':' off'):'')+'"><input type="checkbox" id="closedtoo"'+(CLOSEDTOO?' checked':'')+(sub&&!SHOW[parent]?' disabled':'')+'>'
+        +'<span class="sw dead"></span>Closed parks <small>'+nGone.toLocaleString()+'</small></label>';
+    };
     if(log){
       var cnt={}; placed.forEach(function(p){ var k=kind(p); cnt[k]=(cnt[k]||0)+1; });
       if(!CMP){
-        h+=box('been','Visited',cnt.been||0,RAMPS.blue)+box('not','Not visited',cnt.not||0,RAMPS.yellow);
+        h+=box('been','Visited',cnt.been||0,RAMPS.blue)+box('not','Not visited',cnt.not||0,RAMPS.yellow)+closed(true);
       } else {
         h+=box('both','Both of you',cnt.both||0,RAMPS.green)
           +box('me','Only '+(others?YOU:'you'),cnt.me||0,RAMPS.blue)
           +box('them','Only '+CMP.name,cnt.them||0,RAMPS.red)
-          +box('neither','Neither of you',cnt.neither||0,RAMPS.yellow);
+          +box('neither','Neither of you',cnt.neither||0,RAMPS.yellow)+closed(true);
       }
       h+='<select id="cmp" aria-label="Compare with"><option value="">Compare with…</option>'+cmpOptions()+'</select>';
     }
-    var nGone=placed.filter(gone).length;
-    h+='<label class="closedbox"><input type="checkbox" id="closedtoo"'+(CLOSEDTOO?' checked':'')+'>'
-      +'<span class="sw dead"></span>Closed parks <small>'+nGone.toLocaleString()+'</small></label>';
+    if(!log) h+=closed(false);
     // Only worth folding when there is more than the one Closed parks box.
     if(log){
       fbox.innerHTML='<button type="button" class="ftog" aria-expanded="'+(FOPEN?'true':'false')+'">Filters'+CHEV+'</button><div class="fbody">'+h+'</div>';
@@ -647,7 +655,8 @@ Promise.all([
     if(ct) ct.onchange=function(){ CLOSEDTOO=this.checked; try{ localStorage.setItem('ch_map_closed', CLOSEDTOO?'1':'0'); }catch(e){} refresh(); };
     Array.prototype.forEach.call(fbox.querySelectorAll('input[data-k]'),function(el){
       el.onchange=function(){
-        var was=ownOnly(); SHOW[this.getAttribute('data-k')]=this.checked;
+        var was=ownOnly(), k=this.getAttribute('data-k'); SHOW[k]=this.checked;
+        if(k===parent && ct){ ct.disabled=!this.checked; ct.parentNode.classList.toggle('off',!this.checked); }
         if(ownOnly()!==was) placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
         refresh();
       };
