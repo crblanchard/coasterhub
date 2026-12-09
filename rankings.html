@@ -491,6 +491,10 @@
   #ranklist .rrow .pos,#shared .srow .pos{min-width:calc(var(--pd,3) * .78em);text-align:center}
   /* Further left still, past the start of the separator lines (Carter, 2026-12-02: "fine if it bleeds over"). */
   #mine.readonly #ranklist .rrow .pos,#shared .srow .pos{margin-left:-14px}
+  /* An opened row's shaded card reaches those 14px too, so the number sits
+     inside it (Carter, 2026-12-09: "numbers bleed" out of an open row). A
+     shadow, not a margin, so nothing in the row moves when it opens. */
+  #mine.readonly #ranklist .rrow.tap.open,#shared .srow:has(.stog[aria-expanded="true"]){box-shadow:-14px 0 0 var(--soft)}
   /* An empty flag slot, the flag's width. */
   .rfl0{width:20px;height:1px}
   @media (max-width:560px){ .rfl0{width:17px} }
