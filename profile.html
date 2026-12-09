@@ -279,6 +279,11 @@
   .lost .lr .ln span{display:block;color:var(--muted);font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lost .lr .lw{flex:none;color:var(--muted);font-size:.8rem;font-weight:600;text-align:right;white-space:nowrap}
   .lost .lr .lw .now{display:block;color:var(--accent2);text-decoration:none}
+  /* A long "now at" park wraps in its own half of the row instead of running
+     over the ride's name (Carter, 2026-12-09: "now at text bleeds"). */
+  .lost .lr .ln{flex:1 1 auto}
+  .lost .lr:has(.now) .lw{flex:0 1 auto;max-width:55%;white-space:normal}
+  .lost .lr .lw .now{line-height:1.3;margin-top:2px}
   .lost .lr .lw .now:hover{text-decoration:underline}
   .lostmore{background:none;border:0;font:inherit;font-size:.86rem;font-weight:600;color:var(--accent2);padding:10px 0 0;cursor:pointer}
   @media (max-width:680px){
