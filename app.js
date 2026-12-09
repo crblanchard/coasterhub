@@ -3208,7 +3208,7 @@
         // Out of what still RUNS (critique, 2026-10-02): a defunct one is a
         // count you can no longer add to, so "19 of 23" with three gone read
         // as four to go. A list that is all defunct counts all of it.
-        var live = cs.filter(function (c) { return !c.closed; }), base = live.length ? live : cs;
+        var live = cs.filter(isLive), base = live.length ? live : cs;
         var rode = base.filter(function (c) { return y.rides[c.id]; }).length, left = base.length - rode;
         // No word "operating" in it: the Operating tile right beside it says
         // what the number is out of, and with it the line wrapped on a phone.
@@ -3905,9 +3905,12 @@
   // the same rule as the you line; all of it when none does. "" signed out.
   function riddenOf(cs, mine) {
     if (!mine || !cs.length) return "";
-    var live = cs.filter(function (c) { return !c.closed; }), base = live.length ? live : cs;
+    var live = cs.filter(isLive), base = live.length ? live : cs;
     return base.filter(function (c) { return mine[c.id]; }).length + "/" + base.length + " ridden";
   }
+  // Running now: not closed and not still being built (Carter, 2026-12-09:
+  // Magic Mountain said 18 operating with two rides not open yet).
+  function isLive(c) { return !c.closed && !c.building; }
   function countsTag(open, gone) {
     // Stacked on a phone (vct), so the name keeps the width.
     return '<span class="ct vct">' + (open + gone ? '<span>' + open + ' operating</span>' + (gone ? '<i> \u00b7 </i><span>' + gone + ' defunct</span>' : '') : '<span>No coasters</span>') + '</span>';
@@ -4929,7 +4932,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;

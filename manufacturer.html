@@ -89,7 +89,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261209c"></script>
+<script src="/app.js?v=20261209d"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('manufacturer');
@@ -165,7 +165,7 @@ function index(BY, MINE){
   var list=Object.keys(BY).map(function(m){
     var cs=BY[m], models={};
     cs.forEach(function(c){ modelsOf(c).forEach(function(k){ models[k]=(models[k]||0)+1; }); });
-    return { name:m, cs:cs, n:cs.length, open:cs.filter(function(c){ return !c.closed; }).length,
+    return { name:m, cs:cs, n:cs.length, open:cs.filter(CoasterHub.isLive).length, gone:cs.filter(function(c){ return c.closed; }).length,
              models:models, nm:Object.keys(models).length, got:MINE ? cs.filter(function(c){ return MINE[c.id]; }).length : null };
   }).sort(function(a,b){ return a.name.localeCompare(b.name, undefined, {sensitivity:'base'}); });
   var BYN={}; list.forEach(function(m){ BYN[m.name]=m; });
@@ -180,7 +180,7 @@ function index(BY, MINE){
     $('mlist').innerHTML=list.filter(function(m){ return !q || m.name.toLowerCase().indexOf(q)>=0; }).map(function(m){
       return '<a class="crow std mk" data-mk="'+esc(m.name)+'" href="'+esc(CoasterHub.makerHref(m.name))+'">'
         +'<span class="two"><span class="cn">'+esc(m.name)+'</span><span class="pk">'+m.nm+' model'+(m.nm===1?'':'s')+'</span></span>'
-        +CoasterHub.countsTag(m.open, m.n-m.open)+'</a>';
+        +CoasterHub.countsTag(m.open, m.gone)+'</a>';
     }).join('') || '<div style="padding:16px;color:var(--muted)">No manufacturer by that name.</div>';
   }
   // The open panel (Carter, 2026-09-27): four numbers in two columns —
@@ -197,12 +197,12 @@ function index(BY, MINE){
     var pre=modelPrefix(m.name, Object.keys(m.models));
     var ms=Object.keys(m.models).sort(function(a,b){ return shortModel(a,pre).localeCompare(shortModel(b,pre), undefined, {sensitivity:'base'}); });
     var kv=function(l,v){ return '<div class="kv"><span>'+E(l)+'</span><b>'+E(v)+'</b></div>'; };
-    var left=kv('Operating', m.open)+kv('Defunct', m.n-m.open);
+    var left=kv('Operating', m.open)+kv('Defunct', m.gone);
     var right=kv('Years built', years(m.cs)||'\u2014')+(m.got!=null ? kv('You\u2019ve ridden', m.got+' of '+m.n) : '');
     var row=function(label, list, g, href){
-      var op=list.filter(function(c){ return !c.closed; }).length, y=years(list);
+      var op=list.filter(CoasterHub.isLive).length, y=years(list);
       return '<a class="crow std mk"'+(href?' href="'+E(href)+'"':'')+'><span class="two"><span class="cn">'+E(label)+'</span><span class="pk">'+E(y||'')+'</span></span>'
-        +CoasterHub.countsTag(op, list.length-op)+'</a>';
+        +CoasterHub.countsTag(op, list.filter(function(c){ return c.closed; }).length)+'</a>';
     };
     var byM={}; m.cs.forEach(function(c){ (modelsOf(c).length ? modelsOf(c) : ['']).forEach(function(k){ (byM[k]=byM[k]||[]).push(c); }); });
     var nog=MINE ? (byM['']||[]).filter(function(c){ return MINE[c.id]; }).length : 0;
@@ -243,7 +243,7 @@ function one(name, cs, MINE){
   CoasterHub.crumbs($('crumb'), [['Manufacturers','/manufacturers'],[name]]);
   CoasterHub.kindLine($('hero_sub'), 'Manufacturer');
   CoasterHub.youStrip($('you'), cs, null, 'Not ridden yet');
-  var open=cs.filter(function(c){ return !c.closed; }).length;
+  var open=cs.filter(CoasterHub.isLive).length;
   var byModel={};
   cs.forEach(function(c){ (modelsOf(c).length ? modelsOf(c) : ['']).forEach(function(k){ (byModel[k]=byModel[k]||[]).push(c); }); });
   // A–Z, like every list with no sort menu (Carter, 2026-09-28); no model last.
@@ -252,7 +252,7 @@ function one(name, cs, MINE){
   if(byModel['']) models.push('');
   // Three tiles, the same three slots on every database page (critique,
   // 2026-10-02): Operating · Defunct (only when there are any) · this page's own.
-  $('tiles').innerHTML=tile(open,'Operating')+(cs.length-open ? tile(cs.length-open,'Defunct') : '')
+  $('tiles').innerHTML=tile(open,'Operating')+(cs.filter(function(c){ return c.closed; }).length ? tile(cs.filter(function(c){ return c.closed; }).length,'Defunct') : '')
     +tile(models.filter(Boolean).length,'Models');
   $('body').innerHTML='<div class="sect">Models</div><div class="panel mlist" id="modellist">'+models.map(function(mo){
     var list=byModel[mo].slice().sort(CoasterHub.needFirst(MINE));   // ones you need first (2026-10-01)
@@ -261,12 +261,12 @@ function one(name, cs, MINE){
     // reads like the rows around it — its name over what it is (how many still
     // run, the years built), your ridden/total in grey the way the
     // /manufacturers panel shows it, and a chevron that says it opens.
-    var op=list.filter(function(c){ return !c.closed; }).length, yrs=years(list);
+    var op=list.filter(CoasterHub.isLive).length, yrs=years(list);
     // Your ridden/total in grey beside the years (critique, 2026-10-02).
     var sub=[yrs, CoasterHub.riddenOf(list, MINE)].filter(Boolean).join(' \u00b7 ');
     return '<details class="mdl" id="'+esc(mo ? CoasterHub.slugify(mo) : 'no-model')+'"><summary>'
       +'<span class="mtwo"><span class="nm">'+esc(mo ? shortModel(mo, PRE) : 'No model on file')+'</span><span class="msub">'+esc(sub)+'</span></span>'
-      +CoasterHub.countsTag(op, list.length-op)+'</summary>'
+      +CoasterHub.countsTag(op, list.filter(function(c){ return c.closed; }).length)+'</summary>'
       +(mo ? '<a class="crow mlink" href="'+esc(CoasterHub.makerHref(name, mo))+'"><span class="cn">Model page &rarr;</span></a>' : '')
       +list.map(function(c){ return crow(c, MINE); }).join('')+'</details>';
   }).join('')+'</div>'
@@ -325,8 +325,8 @@ function model(maker, mo, cs, MINE){
   CoasterHub.kindLine($('hero_sub'), 'Model', maker, CoasterHub.makerHref(maker));
   CoasterHub.crumbs($('crumb'), [['Manufacturers','/manufacturers'],[maker, CoasterHub.makerHref(maker)],[mo]]);
   CoasterHub.youStrip($('you'), cs, null, 'Not ridden yet');
-  var open=cs.filter(function(c){ return !c.closed; }).length;
-  $('tiles').innerHTML=tile(open,'Operating')+(cs.length-open ? tile(cs.length-open,'Defunct') : '')
+  var open=cs.filter(CoasterHub.isLive).length;
+  $('tiles').innerHTML=tile(open,'Operating')+(cs.filter(function(c){ return c.closed; }).length ? tile(cs.filter(function(c){ return c.closed; }).length,'Defunct') : '')
     +tile(years(cs)||'—','Years built');
   // No Statistics block (Carter, 2026-09-29: "remove stats from model pages").
   var rows=cs.slice().sort(CoasterHub.needFirst(MINE));   // ones you need first (2026-10-01)
