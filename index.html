@@ -899,9 +899,23 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
     var x=top[n], c=byId[x.id];
     fetch('/api/coaster-photo?id='+x.id).then(function(res){ return res.ok?res.json():null; }).then(function(j){
       var p=j&&j.photos&&j.photos[0]; if(!p) return tryAt(n+1);
-      var u=CoasterHub.photoSize(p.thumb||p.url, 1280), img=new Image();
-      img.referrerPolicy='no-referrer';
-      img.onload=function(){
+      // Sizes to fall back through (Carter, 2026-12-09: "Sometimes photos don't
+      // load on the homepage"): Commons refuses a 1280px copy of a smaller
+      // photo, so 960, then the stored thumb, then the file itself, as the
+      // carousel does; a size that hangs for 8 seconds counts as failed.
+      var steps=[CoasterHub.photoSize(p.thumb||p.url, 1280), CoasterHub.photoSize(p.thumb||p.url, 960), p.thumb, p.url]
+        .filter(function(v,i,a){ return v && a.indexOf(v)===i; }), si=0, u, img, timer, done=false;
+      function next(){
+        clearTimeout(timer);
+        if(done) return;
+        if(si>=steps.length){ done=true; return tryAt(n+1); }
+        u=steps[si++]; img=new Image(); img.referrerPolicy='no-referrer';
+        img.onload=shown; img.onerror=next;
+        timer=setTimeout(function(){ img.onload=img.onerror=null; next(); }, 8000);
+        img.src=u;
+      }
+      function shown(){
+        clearTimeout(timer); if(done) return; done=true;
         var el=document.getElementById('featc');
         el.href=CoasterHub.coasterHref(c); el.removeAttribute('aria-hidden');
         el.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")';
@@ -927,8 +941,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
         var ch=document.querySelector('#featc .chips');
         while(ch && ch.children.length>1 && ch.scrollWidth>ch.clientWidth+1) ch.lastElementChild.remove();
       };
-      img.onerror=function(){ tryAt(n+1); };
-      img.src=u;
+      next();
     }).catch(function(){ tryAt(n+1); });
   })(0);
 }).catch(function(){ document.getElementById('featwrap').hidden=true; });
