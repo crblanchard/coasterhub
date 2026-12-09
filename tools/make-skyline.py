@@ -205,11 +205,16 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # The track up and down as one line each, like the arch (Carter, 2026-12-09:
     # two rails twisting read as a double helix, and rails with ties were too
     # busy). The quarter twist going up and the three-quarter one coming down
-    # are not drawn.
-    S(ln(c-hw(4),4,c-hw(SH),SH),1.5)
+    # are one rail winding out and back (wind).
+    def wind(sg,h0,h1,deg):
+        # one rail swinging out from the line and back, a bump per half turn:
+        # the twist read as the track winding round the spine (Carter, 2026-12-09)
+        n=max(2,int(abs(h1-h0)/2))
+        return 'M'+' L'.join('%.1f %.1f'%(X(c+sg*(hw(0)+4.5*math.sin(math.radians(2*deg*i/n)))),Y(h0+(h1-h0)*i/n)) for i in range(n+1))
+    S(ln(c-hw(4),4,c-hw(230),230)+' '+wind(-1,230,330,90)+' '+ln(c-hw(330),330,c-hw(SH),SH),1.5)
     arch=[(c-40*math.cos(math.radians(a)),SH+40*math.sin(math.radians(a))) for a in range(0,181,3)]
     S(poly(arch),1.5)
-    S(ln(c+hw(SH),SH,c+hw(4),4),1.5)
+    S(ln(c+hw(SH),SH,c+hw(330),330)+' '+wind(1,330,128,270)+' '+ln(c+hw(128),128,c+hw(4),4),1.5)
     if light:
         L(ln(c-hw(4),4,c-hw(SH),SH),X(SH-4),part='coaster'); L(poly(arch),plen(arch),part='coaster'); L(ln(c+hw(SH),SH,c+hw(4),4),X(SH-4),part='coaster')
         beacons.append((X(c),Y(432)-2))
