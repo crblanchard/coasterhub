@@ -1785,7 +1785,7 @@
         return;
       }
       var by = {}; USERS.forEach(function (u) { by[u.slug] = u; });
-      var short = !ALL && FRIENDS && FRIENDS.length;
+      var short = FRIENDS && FRIENDS.length;
       if (!short) { box.innerHTML = USERS.slice().sort(byCred).map(riderItem).join(""); return; }
       var shown = {}, h = "";
       var add = function (u) { if (u && !shown[u.slug]) { shown[u.slug] = 1; h += riderItem(u); } };
@@ -1793,7 +1793,10 @@
       if (slug && by[slug] && slug !== ME && FRIENDS.indexOf(slug) < 0) { h += '<div class="rbhd">Viewing</div>'; add(by[slug]); }
       h += '<div class="rbhd">Friends</div>';
       FRIENDS.map(function (s) { return by[s]; }).filter(Boolean).sort(byCred).forEach(add);
-      h += '<button type="button" class="rbitem rball">All ' + USERS.length + " riders\u2026</button>";
+      // "All riders" opens the rest under your friends, not a search
+      // (Carter, 2026-12-09): the click scrolls to this heading.
+      if (ALL) { h += '<div class="rbhd rbhall">All riders</div>'; USERS.slice().sort(byCred).forEach(add); }
+      else h += '<button type="button" class="rbitem rball">All ' + USERS.length + " riders\u2026</button>";
       box.innerHTML = h;
     }
     fill();
@@ -1882,7 +1885,10 @@
     menu.addEventListener("click", function (e) {
       e.stopPropagation();                // the search box is inside: typing must not close it
       if (e.target.closest && e.target.closest(".rball")) {
-        ALL = true; rows(""); var q0 = menu.querySelector(".rbq"); if (q0) q0.focus(); return;
+        ALL = true; rows("");
+        var bx = menu.querySelector(".rbscroll"), hd = menu.querySelector(".rbhall");
+        if (bx && hd) bx.scrollTo({ top: bx.scrollTop + hd.getBoundingClientRect().top - bx.getBoundingClientRect().top, behavior: "instant" });
+        return;
       }
       var b = e.target;
       while (b && b !== menu && !(b.className && String(b.className).indexOf("rbitem") >= 0)) {
