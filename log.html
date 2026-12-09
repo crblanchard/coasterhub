@@ -67,10 +67,10 @@
   #importlink:hover{text-decoration:underline}
   /* The other two ways in, under the panels rather than over them: they were
      two of the four lines you read before reaching the park box. */
-  .loglinks{margin:22px 0 0;display:flex;gap:0 14px;flex-wrap:wrap;align-items:baseline;
-    color:var(--muted);font-size:var(--fs-s)}
-  .loglinks a{color:var(--accent2);font-weight:600;text-decoration:none;padding:6px 0}
-  .loglinks a:hover{text-decoration:underline}
+  .loglinks{margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap}
+  .loglinks a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;color:var(--accent2);font-weight:700;font-size:.92rem;
+    text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background-color:var(--panel)}
+  .loglinks a:hover{border-color:var(--accent2);text-decoration:none}
   .loglinks #importlink{margin-left:0}
   .modehint{color:var(--muted);font-size:var(--fs-s);margin:0 0 14px;max-width:74ch}
   .modehint:empty{display:none}
@@ -476,6 +476,11 @@
     <p class="note">Rides go to this rider&rsquo;s count. Yours unless you change it.</p>
   </div>
 
+  <!-- Above the search now, as two buttons (Carter, 2026-12-09: "make the log
+       past credits button more prominent ... above the search bar with import"). -->
+  <p class="loglinks">
+    <a href="/welcome?add=1" id="addpast">Add past credits &rarr;</a><a href="/import" id="importlink">Import a list &rarr;</a></p>
+
   <!-- No uppercase field labels any more. Two of them, over controls that
        already say what they are ("— pick a park —", "Search every coaster"),
        were two rows of shouting between you and the thing you came to press.
@@ -584,8 +589,6 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
-  <p class="loglinks">Earlier rides:
-    <a href="/welcome?add=1" id="addpast">Add past credits &rarr;</a><a href="/import" id="importlink">Import a list &rarr;</a></p>
 </div></section>
 
 <!-- The save bar: phones only, while anything is staged. See .savebar. -->
