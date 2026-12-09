@@ -1140,7 +1140,8 @@ async function pushAdmins(env, kind, actor, subject, n, skip) {
   catch (e) { return; }
   // Carter only (2026-12-09: "i just don't want him getting so much keep them
   // to me"): the other admins keep their admin rights, not the activity pushes.
-  admins = admins.filter(a => ADMIN_PUSH_TO.includes(a));
+  const to = env.ADMIN_PUSH_TO ? String(env.ADMIN_PUSH_TO).split(",") : ADMIN_PUSH_TO;   // env: the test harness
+  admins = admins.filter(a => to.includes(a));
   admins = admins.filter(a => a !== actor && a !== skip);
   if (!admins.length) return;
   let who = actor || "Someone";

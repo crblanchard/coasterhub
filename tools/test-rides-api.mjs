@@ -3045,7 +3045,7 @@ async function main() {
       };
       try {
         const req = new Request("https://coasterhub.org" + path, { method, headers: { cookie: opts.cookie, "content-type": "application/json" }, body: JSON.stringify(opts.body) });
-        const res = await worker.fetch(req, { DB: new FakeD1(db), ADMIN_PASSWORD: PW, FCM_SERVICE_ACCOUNT: SA }, ctx);
+        const res = await worker.fetch(req, { DB: new FakeD1(db), ADMIN_PASSWORD: PW, FCM_SERVICE_ACCOUNT: SA, ADMIN_PUSH_TO: a }, ctx);
         await Promise.all(pending);
         return { status: res.status, sent };
       } finally { globalThis.fetch = realFetch; ctx.waitUntil = realWait; }
@@ -3113,7 +3113,7 @@ async function main() {
       };
       try {
         await Promise.all(Array.from({ length: 7 }, () => worker.fetch(new Request("https://coasterhub.org/api/auth/me", { headers: { cookie: bob } }),
-          { DB: new SlowD1(db), ADMIN_PASSWORD: PW, FCM_SERVICE_ACCOUNT: SA }, ctx)));
+          { DB: new SlowD1(db), ADMIN_PASSWORD: PW, FCM_SERVICE_ACCOUNT: SA, ADMIN_PUSH_TO: a }, ctx)));
         await Promise.all(pending);
       } finally { globalThis.fetch = realFetch; ctx.waitUntil = realWait; }
       check("...and a burst of requests at once sends ONE, not one each",
