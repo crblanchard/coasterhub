@@ -182,10 +182,19 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     use('struct')
     c=TD_X; SH=380                                        # the sides lean in up to the shoulders at SH, then the top hat
     hw=lambda hh: 40                                      # half the arch's width: the sides are straight up, 80 ft apart (Carter, 2026-12-01)
+    # Each side of the track bows out a touch where it twists, as it does in a
+    # photo from the station (Carter, 2026-12-09): the left a little, the right
+    # less, one gentle curve each, not a wiggle. off() is that bow in feet, and
+    # every support that meets the track meets it there.
+    def off(sg,hh):
+        h0,h1,amp=(110,350,2.6) if sg<0 else (180,350,1.3)
+        return amp*math.sin(math.pi*(hh-h0)/(h1-h0)) if h0<hh<h1 else 0
+    tx=lambda sg,hh: c+sg*(hw(hh)+off(sg,hh))             # the track's x at a height
     for sg in (-1,1):
         S(ln(c+sg*(hw(0)-7),0,c+sg*(hw(SH)-7),SH),1.25)    # the tower's two columns, inside the track, up to the cap
-        S(ln(c+sg*hw(150),150,c+sg*(hw(0)+26),0),.9,.9)   # a leg under the pull-up / pull-out
-        S(ln(c+sg*(hw(88)),88,c+sg*(hw(0)+14),40),.45,.75)
+        S('M%.1f %.1f L%.1f %.1f'%(X(tx(sg,150)),Y(150),X(c+sg*(hw(0)+26)),Y(0)),.9,.9)   # a leg from the track to the ground
+        lx=lambda hh: hw(0)+26*(150-hh)/150                # the leg's x at a height
+        S(ln(c+sg*hw(88),88,c+sg*lx(40),40),.45,.75)      # a strut from the track down to the leg
     lev=[62*k for k in range(1,6)]+[SH]                   # five platforms, then the cap (drawn below)
     for a,b in zip([0]+lev,lev):
         xa,xb=hw(a)-7,hw(b)-7
@@ -196,27 +205,22 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # that the arch stands on, a bracket out to the track at every platform,
     # and the crest's struts rising from the cap's ends.
     S(ln(c-hw(SH),SH,c+hw(SH),SH)+' '+ln(c-hw(SH),SH-5,c+hw(SH),SH-5),.75,.95)
-    for b in lev[:-1]: S(ln(c-hw(b)+7,b,c-hw(b),b)+' '+ln(c+hw(b)-7,b,c+hw(b),b),.6,.9)
-    S(ln(c,0,c,420-3),.35,.7)                             # the mast up the middle
-    S(ln(c-hw(SH),SH,c,420-4)+' '+ln(c+hw(SH),SH,c,420-4),.45,.8)   # the struts under the crest
-    S(ln(c-hw(SH)*.7,SH+28,c+hw(SH)*.7,SH+28),.4,.8)                # a tie across the arch
+    for b in lev[:-1]:
+        for sg in (-1,1): S('M%.1f %.1f L%.1f %.1f'%(X(c+sg*(hw(b)-7)),Y(b),X(tx(sg,b)),Y(b)),.6,.9)
+    S(ln(c,0,c,420),.35,.7)                               # the mast up the middle, to the crest
+    S(ln(c-hw(SH),SH,c,420)+' '+ln(c+hw(SH),SH,c,420),.45,.8)       # the struts under the crest
+    tw=math.sqrt(40**2-28**2)
+    S(ln(c-tw,SH+28,c+tw,SH+28),.4,.8)                    # a tie across the arch, end to end
     S(ln(c,420,c,432),.45)
     use('track')
-    # The track up and down as one line each, like the arch (Carter, 2026-12-09:
-    # two rails twisting read as a double helix, and rails with ties were too
-    # busy). The quarter twist going up and the three-quarter one coming down
-    # are one rail winding out and back (wind).
-    def wind(sg,h0,h1,deg):
-        # one rail swinging out from the line and back, a bump per half turn:
-        # the twist read as the track winding round the spine (Carter, 2026-12-09)
-        n=max(2,int(abs(h1-h0)/2))
-        return 'M'+' L'.join('%.1f %.1f'%(X(c+sg*(hw(0)+4.5*math.sin(math.radians(2*deg*i/n)))),Y(h0+(h1-h0)*i/n)) for i in range(n+1))
-    S(ln(c-hw(4),4,c-hw(230),230)+' '+wind(-1,230,330,90)+' '+ln(c-hw(330),330,c-hw(SH),SH),1.5)
+    side=lambda sg:[(tx(sg,hh),hh) for hh in range(4,SH+1,4)]
+    up=side(-1); down=side(1)[::-1]
+    S(poly(up),1.5)
     arch=[(c-40*math.cos(math.radians(a)),SH+40*math.sin(math.radians(a))) for a in range(0,181,3)]
     S(poly(arch),1.5)
-    S(ln(c+hw(SH),SH,c+hw(330),330)+' '+wind(1,330,128,270)+' '+ln(c+hw(128),128,c+hw(4),4),1.5)
+    S(poly(down),1.5)
     if light:
-        L(ln(c-hw(4),4,c-hw(SH),SH),X(SH-4),part='coaster'); L(poly(arch),plen(arch),part='coaster'); L(ln(c+hw(SH),SH,c+hw(4),4),X(SH-4),part='coaster')
+        L(poly(up),plen(up),part='coaster'); L(poly(arch),plen(arch),part='coaster'); L(poly(down),plen(down),part='coaster')
         beacons.append((X(c),Y(432)-2))
 
     # ---------- Steel Vengeance (in front) ----------
