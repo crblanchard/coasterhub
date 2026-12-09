@@ -64,10 +64,13 @@ def plen(pts): return sum(math.dist((X(a),Y(b)),(X(c),Y(d))) for (a,b),(c,d) in 
 
 # ---- Steel Vengeance ----
 SV_X=497
-_c=183+22*math.cos(math.radians(45))                 # where the lift meets the crest
+# The crest is a broad rounded top, not a hook (Carter, 2026-12-09: "steel
+# vengeance looks bad"): at 22 ft it pinched to a point at hero size.
+SV_R=42
+_c=205-SV_R*(1-math.cos(math.radians(45)))           # where the lift meets the crest
 SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
-    ('A',22,-135),                                   # the crest, over to straight down
-    ('L',63),('A',115,90),                           # 200 ft at 90 degrees; out at 74 mph
+    ('A',SV_R,-135),                                 # the crest, over to straight down
+    ('L',205-SV_R-115-5),('A',115,90),               # 200 ft at 90 degrees; out at 74 mph
     ('A',130,28),('L',20),('A',110,-56),('L',20),    # the speed hill
     ('A',120,28),('L',16)])                          # and level, away into the trees
 # ---- Millennium Force ----
@@ -220,7 +223,8 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     # ---------- Steel Vengeance (in front) ----------
     use('wood')
     st=top(SV); x0=min(st); x1=max(st)-2
-    BAY=9.5                                               # bents every 9.5 ft, ledgers the same: a square grid
+    BAY=15                                                # bents every 15 ft, ledgers the same: a square grid
+                                                          # (9.5 drew a solid mesh at hero size, 2026-12-09)
     bents=[]; k=0; x=x0+2
     while x<x1:
         t=st.get(round(x))
