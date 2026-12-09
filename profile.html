@@ -111,6 +111,9 @@
      rows, no box; wider than a phone one line with the model on the right, on
      a phone name over park · model. A row opens in place to its facts
      (CoasterHub.openableCoasters), which start under the name. */
+  #toplist .tmine{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+  #toplist .tmine b{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
+  #toplist .tmine:not(:has(span:not(:empty))){display:none}
   .toplist{display:flex;flex-direction:column;margin-top:10px}
   .trow{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);
         min-width:0;color:inherit;text-decoration:none;cursor:pointer}
@@ -1253,6 +1256,21 @@ function render(s){
         if(c.model && o.model===c.model && o.manu===c.manu){ dn++; if(k===me) di=dn; }
       });
       return { manu: mi ? mi+' of '+mn : '', model: di ? di+' of '+dn : '' };
+    }, more:function(c){
+      // Under "Coaster page →", set apart as on /rankings (Carter, 2026-12-09:
+      // "first ridden and global ranking below coaster page"): this rider's first
+      // ride on it (any row of the same ride) and its Global place, filled in
+      // when the tally arrives.
+      var k=KEY(byId[c.id]||c), first='';
+      (s.rides||[]).forEach(function(r){ var o=byId[r.c]||(s.coastersById||{})[r.c]; if(o && r.d && KEY(o)===k && (!first || r.d<first)) first=r.d; });
+      // The tally lands after this HTML is in the panel (a then() runs after the
+      // code that inserts it), so the span is there to fill.
+      CoasterHub.globalTally().then(function(t){
+        var g=t[k], el=document.querySelector('#toplist .tglob[data-gk="'+String(k).replace(/"/g,'')+'"]'); if(!el) return;
+        if(g && g.pos) el.innerHTML='Global <b>#'+g.pos+(g.to?'\u2013'+g.to:'')+'</b>'; else el.remove();
+      }).catch(function(){});
+      return '<div class="tmine">'+(first?'<span>First ridden <b>'+esc(CoasterHub.mdy(first))+'</b></span>':'')
+        +'<span class="tglob" data-gk="'+esc(String(k))+'"></span></div>';
     }});
     sec.style.display='';
   }
