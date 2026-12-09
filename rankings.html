@@ -507,15 +507,17 @@
   #shared .srow .pos.rng{width:calc(var(--pd,3) * .78 * 1.08rem);min-width:0;flex:none;display:flex;justify-content:flex-end;white-space:nowrap;font-size:.9rem}
   @media (max-width:560px){ #shared .srow .pos.rng{width:calc(var(--pd,3) * .78 * 1.12rem);font-size:.92rem} }
   .rrow .pos.rng.long{font-size:.76rem;font-stretch:100%;letter-spacing:-.045em}
-  /* With a range in the list (JS adds .hasrng): one wider column for every row,
-     as wide as its widest number (--rw, measured), left-aligned, no overhang. */
-  #ranklist.hasrng .rrow .pos,#ranklist.hasrng .rrow .pos.rng{width:var(--rw,calc((var(--pd,3) * 2 + 1) * .6rem));min-width:0;flex:none;display:flex;justify-content:flex-start;white-space:nowrap}
-  #mine.readonly #ranklist.hasrng .rrow .pos{margin-left:0}
   /* Global list: a range ("585–586") takes the room it needs and pushes that
      row's flag and name right, rather than spilling out of the card (Carter,
      2026-12-09: "okay if the flag/name push to the right only when necessary"). */
   #shared .srow .pos.rng,#shared .srow .pos.rng.long{width:auto;min-width:calc(var(--pd,3) * .78 * 1.08rem);justify-content:flex-start}
   @media (max-width:560px){ #shared .srow .pos.rng,#shared .srow .pos.rng.long{min-width:calc(var(--pd,3) * .78 * 1.12rem)} }
+  /* Ranges full size on every list, a rider's and Global (Carter, 2026-12-09:
+     "these are tiny ... make them near-full size or full size and push
+     everything else to the right if needed"): the same size as the single
+     numbers, and the row's flag and name move right only on that row. */
+  #ranklist .rrow .pos.rng,#ranklist .rrow .pos.rng.long,#shared .srow .pos.rng,#shared .srow .pos.rng.long{font-size:1.08rem;font-stretch:112%;letter-spacing:-.02em;width:auto;min-width:calc(var(--pd,3) * .78 * 1.08rem);flex:none;display:flex;justify-content:flex-start;white-space:nowrap}
+  @media (max-width:560px){ #ranklist .rrow .pos.rng,#ranklist .rrow .pos.rng.long,#shared .srow .pos.rng,#shared .srow .pos.rng.long{font-size:1.12rem;min-width:calc(var(--pd,3) * .78 * 1.12rem)} }
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
   @media (max-width:560px){ .srow .rfl .cflag{width:17px;height:12.75px} }
   /* A category is all steel or all wood (Carter, 2026-11-22: "there aren't gonna be any
@@ -1756,19 +1758,6 @@ function renderRank(){
         
       +'</span>'+members+(b.g?'':statsFor(b.ids[0]))+'</div>';
   }).join('');
-  // A list with a tie or pair range ("82–83") widens the number column for
-  // every row so the range fits inside the card instead of spilling left
-  // past it (Carter, 2026-12-09: "number bleeds out of card"; this replaces
-  // the 2026-12-02 overhang).
-  el.classList.toggle('hasrng', !!el.querySelector('.pos.rng'));
-  // Just as wide as the widest number, measured, and left-aligned like the
-  // Global list (Carter, 2026-12-09: "why are they so far right").
-  el.style.removeProperty('--rw');
-  if(el.classList.contains('hasrng')){
-    el.style.setProperty('--rw','max-content');
-    var rw=0; Array.prototype.forEach.call(el.querySelectorAll('.rrow .pos'), function(p){ rw=Math.max(rw, p.offsetWidth); });
-    if(rw) el.style.setProperty('--rw', Math.ceil(rw)+'px'); else el.style.removeProperty('--rw');
-  }
   if($('mfoff')) $('mfoff').onclick=function(e){ e.preventDefault(); MSEL={}; LSEL={}; FQ=''; $('fq').value=''; mfDraw(); lfDraw(); renderRank(); };
   // The find box only earns its place on a list long enough to lose a ride in.
   $('findbar').hidden = ORDER.length < 15;
