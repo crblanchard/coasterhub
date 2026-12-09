@@ -406,3 +406,14 @@ Page 4: done.
 - Glorious Orient (Hongze): pin estimated by Hongze Lake from the address, No. 1 Fantawild Avenue (2026-12-08).
 - Fanta Park Glorious Orient (Ningbo, Cixi): pin estimated beside Oriental Heritage (Ningbo) (2026-12-08).
 - HotZone (Brasília), (Curitiba), (Porto Alegre): pins estimated at the host shopping centres (2026-12-09).
+- Shared-pin sweep (2026-12-09, migration 398): parks that sat on a city or country centre were moved.
+  Estimated from the town or street, real coordinates welcome: Parc des Dunes (Brem-sur-Mer), El Mundo de
+  los Niños (Alicante), Pluton Park (Mos), Malibu Jack's (Louisville), White City (Louisville), Glendale Park
+  (Nashville), Nashville Valley Amusement Park, House of Kicks (Chicago), Gordon Gardens (Cleveland),
+  Bel-Air Kiddyland (Detroit), Muskego Beach / DandiLion Park, Glen Haven (Rochester), Casino de la
+  Arrabassada, Peter Pan's Playground (Eastbourne), North Parade and Butlin's Grand Parade (Skegness),
+  Atlantis (Scarborough), Chipperfield's (Weymouth), Future Kid Yarmouk, Moon Toon (Jeddah), Shengming
+  Universal City, Legoland Shenzhen, Myrtle Beach Grand Prix, Sun Fun Park, Race World (Pigeon Forge).
+  Still on a city centre, nothing better found: ShenZhen Children's Park, Jeddah Promenade, Village Theme
+  Park (Kuwait), Moku Sphere (Chongqing), Helter Skelter Fun Park (Weymouth).
+  Galaxy Park and Galaxy Park (Bolivia) share a pin and may be one park twice: ask Carter.
