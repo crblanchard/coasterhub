@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-09T03:55:00Z",
+   "text": "Ranking a new coaster now opens on a random ride from the middle of your list, so each one starts somewhere different. Also: tied ranks are smaller, and categories you rank one by one stay that way."
+  },
+  {
    "at": "2026-12-09T01:31:06Z",
    "text": "Möbius coasters like Racer can count as two credits on your own total and list, still once on global lists. Also: coasters you add go on your credits, and country maps list each park's coasters."
   },
