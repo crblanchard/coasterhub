@@ -48,6 +48,17 @@
   .leaflet-popup-content{margin:10px 12px;line-height:1.4}
   .leaflet-popup-content a.pn{font-weight:700;color:var(--fg);text-decoration:none}
   .leaflet-popup-content .ps{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+  /* The park's coasters under its name, as /map's popup lists them (Carter,
+     2026-12-09: "seeing a coaster list on the map when I click on a park"):
+     a tick on the ones you have, defunct in grey with their years. */
+  .leaflet-popup-content{overscroll-behavior:contain;scrollbar-width:thin}
+  .lpop ul{list-style:none;margin:6px 0 0;padding:0}
+  .lpop li{padding:3px 0;border-top:1px solid var(--soft);font-size:.88rem;display:flex;gap:8px;align-items:center}
+  .lpop li a{color:inherit;text-decoration:none;min-width:0}.lpop li a:hover{color:var(--accent2);text-decoration:underline}
+  .lpop li .tick{flex:none;width:1.05em;text-align:center;color:var(--accent2);font-size:.8rem}
+  .lpop li.gone a{color:var(--muted)}
+  .lpop li .yrs{margin-left:auto;flex:none;color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums;padding-left:8px}
+  .lpop .dead{color:var(--muted);font-size:.8rem;font-weight:700;margin-top:8px}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -219,14 +230,14 @@ function place(reg, ps, MINE, R){
   $('body').innerHTML=h;
   CoasterHub.foldList($('statelist'), 10); CoasterHub.foldList($('parklist'), 10);
   CoasterHub.rankSection($('ranked'), k.cs, {model:true, fold:5, flags:false});   // one country: no flags (2026-11-30)
-  placeMap(ps, us);
+  placeMap(ps, us, MINE);
 }
 
 // The map card: this place's parks with an operating coaster, as discs with
 // the count, fitted to them. The basemap is /map's (Esri canvas, light or dark
 // with the theme, OpenStreetMap if Esri stops answering). On a phone one
 // finger scrolls the page, not the map; two fingers zoom it.
-function placeMap(ps, us){
+function placeMap(ps, us, MINE){
   var box=$('lmap');
   if(!box) return;
   var pts=ps.filter(function(p){ return p.lat!=null && p.lon!=null && p.cs.some(function(c){ return !c.closed; }); });
@@ -248,12 +259,26 @@ function placeMap(ps, us){
   function theme(){ return document.documentElement.getAttribute('data-theme')==='light' ? 'light' : 'dark'; }
   setBase(TILES[theme()]);
   document.documentElement.addEventListener('ch:themechange',function(){ if(!fellBack) setBase(TILES[theme()]); });
+  function parkPop(p, n){
+    var cs=p.cs.slice().sort(function(a,b){ return String(a.opened||a.yr||'').localeCompare(String(b.opened||b.yr||'')); });
+    var op=cs.filter(function(c){ return !c.closed; }), gone=cs.filter(function(c){ return c.closed; });
+    var got=MINE ? cs.filter(function(c){ return MINE[c.id]; }).length : 0;
+    function li(c){
+      var cl=c.closed ? String(c.closed).slice(0,4).replace('?','') : '', o=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
+      var yrs=c.closed ? (o ? o+'–'+(cl||'?') : 'closed '+(cl||'?')) : o;
+      return '<li'+(c.closed?' class="gone"':'')+'>'+(MINE ? '<span class="tick">'+(MINE[c.id]?'✓':'')+'</span>' : '')
+        +'<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(yrs ? '<span class="yrs">'+esc(yrs)+'</span>' : '')+'</li>';
+    }
+    return '<div class="lpop"><a class="pn" href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(p.name)+' →</a>'
+      +'<span class="ps">'+n+' operating'+(MINE ? ' · '+got+' ridden' : '')+(us && p.region ? ' · '+esc(shortName(p.region)) : '')+'</span>'
+      +(op.length ? '<ul>'+op.map(li).join('')+'</ul>' : '')
+      +(gone.length ? '<div class="dead">'+gone.length+' defunct</div><ul>'+gone.map(li).join('')+'</ul>' : '')+'</div>';
+  }
   pts.forEach(function(p){
     var n=p.cs.filter(function(c){ return !c.closed; }).length;
     L.marker([p.lat,p.lon],{title:p.name, zIndexOffset:n*10,
       icon:L.divIcon({className:'lpk', html:'<span>'+n+'</span>', iconSize:null, popupAnchor:[0,-10]})}).addTo(map)
-      .bindPopup('<a class="pn" href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(p.name)+'</a>'
-        +'<span class="ps">'+n+' operating coaster'+(n===1?'':'s')+(us && p.region ? ' · '+esc(shortName(p.region)) : '')+'</span>');
+      .bindPopup(function(){ return parkPop(p, n); }, {maxWidth:320, minWidth:240, maxHeight:Math.min(380, Math.round(window.innerHeight*0.45))});
   });
   // The whole US fits the lower 48: Alaska and Hawaii would shrink it to a strip.
   var fit=pts;
