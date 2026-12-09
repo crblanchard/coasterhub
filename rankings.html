@@ -515,9 +515,10 @@
   /* Ranges full size on every list, a rider's and Global (Carter, 2026-12-09:
      "these are tiny ... make them near-full size or full size and push
      everything else to the right if needed"): the same size as the single
-     numbers, and the row's flag and name move right only on that row. */
-  #ranklist .rrow .pos.rng,#ranklist .rrow .pos.rng.long,#shared .srow .pos.rng,#shared .srow .pos.rng.long{font-size:1.08rem;font-stretch:112%;letter-spacing:-.02em;width:auto;min-width:calc(var(--pd,3) * .78 * 1.08rem);flex:none;display:flex;justify-content:flex-start;white-space:nowrap}
-  @media (max-width:560px){ #ranklist .rrow .pos.rng,#ranklist .rrow .pos.rng.long,#shared .srow .pos.rng,#shared .srow .pos.rng.long{font-size:1.12rem;min-width:calc(var(--pd,3) * .78 * 1.12rem)} }
+     numbers, and the row's flag and name move right only on that row.
+     Then "Maybe 80% size": a range is 80% of a single number's size. */
+  #ranklist .rrow .pos.rng,#ranklist .rrow .pos.rng.long,#shared .srow .pos.rng,#shared .srow .pos.rng.long{font-size:.86rem;font-stretch:112%;letter-spacing:-.02em;width:auto;min-width:calc(var(--pd,3) * .78 * 1.08rem);flex:none;display:flex;justify-content:flex-start;white-space:nowrap}
+  @media (max-width:560px){ #ranklist .rrow .pos.rng,#ranklist .rrow .pos.rng.long,#shared .srow .pos.rng,#shared .srow .pos.rng.long{font-size:.9rem;min-width:calc(var(--pd,3) * .78 * 1.12rem)} }
   .srow .rfl .cflag{display:block;width:20px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
   @media (max-width:560px){ .srow .rfl .cflag{width:17px;height:12.75px} }
   /* A category is all steel or all wood (Carter, 2026-11-22: "there aren't gonna be any
