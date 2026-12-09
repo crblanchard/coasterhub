@@ -83,6 +83,10 @@
   .hero.withrh h1,.hero.withrh h1 + p{display:none}
   /* Less dead space above Overview · Credits · Map (Carter, 2026-12-09). */
   .hero.withrh .rhead{margin-bottom:0}
+  /* Log a day / Add missing credits sit centred between the count line and
+     the tabs (Carter, 2026-12-09): the same gap above and below them. */
+  .hero.withrh #rides_act{margin-top:22px}
+  .hero.withrh:has(#rides_act:not([hidden])){padding-bottom:22px}
 </style>
 </head>
 <body>
