@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-09T22:24:47Z",
+   "text": "Coaster pages show which category a ride is in, and rides still being built no longer count as operating. Also: a cleaner Top Thrill in Home's skyline."
+  },
+  {
    "at": "2026-12-09T18:35:40Z",
    "text": "On this day on Home now shows coasters you’ve ridden that opened on today’s date, and opens each past park day’s rides. Also: filter fairs by country."
   },
