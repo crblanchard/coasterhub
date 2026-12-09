@@ -4130,12 +4130,9 @@
   //     as if a QUARTER of an average rider also ranked it. That is the
   //     "very light" pull: Voltron, on 3 lists that all loved it, lands about
   //     #4; a ride two people happen to put first cannot run away with #1.
-  //  4. Each ride's lowest scores are dropped before averaging: 1 from 5
-  //     lists, 2 from 20, 3 from 30 and so on (Carter, 2026-10-05: "5+ ignore
-  //     1 20+ ignore 2 ... 30+ ignore 3 follow that pattern"). Steel
-  //     Vengeance, on 13 lists, was sitting #8 because two of them had it #17
-  //     and #30. At 300 lists the 30 lowest go, so a few people burying a ride
-  //     stop setting its score.
+  //  4. (Gone, 2026-12-09: Carter, "remove the bottom 10% thing". From
+  //     2026-10-05 each ride's lowest scores were dropped, 1 from 5 lists and
+  //     a tenth from 20; now every score counts.)
   // Only lists of 10+ rides count, and only rides on 2+ of those get a Global
   // place. `score` is out of 100.
   function globalScores(lists, credits, byId) {
@@ -4179,7 +4176,9 @@
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;
     var C = mean(all), m = Math.max(0.25, med / 16) * mean(ws);
     Object.keys(t).forEach(function (k) {
-      var x = t[k], v = x.sc.slice().sort(function (a, b) { return a[0] - b[0]; }).slice(x.n >= 5 ? Math.max(1, Math.floor(x.n / 10)) : 0);
+      // Every score counts: no lowest scores dropped any more (Carter, 2026-12-09:
+      // "remove the bottom 10% thing").
+      var x = t[k], v = x.sc;
       var sw = 0, ww = 0; v.forEach(function (p) { sw += p[0] * p[1]; ww += p[1]; });
       x.score = (sw + m * C) / (ww + m); delete x.sc;
     });
