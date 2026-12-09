@@ -361,18 +361,18 @@
   .daycard .tix h3 a:hover{color:var(--accent2)}
   .daycard .tix .dsum{margin:4px 0 0;color:var(--muted);font-size:.92rem}
   .daycard .tix .dsum b{color:var(--fg)}
-  .daycard .newc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-  .daycard .newc a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:600;
+  :is(.daycard,.otdcard) .newc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  :is(.daycard,.otdcard) .newc a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:600;
     text-decoration:none;color:var(--fg);background-color:var(--steel-tint)}
-  .daycard .newc a.wd{background-color:var(--wood-tint)}
-  .daycard .newc a::before{content:"";width:7px;height:7px;border-radius:50%;background-color:var(--steel)}
-  .daycard .newc a.wd::before{background-color:var(--wood)}
-  .daycard .newc a:hover{color:var(--accent2)}
-  .daycard .newc a i{font-style:normal;font-weight:700;color:var(--muted);margin-left:2px}
-  .daycard .newc a.old{background-color:transparent;border:1px solid var(--line)}
-  .daycard .newc a.old::before{display:none}
-  .daycard .newc a.more{background-color:transparent;color:var(--accent2)}
-  .daycard .newc a.more::before{display:none}
+  :is(.daycard,.otdcard) .newc a.wd{background-color:var(--wood-tint)}
+  :is(.daycard,.otdcard) .newc a::before{content:"";width:7px;height:7px;border-radius:50%;background-color:var(--steel)}
+  :is(.daycard,.otdcard) .newc a.wd::before{background-color:var(--wood)}
+  :is(.daycard,.otdcard) .newc a:hover{color:var(--accent2)}
+  :is(.daycard,.otdcard) .newc a i{font-style:normal;font-weight:700;color:var(--muted);margin-left:2px}
+  :is(.daycard,.otdcard) .newc a.old{background-color:transparent;border:1px solid var(--line)}
+  :is(.daycard,.otdcard) .newc a.old::before{display:none}
+  :is(.daycard,.otdcard) .newc a.more{background-color:transparent;color:var(--accent2)}
+  :is(.daycard,.otdcard) .newc a.more::before{display:none}
   .daycard .dshow{display:none;align-items:center;gap:4px;margin-left:10px;vertical-align:-1px;padding:2px 0;font:inherit;font-size:.88rem;font-weight:700;
     color:var(--accent2);background-color:transparent;border-style:none;cursor:pointer}
   .daycard .dless{display:none;margin:10px 0 0;padding:4px 0;font:inherit;font-size:.85rem;font-weight:700;color:var(--accent2);
@@ -401,6 +401,16 @@
   .otdcard .ago{font-family:var(--display);font-weight:800;font-stretch:110%;color:var(--wood)}
   .otdcard a{color:var(--fg);font-weight:600;text-decoration:none}
   .otdcard a:hover{color:var(--accent2)}
+  /* Each year opens its coasters, the same chips as Last park day (Carter,
+     2026-12-09: "Can I click on this to open rides like last park day"). */
+  .otdcard .oshow{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:-1px;padding:2px 0;font:inherit;font-size:.88rem;font-weight:700;
+    color:var(--accent2);background-color:transparent;border-style:none;cursor:pointer}
+  .otdcard .oshow svg{transition:transform .15s}
+  .otdcard .oyr.open .oshow svg{transform:rotate(180deg)}
+  .otdcard .oyr:not(.open) .newc{display:none}
+  .otdcard .oyr .newc{margin:8px 0 10px}
+  .otdcard .oyr + .oyr{margin-top:6px}
+  .otdcard .newc a{font-weight:600}
 
   /* Rank call to action: until you have ranked ten, a card instead of an empty top ten. */
   .rankcta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 34px;padding:18px 20px;border-radius:14px;
@@ -789,15 +799,28 @@ CoasterHub.me().then(function(acct){
       }
       var now = new Date(), md = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2), byYr = {};
       log.forEach(function(x){ if (!x.d || x.d.slice(5) !== md || +x.d.slice(0, 4) >= now.getFullYear()) return;
-        var y = x.d.slice(0, 4), c = byId[x.c]; (byYr[y] = byYr[y] || { n: 0, parks: {} }).n++; if (c) byYr[y].parks[c.park] = 1; });
+        var y = x.d.slice(0, 4), c = byId[x.c], b = (byYr[y] = byYr[y] || { n: 0, parks: {}, times: {}, order: [] }); b.n++;
+        if (c) { b.parks[c.park] = 1; if (!b.times[x.c]) b.order.push(c); b.times[x.c] = (b.times[x.c] || 0) + 1; } });
       var yrs = Object.keys(byYr).sort().reverse().slice(0, 3);
       if (yrs.length) {
         $('otdcard').innerHTML = '<span class="lab2">On this day</span>' + yrs.map(function(y){
           var ago = now.getFullYear() - (+y), b = byYr[y];
-          return '<p><span class="ago">' + ago + (ago === 1 ? ' year' : ' years') + ' ago</span> &middot; '
+          var dday = y + '-' + md;
+          return '<div class="oyr"><p><span class="ago">' + ago + (ago === 1 ? ' year' : ' years') + ' ago</span> &middot; '
             + Object.keys(b.parks).map(function(p){ return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(p) + '</a>'; }).join(', ')
-            + ' &middot; ' + nfx(b.n) + (b.n === 1 ? ' ride' : ' rides') + '</p>'; }).join('');
+            + ' &middot; ' + nfx(b.n) + (b.n === 1 ? ' ride' : ' rides')
+            + (b.order.length ? '<button type="button" class="oshow" aria-expanded="false">Rides<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '')
+            + '</p>'
+            // Most-ridden first, A-Z within a count; that day's new credits in their paint.
+            + (b.order.length ? '<ul class="newc">' + b.order.slice().sort(function(p, q){ return b.times[q.id] - b.times[p.id] || p.name.localeCompare(q.name); }).map(function(c){
+                return '<li><a class="' + (first[c.id] === dday ? (c.type === 'Wood' ? 'wd' : 'st') : 'old') + '" href="' + CoasterHub.coasterHref(c) + '">' + esc(c.name)
+                  + (b.times[c.id] > 1 ? '<i>&times;' + b.times[c.id] + '</i>' : '') + '</a></li>'; }).join('') + '</ul>' : '')
+            + '</div>'; }).join('');
         $('otdcard').hidden = false;
+        $('otdcard').onclick = function(e){
+          var t = e.target.closest && e.target.closest('.oshow'); if (!t) return;
+          var row = t.closest('.oyr'); row.classList.toggle('open'); t.setAttribute('aria-expanded', row.classList.contains('open') ? 'true' : 'false');
+        };
       }
     }
     if (false && log && log.length) {
