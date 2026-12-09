@@ -71,8 +71,10 @@ _c=205-SV_R*(1-math.cos(math.radians(45)))           # where the lift meets the 
 SV=run(SV_X,14,45,[('L',(_c-14)/math.sin(math.radians(45))),
     ('A',SV_R,-135),                                 # the crest, over to straight down
     ('L',205-SV_R-115-5),('A',115,90),               # 200 ft at 90 degrees; out at 74 mph
-    ('A',130,28),('L',20),('A',110,-56),('L',20),    # the speed hill
-    ('A',120,28),('L',16)])                          # and level, away into the trees
+    # the airtime hill: one smooth hump, about 110 ft, not the low flat-topped
+    # bump it was (Carter, 2026-12-09: "the second hill isn't great")
+    ('A',120,50),('L',53.4),('A',60,-100),('L',53.4),('A',120,50),
+    ('L',16)])                                       # and level, away into the trees
 # ---- Millennium Force ----
 MF_X=SV_X+210                                       # SV's drop crosses the foot of the lift (Carter, 2026-12-01)
 cr=lambda r,a0,a1: r*(math.cos(math.radians(a0))-math.cos(math.radians(a1)))   # height lost on an arc
@@ -178,27 +180,28 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
         L(poly(MF),plen(MF),part='coaster'); beacons.append((X(ap),Y(326)-2))
 
     # ---------- Top Thrill Dragster ----------
+    # Seen along the launch it is a tall bullet, not a silo with a round lid
+    # (Carter, 2026-12-09: "ttd still looks unnatural"; photos from the queue
+    # and the midway): the sides run straight up, 80 ft apart, to about 290 ft,
+    # then close in a tall half ellipse to the 420 ft crest, and the yellow
+    # tower inside follows the track up into the arch, narrowing with it.
     use('struct')
-    c=TD_X; SH=380                                        # the sides lean in up to the shoulders at SH, then the top hat
-    hw=lambda hh: 40                                      # half the arch's width: the sides are straight up, 80 ft apart (Carter, 2026-12-01)
+    c=TD_X; SH=290; B=420-SH                              # where the sides start to close, and the arch's height
+    hw=lambda hh: 40 if hh<=SH else 40*math.sqrt(max(0.0,1-((hh-SH)/B)**2))
+    TOPC=404                                              # the tower's columns end here, inside the crest
+    colp=lambda sg:'M'+' L'.join('%.1f %.1f'%(X(c+sg*max(2,hw(h)-7)),Y(h)) for h in list(range(0,TOPC,6))+[TOPC])
     for sg in (-1,1):
-        S(ln(c+sg*(hw(0)-7),0,c+sg*(hw(SH)-7),SH),1.25)    # the tower's two columns, inside the track, up to the cap
+        S(colp(sg),1.25)                                   # the tower's two columns, inside the track
         S(ln(c+sg*hw(150),150,c+sg*(hw(0)+26),0),.9,.9)   # a leg under the pull-up / pull-out
         S(ln(c+sg*(hw(88)),88,c+sg*(hw(0)+14),40),.45,.75)
-    lev=[62*k for k in range(1,6)]+[SH]                   # five platforms, then the cap (drawn below)
+    lev=[58*k for k in range(1,7)]+[TOPC]                 # six platforms, then the top of the tower
     for a,b in zip([0]+lev,lev):
-        xa,xb=hw(a)-7,hw(b)-7
-        if b<SH: S(ln(c-xb,b,c+xb,b)+' '+ln(c-xb,b-5,c+xb,b-5),.6,.9)
+        xa,xb=max(2,hw(a)-7),max(2,hw(b)-7)
+        if b<TOPC: S(ln(c-xb,b,c+xb,b)+' '+ln(c-xb,b-5,c+xb,b-5),.6,.9)
         S(ln(c-xa,a,c+xb,b-5)+' '+ln(c+xa,a,c-xb,b-5),.4,.7)
-    # Everything ties to the track (Carter, 2026-12-08: the supports "don't
-    # connect to anything at the top"): a cap across the tower at the shoulders
-    # that the arch stands on, a bracket out to the track at every platform,
-    # and the crest's struts rising from the cap's ends.
-    S(ln(c-hw(SH),SH,c+hw(SH),SH)+' '+ln(c-hw(SH),SH-5,c+hw(SH),SH-5),.75,.95)
+    # every platform bracketed out to the track, so nothing stands unconnected
     for b in lev[:-1]: S(ln(c-hw(b)+7,b,c-hw(b),b)+' '+ln(c+hw(b)-7,b,c+hw(b),b),.6,.9)
     S(ln(c,0,c,420-3),.35,.7)                             # the mast up the middle
-    S(ln(c-hw(SH),SH,c,420-4)+' '+ln(c+hw(SH),SH,c,420-4),.45,.8)   # the struts under the crest
-    S(ln(c-hw(SH)*.7,SH+28,c+hw(SH)*.7,SH+28),.4,.8)                # a tie across the arch
     S(ln(c,420,c,432),.45)
     use('track')
     A_=3.0                                                # half the gauge as drawn (a little wide, to read)
@@ -208,14 +211,14 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
         for r in (-1,1):
             out.append('M'+' L'.join('%.1f %.1f'%(X(c+sg*hw(h0+(h1-h0)*i/n)+r*A_*math.cos(math.radians(p0+(p1-p0)*i/n))),Y(h0+(h1-h0)*i/n)) for i in range(n+1)))
         return ' '.join(out)
-    # going up, on the left: face on, then a quarter turn between 230 and 330 ft
-    S(rails(-1,4,230,0,0)+' '+rails(-1,230,330,0,90),1.05)
-    S(ln(c-hw(330),330,c-hw(SH),SH),1.5)
-    arch=[(c-40*math.cos(math.radians(a)),SH+40*math.sin(math.radians(a))) for a in range(0,181,3)]
+    # going up, on the left: face on, then a quarter turn between 190 and 270 ft
+    S(rails(-1,4,190,0,0)+' '+rails(-1,190,270,0,90),1.05)
+    S(ln(c-hw(270),270,c-hw(SH),SH),1.5)
+    arch=[(c-40*math.cos(math.radians(a)),SH+B*math.sin(math.radians(a))) for a in range(0,181,3)]
     S(poly(arch),1.5)
-    # coming down, on the right: three quarter turns from 330 ft, then face on
-    S(ln(c+hw(SH),SH,c+hw(330),330),1.5)
-    S(rails(1,330,128,90,360)+' '+rails(1,128,4,0,0),1.05)
+    # coming down, on the right: three quarter turns from 270 ft, then face on
+    S(ln(c+hw(SH),SH,c+hw(270),270),1.5)
+    S(rails(1,270,110,90,360)+' '+rails(1,110,4,0,0),1.05)
     if light:
         L(ln(c-hw(4),4,c-hw(SH),SH),X(SH-4),part='coaster'); L(poly(arch),plen(arch),part='coaster'); L(ln(c+hw(SH),SH,c+hw(4),4),X(SH-4),part='coaster')
         beacons.append((X(c),Y(432)-2))
