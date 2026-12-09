@@ -56,6 +56,13 @@
   #c_more.on{color:var(--fg);border-color:var(--accent2)}
   .count{color:var(--muted);font-size:.85rem;margin-bottom:12px}
   .count b{color:var(--accent2)}
+  #c_count{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .rmtog{flex:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);background:transparent;
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+  .rmtog:hover,.rmtog.on{color:var(--fg);border-color:var(--accent2)}
+  .rmx{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:10px;
+    border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:1rem;line-height:1;cursor:pointer}
+  .rmx:hover{color:var(--bad);border-color:var(--bad)}
   .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:18px 0 0;color:var(--muted);font-size:.88rem}
   .pager button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:7px 13px;cursor:pointer}
   .pager button:hover:not(:disabled){color:var(--fg)}
@@ -790,7 +797,7 @@ function pager(total,per){
 // ---------------------------------------------------------------------------
 var CreditList=(function(){
   var DATA=[], COLS=[], sortKey='name', sortDir=1,   // A–Z by default (2026-09-28)
-      ready=false, loading=false;
+      ready=false, loading=false, RM=false;   // RM: the Remove × mode on your own list
   var FILTS=['c_q','c_f_status','c_f_type','c_f_manu','c_f_model','c_f_park','c_f_loc'];
   var $=function(id){return document.getElementById(id);};
   var ALLCOLS=[
@@ -879,6 +886,19 @@ var CreditList=(function(){
     // name and park links included; open, those links go, and a tap anywhere
     // else — the detail row included — closes it.
     CoasterHub.openableCoasters($('c_body'), {remove:function(){ return OWNER; }});
+    // An × in Remove mode: ask, take it off, redraw. Capture phase, so the
+    // row's open-in-place and its link never see the tap.
+    $('c_body').addEventListener('click',function(e){
+      var x=e.target.closest&&e.target.closest('.rmx'); if(!x) return;
+      e.preventDefault(); e.stopPropagation();
+      var id=Number(x.getAttribute('data-rm')), c=null;
+      DATA.forEach(function(d){ if(d.id===id) c=d; });
+      if(!c) return;
+      CoasterHub.confirmRemove(c, slug, c.rides||1).then(function(ok){
+        if(!ok) return;
+        DATA=DATA.filter(function(d){ return d.id!==id; }); draw();
+      });
+    },true);
     $('c_sort').addEventListener('change',function(){
       var p=$('c_sort').value.split('|'); sortKey=p[0]; sortDir=+p[1]; draw();
     });
@@ -925,7 +945,11 @@ var CreditList=(function(){
   function draw(){
     $('c_reset').style.display = FILTS.some(function(id){ return $(id).value; }) || sortKey!=='name' || sortDir!==1 ? '' : 'none';
     var r=rows();
-    $('c_count').innerHTML='Showing <b>'+r.length.toLocaleString()+'</b> of '+DATA.length.toLocaleString()+' coasters';
+    $('c_count').innerHTML='<span>Showing <b>'+r.length.toLocaleString()+'</b> of '+DATA.length.toLocaleString()+' coasters</span>'
+      // Your own list: Remove × at the top right puts an × on every row
+      // (Carter, 2026-12-09: "so people can more easily remove credits").
+      +(OWNER?'<button type="button" class="rmtog'+(RM?' on':'')+'" id="c_rm">'+(RM?'Done':'Remove \u00d7')+'</button>':'');
+    if(OWNER) $('c_rm').onclick=function(){ RM=!RM; draw(); };
     // The site's one coaster row (Carter, 2026-09-28: "make everything more
     // consistent" — this was the last table with column headers; the sort is
     // the dropdown now): park · place in grey, and on the right your laps and
@@ -940,7 +964,8 @@ var CreditList=(function(){
       else if(sortKey==='first') val=c.first?CoasterHub.mdy(c.first):'\u2014';
       return CoasterHub.coasterRow(c, { ctx:'place',
         more:(c.alsoAt&&c.alsoAt.length)?' \u00b7 also '+c.alsoAt.join(', '):'',
-        end:(c.rides>1?'<span class="lap">\u00d7'+c.rides+'</span>':'')+CoasterHub.lifeTag(c, val) });
+        end:(c.rides>1?'<span class="lap">\u00d7'+c.rides+'</span>':'')+CoasterHub.lifeTag(c, val)
+          +(RM?'<span class="rmx" data-rm="'+c.id+'" role="button" aria-label="Remove '+esc(c.name)+' from your credits">\u00d7</span>':'') });
     }).join('') || '<p class="lead" style="padding:12px 16px;margin:0">No coasters match those filters.</p>';
   }
   return {open:open};
