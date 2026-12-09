@@ -70,6 +70,7 @@
   <div id="ui" style="display:none">
     <div class="filters">
       <input id="q" type="search" placeholder="Search fairs, places or operators&hellip;" autocomplete="off">
+      <select id="f_cc"><option value="">Every country</option></select>
       <select id="f_op"><option value="">Every operator</option></select>
     </div>
     <p class="shown" id="shown"></p>
@@ -90,6 +91,10 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return
 function $(id){return document.getElementById(id);}
 function fail(e){ console.error(e); $('loading').style.display='none'; $('err').style.display='block'; }
 var F=[];
+var US_STATES=['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+// A place whose country is not its operator's (a German showman at Hyde Park).
+var PLACE_CC={'London':'United Kingdom'};
+var CA_PROV=['Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Nova Scotia','Ontario','Prince Edward Island','Quebec','Saskatchewan'];
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function(r){
   var parks=r[1]||{}, by={};
   // One row per fair, with every operator recorded at it (Oktoberfest has three).
@@ -100,17 +105,33 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     x.ops.push({ name:a.p, years:a.y||'', known:!!parks[a.p] });
   });
   F=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return a.fair.localeCompare(b.fair); });
+  // A fair's country (Carter, 2026-12-09: "filter fairs by country"). A fair
+  // stores only its place, so: a US state or Canadian province after the
+  // comma, else the country of its operator's park ("Germany", or "X, US").
+  F.forEach(function(f){
+    var tail=(f.place.split(',')[1]||f.place).trim();
+    if(PLACE_CC[f.place]) f.cc=PLACE_CC[f.place];
+    else if(tail && US_STATES.indexOf(tail)>=0) f.cc='United States';
+    else if(tail && CA_PROV.indexOf(tail)>=0) f.cc='Canada';
+    else {
+      var reg=''; f.ops.some(function(o){ var pk=parks[o.name]; return (reg=(pk&&pk.region)||''); });
+      f.cc=/, US$/.test(reg) ? 'United States' : (reg.split(',').pop()||'').trim();
+    }
+  });
+  var ccs={}; F.forEach(function(f){ if(f.cc) ccs[f.cc]=(ccs[f.cc]||0)+1; });
+  $('f_cc').innerHTML+=Object.keys(ccs).sort(function(a,b){ return a.localeCompare(b); }).map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+' ('+ccs[c]+')</option>'; }).join('');
   var ops={}; F.forEach(function(f){ f.ops.forEach(function(o){ ops[o.name]=1; }); });
   $('f_op').innerHTML+=Object.keys(ops).sort(function(a,b){ return a.localeCompare(b); }).map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('');
   $('hero_sub').innerHTML=F.length.toLocaleString()+' fairs and the fair operators who run them. <a href="/parks?fairs=1" style="color:var(--accent2);text-decoration:none;font-weight:600">All fair operators &rarr;</a>';
-  ['q','f_op'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+  ['q','f_cc','f_op'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
   $('loading').style.display='none'; $('ui').style.display='block';
-  var op=new URLSearchParams(location.search).get('op'); if(op && ops[op]) $('f_op').value=op;
+  var sp=new URLSearchParams(location.search), op=sp.get('op'), cc=sp.get('country'); if(op && ops[op]) $('f_op').value=op; if(cc && ccs[cc]) $('f_cc').value=cc;
   draw();
 }).catch(fail);
 function draw(){
-  var q=$('q').value.trim().toLowerCase(), op=$('f_op').value;
+  var q=$('q').value.trim().toLowerCase(), op=$('f_op').value, cc=$('f_cc').value;
   var list=F.filter(function(f){
+    if(cc && f.cc!==cc) return false;
     if(op && !f.ops.some(function(o){ return o.name===op; })) return false;
     if(q && (f.fair+' '+f.place+' '+f.ops.map(function(o){ return o.name; }).join(' ')).toLowerCase().indexOf(q)<0) return false;
     return true;
