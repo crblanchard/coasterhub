@@ -393,6 +393,7 @@ Promise.all([
   // of you. (Until Launch Yellow, the same day, not-visited was red and "only
   // them" amber; amber sat too close to the new yellow.)
   var MAX=placed.reduce(function(m,p){ return Math.max(m,p.open.length); },1);
+  var MAXR=log ? placed.reduce(function(m,p){ return Math.max(m,riddenAt(p)); },1) : 1;
   var RAMPS={
     // The pale end is pink, not peach: a one-coaster "only them" park read as
     // yellow beside the neither-of-you ones (Carter, 2026-09-29).
@@ -411,8 +412,8 @@ Promise.all([
     var S=(R||RAMPS.red).stops, i=t<.5?0:1, f=(t-i*.5)*2, a=S[i], b=S[i+1];
     return 'rgb('+[0,1,2].map(function(k){ return Math.round(a[k]+(b[k]-a[k])*f); }).join(',')+')';
   }
-  function ramp(n, R){
-    var t=Math.sqrt(Math.max(0,n-1)/Math.max(1,MAX-1));
+  function ramp(n, R, top){
+    var t=Math.min(1, Math.sqrt(Math.max(0,n-1)/Math.max(1,(top||MAX)-1)));
     return { bg:rampT(t,R), fg: t<(R.dark||.3) ? R.ink : '#fff' };
   }
   function grad(R){ return 'linear-gradient(to right,'+rampT(0,R)+','+rampT(.5,R)+','+rampT(1,R)+')'; }
@@ -427,10 +428,16 @@ Promise.all([
     all:{R:RAMPS.yellow}, been:{R:RAMPS.blue}, not:{R:RAMPS.yellow},
     both:{R:RAMPS.green}, me:{R:RAMPS.blue}, them:{R:RAMPS.red}, neither:{R:RAMPS.yellow}
   };
+  // Visited only, nobody compared (Carter, 2026-12-09: "When you're viewing
+  // just your own map make the numbers show the count you've been on"): each
+  // disc is the rider's credits at the park, defunct ones included, on a ramp
+  // of its own. Ticking Not visited back on brings back operating coasters.
+  function ownOnly(){ return !!(log && !CMP && SHOW && SHOW.been && !SHOW.not); }
+  function riddenAt(p){ return p.open.concat(p.closed).filter(function(c){ return MINE[c.id]; }).length; }
   function iconFor(p){
-    var n=p.open.length;
-    var full = log && n && p.open.every(function(c){ return MINE[c.id]; });
-    var col = n ? ramp(n, KIND[kind(p)].R) : null;
+    var own=ownOnly(), n=own ? riddenAt(p) : p.open.length;
+    var full = log && p.open.length && p.open.every(function(c){ return MINE[c.id]; });
+    var col = n ? ramp(n, KIND[kind(p)].R, own ? MAXR : MAX) : null;
     return L.divIcon({className:'pk'+(n?'':' none')+(full?' mine':''),
       html:'<span'+(col ? ' style="background-color:'+col.bg+';color:'+col.fg+'"' : '')+'>'+n+'</span>',
       iconSize:null, popupAnchor:[0,-10]});
@@ -489,6 +496,9 @@ Promise.all([
   // they have been to (Carter, 2026-09-24: "when you click on someone else's
   // map make it default to just visited"); your own opens complete.
   var SHOW={all:true, been:true, not:!others, both:true, me:true, them:true, neither:true};
+  // The discs were drawn before SHOW existed; somebody else's map opens on
+  // Visited only, so it shows their counts from the start.
+  if(ownOnly()) placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
   // Parks whose coasters are all closed are off until asked for (Carter,
   // 2026-11-20: "make the map default to hiding parks with no defunct
   // coasters but add a toggle"): hundreds of long-gone parks came in from
@@ -506,7 +516,13 @@ Promise.all([
     group.clearLayers(); vis.forEach(function(p){ group.addLayer(p.marker); });
     var np=document.getElementById('np'), nc=document.getElementById('nc');
     if(np) np.textContent=vis.length;
-    if(nc) nc.textContent=vis.reduce(function(a,p){ return a+p.open.length; },0).toLocaleString();
+    // Visited only: the rider's credits at those parks, and the scale tops
+    // out at their busiest park.
+    var own=ownOnly();
+    if(nc) nc.textContent=vis.reduce(function(a,p){ return a+(own ? riddenAt(p) : p.open.length); },0).toLocaleString();
+    var ncl=document.getElementById('ncl'), nmax=document.getElementById('nmax');
+    if(ncl) ncl.textContent=own ? 'ridden' : 'operating coasters';
+    if(nmax) nmax.textContent=own ? MAXR : MAX;
     drawCities();
   }
 
@@ -628,7 +644,11 @@ Promise.all([
     var ct=fbox.querySelector('#closedtoo');
     if(ct) ct.onchange=function(){ CLOSEDTOO=this.checked; try{ localStorage.setItem('ch_map_closed', CLOSEDTOO?'1':'0'); }catch(e){} refresh(); };
     Array.prototype.forEach.call(fbox.querySelectorAll('input[data-k]'),function(el){
-      el.onchange=function(){ SHOW[this.getAttribute('data-k')]=this.checked; refresh(); };
+      el.onchange=function(){
+        var was=ownOnly(); SHOW[this.getAttribute('data-k')]=this.checked;
+        if(ownOnly()!==was) placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
+        refresh();
+      };
     });
     var sel=fbox.querySelector('#cmp');
     if(sel){ sel.value=CMP?CMP.slug:''; sel.onchange=function(){ compare(this.value); }; }
@@ -686,8 +706,8 @@ Promise.all([
   note.onAdd=function(){
     var d=L.DomUtil.create('div','ctl');
     var tot=placed.reduce(function(a,p){ return a+p.open.length; },0);
-    d.innerHTML='<b id="np">'+placed.length+'</b> parks · <b id="nc">'+tot.toLocaleString()+'</b> operating coasters'
-      +' · 1 <span class="ramp" title="Operating coasters, fewest to most" style="background-image:'+grad(log?RAMPS.blue:RAMPS.yellow)+'"></span> '+MAX;
+    d.innerHTML='<b id="np">'+placed.length+'</b> parks · <b id="nc">'+tot.toLocaleString()+'</b> <span id="ncl">operating coasters</span>'
+      +' · 1 <span class="ramp" title="Operating coasters, fewest to most" style="background-image:'+grad(log?RAMPS.blue:RAMPS.yellow)+'"></span> <span id="nmax">'+MAX+'</span>';
     L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     return d;
   };
