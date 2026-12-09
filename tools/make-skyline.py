@@ -202,29 +202,14 @@ def build(col,op,light=None,trees=None,bg=None,paint=None,bulbs=None):
     S(ln(c-hw(SH)*.7,SH+28,c+hw(SH)*.7,SH+28),.4,.8)                # a tie across the arch
     S(ln(c,420,c,432),.45)
     use('track')
-    A_=3.0                                                # half the gauge as drawn (a little wide, to read)
-    def rails(sg,h0,h1,p0,p1):
-        # two rails turning about the track's centre line from angle p0 to p1.
-        # Drawn alike, the rails of a twist crossed and read as two tracks
-        # winding round each other, a double helix (Carter, 2026-12-09). So the
-        # rail turned away from us is faint, and ties join the pair every few
-        # feet: one ribbon of track turning, not two.
-        n=max(2,int(abs(h1-h0)/3))
-        at=lambda i,r:(X(c+sg*hw(h0+(h1-h0)*i/n)+r*A_*math.cos(math.radians(p0+(p1-p0)*i/n))),Y(h0+(h1-h0)*i/n))
-        for r in (-1,1):
-            for i in range(n):
-                f=round(2*(1+r*math.sin(math.radians(p0+(p1-p0)*(i+.5)/n))))/4   # 0 at the back .. 1 at the front, four steps
-                S('M%.1f %.1f L%.1f %.1f'%(at(i,r)+at(i+1,r)),.55+.5*min(1,f*2),.4+.6*min(1,f*2))
-        if p0!=p1:
-            for i in range(0,n+1,2): S('M%.1f %.1f L%.1f %.1f'%(at(i,-1)+at(i,1)),.45,.8)
-    # going up, on the left: face on, then a quarter turn between 230 and 330 ft
-    rails(-1,4,230,0,0); rails(-1,230,330,0,90)
-    S(ln(c-hw(330),330,c-hw(SH),SH),1.5)
+    # The track up and down as one line each, like the arch (Carter, 2026-12-09:
+    # two rails twisting read as a double helix, and rails with ties were too
+    # busy). The quarter twist going up and the three-quarter one coming down
+    # are not drawn.
+    S(ln(c-hw(4),4,c-hw(SH),SH),1.5)
     arch=[(c-40*math.cos(math.radians(a)),SH+40*math.sin(math.radians(a))) for a in range(0,181,3)]
     S(poly(arch),1.5)
-    # coming down, on the right: three quarter turns from 330 ft, then face on
-    S(ln(c+hw(SH),SH,c+hw(330),330),1.5)
-    rails(1,330,128,90,360); rails(1,128,4,0,0)
+    S(ln(c+hw(SH),SH,c+hw(4),4),1.5)
     if light:
         L(ln(c-hw(4),4,c-hw(SH),SH),X(SH-4),part='coaster'); L(poly(arch),plen(arch),part='coaster'); L(ln(c+hw(SH),SH,c+hw(4),4),X(SH-4),part='coaster')
         beacons.append((X(c),Y(432)-2))

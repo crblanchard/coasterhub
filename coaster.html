@@ -14,7 +14,7 @@
 <base href="/">
 <title>Coaster — Coaster Hub</title>
 <meta name="description" content="One coaster: its specs, its park, and who has ridden it — Coaster Hub.">
-<link rel="stylesheet" href="/style.css?v=20261209d">
+<link rel="stylesheet" href="/style.css?v=20261209e">
 <link rel="stylesheet" href="/lists.css?v=20261205a">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -294,6 +294,7 @@
       <p class="factline" id="kindline"></p>
       <p class="former" id="former" style="display:none"></p>
       <p class="former" id="racepair" style="display:none"></p>
+      <p class="former" id="catline" style="display:none"></p>
     </div>
     <!-- The ride's photos: on a phone right under its status line, above your
          card and the stats (Carter, 2026-11-25); on a computer under the stats
@@ -487,6 +488,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   if(!facts.length) $('factline').style.display='none';
   if(!kind.length) $('kindline').style.display='none';
   if(!facts.length && !kind.length && $('former').style.display==='none') $('facts').style.display='none';
+  // The categories it is in (Carter, 2026-12-09): "Category: Batman clones",
+  // the category's own name, plural and all. Clones fetched on their own so
+  // a failure costs this line and nothing else.
+  fetch('/api/clones').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    var ids=ROWS.map(function(x){ return x.id; });
+    var gs=((j&&j.groups)||[]).filter(function(g){ return (g.ids||[]).some(function(id){ return ids.indexOf(id)>=0; }); });
+    if(!gs.length) return;
+    $('catline').innerHTML=(gs.length>1?'Categories: ':'Category: ')+gs.map(function(g){ return '<b>'+esc(g.name)+'</b>'; }).join(', ');
+    $('catline').style.display=''; $('facts').style.display='';
+  }).catch(function(){});
   // The numbers as one strip. A flag only when it is in the top 10 of the
   // operating coasters on the site for that number (Carter, 2026-10-01: no
   // "taller than x%").
