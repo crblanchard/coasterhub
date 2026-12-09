@@ -1,0 +1,11 @@
+-- 385: Jacaré Dum-Dum moved within Beto Carrero World (Carter, 2026-12-09: "yes link them").
+-- The source lists two stops in the park: 4/2007 - "2025 - 2026" (row 2348, closed in 384)
+-- and the current one, opened "2025 - 2026" (stored as 2026, matching the old stop's close).
+-- Two rows with one name at one park: the older becomes "(Old)". The new row is the home.
+-- Former name "Dum-Dum" stays on the old row. Re-run 216 for the Wacky Worms category.
+
+UPDATE coasters SET name = 'Jacaré Dum-Dum (Old)' WHERE id = 2348 AND name = 'Jacaré Dum-Dum' AND park = 'Beto Carrero World';
+INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, yr, opened, openedPrec, closed, closedPrec, laps) SELECT (SELECT MAX(id) FROM coasters) + 1, 'Jacaré Dum-Dum', 'Beto Carrero World', 'Steel', NULL, 'Wacky Worm', NULL, NULL, NULL, NULL, NULL, 2026, '2026', 'year', NULL, NULL, 1 WHERE NOT EXISTS (SELECT 1 FROM coasters WHERE name = 'Jacaré Dum-Dum' AND park = 'Beto Carrero World');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_added', c.name, NULL, json_object('id', c.id, 'park', c.park) FROM coasters c WHERE c.name = 'Jacaré Dum-Dum' AND c.park = 'Beto Carrero World' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'coaster_added' AND json_extract(a.detail, '$.id') = c.id);
+INSERT OR IGNORE INTO same_ride (coaster, ride) SELECT c.id, h.id FROM coasters c, coasters h WHERE h.name = 'Jacaré Dum-Dum' AND h.park = 'Beto Carrero World' AND c.park = 'Beto Carrero World' AND c.name IN ('Jacaré Dum-Dum', 'Jacaré Dum-Dum (Old)');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'same_ride_set', h.name, (SELECT COUNT(*) FROM same_ride s WHERE s.ride = h.id), json_object('ride', h.id, 'at', (SELECT json_group_array(json_object('id', c.id, 'park', c.park, 'name', c.name)) FROM coasters c JOIN same_ride s ON s.coaster = c.id WHERE s.ride = h.id), 'via', '385') FROM coasters h WHERE h.name = 'Jacaré Dum-Dum' AND h.park = 'Beto Carrero World' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'same_ride_set' AND a.detail LIKE '%"via":"385"%');
