@@ -900,7 +900,7 @@ function mountFollows(host, slug){
     list.classList.toggle('cols2', n>=9 && n<17); list.classList.toggle('cols3', n>=17);
     list.style.setProperty('--r2', Math.ceil(n/2)); list.style.setProperty('--r3', Math.ceil(n/3));
     // Two columns on a phone too, the @name under the name (Carter, 2026-12-09: "condense it").
-    list.classList.toggle('pcols', n>=4); list.style.setProperty('--rp', Math.ceil(n/2));
+    list.classList.toggle('pcols', n>=6); list.style.setProperty('--rp', Math.ceil(n/2));
     list.innerHTML = OPEN==='followers'
       ? people(D.followers, 'Nobody yet.')
       : people(D.following, 'Not following anyone yet.');
