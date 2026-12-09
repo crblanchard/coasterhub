@@ -3439,6 +3439,49 @@ async function main() {
     check("...and its tick", !db.prepare("SELECT 1 FROM double_credits WHERE user_slug = 'carter' AND coaster_id = 1").get());
   }
 
+  console.log("\nPhoto uploads (/api/photo-upload, /photo-review)");
+  {
+    const db = freshDb();
+    const nia = await signedUp(db, "nia@example.com", "Nia");
+    const bucket = fakeR2();
+    const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
+    let r = await callBin(db, "POST", "/api/photo-upload?id=1&w=1600&h=1067", { body: jpg, type: "image/jpeg", bucket });
+    check("signed out: no upload", r.status === 401, JSON.stringify(r.data));
+    r = await callBin(db, "POST", "/api/photo-upload?id=99999", { body: jpg, type: "image/jpeg", cookie: nia, bucket });
+    check("not for a coaster that does not exist", r.status === 404, JSON.stringify(r.data));
+    r = await callBin(db, "POST", "/api/photo-upload?id=1", { body: new Uint8Array([1, 2]), type: "text/plain", cookie: nia, bucket });
+    check("only images", r.status === 400, JSON.stringify(r.data));
+    r = await callBin(db, "POST", "/api/photo-upload?id=1&w=1600&h=1067", { body: jpg, type: "image/jpeg", cookie: nia, bucket });
+    check("a signed-in rider can upload a photo", r.status === 200 && r.data.ok, JSON.stringify(r.data));
+    const row = rows(db, "SELECT * FROM photo_uploads")[0];
+    check("...it waits as pending, with its size", row && row.status === "pending" && row.width === 1600 && row.slug === "nia", JSON.stringify(row));
+    check("...and the file is in the bucket under photos/", bucket.store.has("photos/" + row.key));
+    r = await call(db, "GET", "/api/coaster-photo?many=1&id=1");
+    check("a pending photo is not on the coaster yet", !(r.data.photos || []).some(p => p.source === "upload"), JSON.stringify(r.data));
+    r = await call(db, "GET", "/api/photo-uploads", { cookie: nia });
+    check("the review queue is admins only", r.status === 401);
+    r = await call(db, "GET", "/api/photo-uploads", { token: PW });
+    check("the queue lists it, with the coaster's name", r.data.pending === 1 && r.data.photos[0].name && r.data.photos[0].url === "/photos/" + row.key, JSON.stringify(r.data));
+    r = await callBin(db, "GET", "/photos/" + row.key, { bucket });
+    check("the photo is served from coasterhub.org", r.status === 200 && /image\/jpeg/.test(r.res.headers.get("content-type")));
+    r = await call(db, "POST", "/api/photo-upload-review", { cookie: nia, body: { id: row.id, action: "approve" } });
+    check("only admins can approve", r.status === 401);
+    r = await call(db, "POST", "/api/photo-upload-review", { token: PW, body: { id: row.id, action: "approve" } });
+    check("an admin approves it", r.status === 200, JSON.stringify(r.data));
+    r = await call(db, "GET", "/api/coaster-photo?many=1&id=1");
+    const up = (r.data.photos || [])[0];
+    check("approved, it leads the coaster's photos, credited to the rider", up && up.source === "upload" && up.author === "@nia" && up.url === "/photos/" + row.key, JSON.stringify(r.data.photos));
+    // A second one, rejected: its file goes, its row stays.
+    await callBin(db, "POST", "/api/photo-upload?id=1", { body: jpg, type: "image/jpeg", cookie: nia, bucket });
+    const two = rows(db, "SELECT * FROM photo_uploads ORDER BY id DESC")[0];
+    r = await callBin(db, "POST", "/api/photo-upload-review", { body: JSON.stringify({ id: two.id, action: "reject" }), type: "application/json", bucket });
+    check("(rejecting needs an admin)", r.status === 401);
+    const env = { AVATARS: bucket };
+    r = await call(db, "POST", "/api/photo-upload-review", { token: PW, body: { id: two.id, action: "reject" }, env });
+    check("a rejected photo's file is deleted", r.status === 200 && !bucket.store.has("photos/" + two.key), JSON.stringify(r.data));
+    check("...and its row says rejected", rows(db, "SELECT status FROM photo_uploads WHERE id = ?", two.id)[0].status === "rejected");
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

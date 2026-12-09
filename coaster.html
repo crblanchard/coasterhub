@@ -189,6 +189,16 @@
   .povcap a{color:var(--accent2);text-decoration:none}
   .cphoto figcaption a{color:inherit}
   .cpadmin{margin:6px 0 10px}
+  .upbox{max-width:420px}
+  .upnote{color:var(--muted);font-size:.86rem;line-height:1.45;margin:8px 0 14px}
+  .uppick{display:block;position:relative;border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;color:var(--accent2);font-weight:600;font-size:.9rem}
+  .uppick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  #up_prev{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin:10px 0 0;background-color:var(--soft)}
+  #up_prev[hidden]{display:none}
+  .upok{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:.9rem}
+  .upmsg{color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em}
+  .upgo{background-color:var(--accent2);color:#04121c;border-color:var(--accent2)}
+  .upgo:disabled{opacity:.45;cursor:default}
   .cpadmin[hidden],.cpgrid[hidden]{display:none}
   .cpbtn{background-color:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
   .cpgrid{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background-color:var(--panel)}
@@ -860,9 +870,14 @@ var PHOTO_ADMIN=null;
 function photoAdmin(c){
   var box=$('cpadmin');
   (PHOTO_ADMIN || (PHOTO_ADMIN=CoasterHub.me().catch(function(){ return null; }))).then(function(a){
-    if(!a || !a.admin) return;
+    if(!a || !a.slug) return;
     box.hidden=false;
-    box.innerHTML='<button type="button" class="cpbtn" id="cpchange">Change photo</button><div class="cpgrid" id="cpgrid" hidden></div>';
+    // Upload photo for every rider signed in, Change photo beside it for admins
+    // (Carter, 2026-12-09).
+    box.innerHTML=(a.admin?'<button type="button" class="cpbtn" id="cpchange">Change photo</button> ':'')
+      +'<button type="button" class="cpbtn" id="cpup">Upload photo</button><div class="cpgrid" id="cpgrid" hidden></div>';
+    $('cpup').onclick=function(){ uploadPhoto(c); };
+    if(!a.admin) return;
     $('cpchange').onclick=function(){
       var g=$('cpgrid');
       if(!g.hidden){ g.hidden=true; return; }
@@ -890,6 +905,59 @@ function photoAdmin(c){
       }).catch(function(){ g.innerHTML='<p class="cpnote">Could not load the photos.</p>'; });
     };
   });
+}
+// Upload photo (Carter, 2026-12-09): your own photo of this ride, shrunk to
+// 2000px on the long side here, sent to /api/photo-upload and held for review
+// on /photo-review. Nothing shows on the page until an admin approves it.
+function uploadPhoto(c){
+  var w=document.createElement('div');
+  w.className='chdlg'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true');
+  w.innerHTML='<div class="chdlg-box upbox">'
+    +'<b style="display:block;font-size:1.05rem">Upload a photo of '+esc(c.name)+'</b>'
+    +'<p class="upnote">Photos must be taken by you, for licensing reasons. By uploading, you give Coaster Hub the right to use it. Every photo is reviewed before it goes live.</p>'
+    +'<label class="uppick"><input type="file" id="up_file" accept="image/*"><span id="up_name">Choose a photo</span></label>'
+    +'<img id="up_prev" alt="" hidden>'
+    +'<label class="upok"><input type="checkbox" id="up_ok"> I took this photo myself</label>'
+    +'<p id="up_msg" class="upmsg"></p>'
+    +'<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_no">Cancel</button><button type="button" class="cpbtn upgo" id="up_go" disabled>Upload</button></div></div>';
+  document.body.appendChild(w);
+  var q=function(id){ return w.querySelector('#'+id); }, blob=null, dims=null;
+  var close=function(){ w.remove(); };
+  w.addEventListener('click',function(e){ if(e.target===w) close(); });
+  q('up_no').onclick=close;
+  var ready=function(){ q('up_go').disabled=!(blob && q('up_ok').checked); };
+  q('up_ok').onchange=ready;
+  q('up_file').onchange=function(){
+    var f=this.files&&this.files[0]; blob=null; ready(); if(!f) return;
+    q('up_name').textContent=f.name; q('up_msg').textContent='';
+    var img=new Image(), u=URL.createObjectURL(f);
+    img.onload=function(){
+      // The three-argument draw: the browser has already turned the photo upright.
+      var k=Math.min(1, 2000/Math.max(img.naturalWidth, img.naturalHeight));
+      var cv=document.createElement('canvas'); cv.width=Math.round(img.naturalWidth*k); cv.height=Math.round(img.naturalHeight*k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(u);
+      cv.toBlob(function(b){
+        if(!b){ q('up_msg').textContent='Could not read that photo.'; return; }
+        blob=b; dims=[cv.width, cv.height];
+        q('up_prev').src=URL.createObjectURL(b); q('up_prev').hidden=false; ready();
+      }, 'image/jpeg', 0.86);
+    };
+    img.onerror=function(){ q('up_msg').textContent='That file is not a photo this browser can read.'; };
+    img.src=u;
+  };
+  q('up_go').onclick=function(){
+    if(!blob) return;
+    q('up_go').disabled=true; q('up_msg').textContent='Uploading\u2026';
+    fetch('/api/photo-upload?id='+encodeURIComponent(c.id)+'&w='+dims[0]+'&h='+dims[1],{method:'POST',credentials:'same-origin',headers:{'content-type':'image/jpeg'},body:blob})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.error||('error '+r.status)); }); })
+      .then(function(){
+        w.querySelector('.upbox').innerHTML='<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">Your photo is waiting for review. It shows on this page once it&rsquo;s approved.</p>'
+          +'<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_done">Done</button></div>';
+        q('up_done').onclick=close;
+      })
+      .catch(function(e){ q('up_msg').textContent='Could not upload it: '+e.message; q('up_go').disabled=false; });
+  };
 }
 // Notes behind this coaster's facts (Carter, 2026-11-26: a model from a forum
 // post, a status assumed): what was assumed and the link to check it. Only

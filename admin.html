@@ -59,6 +59,8 @@
   .adnt a{color:var(--accent2);text-decoration:none}
   .adnt small{color:var(--muted)}
   .adnn{color:var(--muted)}
+  .adpr{margin:0 0 14px}
+  .adpr a{color:var(--accent2);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -84,6 +86,8 @@
 <section class="block" style="padding-top:20px"><div class="container">
   <div id="gate" class="gate" data-loading>Loading&hellip;</div>
   <div id="dash" hidden>
+    <!-- Riders' uploaded photos wait here for approval (Carter, 2026-12-09). -->
+    <p class="adpr"><a href="/photo-review" id="prlink">Photo review &rarr;</a></p>
     <div class="adtiles" id="tiles"></div>
     <!-- How riders use the site (Carter, 2026-12-01). Every rider has an
          account now (no unclaimed imported lists), so it is out of all riders. -->
@@ -233,6 +237,11 @@ function notes(){
     }).join('') + '</tbody></table>' : '<p class="adnn">No notes yet.</p>';
   }).catch(function(){ $('notes').innerHTML = '<p class="adnn">Could not load the notes.</p>'; });
 }
+// How many uploaded photos are waiting, on the Photo review link.
+fetch('/api/photo-uploads?status=pending', { credentials: 'same-origin', cache: 'no-store' })
+  .then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(j){ if (j && j.pending) $('prlink').innerHTML = 'Photo review &middot; <b>' + j.pending + ' waiting</b> &rarr;'; })
+  .catch(function(){});
 </script>
 </body>
 </html>
