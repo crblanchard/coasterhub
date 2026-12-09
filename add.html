@@ -43,6 +43,8 @@
   .have .chip.hit span{color:var(--accent2)}
   .have .none{padding:11px 13px;color:var(--muted);font-size:.84rem}
   .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  label.mine{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.92rem;cursor:pointer}
+  label.mine input{width:18px;height:18px;margin:0;accent-color:var(--accent2);flex:none}
   .fld{display:flex;flex-direction:column;gap:5px;min-width:0}
   .fld label{color:var(--muted);font-size:.8rem;}
   .fld.grow{flex:1;min-width:190px}
@@ -180,7 +182,12 @@
         <div class="fld date"><label for="c_closed">Closed</label><input id="c_closed" type="text" inputmode="numeric" placeholder="year or date" autocomplete="off"><small class="opt">Blank if still operating</small></div>
       </div>
       <div class="dupe" id="c_dupe"></div>
-      <div class="row" style="margin-top:16px">
+      <!-- Carter, 2026-12-09: a rider who adds a coaster has usually ridden it,
+           and an add that left their count unchanged felt like nothing saved.
+           Ticked by default; the add still goes to the review list, and a
+           rejected add takes the credit with it (dropRides). -->
+      <label class="mine"><input type="checkbox" id="c_mine" checked> Add to my credits too</label>
+      <div class="row" style="margin-top:12px">
         <button class="primary" id="c_save">Add coaster</button>
         <button class="ghost" id="c_clear">Clear</button>
       </div>
@@ -510,14 +517,24 @@ function saveCoaster(){
     +' Only add a ride here if it does not already exist in the database.')) return;
 
   $('c_save').disabled=true; $('c_msg').textContent='Adding…';
+  var mine=$('c_mine') && $('c_mine').checked && ME && ME.slug;
   api('POST','/api/coaster',body).then(function(r){
+    // On your count straight away (the box under the form), as an undated
+    // credit: the same call a coaster page's "+ Add to credits" makes.
+    if(!mine) return [r,false];
+    return api('POST','/api/credit',{user:ME.slug, coaster_id:r.id})
+      .then(function(){ return [r,true]; }, function(){ return [r,false]; });
+  }).then(function(x){
+    var r=x[0], credited=x[1];
     COASTERS.push({id:r.id,name:name,park:park,type:type});
     PCOUNT[park]=(PCOUNT[park]||0)+1; fillParks(park);
     $('c_name').value=''; ['c_manu','c_model','c_h','c_s','c_l','c_inv','c_dur','c_opened','c_closed'].forEach(function(k){ $(k).value=''; });
     checkCoaster();
     $('c_msg').className='msg ok';
-    $('c_msg').innerHTML='Added <b>'+esc(name)+'</b> to '+esc(park)+'. '
-      +'<a href="/log">Log a ride on it →</a>';
+    var href=CoasterHub.coasterHref({name:name,park:park});
+    $('c_msg').innerHTML=credited
+      ? 'Added <b>'+esc(name)+'</b> to '+esc(park)+' and to your credits. <a href="'+esc(href)+'">See it &rarr;</a>'
+      : 'Added <b>'+esc(name)+'</b> to '+esc(park)+'. <a href="/log">Log a ride on it &rarr;</a>';
   }).catch(function(e){
     $('c_msg').className='msg bad'; $('c_msg').textContent='Could not add it: '+e.message;
   }).then(function(){ $('c_save').disabled=false; });
