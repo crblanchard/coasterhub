@@ -67,11 +67,13 @@
   #importlink:hover{text-decoration:underline}
   /* The other two ways in, under the panels rather than over them: they were
      two of the four lines you read before reaching the park box. */
-  .hero .loglinks{margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap;max-width:440px}
+  /* Two text links, one above the other (Carter, 2026-12-09: "on top of each
+     other ... just text is okay if it's clear it's a link"). */
+  .hero .loglinks{margin:12px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   .hero .loglinks[hidden]{display:none}
-  .hero .loglinks a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;color:var(--accent2);font-weight:700;font-size:.92rem;
-    text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background-color:var(--panel)}
-  .hero .loglinks a:hover{border-color:var(--accent2);text-decoration:none}
+  .hero .loglinks a{color:var(--accent2);font-weight:700;font-size:.95rem;text-decoration:underline;
+    text-decoration-thickness:1px;text-underline-offset:3px;padding:2px 0}
+  .hero .loglinks a:hover{text-decoration-thickness:2px}
   .loglinks #importlink{margin-left:0}
   .modehint{color:var(--muted);font-size:var(--fs-s);margin:0 0 14px;max-width:74ch}
   .modehint:empty{display:none}
@@ -402,10 +404,10 @@
     .hero.compact h1{font-size:1.65rem}
     /* Except the two buttons, which make the band taller so the small
        skyline stands in its bottom-right corner, under them. */
-    .hero.compact .container > p.loglinks:not([hidden]){display:flex;margin-top:12px}
+    .hero.compact .container > p.loglinks:not([hidden]){display:flex;margin-top:10px}
   }
   @media (max-width:680px){
-    html.pg-log .hero:has(#loglinks:not([hidden])){padding-bottom:calc(var(--hero-b,20px) + 46px)!important;
+    html.pg-log .hero:has(#loglinks:not([hidden])){padding-bottom:calc(var(--hero-b,20px) + 8px)!important;
       background-image:url(/skyline-paint-night.svg?v=9),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;
       background-size:auto 52px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
     :root[data-theme="light"].pg-log .hero:has(#loglinks:not([hidden])){
