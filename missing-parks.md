@@ -419,3 +419,5 @@ Page 4: done.
   Galaxy Park and Galaxy Park (Bolivia) share a pin and may be one park twice: ask Carter.
 - Alpine parks made by thetalbothound's adds (2026-12-09, migration 399), town-level pins: Montgenèvre,
   La Colmiane, Val d'Allos, Risoul (France); Heimwehfluh, Kaisereggbahnen Schwarzsee, Jakobsbad (Switzerland).
+- B. Duck City Funs Xinda Jinmao Plaza (China): pin estimated at 984 Guangzhou Ave North, Baiyun, Guangzhou (2026-12-09, migration 400).
+- Children’s Carnival (China): pin estimated at Xinbei district centre, Changzhou (2026-12-09, migration 400).
