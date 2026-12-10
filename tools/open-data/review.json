@@ -980,17 +980,6 @@
 "status": null
 },
 {
-"name": "Olympia Looping",
-"park": "Oktoberfest",
-"refs": [
-{
-"ref": "Q847155",
-"source": "wikidata"
-}
-],
-"status": null
-},
-{
 "name": "Discobélix (36)",
 "park": "Parc Astérix",
 "refs": [
@@ -1099,17 +1088,6 @@
 }
 ],
 "status": "Operating"
-},
-{
-"name": "Ride Name Here",
-"park": "Pavilion Park",
-"refs": [
-{
-"ref": "Myrtle Waves Water Park#Ride Name Here###",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
 },
 {
 "name": "Würmling Express",
@@ -1612,17 +1590,6 @@
 "refs": [
 {
 "ref": "way/1136375119",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Yan Coaster",
-"park": "Yerevan Park",
-"refs": [
-{
-"ref": "node/10593431315",
 "source": "osm"
 }
 ],
@@ -4055,7 +4022,7 @@
 "lat": null,
 "lon": null,
 "name": "Snoopy's Great Race",
-"park": "Universal Studios Japan | Universal Wonderland | Universal Studios Japan",
+"park": "Universal Wonderland | Universal Studios Japan | Universal Studios Japan",
 "ref": "Q106467186"
 },
 {
@@ -4531,14 +4498,14 @@
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Elitch Gardens Theme Park | Särkänniemi",
+"park": "Särkänniemi | Elitch Gardens Theme Park",
 "ref": "Q1135493"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Elitch Gardens Theme Park | Särkänniemi",
+"park": "Särkänniemi | Elitch Gardens Theme Park",
 "ref": "Q1135493"
 },
 {
@@ -4573,7 +4540,7 @@
 "lat": null,
 "lon": null,
 "name": "Q114093353",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q114093353"
 },
 {
@@ -4881,7 +4848,7 @@
 "lat": 52.956915,
 "lon": 6.33473665,
 "name": "Q122460758",
-"park": "Duinen Zathe Amusement Park | Duinen Zathe Amusement Park | Appelscha",
+"park": "Duinen Zathe Amusement Park | Appelscha | Duinen Zathe Amusement Park",
 "ref": "Q122460758"
 },
 {
@@ -6306,6 +6273,13 @@
 "ref": "Q1423040"
 },
 {
+"lat": null,
+"lon": null,
+"name": "Flying Fox (roller coaster)",
+"park": "Kentucky Kingdom",
+"ref": "Q142446304"
+},
+{
 "lat": 29.676667,
 "lon": -95.409722,
 "name": "Texas Cyclone",
@@ -6323,7 +6297,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Great America | Six Flags Over Georgia | Six Flags Magic Mountain",
+"park": "Six Flags Magic Mountain | Six Flags Great America | Six Flags Over Georgia",
 "ref": "Q1427260"
 },
 {
@@ -7401,7 +7375,7 @@
 "lat": 51.202178,
 "lon": 4.910138,
 "name": "Oki Doki",
-"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
+"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
 "ref": "Q1777551"
 },
 {
@@ -8276,14 +8250,14 @@
 "lat": 28.4206,
 "lon": -81.58,
 "name": "Seven Dwarfs Mine Train",
-"park": "Magic Kingdom | Shanghai Disneyland Park",
+"park": "Shanghai Disneyland Park | Magic Kingdom",
 "ref": "Q2182970"
 },
 {
 "lat": 28.4206,
 "lon": -81.58,
 "name": "Seven Dwarfs Mine Train",
-"park": "Magic Kingdom | Shanghai Disneyland Park",
+"park": "Shanghai Disneyland Park | Magic Kingdom",
 "ref": "Q2182970"
 },
 {
@@ -9932,8 +9906,8 @@
 "ref": "Q30742297"
 },
 {
-"lat": 45.621944444,
-"lon": 5.568888888,
+"lat": 44.185,
+"lon": 0.574444444,
 "name": "Boomerang",
 "park": null,
 "ref": "Q30742297"
@@ -10187,7 +10161,7 @@
 "lat": null,
 "lon": null,
 "name": "Greezed Lightnin'",
-"park": "Joyland Amusement Park | Six Flags AstroWorld",
+"park": "Six Flags AstroWorld | Joyland Amusement Park",
 "ref": "Q3353664"
 },
 {
@@ -11440,7 +11414,7 @@
 "lat": 51.648055555,
 "lon": 5.047222222,
 "name": "Max & Moritz",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q59799476"
 },
 {
@@ -11559,7 +11533,7 @@
 "lat": 34.4211,
 "lon": -118.6,
 "name": "Apocalypse",
-"park": "Terminator | Six Flags Magic Mountain",
+"park": "Six Flags Magic Mountain | Terminator",
 "ref": "Q618766"
 },
 {
@@ -12504,7 +12478,7 @@
 "lat": 43.182194,
 "lon": 10.545028,
 "name": "Freestyle",
-"park": "Cavallino Matto | Canada's Wonderland",
+"park": "Canada's Wonderland | Cavallino Matto",
 "ref": "Q7537977"
 },
 {
@@ -12896,14 +12870,14 @@
 "lat": 43.83871111,
 "lon": -79.54118056,
 "name": "Backlot Stunt Coaster",
-"park": "Canada's Wonderland | Kings Dominion",
+"park": "Kings Dominion | Canada's Wonderland",
 "ref": "Q798461"
 },
 {
 "lat": 43.83871111,
 "lon": -79.54118056,
 "name": "Backlot Stunt Coaster",
-"park": "Canada's Wonderland | Kings Dominion",
+"park": "Kings Dominion | Canada's Wonderland",
 "ref": "Q798461"
 },
 {
@@ -13204,7 +13178,7 @@
 "lat": 28.4205,
 "lon": -81.5848,
 "name": "Big Thunder Mountain Railroad",
-"park": "Big Thunder Mountain Railroad | Frontierland at Magic Kingdom",
+"park": "Frontierland at Magic Kingdom | Big Thunder Mountain Railroad",
 "ref": "Q85474505"
 },
 {
@@ -13768,5 +13742,125 @@
 "ref": "Q997720"
 }
 ],
-"suggestions": []
+"suggestions": [
+{
+"coaster_id": 3124,
+"reason": "similar name, within 5 km",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4634,
+"reason": "similar name, within 5 km",
+"ref": "Q30742297",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 4636,
+"reason": "similar name, within 5 km",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4636,
+"reason": "similar name, within 5 km",
+"ref": "Q7646145",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 6126,
+"reason": "similar name, within 5 km",
+"ref": "Dragon (Legoland Dubai)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6596,
+"reason": "similar name, at the park",
+"ref": "Dragon (Legoland Dubai)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6597,
+"reason": "similar name, at the park",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6598,
+"reason": "similar name, within 5 km",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6598,
+"reason": "similar name, within 5 km",
+"ref": "Q7646145",
+"score": 0.99,
+"source": "wikidata"
+},
+{
+"coaster_id": 6600,
+"reason": "similar name, at the park",
+"ref": "Big Dipper (Luna Park Sydney, 2021)",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2043,
+"reason": "carries a former name, nearby",
+"ref": "Q7646145",
+"score": 0.95,
+"source": "wikidata"
+},
+{
+"coaster_id": 6581,
+"reason": "similar name, within 5 km",
+"ref": "node/10593431315",
+"score": 0.95,
+"source": "osm"
+},
+{
+"coaster_id": 1059,
+"reason": "similar name, at the park",
+"ref": "Q142446304",
+"score": 0.85,
+"source": "wikidata"
+},
+{
+"coaster_id": 6596,
+"reason": "similar name, at the park",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"score": 0.85,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6597,
+"reason": "similar name, at the park",
+"ref": "Dragon (Legoland Dubai)",
+"score": 0.85,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3124,
+"reason": "similar name, within 5 km",
+"ref": "Dragon (Legoland Dubai)",
+"score": 0.8,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6126,
+"reason": "similar name, within 5 km",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"score": 0.8,
+"source": "coasterpedia"
+}
+]
 }

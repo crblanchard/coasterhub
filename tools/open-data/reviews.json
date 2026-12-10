@@ -8200,6 +8200,13 @@
 "coaster_id": 0,
 "decision": "reject",
 "kind": "add",
+"ref": "Myrtle Waves Water Park#Ride Name Here###",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
 "ref": "Myrtle Waves Water Park#Ride Name Here####",
 "source": "coasterpedia"
 },
@@ -14907,6 +14914,13 @@
 "decision": "reject",
 "kind": "add",
 "ref": "Q81085727",
+"source": "wikidata"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Q847155",
 "source": "wikidata"
 },
 {
@@ -21971,6 +21985,13 @@
 "kind": "match",
 "ref": "Q98012894",
 "source": "wikidata"
+},
+{
+"coaster_id": 883,
+"decision": "approve",
+"kind": "model",
+"ref": "883",
+"source": ""
 },
 {
 "coaster_id": 0,
@@ -33416,6 +33437,20 @@
 "kind": "value",
 "ref": "s|58.0",
 "source": "enwiki"
+},
+{
+"coaster_id": 1640,
+"decision": "skip",
+"kind": "value",
+"ref": "dur|55",
+"source": "nlwiki"
+},
+{
+"coaster_id": 3717,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|Bradley and Kaye",
+"source": "nlwiki"
 },
 {
 "coaster_id": 611,

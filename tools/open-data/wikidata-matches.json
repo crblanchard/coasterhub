@@ -34,6 +34,21 @@
 "coaster_id": 5358,
 "method": "name+park",
 "qid": "Q7537977"
+},
+{
+"coaster_id": 2043,
+"method": "name+coords",
+"qid": "Q7646145"
+},
+{
+"coaster_id": 4636,
+"method": "name+coords",
+"qid": "Q7646145"
+},
+{
+"coaster_id": 6598,
+"method": "name+coords",
+"qid": "Q7646145"
 }
 ],
 "matches": {
@@ -11561,45 +11576,6 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q98016144"
-},
-"874": {
-"captainCoaster": null,
-"facts": {
-"dur": {
-"cites_rcdb": false,
-"prec": null,
-"v": 89
-},
-"h": {
-"cites_rcdb": false,
-"prec": null,
-"v": 116.5
-},
-"l": {
-"cites_rcdb": false,
-"prec": null,
-"v": 935.0
-},
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Vekoma"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "year",
-"v": "1988"
-},
-"s": {
-"cites_rcdb": false,
-"prec": null,
-"v": 47.0
-}
-},
-"label": "Boomerang",
-"method": "name+coords",
-"osm": null,
-"qid": "Q30742297"
 },
 "875": {
 "captainCoaster": null,
@@ -23395,7 +23371,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Intamin"
+"v": "Dinn Corporation"
 },
 "opened": {
 "cites_rcdb": false,
@@ -24890,25 +24866,6 @@
 "osm": null,
 "qid": "Q1516621"
 },
-"4636": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Intamin"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Surfrider",
-"method": "name+coords",
-"osm": null,
-"qid": "Q7646145"
-},
 "4640": {
 "captainCoaster": null,
 "facts": {
@@ -24982,7 +24939,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -29476,6 +29433,23 @@
 "v": "Steel"
 }
 },
+"Q142446304": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": true,
+"prec": "day",
+"v": "2026-05-28"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
 "Q1425281": {
 "type": {
 "cites_rcdb": false,
@@ -29817,7 +29791,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -39952,7 +39926,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Intamin"
+"v": "Dinn Corporation"
 },
 "opened": {
 "cites_rcdb": false,
@@ -40050,7 +40024,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Custom Coasters International"
+"v": "Rocky Mountain Construction"
 },
 "opened": {
 "cites_rcdb": false,

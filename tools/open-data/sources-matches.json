@@ -124842,19 +124842,75 @@
 },
 {
 "coaster_id": 2694,
+"field": "dur",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": 55
+},
+{
+"coaster_id": 2694,
+"field": "h",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": 36.1
+},
+{
+"coaster_id": 2694,
+"field": "inv",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 2694,
+"field": "l",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": 1066.3
+},
+{
+"coaster_id": 2694,
 "field": "manu",
 "prec": null,
-"ref": "Magic Park Land#Storm",
+"ref": "Strom",
 "source": "coasterpedia",
 "value": "Pinfari"
 },
 {
 "coaster_id": 2694,
+"field": "model",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": "RC 40"
+},
+{
+"coaster_id": 2694,
 "field": "opened",
 "prec": "day",
-"ref": "Magic Park Land#Storm",
+"ref": "Strom",
 "source": "coasterpedia",
 "value": "2015-04-25"
+},
+{
+"coaster_id": 2694,
+"field": "s",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": 28.0
+},
+{
+"coaster_id": 2694,
+"field": "type",
+"prec": null,
+"ref": "Strom",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 2695,
@@ -143545,46 +143601,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 3124,
-"field": "inv",
-"prec": null,
-"ref": "Dragon's Apprentice (Legoland Dubai)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 3124,
-"field": "manu",
-"prec": null,
-"ref": "Dragon's Apprentice (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "Zamperla"
-},
-{
-"coaster_id": 3124,
-"field": "model",
-"prec": null,
-"ref": "Dragon's Apprentice (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "Family Coaster 92m Version 1"
-},
-{
-"coaster_id": 3124,
-"field": "opened",
-"prec": "day",
-"ref": "Dragon's Apprentice (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "2016-10-31"
-},
-{
-"coaster_id": 3124,
-"field": "type",
-"prec": null,
-"ref": "Dragon's Apprentice (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 3125,
 "field": "h",
 "prec": null,
@@ -150812,7 +150828,7 @@
 "coaster_id": 3285,
 "field": "inv",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": 0
 },
@@ -150820,15 +150836,15 @@
 "coaster_id": 3285,
 "field": "l",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
-"value": 492.1
+"value": 295.3
 },
 {
 "coaster_id": 3285,
 "field": "manu",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "Edsun"
 },
@@ -150836,7 +150852,7 @@
 "coaster_id": 3285,
 "field": "opened",
 "prec": "year",
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "2011"
 },
@@ -150844,7 +150860,7 @@
 "coaster_id": 3285,
 "field": "type",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -181433,70 +181449,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 3985,
-"field": "h",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": 63.3
-},
-{
-"coaster_id": 3985,
-"field": "inv",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 3985,
-"field": "l",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": 1486.2
-},
-{
-"coaster_id": 3985,
-"field": "manu",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": "Vekoma"
-},
-{
-"coaster_id": 3985,
-"field": "model",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": "Suspended Family Coaster 453m"
-},
-{
-"coaster_id": 3985,
-"field": "opened",
-"prec": "day",
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": "2020-11-11"
-},
-{
-"coaster_id": 3985,
-"field": "s",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": 46.6
-},
-{
-"coaster_id": 3985,
-"field": "type",
-"prec": null,
-"ref": "Suspended Family Coaster (Happy Valley)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 3986,
 "field": "h",
 "prec": null,
@@ -196746,19 +196698,35 @@
 },
 {
 "coaster_id": 4382,
-"field": "closed",
-"prec": "year",
-"ref": "Lakemont Park#Little Leaper",
+"field": "inv",
+"prec": null,
+"ref": "Lil'Leaper (Coolspring Ranch)",
 "source": "coasterpedia",
-"value": "2023"
+"value": 0
 },
 {
 "coaster_id": 4382,
 "field": "manu",
 "prec": null,
-"ref": "Lakemont Park#Little Leaper",
+"ref": "Lil'Leaper (Coolspring Ranch)",
 "source": "coasterpedia",
 "value": "Allan Herschell"
+},
+{
+"coaster_id": 4382,
+"field": "model",
+"prec": null,
+"ref": "Lil'Leaper (Coolspring Ranch)",
+"source": "coasterpedia",
+"value": "Little Dipper Large"
+},
+{
+"coaster_id": 4382,
+"field": "type",
+"prec": null,
+"ref": "Lil'Leaper (Coolspring Ranch)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 4383,
@@ -207199,30 +207167,6 @@
 "ref": "Caïcos Expédition",
 "source": "coasterpedia",
 "value": "Steel"
-},
-{
-"coaster_id": 4636,
-"field": "closed",
-"prec": "year",
-"ref": "Wet'n'Wild Gold Coast#Surfrider",
-"source": "coasterpedia",
-"value": "2020"
-},
-{
-"coaster_id": 4636,
-"field": "manu",
-"prec": null,
-"ref": "Wet'n'Wild Gold Coast#Surfrider",
-"source": "coasterpedia",
-"value": "Intamin"
-},
-{
-"coaster_id": 4636,
-"field": "opened",
-"prec": "year",
-"ref": "Wet'n'Wild Gold Coast#Surfrider",
-"source": "coasterpedia",
-"value": "2007"
 },
 {
 "coaster_id": 4637,
@@ -237713,62 +237657,6 @@
 "value": "1986"
 },
 {
-"coaster_id": 6126,
-"field": "h",
-"prec": null,
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": 52.5
-},
-{
-"coaster_id": 6126,
-"field": "inv",
-"prec": null,
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 6126,
-"field": "manu",
-"prec": null,
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "Zierer"
-},
-{
-"coaster_id": 6126,
-"field": "model",
-"prec": null,
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "Force Five"
-},
-{
-"coaster_id": 6126,
-"field": "opened",
-"prec": "month",
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "2016-11"
-},
-{
-"coaster_id": 6126,
-"field": "s",
-"prec": null,
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": 37.3
-},
-{
-"coaster_id": 6126,
-"field": "type",
-"prec": null,
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 6127,
 "field": "closed",
 "prec": "year",
@@ -248863,6 +248751,78 @@
 "ref": "Old Mine",
 "source": "coasterpedia",
 "value": "Steel"
+},
+{
+"coaster_id": 6599,
+"field": "closed",
+"prec": "year",
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"value": "1979"
+},
+{
+"coaster_id": 6599,
+"field": "inv",
+"prec": null,
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6599,
+"field": "l",
+"prec": null,
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"value": 2200.0
+},
+{
+"coaster_id": 6599,
+"field": "opened",
+"prec": "year",
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"value": "1935"
+},
+{
+"coaster_id": 6599,
+"field": "s",
+"prec": null,
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"value": 60.0
+},
+{
+"coaster_id": 6599,
+"field": "type",
+"prec": null,
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"value": "Wood"
+},
+{
+"coaster_id": 6609,
+"field": "closed",
+"prec": "year",
+"ref": "Drievliet Family Park#Xtreme",
+"source": "coasterpedia",
+"value": "2006"
+},
+{
+"coaster_id": 6609,
+"field": "manu",
+"prec": null,
+"ref": "Drievliet Family Park#Xtreme",
+"source": "coasterpedia",
+"value": "Maurer Söhne"
+},
+{
+"coaster_id": 6609,
+"field": "opened",
+"prec": "year",
+"ref": "Drievliet Family Park#Xtreme",
+"source": "coasterpedia",
+"value": "2004"
 },
 {
 "coaster_id": 9,
@@ -333406,7 +333366,7 @@
 "prec": "year",
 "ref": "Werewolf Gorge",
 "source": "enwiki",
-"value": "2027"
+"value": "2028"
 },
 {
 "coaster_id": 1267,
@@ -462181,8 +462141,8 @@
 "designer": "Vernon Keenan",
 "duration": "1:55",
 "height": "70",
-"image": "Flyer Comet entrance.jpg",
 "inversions": "0",
+"layout": "Figure Eight",
 "length": "2640",
 "lift/launch": "Chain lift hill",
 "location": "Lunenburg",
@@ -462191,6 +462151,7 @@
 "opened": "1940",
 "park": "Whalom Park",
 "replaced": "Shooting Star",
+"restraints1": "Buzz bars",
 "riders/train": "18",
 "speed": "35",
 "state": "Massachusetts",
@@ -478298,7 +478259,7 @@
 "product_variant": "Custom",
 "riders/hour": "1350",
 "riders/train": "20",
-"soundtrack": "Yes by IMAscore",
+"soundtrack": "IMAscore",
 "speed": "100",
 "status": "operating",
 "track_material": "Steel",
@@ -497929,12 +497890,14 @@
 "source": "coasterpedia"
 },
 {
-"lat": null,
-"lon": null,
+"lat": 34.9754771163,
+"lon": -85.2470484308,
 "name": "Lookout Mountain Safari",
 "park": "Lake Winnepesaukah",
 "raw": {
 "category1": "Kiddie",
+"coord_lat": "34.9754771163",
+"coord_long": "-85.2470484308",
 "country": "USA",
 "dimension1": "127.8",
 "dimension2": "75.5",
@@ -497950,6 +497913,7 @@
 "park": "Lake Winnepesaukah",
 "product": "Tivoli",
 "product_variant": "Medium",
+"replaced": "Wild Lightnin'",
 "riders/hour": "1400",
 "riders/train": "26",
 "speed": "19.9",
@@ -500181,7 +500145,7 @@
 "riders/hour": "720",
 "riders/train": "20",
 "section": "Luna Park",
-"soundtrack": "Yes, by IMAscore",
+"soundtrack": "IMAscore",
 "speed": "68",
 "status": "operating",
 "track_material": "Steel",
@@ -506812,7 +506776,6 @@
 "country": "Denmark",
 "duration": "1:06",
 "height": "13",
-"image": "Mine Expressen (Farup Sommerland) 2016 01.jpg",
 "inversions": "0",
 "length": "365",
 "lift/launch": "Tyre propelled lift",
@@ -542786,7 +542749,7 @@
 "park": "Six Flags Great America",
 "product": "Suspended Family Coaster",
 "product_variant": "Phoenix",
-"restraints1": "Over-the-shoulder",
+"restraints1": "Lap-bars",
 "section": "Camp Timber Trail",
 "speed": "33",
 "state": "Illinois",
@@ -570240,6 +570203,7 @@
 "riders/hour": "1100",
 "riders/train": "18",
 "section": "Myter och Legender",
+"soundtrack": "IMAscore",
 "speed": "105",
 "status": "operating",
 "track_material": "Steel",
@@ -616722,6 +616686,7 @@
 "speed_mph": "72",
 "status": "Operating",
 "theme": "Fast & Furious",
+"trains": "6",
 "type": "Steel",
 "type2": "Launched",
 "type3": "Spinning"
@@ -638275,7 +638240,7 @@
 "logo": "Werewolf Gorge logo.png",
 "manufacturer": "Vekoma",
 "name": "Werewolf Gorge",
-"opened": "2027",
+"opened": "2028",
 "previousattraction": "Big Bender and Whirlpool",
 "section": "Crackaxle Canyon Steampunk District",
 "speed_mph": "45",
@@ -655860,13 +655825,13 @@
 "coût": "; ()",
 "fermeture": "Octobre 2027",
 "hauteur": "33.3",
-"image": "Vampire WB.JPG",
+"image": "Vampire-WalibiBelgium.jpg",
 "inversion": "5",
 "latitude": "50.702169",
 "lieu": "Walibi Belgium",
 "longitude": "4.591416",
 "longueur": "689",
-"légende": "Au pied de la figure sea serpent roll.",
+"légende": "SkyView Vampire at Walibi Belgium",
 "modèle": "SLC 689",
 "nom": "Vampire",
 "pays": "Belgique",
@@ -688179,21 +688144,6 @@
 "source": "osm"
 },
 {
-"lat": 50.4255752,
-"lon": 12.9644122,
-"name": "O'thal-Coaster",
-"park": null,
-"raw": {
-"attraction": "roller_coaster",
-"layer": "1",
-"name": "O'thal-Coaster",
-"roller_coaster": "track",
-"roller_coaster:track": "lift_hill"
-},
-"ref": "way/1348737448",
-"source": "osm"
-},
-{
 "lat": 50.3940964,
 "lon": 5.8720047,
 "name": "Le Schtroumpfeur",
@@ -706570,6 +706520,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6599,
+"method": "name+park",
+"ref": "Big Dipper (Luna Park Sydney; opened 1935)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 2216,
 "method": "name+park",
 "ref": "Big Dipper (Luna Park Sydney; opened 2021)",
@@ -712615,7 +712572,14 @@
 "method": "name+coords",
 "ref": "Dragon (Legoland Dubai)",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6596,
+"method": "name+park",
+"ref": "Dragon (Legoland Dubai)",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 1275,
@@ -713133,7 +713097,14 @@
 "method": "name+coords",
 "ref": "Dragon's Apprentice (Legoland Dubai)",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6597,
+"method": "name+park",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 2520,
@@ -713454,6 +713425,13 @@
 "coaster_id": 6282,
 "method": "name+park",
 "ref": "Dreamy Dragon (Jamie Bell)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6609,
+"method": "name+park",
+"ref": "Drievliet Family Park#Xtreme",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -722831,13 +722809,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 4382,
-"method": "name+park",
-"ref": "Lakemont Park#Little Leaper",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 6034,
 "method": "name+park",
 "ref": "Lakemont Park#Twister",
@@ -723296,6 +723267,13 @@
 "coaster_id": 4560,
 "method": "name+park",
 "ref": "Lil' Thunder",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 4382,
+"method": "name+coords",
+"ref": "Lil'Leaper (Coolspring Ranch)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -724906,13 +724884,6 @@
 "coaster_id": 6081,
 "method": "name+park",
 "ref": "Magic Park Land#Shark Trip",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 2694,
-"method": "name+park",
-"ref": "Magic Park Land#Storm",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -729175,7 +729146,7 @@
 {
 "coaster_id": 3285,
 "method": "name+park",
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -736040,6 +736011,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 2694,
+"method": "name+park",
+"ref": "Strom",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 947,
 "method": "name+park",
 "ref": "Stunt Fall",
@@ -736470,13 +736448,6 @@
 "coaster_id": 3647,
 "method": "name+park",
 "ref": "Suspended Coaster (Hangzhou Paradise)",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 3985,
-"method": "name+park",
-"ref": "Suspended Family Coaster (Happy Valley)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -741042,7 +741013,14 @@
 "method": "name+coords",
 "ref": "Wet'n'Wild Gold Coast#Surfrider",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6598,
+"method": "name+park",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 3461,
@@ -972035,7 +972013,7 @@ null
 null
 ],
 "opened": [
-"2027",
+"2028",
 "year"
 ],
 "s": [
@@ -1007385,7 +1007363,6 @@ null
 null
 ]
 },
-"osm|way/1348737448": {},
 "osm|way/1348965025": {},
 "osm|way/1349724893": {},
 "osm|way/1350128325": {},
