@@ -7036,6 +7036,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Little Dipper (Fantasy Island)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "add",
 "ref": "Little Dipper (Indiana Beach)",
@@ -7298,6 +7305,13 @@
 "decision": "reject",
 "kind": "add",
 "ref": "Luge d'\u00e9t\u00e9 (Super Besse)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Luge en Auge (La Schlucht)",
 "source": "coasterpedia"
 },
 {
@@ -8184,6 +8198,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Myrtle Waves Water Park#Ride Name Here####",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "add",
 "ref": "Myrtle Waves Water Park#Ride Name Here#####",
@@ -8508,6 +8529,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Old Mine",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Old Town#Dragon Wagon",
 "source": "coasterpedia"
 },
@@ -8607,6 +8635,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "OrheiLand#Dragon",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Orient Express (Fantasy Island)",
 "source": "coasterpedia"
 },
 {
@@ -10133,6 +10168,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Santa's Village Amusement & Water Park#Wisdom Rides",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Santa's Village Amusement & Water Park#Zamperla",
 "source": "coasterpedia"
 },
 {
@@ -13686,6 +13728,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Vertigo (Achterbahn)",
+"source": "dewiki"
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "add",
 "ref": "Windjammer Surf Racers",
@@ -13836,6 +13885,20 @@
 "decision": "reject",
 "kind": "add",
 "ref": "Max & Moritz (roller coaster)",
+"source": "enwiki"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Millennium Roller Coaster",
+"source": "enwiki"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Olympia Looping",
 "source": "enwiki"
 },
 {
@@ -14155,7 +14218,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Q126688554",
 "source": "wikidata"
@@ -16359,6 +16422,20 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 3348,
+"decision": "approve",
+"kind": "match",
+"ref": "Episodia Gliwice#unknwon",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5902,
+"decision": "approve",
+"kind": "match",
+"ref": "Episodia Gliwice#unknwon",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 2154,
 "decision": "approve",
 "kind": "match",
@@ -16629,6 +16706,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Ipanema Skate Ride",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2348,
+"decision": "approve",
+"kind": "match",
+"ref": "Jacar\u00e9 Dum-Dum",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6552,
+"decision": "reject",
+"kind": "match",
+"ref": "Jacar\u00e9 Dum-Dum",
 "source": "coasterpedia"
 },
 {
@@ -18102,6 +18193,20 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 3348,
+"decision": "approve",
+"kind": "match",
+"ref": "Unknown (Episodia Gliwice)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5902,
+"decision": "reject",
+"kind": "match",
+"ref": "Unknown (Episodia Gliwice)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 4659,
 "decision": "reject",
 "kind": "match",
@@ -19163,6 +19268,34 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Ride of Steel",
+"source": "enwiki"
+},
+{
+"coaster_id": 17,
+"decision": "reject",
+"kind": "match",
+"ref": "Space Mountain (Disneyland)",
+"source": "enwiki"
+},
+{
+"coaster_id": 1957,
+"decision": "reject",
+"kind": "match",
+"ref": "Space Mountain (Disneyland)",
+"source": "enwiki"
+},
+{
+"coaster_id": 3164,
+"decision": "reject",
+"kind": "match",
+"ref": "Space Mountain (Disneyland)",
+"source": "enwiki"
+},
+{
+"coaster_id": 6497,
+"decision": "reject",
+"kind": "match",
+"ref": "Space Mountain (Disneyland)",
 "source": "enwiki"
 },
 {
@@ -21777,6 +21910,13 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 6498,
+"decision": "approve",
+"kind": "match",
+"ref": "Q859406",
+"source": "wikidata"
+},
+{
 "coaster_id": 4257,
 "decision": "approve",
 "kind": "match",
@@ -23181,6 +23321,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Castle Fun Center|coasterpedia:Dragon Coaster (Castle Fun Center)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Caterpillar Family Amusement Park|coasterpedia:Pedal Coaster (Caterpillar Family Amusement Park)",
 "source": ""
 },
 {
@@ -24686,6 +24833,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "FastTrax Entertainment|coasterpedia:Cobra (FastTrax Entertainment)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Felifonte|coasterpedia:Felifonte#I Segreti Della Terra",
 "source": ""
 },
 {
@@ -32845,6 +32999,13 @@
 },
 {
 "coaster_id": 538,
+"decision": "skip",
+"kind": "value",
+"ref": "opened|1989",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6494,
 "decision": "skip",
 "kind": "value",
 "ref": "opened|1989",

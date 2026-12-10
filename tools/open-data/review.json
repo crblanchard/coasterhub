@@ -177,17 +177,6 @@
 "status": null
 },
 {
-"name": "Old Mine",
-"park": "Central Park",
-"refs": [
-{
-"ref": "Old Mine",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
 "name": "Wildwasserbahn",
 "park": "Conny-Land",
 "refs": [
@@ -406,39 +395,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Little Dipper",
-"park": "Fantasy Island",
-"refs": [
-{
-"ref": "Little Dipper (Fantasy Island)",
-"source": "coasterpedia"
-}
-],
-"status": "unknown"
-},
-{
-"name": "Millennium",
-"park": "Fantasy Island",
-"refs": [
-{
-"ref": "Millennium Roller Coaster",
-"source": "enwiki"
-}
-],
-"status": "Operating"
-},
-{
-"name": "Orient Express",
-"park": "Fantasy Island",
-"refs": [
-{
-"ref": "Orient Express (Fantasy Island)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
 },
 {
 "name": "Flying Dreams",
@@ -925,17 +881,6 @@
 "status": null
 },
 {
-"name": "Luge en Auge",
-"park": "Luges d'Été La Schlucht",
-"refs": [
-{
-"ref": "Luge en Auge (La Schlucht)",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-},
-{
 "name": "Roller Coaster",
 "park": "Luna Park Tel Aviv",
 "refs": [
@@ -1039,15 +984,11 @@
 "park": "Oktoberfest",
 "refs": [
 {
-"ref": "Olympia Looping",
-"source": "enwiki"
-},
-{
 "ref": "Q847155",
 "source": "wikidata"
 }
 ],
-"status": "Operating"
+"status": null
 },
 {
 "name": "Discobélix (36)",
@@ -1165,17 +1106,6 @@
 "refs": [
 {
 "ref": "Myrtle Waves Water Park#Ride Name Here###",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Ride Name Here",
-"park": "Pavilion Park",
-"refs": [
-{
-"ref": "Myrtle Waves Water Park#Ride Name Here####",
 "source": "coasterpedia"
 }
 ],
@@ -1312,17 +1242,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Zamperla",
-"park": "Santa's Village Amusement and Water Park",
-"refs": [
-{
-"ref": "Santa's Village Amusement & Water Park#Zamperla",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
 },
 {
 "name": "Motor Coaster",
@@ -1633,17 +1552,6 @@
 "status": null
 },
 {
-"name": "Vertigo",
-"park": "Walibi Belgium",
-"refs": [
-{
-"ref": "Vertigo (Achterbahn)",
-"source": "dewiki"
-}
-],
-"status": null
-},
-{
 "name": "Island Falls",
 "park": "Wild Adventures",
 "refs": [
@@ -1813,28 +1721,6 @@
 "closed_only": false,
 "coasters": [
 {
-"name": "Pedal Coaster",
-"refs": [
-{
-"ref": "Pedal Coaster (Caterpillar Family Amusement Park)",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-}
-],
-"country": "China",
-"lat": 34.81297,
-"location": "Shangjie District, Zhengzhou, Henan",
-"lon": 113.2925,
-"park": "Caterpillar Family Amusement Park",
-"pin": "town",
-"region": "China"
-},
-{
-"closed_only": false,
-"coasters": [
-{
 "name": "Cool Runnings",
 "refs": [
 {
@@ -1918,6 +1804,48 @@
 "park": "Fårup Sommarland",
 "pin": null,
 "region": null
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Miner Mike",
+"refs": [
+{
+"ref": "Galaxy Park (Bolivia)#Miner Mike",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Magic Loop",
+"refs": [
+{
+"ref": "Galaxy Park (Bolivia)#Magic Loop",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Monster Mouse",
+"refs": [
+{
+"ref": "Monster Mouse (Galaxy Park)",
+"source": "coasterpedia"
+}
+],
+"status": "unknown"
+}
+],
+"country": "Bolivia",
+"lat": -17.78342,
+"location": "Santa Cruz de la Sierra, Santa Cruz",
+"lon": -63.18209,
+"park": "Galaxy Park",
+"pin": "town",
+"region": "Bolivia"
 },
 {
 "closed_only": false,
@@ -2920,28 +2848,6 @@
 "park": "Ebbw Vale Garden Festival",
 "pin": "wikidata Q5331565",
 "region": "United Kingdom"
-},
-{
-"closed_only": true,
-"coasters": [
-{
-"name": "I Segreti Della Terra",
-"refs": [
-{
-"ref": "Felifonte#I Segreti Della Terra",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-}
-],
-"country": "Italy",
-"lat": 40.4961,
-"location": "Castellaneta Marina, Apulia",
-"lon": 16.8803,
-"park": "Felifonte",
-"pin": null,
-"region": "Italy"
 },
 {
 "closed_only": true,
@@ -4555,7 +4461,7 @@
 "lat": 51.646722,
 "lon": 5.051608,
 "name": "Joris en de Draak",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q1130871"
 },
 {
@@ -4625,14 +4531,14 @@
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Särkänniemi | Elitch Gardens Theme Park",
+"park": "Elitch Gardens Theme Park | Särkänniemi",
 "ref": "Q1135493"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Särkänniemi | Elitch Gardens Theme Park",
+"park": "Elitch Gardens Theme Park | Särkänniemi",
 "ref": "Q1135493"
 },
 {
@@ -4975,7 +4881,7 @@
 "lat": 52.956915,
 "lon": 6.33473665,
 "name": "Q122460758",
-"park": "Duinen Zathe Amusement Park | Appelscha | Duinen Zathe Amusement Park",
+"park": "Duinen Zathe Amusement Park | Duinen Zathe Amusement Park | Appelscha",
 "ref": "Q122460758"
 },
 {
@@ -6417,7 +6323,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Great America | Six Flags Magic Mountain | Six Flags Over Georgia",
+"park": "Six Flags Magic Mountain | Six Flags Over Georgia | Six Flags Great America",
 "ref": "Q1427260"
 },
 {
@@ -7495,7 +7401,7 @@
 "lat": 51.202178,
 "lon": 4.910138,
 "name": "Oki Doki",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q1777551"
 },
 {
@@ -10281,7 +10187,7 @@
 "lat": null,
 "lon": null,
 "name": "Greezed Lightnin'",
-"park": "Six Flags AstroWorld | Joyland Amusement Park",
+"park": "Joyland Amusement Park | Six Flags AstroWorld",
 "ref": "Q3353664"
 },
 {
@@ -11653,7 +11559,7 @@
 "lat": 34.4211,
 "lon": -118.6,
 "name": "Apocalypse",
-"park": "Six Flags Magic Mountain | Terminator",
+"park": "Terminator | Six Flags Magic Mountain",
 "ref": "Q618766"
 },
 {
@@ -12598,7 +12504,7 @@
 "lat": 43.182194,
 "lon": 10.545028,
 "name": "Freestyle",
-"park": "Canada's Wonderland | Cavallino Matto",
+"park": "Cavallino Matto | Canada's Wonderland",
 "ref": "Q7537977"
 },
 {
@@ -13862,83 +13768,5 @@
 "ref": "Q997720"
 }
 ],
-"suggestions": [
-{
-"coaster_id": 17,
-"reason": "similar name, at the park",
-"ref": "Space Mountain (Disneyland)",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 3348,
-"reason": "similar name, at the park",
-"ref": "Unknown (Episodia Gliwice)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5902,
-"reason": "similar name, at the park",
-"ref": "Unknown (Episodia Gliwice)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6497,
-"reason": "similar name, at the park",
-"ref": "Space Mountain (Disneyland)",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 6498,
-"reason": "similar name, within 5 km",
-"ref": "Q859406",
-"score": 0.99,
-"source": "wikidata"
-},
-{
-"coaster_id": 2348,
-"reason": "carries a former name, at the park",
-"ref": "Jacaré Dum-Dum",
-"score": 0.95,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3348,
-"reason": "similar name, at the park",
-"ref": "Episodia Gliwice#unknwon",
-"score": 0.91,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5902,
-"reason": "similar name, at the park",
-"ref": "Episodia Gliwice#unknwon",
-"score": 0.91,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6552,
-"reason": "one of several candidates",
-"ref": "Jacaré Dum-Dum",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1957,
-"reason": "similar name, at the park",
-"ref": "Space Mountain (Disneyland)",
-"score": 0.89,
-"source": "enwiki"
-},
-{
-"coaster_id": 3164,
-"reason": "similar name, at the park",
-"ref": "Space Mountain (Disneyland)",
-"score": 0.85,
-"source": "enwiki"
-}
-]
+"suggestions": []
 }

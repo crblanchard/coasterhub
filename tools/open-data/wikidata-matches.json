@@ -24982,7 +24982,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -25158,6 +25158,14 @@
 "method": "name+park",
 "osm": "122090695",
 "qid": "Q7572427"
+},
+"6498": {
+"captainCoaster": null,
+"facts": {},
+"label": "Big Thunder Mountain Railroad",
+"method": "approved",
+"osm": null,
+"qid": "Q859406"
 }
 },
 "records": {
@@ -29809,7 +29817,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
