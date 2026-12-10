@@ -539,7 +539,11 @@ function parkPhotoAdmin(){
       g.hidden=false; g.innerHTML='<p class="cpnote">Loading every photo&hellip;</p>';
       fetch('/api/park-photos?all=1&park='+encodeURIComponent(PARK)+'&t='+Date.now()).then(function(r){ return r.json(); }).then(function(j){
         var ps=(j && j.photos) || [];
-        var small=function(u){ return String(u||'').replace(/\/(\d+)px-/, '/330px-'); };
+        // The thumbnail as stored, the size the page itself shows (Carter, 2026-12-10:
+        // most would not load). A shrunk copy is one Wikimedia and Coasterpedia must
+        // render first, and they turn a burst of those away (429), so a grid of
+        // thirteen lost eight. The stored size is already made and cached.
+        var small=function(u){ return String(u||''); };
         g.innerHTML='<div class="cpacts"><button type="button" class="cpbtn" data-pick="auto">Automatic</button><button type="button" class="cpbtn" data-pick="none">No photo</button>'
           +'<span class="cpnote">'+ps.length+' photo'+(ps.length===1?'':'s')+(j&&j.pick==='none'?' &middot; hidden now':'')+' &middot; click one to lead with it</span></div>'
           +'<div class="cpthumbs">'+ps.map(function(p,i){
