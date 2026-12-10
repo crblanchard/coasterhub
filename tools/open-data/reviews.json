@@ -20573,27 +20573,6 @@
 "source": "osm"
 },
 {
-"coaster_id": 4139,
-"decision": "approve",
-"kind": "match",
-"ref": "way/1468567012",
-"source": "osm"
-},
-{
-"coaster_id": 4139,
-"decision": "approve",
-"kind": "match",
-"ref": "way/1468567013",
-"source": "osm"
-},
-{
-"coaster_id": 4139,
-"decision": "approve",
-"kind": "match",
-"ref": "way/1468567014",
-"source": "osm"
-},
-{
 "coaster_id": 2065,
 "decision": "approve",
 "kind": "match",
@@ -20990,13 +20969,6 @@
 "decision": "approve",
 "kind": "match",
 "ref": "way/697620505",
-"source": "osm"
-},
-{
-"coaster_id": 154,
-"decision": "approve",
-"kind": "match",
-"ref": "way/723349402",
 "source": "osm"
 },
 {

@@ -150788,7 +150788,7 @@
 "coaster_id": 3285,
 "field": "inv",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": 0
 },
@@ -150796,15 +150796,15 @@
 "coaster_id": 3285,
 "field": "l",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
-"value": 492.1
+"value": 295.3
 },
 {
 "coaster_id": 3285,
 "field": "manu",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "Edsun"
 },
@@ -150812,7 +150812,7 @@
 "coaster_id": 3285,
 "field": "opened",
 "prec": "year",
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "2011"
 },
@@ -150820,7 +150820,7 @@
 "coaster_id": 3285,
 "field": "type",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -390253,62 +390253,6 @@
 "field": "type",
 "prec": null,
 "ref": "Revenge of the Mummy",
-"source": "nlwiki",
-"value": "Steel"
-},
-{
-"coaster_id": 688,
-"field": "dur",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 82
-},
-{
-"coaster_id": 688,
-"field": "h",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 78.7
-},
-{
-"coaster_id": 688,
-"field": "inv",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 3
-},
-{
-"coaster_id": 688,
-"field": "l",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 3402.2
-},
-{
-"coaster_id": 688,
-"field": "manu",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": "Vekoma"
-},
-{
-"coaster_id": 688,
-"field": "s",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 57.2
-},
-{
-"coaster_id": 688,
-"field": "type",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
 "source": "nlwiki",
 "value": "Steel"
 },
@@ -689920,6 +689864,8 @@
 "building": "yes",
 "check_date": "2026-08-25",
 "name": "Wild Mouse",
+"oneway": "yes",
+"roller_coaster": "track",
 "tourism": "attraction"
 },
 "ref": "way/1449439958",
@@ -690054,48 +690000,6 @@
 "name": "Zimmerman"
 },
 "ref": "way/1466795368",
-"source": "osm"
-},
-{
-"lat": 41.4822554,
-"lon": -82.6805322,
-"name": "Wild Mouse",
-"park": null,
-"raw": {
-"attraction": "roller_coaster",
-"name": "Wild Mouse",
-"oneway": "yes",
-"roller_coaster": "track"
-},
-"ref": "way/1468567012",
-"source": "osm"
-},
-{
-"lat": 41.4822953,
-"lon": -82.68051,
-"name": "Wild Mouse",
-"park": null,
-"raw": {
-"attraction": "roller_coaster",
-"name": "Wild Mouse",
-"oneway": "yes",
-"roller_coaster": "track"
-},
-"ref": "way/1468567013",
-"source": "osm"
-},
-{
-"lat": 41.4822459,
-"lon": -82.6805823,
-"name": "Wild Mouse",
-"park": null,
-"raw": {
-"attraction": "roller_coaster",
-"name": "Wild Mouse",
-"oneway": "yes",
-"roller_coaster": "track"
-},
-"ref": "way/1468567014",
 "source": "osm"
 },
 {
@@ -696377,23 +696281,6 @@
 "source": "osm"
 },
 {
-"lat": 37.3938722,
-"lon": -121.9736261,
-"name": "Demon",
-"park": null,
-"raw": {
-"attraction": "roller_coaster",
-"bridge": "yes",
-"layer": "1",
-"name": "Demon",
-"oneway": "yes",
-"roller_coaster": "track",
-"tunnel": "yes"
-},
-"ref": "way/678483523",
-"source": "osm"
-},
-{
 "lat": 39.34236,
 "lon": -84.269795,
 "name": "Surf Dog",
@@ -696811,10 +696698,14 @@
 "park": null,
 "raw": {
 "attraction": "roller_coaster",
+"bridge": "yes",
 "building": "roof",
+"layer": "1",
 "name": "Demon",
+"oneway": "yes",
 "roller_coaster": "station",
 "tourism": "attraction",
+"tunnel": "yes",
 "wikidata": "Q1186433",
 "wikipedia": "en:Demon (roller coaster)"
 },
@@ -727660,7 +727551,7 @@
 {
 "coaster_id": 3285,
 "method": "name+park",
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -759092,7 +758983,14 @@
 "method": "name+park",
 "ref": "Rock 'n' Roller Coaster",
 "source": "nlwiki",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 1223,
+"method": "name+park",
+"ref": "Rock 'n' Roller Coaster",
+"source": "nlwiki",
+"status": "ambiguous"
 },
 {
 "coaster_id": 694,
@@ -765535,13 +765433,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 4139,
-"method": "approved",
-"ref": "way/1468567014",
-"source": "osm",
-"status": "linked"
-},
-{
 "coaster_id": 1819,
 "method": "name+coords",
 "ref": "way/1473495361",
@@ -765713,6 +765604,13 @@
 "coaster_id": 152,
 "method": "name+coords",
 "ref": "way/1525612725",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 154,
+"method": "name+coords",
+"ref": "way/1525612726",
 "source": "osm",
 "status": "linked"
 },
@@ -767607,13 +767505,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 38,
-"method": "name+coords",
-"ref": "way/678483523",
-"source": "osm",
-"status": "linked"
-},
-{
 "coaster_id": 102,
 "method": "name+coords",
 "ref": "way/681173033",
@@ -767761,8 +767652,8 @@
 "status": "linked"
 },
 {
-"coaster_id": 154,
-"method": "approved",
+"coaster_id": 38,
+"method": "name+coords",
 "ref": "way/723349402",
 "source": "osm",
 "status": "linked"
@@ -1006177,9 +1006068,6 @@ null
 "osm|way/1463773026": {},
 "osm|way/1464951811": {},
 "osm|way/1466795368": {},
-"osm|way/1468567012": {},
-"osm|way/1468567013": {},
-"osm|way/1468567014": {},
 "osm|way/1473495361": {},
 "osm|way/1481985067": {},
 "osm|way/1481985068": {},
@@ -1006776,7 +1006664,6 @@ null
 "osm|way/675037970": {},
 "osm|way/677217368": {},
 "osm|way/677364675": {},
-"osm|way/678483523": {},
 "osm|way/679290231": {},
 "osm|way/681173033": {},
 "osm|way/685092736": {},
