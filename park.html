@@ -61,7 +61,8 @@
   .cpthumb{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background-color:var(--soft);cursor:pointer;aspect-ratio:4/3}
   .cpthumb img{display:block;width:100%;height:100%;object-fit:cover}
   .cpthumb.on{border-color:var(--steel)}
-  .cpthumb.bad{display:none}
+  .cpthumb.bad{position:relative}
+  .cpthumb.bad::after{content:'Photo would not load';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem}
   .crumbs a.crumbmap{margin-left:14px;color:var(--accent2);font-weight:600}
   .crumbs a.crumbmap:hover{text-decoration:underline}
   .morehd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -156,6 +157,12 @@
 
 <script src="/app.js?v=20261210b"></script>
 <script>
+// Picker thumbnails: bigger thumbnail, then the original, never hidden (2026-12-10).
+function CPIMG(im){
+  var alts=(im.getAttribute('data-alt')||'').split(' ').filter(function(u){ return u && u!==im.src; });
+  if(alts.length){ im.setAttribute('data-alt', alts.slice(1).join(' ')); im.src=alts[0]; return; }
+  im.onerror=null; im.removeAttribute('src'); im.parentNode.classList.add('bad');
+}
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('park');
 
@@ -537,7 +544,7 @@ function parkPhotoAdmin(){
           +'<span class="cpnote">'+ps.length+' photo'+(ps.length===1?'':'s')+(j&&j.pick==='none'?' &middot; hidden now':'')+' &middot; click one to lead with it</span></div>'
           +'<div class="cpthumbs">'+ps.map(function(p,i){
             return '<button type="button" class="cpthumb'+(p.picked?' on':'')+'" data-i="'+i+'" title="'+esc((p.author||'')+' \u00b7 '+(p.license||''))+'">'
-              +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc(p.thumb||p.url)+'" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\';}else{this.parentNode.classList.add(\'bad\');}"></button>';
+              +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc([p.thumb,p.url].filter(Boolean).join(' '))+'" onerror="CPIMG(this)"></button>';
           }).join('')+'</div>';
         var save=function(url){
           fetch('/api/park-photo-pick',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({park:PARK,url:url})})

@@ -208,7 +208,8 @@
   .cpthumb{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background-color:var(--soft);cursor:pointer;aspect-ratio:4/3}
   .cpthumb img{display:block;width:100%;height:100%;object-fit:cover}
   .cpthumb.on{border-color:var(--steel)}
-  .cpthumb.bad{display:none}
+  .cpthumb.bad{position:relative}
+  .cpthumb.bad::after{content:'Photo would not load';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem}
   @media (max-width:640px){ .cphoto img{border-radius:12px} }
   .former b{color:var(--fg);font-weight:600}
   .former a{text-decoration:none}
@@ -878,6 +879,15 @@ function showPhoto(c, fresh){
 // as the coaster's photo (/api/coaster-photo-pick). "No photo" hides it,
 // "Automatic" hands the choice back to the scores.
 var PHOTO_ADMIN=null;
+// A picker thumbnail that will not load tries the bigger thumbnail, then the
+// original file, and stays in the grid as a plain tile even if all fail: every
+// photo must stay pickable (Carter, 2026-12-10: "shows all of them for a second
+// then cuts it down to 5" -- failed ones used to be hidden).
+function CPIMG(im){
+  var alts=(im.getAttribute('data-alt')||'').split(' ').filter(function(u){ return u && u!==im.src; });
+  if(alts.length){ im.setAttribute('data-alt', alts.slice(1).join(' ')); im.src=alts[0]; return; }
+  im.onerror=null; im.removeAttribute('src'); im.parentNode.classList.add('bad');
+}
 function photoAdmin(c){
   var box=$('cpadmin');
   (PHOTO_ADMIN || (PHOTO_ADMIN=CoasterHub.me().catch(function(){ return null; }))).then(function(a){
@@ -903,7 +913,7 @@ function photoAdmin(c){
           +'<span class="cpnote">'+ps.length+' photo'+(ps.length===1?'':'s')+' &middot; click one to use it</span></div>'
           +'<div class="cpthumbs">'+ps.map(function(p,i){
             return '<button type="button" class="cpthumb'+(p.picked?' on':'')+'" data-i="'+i+'" title="'+esc((p.author||'')+' \u00b7 '+(p.license||''))+'">'
-              +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc(p.thumb||p.url)+'" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\';}else{this.parentNode.classList.add(\'bad\');}"></button>';
+              +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc([p.thumb,p.url].filter(Boolean).join(' '))+'" onerror="CPIMG(this)"></button>';
           }).join('')+'</div>';
         var save=function(url){
           fetch('/api/coaster-photo-pick',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:c.id,url:url})})
