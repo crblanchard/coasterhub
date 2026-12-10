@@ -272,7 +272,14 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Zhoukou Dino Park (China)
 - Ô Parc (France)
 
+- Open-source sweep (2026-12-10, migration 406), pins estimated from the town or area: Fun World (Alam Sutera),
+  JungleLand (Sentul), Bao Son Paradise Park, Alpsee Bergwelt, ErlebnisBocksBerg, Erlebnis-Arena Ruhla,
+  Zemplén Kalandpark, Bobrovy Log.
+
 ## Former homes of relocated coasters (not in the database yet)
+
+- African Thunder Coaster (Fun World, Alam Sutera; was Halilintar) earlier ran at Kota Fantasi and
+  Kerry Leisureland (Malaysia), neither on the site (2026-12-10).
 
 **Checked 2026-12-02 (migration 315).** Most stops below are on the site now and their
 rides linked. Newly linked: Boblo Island's Nightmare = Wonderland's Hornet, Fantasilandia's
