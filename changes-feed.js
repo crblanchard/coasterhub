@@ -520,7 +520,7 @@
             // Say plainly where the history starts. Nothing before the feed shipped was
             // timestamped anywhere, so the older entries are reconstructed from the
             // alias table and carry a date but not a time or a name.
-            var back = EVENTS.filter(function(e){ return e.detail && e.detail.backfilled; }).length;
+            var back = EVENTS.filter(function(e){ return e.detail && e.detail.backfilled && !(SINCE && atTime(e.at) < SINCE); }).length;
             // "Recorded as it happens." went (Carter, 2026-09-26); the note is
             // only there now when it has something to explain.
             noteEl.innerHTML = back

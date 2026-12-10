@@ -73,21 +73,25 @@
 </div></footer>
 
 <script src="/app.js?v=20261210e"></script>
-<script src="/changes-feed.js?v=20261201c"></script>
+<script src="/changes-feed.js?v=20261210a"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('updates');
 
 var $ = function(id){ return document.getElementById(id); };
 // The feed itself lives in changes-feed.js, because /riders shows the same thing
-// under its list. This page is the full one: every filter, the whole history,
+// under its list. This page is the full one: every filter, the last week,
 // and it keeps itself up to date while you watch it.
 CoasterHubFeed.mount({
   feed:   $('feed'),
   note:   $('note'),
   filter: $('filter'),
   site:   true,
-  poll:   true
+  poll:   true,
+  // The last week only, under every filter (Carter, 2026-12-10: "make it
+  // cut off after the last week").
+  days:   7,
+  empty:  "Nothing in the last week."
 });
 </script>
 </body>
