@@ -94,12 +94,30 @@ def infobox(text, name):
         if val and 'rcdb' not in val.lower(): out[key] = val
     return out
 
+# Names to try where English's template has no link to that language
+# (Italian, Spanish, Swedish and Chinese had none, 2026-12-10). The first one
+# that any article uses wins; none is fine (the language is skipped).
+GUESS = {
+    'it': ['Template:Montagne russe', 'Template:Infobox montagne russe', 'Template:Attrazione'],
+    'es': ['Plantilla:Ficha de montaña rusa', 'Plantilla:Ficha de atracción'],
+    'sv': ['Mall:Faktamall berg- och dalbana', 'Mall:Berg- och dalbana', 'Mall:Infobox berg- och dalbana'],
+    'zh': ['Template:Infobox roller coaster', 'Template:Infobox 过山车', 'Template:Infobox 雲霄飛車', 'Template:云霄飞车信息框'],
+}
+
 def linked_templates():
-    j = get('en', dict(action='query', titles=LANGS['en'], prop='langlinks', lllimit='max'))
     out = {}
-    for p in j['query']['pages']:
-        for l in p.get('langlinks', []):
-            out[l['lang']] = l['title']
+    for src in ('de', 'en'):   # English's links win over German's
+        j = get(src, dict(action='query', titles=LANGS[src], prop='langlinks', lllimit='max'))
+        for p in j['query']['pages']:
+            for l in p.get('langlinks', []):
+                out[l['lang']] = l['title']
+    for lang, names in GUESS.items():
+        if lang in out: continue
+        for t in names:
+            j = get(lang, dict(action='query', list='embeddedin', eititle=t, einamespace=0, eilimit='5'))
+            if (j.get('query') or {}).get('embeddedin'):
+                out[lang] = t; break
+            time.sleep(1)
     return out
 
 LINKED = None

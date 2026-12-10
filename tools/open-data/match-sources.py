@@ -263,7 +263,124 @@ def wiki_items():
                               names={sq(n) for n in names if n}, parks={sq(park or '')} - {''},
                               lat=None, lon=None, raw=b, facts=f))
 
-cp_items(); cp_park_rows(); osm_items(); wiki_items()
+MONTHS.update({m: i + 1 for i, m in enumerate(['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+               'août', 'septembre', 'octobre', 'novembre', 'décembre'])})
+MONTHS.update({m: i + 1 for i, m in enumerate(['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli',
+               'augustus', 'september', 'oktober', 'november', 'december'])})
+MONTHS.update({m: i + 1 for i, m in enumerate(['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca',
+               'sierpnia', 'września', 'października', 'listopada', 'grudnia'])})
+MONTHS.update({m: i + 1 for i, m in enumerate(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+               'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'])})
+MONTHS.update({m: i + 1 for i, m in enumerate(['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+               'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'])})
+
+# More Wikipedias (Carter, 2026-12-10): French, Dutch, Polish, Japanese (and
+# Italian, Spanish, Swedish, Chinese when their pull finds an infobox). Each
+# field under its name in that language. Values are metric unless they say ft
+# or mph. A maker only when it is one the site already uses (a raw Japanese
+# maker string is no use), and no model (each wiki names them its own way).
+WIKI_MORE = {
+    'fr': dict(name=['nom'], park=['lieu', 'parc'], h=['hauteur'], l=['longueur'], s=['vitesse'], inv=['inversion', 'inversions'],
+               dur=['durée'], opened=['ouverture', 'date d\'ouverture'], closed=['fermeture', 'date de fermeture'],
+               manu=['constructeur'], type=['structure', 'type'], prev=['ancien nom']),
+    'nl': dict(name=['naam'], park=['locatie', 'park'], h=['hoogte'], l=['lengte'], s=['snelheid'], inv=['inversies'],
+               dur=['duur', 'rittijd'], opened=['opening', 'opend'], closed=['sluiting'], manu=['bouwer', 'fabrikant'],
+               type=['type'], prev=['vorigenaam']),
+    'pl': dict(name=['nazwa kolejki', 'nazwa'], park=['nazwa parku', 'park'], h=['wysokość'], l=['długość'], s=['prędkość'],
+               inv=['liczba inwersji', 'inwersje'], dur=['czas przejazdu'], opened=['data otwarcia'], closed=['data zamknięcia'],
+               manu=['producent'], type=['typ'], prev=[]),
+    'ja': dict(name=['name'], park=['location'], h=['height_m', 'height_ft'], l=['length_m', 'length_ft'], s=['speed_km/h', 'speed_mph'],
+               inv=['inversions'], dur=['duration'], opened=['opened'], closed=['closed'], manu=['manufacturer'], type=['type'], prev=[]),
+    'it': dict(name=['nome'], park=['parco', 'luogo'], h=['altezza'], l=['lunghezza'], s=['velocità'], inv=['inversioni'],
+               dur=['durata'], opened=['apertura', 'inaugurazione'], closed=['chiusura'], manu=['costruttore'], type=['tipo'], prev=[]),
+    'es': dict(name=['nombre'], park=['parque', 'ubicación'], h=['altura'], l=['longitud'], s=['velocidad'], inv=['inversiones'],
+               dur=['duración'], opened=['inauguración', 'apertura'], closed=['cierre', 'clausura'], manu=['fabricante'], type=['tipo'], prev=[]),
+    'sv': dict(name=['namn'], park=['park', 'plats'], h=['höjd'], l=['längd'], s=['hastighet'], inv=['inversioner'],
+               dur=['åktid', 'tid'], opened=['öppnad', 'invigd'], closed=['stängd'], manu=['tillverkare'], type=['typ'], prev=[]),
+    'zh': dict(name=['name'], park=['location'], h=['height_m', 'height_ft'], l=['length_m', 'length_ft'], s=['speed_km/h', 'speed_mph'],
+               inv=['inversions'], dur=['duration'], opened=['opened'], closed=['closed'], manu=['manufacturer'], type=['type'], prev=[]),
+}
+# Our coaster for each Wikidata item (match-wikidata.py), so a Japanese or
+# Chinese article reaches its ride without its name being read.
+try:
+    QID2C = {v['qid']: int(k) for k, v in json.load(open('tools/open-data/wikidata-matches.json'))['matches'].items() if v.get('qid')}
+except Exception:
+    QID2C = {}
+
+def wiki_more_items():
+    def enum(v):
+        # Comma decimals, point or space thousands ("1.026,7", "1 200", "45,1").
+        v = str(v or '').replace('\xa0', ' ')
+        # Two tracks or a list ("2 × 810 m", "1&2: ; 3: 852.8") is no one number.
+        if re.search(r'[×&;]|\d\s*x\s*\d', v): return None
+        if re.search(r'\d,\d{3}(?!\d)', v) and not re.search(r'\d,\d{1,2}(?!\d)', v):
+            v = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', v)   # "1,644 m", "13,943.6": English thousands
+        v = re.sub(r'(?<=\d)[ .](?=\d{3}(?!\d))', '', v) if not re.search(r'\d\.\d{1,2}(?!\d)', v) else v
+        v = re.sub(r'(?<=\d),(?=\d)', '.', v)
+        return num(v)
+    def edate(v):
+        v = str(v or '')
+        m = re.search(r'((?:18|19|20)\d\d)年(?:\s*(\d{1,2})月)?(?:\s*(\d{1,2})日)?', v)
+        if m:
+            if m.group(3): return ('%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3))), 'day')
+            if m.group(2): return ('%s-%02d' % (m.group(1), int(m.group(2))), 'month')
+            return (m.group(1), 'year')
+        return date(re.sub(r'\b1er\b', '1', v, flags=re.I))
+    def esecs(v):
+        v = str(v or '').lower()
+        mm = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:min|minuten|minutes?|minut|minuti|minutos|分)', v)
+        ss = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:s|sec|seconden|secondes?|sekund\w*|secondi|segundos|秒)\b', v) or re.search(r'(\d+)\s*秒', v)
+        if mm or ss:
+            return int(round((float(mm.group(1).replace(',', '.')) * 60 if mm else 0) + (float(ss.group(1).replace(',', '.')) if ss else 0)))
+        m = re.match(r'^\s*(\d+)\s*m\s*(\d\d)\s*s', v) or re.match(r'^\s*(\d+):(\d\d)', v)
+        if m: return int(m.group(1)) * 60 + int(m.group(2))
+        return None
+    def ours_maker(v):
+        s = sq(v)
+        for m in ours:
+            if sq(m) and len(sq(m)) >= 3 and sq(m) in s: return m
+        return None
+    for lang, K in WIKI_MORE.items():
+        p = 'tools/open-data/wikipedia/%s.jsonl' % lang
+        if not os.path.exists(p): continue
+        src = lang + 'wiki'
+        for line in open(p):
+            r = json.loads(line)
+            b = {k: re.sub(r'\s+', ' ', v) for k, v in r['params'].items() if 'rcdb' not in k and 'rcdb' not in v.lower()}
+            first = lambda keys: next((b[k] for k in keys if b.get(k)), None)
+            title = r['title']
+            name = first(K['name']) or re.sub(r'\s*\([^)]*\)$', '', title)
+            park = first(K['park'])
+            f = {}
+            for fld, conv_m, imp in (('h', 3.28084, r'\bft\b|feet|foot'), ('l', 3.28084, r'\bft\b|feet|foot'), ('s', 0.621371, r'mph')):
+                for k in K[fld]:
+                    v = b.get(k)
+                    n = enum(v)
+                    if n is None or n <= 0: continue
+                    # a "_ft"/"_mph" key, or a value that says so, is imperial already
+                    imperial = k.endswith(('_ft', '_mph')) or bool(re.search(imp, v, re.I))
+                    f[fld] = round(n if imperial else n * conv_m, 1)
+                    break
+            v = first(K['inv'])
+            if enum(v) is not None and enum(v) < 20: f['inv'] = int(enum(v))
+            v = first(K['dur'])
+            if v and esecs(v): f['dur'] = esecs(v)
+            for fld in ('opened', 'closed'):
+                d = edate(first(K[fld]))
+                if d: f[fld] = d
+            mk = first(K['manu'])
+            if mk and ours_maker(mk): f['manu'] = ours_maker(mk)
+            t = (first(K['type']) or '').lower()
+            if re.search(r'bois|hout|drewn|wood|legno|madera|trä|木', t) and not re.search(r'métal|acier|staal|stal|steel|acciaio|acero|鋼|钢', t): f['type'] = 'Wood'
+            elif re.search(r'métal|acier|staal|stal|steel|acciaio|acero|鋼|钢', t): f['type'] = 'Steel'
+            names = [name, title, re.sub(r'\s*\([^)]*\)$', '', title)] + [x.strip() for x in re.split(r'[;,]', first(K['prev']) or '') if x.strip()]
+            names = [re.sub(r'\s*\(\d{4}.*\)$', '', n) for n in names]
+            items.append(dict(source=src, ref=title, name=name, park=park, qid=r.get('qid'),
+                              names={sq(n) for n in names if n} - {''}, parks={sq(park or '')} - {''},
+                              lat=None, lon=None, raw=b, facts=f))
+
+cp_items(); cp_park_rows(); osm_items(); wiki_items(); wiki_more_items()
+MORE_SRCS = {l + 'wiki' for l in WIKI_MORE}
 
 # ---- matching ------------------------------------------------------------
 by = collections.defaultdict(lambda: collections.defaultdict(list))   # source -> squashed name -> items
@@ -299,6 +416,13 @@ for c in coasters:
             if best: break
         if best: found[(src, best[0]['ref'])].append((c, best[1]))
 
+# The other Wikipedias: an article whose Wikidata item is linked to one of our
+# coasters goes to that coaster, whatever its name says (2026-12-10).
+_cid = {c['id']: c for c in coasters}
+for it in items:
+    if it['source'] in MORE_SRCS and it.get('qid') in QID2C and QID2C[it['qid']] in _cid:
+        found[(it['source'], it['ref'])] = [(_cid[QID2C[it['qid']]], 'wikidata')]
+
 byid = {c['id']: c for c in coasters}
 matches = []
 for (src, ref), cs in found.items():
@@ -323,7 +447,7 @@ item_by = {(it['source'], it['ref']): it for it in items}
 # (tools/open-data/reviews.json, exported from D1's open_reviews by the job).
 reviews = json.load(open('tools/open-data/reviews.json')) if os.path.exists('tools/open-data/reviews.json') else []
 for r in reviews:
-    if r.get('kind') != 'match' or r.get('source') not in ('coasterpedia', 'osm', 'enwiki', 'dewiki'): continue
+    if r.get('kind') != 'match' or r.get('source') not in ({'coasterpedia', 'osm', 'enwiki', 'dewiki'} | MORE_SRCS): continue
     key, cid = (r['source'], r['ref']), int(r['coaster_id'])
     if key not in item_by or cid not in byid: continue
     # This coaster's other links in this source, and this record's other coasters, give way.

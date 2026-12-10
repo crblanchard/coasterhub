@@ -1511,7 +1511,7 @@ async function getCutover(env) {
              newName: (chose.get(c.id + "|name") || [])[1] || null };
   // Coasterpedia first, then Wikidata, then OSM (Carter, 2026-11-19: the
   // Coasterpedia ones "are more accurate"); strongest first within each.
-  }).sort((a, b) => (OPEN_SOURCE_ORDER[a.source] ?? 9) - (OPEN_SOURCE_ORDER[b.source] ?? 9) || b.score - a.score || a.park.localeCompare(b.park));
+  }).sort((a, b) => (OPEN_SOURCE_ORDER[a.source] ?? 99) - (OPEN_SOURCE_ORDER[b.source] ?? 99) || b.score - a.score || a.park.localeCompare(b.park));
   const decided = reviews.filter(r => r.kind === "match").map(r => {
     const c = byId.get(r.coaster_id) || {}, it = item.get(r.source + "|" + r.ref) || {};
     return { source: r.source, ref: r.ref, coaster_id: r.coaster_id, decision: r.decision, at: r.at, name: c.name, park: c.park, recName: it.name || null };
@@ -1572,7 +1572,7 @@ async function getCutover(env) {
     // A leading "The" is not a different name: the site leaves it off.
     const nsq = s => openSquash(String(s).replace(/^\s*the\s+/i, ""));
     const ours = nsq(c.name), seen = new Set(), opts = [];
-    for (const s of Object.keys(ls).sort((a, b) => (OPEN_SOURCE_ORDER[a] ?? 9) - (OPEN_SOURCE_ORDER[b] ?? 9))) {
+    for (const s of Object.keys(ls).sort((a, b) => (OPEN_SOURCE_ORDER[a] ?? 99) - (OPEN_SOURCE_ORDER[b] ?? 99))) {
       const n = (item.get(s + "|" + ls[s]) || {}).name;
       if (!n || /^Q\d+$/.test(n)) continue;
       const k = nsq(n);
@@ -1804,7 +1804,7 @@ async function getPostLaunch(env) {
   for (const f of rf) { const k = f.source + "|" + f.ref; if (!factBy.has(k)) factBy.set(k, {}); factBy.get(k)[f.field] = f.value; }
   const factsOf = refs => {
     const o = {};
-    for (const r of (refs || []).slice().sort((a, b) => (OPEN_SOURCE_ORDER[a.source] ?? 9) - (OPEN_SOURCE_ORDER[b.source] ?? 9))) {
+    for (const r of (refs || []).slice().sort((a, b) => (OPEN_SOURCE_ORDER[a.source] ?? 99) - (OPEN_SOURCE_ORDER[b.source] ?? 99))) {
       const f = factBy.get(r.source + "|" + r.ref) || {};
       for (const k in f) if (o[k] == null) o[k] = f[k];
     }
@@ -2083,7 +2083,7 @@ async function applyPostLaunch(env, acct, b, ctx, request) {
 // the name is free there.
 async function addOpenCoaster(env, acct, park, name, refs, day) {
   const facts = {};
-  const sorted = refs.slice().sort((a, b) => (OPEN_SOURCE_ORDER[a.source] ?? 9) - (OPEN_SOURCE_ORDER[b.source] ?? 9));
+  const sorted = refs.slice().sort((a, b) => (OPEN_SOURCE_ORDER[a.source] ?? 99) - (OPEN_SOURCE_ORDER[b.source] ?? 99));
   for (const r of sorted) {
     for (const fr of (await env.DB.prepare("SELECT field, value, prec, cites_rcdb FROM open_record_facts WHERE source = ? AND ref = ?").bind(r.source, r.ref).all()).results)
       if (!facts[fr.field] && !openBlank(fr.value)) facts[fr.field] = { ...fr, source: r.source, ref: r.ref };
@@ -2184,7 +2184,7 @@ function baseName(n) {
   if (!m || /^(old|new|\d{4})$/i.test(m[2].trim())) return n || "";
   return m[1];
 }
-const OPEN_ORDER = ["coasterpedia", "enwiki", "dewiki", "wikidata", "osm"];
+const OPEN_ORDER = ["coasterpedia", "enwiki", "dewiki", "frwiki", "nlwiki", "plwiki", "itwiki", "eswiki", "svwiki", "jawiki", "zhwiki", "wikidata", "osm"];
 async function matchNewCoaster(env, id) {
   try {
     const c = await env.DB.prepare("SELECT * FROM coasters WHERE id = ?").bind(id).first();
@@ -2226,7 +2226,7 @@ async function matchNewCoaster(env, id) {
     await env.DB.batch(st);
     // The blanks, from the best source that has each.
     const facts = (await env.DB.prepare("SELECT field, value, prec, source, ref FROM open_facts WHERE coaster_id = ? AND value IS NOT NULL AND value <> ''").bind(id).all()).results;
-    const rank = (s) => { const k = OPEN_ORDER.indexOf(s); return k < 0 ? 9 : k; };
+    const rank = (s) => { const k = OPEN_ORDER.indexOf(s); return k < 0 ? 99 : k; };
     facts.sort((a, b) => rank(a.source) - rank(b.source));
     const sets = [], vals = [], src = [];
     const NUM = { h: 1, s: 1, l: 1, inv: 1, dur: 1 };
@@ -2309,7 +2309,8 @@ async function setOpenReview(env, acct, b) {
 // is the coaster's name in the new dataset, typed by hand (2026-11-19).
 // Which open source wins when several have a value (2026-11-19: Wikipedia,
 // English then German, between Coasterpedia and Wikidata).
-const OPEN_SOURCE_ORDER = { coasterpedia: 0, enwiki: 1, dewiki: 2, wikidata: 3, osm: 4 };
+// The other Wikipedias (2026-12-10) after German, before Wikidata.
+const OPEN_SOURCE_ORDER = { coasterpedia: 0, enwiki: 1, dewiki: 2, frwiki: 3, nlwiki: 4, plwiki: 5, itwiki: 6, eswiki: 7, svwiki: 8, jawiki: 9, zhwiki: 10, wikidata: 11, osm: 12 };
 // A coaster's photos, best first (Carter, 2026-11-24). Carter's own pick
 // (coaster_photo_pick) leads, and "none" means no photo; then the best-scored
 // photos of its Commons category (open_gallery, gallery-pull.py: wide, large,

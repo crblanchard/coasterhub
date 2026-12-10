@@ -64,6 +64,10 @@ for r in csv.DictReader(open('tools/open-data/wikidata/base.csv')):
                      parks=park_keys(pk), lat=float(m.group(2)) if m else None, lon=float(m.group(1)) if m else None,
                      wikidata=qid, status=None, country=r['country']))
 for i in src['items']:
+    # The other Wikipedias (French, Dutch, Japanese ...; 2026-12-10) only give
+    # stats to rides already linked: their names are in their own language, so
+    # they suggest no links, adds or parks.
+    if i['source'].endswith('wiki') and i['source'] not in ('enwiki', 'dewiki'): continue
     raw = i['raw']
     names = [i['name']] + [v for k, v in raw.items() if re.fullmatch(r'name\d|old_name|alt_name|name:en', k)]
     recs.append(dict(source=i['source'], ref=i['ref'], name=i['name'], names=[n for n in names if n], park=i['park'],
@@ -89,7 +93,8 @@ def suggest(s, ref, cid, score, reason):
 # The strict matcher's ambiguous candidates.
 for a in wd['ambiguous']: suggest('wikidata', a['qid'], a['coaster_id'], 0.9, 'one of several candidates')
 for m in src['matches']:
-    if m['status'] == 'ambiguous': suggest(m['source'], m['ref'], m['coaster_id'], 0.9, 'one of several candidates')
+    if m['status'] == 'ambiguous' and not (m['source'].endswith('wiki') and m['source'] not in ('enwiki', 'dewiki')):
+        suggest(m['source'], m['ref'], m['coaster_id'], 0.9, 'one of several candidates')
 
 # Same Wikidata item: OSM tags often name the Wikidata item.
 wd_to_c = {v['qid']: int(cid) for cid, v in wd['matches'].items()}

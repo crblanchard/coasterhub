@@ -133,6 +133,9 @@ const S = [
   { k: 'dewiki', name: 'Wikipedia (German)', color: '#8a6fd6', lic: 'CC BY-SA 4.0', url: 'https://de.wikipedia.org',
     about: 'German Wikipedia&rsquo;s coaster infoboxes, strongest for parks in Germany and the rest of Europe.',
     credit: 'Text from Wikipedia is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence.' },
+  { k: 'otherwiki', name: 'Wikipedia (other languages)', color: '#a98fe0', lic: 'CC BY-SA 4.0', url: 'https://www.wikipedia.org',
+    about: 'Coaster infoboxes from the French, Dutch, Polish and Japanese Wikipedias, joined to rides through Wikidata. Used where the sources above have no value.',
+    credit: 'Text from Wikipedia is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence.' },
   { k: 'wikidata', name: 'Wikidata', color: '#2e9b8f', lic: 'CC0', url: 'https://www.wikidata.org',
     about: 'The free knowledge base behind Wikipedia. Used where Coasterpedia has no value, and to confirm the ones it has.',
     credit: 'Wikidata is released into the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).' },
@@ -146,8 +149,11 @@ const S = [
 ];
 fetch('/api/sources').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
   $('loading').hidden = true; $('ui').hidden = false;
+  // The other Wikipedias (frwiki, nlwiki, ...) count as one card.
+  const fold = o => { if (!o) return; Object.keys(o).forEach(k => { if (/^(fr|nl|pl|it|es|sv|ja|zh)wiki$/.test(k)) { o.otherwiki = (o.otherwiki || 0) + o[k]; delete o[k]; } }); };
+  fold(d.bySource); fold(d.linked); Object.values(d.fields || {}).forEach(x => fold(x.bySource));
   const total = Object.values(d.bySource).reduce((a, b) => a + b, 0);
-  const openN = ['coasterpedia', 'enwiki', 'dewiki', 'wikidata', 'osm'].reduce((n, k) => n + (d.bySource[k] || 0), 0);
+  const openN = ['coasterpedia', 'enwiki', 'dewiki', 'otherwiki', 'wikidata', 'osm'].reduce((n, k) => n + (d.bySource[k] || 0), 0);
   $('t-stats').textContent = fmt(total);
   $('t-open').textContent = fmt(openN) + ' (' + pct(openN, total) + '%)';
   $('t-manual').textContent = fmt(d.bySource.manual) + ' (' + pct(d.bySource.manual, total) + '%)';
@@ -159,7 +165,7 @@ fetch('/api/sources').then(r => r.ok ? r.json() : Promise.reject(r.status)).then
     + '<p class="nums"><b>' + fmt(d.bySource[s.k]) + '</b> stats on the site' + (d.linked[s.k] ? ' · <b>' + fmt(d.linked[s.k]) + '</b> coasters linked' : '') + '</p>'
     + (s.credit ? '<p class="nums">' + s.credit + '</p>' : '') + '</div>').join('');
   const cols = S.filter(s => d.bySource[s.k]);
-  const SHORT = { coasterpedia: 'Coasterpedia', enwiki: 'Wikipedia EN', dewiki: 'Wikipedia DE', wikidata: 'Wikidata', osm: 'OSM', fair: 'Fairs', manual: 'By hand' };
+  const SHORT = { coasterpedia: 'Coasterpedia', enwiki: 'Wikipedia EN', dewiki: 'Wikipedia DE', otherwiki: 'Wikipedia other', wikidata: 'Wikidata', osm: 'OSM', fair: 'Fairs', manual: 'By hand' };
   $('fhead').innerHTML = '<th>Stat</th><th>Coasters</th>' + cols.map(s => '<th>' + SHORT[s.k] + '</th>').join('');
   $('fbody').innerHTML = d.fieldOrder.map(f => { const x = d.fields[f];
     return '<tr><td>' + NAMES[f] + '</td><td>' + fmt(x.filled) + ' <span class="z">(' + pct(x.filled, d.coasters) + '%)</span></td>'
