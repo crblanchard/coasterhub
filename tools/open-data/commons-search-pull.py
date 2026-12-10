@@ -38,7 +38,7 @@ GENERIC = {'park', 'parks', 'amusement', 'theme', 'the', 'and', 'of', 'de', 'la'
            'freizeitpark', 'attractiepark', 'pleasure', 'family', 'land', 'world', 'adventure', 'city', 'water', 'beach',
            'kingdom', 'amusements', 'pier', 'gardens', 'garden', 'center', 'centre', 'zoo', 'shows', 'show', 'inc'}
 # Ride names that say nothing on their own: these need the park in the title.
-VAGUE = re.compile(r'^(roller ?coaster|coaster|kiddie coaster|family coaster|wild mouse|mini coaster|dragon|unknown.*|'
+VAGUE = re.compile(r'^(roller ?coaster|coaster|kiddie coaster|family coaster|wild mouse|mini coaster|spinning coaster|junior coaster|dragon|unknown.*|'
                    r'achterbahn|montana rusa|montagne russe|wacky worm|big apple|boomerang|jet star|wildcat|galaxi)$', re.I)
 BAD = re.compile(r'\blogo\b|\bmap\b|karte|\bplan\b|diagram|\bsign\b|schild|ticket|poster|brochure|screenshot|plaque|layout|\.svg$|\.pdf$|\.tiff?$', re.I)
 OK_LIC = re.compile(r'^(cc0|public domain|pd\b|pd-|cc[ -]by(-sa)?[ -]?\d|cc[ -]by(-sa)?$|attribution|gfdl|fal\b|free art)', re.I)
@@ -107,8 +107,8 @@ def get(params):
 def keep(f, cats, desc, c):
     """f: file name without "File:"; cats: category names; desc: description."""
     rn = ride_name(c['name'])
-    if len(rn) < 3:
-        return False
+    if len(rn) < 3 or rn.startswith('unknown') or rn.startswith('unnamed'):
+        return False  # nothing to search for: any photo would be a guess
     t, cs = norm(f), [norm(x) for x in cats]
     ride_cats = [x for x in cs if (' ' + rn + ' ') in x]
     if (' ' + rn + ' ') not in t and not ride_cats:
@@ -116,7 +116,12 @@ def keep(f, cats, desc, c):
     everything = t + ' '.join(cs) + norm(desc)
     if not names_park(everything, c['park']):
         return False
-    if len(rn) < 8 or VAGUE.match(rn):
+    if VAGUE.match(rn):
+        # A generic name ("Boomerang", "Spinning Coaster") in a title beside the
+        # park still catches other rides there ("Aquachutes Boomerang"); only
+        # the ride's own category, naming the park, is trusted.
+        return any(names_park(x, c['park']) for x in ride_cats)
+    if len(rn) < 8:
         # A short or everyday name must sit with the park: in the title, or in
         # the very category that names the ride ("Category:Raptor (Cedar Point)").
         return names_park(t, c['park']) or any(names_park(x, c['park']) for x in ride_cats)
@@ -131,6 +136,13 @@ searched, photos = st.get('searched', {}), st.get('photos', [])
 want = {str(c['id']): c for c in json.load(open(IN)).get('coasters', [])}
 # Rides that have since found a photo elsewhere, or are gone, drop out.
 photos = [p for p in photos if str(p['coaster_id']) in want]
+# Rides kept under the looser first rule (2026-12-10) are searched again: an
+# unnamed ride, or a generic name that a title beside the park was enough for.
+for k, c in want.items():
+    rn = ride_name(c['name'])
+    if (rn.startswith('unknown') or rn.startswith('unnamed') or VAGUE.match(rn)) and searched.get(k, '') <= '2026-12-10':
+        searched.pop(k, None)
+        photos = [p for p in photos if str(p['coaster_id']) != k]
 today = time.strftime('%Y-%m-%d')
 stale = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 28 * 86400))
 jobs = [k for k in want if searched.get(k, '') < stale]
