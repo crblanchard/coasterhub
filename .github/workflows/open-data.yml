@@ -23,6 +23,11 @@ on:
         description: 'Migration file to load (e.g. migrations/188-open-data-wikidata-raw.sql). Leave empty to refresh from Wikidata.'
         required: false
         default: ''
+      osm_only:
+        description: 'Pull only OpenStreetMap; reuse the last Wikidata, Coasterpedia and Wikipedia pulls and park pins.'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: open-data
@@ -63,30 +68,35 @@ jobs:
 
       - name: Refresh from Wikidata
         if: ${{ !inputs.file }}
+        env:
+          OSM_ONLY: ${{ inputs.osm_only }}
         run: |
-          bash tools/open-data/wikidata-pull.sh
+          # osm_only (2026-12-10): the matchers run as usual, on last week's
+          # files for every source but OSM.
+          [ "$OSM_ONLY" = true ] || bash tools/open-data/wikidata-pull.sh
           python3 -I tools/open-data/match-wikidata.py
           python3 -I tools/open-data/build-sql.py > migrations/187-open-data-wikidata.sql
           python3 -I tools/open-data/build-raw-sql.py > migrations/188-open-data-wikidata-raw.sql
           # Coasterpedia (CC BY-SA) and OpenStreetMap (ODbL). The public
           # Overpass servers are often busy: if OSM fails, last week's
           # tools/open-data/osm/coasters.json is used again.
-          python3 -I tools/open-data/coasterpedia-pull.py
+          [ "$OSM_ONLY" = true ] || python3 -I tools/open-data/coasterpedia-pull.py
           # Park pages' coaster tables: rides with no page of their own (2026-11-30).
-          python3 -I tools/open-data/coasterpedia-parks-pull.py || echo "::warning::Coasterpedia park tables failed; reusing the last pull"
+          [ "$OSM_ONLY" = true ] || python3 -I tools/open-data/coasterpedia-parks-pull.py || echo "::warning::Coasterpedia park tables failed; reusing the last pull"
           bash tools/open-data/osm-pull.sh || echo "::warning::OSM pull failed; reusing the last one"
           # Wikipedia, English and German (CC BY-SA). Failing reuses last week's copy.
-          python3 -I tools/open-data/wikipedia-pull.py en de || echo "::warning::Wikipedia pull failed; reusing the last one"
+          [ "$OSM_ONLY" = true ] || python3 -I tools/open-data/wikipedia-pull.py en de || echo "::warning::Wikipedia pull failed; reusing the last one"
           # And eight more (2026-12-10): stats for rides already linked, joined
           # through Wikidata. A language that fails keeps last week's file.
-          python3 -I tools/open-data/wikipedia-pull.py fr nl pl it es fi pt ja ko sv zh || echo "::warning::other Wikipedias failed; reusing the last pull"
+          [ "$OSM_ONLY" = true ] || python3 -I tools/open-data/wikipedia-pull.py fr nl pl it es fi pt ja ko sv zh || echo "::warning::other Wikipedias failed; reusing the last pull"
           python3 -I tools/open-data/match-sources.py
           python3 -I tools/open-data/build-sources-sql.py > migrations/189-open-data-sources.sql
           # The checks behind /open-review: suggested links, coasters to add.
           python3 -I tools/open-data/suggest-matches.py
           # Pins for new parks no source places (Wikidata, OpenStreetMap, else
           # the town as an estimate), then the checks again to use them.
-          if python3 -I tools/open-data/park-pins.py --minutes 45; then python3 -I tools/open-data/suggest-matches.py
+          if [ "$OSM_ONLY" = true ]; then :
+          elif python3 -I tools/open-data/park-pins.py --minutes 45; then python3 -I tools/open-data/suggest-matches.py
           else echo "::warning::park pins failed; using last week's"; fi
           python3 -I tools/open-data/build-review-sql.py > migrations/191-open-data-review.sql
           echo "FILES=migrations/187-open-data-wikidata.sql migrations/188-open-data-wikidata-raw.sql migrations/189-open-data-sources.sql migrations/191-open-data-review.sql" >> "$GITHUB_ENV"

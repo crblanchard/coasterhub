@@ -173,6 +173,7 @@ def cp_park_rows():
 def osm_items():
     p = 'tools/open-data/osm/coasters.json'
     if not os.path.exists(p): return
+    mine = []
     for e in json.load(open(p))['elements']:
         t = {k: re.sub(r'\s+', ' ', v) for k, v in e.get('tags', {}).items() if 'rcdb' not in k.lower() and 'rcdb' not in v.lower()}
         name = t.get('name:en') or t.get('name')
@@ -197,9 +198,38 @@ def osm_items():
         if 'wood' in mat: f['type'] = 'Wood'
         elif 'steel' in mat or 'metal' in mat: f['type'] = 'Steel'
         names = [name] + [t[k] for k in t if k.startswith(('name', 'old_name', 'alt_name')) and ':' not in k[4:] or k in ('name:en', 'old_name', 'alt_name')]
-        items.append(dict(source='osm', ref='%s/%d' % (e['type'], e['id']), name=name, park=None,
-                          names={sq(n) for n in names if n}, parks=set(),
-                          lat=e.get('lat'), lon=e.get('lon'), raw=t, facts=f))
+        mine.append(dict(source='osm', ref='%s/%d' % (e['type'], e['id']), name=name, park=None,
+                         names={sq(n) for n in names if n}, parks=set(),
+                         lat=e.get('lat'), lon=e.get('lon'), raw=t, facts=f))
+    # One ride is often many OSM pieces (each stretch of track, bridge and
+    # tunnel its own way, all carrying the ride's name), and only the first
+    # piece found was linked, so a height or opening date tagged on another
+    # piece was never read. Pieces with the same name within 1.5 km are one
+    # record (2026-12-10, when the alpine coasters came in: one alpine coaster
+    # is 5-20 ways). The record kept is the one with the most tags, and it
+    # takes the others' tags and facts where it has none. A piece
+    # already decided on /open-review stays a record of its own, so a decision
+    # keeps meaning exactly what it meant (two were made on one piece of a
+    # ride whose other pieces match another coaster: Demon, Wild Mouse).
+    decided = {r['ref'] for r in (json.load(open('tools/open-data/reviews.json')) if os.path.exists('tools/open-data/reviews.json') else []) if r.get('source') == 'osm'}
+    groups, alone = [], []
+    for it in sorted(mine, key=lambda i: (-len(i['raw']), i['ref'])):
+        if it['ref'] in decided: alone.append(it); continue
+        g = next((g for g in groups if sq(g[0]['name']) == sq(it['name']) and sq(it['name'])
+                  and None not in (g[0]['lat'], it['lat']) and km(g[0]['lat'], g[0]['lon'], it['lat'], it['lon']) <= 1.5), None)
+        if g: g.append(it)
+        else: groups.append([it])
+    for g in groups:
+        keep = g[0]
+        for o in g[1:]:
+            keep['names'] |= o['names']
+            for k, v in o['raw'].items(): keep['raw'].setdefault(k, v)
+            for k, v in o['facts'].items(): keep['facts'].setdefault(k, v)
+        items.append(keep)
+    # After the merged records: the matcher takes the first record it meets,
+    # and a decided piece found first would steal a coaster from the merged
+    # ride (and then lose it to the decision).
+    items.extend(alone)
 
 def wiki_items():
     """English and German Wikipedia infoboxes (2026-11-19): sources 'enwiki'

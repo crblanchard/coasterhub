@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Pulls every roller coaster in OpenStreetMap (attraction=roller_coaster, ODbL,
+# Pulls every roller coaster in OpenStreetMap (attraction=roller_coaster or
+# alpine_coaster, ODbL,
 # "(c) OpenStreetMap contributors") with all its tags and a centre point, into
 # tools/open-data/osm/coasters.json. Everything is kept; sorting through
 # happens later (Carter, 2026-11-18).
@@ -9,7 +10,9 @@
 # replacing good data. Run from the repo root.
 set -euo pipefail
 out=tools/open-data/osm; mkdir -p "$out"
-Q='[out:json][timeout:300];nwr["attraction"="roller_coaster"];out tags center qt;'
+# Alpine coasters too (Carter, 2026-12-10): OSM tags them attraction=alpine_coaster,
+# which the roller_coaster query never saw.
+Q='[out:json][timeout:300];nwr["attraction"~"^(roller_coaster|alpine_coaster)$"];out tags center qt;'
 tmp=$(mktemp)
 for try in 1 2 3 4; do
   for host in overpass-api.de overpass.kumi.systems overpass.private.coffee; do
