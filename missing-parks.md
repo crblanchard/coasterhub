@@ -276,20 +276,31 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
   JungleLand (Sentul), Bao Son Paradise Park, Alpsee Bergwelt, ErlebnisBocksBerg, Erlebnis-Arena Ruhla,
   Zemplén Kalandpark, Bobrovy Log. Migration 407 (African Thunder's earlier homes): Kota Fantasi
   (Bandung Supermall, Indonesia) and Kerry Leisureland (Cheras, Kuala Lumpur; address not found).
+  Migration 408: Playland Osasco (Shopping União), Ita Park (Camargos, Belo Horizonte), Tivoli
+  Karolinelund (Aalborg), Saginaw County Fairgrounds, Keller's Flea Market (Savannah), Fun-Plex (Omaha).
 
 ## Former homes of relocated coasters (not in the database yet)
 
-**Checked 2026-12-02 (migration 315).** Most stops below are on the site now and their
-rides linked. Newly linked: Boblo Island's Nightmare = Wonderland's Hornet, Fantasilandia's
-Cyclon = VulQano's Krákaton. **Done 2026-12-03 (migration 316, Carter: "link link delete, guess on the manufacturers"):**
-Funland's Euro Coaster = South Sabahiya's (maker guessed SBF Visa), Jenkinson's Tornado = Big
-Play's Biloxi Beach Hurricane (maker guessed Zamperla), and the stray UK "Wonderland Park"
-duplicate of Wonderland's Hornet deleted. **Still not on the site:** Saginaw County Fairgrounds, Fun Plex, Jester FEC,
-Alpen Park, Ita Park, HotZone, Playland Osasco, Wild Willy's, Zao Island, Keller's Flea
-Market, Wet'n'Wild Water World, International Dream Exchange Fair, Dixie Landin', Coney
-Island Park, Divertido, Luna Park Glenelg, Royal Agricultural Society Showground, Tivoli
-Karolinelund (Family Fun's Looping/Boomerang come from there).
+**Updated 2026-12-10 (migration 408).** Added and linked: Wet'n'Wild Gold Coast (Surfrider = Flash:
+Speed Force), Luna Park Glenelg (Big Dipper, with Luna Park Sydney's 1935-1979 Big Dipper (Old)),
+Playland Osasco (Dragon), Ita Park (Looping Star 2016-18), Tivoli Karolinelund (Family Fun's
+Boomerang, Looping and Kålormen), Saginaw County Fairgrounds (the Zyklon now at Lakeside, with
+Hamel's Thunderail, Branson USA and Fun-Plex's Big Ohhhh!), Keller's Flea Market (Sea Serpent),
+Walibi Belgium's Grand 8 (= Le Grand Huit), Drievliet's Xtreme (= Alien Taxi).
 
+**Still not on the site, need Carter's screenshots (no usable source found):**
+- Jester FEC (Lexington KY): Malibu Jack's Kowabunga; no Kowabunga row is on the site either
+- Wild Willy's Adventure Zone, Zao Island (Valparaiso IN): Spin-o-Saurus / Spinning Coaster
+- International Dream Exchange Fair (Japan, 1997): Fantasilandia's Raptor ran there as Dream
+  Thunder, plus a Vekoma Roller Skate Coaster; the fair's location wasn't found
+- Royal Agricultural Society Showground (Sydney): a Luna Park Sydney Wild Mouse ran there between
+  stints, but the site has only the 1995 Wild Mouse, no older one to link
+- Rows missing at parks we have: Movie Park Germany's Black Hole and Marienkäferbahn (Geiselwind's
+  came from there), Adventure Island's Tidal Wave Spinning Coaster, M&D's Cobra and Express
+- Tivoli Karolinelund's opening years (the Vekoma list says the Boomerang came in 1985, the
+  Boomerang article says 2005), so they're blank
+
+Older list (2026-11-05), kept for reference; most of these parks are on the site now:
 From Carter's RCDB screenshots, 2026-11-05. Adding one lets its coaster be
 linked as the same ride (one credit across parks).
 - Hamel's Park, Saginaw County Fairgrounds, Fun Plex — Lakeside's "Coaster" (Zyklon)
@@ -365,8 +376,8 @@ Page 4: done.
 ## Major parks still missing (checked against D1, 2026-12-10)
 
 Every other park from the original Asia / Oceania / Middle East / Latin America / Europe
-lists is on the site now. Still missing: Legoland Dubai, Mundo Aventura (Bogotá),
-Wunderland Kalkar.
+lists is on the site now. Wunderland Kalkar is on the site as Kernie's Familienpark; Legoland Dubai added 2026-12-10 (408).
+Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it has).
 
 ## US / Canada (mostly covered)
 
