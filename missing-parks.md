@@ -274,12 +274,10 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 
 - Open-source sweep (2026-12-10, migration 406), pins estimated from the town or area: Fun World (Alam Sutera),
   JungleLand (Sentul), Bao Son Paradise Park, Alpsee Bergwelt, ErlebnisBocksBerg, Erlebnis-Arena Ruhla,
-  Zemplén Kalandpark, Bobrovy Log.
+  Zemplén Kalandpark, Bobrovy Log. Migration 407 (African Thunder's earlier homes): Kota Fantasi
+  (Bandung Supermall, Indonesia) and Kerry Leisureland (Cheras, Kuala Lumpur; address not found).
 
 ## Former homes of relocated coasters (not in the database yet)
-
-- African Thunder Coaster (Fun World, Alam Sutera; was Halilintar) earlier ran at Kota Fantasi and
-  Kerry Leisureland (Malaysia), neither on the site (2026-12-10).
 
 **Checked 2026-12-02 (migration 315).** Most stops below are on the site now and their
 rides linked. Newly linked: Boblo Island's Nightmare = Wonderland's Hornet, Fantasilandia's
@@ -364,46 +362,11 @@ Page 4: done.
 - Karolinelund's Kålormen is Family Fun's 'Unknown'; Jerudong's Pony Express is Siam's Grand
   Canyon Express; both linked.
 
-## Asia
-- China: Chimelong Paradise, the other Happy Valleys
-  (Beijing, Shanghai, Wuhan, Chengdu, Tianjin, Chongqing; the one in D1 is
-  Shenzhen), the Fantawild parks
-- Korea: Seoul Land, E-World, Legoland Korea
-- Malaysia: Genting SkyWorlds, Sunway Lagoon, Legoland Malaysia
-- Japan: Greenland (Kumamoto), Hirakata Park, Suzuka Circuit, Washuzan Highland,
-  Lake Sagami Pleasure Forest, Nasu Highland Park, Rusutsu, Legoland Japan
-- Taiwan: Leofoo Village, Janfusun Fancyworld
-- Thailand: Dreamworld, Siam Park City
-- Indonesia: Dufan
-- Vietnam: VinWonders
-- Philippines: Enchanted Kingdom
-- India: Wonderla, Imagicaa
+## Major parks still missing (checked against D1, 2026-12-10)
 
-## Australia / New Zealand
-- Sea World (Gold Coast)
-- Rainbow's End (NZ)
-
-## Middle East / Africa
-- Warner Bros. World Abu Dhabi, SeaWorld Abu Dhabi, Legoland Dubai
-- Gold Reef City (South Africa)
-
-## Latin America
-- Beto Carrero World, Hopi Hari (Brazil)
-- Mundo Aventura (Colombia)
-- IRTRA Mundo Petapa (Guatemala)
-
-## Europe
-- Spain: Isla Mágica, Terra Mítica
-- Italy: Magicland, Cinecittà World, Movieland, Leolandia, Fiabilandia
-- Netherlands: Avonturenpark Hellendoorn, Julianatoren
-- Germany: Serengeti-Park, Eifelpark, Taunus Wunderland,
-  Wunderland Kalkar, Ravensburger Spieleland, Karls Erlebnis-Dorf
-- Austria: Familypark
-- France: OK Corral
-- UK: Gulliver's (Warrington, Matlock, Milton Keynes), M&D's (Scotland)
-- Norway: Kongeparken, Hunderfossen
-- Turkey: Vialand / Isfanbul, Wonderland Eurasia
-- Russia: Dream Island (Moscow), Divo Ostrov (St Petersburg)
+Every other park from the original Asia / Oceania / Middle East / Latin America / Europe
+lists is on the site now. Still missing: Legoland Dubai, Mundo Aventura (Bogotá),
+Wunderland Kalkar.
 
 ## US / Canada (mostly covered)
 
