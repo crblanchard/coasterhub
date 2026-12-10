@@ -4226,7 +4226,9 @@
       var m = c && /^(.*?)\s*\(([^)]+)\)\s*$/.exec(c.name || "");
       if (!m || !c.park) return;
       var side = m[2].trim();
-      if (/^\d+$/.test(side) || side.indexOf(",") >= 0 || /^(old|new)\b/i.test(side)) return;
+      // A year in the brackets marks a rebuild, not a side (Carter, 2026-12-10:
+      // "Runaway Train (2006-2015)").
+      if (/^\d+$/.test(side) || side.indexOf(",") >= 0 || /^(old|new)\b/i.test(side) || /\b(1[89]|20)\d\d\b/.test(side)) return;
       var k = c.park + "\u0000" + m[1].toLowerCase();
       (fams[k] = fams[k] || { key: k, name: m[1], ids: [] }).ids.push([c.id, side]);
     });

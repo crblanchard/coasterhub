@@ -1006,7 +1006,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261210a"></script>
+<script src="/app.js?v=20261210b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1968,7 +1968,7 @@ function addRacers(coasters){
   coasters.forEach(function(c){
     var m=/^(.*?)\s*\(([^)]+)\)\s*$/.exec(c.name||'');
     if(!m || !c.park || taken[c.id]) return;
-    if(/^\d+$/.test(m[2].trim()) || m[2].indexOf(',')>=0 || /^(old|new)\b/i.test(m[2].trim())) return;
+    if(/^\d+$/.test(m[2].trim()) || m[2].indexOf(',')>=0 || /^(old|new)\b/i.test(m[2].trim()) || /\b(1[89]|20)\d\d\b/.test(m[2])) return;
     var k=c.park+'\u0000'+m[1].toLowerCase();
     (fams[k]=fams[k]||{name:m[1], sides:[], ids:[]});
     fams[k].sides.push(m[2].trim()); fams[k].ids.push(c.id);
