@@ -5,3 +5,9 @@
 UPDATE coasters SET model = 'Wood'
 WHERE name = 'Coaster' AND park = 'Playland' AND type = 'Wood'
   AND (model IS NULL OR model = '');
+
+-- Then every other wooden coaster with no maker and no model (271 rows, 8 still
+-- operating), at Carter's yes the same day: 'Wood' says what is known and
+-- nothing more. Rides with a model already (Kiddie, PTC Wood ...) are untouched.
+UPDATE coasters SET model = 'Wood'
+WHERE type = 'Wood' AND (manu IS NULL OR manu = '') AND (model IS NULL OR model = '');
