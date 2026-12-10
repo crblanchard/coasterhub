@@ -15,11 +15,17 @@ maxlag respected. Templates that carry a value ({{Start date|2022|03|11}},
 {{convert|206|ft}}) are reduced to it; every other template, ref and
 comment is removed. Any parameter or value mentioning RCDB (English
 infoboxes carry rcdb_number) is dropped: no RCDB identifier is ever stored.
-Usage: python3 -I tools/open-data/wikipedia-pull.py [en] [de]"""
+Usage: python3 -I tools/open-data/wikipedia-pull.py [en] [de] [fr nl it es pl sv ja zh]"""
 import json, os, re, sys, time, urllib.parse, urllib.request
 
 UA = 'CoasterHubBot/1.0 (https://coasterhub.org)'
 LANGS = {'en': 'Template:Infobox roller coaster', 'de': 'Vorlage:Infobox Achterbahn'}
+# More languages (Carter, 2026-12-10): French, Dutch, Italian, Spanish, Polish,
+# Swedish, Japanese, Chinese. Their infobox is whatever English's links to in
+# that language (langlinks), so no template name is guessed here. Each article
+# also carries its Wikidata item ("qid"), which is how a Japanese or Chinese
+# article finds our coaster without reading its name.
+MORE = ['fr', 'nl', 'it', 'es', 'pl', 'sv', 'ja', 'zh']
 
 def get(lang, params):
     params = dict(params, format='json', formatversion='2', maxlag='5')
@@ -88,8 +94,23 @@ def infobox(text, name):
         if val and 'rcdb' not in val.lower(): out[key] = val
     return out
 
+def linked_templates():
+    j = get('en', dict(action='query', titles=LANGS['en'], prop='langlinks', lllimit='max'))
+    out = {}
+    for p in j['query']['pages']:
+        for l in p.get('langlinks', []):
+            out[l['lang']] = l['title']
+    return out
+
+LINKED = None
 for lang in (sys.argv[1:] or list(LANGS)):
-    tpl = LANGS[lang]
+    tpl = LANGS.get(lang)
+    if not tpl:
+        LINKED = LINKED if LINKED is not None else linked_templates()
+        tpl = LINKED.get(lang)
+        if not tpl:
+            print(lang, 'has no infobox linked from English; skipped', file=sys.stderr); continue
+        print(lang, 'infobox:', tpl, file=sys.stderr)
     titles, cont = [], {}
     while True:
         j = get(lang, dict(action='query', list='embeddedin', eititle=tpl, einamespace=0, eilimit='max', **cont))
@@ -100,16 +121,23 @@ for lang in (sys.argv[1:] or list(LANGS)):
     print(lang, len(titles), 'articles', file=sys.stderr)
     rows = []
     for i in range(0, len(titles), 20):   # small batches, two seconds apart: Wikimedia throttles bursts
-        j = get(lang, dict(action='query', prop='revisions', rvprop='content|ids', rvslots='main', titles='|'.join(titles[i:i + 20])))
+        j = get(lang, dict(action='query', prop='revisions|pageprops', ppprop='wikibase_item', rvprop='content|ids', rvslots='main', titles='|'.join(titles[i:i + 20])))
         for p in j['query']['pages']:
             if 'revisions' not in p: continue
             r = p['revisions'][0]
             box = infobox(r['slots']['main'].get('content', ''), tpl)
-            if box: rows.append({'title': p['title'], 'pageid': p['pageid'], 'revid': r['revid'], 'params': box})
+            if box:
+                row = {'title': p['title'], 'pageid': p['pageid'], 'revid': r['revid'], 'params': box}
+                q = (p.get('pageprops') or {}).get('wikibase_item')
+                if q: row['qid'] = q
+                rows.append(row)
         time.sleep(2)
-    if len(rows) < 200: raise SystemExit('%s: only %d infoboxes, refusing to replace the last pull' % (lang, len(rows)))
-    rows.sort(key=lambda r: r['pageid'])
     out = 'tools/open-data/wikipedia/%s.jsonl' % lang
+    # A pull far smaller than the last one is a failed pull, not a smaller wiki.
+    last = sum(1 for _ in open(out)) if os.path.exists(out) else 0
+    if len(rows) < max(10, last // 2):
+        print('%s: only %d infoboxes (last pull %d), keeping the last pull' % (lang, len(rows), last), file=sys.stderr); continue
+    rows.sort(key=lambda r: r['pageid'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w') as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n')
