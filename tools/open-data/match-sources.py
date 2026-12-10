@@ -291,10 +291,17 @@ WIKI_MORE = {
                manu=['producent'], type=['typ'], prev=[]),
     'ja': dict(name=['name'], park=['location'], h=['height_m', 'height_ft'], l=['length_m', 'length_ft'], s=['speed_km/h', 'speed_mph'],
                inv=['inversions'], dur=['duration'], opened=['opened'], closed=['closed'], manu=['manufacturer'], type=['type'], prev=[]),
-    'it': dict(name=['nome'], park=['parco', 'luogo'], h=['altezza'], l=['lunghezza'], s=['velocità'], inv=['inversioni'],
-               dur=['durata'], opened=['apertura', 'inaugurazione'], closed=['chiusura'], manu=['costruttore'], type=['tipo'], prev=[]),
+    'it': dict(name=['nome'], park=['parco', 'luogo'], h=['altezza'], l=['lunghezza'], s=['velocità max', 'velocità'], inv=['inversioni'],
+               dur=['durata'], opened=['anno apertura', 'apertura'], closed=['anno chiusura', 'chiusura'], manu=['costruttore'],
+               type=['tipo tracciato', 'tipo montagne russe'], prev=[]),
     'es': dict(name=['nombre'], park=['parque', 'ubicación'], h=['altura'], l=['longitud'], s=['velocidad'], inv=['inversiones'],
-               dur=['duración'], opened=['inauguración', 'apertura'], closed=['cierre', 'clausura'], manu=['fabricante'], type=['tipo'], prev=[]),
+               dur=['duración'], opened=['fecha_apertura', 'año de apertura'], closed=['fecha_clausura'], manu=['fabricante'], type=['tipo'], prev=[]),
+    'fi': dict(name=['nimi'], park=['sijainti'], h=['korkeus'], l=['pituus'], s=['nopeus'], inv=[],
+               dur=['kesto'], opened=['käytössä'], closed=[], manu=['valmistaja'], type=['rakenne'], prev=['edeltäjä']),
+    'pt': dict(name=['nome'], park=['local'], h=['altura'], l=['comprimento', 'extensão'], s=['velocidade'], inv=['inversões'],
+               dur=['duração'], opened=['inauguração'], closed=[], manu=['fabricante'], type=['tipo'], prev=['nome_alternativo']),
+    'ko': dict(name=['원어명칭', '명칭', '이름'], park=['위치'], h=['최고높이', '최고 높이', '높이'], l=['트랙길이', '트랙 길이'], s=['최고속력'],
+               inv=[], dur=['탑승시간'], opened=['개업일', '개업', '개장'], closed=['철거'], manu=['건설사'], type=['재질'], prev=[]),
     'sv': dict(name=['namn'], park=['park', 'plats'], h=['höjd'], l=['längd'], s=['hastighet'], inv=['inversioner'],
                dur=['åktid', 'tid'], opened=['öppnad', 'invigd'], closed=['stängd'], manu=['tillverkare'], type=['typ'], prev=[]),
     'zh': dict(name=['name'], park=['location'], h=['height_m', 'height_ft'], l=['length_m', 'length_ft'], s=['speed_km/h', 'speed_mph'],
@@ -320,21 +327,25 @@ def wiki_more_items():
         return num(v)
     def edate(v):
         v = str(v or '')
-        m = re.search(r'((?:18|19|20)\d\d)年(?:\s*(\d{1,2})月)?(?:\s*(\d{1,2})日)?', v)
+        m = re.search(r'((?:18|19|20)\d\d)\s*[年년](?:\s*(\d{1,2})\s*[月월])?(?:\s*(\d{1,2})\s*[日일])?', v)
         if m:
             if m.group(3): return ('%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3))), 'day')
             if m.group(2): return ('%s-%02d' % (m.group(1), int(m.group(2))), 'month')
             return (m.group(1), 'year')
+        v = re.sub(r'\s*[–-]\s*$', '', v)   # "2001–" (still running)
         return date(re.sub(r'\b1er\b', '1', v, flags=re.I))
     def esecs(v):
         v = str(v or '').lower()
+        m = re.search(r'(?<![\d:])(\d{1,2}):(\d\d)(?![\d:])', v)   # "2:45 min" is 2 m 45 s
+        if m: return int(m.group(1)) * 60 + int(m.group(2))
         mm = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:min|minuten|minutes?|minut|minuti|minutos|分)', v)
         ss = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:s|sec|seconden|secondes?|sekund\w*|secondi|segundos|秒)\b', v) or re.search(r'(\d+)\s*秒', v)
         if mm or ss:
             return int(round((float(mm.group(1).replace(',', '.')) * 60 if mm else 0) + (float(ss.group(1).replace(',', '.')) if ss else 0)))
-        m = re.match(r'^\s*(\d+)\s*m\s*(\d\d)\s*s', v) or re.match(r'^\s*(\d+):(\d\d)', v)
+        m = re.match(r'^\s*(\d+)\s*(?:m|′|\')\s*(\d{1,2})\s*(?:s|″|")?', v) or re.match(r'^\s*(\d+):(\d\d)', v)
         if m: return int(m.group(1)) * 60 + int(m.group(2))
-        return None
+        m = re.match(r'^\W*(\d{2,3})\s*$', v)   # a bare number is seconds ("∼140")
+        return int(m.group(1)) if m and 10 <= int(m.group(1)) <= 600 else None
     def ours_maker(v):
         s = sq(v)
         for m in ours:
@@ -352,13 +363,15 @@ def wiki_more_items():
             name = first(K['name']) or re.sub(r'\s*\([^)]*\)$', '', title)
             park = first(K['park'])
             f = {}
-            for fld, conv_m, imp in (('h', 3.28084, r'\bft\b|feet|foot'), ('l', 3.28084, r'\bft\b|feet|foot'), ('s', 0.621371, r'mph')):
+            for fld, conv_m, imp in (('h', 3.28084, r'\bft\b|feet|foot'), ('l', 3.28084, r'\bft\b|feet|foot'), ('s', 0.621371, r'mph|mile')):
                 for k in K[fld]:
                     v = b.get(k)
                     n = enum(v)
                     if n is None or n <= 0: continue
-                    # a "_ft"/"_mph" key, or a value that says so, is imperial already
-                    imperial = k.endswith(('_ft', '_mph')) or bool(re.search(imp, v, re.I))
+                    # a "_ft"/"_mph" key, or a value whose FIRST unit says so, is
+                    # imperial already ("56 m (183.8 ft)" is metres)
+                    u = re.search(r'\d\s*(km/h|kmh|m\b|meter|metre|mètre|metr|ft\b|feet|foot|mph|mile)', v, re.I)
+                    imperial = k.endswith(('_ft', '_mph')) or bool(u and re.match(imp, u.group(1), re.I))
                     f[fld] = round(n if imperial else n * conv_m, 1)
                     break
             v = first(K['inv'])
@@ -371,8 +384,9 @@ def wiki_more_items():
             mk = first(K['manu'])
             if mk and ours_maker(mk): f['manu'] = ours_maker(mk)
             t = (first(K['type']) or '').lower()
-            if re.search(r'bois|hout|drewn|wood|legno|madera|trä|木', t) and not re.search(r'métal|acier|staal|stal|steel|acciaio|acero|鋼|钢', t): f['type'] = 'Wood'
-            elif re.search(r'métal|acier|staal|stal|steel|acciaio|acero|鋼|钢', t): f['type'] = 'Steel'
+            STEEL = r'métal|acier|staal|stal|steel|acciaio|acero|aço|teräs|강철|철제|鋼|钢'
+            if re.search(r'bois|hout|drewn|wood|legno|madera|madeira|trä|puu|목재|木', t) and not re.search(STEEL, t): f['type'] = 'Wood'
+            elif re.search(STEEL, t): f['type'] = 'Steel'
             names = [name, title, re.sub(r'\s*\([^)]*\)$', '', title)] + [x.strip() for x in re.split(r'[;,]', first(K['prev']) or '') if x.strip()]
             names = [re.sub(r'\s*\(\d{4}.*\)$', '', n) for n in names]
             items.append(dict(source=src, ref=title, name=name, park=park, qid=r.get('qid'),

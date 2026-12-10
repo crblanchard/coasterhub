@@ -2184,7 +2184,7 @@ function baseName(n) {
   if (!m || /^(old|new|\d{4})$/i.test(m[2].trim())) return n || "";
   return m[1];
 }
-const OPEN_ORDER = ["coasterpedia", "enwiki", "dewiki", "frwiki", "nlwiki", "plwiki", "itwiki", "eswiki", "svwiki", "jawiki", "zhwiki", "wikidata", "osm"];
+const OPEN_ORDER = ["coasterpedia", "enwiki", "dewiki", "frwiki", "nlwiki", "plwiki", "itwiki", "eswiki", "svwiki", "fiwiki", "ptwiki", "jawiki", "kowiki", "zhwiki", "wikidata", "osm"];
 async function matchNewCoaster(env, id) {
   try {
     const c = await env.DB.prepare("SELECT * FROM coasters WHERE id = ?").bind(id).first();
@@ -2310,7 +2310,7 @@ async function setOpenReview(env, acct, b) {
 // Which open source wins when several have a value (2026-11-19: Wikipedia,
 // English then German, between Coasterpedia and Wikidata).
 // The other Wikipedias (2026-12-10) after German, before Wikidata.
-const OPEN_SOURCE_ORDER = { coasterpedia: 0, enwiki: 1, dewiki: 2, frwiki: 3, nlwiki: 4, plwiki: 5, itwiki: 6, eswiki: 7, svwiki: 8, jawiki: 9, zhwiki: 10, wikidata: 11, osm: 12 };
+const OPEN_SOURCE_ORDER = { coasterpedia: 0, enwiki: 1, dewiki: 2, frwiki: 3, nlwiki: 4, plwiki: 5, itwiki: 6, eswiki: 7, svwiki: 8, fiwiki: 9, ptwiki: 10, jawiki: 11, kowiki: 12, zhwiki: 13, wikidata: 14, osm: 15 };
 // A coaster's photos, best first (Carter, 2026-11-24). Carter's own pick
 // (coaster_photo_pick) leads, and "none" means no photo; then the best-scored
 // photos of its Commons category (open_gallery, gallery-pull.py: wide, large,

@@ -224,7 +224,7 @@ const NAMES = { manu: 'Manufacturer', model: 'Model', type: 'Steel / wood', h: '
   inv: 'Inversions', dur: 'Duration', opened: 'Opened', closed: 'Closed' };
 const UNITS = { h: ' ft', l: ' ft', s: ' mph', dur: ' s' };
 const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coasterpedia: 'Coasterpedia', osm: 'OpenStreetMap', enwiki: 'Wikipedia (EN)', dewiki: 'Wikipedia (DE)',
-  frwiki: 'Wikipedia (FR)', nlwiki: 'Wikipedia (NL)', plwiki: 'Wikipedia (PL)', itwiki: 'Wikipedia (IT)', eswiki: 'Wikipedia (ES)', svwiki: 'Wikipedia (SV)', jawiki: 'Wikipedia (JA)', zhwiki: 'Wikipedia (ZH)' };const LINK = {
+  frwiki: 'Wikipedia (FR)', nlwiki: 'Wikipedia (NL)', plwiki: 'Wikipedia (PL)', itwiki: 'Wikipedia (IT)', eswiki: 'Wikipedia (ES)', svwiki: 'Wikipedia (SV)', fiwiki: 'Wikipedia (FI)', ptwiki: 'Wikipedia (PT)', jawiki: 'Wikipedia (JA)', kowiki: 'Wikipedia (KO)', zhwiki: 'Wikipedia (ZH)' };const LINK = {
   wikidata: r => 'https://www.wikidata.org/wiki/' + r,
   // A park-table row's ref is "<park page>#<ride>" (2026-11-30): link the park page.
   coasterpedia: r => 'https://coasterpedia.net/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
@@ -232,7 +232,7 @@ const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coaster
   enwiki: r => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
   dewiki: r => 'https://de.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
 };
-['fr', 'nl', 'pl', 'it', 'es', 'sv', 'ja', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')); });
+['fr', 'nl', 'pl', 'it', 'es', 'sv', 'fi', 'pt', 'ja', 'ko', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')); });
 const TABS = {
   gaps: { t: 'Fill gaps', h: 'Stats the sources now have',
     p: 'A stat that is blank on the site, which an open source has. Use it, or skip it (a skipped value comes back only if the source changes it).',

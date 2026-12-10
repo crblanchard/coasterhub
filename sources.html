@@ -134,7 +134,7 @@ const S = [
     about: 'German Wikipedia&rsquo;s coaster infoboxes, strongest for parks in Germany and the rest of Europe.',
     credit: 'Text from Wikipedia is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence.' },
   { k: 'otherwiki', name: 'Wikipedia (other languages)', color: '#a98fe0', lic: 'CC BY-SA 4.0', url: 'https://www.wikipedia.org',
-    about: 'Coaster infoboxes from the French, Dutch, Polish and Japanese Wikipedias, joined to rides through Wikidata. Used where the sources above have no value.',
+    about: 'Coaster infoboxes from the French, Dutch, Polish, Italian, Spanish, Finnish, Portuguese, Japanese and Korean Wikipedias, joined to rides through Wikidata. Used where the sources above have no value.',
     credit: 'Text from Wikipedia is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> licence.' },
   { k: 'wikidata', name: 'Wikidata', color: '#2e9b8f', lic: 'CC0', url: 'https://www.wikidata.org',
     about: 'The free knowledge base behind Wikipedia. Used where Coasterpedia has no value, and to confirm the ones it has.',
@@ -150,7 +150,7 @@ const S = [
 fetch('/api/sources').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
   $('loading').hidden = true; $('ui').hidden = false;
   // The other Wikipedias (frwiki, nlwiki, ...) count as one card.
-  const fold = o => { if (!o) return; Object.keys(o).forEach(k => { if (/^(fr|nl|pl|it|es|sv|ja|zh)wiki$/.test(k)) { o.otherwiki = (o.otherwiki || 0) + o[k]; delete o[k]; } }); };
+  const fold = o => { if (!o) return; Object.keys(o).forEach(k => { if (/^(fr|nl|pl|it|es|sv|fi|pt|ja|ko|zh)wiki$/.test(k)) { o.otherwiki = (o.otherwiki || 0) + o[k]; delete o[k]; } }); };
   fold(d.bySource); fold(d.linked); Object.values(d.fields || {}).forEach(x => fold(x.bySource));
   const total = Object.values(d.bySource).reduce((a, b) => a + b, 0);
   const openN = ['coasterpedia', 'enwiki', 'dewiki', 'otherwiki', 'wikidata', 'osm'].reduce((n, k) => n + (d.bySource[k] || 0), 0);
