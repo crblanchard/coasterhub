@@ -3,7 +3,7 @@
  "updates": [
   {
    "at": "2026-12-10T20:28:25Z",
-   "text": "Follower and following lists sort A to Z regardless of capital letters, and coasters with no known maker show their wood model."
+   "text": "Follower and following lists now sort A to Z whether a name starts with a capital letter or not."
   },
   {
    "at": "2026-12-10T00:09:00Z",
