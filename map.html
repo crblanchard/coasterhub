@@ -518,9 +518,22 @@ Promise.all([
     if(gone(p) && !CLOSEDTOO && !p.been && !theyBeen(p)) return false;
     return SHOW[kind(p)];
   }
+  // Only the parks in and around the view are on the page (Carter, 2026-12-10:
+  // "the map gets pretty slow when you have not visited and closed parks
+  // checked"): that is 1,800 discs, each a DOM node with a shadow, and a phone
+  // repaints every one on each pan and pinch. VIS is what the boxes allow;
+  // cull() keeps the markers within half a screen of the view, after each move.
+  var VIS=[], PIN=null;
+  function cull(){
+    var b=map.getBounds().pad(0.5), keep=new Set();
+    VIS.forEach(function(p){ if(p===PIN || b.contains([p.lat,p.lon])) keep.add(p.marker); });
+    group.eachLayer(function(m){ if(!keep.has(m)) group.removeLayer(m); });
+    keep.forEach(function(m){ if(!group.hasLayer(m)) group.addLayer(m); });
+  }
+  map.on('moveend', cull);
   function refresh(){
-    var vis=placed.filter(shown);
-    group.clearLayers(); vis.forEach(function(p){ group.addLayer(p.marker); });
+    var vis=VIS=placed.filter(shown);
+    cull();
     var np=document.getElementById('np'), nc=document.getElementById('nc');
     if(np) np.textContent=vis.length;
     // Visited only: the rider's credits at those parks, and the scale tops
@@ -731,7 +744,7 @@ Promise.all([
     var want=new URLSearchParams(location.search).get('park');
     var fp=want && placed.filter(function(p){ return CoasterHub.slugify(p.name)===want; })[0];
     if(fp){
-      if(!group.hasLayer(fp.marker)) group.addLayer(fp.marker);
+      PIN=fp; if(!group.hasLayer(fp.marker)) group.addLayer(fp.marker);
       map.setView([fp.lat, fp.lon], 11, {animate:false});
       fp.marker.openPopup();
     }
