@@ -167,7 +167,7 @@ function draw(){
     var sub=[p.trav?'Fair operator':'', p.region?short(p.region):'', mi].filter(Boolean).join(' \u00b7 ');
     return '<details class="mdl" data-park="'+esc(p.name)+'"><summary>'
       +(MINE ? '<span class="tick">'+(p.been?'\u2713':'')+'</span>' : '')
-      +'<span class="mtwo"><a class="nm" href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(CoasterHub.parkName(p.name))+'</a><span class="msub">'+esc(sub)+'</span></span>'
+      +'<span class="mtwo"><a class="nm" href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(p.name)+'</a><span class="msub">'+esc(sub)+'</span></span>'
       +CoasterHub.countsTag(p.open, p.gone)+'</summary></details>';
   }).join('') || '<div class="more">Nothing matches.</div>';
 }

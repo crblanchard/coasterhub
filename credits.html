@@ -752,7 +752,7 @@ function renderParks(rows){
     // and filling each one costs its whole coaster list — parkBody() fills one
     // when it is opened.
     return '<details class="mdl" data-park="'+esc(park)+'"><summary>'
-      +'<span class="mtwo">'+(known(park) ? '<a class="nm" href="'+esc(CoasterHub.parkHref(park))+'">'+esc(CoasterHub.parkName(park))+'</a>' : '<span class="nm">'+esc(park)+'</span>')+'<span class="msub">'+esc(sub)+'</span></span>'
+      +'<span class="mtwo">'+(known(park) ? '<a class="nm" href="'+esc(CoasterHub.parkHref(park))+'">'+esc(park)+'</a>' : '<span class="nm">'+esc(park)+'</span>')+'<span class="msub">'+esc(sub)+'</span></span>'
       // How many credits this count has here (Carter, 2026-09-29), not what
       // the park operates — that is the park page's number.
       // Everyone's view says what the park runs instead (Carter, 2026-09-29).
