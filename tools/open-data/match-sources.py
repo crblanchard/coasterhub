@@ -75,6 +75,8 @@ for a in data.get('parkAliases', []): palias[a['p']].append(a['n'])
 freq = collections.Counter(c['manu'] for c in coasters if c.get('manu'))
 ours = sorted(freq, key=lambda m: (-len(sq(m)), -freq[m]))
 def maker(v):
+    # "Unknown" is no maker (Carter, 2026-12-10): offer nothing.
+    if re.match(r'\s*(unknown|\?|n/?a)\b', str(v or ''), re.I): return None
     s = sq(v)
     for m in ours:
         if sq(m) and (sq(m) in s or (len(s) > 4 and s in sq(m))): return m
@@ -104,7 +106,7 @@ def cp_items():
         for k in ('opened', 'closed'):
             d = date(b.get(k))
             if d: f[k] = d
-        if b.get('manufacturer'): f['manu'] = maker(b['manufacturer'])
+        if b.get('manufacturer') and maker(b['manufacturer']): f['manu'] = maker(b['manufacturer'])
         prod = ' '.join(x for x in (b.get('product'), b.get('product_variant')) if x)
         if prod: f['model'] = prod
         mat = (b.get('track_material') or '').lower()
@@ -157,7 +159,7 @@ def cp_park_rows():
                 d = date(x.get(k))
                 if d and fld not in f: f[fld] = d
             mk = x.get('manufacturer') or x.get('manufacturers') or x.get('manufacturer/ builder')
-            if mk: f['manu'] = maker(mk)
+            if mk and maker(mk): f['manu'] = maker(mk)
             if re.search(r'wood', x.get('type') or '', re.I): f['type'] = 'Wood'
             raw = dict(x, park=park, location=b.get('location'), country=b.get('country'), state=b.get('state'),
                        status=status, source_table=r['title'])
@@ -189,7 +191,7 @@ def osm_items():
             if t.get(k) and num(t[k]) is not None: f['inv'] = int(num(t[k])); break
         if t.get('start_date') and date(t['start_date']): f['opened'] = date(t['start_date'])
         if t.get('end_date') and date(t['end_date']): f['closed'] = date(t['end_date'])
-        if t.get('manufacturer'): f['manu'] = maker(t['manufacturer'])
+        if t.get('manufacturer') and maker(t['manufacturer']): f['manu'] = maker(t['manufacturer'])
         if t.get('model'): f['model'] = t['model']
         mat = (t.get('material') or t.get('roller_coaster:material') or '').lower()
         if 'wood' in mat: f['type'] = 'Wood'
@@ -237,7 +239,7 @@ def wiki_items():
                 for k, fld in (('opened', 'opened'), ('closed', 'closed'), ('closing_date', 'closed')):
                     d = date(b.get(k))
                     if d and fld not in f: f[fld] = d
-                if b.get('manufacturer'): f['manu'] = maker(b['manufacturer'])
+                if b.get('manufacturer') and maker(b['manufacturer']): f['manu'] = maker(b['manufacturer'])
                 if b.get('model'): f['model'] = b['model']
                 t = (b.get('type') or '').lower()
             else:
@@ -250,7 +252,7 @@ def wiki_items():
                 for k, fld in (('eröffnung', 'opened'), ('schließung', 'closed'), ('schliessung', 'closed')):
                     d = date(b.get(k))
                     if d and fld not in f: f[fld] = d
-                if b.get('hersteller'): f['manu'] = maker(b['hersteller'])
+                if b.get('hersteller') and maker(b['hersteller']): f['manu'] = maker(b['hersteller'])
                 if b.get('modell'): f['model'] = b['modell']
                 t = (b.get('typ') or '').lower().replace('stahl', 'steel').replace('holz', 'wood')
             if 'wood' in t and 'steel' not in t: f['type'] = 'Wood'
