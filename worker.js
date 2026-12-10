@@ -2351,11 +2351,13 @@ async function coasterPhotos(env, id, all, skipPick, max) {
     "JOIN open_links l ON l.source = i.source AND l.ref = i.ref WHERE i.kind = 'image' AND i.nonfree = 0 AND " + own +
     " ORDER BY (i.url LIKE '%upload.wikimedia.org%') DESC, (lower(i.file) LIKE '%overview%' OR lower(i.file) LIKE '%aerial%' OR lower(i.file) LIKE '%panoram%') DESC," +
     " (COALESCE(i.width, 0) >= COALESCE(i.height, 0)) DESC, CASE i.source WHEN 'wikidata' THEN 0 WHEN 'enwiki' THEN 1 WHEN 'coasterpedia' THEN 2 ELSE 3 END");
+  // Commons search (commons-search-pull.py, 2026-12-10) the same way, keyed by
+  // id, Commons finds before Openverse's.
   // Openverse (openverse-pull.py, Carter 2026-12-01): found by searching, for
   // rides no source had a photo of, so it is keyed by the coaster's own id
   // (ref) rather than through open_links, and comes after everything else.
   const ov = await safe("SELECT i.thumb, i.url, i.width, i.height, i.author, i.license, i.license_url, i.page, i.source, i.taken FROM open_images i " +
-    "WHERE i.source = 'openverse' AND i.kind = 'image' AND i.nonfree = 0 AND (i.ref = CAST(?1 AS TEXT) OR i.ref IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1))");
+    "WHERE i.source IN ('commons', 'openverse') AND i.kind = 'image' AND i.nonfree = 0 AND (i.ref = CAST(?1 AS TEXT) OR i.ref IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (i.source = 'commons') DESC");
   ov.forEach(p => img.push(p));
   // A gallery photo beats the sources' main photo only when it scores well:
   // wide, large and named after the ride, or named as a wide shot.

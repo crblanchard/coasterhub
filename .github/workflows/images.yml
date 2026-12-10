@@ -113,6 +113,23 @@ jobs:
           python3 -I tools/open-data/openverse-pull.py --max=800
           python3 -I tools/open-data/build-openverse-sql.py > migrations/240b-open-data-openverse.sql
 
+      - name: Search Commons for coasters with no photo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Every coaster, open or closed (Carter, 2026-12-10), with no photo
+          # from a linked source or a pick. Openverse and earlier Commons-search
+          # finds do not count, so each is searched again after 28 days.
+          # Time-boxed and resumable: the first pass over ~3,400 takes a few runs.
+          if npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT c.id, c.name, c.park FROM coasters c WHERE NOT EXISTS (SELECT 1 FROM open_links l WHERE l.coaster_id = c.id AND (EXISTS (SELECT 1 FROM open_images i WHERE i.source = l.source AND i.ref = l.ref AND i.kind = 'image' AND i.nonfree = 0) OR (l.source = 'wikidata' AND EXISTS (SELECT 1 FROM open_gallery g WHERE g.ref = l.ref AND g.nonfree = 0)))) AND NOT EXISTS (SELECT 1 FROM coaster_photo_pick p WHERE p.coaster_id = c.id) ORDER BY c.closed IS NOT NULL, c.id" > "$RUNNER_TEMP/csw.json" 2> "$RUNNER_TEMP/csw.err"; then
+            python3 -I -c 'import json,sys; c=json.load(open(sys.argv[1]))[0]["results"]; json.dump({"coasters": c}, open("tools/open-data/commons-wanted.json","w"), indent=0, ensure_ascii=False); print(len(c), "coasters with no photo")' "$RUNNER_TEMP/csw.json"
+            python3 -I tools/open-data/commons-search-pull.py --minutes=40 || echo "::warning::Commons search stopped early; the next run carries on"
+            [ -f tools/open-data/commons-search.json ] && python3 -I tools/open-data/build-commons-search-sql.py > migrations/240d-open-data-commons-search.sql
+          else
+            tail -n 5 "$RUNNER_TEMP/csw.err" | sed -E 's#https?://[^ ]+#[link removed]#g'; echo "::warning::could not read the coasters with no photo; Commons search skipped"
+          fi
+
       - name: Commit
         run: |
           git add tools/open-data/images.json migrations/233-open-data-images.sql
@@ -121,6 +138,7 @@ jobs:
           [ -f tools/open-data/coasterpedia-gallery.json ] && git add tools/open-data/coasterpedia-gallery.json migrations/233b-open-data-cp-gallery.sql || true
           [ -f tools/open-data/coasterpedia-park-gallery.json ] && git add tools/open-data/coasterpedia-park-gallery.json migrations/240c-open-data-cp-park-gallery.sql || true
           [ -f tools/open-data/openverse.json ] && git add tools/open-data/openverse.json tools/open-data/openverse-wanted.json migrations/240b-open-data-openverse.sql || true
+          [ -f tools/open-data/commons-search.json ] && git add tools/open-data/commons-search.json tools/open-data/commons-wanted.json migrations/240d-open-data-commons-search.sql || true
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -137,7 +155,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240c-open-data-cp-park-gallery.sql migrations/240b-open-data-openverse.sql; do
+          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240c-open-data-cp-park-gallery.sql migrations/240b-open-data-openverse.sql migrations/240d-open-data-commons-search.sql; do
           [ -f "$FILE" ] || continue
           if grep -vE '^\s*(--|$)' "$FILE" | grep -viE '^(CREATE (TABLE|INDEX) IF NOT EXISTS open_|DELETE FROM open_|INSERT OR REPLACE INTO open_)' | grep -q .; then
             echo "::error::$FILE touches something other than open_* tables"; exit 1
