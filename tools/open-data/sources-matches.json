@@ -351678,7 +351678,7 @@
 "prec": null,
 "ref": "Space Mountain (Hong Kong Disneyland)",
 "source": "eswiki",
-"value": 2700
+"value": 165
 },
 {
 "coaster_id": 17,
@@ -351698,6 +351698,14 @@
 },
 {
 "coaster_id": 17,
+"field": "opened",
+"prec": "day",
+"ref": "Space Mountain (Hong Kong Disneyland)",
+"source": "eswiki",
+"value": "2005-09-12"
+},
+{
+"coaster_id": 17,
 "field": "s",
 "prec": null,
 "ref": "Space Mountain (Hong Kong Disneyland)",
@@ -351710,7 +351718,7 @@
 "prec": null,
 "ref": "Flight Deck (California's Great America)",
 "source": "eswiki",
-"value": 1560
+"value": 146
 },
 {
 "coaster_id": 42,
@@ -351770,6 +351778,14 @@
 },
 {
 "coaster_id": 73,
+"field": "opened",
+"prec": "day",
+"ref": "The Dark Knight Coaster",
+"source": "eswiki",
+"value": "2009-03-21"
+},
+{
+"coaster_id": 73,
 "field": "s",
 "prec": null,
 "ref": "The Dark Knight Coaster",
@@ -351783,6 +351799,14 @@
 "ref": "The Dark Knight Coaster",
 "source": "eswiki",
 "value": "Steel"
+},
+{
+"coaster_id": 78,
+"field": "closed",
+"prec": "day",
+"ref": "Kingda Ka",
+"source": "eswiki",
+"value": "2024-11-11"
 },
 {
 "coaster_id": 78,
@@ -351815,6 +351839,14 @@
 "ref": "Kingda Ka",
 "source": "eswiki",
 "value": "Intamin"
+},
+{
+"coaster_id": 78,
+"field": "opened",
+"prec": "day",
+"ref": "Kingda Ka",
+"source": "eswiki",
+"value": "2005-05-21"
 },
 {
 "coaster_id": 78,
@@ -351866,6 +351898,14 @@
 },
 {
 "coaster_id": 99,
+"field": "opened",
+"prec": "day",
+"ref": "Maverick (montaña rusa)",
+"source": "eswiki",
+"value": "2007-05-26"
+},
+{
+"coaster_id": 99,
 "field": "s",
 "prec": null,
 "ref": "Maverick (montaña rusa)",
@@ -351914,6 +351954,14 @@
 },
 {
 "coaster_id": 101,
+"field": "opened",
+"prec": "day",
+"ref": "Millennium Force",
+"source": "eswiki",
+"value": "2000-05-13"
+},
+{
+"coaster_id": 101,
 "field": "s",
 "prec": null,
 "ref": "Millennium Force",
@@ -351954,6 +352002,14 @@
 },
 {
 "coaster_id": 111,
+"field": "opened",
+"prec": "day",
+"ref": "Iron Dragon",
+"source": "eswiki",
+"value": "1987-06-11"
+},
+{
+"coaster_id": 111,
 "field": "s",
 "prec": null,
 "ref": "Iron Dragon",
@@ -351991,6 +352047,14 @@
 "ref": "Mr. Freeze Reverse Blast",
 "source": "eswiki",
 "value": "Premier Rides"
+},
+{
+"coaster_id": 125,
+"field": "opened",
+"prec": "year",
+"ref": "Mr. Freeze Reverse Blast",
+"source": "eswiki",
+"value": "1998"
 },
 {
 "coaster_id": 125,
@@ -352042,6 +352106,14 @@
 },
 {
 "coaster_id": 165,
+"field": "opened",
+"prec": "day",
+"ref": "Superman El Último Escape",
+"source": "eswiki",
+"value": "2004-11-19"
+},
+{
+"coaster_id": 165,
 "field": "s",
 "prec": null,
 "ref": "Superman El Último Escape",
@@ -352079,6 +352151,14 @@
 "ref": "Superman: Escape from Krypton",
 "source": "eswiki",
 "value": "Intamin"
+},
+{
+"coaster_id": 236,
+"field": "opened",
+"prec": "day",
+"ref": "Superman: Escape from Krypton",
+"source": "eswiki",
+"value": "1997-03-15"
 },
 {
 "coaster_id": 236,
@@ -352122,6 +352202,14 @@
 },
 {
 "coaster_id": 251,
+"field": "opened",
+"prec": "day",
+"ref": "Doble Loop",
+"source": "eswiki",
+"value": "2004-07-12"
+},
+{
+"coaster_id": 251,
 "field": "s",
 "prec": null,
 "ref": "Doble Loop",
@@ -352162,6 +352250,14 @@
 },
 {
 "coaster_id": 501,
+"field": "opened",
+"prec": "day",
+"ref": "Anubis The Ride",
+"source": "eswiki",
+"value": "2009-04-05"
+},
+{
+"coaster_id": 501,
 "field": "s",
 "prec": null,
 "ref": "Anubis The Ride",
@@ -352199,6 +352295,14 @@
 "ref": "Steel Dragon 2000",
 "source": "eswiki",
 "value": "Morgan"
+},
+{
+"coaster_id": 542,
+"field": "opened",
+"prec": "day",
+"ref": "Steel Dragon 2000",
+"source": "eswiki",
+"value": "2000-08-01"
 },
 {
 "coaster_id": 542,
@@ -352250,6 +352354,14 @@
 },
 {
 "coaster_id": 597,
+"field": "opened",
+"prec": "day",
+"ref": "Fury 325",
+"source": "eswiki",
+"value": "2015-03-28"
+},
+{
+"coaster_id": 597,
 "field": "s",
 "prec": null,
 "ref": "Fury 325",
@@ -352298,6 +352410,14 @@
 },
 {
 "coaster_id": 934,
+"field": "opened",
+"prec": "day",
+"ref": "Red Force",
+"source": "eswiki",
+"value": "2017-04-06"
+},
+{
+"coaster_id": 934,
 "field": "s",
 "prec": null,
 "ref": "Red Force",
@@ -352319,6 +352439,14 @@
 "ref": "Abismo (montaña rusa)",
 "source": "eswiki",
 "value": 1328.7
+},
+{
+"coaster_id": 935,
+"field": "opened",
+"prec": "day",
+"ref": "Abismo (montaña rusa)",
+"source": "eswiki",
+"value": "2006-06-27"
 },
 {
 "coaster_id": 935,
@@ -352354,6 +352482,14 @@
 },
 {
 "coaster_id": 938,
+"field": "opened",
+"prec": "day",
+"ref": "Tarántula (montaña rusa)",
+"source": "eswiki",
+"value": "2005-05-14"
+},
+{
+"coaster_id": 938,
 "field": "s",
 "prec": null,
 "ref": "Tarántula (montaña rusa)",
@@ -352383,6 +352519,14 @@
 "ref": "Tornado (Parque de Atracciones de Madrid)",
 "source": "eswiki",
 "value": "Intamin"
+},
+{
+"coaster_id": 940,
+"field": "opened",
+"prec": "day",
+"ref": "Tornado (Parque de Atracciones de Madrid)",
+"source": "eswiki",
+"value": "1999-05-23"
 },
 {
 "coaster_id": 940,
@@ -352418,6 +352562,14 @@
 },
 {
 "coaster_id": 942,
+"field": "opened",
+"prec": "year",
+"ref": "Montaña Suiza",
+"source": "eswiki",
+"value": "1928"
+},
+{
+"coaster_id": 942,
 "field": "s",
 "prec": null,
 "ref": "Montaña Suiza",
@@ -352431,6 +352583,14 @@
 "ref": "Montaña Suiza",
 "source": "eswiki",
 "value": "Steel"
+},
+{
+"coaster_id": 944,
+"field": "closed",
+"prec": "year",
+"ref": "Coaster-Express",
+"source": "eswiki",
+"value": "2021"
 },
 {
 "coaster_id": 944,
@@ -352463,6 +352623,14 @@
 "ref": "Coaster-Express",
 "source": "eswiki",
 "value": "Roller Coaster Corporation of America"
+},
+{
+"coaster_id": 944,
+"field": "opened",
+"prec": "day",
+"ref": "Coaster-Express",
+"source": "eswiki",
+"value": "2002-04-06"
 },
 {
 "coaster_id": 944,
@@ -352514,6 +352682,14 @@
 },
 {
 "coaster_id": 946,
+"field": "opened",
+"prec": "day",
+"ref": "Batman: Arkham Asylum (montaña rusa)",
+"source": "eswiki",
+"value": "2002-04-06"
+},
+{
+"coaster_id": 946,
 "field": "s",
 "prec": null,
 "ref": "Batman: Arkham Asylum (montaña rusa)",
@@ -352551,6 +352727,14 @@
 "ref": "Stunt Fall",
 "source": "eswiki",
 "value": "Vekoma"
+},
+{
+"coaster_id": 947,
+"field": "opened",
+"prec": "day",
+"ref": "Stunt Fall",
+"source": "eswiki",
+"value": "2002-08-08"
 },
 {
 "coaster_id": 947,
@@ -352602,6 +352786,14 @@
 },
 {
 "coaster_id": 948,
+"field": "opened",
+"prec": "day",
+"ref": "Superman: La Atracción de Acero",
+"source": "eswiki",
+"value": "2002-04-05"
+},
+{
+"coaster_id": 948,
 "field": "s",
 "prec": null,
 "ref": "Superman: La Atracción de Acero",
@@ -352647,6 +352839,14 @@
 "ref": "Tom & Jerry (montaña rusa)",
 "source": "eswiki",
 "value": "Zierer"
+},
+{
+"coaster_id": 949,
+"field": "opened",
+"prec": "day",
+"ref": "Tom & Jerry (montaña rusa)",
+"source": "eswiki",
+"value": "2002-04-06"
 },
 {
 "coaster_id": 949,
@@ -352698,11 +352898,27 @@
 },
 {
 "coaster_id": 951,
+"field": "opened",
+"prec": "day",
+"ref": "Furius Baco",
+"source": "eswiki",
+"value": "2007-06-07"
+},
+{
+"coaster_id": 951,
 "field": "s",
 "prec": null,
 "ref": "Furius Baco",
 "source": "eswiki",
 "value": 77.5
+},
+{
+"coaster_id": 952,
+"field": "dur",
+"prec": null,
+"ref": "Shambhala (montaña rusa)",
+"source": "eswiki",
+"value": 180
 },
 {
 "coaster_id": 952,
@@ -352727,6 +352943,14 @@
 "ref": "Shambhala (montaña rusa)",
 "source": "eswiki",
 "value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 952,
+"field": "opened",
+"prec": "day",
+"ref": "Shambhala (montaña rusa)",
+"source": "eswiki",
+"value": "2012-05-12"
 },
 {
 "coaster_id": 952,
@@ -352762,6 +352986,14 @@
 },
 {
 "coaster_id": 954,
+"field": "opened",
+"prec": "day",
+"ref": "Tami Tami",
+"source": "eswiki",
+"value": "1998-07-15"
+},
+{
+"coaster_id": 954,
 "field": "s",
 "prec": null,
 "ref": "Tami Tami",
@@ -352783,6 +353015,14 @@
 "ref": "Uncharted: El Enigma de Penitence",
 "source": "eswiki",
 "value": "Intamin"
+},
+{
+"coaster_id": 955,
+"field": "opened",
+"prec": "day",
+"ref": "Uncharted: El Enigma de Penitence",
+"source": "eswiki",
+"value": "2023-06-16"
 },
 {
 "coaster_id": 956,
@@ -352815,6 +353055,14 @@
 "ref": "Muntanya Russa",
 "source": "eswiki",
 "value": "Vekoma"
+},
+{
+"coaster_id": 956,
+"field": "opened",
+"prec": "day",
+"ref": "Muntanya Russa",
+"source": "eswiki",
+"value": "2008-12-23"
 },
 {
 "coaster_id": 956,
@@ -352866,6 +353114,14 @@
 },
 {
 "coaster_id": 1036,
+"field": "opened",
+"prec": "day",
+"ref": "Top Thrill 2",
+"source": "eswiki",
+"value": "2003-05-04"
+},
+{
+"coaster_id": 1036,
 "field": "s",
 "prec": null,
 "ref": "Top Thrill 2",
@@ -352906,6 +353162,14 @@
 },
 {
 "coaster_id": 1108,
+"field": "opened",
+"prec": "year",
+"ref": "Pipeline: The Surf Coaster",
+"source": "eswiki",
+"value": "2023"
+},
+{
+"coaster_id": 1108,
 "field": "s",
 "prec": null,
 "ref": "Pipeline: The Surf Coaster",
@@ -352943,6 +353207,14 @@
 "ref": "Dragon Khan",
 "source": "eswiki",
 "value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 1191,
+"field": "opened",
+"prec": "day",
+"ref": "Dragon Khan",
+"source": "eswiki",
+"value": "1995-05-01"
 },
 {
 "coaster_id": 1191,
@@ -352994,6 +353266,14 @@
 },
 {
 "coaster_id": 1192,
+"field": "opened",
+"prec": "day",
+"ref": "Stampida",
+"source": "eswiki",
+"value": "1997-03-17"
+},
+{
+"coaster_id": 1192,
 "field": "s",
 "prec": null,
 "ref": "Stampida",
@@ -353042,6 +353322,14 @@
 },
 {
 "coaster_id": 1193,
+"field": "opened",
+"prec": "day",
+"ref": "Tomahawk (montaña rusa)",
+"source": "eswiki",
+"value": "1997-03-17"
+},
+{
+"coaster_id": 1193,
 "field": "s",
 "prec": null,
 "ref": "Tomahawk (montaña rusa)",
@@ -353071,6 +353359,14 @@
 "ref": "Draken (montaña rusa)",
 "source": "eswiki",
 "value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 1951,
+"field": "opened",
+"prec": "year",
+"ref": "Draken (montaña rusa)",
+"source": "eswiki",
+"value": "2018"
 },
 {
 "coaster_id": 1951,
@@ -353122,6 +353418,14 @@
 },
 {
 "coaster_id": 2565,
+"field": "opened",
+"prec": "day",
+"ref": "Inferno (Terra Mítica)",
+"source": "eswiki",
+"value": "2007-07-21"
+},
+{
+"coaster_id": 2565,
 "field": "s",
 "prec": null,
 "ref": "Inferno (Terra Mítica)",
@@ -353135,6 +353439,14 @@
 "ref": "Inferno (Terra Mítica)",
 "source": "eswiki",
 "value": "Steel"
+},
+{
+"coaster_id": 3667,
+"field": "closed",
+"prec": "day",
+"ref": "Tsunami (Montaña Rusa)",
+"source": "eswiki",
+"value": "2014-11-09"
 },
 {
 "coaster_id": 3667,
@@ -353170,6 +353482,14 @@
 },
 {
 "coaster_id": 3667,
+"field": "opened",
+"prec": "day",
+"ref": "Tsunami (Montaña Rusa)",
+"source": "eswiki",
+"value": "2008-04-27"
+},
+{
+"coaster_id": 3667,
 "field": "s",
 "prec": null,
 "ref": "Tsunami (Montaña Rusa)",
@@ -353183,6 +353503,14 @@
 "ref": "Tsunami (Montaña Rusa)",
 "source": "eswiki",
 "value": "Steel"
+},
+{
+"coaster_id": 4481,
+"field": "closed",
+"prec": "day",
+"ref": "7 Picos",
+"source": "eswiki",
+"value": "2005-09-13"
 },
 {
 "coaster_id": 4481,
@@ -353218,6 +353546,14 @@
 },
 {
 "coaster_id": 4481,
+"field": "opened",
+"prec": "day",
+"ref": "7 Picos",
+"source": "eswiki",
+"value": "1969-05-15"
+},
+{
+"coaster_id": 4481,
 "field": "s",
 "prec": null,
 "ref": "7 Picos",
@@ -353231,6 +353567,14 @@
 "ref": "7 Picos",
 "source": "eswiki",
 "value": "Steel"
+},
+{
+"coaster_id": 4596,
+"field": "closed",
+"prec": "year",
+"ref": "Magnus Colossus",
+"source": "eswiki",
+"value": "2015"
 },
 {
 "coaster_id": 4596,
@@ -353266,6 +353610,14 @@
 },
 {
 "coaster_id": 4596,
+"field": "opened",
+"prec": "day",
+"ref": "Magnus Colossus",
+"source": "eswiki",
+"value": "2000-07-27"
+},
+{
+"coaster_id": 4596,
 "field": "s",
 "prec": null,
 "ref": "Magnus Colossus",
@@ -353279,6 +353631,718 @@
 "ref": "Magnus Colossus",
 "source": "eswiki",
 "value": "Wood"
+},
+{
+"coaster_id": 1013,
+"field": "dur",
+"prec": null,
+"ref": "Mindbender",
+"source": "fiwiki",
+"value": 73
+},
+{
+"coaster_id": 1013,
+"field": "h",
+"prec": null,
+"ref": "Mindbender",
+"source": "fiwiki",
+"value": 145.0
+},
+{
+"coaster_id": 1013,
+"field": "l",
+"prec": null,
+"ref": "Mindbender",
+"source": "fiwiki",
+"value": 4198.2
+},
+{
+"coaster_id": 1013,
+"field": "manu",
+"prec": null,
+"ref": "Mindbender",
+"source": "fiwiki",
+"value": "Schwarzkopf"
+},
+{
+"coaster_id": 1013,
+"field": "opened",
+"prec": "year",
+"ref": "Mindbender",
+"source": "fiwiki",
+"value": "1985"
+},
+{
+"coaster_id": 1013,
+"field": "s",
+"prec": null,
+"ref": "Mindbender",
+"source": "fiwiki",
+"value": 60.0
+},
+{
+"coaster_id": 1036,
+"field": "dur",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": 30
+},
+{
+"coaster_id": 1036,
+"field": "h",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": 419.9
+},
+{
+"coaster_id": 1036,
+"field": "l",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": 2788.7
+},
+{
+"coaster_id": 1036,
+"field": "manu",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": "Zamperla"
+},
+{
+"coaster_id": 1036,
+"field": "opened",
+"prec": "year",
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": "2003"
+},
+{
+"coaster_id": 1036,
+"field": "s",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": 119.9
+},
+{
+"coaster_id": 1036,
+"field": "type",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1367,
+"field": "dur",
+"prec": null,
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"value": 90
+},
+{
+"coaster_id": 1367,
+"field": "h",
+"prec": null,
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"value": 170.6
+},
+{
+"coaster_id": 1367,
+"field": "l",
+"prec": null,
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"value": 3622.0
+},
+{
+"coaster_id": 1367,
+"field": "manu",
+"prec": null,
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 1367,
+"field": "opened",
+"prec": "year",
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"value": "2019"
+},
+{
+"coaster_id": 1367,
+"field": "s",
+"prec": null,
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"value": 65.9
+},
+{
+"coaster_id": 1368,
+"field": "dur",
+"prec": null,
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"value": 60
+},
+{
+"coaster_id": 1368,
+"field": "h",
+"prec": null,
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"value": 82.0
+},
+{
+"coaster_id": 1368,
+"field": "l",
+"prec": null,
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"value": 465.9
+},
+{
+"coaster_id": 1368,
+"field": "manu",
+"prec": null,
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 1368,
+"field": "opened",
+"prec": "year",
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"value": "2007"
+},
+{
+"coaster_id": 1368,
+"field": "s",
+"prec": null,
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"value": 37.3
+},
+{
+"coaster_id": 1369,
+"field": "dur",
+"prec": null,
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki",
+"value": 90
+},
+{
+"coaster_id": 1369,
+"field": "h",
+"prec": null,
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki",
+"value": 55.8
+},
+{
+"coaster_id": 1369,
+"field": "l",
+"prec": null,
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki",
+"value": 1378.0
+},
+{
+"coaster_id": 1369,
+"field": "opened",
+"prec": "year",
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki",
+"value": "2008"
+},
+{
+"coaster_id": 1369,
+"field": "s",
+"prec": null,
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki",
+"value": 37.3
+},
+{
+"coaster_id": 1370,
+"field": "dur",
+"prec": null,
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"value": 135
+},
+{
+"coaster_id": 1370,
+"field": "h",
+"prec": null,
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"value": 78.7
+},
+{
+"coaster_id": 1370,
+"field": "l",
+"prec": null,
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"value": 3149.6
+},
+{
+"coaster_id": 1370,
+"field": "opened",
+"prec": "year",
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"value": "1951"
+},
+{
+"coaster_id": 1370,
+"field": "s",
+"prec": null,
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"value": 37.3
+},
+{
+"coaster_id": 1370,
+"field": "type",
+"prec": null,
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"value": "Wood"
+},
+{
+"coaster_id": 1371,
+"field": "h",
+"prec": null,
+"ref": "Ukko (vuoristorata)",
+"source": "fiwiki",
+"value": 164.0
+},
+{
+"coaster_id": 1371,
+"field": "l",
+"prec": null,
+"ref": "Ukko (vuoristorata)",
+"source": "fiwiki",
+"value": 492.1
+},
+{
+"coaster_id": 1371,
+"field": "opened",
+"prec": "year",
+"ref": "Ukko (vuoristorata)",
+"source": "fiwiki",
+"value": "2011"
+},
+{
+"coaster_id": 1371,
+"field": "s",
+"prec": null,
+"ref": "Ukko (vuoristorata)",
+"source": "fiwiki",
+"value": 65.2
+},
+{
+"coaster_id": 1373,
+"field": "dur",
+"prec": null,
+"ref": "Tulireki",
+"source": "fiwiki",
+"value": 120
+},
+{
+"coaster_id": 1373,
+"field": "h",
+"prec": null,
+"ref": "Tulireki",
+"source": "fiwiki",
+"value": 54.1
+},
+{
+"coaster_id": 1373,
+"field": "l",
+"prec": null,
+"ref": "Tulireki",
+"source": "fiwiki",
+"value": 1102.4
+},
+{
+"coaster_id": 1373,
+"field": "manu",
+"prec": null,
+"ref": "Tulireki",
+"source": "fiwiki",
+"value": "MACK Rides"
+},
+{
+"coaster_id": 1373,
+"field": "opened",
+"prec": "year",
+"ref": "Tulireki",
+"source": "fiwiki",
+"value": "2004"
+},
+{
+"coaster_id": 1373,
+"field": "s",
+"prec": null,
+"ref": "Tulireki",
+"source": "fiwiki",
+"value": 36.0
+},
+{
+"coaster_id": 1376,
+"field": "h",
+"prec": null,
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki",
+"value": 142.7
+},
+{
+"coaster_id": 1376,
+"field": "l",
+"prec": null,
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki",
+"value": 2273.6
+},
+{
+"coaster_id": 1376,
+"field": "manu",
+"prec": null,
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki",
+"value": "Gerstlauer"
+},
+{
+"coaster_id": 1376,
+"field": "opened",
+"prec": "year",
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki",
+"value": "2020"
+},
+{
+"coaster_id": 1376,
+"field": "s",
+"prec": null,
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki",
+"value": 62.1
+},
+{
+"coaster_id": 1378,
+"field": "dur",
+"prec": null,
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": 110
+},
+{
+"coaster_id": 1378,
+"field": "h",
+"prec": null,
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": 116.5
+},
+{
+"coaster_id": 1378,
+"field": "l",
+"prec": null,
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": 935.0
+},
+{
+"coaster_id": 1378,
+"field": "manu",
+"prec": null,
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 1378,
+"field": "opened",
+"prec": "year",
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": "2005"
+},
+{
+"coaster_id": 1378,
+"field": "s",
+"prec": null,
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": 47.2
+},
+{
+"coaster_id": 1378,
+"field": "type",
+"prec": null,
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1382,
+"field": "dur",
+"prec": null,
+"ref": "Hype",
+"source": "fiwiki",
+"value": 55
+},
+{
+"coaster_id": 1382,
+"field": "h",
+"prec": null,
+"ref": "Hype",
+"source": "fiwiki",
+"value": 150.9
+},
+{
+"coaster_id": 1382,
+"field": "l",
+"prec": null,
+"ref": "Hype",
+"source": "fiwiki",
+"value": 853.0
+},
+{
+"coaster_id": 1382,
+"field": "manu",
+"prec": null,
+"ref": "Hype",
+"source": "fiwiki",
+"value": "Premier Rides"
+},
+{
+"coaster_id": 1382,
+"field": "opened",
+"prec": "year",
+"ref": "Hype",
+"source": "fiwiki",
+"value": "2017"
+},
+{
+"coaster_id": 1382,
+"field": "s",
+"prec": null,
+"ref": "Hype",
+"source": "fiwiki",
+"value": 62.1
+},
+{
+"coaster_id": 1382,
+"field": "type",
+"prec": null,
+"ref": "Hype",
+"source": "fiwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1383,
+"field": "dur",
+"prec": null,
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": 140
+},
+{
+"coaster_id": 1383,
+"field": "h",
+"prec": null,
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": 82.0
+},
+{
+"coaster_id": 1383,
+"field": "l",
+"prec": null,
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": 2296.6
+},
+{
+"coaster_id": 1383,
+"field": "manu",
+"prec": null,
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 1383,
+"field": "opened",
+"prec": "year",
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": "2001"
+},
+{
+"coaster_id": 1383,
+"field": "s",
+"prec": null,
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": 46.6
+},
+{
+"coaster_id": 1383,
+"field": "type",
+"prec": null,
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1384,
+"field": "h",
+"prec": null,
+"ref": "MotoGee",
+"source": "fiwiki",
+"value": 42.7
+},
+{
+"coaster_id": 1384,
+"field": "l",
+"prec": null,
+"ref": "MotoGee",
+"source": "fiwiki",
+"value": 1194.2
+},
+{
+"coaster_id": 1384,
+"field": "manu",
+"prec": null,
+"ref": "MotoGee",
+"source": "fiwiki",
+"value": "Zamperla"
+},
+{
+"coaster_id": 1384,
+"field": "s",
+"prec": null,
+"ref": "MotoGee",
+"source": "fiwiki",
+"value": 37.3
+},
+{
+"coaster_id": 3147,
+"field": "h",
+"prec": null,
+"ref": "Konect",
+"source": "fiwiki",
+"value": 88.6
+},
+{
+"coaster_id": 3147,
+"field": "l",
+"prec": null,
+"ref": "Konect",
+"source": "fiwiki",
+"value": 1722.4
+},
+{
+"coaster_id": 3147,
+"field": "manu",
+"prec": null,
+"ref": "Konect",
+"source": "fiwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 3147,
+"field": "opened",
+"prec": "year",
+"ref": "Konect",
+"source": "fiwiki",
+"value": "2026"
+},
+{
+"coaster_id": 3147,
+"field": "s",
+"prec": null,
+"ref": "Konect",
+"source": "fiwiki",
+"value": 42.3
+},
+{
+"coaster_id": 4529,
+"field": "dur",
+"prec": null,
+"ref": "Half Pipe",
+"source": "fiwiki",
+"value": 120
+},
+{
+"coaster_id": 4529,
+"field": "h",
+"prec": null,
+"ref": "Half Pipe",
+"source": "fiwiki",
+"value": 98.4
+},
+{
+"coaster_id": 4529,
+"field": "l",
+"prec": null,
+"ref": "Half Pipe",
+"source": "fiwiki",
+"value": 229.7
+},
+{
+"coaster_id": 4529,
+"field": "manu",
+"prec": null,
+"ref": "Half Pipe",
+"source": "fiwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 4529,
+"field": "opened",
+"prec": "year",
+"ref": "Half Pipe",
+"source": "fiwiki",
+"value": "2003"
+},
+{
+"coaster_id": 4529,
+"field": "s",
+"prec": null,
+"ref": "Half Pipe",
+"source": "fiwiki",
+"value": 43.5
+},
+{
+"coaster_id": 4535,
+"field": "dur",
+"prec": null,
+"ref": "Tukkijoki (Särkänniemi)",
+"source": "fiwiki",
+"value": 300
+},
+{
+"coaster_id": 4535,
+"field": "opened",
+"prec": "year",
+"ref": "Tukkijoki (Särkänniemi)",
+"source": "fiwiki",
+"value": "1982"
 },
 {
 "coaster_id": 6,
@@ -375041,6 +376105,38 @@
 "value": "Arrow Dynamics"
 },
 {
+"coaster_id": 29,
+"field": "opened",
+"prec": "year",
+"ref": "Viper (attrazione)",
+"source": "itwiki",
+"value": "1990"
+},
+{
+"coaster_id": 29,
+"field": "s",
+"prec": null,
+"ref": "Viper (attrazione)",
+"source": "itwiki",
+"value": 68.4
+},
+{
+"coaster_id": 29,
+"field": "type",
+"prec": null,
+"ref": "Viper (attrazione)",
+"source": "itwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 78,
+"field": "closed",
+"prec": "year",
+"ref": "Kingda Ka",
+"source": "itwiki",
+"value": "2024"
+},
+{
 "coaster_id": 78,
 "field": "dur",
 "prec": null,
@@ -375079,6 +376175,30 @@
 "ref": "Kingda Ka",
 "source": "itwiki",
 "value": "Intamin"
+},
+{
+"coaster_id": 78,
+"field": "opened",
+"prec": "year",
+"ref": "Kingda Ka",
+"source": "itwiki",
+"value": "2005"
+},
+{
+"coaster_id": 78,
+"field": "s",
+"prec": null,
+"ref": "Kingda Ka",
+"source": "itwiki",
+"value": 128.0
+},
+{
+"coaster_id": 78,
+"field": "type",
+"prec": null,
+"ref": "Kingda Ka",
+"source": "itwiki",
+"value": "Steel"
 },
 {
 "coaster_id": 101,
@@ -375121,6 +376241,22 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 101,
+"field": "opened",
+"prec": "year",
+"ref": "Millennium Force",
+"source": "itwiki",
+"value": "2000"
+},
+{
+"coaster_id": 101,
+"field": "s",
+"prec": null,
+"ref": "Millennium Force",
+"source": "itwiki",
+"value": 93.0
+},
+{
 "coaster_id": 102,
 "field": "dur",
 "prec": null,
@@ -375153,6 +376289,22 @@
 "value": "Bolliger & Mabillard"
 },
 {
+"coaster_id": 102,
+"field": "opened",
+"prec": "year",
+"ref": "GateKeeper",
+"source": "itwiki",
+"value": "2013"
+},
+{
+"coaster_id": 102,
+"field": "s",
+"prec": null,
+"ref": "GateKeeper",
+"source": "itwiki",
+"value": 67.1
+},
+{
 "coaster_id": 112,
 "field": "dur",
 "prec": null,
@@ -375177,6 +376329,22 @@
 "value": 2050.5
 },
 {
+"coaster_id": 112,
+"field": "opened",
+"prec": "year",
+"ref": "Corkscrew (Cedar Point)",
+"source": "itwiki",
+"value": "1976"
+},
+{
+"coaster_id": 112,
+"field": "s",
+"prec": null,
+"ref": "Corkscrew (Cedar Point)",
+"source": "itwiki",
+"value": 47.8
+},
+{
 "coaster_id": 292,
 "field": "h",
 "prec": null,
@@ -375199,6 +376367,30 @@
 "ref": "Mystic Timbers",
 "source": "itwiki",
 "value": "Great Coasters International"
+},
+{
+"coaster_id": 292,
+"field": "opened",
+"prec": "year",
+"ref": "Mystic Timbers",
+"source": "itwiki",
+"value": "2017"
+},
+{
+"coaster_id": 292,
+"field": "s",
+"prec": null,
+"ref": "Mystic Timbers",
+"source": "itwiki",
+"value": 52.8
+},
+{
+"coaster_id": 292,
+"field": "type",
+"prec": null,
+"ref": "Mystic Timbers",
+"source": "itwiki",
+"value": "Wood"
 },
 {
 "coaster_id": 298,
@@ -375241,6 +376433,30 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 298,
+"field": "opened",
+"prec": "day",
+"ref": "Formula Rossa",
+"source": "itwiki",
+"value": "2010-11-04"
+},
+{
+"coaster_id": 298,
+"field": "s",
+"prec": null,
+"ref": "Formula Rossa",
+"source": "itwiki",
+"value": 148.5
+},
+{
+"coaster_id": 298,
+"field": "type",
+"prec": null,
+"ref": "Formula Rossa",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 331,
 "field": "h",
 "prec": null,
@@ -375273,6 +376489,30 @@
 "value": "Gravity Group"
 },
 {
+"coaster_id": 331,
+"field": "opened",
+"prec": "year",
+"ref": "Hades 360",
+"source": "itwiki",
+"value": "2005"
+},
+{
+"coaster_id": 331,
+"field": "s",
+"prec": null,
+"ref": "Hades 360",
+"source": "itwiki",
+"value": 60.0
+},
+{
+"coaster_id": 331,
+"field": "type",
+"prec": null,
+"ref": "Hades 360",
+"source": "itwiki",
+"value": "Wood"
+},
+{
 "coaster_id": 597,
 "field": "h",
 "prec": null,
@@ -375295,6 +376535,38 @@
 "ref": "Fury 325",
 "source": "itwiki",
 "value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 597,
+"field": "opened",
+"prec": "year",
+"ref": "Fury 325",
+"source": "itwiki",
+"value": "2015"
+},
+{
+"coaster_id": 597,
+"field": "s",
+"prec": null,
+"ref": "Fury 325",
+"source": "itwiki",
+"value": 95.0
+},
+{
+"coaster_id": 597,
+"field": "type",
+"prec": null,
+"ref": "Fury 325",
+"source": "itwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 634,
+"field": "dur",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "itwiki",
+"value": 180
 },
 {
 "coaster_id": 634,
@@ -375329,6 +376601,30 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 634,
+"field": "opened",
+"prec": "year",
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "itwiki",
+"value": "2019"
+},
+{
+"coaster_id": 634,
+"field": "s",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "itwiki",
+"value": 49.7
+},
+{
+"coaster_id": 634,
+"field": "type",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 681,
 "field": "dur",
 "prec": null,
@@ -375361,12 +376657,28 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 681,
+"field": "opened",
+"prec": "year",
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "itwiki",
+"value": "2014"
+},
+{
+"coaster_id": 681,
+"field": "type",
+"prec": null,
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 709,
 "field": "dur",
 "prec": null,
 "ref": "Blue Tornado",
 "source": "itwiki",
-"value": 1800
+"value": 150
 },
 {
 "coaster_id": 709,
@@ -375391,6 +376703,22 @@
 "ref": "Blue Tornado",
 "source": "itwiki",
 "value": "Vekoma"
+},
+{
+"coaster_id": 709,
+"field": "opened",
+"prec": "year",
+"ref": "Blue Tornado",
+"source": "itwiki",
+"value": "1998"
+},
+{
+"coaster_id": 709,
+"field": "s",
+"prec": null,
+"ref": "Blue Tornado",
+"source": "itwiki",
+"value": 49.7
 },
 {
 "coaster_id": 711,
@@ -375433,6 +376761,38 @@
 "value": "Vekoma"
 },
 {
+"coaster_id": 711,
+"field": "opened",
+"prec": "year",
+"ref": "Mammut (attrazione)",
+"source": "itwiki",
+"value": "2008"
+},
+{
+"coaster_id": 711,
+"field": "s",
+"prec": null,
+"ref": "Mammut (attrazione)",
+"source": "itwiki",
+"value": 31.1
+},
+{
+"coaster_id": 711,
+"field": "type",
+"prec": null,
+"ref": "Mammut (attrazione)",
+"source": "itwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 712,
+"field": "dur",
+"prec": null,
+"ref": "Oblivion (attrazione)",
+"source": "itwiki",
+"value": 70
+},
+{
 "coaster_id": 712,
 "field": "h",
 "prec": null,
@@ -375463,6 +376823,30 @@
 "ref": "Oblivion (attrazione)",
 "source": "itwiki",
 "value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 712,
+"field": "opened",
+"prec": "year",
+"ref": "Oblivion (attrazione)",
+"source": "itwiki",
+"value": "2015"
+},
+{
+"coaster_id": 712,
+"field": "s",
+"prec": null,
+"ref": "Oblivion (attrazione)",
+"source": "itwiki",
+"value": 62.2
+},
+{
+"coaster_id": 712,
+"field": "type",
+"prec": null,
+"ref": "Oblivion (attrazione)",
+"source": "itwiki",
+"value": "Steel"
 },
 {
 "coaster_id": 713,
@@ -375505,6 +376889,22 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 713,
+"field": "opened",
+"prec": "year",
+"ref": "Fuga da Atlantide",
+"source": "itwiki",
+"value": "2003"
+},
+{
+"coaster_id": 713,
+"field": "s",
+"prec": null,
+"ref": "Fuga da Atlantide",
+"source": "itwiki",
+"value": 46.6
+},
+{
 "coaster_id": 714,
 "field": "dur",
 "prec": null,
@@ -375535,6 +376935,22 @@
 "ref": "Ortobruco Tour",
 "source": "itwiki",
 "value": "Pinfari"
+},
+{
+"coaster_id": 714,
+"field": "opened",
+"prec": "year",
+"ref": "Ortobruco Tour",
+"source": "itwiki",
+"value": "1990"
+},
+{
+"coaster_id": 714,
+"field": "s",
+"prec": null,
+"ref": "Ortobruco Tour",
+"source": "itwiki",
+"value": 24.9
 },
 {
 "coaster_id": 715,
@@ -375577,6 +376993,30 @@
 "value": "Bolliger & Mabillard"
 },
 {
+"coaster_id": 715,
+"field": "opened",
+"prec": "year",
+"ref": "Raptor (attrazione)",
+"source": "itwiki",
+"value": "2011"
+},
+{
+"coaster_id": 715,
+"field": "s",
+"prec": null,
+"ref": "Raptor (attrazione)",
+"source": "itwiki",
+"value": 55.9
+},
+{
+"coaster_id": 715,
+"field": "type",
+"prec": null,
+"ref": "Raptor (attrazione)",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 716,
 "field": "dur",
 "prec": null,
@@ -375617,6 +377057,22 @@
 "value": "Vekoma"
 },
 {
+"coaster_id": 716,
+"field": "opened",
+"prec": "year",
+"ref": "Shaman (attrazione)",
+"source": "itwiki",
+"value": "1985"
+},
+{
+"coaster_id": 716,
+"field": "s",
+"prec": null,
+"ref": "Shaman (attrazione)",
+"source": "itwiki",
+"value": 43.5
+},
+{
 "coaster_id": 901,
 "field": "dur",
 "prec": null,
@@ -375649,6 +377105,30 @@
 "value": "Great Coasters International"
 },
 {
+"coaster_id": 901,
+"field": "opened",
+"prec": "year",
+"ref": "Wodan Timbur Coaster",
+"source": "itwiki",
+"value": "2012"
+},
+{
+"coaster_id": 901,
+"field": "s",
+"prec": null,
+"ref": "Wodan Timbur Coaster",
+"source": "itwiki",
+"value": 62.1
+},
+{
+"coaster_id": 901,
+"field": "type",
+"prec": null,
+"ref": "Wodan Timbur Coaster",
+"source": "itwiki",
+"value": "Wood"
+},
+{
 "coaster_id": 934,
 "field": "h",
 "prec": null,
@@ -375679,6 +377159,30 @@
 "ref": "Red Force",
 "source": "itwiki",
 "value": "Intamin"
+},
+{
+"coaster_id": 934,
+"field": "opened",
+"prec": "year",
+"ref": "Red Force",
+"source": "itwiki",
+"value": "2017"
+},
+{
+"coaster_id": 934,
+"field": "s",
+"prec": null,
+"ref": "Red Force",
+"source": "itwiki",
+"value": 111.8
+},
+{
+"coaster_id": 934,
+"field": "type",
+"prec": null,
+"ref": "Red Force",
+"source": "itwiki",
+"value": "Steel"
 },
 {
 "coaster_id": 982,
@@ -375721,6 +377225,22 @@
 "value": "Gerstlauer"
 },
 {
+"coaster_id": 982,
+"field": "opened",
+"prec": "year",
+"ref": "The Smiler",
+"source": "itwiki",
+"value": "2013"
+},
+{
+"coaster_id": 982,
+"field": "s",
+"prec": null,
+"ref": "The Smiler",
+"source": "itwiki",
+"value": 52.8
+},
+{
 "coaster_id": 1036,
 "field": "dur",
 "prec": null,
@@ -375761,6 +377281,30 @@
 "value": "Zamperla"
 },
 {
+"coaster_id": 1036,
+"field": "opened",
+"prec": "year",
+"ref": "Top Thrill 2",
+"source": "itwiki",
+"value": "2024"
+},
+{
+"coaster_id": 1036,
+"field": "s",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "itwiki",
+"value": 120.0
+},
+{
+"coaster_id": 1036,
+"field": "type",
+"prec": null,
+"ref": "Top Thrill 2",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 1215,
 "field": "dur",
 "prec": null,
@@ -375793,6 +377337,30 @@
 "value": "Vekoma"
 },
 {
+"coaster_id": 1215,
+"field": "opened",
+"prec": "year",
+"ref": "Star Wars Hyperspace Mountain",
+"source": "itwiki",
+"value": "1995"
+},
+{
+"coaster_id": 1215,
+"field": "s",
+"prec": null,
+"ref": "Star Wars Hyperspace Mountain",
+"source": "itwiki",
+"value": 44.1
+},
+{
+"coaster_id": 1215,
+"field": "type",
+"prec": null,
+"ref": "Star Wars Hyperspace Mountain",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 1223,
 "field": "dur",
 "prec": null,
@@ -375815,6 +377383,30 @@
 "ref": "Avengers Assemble: Flight Force",
 "source": "itwiki",
 "value": "Vekoma"
+},
+{
+"coaster_id": 1223,
+"field": "opened",
+"prec": "year",
+"ref": "Avengers Assemble: Flight Force",
+"source": "itwiki",
+"value": "2022"
+},
+{
+"coaster_id": 1223,
+"field": "s",
+"prec": null,
+"ref": "Avengers Assemble: Flight Force",
+"source": "itwiki",
+"value": 56.5
+},
+{
+"coaster_id": 1223,
+"field": "type",
+"prec": null,
+"ref": "Avengers Assemble: Flight Force",
+"source": "itwiki",
+"value": "Steel"
 },
 {
 "coaster_id": 1593,
@@ -375847,6 +377439,22 @@
 "ref": "Zadra (attrazione)",
 "source": "itwiki",
 "value": 4317.6
+},
+{
+"coaster_id": 1593,
+"field": "opened",
+"prec": "year",
+"ref": "Zadra (attrazione)",
+"source": "itwiki",
+"value": "2019"
+},
+{
+"coaster_id": 1593,
+"field": "s",
+"prec": null,
+"ref": "Zadra (attrazione)",
+"source": "itwiki",
+"value": 75.2
 },
 {
 "coaster_id": 1623,
@@ -375889,6 +377497,30 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 1623,
+"field": "opened",
+"prec": "year",
+"ref": "ISpeed",
+"source": "itwiki",
+"value": "2009"
+},
+{
+"coaster_id": 1623,
+"field": "s",
+"prec": null,
+"ref": "ISpeed",
+"source": "itwiki",
+"value": 74.6
+},
+{
+"coaster_id": 1623,
+"field": "type",
+"prec": null,
+"ref": "ISpeed",
+"source": "itwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 1624,
 "field": "dur",
 "prec": null,
@@ -375927,6 +377559,30 @@
 "ref": "Katun (attrazione)",
 "source": "itwiki",
 "value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 1624,
+"field": "opened",
+"prec": "year",
+"ref": "Katun (attrazione)",
+"source": "itwiki",
+"value": "2000"
+},
+{
+"coaster_id": 1624,
+"field": "s",
+"prec": null,
+"ref": "Katun (attrazione)",
+"source": "itwiki",
+"value": 64.6
+},
+{
+"coaster_id": 1624,
+"field": "type",
+"prec": null,
+"ref": "Katun (attrazione)",
+"source": "itwiki",
+"value": "Steel"
 },
 {
 "coaster_id": 1628,
@@ -375969,6 +377625,38 @@
 "value": "Intamin"
 },
 {
+"coaster_id": 1628,
+"field": "opened",
+"prec": "year",
+"ref": "DiVertical",
+"source": "itwiki",
+"value": "2012"
+},
+{
+"coaster_id": 1628,
+"field": "s",
+"prec": null,
+"ref": "DiVertical",
+"source": "itwiki",
+"value": 68.4
+},
+{
+"coaster_id": 1628,
+"field": "type",
+"prec": null,
+"ref": "DiVertical",
+"source": "itwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1827,
+"field": "closed",
+"prec": "day",
+"ref": "Sequoia Magic Loop",
+"source": "itwiki",
+"value": "2020-01-06"
+},
+{
 "coaster_id": 1827,
 "field": "dur",
 "prec": null,
@@ -375993,6 +377681,30 @@
 "value": 3
 },
 {
+"coaster_id": 1827,
+"field": "opened",
+"prec": "day",
+"ref": "Sequoia Magic Loop",
+"source": "itwiki",
+"value": "2005-04-30"
+},
+{
+"coaster_id": 1827,
+"field": "type",
+"prec": null,
+"ref": "Sequoia Magic Loop",
+"source": "itwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1875,
+"field": "closed",
+"prec": "year",
+"ref": "Sierra Tonante",
+"source": "itwiki",
+"value": "2007"
+},
+{
 "coaster_id": 1875,
 "field": "h",
 "prec": null,
@@ -376007,6 +377719,30 @@
 "ref": "Sierra Tonante",
 "source": "itwiki",
 "value": 3280.8
+},
+{
+"coaster_id": 1875,
+"field": "opened",
+"prec": "year",
+"ref": "Sierra Tonante",
+"source": "itwiki",
+"value": "1992"
+},
+{
+"coaster_id": 1875,
+"field": "s",
+"prec": null,
+"ref": "Sierra Tonante",
+"source": "itwiki",
+"value": 62.1
+},
+{
+"coaster_id": 1875,
+"field": "type",
+"prec": null,
+"ref": "Sierra Tonante",
+"source": "itwiki",
+"value": "Wood"
 },
 {
 "coaster_id": 231,
@@ -377153,6 +378889,526 @@
 "value": "Steel"
 },
 {
+"coaster_id": 287,
+"field": "dur",
+"prec": null,
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"value": 160
+},
+{
+"coaster_id": 287,
+"field": "h",
+"prec": null,
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"value": 167.3
+},
+{
+"coaster_id": 287,
+"field": "l",
+"prec": null,
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"value": 4124.0
+},
+{
+"coaster_id": 287,
+"field": "opened",
+"prec": "day",
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"value": "2014-04-18"
+},
+{
+"coaster_id": 287,
+"field": "s",
+"prec": null,
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"value": 67.7
+},
+{
+"coaster_id": 287,
+"field": "type",
+"prec": null,
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"value": "Steel"
+},
+{
+"coaster_id": 289,
+"field": "dur",
+"prec": null,
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"value": 180
+},
+{
+"coaster_id": 289,
+"field": "h",
+"prec": null,
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"value": 285.4
+},
+{
+"coaster_id": 289,
+"field": "l",
+"prec": null,
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"value": 5321.5
+},
+{
+"coaster_id": 289,
+"field": "opened",
+"prec": "day",
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"value": "2020-07-02"
+},
+{
+"coaster_id": 289,
+"field": "s",
+"prec": null,
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"value": 90.7
+},
+{
+"coaster_id": 289,
+"field": "type",
+"prec": null,
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"value": "Steel"
+},
+{
+"coaster_id": 532,
+"field": "dur",
+"prec": null,
+"ref": "다카비샤",
+"source": "kowiki",
+"value": 160
+},
+{
+"coaster_id": 532,
+"field": "h",
+"prec": null,
+"ref": "다카비샤",
+"source": "kowiki",
+"value": 141.1
+},
+{
+"coaster_id": 532,
+"field": "l",
+"prec": null,
+"ref": "다카비샤",
+"source": "kowiki",
+"value": 3294.0
+},
+{
+"coaster_id": 532,
+"field": "opened",
+"prec": "day",
+"ref": "다카비샤",
+"source": "kowiki",
+"value": "2011-07-16"
+},
+{
+"coaster_id": 532,
+"field": "s",
+"prec": null,
+"ref": "다카비샤",
+"source": "kowiki",
+"value": 62.1
+},
+{
+"coaster_id": 532,
+"field": "type",
+"prec": null,
+"ref": "다카비샤",
+"source": "kowiki",
+"value": "Steel"
+},
+{
+"coaster_id": 718,
+"field": "dur",
+"prec": null,
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki",
+"value": 250
+},
+{
+"coaster_id": 718,
+"field": "h",
+"prec": null,
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki",
+"value": 111.5
+},
+{
+"coaster_id": 718,
+"field": "l",
+"prec": null,
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki",
+"value": 7358.9
+},
+{
+"coaster_id": 718,
+"field": "opened",
+"prec": "day",
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki",
+"value": "1979-04-14"
+},
+{
+"coaster_id": 718,
+"field": "s",
+"prec": null,
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki",
+"value": 64.8
+},
+{
+"coaster_id": 1234,
+"field": "closed",
+"prec": "day",
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"value": "2012-07-27"
+},
+{
+"coaster_id": 1234,
+"field": "dur",
+"prec": null,
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"value": 140
+},
+{
+"coaster_id": 1234,
+"field": "h",
+"prec": null,
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"value": 216.5
+},
+{
+"coaster_id": 1234,
+"field": "l",
+"prec": null,
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"value": 7030.8
+},
+{
+"coaster_id": 1234,
+"field": "opened",
+"prec": "day",
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"value": "2000-05-26"
+},
+{
+"coaster_id": 1234,
+"field": "s",
+"prec": null,
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"value": 78.4
+},
+{
+"coaster_id": 1941,
+"field": "l",
+"prec": null,
+"ref": "레이싱 코스터",
+"source": "kowiki",
+"value": 1030.2
+},
+{
+"coaster_id": 1941,
+"field": "opened",
+"prec": "day",
+"ref": "레이싱 코스터",
+"source": "kowiki",
+"value": "2005-10-01"
+},
+{
+"coaster_id": 1942,
+"field": "dur",
+"prec": null,
+"ref": "T 익스프레스",
+"source": "kowiki",
+"value": 190
+},
+{
+"coaster_id": 1942,
+"field": "h",
+"prec": null,
+"ref": "T 익스프레스",
+"source": "kowiki",
+"value": 183.8
+},
+{
+"coaster_id": 1942,
+"field": "l",
+"prec": null,
+"ref": "T 익스프레스",
+"source": "kowiki",
+"value": 5383.9
+},
+{
+"coaster_id": 1942,
+"field": "opened",
+"prec": "day",
+"ref": "T 익스프레스",
+"source": "kowiki",
+"value": "2008-03-14"
+},
+{
+"coaster_id": 1942,
+"field": "s",
+"prec": null,
+"ref": "T 익스프레스",
+"source": "kowiki",
+"value": 64.6
+},
+{
+"coaster_id": 1942,
+"field": "type",
+"prec": null,
+"ref": "T 익스프레스",
+"source": "kowiki",
+"value": "Wood"
+},
+{
+"coaster_id": 1943,
+"field": "h",
+"prec": null,
+"ref": "롤링 엑스 트레인",
+"source": "kowiki",
+"value": 98.4
+},
+{
+"coaster_id": 1943,
+"field": "l",
+"prec": null,
+"ref": "롤링 엑스 트레인",
+"source": "kowiki",
+"value": 2296.6
+},
+{
+"coaster_id": 1943,
+"field": "s",
+"prec": null,
+"ref": "롤링 엑스 트레인",
+"source": "kowiki",
+"value": 40.4
+},
+{
+"coaster_id": 1943,
+"field": "type",
+"prec": null,
+"ref": "롤링 엑스 트레인",
+"source": "kowiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1944,
+"field": "closed",
+"prec": "month",
+"ref": "독수리 요새 (롤러코스터)",
+"source": "kowiki",
+"value": "2014-09"
+},
+{
+"coaster_id": 1944,
+"field": "l",
+"prec": null,
+"ref": "독수리 요새 (롤러코스터)",
+"source": "kowiki",
+"value": 3323.5
+},
+{
+"coaster_id": 1944,
+"field": "manu",
+"prec": null,
+"ref": "독수리 요새 (롤러코스터)",
+"source": "kowiki",
+"value": "Arrow Dynamics"
+},
+{
+"coaster_id": 1944,
+"field": "opened",
+"prec": "day",
+"ref": "독수리 요새 (롤러코스터)",
+"source": "kowiki",
+"value": "1992-09-08"
+},
+{
+"coaster_id": 1948,
+"field": "h",
+"prec": null,
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki",
+"value": 91.9
+},
+{
+"coaster_id": 1948,
+"field": "l",
+"prec": null,
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki",
+"value": 2066.9
+},
+{
+"coaster_id": 1948,
+"field": "manu",
+"prec": null,
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 1948,
+"field": "opened",
+"prec": "day",
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki",
+"value": "1989-07-12"
+},
+{
+"coaster_id": 1948,
+"field": "s",
+"prec": null,
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki",
+"value": 43.5
+},
+{
+"coaster_id": 1951,
+"field": "h",
+"prec": null,
+"ref": "드라켄 (롤러코스터)",
+"source": "kowiki",
+"value": 206.7
+},
+{
+"coaster_id": 1951,
+"field": "l",
+"prec": null,
+"ref": "드라켄 (롤러코스터)",
+"source": "kowiki",
+"value": 3107.0
+},
+{
+"coaster_id": 1951,
+"field": "manu",
+"prec": null,
+"ref": "드라켄 (롤러코스터)",
+"source": "kowiki",
+"value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 1952,
+"field": "dur",
+"prec": null,
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"value": 140
+},
+{
+"coaster_id": 1952,
+"field": "h",
+"prec": null,
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"value": 148.0
+},
+{
+"coaster_id": 1952,
+"field": "l",
+"prec": null,
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"value": 3280.8
+},
+{
+"coaster_id": 1952,
+"field": "opened",
+"prec": "day",
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"value": "2007-05-05"
+},
+{
+"coaster_id": 1952,
+"field": "s",
+"prec": null,
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"value": 55.9
+},
+{
+"coaster_id": 1952,
+"field": "type",
+"prec": null,
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"value": "Steel"
+},
+{
+"coaster_id": 3198,
+"field": "h",
+"prec": null,
+"ref": "자이언트 디거",
+"source": "kowiki",
+"value": 124.7
+},
+{
+"coaster_id": 3198,
+"field": "l",
+"prec": null,
+"ref": "자이언트 디거",
+"source": "kowiki",
+"value": 3464.6
+},
+{
+"coaster_id": 3198,
+"field": "manu",
+"prec": null,
+"ref": "자이언트 디거",
+"source": "kowiki",
+"value": "MACK Rides"
+},
+{
+"coaster_id": 3198,
+"field": "opened",
+"prec": "day",
+"ref": "자이언트 디거",
+"source": "kowiki",
+"value": "2022-03-31"
+},
+{
+"coaster_id": 3198,
+"field": "s",
+"prec": null,
+"ref": "자이언트 디거",
+"source": "kowiki",
+"value": 62.1
+},
+{
+"coaster_id": 3198,
+"field": "type",
+"prec": null,
+"ref": "자이언트 디거",
+"source": "kowiki",
+"value": "Steel"
+},
+{
 "coaster_id": 9,
 "field": "dur",
 "prec": null,
@@ -377942,7 +380198,7 @@
 "prec": null,
 "ref": "Boomerang Coast to Coaster",
 "source": "nlwiki",
-"value": 2880
+"value": 108
 },
 {
 "coaster_id": 50,
@@ -378006,7 +380262,7 @@
 "prec": null,
 "ref": "Colossus (Thorpe Park)",
 "source": "nlwiki",
-"value": 1920
+"value": 92
 },
 {
 "coaster_id": 54,
@@ -378502,7 +380758,7 @@
 "prec": null,
 "ref": "Green Lantern (Six Flags Great Adventure)",
 "source": "nlwiki",
-"value": 1800
+"value": 150
 },
 {
 "coaster_id": 71,
@@ -378806,7 +381062,7 @@
 "prec": null,
 "ref": "Phantom's Revenge",
 "source": "nlwiki",
-"value": 3420
+"value": 117
 },
 {
 "coaster_id": 92,
@@ -378870,7 +381126,7 @@
 "prec": null,
 "ref": "Racer (Kennywood)",
 "source": "nlwiki",
-"value": 1920
+"value": 92
 },
 {
 "coaster_id": 96,
@@ -378926,7 +381182,7 @@
 "prec": null,
 "ref": "Sky Rocket (Kennywood)",
 "source": "nlwiki",
-"value": 300
+"value": 65
 },
 {
 "coaster_id": 97,
@@ -379054,7 +381310,7 @@
 "prec": null,
 "ref": "Magnum XL-200",
 "source": "nlwiki",
-"value": 2700
+"value": 165
 },
 {
 "coaster_id": 100,
@@ -379166,7 +381422,7 @@
 "prec": null,
 "ref": "GateKeeper (achtbaan)",
 "source": "nlwiki",
-"value": 2400
+"value": 160
 },
 {
 "coaster_id": 102,
@@ -379238,7 +381494,7 @@
 "prec": null,
 "ref": "Wicked Twister",
 "source": "nlwiki",
-"value": 2400
+"value": 40
 },
 {
 "coaster_id": 103,
@@ -379406,7 +381662,7 @@
 "prec": null,
 "ref": "Rougarou (achtbaan)",
 "source": "nlwiki",
-"value": 2400
+"value": 160
 },
 {
 "coaster_id": 110,
@@ -379526,7 +381782,7 @@
 "prec": null,
 "ref": "Raptor (Cedar Point)",
 "source": "nlwiki",
-"value": 960
+"value": 136
 },
 {
 "coaster_id": 114,
@@ -379582,7 +381838,7 @@
 "prec": null,
 "ref": "Valravn (Cedar Point)",
 "source": "nlwiki",
-"value": 3480
+"value": 118
 },
 {
 "coaster_id": 115,
@@ -379623,6 +381879,14 @@
 "ref": "Valravn (Cedar Point)",
 "source": "nlwiki",
 "value": 75.2
+},
+{
+"coaster_id": 122,
+"field": "dur",
+"prec": null,
+"ref": "New Texas Giant",
+"source": "nlwiki",
+"value": 120
 },
 {
 "coaster_id": 122,
@@ -380142,7 +382406,7 @@
 "prec": null,
 "ref": "Iron Rattler",
 "source": "nlwiki",
-"value": 3120
+"value": 112
 },
 {
 "coaster_id": 142,
@@ -380334,7 +382598,7 @@
 "prec": null,
 "ref": "X-Flight (Six Flags Great America)",
 "source": "nlwiki",
-"value": 900
+"value": 75
 },
 {
 "coaster_id": 155,
@@ -380390,7 +382654,7 @@
 "prec": null,
 "ref": "Goliath (Six Flags Great America)",
 "source": "nlwiki",
-"value": 2400
+"value": 100
 },
 {
 "coaster_id": 156,
@@ -380582,7 +382846,7 @@
 "prec": null,
 "ref": "ROAR (Six Flags America)",
 "source": "nlwiki",
-"value": 3120
+"value": 112
 },
 {
 "coaster_id": 183,
@@ -380646,7 +382910,7 @@
 "prec": null,
 "ref": "The Wild One (Six Flags America)",
 "source": "nlwiki",
-"value": 3120
+"value": 112
 },
 {
 "coaster_id": 187,
@@ -380702,7 +382966,7 @@
 "prec": null,
 "ref": "The Joker's Jinx",
 "source": "nlwiki",
-"value": 3360
+"value": 56
 },
 {
 "coaster_id": 188,
@@ -380846,7 +383110,7 @@
 "prec": null,
 "ref": "Batwing (achtbaan)",
 "source": "nlwiki",
-"value": 120
+"value": 122
 },
 {
 "coaster_id": 190,
@@ -380966,7 +383230,7 @@
 "prec": null,
 "ref": "Dominator (Kings Dominion)",
 "source": "nlwiki",
-"value": 360
+"value": 126
 },
 {
 "coaster_id": 204,
@@ -381086,7 +383350,7 @@
 "prec": null,
 "ref": "Storm Runner",
 "source": "nlwiki",
-"value": 3000
+"value": 50
 },
 {
 "coaster_id": 217,
@@ -381142,7 +383406,7 @@
 "prec": null,
 "ref": "Fahrenheit (achtbaan)",
 "source": "nlwiki",
-"value": 1500
+"value": 85
 },
 {
 "coaster_id": 222,
@@ -381206,7 +383470,7 @@
 "prec": null,
 "ref": "Lightning Racer",
 "source": "nlwiki",
-"value": 1200
+"value": 140
 },
 {
 "coaster_id": 224,
@@ -381270,7 +383534,7 @@
 "prec": null,
 "ref": "Great Bear",
 "source": "nlwiki",
-"value": 3300
+"value": 175
 },
 {
 "coaster_id": 230,
@@ -381438,7 +383702,7 @@
 "prec": null,
 "ref": "Matterhorn Bobsleds",
 "source": "nlwiki",
-"value": 420
+"value": 127
 },
 {
 "coaster_id": 244,
@@ -381870,7 +384134,7 @@
 "prec": null,
 "ref": "Thunder Run (Kentucky Kingdom)",
 "source": "nlwiki",
-"value": 3240
+"value": 114
 },
 {
 "coaster_id": 283,
@@ -381934,7 +384198,7 @@
 "prec": null,
 "ref": "T3 (Kentucky Kingdom)",
 "source": "nlwiki",
-"value": 2160
+"value": 96
 },
 {
 "coaster_id": 285,
@@ -381982,7 +384246,7 @@
 "prec": null,
 "ref": "Banshee (achtbaan)",
 "source": "nlwiki",
-"value": 2400
+"value": 160
 },
 {
 "coaster_id": 287,
@@ -382038,7 +384302,7 @@
 "prec": null,
 "ref": "Invertigo (Kings Island)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 288,
@@ -382146,6 +384410,14 @@
 },
 {
 "coaster_id": 290,
+"field": "dur",
+"prec": null,
+"ref": "Flight of Fear (Kings Island)",
+"source": "nlwiki",
+"value": 60
+},
+{
+"coaster_id": 290,
 "field": "h",
 "prec": null,
 "ref": "Flight of Fear (Kings Island)",
@@ -382191,6 +384463,14 @@
 "ref": "Flight of Fear (Kings Island)",
 "source": "nlwiki",
 "value": 54.0
+},
+{
+"coaster_id": 291,
+"field": "dur",
+"prec": null,
+"ref": "Diamondback",
+"source": "nlwiki",
+"value": 180
 },
 {
 "coaster_id": 291,
@@ -382254,7 +384534,7 @@
 "prec": null,
 "ref": "Backlot Stunt Coaster (Kings Island)",
 "source": "nlwiki",
-"value": 240
+"value": 64
 },
 {
 "coaster_id": 293,
@@ -382374,7 +384654,7 @@
 "prec": null,
 "ref": "Woodstock Express (Kings Island)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 296,
@@ -382558,7 +384838,7 @@
 "prec": null,
 "ref": "Viper (Six Flags Great America)",
 "source": "nlwiki",
-"value": 2700
+"value": 105
 },
 {
 "coaster_id": 325,
@@ -382814,7 +385094,7 @@
 "prec": null,
 "ref": "Mighty Canadian Minebuster",
 "source": "nlwiki",
-"value": 120
+"value": 122
 },
 {
 "coaster_id": 396,
@@ -382854,7 +385134,7 @@
 "prec": null,
 "ref": "Back Lot Stunt Coaster (Canada's Wonderland)",
 "source": "nlwiki",
-"value": 240
+"value": 64
 },
 {
 "coaster_id": 397,
@@ -383150,7 +385430,7 @@
 "prec": null,
 "ref": "Flight Deck (Canada's Wonderland)",
 "source": "nlwiki",
-"value": 1680
+"value": 88
 },
 {
 "coaster_id": 404,
@@ -383206,7 +385486,7 @@
 "prec": null,
 "ref": "Batman - The Dark Knight",
 "source": "nlwiki",
-"value": 1200
+"value": 140
 },
 {
 "coaster_id": 441,
@@ -383262,7 +385542,7 @@
 "prec": null,
 "ref": "Superman the Ride",
 "source": "nlwiki",
-"value": 2100
+"value": 155
 },
 {
 "coaster_id": 444,
@@ -383382,7 +385662,7 @@
 "prec": null,
 "ref": "Gotham City Gauntlet: Escape from Arkham Asylum",
 "source": "nlwiki",
-"value": 1920
+"value": 92
 },
 {
 "coaster_id": 451,
@@ -384262,7 +386542,7 @@
 "prec": null,
 "ref": "Vogel Rok",
 "source": "nlwiki",
-"value": 2460
+"value": 101
 },
 {
 "coaster_id": 471,
@@ -384438,7 +386718,7 @@
 "prec": null,
 "ref": "Black Mamba",
 "source": "nlwiki",
-"value": 2820
+"value": 47
 },
 {
 "coaster_id": 474,
@@ -384535,6 +386815,14 @@
 "ref": "Winja's Fear & Winja's Force",
 "source": "nlwiki",
 "value": "Steel"
+},
+{
+"coaster_id": 477,
+"field": "dur",
+"prec": null,
+"ref": "Crazy Bats",
+"source": "nlwiki",
+"value": 240
 },
 {
 "coaster_id": 477,
@@ -384758,7 +387046,7 @@
 "prec": null,
 "ref": "Colorado Adventure",
 "source": "nlwiki",
-"value": 3300
+"value": 175
 },
 {
 "coaster_id": 481,
@@ -384798,7 +387086,7 @@
 "prec": null,
 "ref": "Cobra (Walibi Belgium)",
 "source": "nlwiki",
-"value": 2880
+"value": 108
 },
 {
 "coaster_id": 482,
@@ -385086,7 +387374,7 @@
 "prec": null,
 "ref": "Calamity Mine",
 "source": "nlwiki",
-"value": 1200
+"value": 140
 },
 {
 "coaster_id": 487,
@@ -385254,7 +387542,7 @@
 "prec": null,
 "ref": "Weerwolf (achtbaan)",
 "source": "nlwiki",
-"value": 300
+"value": 125
 },
 {
 "coaster_id": 490,
@@ -385318,7 +387606,7 @@
 "prec": null,
 "ref": "Vampire (Walibi Belgium)",
 "source": "nlwiki",
-"value": 2160
+"value": 96
 },
 {
 "coaster_id": 491,
@@ -385374,7 +387662,7 @@
 "prec": null,
 "ref": "Fury (Bobbejaanland)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 492,
@@ -385502,7 +387790,7 @@
 "prec": null,
 "ref": "Naga Bay",
 "source": "nlwiki",
-"value": 1500
+"value": 85
 },
 {
 "coaster_id": 494,
@@ -385622,7 +387910,7 @@
 "prec": null,
 "ref": "Dreamcatcher (Bobbejaanland)",
 "source": "nlwiki",
-"value": 2640
+"value": 164
 },
 {
 "coaster_id": 497,
@@ -385954,6 +388242,14 @@
 },
 {
 "coaster_id": 503,
+"field": "dur",
+"prec": null,
+"ref": "K3 Roller Skater",
+"source": "nlwiki",
+"value": 66
+},
+{
+"coaster_id": 503,
 "field": "h",
 "prec": null,
 "ref": "K3 Roller Skater",
@@ -386118,7 +388414,7 @@
 "prec": null,
 "ref": "LikeMe Coaster",
 "source": "nlwiki",
-"value": 1200
+"value": 80
 },
 {
 "coaster_id": 506,
@@ -386238,7 +388534,7 @@
 "prec": null,
 "ref": "Goudurix",
 "source": "nlwiki",
-"value": 1200
+"value": 80
 },
 {
 "coaster_id": 508,
@@ -386302,7 +388598,7 @@
 "prec": null,
 "ref": "Tonnerre 2 Zeus",
 "source": "nlwiki",
-"value": 300
+"value": 125
 },
 {
 "coaster_id": 509,
@@ -386534,7 +388830,7 @@
 "prec": null,
 "ref": "Toutatis (achtbaan)",
 "source": "nlwiki",
-"value": 180
+"value": 123
 },
 {
 "coaster_id": 513,
@@ -386814,7 +389110,7 @@
 "prec": null,
 "ref": "Fujiyama (achtbaan)",
 "source": "nlwiki",
-"value": 2160
+"value": 216
 },
 {
 "coaster_id": 531,
@@ -386878,7 +389174,7 @@
 "prec": null,
 "ref": "Takabisha",
 "source": "nlwiki",
-"value": 3120
+"value": 112
 },
 {
 "coaster_id": 532,
@@ -386943,6 +389239,14 @@
 "ref": "Steel Dragon 2000",
 "source": "nlwiki",
 "value": "2003-08-23"
+},
+{
+"coaster_id": 542,
+"field": "dur",
+"prec": null,
+"ref": "Steel Dragon 2000",
+"source": "nlwiki",
+"value": 240
 },
 {
 "coaster_id": 542,
@@ -387222,7 +389526,7 @@
 "prec": null,
 "ref": "Scorpion (achtbaan)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 576,
@@ -387446,7 +389750,7 @@
 "prec": null,
 "ref": "Hagrid's Magical Creatures Motorbike Adventure",
 "source": "nlwiki",
-"value": 3300
+"value": 175
 },
 {
 "coaster_id": 634,
@@ -387622,7 +389926,7 @@
 "prec": null,
 "ref": "Kraken (SeaWorld Orlando)",
 "source": "nlwiki",
-"value": 120
+"value": 122
 },
 {
 "coaster_id": 653,
@@ -387678,7 +389982,7 @@
 "prec": null,
 "ref": "Manta (SeaWorld Orlando)",
 "source": "nlwiki",
-"value": 2100
+"value": 155
 },
 {
 "coaster_id": 655,
@@ -388033,62 +390337,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 688,
-"field": "dur",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 82
-},
-{
-"coaster_id": 688,
-"field": "h",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 78.7
-},
-{
-"coaster_id": 688,
-"field": "inv",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 3
-},
-{
-"coaster_id": 688,
-"field": "l",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 3402.2
-},
-{
-"coaster_id": 688,
-"field": "manu",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": "Vekoma"
-},
-{
-"coaster_id": 688,
-"field": "s",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": 57.2
-},
-{
-"coaster_id": 688,
-"field": "type",
-"prec": null,
-"ref": "Rock 'n' Roller Coaster",
-"source": "nlwiki",
-"value": "Steel"
-},
-{
 "coaster_id": 689,
 "field": "dur",
 "prec": null,
@@ -388326,7 +390574,7 @@
 "prec": null,
 "ref": "The Beast (Kings Island)",
 "source": "nlwiki",
-"value": 600
+"value": 250
 },
 {
 "coaster_id": 718,
@@ -388390,7 +390638,7 @@
 "prec": null,
 "ref": "Vortex (Kings Island)",
 "source": "nlwiki",
-"value": 1800
+"value": 150
 },
 {
 "coaster_id": 722,
@@ -388454,7 +390702,7 @@
 "prec": null,
 "ref": "Seven Dwarfs Mine Train",
 "source": "nlwiki",
-"value": 1800
+"value": 150
 },
 {
 "coaster_id": 725,
@@ -388614,7 +390862,7 @@
 "prec": null,
 "ref": "Firehawk",
 "source": "nlwiki",
-"value": 600
+"value": 130
 },
 {
 "coaster_id": 786,
@@ -388830,7 +391078,7 @@
 "prec": null,
 "ref": "Wile E. Coyote Canyon Blaster",
 "source": "nlwiki",
-"value": 1680
+"value": 88
 },
 {
 "coaster_id": 808,
@@ -388871,6 +391119,14 @@
 "ref": "Wile E. Coyote Canyon Blaster",
 "source": "nlwiki",
 "value": "Steel"
+},
+{
+"coaster_id": 809,
+"field": "dur",
+"prec": null,
+"ref": "Superman: Ultimate Flight",
+"source": "nlwiki",
+"value": 120
 },
 {
 "coaster_id": 809,
@@ -389174,7 +391430,7 @@
 "prec": null,
 "ref": "G'sengte Sau",
 "source": "nlwiki",
-"value": 2400
+"value": 100
 },
 {
 "coaster_id": 884,
@@ -389358,7 +391614,7 @@
 "prec": null,
 "ref": "Atlantica SuperSplash",
 "source": "nlwiki",
-"value": 1200
+"value": 200
 },
 {
 "coaster_id": 890,
@@ -389446,7 +391702,7 @@
 "prec": null,
 "ref": "Blue Fire Megacoaster",
 "source": "nlwiki",
-"value": 1800
+"value": 150
 },
 {
 "coaster_id": 892,
@@ -389510,7 +391766,7 @@
 "prec": null,
 "ref": "Euro-Mir",
 "source": "nlwiki",
-"value": 2820
+"value": 287
 },
 {
 "coaster_id": 893,
@@ -389566,7 +391822,7 @@
 "prec": null,
 "ref": "Eurosat - CanCan Coaster",
 "source": "nlwiki",
-"value": 1080
+"value": 198
 },
 {
 "coaster_id": 894,
@@ -389630,7 +391886,7 @@
 "prec": null,
 "ref": "Matterhorn-Blitz",
 "source": "nlwiki",
-"value": 300
+"value": 185
 },
 {
 "coaster_id": 895,
@@ -389694,7 +391950,7 @@
 "prec": null,
 "ref": "Pegasus (Europa-Park)",
 "source": "nlwiki",
-"value": 600
+"value": 70
 },
 {
 "coaster_id": 896,
@@ -389750,7 +392006,7 @@
 "prec": null,
 "ref": "Poseidon (achtbaan)",
 "source": "nlwiki",
-"value": 3000
+"value": 350
 },
 {
 "coaster_id": 897,
@@ -389798,7 +392054,7 @@
 "prec": null,
 "ref": "Schweizer Bobbahn (Europa-Park)",
 "source": "nlwiki",
-"value": 2700
+"value": 105
 },
 {
 "coaster_id": 898,
@@ -390150,7 +392406,7 @@
 "prec": null,
 "ref": "Big Loop",
 "source": "nlwiki",
-"value": 1200
+"value": 80
 },
 {
 "coaster_id": 904,
@@ -390214,7 +392470,7 @@
 "prec": null,
 "ref": "Schweizer Bobbahn (Heide-Park)",
 "source": "nlwiki",
-"value": 2400
+"value": 100
 },
 {
 "coaster_id": 905,
@@ -390270,7 +392526,7 @@
 "prec": null,
 "ref": "Desert Race",
 "source": "nlwiki",
-"value": 2940
+"value": 49
 },
 {
 "coaster_id": 906,
@@ -390942,7 +393198,7 @@
 "prec": null,
 "ref": "Montaña Suiza",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 942,
@@ -391038,7 +393294,7 @@
 "prec": null,
 "ref": "Tom & Jerry (achtbaan)",
 "source": "nlwiki",
-"value": 300
+"value": 65
 },
 {
 "coaster_id": 949,
@@ -391542,7 +393798,7 @@
 "prec": null,
 "ref": "Galactica (achtbaan)",
 "source": "nlwiki",
-"value": 2400
+"value": 100
 },
 {
 "coaster_id": 976,
@@ -391694,7 +393950,7 @@
 "prec": null,
 "ref": "Rita (achtbaan)",
 "source": "nlwiki",
-"value": 1500
+"value": 25
 },
 {
 "coaster_id": 980,
@@ -391886,7 +394142,7 @@
 "prec": null,
 "ref": "Sonic Spinball (achtbaan)",
 "source": "nlwiki",
-"value": 900
+"value": 75
 },
 {
 "coaster_id": 983,
@@ -392094,7 +394350,7 @@
 "prec": null,
 "ref": "Avalanche (Pleasure Beach Blackpool)",
 "source": "nlwiki",
-"value": 1320
+"value": 82
 },
 {
 "coaster_id": 993,
@@ -392134,7 +394390,7 @@
 "prec": null,
 "ref": "Big Dipper (Pleasure Beach Blackpool)",
 "source": "nlwiki",
-"value": 1680
+"value": 148
 },
 {
 "coaster_id": 994,
@@ -392238,7 +394494,7 @@
 "prec": null,
 "ref": "Infusion",
 "source": "nlwiki",
-"value": 1380
+"value": 83
 },
 {
 "coaster_id": 999,
@@ -392278,7 +394534,7 @@
 "prec": null,
 "ref": "Irn Bru Revolution",
 "source": "nlwiki",
-"value": 360
+"value": 66
 },
 {
 "coaster_id": 1001,
@@ -392342,7 +394598,7 @@
 "prec": null,
 "ref": "Galaxy Orbiter",
 "source": "nlwiki",
-"value": 1620
+"value": 87
 },
 {
 "coaster_id": 1012,
@@ -392406,7 +394662,7 @@
 "prec": null,
 "ref": "Mindbender (Galaxyland)",
 "source": "nlwiki",
-"value": 780
+"value": 73
 },
 {
 "coaster_id": 1013,
@@ -392478,7 +394734,7 @@
 "prec": null,
 "ref": "Dragon Mountain",
 "source": "nlwiki",
-"value": 1800
+"value": 210
 },
 {
 "coaster_id": 1014,
@@ -392566,7 +394822,7 @@
 "prec": null,
 "ref": "Volcano, The Blast Coaster",
 "source": "nlwiki",
-"value": 600
+"value": 70
 },
 {
 "coaster_id": 1064,
@@ -392734,7 +394990,7 @@
 "prec": null,
 "ref": "The Incredible Hulk Coaster",
 "source": "nlwiki",
-"value": 900
+"value": 135
 },
 {
 "coaster_id": 1178,
@@ -393022,7 +395278,7 @@
 "prec": null,
 "ref": "Avengers Assemble: Flight Force",
 "source": "nlwiki",
-"value": 1320
+"value": 82
 },
 {
 "coaster_id": 1223,
@@ -393086,7 +395342,7 @@
 "prec": null,
 "ref": "Crush's Coaster",
 "source": "nlwiki",
-"value": 3300
+"value": 115
 },
 {
 "coaster_id": 1224,
@@ -393135,6 +395391,14 @@
 "ref": "Son of Beast",
 "source": "nlwiki",
 "value": "2009-06"
+},
+{
+"coaster_id": 1234,
+"field": "dur",
+"prec": null,
+"ref": "Son of Beast",
+"source": "nlwiki",
+"value": 180
 },
 {
 "coaster_id": 1234,
@@ -393398,7 +395662,7 @@
 "prec": null,
 "ref": "Vuoristorata",
 "source": "nlwiki",
-"value": 900
+"value": 135
 },
 {
 "coaster_id": 1370,
@@ -393526,7 +395790,7 @@
 "prec": null,
 "ref": "Speed Monster",
 "source": "nlwiki",
-"value": 540
+"value": 69
 },
 {
 "coaster_id": 1415,
@@ -393574,7 +395838,7 @@
 "prec": null,
 "ref": "Troy (Toverland)",
 "source": "nlwiki",
-"value": 3000
+"value": 110
 },
 {
 "coaster_id": 1421,
@@ -393630,7 +395894,7 @@
 "prec": null,
 "ref": "Fēnix",
 "source": "nlwiki",
-"value": 3000
+"value": 110
 },
 {
 "coaster_id": 1422,
@@ -393694,7 +395958,7 @@
 "prec": null,
 "ref": "Dwervelwind",
 "source": "nlwiki",
-"value": 3120
+"value": 112
 },
 {
 "coaster_id": 1423,
@@ -394450,6 +396714,14 @@
 },
 {
 "coaster_id": 1497,
+"field": "dur",
+"prec": null,
+"ref": "Ultimate (achtbaan)",
+"source": "nlwiki",
+"value": 454
+},
+{
+"coaster_id": 1497,
 "field": "h",
 "prec": null,
 "ref": "Ultimate (achtbaan)",
@@ -394618,6 +396890,14 @@
 },
 {
 "coaster_id": 1597,
+"field": "dur",
+"prec": null,
+"ref": "Shockwave (Drayton Manor)",
+"source": "nlwiki",
+"value": 120
+},
+{
+"coaster_id": 1597,
 "field": "h",
 "prec": null,
 "ref": "Shockwave (Drayton Manor)",
@@ -394782,7 +397062,7 @@
 "prec": null,
 "ref": "Wild Mouse (Pleasure Beach Blackpool)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 1601,
@@ -394870,7 +397150,7 @@
 "prec": null,
 "ref": "Star Trek: Operation Enterprise",
 "source": "nlwiki",
-"value": 1440
+"value": 144
 },
 {
 "coaster_id": 1632,
@@ -394934,7 +397214,7 @@
 "prec": null,
 "ref": "Van Helsing's Factory",
 "source": "nlwiki",
-"value": 3000
+"value": 110
 },
 {
 "coaster_id": 1633,
@@ -394998,7 +397278,7 @@
 "prec": null,
 "ref": "Ghost Chasers",
 "source": "nlwiki",
-"value": 3000
+"value": 110
 },
 {
 "coaster_id": 1635,
@@ -395326,7 +397606,7 @@
 "prec": null,
 "ref": "Mine Train (Slagharen)",
 "source": "nlwiki",
-"value": 120
+"value": 62
 },
 {
 "coaster_id": 1641,
@@ -395430,7 +397710,7 @@
 "prec": null,
 "ref": "Twistrix",
 "source": "nlwiki",
-"value": 900
+"value": 75
 },
 {
 "coaster_id": 1643,
@@ -395462,7 +397742,7 @@
 "prec": null,
 "ref": "Kopermijn (achtbaan)",
 "source": "nlwiki",
-"value": 2100
+"value": 95
 },
 {
 "coaster_id": 1644,
@@ -395510,7 +397790,7 @@
 "prec": null,
 "ref": "Dynamite Express",
 "source": "nlwiki",
-"value": 3420
+"value": 57
 },
 {
 "coaster_id": 1645,
@@ -395630,7 +397910,7 @@
 "prec": null,
 "ref": "Kikkerachtbaan",
 "source": "nlwiki",
-"value": 600
+"value": 70
 },
 {
 "coaster_id": 1647,
@@ -395799,6 +398079,14 @@
 "ref": "Raptor Adventure",
 "source": "nlwiki",
 "value": "Steel"
+},
+{
+"coaster_id": 1651,
+"field": "dur",
+"prec": null,
+"ref": "Rodelbaan (De Waarbeek)",
+"source": "nlwiki",
+"value": 60
 },
 {
 "coaster_id": 1651,
@@ -395974,7 +398262,7 @@
 "prec": null,
 "ref": "Ednör – L'Attaque",
 "source": "nlwiki",
-"value": 2160
+"value": 96
 },
 {
 "coaster_id": 1748,
@@ -396310,7 +398598,7 @@
 "prec": null,
 "ref": "Excalibur (Frontier City)",
 "source": "nlwiki",
-"value": 3060
+"value": 171
 },
 {
 "coaster_id": 1835,
@@ -396622,7 +398910,7 @@
 "prec": null,
 "ref": "Speedy Bob",
 "source": "nlwiki",
-"value": 1500
+"value": 85
 },
 {
 "coaster_id": 1856,
@@ -397126,7 +399414,7 @@
 "prec": null,
 "ref": "Xtreme (achtbaan)",
 "source": "nlwiki",
-"value": 1560
+"value": 86
 },
 {
 "coaster_id": 2172,
@@ -397214,7 +399502,7 @@
 "prec": null,
 "ref": "Shock (Rainbow MagicLand)",
 "source": "nlwiki",
-"value": 1200
+"value": 80
 },
 {
 "coaster_id": 2241,
@@ -397462,7 +399750,7 @@
 "prec": null,
 "ref": "Ridderstrijd (Avonturenpark Hellendoorn)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 2346,
@@ -397518,7 +399806,7 @@
 "prec": null,
 "ref": "Rioolrat (achtbaan)",
 "source": "nlwiki",
-"value": 2280
+"value": 98
 },
 {
 "coaster_id": 2347,
@@ -398510,7 +400798,7 @@
 "prec": null,
 "ref": "Frozen (Attrapark)",
 "source": "nlwiki",
-"value": 1200
+"value": 80
 },
 {
 "coaster_id": 3501,
@@ -398678,7 +400966,7 @@
 "prec": null,
 "ref": "Ring°racer",
 "source": "nlwiki",
-"value": 1080
+"value": 138
 },
 {
 "coaster_id": 3740,
@@ -399022,7 +401310,7 @@
 "prec": null,
 "ref": "Stormchaser",
 "source": "nlwiki",
-"value": 2400
+"value": 100
 },
 {
 "coaster_id": 4141,
@@ -399190,7 +401478,7 @@
 "prec": null,
 "ref": "Balagos – Flying Flame",
 "source": "nlwiki",
-"value": 480
+"value": 68
 },
 {
 "coaster_id": 4162,
@@ -399326,7 +401614,7 @@
 "prec": null,
 "ref": "Thunderbolt Express",
 "source": "nlwiki",
-"value": 360
+"value": 66
 },
 {
 "coaster_id": 4198,
@@ -399374,7 +401662,7 @@
 "prec": null,
 "ref": "Pegasus (Efteling)",
 "source": "nlwiki",
-"value": 2580
+"value": 103
 },
 {
 "coaster_id": 4255,
@@ -399446,7 +401734,7 @@
 "prec": null,
 "ref": "Bob (Efteling)",
 "source": "nlwiki",
-"value": 600
+"value": 130
 },
 {
 "coaster_id": 4257,
@@ -399574,7 +401862,7 @@
 "prec": null,
 "ref": "Do-Dodonpa",
 "source": "nlwiki",
-"value": 3300
+"value": 55
 },
 {
 "coaster_id": 4289,
@@ -399630,7 +401918,7 @@
 "prec": null,
 "ref": "Moonsault Scramble",
 "source": "nlwiki",
-"value": 2400
+"value": 100
 },
 {
 "coaster_id": 4290,
@@ -399687,6 +401975,14 @@
 "ref": "King Cobra (achtbaan)",
 "source": "nlwiki",
 "value": "2001"
+},
+{
+"coaster_id": 4360,
+"field": "dur",
+"prec": null,
+"ref": "King Cobra (achtbaan)",
+"source": "nlwiki",
+"value": 120
 },
 {
 "coaster_id": 4360,
@@ -399750,7 +402046,7 @@
 "prec": null,
 "ref": "Bat (Kings Island)",
 "source": "nlwiki",
-"value": 1800
+"value": 150
 },
 {
 "coaster_id": 4361,
@@ -399799,6 +402095,14 @@
 "ref": "Bat (Kings Island)",
 "source": "nlwiki",
 "value": "Steel"
+},
+{
+"coaster_id": 4379,
+"field": "dur",
+"prec": null,
+"ref": "Leap-The-Dips",
+"source": "nlwiki",
+"value": 60
 },
 {
 "coaster_id": 4379,
@@ -399854,7 +402158,7 @@
 "prec": null,
 "ref": "Cop Car Chase",
 "source": "nlwiki",
-"value": 1200
+"value": 80
 },
 {
 "coaster_id": 4441,
@@ -399926,7 +402230,7 @@
 "prec": null,
 "ref": "White Cyclone",
 "source": "nlwiki",
-"value": 2280
+"value": 158
 },
 {
 "coaster_id": 4447,
@@ -400326,7 +402630,7 @@
 "prec": null,
 "ref": "Rolling Thunder (Six Flags Great Adventure)",
 "source": "nlwiki",
-"value": 600
+"value": 130
 },
 {
 "coaster_id": 4555,
@@ -400886,7 +403190,7 @@
 "prec": null,
 "ref": "Flashback (Six Flags Magic Mountain)",
 "source": "nlwiki",
-"value": 1800
+"value": 90
 },
 {
 "coaster_id": 4566,
@@ -401590,7 +403894,7 @@
 "prec": null,
 "ref": "Tweestryd",
 "source": "nlwiki",
-"value": 900
+"value": 75
 },
 {
 "coaster_id": 5136,
@@ -401766,7 +404070,7 @@
 "prec": null,
 "ref": "Greezed Lightnin' (Six Flags Astroworld)",
 "source": "nlwiki",
-"value": 1980
+"value": 33
 },
 {
 "coaster_id": 5425,
@@ -407526,6 +409830,894 @@
 "prec": null,
 "ref": "Do-Dodonpa",
 "source": "plwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 101,
+"field": "dur",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": 140
+},
+{
+"coaster_id": 101,
+"field": "h",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": 310.0
+},
+{
+"coaster_id": 101,
+"field": "inv",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 101,
+"field": "l",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": 6594.5
+},
+{
+"coaster_id": 101,
+"field": "manu",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 101,
+"field": "s",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": 93.2
+},
+{
+"coaster_id": 101,
+"field": "type",
+"prec": null,
+"ref": "Millennium Force",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 444,
+"field": "dur",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": 155
+},
+{
+"coaster_id": 444,
+"field": "h",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": 208.0
+},
+{
+"coaster_id": 444,
+"field": "inv",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 444,
+"field": "l",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": 5400.3
+},
+{
+"coaster_id": 444,
+"field": "manu",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 444,
+"field": "s",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": 77.1
+},
+{
+"coaster_id": 444,
+"field": "type",
+"prec": null,
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 634,
+"field": "h",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": 65.6
+},
+{
+"coaster_id": 634,
+"field": "inv",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 634,
+"field": "l",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": 5052.5
+},
+{
+"coaster_id": 634,
+"field": "manu",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 634,
+"field": "opened",
+"prec": "year",
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": "2019"
+},
+{
+"coaster_id": 634,
+"field": "s",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": 49.7
+},
+{
+"coaster_id": 634,
+"field": "type",
+"prec": null,
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 638,
+"field": "h",
+"prec": null,
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"value": 154.2
+},
+{
+"coaster_id": 638,
+"field": "inv",
+"prec": null,
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"value": 4
+},
+{
+"coaster_id": 638,
+"field": "l",
+"prec": null,
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"value": 4691.6
+},
+{
+"coaster_id": 638,
+"field": "manu",
+"prec": null,
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 638,
+"field": "s",
+"prec": null,
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"value": 69.6
+},
+{
+"coaster_id": 638,
+"field": "type",
+"prec": null,
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 655,
+"field": "dur",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": 156
+},
+{
+"coaster_id": 655,
+"field": "h",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": 141.1
+},
+{
+"coaster_id": 655,
+"field": "inv",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": 4
+},
+{
+"coaster_id": 655,
+"field": "l",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": 3359.6
+},
+{
+"coaster_id": 655,
+"field": "manu",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 655,
+"field": "opened",
+"prec": "year",
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": "2009"
+},
+{
+"coaster_id": 655,
+"field": "s",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": 55.9
+},
+{
+"coaster_id": 655,
+"field": "type",
+"prec": null,
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 674,
+"field": "dur",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": 210
+},
+{
+"coaster_id": 674,
+"field": "h",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": 200.1
+},
+{
+"coaster_id": 674,
+"field": "inv",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 674,
+"field": "l",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": 4480.0
+},
+{
+"coaster_id": 674,
+"field": "manu",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 674,
+"field": "opened",
+"prec": "day",
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": "2006-04-01"
+},
+{
+"coaster_id": 674,
+"field": "s",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": 70.2
+},
+{
+"coaster_id": 674,
+"field": "type",
+"prec": null,
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 681,
+"field": "dur",
+"prec": null,
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"value": 300
+},
+{
+"coaster_id": 681,
+"field": "inv",
+"prec": null,
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 681,
+"field": "l",
+"prec": null,
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"value": 1968.5
+},
+{
+"coaster_id": 681,
+"field": "manu",
+"prec": null,
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 681,
+"field": "opened",
+"prec": "year",
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"value": "2014"
+},
+{
+"coaster_id": 681,
+"field": "type",
+"prec": null,
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 684,
+"field": "dur",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": 44
+},
+{
+"coaster_id": 684,
+"field": "h",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": 27.9
+},
+{
+"coaster_id": 684,
+"field": "inv",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 684,
+"field": "l",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": 679.1
+},
+{
+"coaster_id": 684,
+"field": "manu",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 684,
+"field": "opened",
+"prec": "year",
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": "1999"
+},
+{
+"coaster_id": 684,
+"field": "s",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": 21.7
+},
+{
+"coaster_id": 684,
+"field": "type",
+"prec": null,
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 725,
+"field": "dur",
+"prec": null,
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"value": 170
+},
+{
+"coaster_id": 725,
+"field": "inv",
+"prec": null,
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 725,
+"field": "l",
+"prec": null,
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"value": 6561.7
+},
+{
+"coaster_id": 725,
+"field": "manu",
+"prec": null,
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 725,
+"field": "s",
+"prec": null,
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"value": 34.0
+},
+{
+"coaster_id": 725,
+"field": "type",
+"prec": null,
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 730,
+"field": "dur",
+"prec": null,
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": 145
+},
+{
+"coaster_id": 730,
+"field": "h",
+"prec": null,
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": 125.0
+},
+{
+"coaster_id": 730,
+"field": "inv",
+"prec": null,
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": 5
+},
+{
+"coaster_id": 730,
+"field": "l",
+"prec": null,
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": 3200.1
+},
+{
+"coaster_id": 730,
+"field": "manu",
+"prec": null,
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 730,
+"field": "opened",
+"prec": "year",
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": "1999"
+},
+{
+"coaster_id": 730,
+"field": "type",
+"prec": null,
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 837,
+"field": "dur",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": 60
+},
+{
+"coaster_id": 837,
+"field": "h",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": 78.1
+},
+{
+"coaster_id": 837,
+"field": "inv",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 837,
+"field": "l",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": 3169.3
+},
+{
+"coaster_id": 837,
+"field": "manu",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 837,
+"field": "s",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": 59.3
+},
+{
+"coaster_id": 837,
+"field": "type",
+"prec": null,
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1144,
+"field": "h",
+"prec": null,
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"value": 132.9
+},
+{
+"coaster_id": 1144,
+"field": "inv",
+"prec": null,
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"value": 1
+},
+{
+"coaster_id": 1144,
+"field": "l",
+"prec": null,
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"value": 5000.0
+},
+{
+"coaster_id": 1144,
+"field": "manu",
+"prec": null,
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"value": "MACK Rides"
+},
+{
+"coaster_id": 1144,
+"field": "s",
+"prec": null,
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"value": 62.1
+},
+{
+"coaster_id": 1144,
+"field": "type",
+"prec": null,
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1178,
+"field": "dur",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": 135
+},
+{
+"coaster_id": 1178,
+"field": "h",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": 111.5
+},
+{
+"coaster_id": 1178,
+"field": "inv",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": 7
+},
+{
+"coaster_id": 1178,
+"field": "l",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": 3700.8
+},
+{
+"coaster_id": 1178,
+"field": "manu",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": "Bolliger & Mabillard"
+},
+{
+"coaster_id": 1178,
+"field": "opened",
+"prec": "year",
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": "1999"
+},
+{
+"coaster_id": 1178,
+"field": "s",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": 67.1
+},
+{
+"coaster_id": 1178,
+"field": "type",
+"prec": null,
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 2396,
+"field": "dur",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": 38
+},
+{
+"coaster_id": 2396,
+"field": "h",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": 137.8
+},
+{
+"coaster_id": 2396,
+"field": "inv",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": 1
+},
+{
+"coaster_id": 2396,
+"field": "l",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": 722.1
+},
+{
+"coaster_id": 2396,
+"field": "manu",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": "Schwarzkopf"
+},
+{
+"coaster_id": 2396,
+"field": "opened",
+"prec": "year",
+"ref": "Katapul",
+"source": "ptwiki",
+"value": "1999"
+},
+{
+"coaster_id": 2396,
+"field": "s",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": 53.0
+},
+{
+"coaster_id": 2396,
+"field": "type",
+"prec": null,
+"ref": "Katapul",
+"source": "ptwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 2397,
+"field": "dur",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": 58
+},
+{
+"coaster_id": 2397,
+"field": "h",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": 139.1
+},
+{
+"coaster_id": 2397,
+"field": "inv",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": 0
+},
+{
+"coaster_id": 2397,
+"field": "l",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": 3379.9
+},
+{
+"coaster_id": 2397,
+"field": "manu",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": "Roller Coaster Corporation of America"
+},
+{
+"coaster_id": 2397,
+"field": "opened",
+"prec": "year",
+"ref": "Montezum",
+"source": "ptwiki",
+"value": "1999"
+},
+{
+"coaster_id": 2397,
+"field": "s",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": 64.0
+},
+{
+"coaster_id": 2397,
+"field": "type",
+"prec": null,
+"ref": "Montezum",
+"source": "ptwiki",
+"value": "Wood"
+},
+{
+"coaster_id": 2399,
+"field": "manu",
+"prec": null,
+"ref": "Vurang",
+"source": "ptwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 2399,
+"field": "opened",
+"prec": "year",
+"ref": "Vurang",
+"source": "ptwiki",
+"value": "1999"
+},
+{
+"coaster_id": 2399,
+"field": "s",
+"prec": null,
+"ref": "Vurang",
+"source": "ptwiki",
+"value": 28.0
+},
+{
+"coaster_id": 2399,
+"field": "type",
+"prec": null,
+"ref": "Vurang",
+"source": "ptwiki",
 "value": "Steel"
 }
 ],
@@ -639328,6 +642520,485 @@
 {
 "lat": null,
 "lon": null,
+"name": "Cobra",
+"park": "PowerPark, Alahärmä, Kauhava",
+"raw": {
+"junat": "1 kpl, jossa on 28 paikkaa",
+"kesto": "110",
+"korkeus": "35,5",
+"kuva": "Cobra Powerpark.JPG",
+"kuvateksti": "Cobra vuonna 2006.",
+"käytössä": "2005–",
+"nimi": "Cobra",
+"nopeus": "76",
+"pituus": "285",
+"pituusrajoitus": "130 cm",
+"rakenne": "teräs",
+"sijainti": "PowerPark, Alahärmä, Kauhava",
+"valmistaja": "Vekoma"
+},
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Euthanasia Coaster",
+"park": "hypoteettinen",
+"raw": {
+"kesto": "3 min 20",
+"korkeus": "510",
+"kuva": "Euthanasia coaster profile.svg",
+"kuvateksti": "Euthanasia Coaster -vuoristoradan rataprofiili",
+"nimi": "Euthanasia Coaster",
+"nopeus": "360",
+"pituus": "7 500",
+"rakenne": "teräs",
+"sijainti": "hypoteettinen"
+},
+"ref": "Euthanasia Coaster",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Half Pipe",
+"park": null,
+"raw": {
+"kapasiteetti": "500 matkustajaa / h",
+"kesto": "120",
+"korkeus": "30",
+"kuva": "Särkänniemi - Half Pipe2.jpg",
+"käytössä": "2003–2019",
+"nimi": "Half Pipe",
+"nopeus": "70",
+"pituus": "70",
+"pituusrajoitus": "140 cm",
+"valmistaja": "Intamin"
+},
+"ref": "Half Pipe",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "High Voltage",
+"park": "Särkänniemi, Tampere",
+"raw": {
+"käytössä": "2014 –",
+"nimi": "High Voltage",
+"pituusrajoitus": "130 cm",
+"sijainti": "Särkänniemi, Tampere",
+"valmistaja": "Zamperla"
+},
+"ref": "High Voltage (Särkänniemi)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Hype",
+"park": "Särkänniemi, Tampere;",
+"raw": {
+"kesto": "∼55",
+"korkeus": "46",
+"käytössä": "2017–",
+"nimi": "Hype",
+"nopeus": "100",
+"pituus": "260",
+"pituusrajoitus": "140 cm",
+"rakenne": "teräs",
+"sijainti": "Särkänniemi, Tampere;",
+"valmistaja": "Premier Rides"
+},
+"ref": "Hype",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jurassic Park Rapids Adventure",
+"park": "Universal Studios Singapore",
+"raw": {
+"kuva": "Jurassic Park Rapids Adventure ending - Universal Studios Singapore.jpg",
+"kuvateksti": "Viimeiden pudotus sijaitsee rakennuksen sisällä ja loppusyöksy veteen sen ulkopuolella.",
+"käytössä": "18. maaliskuuta 2010 –",
+"logo": "USS Jurassic Park.jpg",
+"nimi": "Jurassic Park Rapids Adventure",
+"pituusrajoitus": "107",
+"sijainti": "Universal Studios Singapore",
+"valmistaja": "Hafema"
+},
+"ref": "Jurassic Park Rapids Adventure",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jurassic Park: The Ride",
+"park": "Universal Studios Hollywood",
+"raw": {
+"kapasiteetti": "3000",
+"kesto": "5:30",
+"korkeus": "26",
+"kuva": "Jurassic Park Ride.jpg",
+"kuvateksti": "Radan loppusyöksy.",
+"käytössä": "21. kesäkuuta 1996 – 3. syyskuuta 2018",
+"logo": "Jurassic Park The Ride logo.svg.png",
+"nimi": "Jurassic Park: The Ride",
+"pituus": "580",
+"pituusrajoitus": "117",
+"rakenne": "Vesivuoristorata",
+"sijainti": "Universal Studios Hollywood",
+"valmistaja": "Vekoma"
+},
+"ref": "Jurassic Park: The Ride",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jurassic World: The Ride",
+"park": "Universal Studios Hollywood",
+"raw": {
+"edeltäjä": "Jurassic Park: The Ride",
+"kapsiteetti": "3000",
+"kesto": "7:19",
+"korkeus": "26",
+"kuva": "Jurassic World entrance (cropped).jpg",
+"kuvateksti": "Jurassic World -ajelun sisäänkäynti Universal Studios Hollywoodissa.",
+"käytössä": "12. heinäkuuta 2019–",
+"nopeus": "80",
+"pituusrajoitus": "107 cm",
+"sijainti": "Universal Studios Hollywood"
+},
+"ref": "Jurassic World: The Ride",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Kingi",
+"park": "Linnanmäki, Helsinki",
+"raw": {
+"korkeus": "75",
+"kuva": "Kingi in Linnanmäki.JPG",
+"nimi": "Kingi",
+"pituusrajoitus": "130 cm",
+"sijainti": "Linnanmäki, Helsinki",
+"valmistaja": "Moser's Rides"
+},
+"ref": "Kingi (huvipuistolaite)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Kirnu",
+"park": "Linnanmäki",
+"raw": {
+"hinta": "n. 3 milj. €",
+"junat": "3",
+"kapasiteetti": "640",
+"kesto": "60",
+"korkeus": "25",
+"kuva": "KirnuAtLinnanmäkiAmusementPark.JPG",
+"kuvateksti": "Kirnu Linnanmäellä vuonna 2007.",
+"käytössä": "2007 -",
+"nimi": "Kirnu",
+"nopeus": "60",
+"pituus": "142",
+"pituusrajoitus": "140 cm - 195 cm",
+"sijainti": "Linnanmäki",
+"valmistaja": "Intamin"
+},
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Konect",
+"park": "Särkänniemi, Tampere",
+"raw": {
+"junat": "1 juna, 20 paikkaa/juna",
+"korkeus": "27",
+"kuva": "Konect Särkänniemi.jpg",
+"kuvateksti": "Konect kuvattuna kesäkuussa 2026.",
+"käytössä": "2026 -",
+"nimi": "Konect",
+"nopeus": "68",
+"pituus": "525",
+"pituusrajoitus": "120 cm (100cm aikuisen kanssa)",
+"sijainti": "Särkänniemi, Tampere",
+"valmistaja": "Vekoma"
+},
+"ref": "Konect",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Mindbender",
+"park": "Galaxyland",
+"raw": {
+"junat": "4 junaa, joissa ennen onnettomuutta 4 vaunua. Onnettomuuden jälkeen junat lyhennettiin 3 vaunuun.",
+"kapasiteetti": "430 ihmistä / h",
+"kesto": "1 min 13 s (alkaen nostomäen jälkeen)",
+"korkeus": "44,2",
+"kuva": "WEM Galaxyland MindBender Galaxy Orbitter.JPG",
+"käytössä": "20. joulukuu 1985 – heinäkuu 2021 (suljettiin lopullisesti ja purettiin vuonna 2023)",
+"nimi": "Mindbender",
+"nopeus": "96,6",
+"pituus": "1279,6",
+"pituusrajoitus": "150–196 cm",
+"sijainti": "Galaxyland",
+"valmistaja": "Anton Schwarzkopf"
+},
+"ref": "Mindbender",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "MotoGee",
+"park": null,
+"raw": {
+"junat": "2, joissa molemmissa tilaa 12 henkilölle",
+"kapasiteetti": "800 henkilöä tunnissa",
+"korkeus": "13",
+"kuva": "Särkänniemi - MotoGee.jpg",
+"nimi": "MotoGee",
+"nopeus": "60",
+"pituus": "364",
+"pituusrajoitus": "120 cm",
+"valmistaja": "Zamperla (Italia)"
+},
+"ref": "MotoGee",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Pitts Special",
+"park": "PowerPark",
+"raw": {
+"korkeus": "43,5",
+"kuva": "Pitts Special PowerPark.jpg",
+"kuvateksti": "Pitts Specialin nostomäki heinäkuussa 2020.",
+"käytössä": "2020–",
+"nimi": "Pitts Special",
+"nopeus": "100",
+"pituus": "693",
+"pituusrajoitus": "130 cm",
+"sijainti": "PowerPark",
+"valmistaja": "Gerstlauer"
+},
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Salama",
+"park": "Linnanmäki",
+"raw": {
+"hinta": "n. 4,7 milj. €",
+"junat": "6",
+"kapasiteetti": "800",
+"kesto": "90",
+"korkeus": "17",
+"kuva": "Helsinki, Finland - panoramio (95).jpg",
+"kuvateksti": "Salama Linnanmäellä vuonna 2016.",
+"käytössä": "2008-",
+"nimi": "Salama",
+"nopeus": "60",
+"pituus": "420",
+"pituusrajoitus": "140 cm (120 cm aikuisen kanssa)",
+"sijainti": "Linnanmäki",
+"valmistaja": "Maurer AG"
+},
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Tornado",
+"park": "Särkänniemi, Tampere",
+"raw": {
+"junat": "2 junaa, 24 paikkaa/juna",
+"kapasiteetti": "1000 (/h)",
+"kesto": "∼140",
+"korkeus": "25",
+"kuva": "Särkänniemen_Tornado.jpg",
+"kuvateksti": "Tornadon vaunut radan viimeisessä mutkassa",
+"käytössä": "2001–",
+"nimi": "Tornado",
+"nopeus": "75",
+"pituus": "700",
+"pituusrajoitus": "140 cm",
+"rakenne": "riippurakenteinen, teräs",
+"sijainti": "Särkänniemi, Tampere",
+"valmistaja": "Intamin"
+},
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "X",
+"park": null,
+"raw": {
+"korkeus": "30",
+"kuva": "X Särkänniemi.jpg",
+"kuvateksti": "X kierroksella",
+"käytössä": "2016–",
+"nimi": "X",
+"nopeus": "80",
+"pituusrajoitus": "140 cm",
+"valmistaja": "Zamperla"
+},
+"ref": "Särkänniemen X",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Taiga",
+"park": "Linnanmäki",
+"raw": {
+"hinta": "Noin. 10 milj. €",
+"junat": "2",
+"kapasiteetti": "800",
+"kesto": "90",
+"korkeus": "52",
+"kuva": "Taiga Linnanmäki (20190629) 1.jpg",
+"kuvateksti": "Taiga kesäkuussa 2019.",
+"käytössä": "2019–",
+"nimi": "Taiga",
+"nopeus": "106",
+"pituus": "1 104",
+"pituusrajoitus": "140 cm",
+"sijainti": "Linnanmäki",
+"valmistaja": "Intamin"
+},
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Top Thrill 2; Top Thrill Dragster",
+"park": "Cedar Point, Sandusky, Yhdysvallat",
+"raw": {
+"junat": "2",
+"kapasiteetti": "1 000",
+"kesto": "~30",
+"korkeus": "128",
+"kuva": "Top Thrill Dragster at Cedar Point.jpg",
+"kuvateksti": "Top Thrill Dragster vuonna 2009.",
+"käytössä": "4. toukokuuta 2003 – elokuu 2021",
+"nimi": "Top Thrill 2; Top Thrill Dragster",
+"nopeus": "193",
+"pituus": "850",
+"rakenne": "teräs",
+"sijainti": "Cedar Point, Sandusky, Yhdysvallat",
+"valmistaja": "Intamin, Zamperla"
+},
+"ref": "Top Thrill 2",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Tukkijoki",
+"park": "Särkänniemi; 24px|Flag of Finland Suomi",
+"raw": {
+"junat": "8, valmistaja Reverchon",
+"kesto": "~300",
+"kuva": "Särkänniemi - Tukkijoki.jpg",
+"käytössä": "1982 –",
+"nimi": "Tukkijoki",
+"rakenne": "Vesivuoristorata",
+"sijainti": "Särkänniemi; 24px|Flag of Finland Suomi",
+"valmistaja": "Tampereen kaupungin korjaustoimisto"
+},
+"ref": "Tukkijoki (Särkänniemi)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Tulireki",
+"park": "Linnanmäki",
+"raw": {
+"junat": "4",
+"kapasiteetti": "770",
+"kesto": "120",
+"korkeus": "16,5",
+"kuva": "Tulireki.JPG",
+"kuvateksti": "Tulireki vuonna 2009.",
+"käytössä": "2004–",
+"nimi": "Tulireki",
+"nopeus": "noin 58",
+"pituus": "336",
+"pituusrajoitus": "140 cm (120 cm aikuisen kanssa)",
+"sijainti": "Linnanmäki",
+"valmistaja": "Mack Rides"
+},
+"ref": "Tulireki",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Ukko",
+"park": "Linnanmäki, Helsinki",
+"raw": {
+"hinta": "n. 4 milj. €",
+"junat": "1",
+"kapasiteetti": "550",
+"kesto": "n. 60",
+"korkeus": "50",
+"kuvateksti": "Ukko vauhdissa",
+"käytössä": "2011-",
+"logo": "Ukko at Linnanmäki.JPG",
+"nimi": "Ukko",
+"nopeus": "huippunopeus 105",
+"pituus": "150",
+"pituusrajoitus": "140–200 cm",
+"sijainti": "Linnanmäki, Helsinki",
+"valmistaja": "Maurer Söhne"
+},
+"ref": "Ukko (vuoristorata)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Vuoristorata",
+"park": "Linnanmäki, Helsinki",
+"raw": {
+"junat": "4 kpl, 22 matkustajaa/juna (junia käytetään asiakasmäärien mukaan, yleensä käytössä on kolme junaa)",
+"kapasiteetti": "1 500",
+"kesto": "135",
+"korkeus": "24",
+"kuva": "Linnanmäki roller coaster.jpg",
+"käytössä": "1951–",
+"nimi": "Vuoristorata",
+"nopeus": "~60",
+"pituus": "960",
+"rakenne": "puu",
+"sijainti": "Linnanmäki, Helsinki"
+},
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki"
+},
+{
+"lat": null,
+"lon": null,
 "name": "10 Inversion Roller Coaster",
 "park": "Chimelong Paradise",
 "raw": {
@@ -655437,6 +659108,376 @@
 },
 "ref": "高飛車 (コースター)",
 "source": "jawiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "MonimoRUSH",
+"park": "경기도 용인시 처인구 포곡읍 에버랜드",
+"raw": {
+"개업일": "2008년 3월 14일",
+"건설사": "인타민",
+"건축가": "베르넬 슈겔렝",
+"건축비용": "￦36,000,000,000",
+"그림": "T Express downhill.jpg",
+"낙하각도": "77°",
+"리프트": "케이블 리프트 힐",
+"명칭": "모니모RUSH",
+"상태": "운영중",
+"스폰서": "모니모(삼성금융네트웍스)",
+"신장제한": "130~195 cm (51~76 in)",
+"열차": "2편성 (녹색, 갈색)",
+"원어명칭": "MonimoRUSH",
+"위치": "경기도 용인시 처인구 포곡읍 에버랜드",
+"재질": "목재",
+"좌표": "37.2899° N, 127.2031° E",
+"주의": "임산부,심장질환자,고소공포증 탑승금지",
+"최고 낙차": "45.99 m (150.8 ft)",
+"최고높이": "56.02 m (183.8 ft)",
+"최고속력": "104 km/h (64.6 mile/h)",
+"최대 중력 가속도": "4.6G",
+"탑승시간": "3′ 10″",
+"탑승인원": "편성당 36명",
+"트랙길이": "1,641 m(5,470 ft)",
+"회전구간": "없음"
+},
+"ref": "T 익스프레스",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "다카비샤",
+"park": "일본 야마나시현 후지요시다시 후지큐 하이랜드",
+"raw": {
+"개업": "2011년 7월 16일",
+"그림": "Takabisha under construction 3.jpg",
+"낙하각도": "121°",
+"낙하높이": "42 m (138 ft)",
+"높이": "43 m (141 ft)",
+"리프트": "급발진 모터, 체인 리프트힐",
+"명칭": "다카비샤",
+"상태": "운영중",
+"신장제한": "125 cm (49 in) 이상",
+"위치": "일본 야마나시현 후지요시다시 후지큐 하이랜드",
+"재질": "철제",
+"최고속력": "100 km/h (62 mi/h)",
+"탑승시간": "2′ 40″",
+"트랙길이": "1,004 m (3,294 ft)",
+"회전구간": "7회"
+},
+"ref": "다카비샤",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "The Beast",
+"park": "미국 오하이오주 메이슨; 킹스 아일랜드",
+"raw": {
+"개업": "1979년 4월 14일",
+"그림": "KI-Beast.jpg",
+"낙하각도": "45°",
+"높이": "34 m (110 ft)",
+"리프트": "체인 리프트 2개",
+"명칭": "더 비스트",
+"상태": "운영중",
+"신장제한": "122 cm (48 in) 이상",
+"원어명칭": "The Beast",
+"위치": "미국 오하이오주 메이슨; 킹스 아일랜드",
+"재질": "목제",
+"최고속력": "104.25 km/h (64.78 mi/h)",
+"탑승시간": "4′ 10″",
+"탑승인원": "시간당 1,200명",
+"트랙길이": "2,243 m (7,359 ft)",
+"회전구간": "없음"
+},
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Eagle's Fortress",
+"park": "대한민국 경기도 용인시 처인구 포곡읍 전대리 에버랜드",
+"raw": {
+"개장": "1992년 9월 8일",
+"건설사": "Arrow Dynamics",
+"건축비용": "\\6,100,000,000 (61억원)",
+"구역": "아메리칸 어드벤쳐",
+"그림": "Eagle Fortress 1.jpg",
+"리프트": "체인 리프트",
+"상태": "철거됨",
+"열차수": "2대",
+"원어명칭": "Eagle's Fortress",
+"위치": "대한민국 경기도 용인시 처인구 포곡읍 전대리 에버랜드",
+"이름": "독수리 요새",
+"재질": "철재",
+"차량수": "7량",
+"철거": "2014년 9월",
+"최고 속력": "85km/h",
+"최대 중력 가속도": "2.5G",
+"탑승 인원": "편성당 28명",
+"트랙 길이": "1,013m"
+},
+"ref": "독수리 요새 (롤러코스터)",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Draken",
+"park": "대한민국 경상도 경주시 경주월드",
+"raw": {
+"개장일": "2018년 5월 1일",
+"건설사": "Bolliger & Mabillard",
+"건축비용": "₩18,000,000,000 (180억원)",
+"그림": "Draken_(Gyeongju_World).jpg",
+"리프트": "체인 리프트",
+"상태": "운영중",
+"원어명칭": "Draken",
+"위치": "대한민국 경상도 경주시 경주월드",
+"이름": "드라켄",
+"재질": "철재",
+"최고 낙차": "약 65 m",
+"최고 높이": "63 m",
+"최고 속력": "117 km/h",
+"최대 낙하 각도": "90°",
+"탑승 인원": "편성당 24명",
+"트랙 길이": "947 m",
+"회전 구간": "2회"
+},
+"ref": "드라켄 (롤러코스터)",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Herky & Timmy's Racing Coaster",
+"park": "경기도 용인시 처인구 에버랜드",
+"raw": {
+"개업": "2005년 10월 1일",
+"명칭": "레이싱 코스터 (現. 터스코 싱이레)",
+"상태": "운영중",
+"신장제한": "100cm 이상",
+"원어명칭": "Herky & Timmy's Racing Coaster",
+"위치": "경기도 용인시 처인구 에버랜드",
+"탑승시간": "1'",
+"탑승인원": "편성당 20명",
+"트랙 길이": "314m",
+"회전구간": "없음"
+},
+"ref": "레이싱 코스터",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Rolling X Train",
+"park": "대한민국 경기도 용인시 처인구 포곡읍 에버랜드",
+"raw": {
+"그림": "롤링엑스 트레인.jpg",
+"높이": "30m",
+"리프트": "체인 리프트",
+"명칭": "롤링 엑스 트레인",
+"상태": "운영중",
+"설명문": "첫 번째 루프를 지나는 롤링 엑스 트레인의 모습",
+"신장제한": "120cm 이상",
+"열차": "2편성 (빨강, 파랑)",
+"원어명칭": "Rolling X Train",
+"위치": "대한민국 경기도 용인시 처인구 포곡읍 에버랜드",
+"재질": "철제",
+"최고속력": "65km/h",
+"최대낙하각도": "45도",
+"탑승시간": "약 2분",
+"탑승인원": "편성당 28명",
+"트랙길이": "약 700m",
+"회전구간": "4회"
+},
+"ref": "롤링 엑스 트레인",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Banshee",
+"park": "미국 오하이오주 메이슨; 킹스 아일랜드",
+"raw": {
+"개업": "2014년 4월 18일",
+"건축비용": "USD 24,000,000",
+"그림": "Banshee 07.jpg",
+"낙하높이": "46 m (150 ft)",
+"높이": "51 m (167 ft)",
+"리프트": "체인 리프트",
+"명칭": "밴시",
+"상태": "운영중",
+"신장제한": "132 ~ 198 cm (52 ~ 78 in)",
+"열차": "편성당 8량 (정원 32명); 총 3편성",
+"원어명칭": "Banshee",
+"위치": "미국 오하이오주 메이슨; 킹스 아일랜드",
+"재질": "철제",
+"최고속력": "109 km/h (68 mi/h)",
+"탑승시간": "2′ 40″",
+"탑승인원": "시간당 1,650명",
+"트랙길이": "1,257 m (4,124 ft)",
+"회전구간": "7회"
+},
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Son of Beast",
+"park": "미국 오하이오주 메이슨; 킹스 아일랜드",
+"raw": {
+"개장": "2000년 5월 26일",
+"건설사": "미국 롤러코스터 주식회사",
+"건축가": "베르너 슈텡겔",
+"건축비용": "USD 약 $20,500,000",
+"그림": "PKI-Son of Beast.jpg",
+"높이": "66 m (218 ft)",
+"리프트": "체인 리프트",
+"명칭": "선 오브 비스트",
+"상태": "철거됨",
+"신장제한": "122 cm (48 in) 이상",
+"원어명칭": "Son of Beast",
+"위치": "미국 오하이오주 메이슨; 킹스 아일랜드",
+"재질": "목제",
+"철거": "2012년 7월 27일",
+"최고속력": "126.2 km/h (78.4 mi/h)",
+"최대낙하각도": "55.7°",
+"탑승시간": "2′ 20″",
+"탑승인원": "시간당 1,600명",
+"트랙길이": "2,143 m (7,032 ft)",
+"폐장": "2009년 6월 16일",
+"회전구간": "1회 (2000~2006); 없음 (2007~2009)"
+},
+"ref": "선 오브 비스트",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "스플릿-렉스 코스터",
+"park": "대한민국 경기도 용인시 처인구 포곡읍 전대리 에버랜드의 아메리칸 어드벤처",
+"raw": {
+"개업": "불명",
+"건설사": "Rocky Mountain Construction",
+"상태": "취소됨 (추정)",
+"위치": "대한민국 경기도 용인시 처인구 포곡읍 전대리 에버랜드의 아메리칸 어드벤처"
+},
+"ref": "스플릿-렉스 코스터",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Orion",
+"park": "킹스 아일랜드",
+"raw": {
+"개업": "2020년 7월 2일",
+"건축비용": "USD 30,000,000",
+"그림": "Orion (Kings Island) 1.jpg",
+"낙하각도": "85°",
+"낙하높이": "91 m (300 ft)",
+"높이": "87 m (287 ft)",
+"리프트": "체인 리프트",
+"명칭": "오리온",
+"상태": "운영중",
+"신장제한": "137 cm (54 in) 이상",
+"원어명칭": "Orion",
+"위치": "킹스 아일랜드",
+"재질": "철제",
+"최고속력": "146 km/h (91 mi/h)",
+"탑승시간": "3′ 00″",
+"트랙길이": "1,622 m (5,321 ft)",
+"회전구간": "없음"
+},
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Giant Digger",
+"park": "대한민국 부산광역시 기장군 기장읍 시랑리 348-67 롯데월드 어드벤처 부산",
+"raw": {
+"개업": "2022년 3월 31일",
+"건설사": "Mack Rides",
+"그림": "Giant Digger, Lotte World Adventure Busan, c. June 2022,.jpg",
+"높이": "124.7 ft",
+"리프트": "LSM 런치",
+"명칭": "자이언트 디거",
+"상태": "운영중",
+"열차": "2대 (1대당 5량, 1량당 2열 × 2인)",
+"원어명칭": "Giant Digger",
+"위치": "대한민국 부산광역시 기장군 기장읍 시랑리 348-67 롯데월드 어드벤처 부산",
+"재질": "강철",
+"최고속력": "62.1 mph",
+"최대 중력가속도": "3.8",
+"탑승시간": "2분 30초",
+"탑승인원": "830",
+"트랙길이": "3464.6 ft",
+"회전구간": "4"
+},
+"ref": "자이언트 디거",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Phaethon",
+"park": "경상북도 경주시 천군동; 경주월드",
+"raw": {
+"개업": "2007년 5월 5일",
+"그림": "Phaethon (Gyeongju World).jpg",
+"낙하각도": "60°",
+"높이": "45.11 m (148 ft)",
+"리프트": "체인 리프트",
+"명칭": "파에톤",
+"상태": "운영중",
+"신장제한": "145 cm (57 in) 이상",
+"열차": "편성당 8량 (정원 32명)",
+"원어명칭": "Phaethon",
+"위치": "경상북도 경주시 천군동; 경주월드",
+"재질": "철제",
+"최고속력": "90 km/h (56 mi/h)",
+"탑승시간": "2′ 20″",
+"트랙길이": "1,000 m (3,281 ft)",
+"회전구간": "6회"
+},
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "French Revolution",
+"park": "서울특별시 송파구 석촌호수로",
+"raw": {
+"개업": "1989년 7월 12일",
+"건설사": "베코마 (Vekoma)",
+"낙하각도": "60°",
+"리프트": "체인 리프트 힐",
+"명칭": "후렌치 레볼루션 {FRENCH REVOLUTION}",
+"상태": "운영중",
+"설명문": "후렌치 레볼루션은 360도회전과 540도 수평회전을 하며 궤도위를 초속17M로 달리는 롤러코스터 입니다",
+"신장 제한": "120cm 이상",
+"원어명칭": "French Revolution",
+"위치": "서울특별시 송파구 석촌호수로",
+"인버전": "1회",
+"재질": "스틸",
+"주의": "임산부,심장질환자,음주자,65세 이상,고,저혈합,디스크 환자",
+"최고 높이": "28 m",
+"최고속력": "70 km/h",
+"최대 중력 가속도": "3.2G",
+"탑승시간": "약 2분",
+"탑승인원": "편성당 28명",
+"트랙길이": "630 m"
+},
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki"
 },
 {
 "lat": null,
@@ -699367,6 +703408,602 @@
 },
 "ref": "Zadra (kolejka górska)",
 "source": "plwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Dragon Challenge",
+"park": "Universal Islands of Adventure",
+"raw": {
+"altura": "38,1 m (ambos os lados)",
+"comprimento": "975,4 m (ambos os lados)",
+"duração": "2:25 (ambos os lados)",
+"elevador": "Ascensão por corrente",
+"encerramento": "4 de setembro de 2017",
+"estado": "Removida",
+"fabricante": "Bolliger & Mabillard",
+"imagem": "DragonChallengeEntrance.JPG",
+"inauguração": "28 de maio de 1999",
+"inversões": "5 (ambos os lados)",
+"legenda": "Entrada da atração Dragon Challenge.",
+"local": "Universal Islands of Adventure",
+"modelo": "Inverted Coaster",
+"nome": "Dragon Challenge",
+"nomes_anteriores": "Dueling Dragons (1999–2010)",
+"projetista": "Werner Stengel",
+"queda": "Chinese Fireball: 35 m; Hungarian Horntail 29 m",
+"restrição": "137 cm",
+"seção": "The Wizarding World of Harry Potter - Hogsmeade",
+"substituida_por": "Hagrid's Magical Creatures Motorbike Adventure",
+"tamanho_imagem": "250px",
+"tema": "Torneio Tribruxo (Harry Potter)",
+"tipo": "Aço / Invertida / Duelo",
+"trens": "Trens com 8 vagões (4 passageiros por fileira, total de 32)",
+"velocidade": "Chinese Fireball: 96,6 km/h; Hungarian Horntail 88,5 km/h"
+},
+"ref": "Dragon Challenge",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "FireWhip",
+"park": null,
+"raw": {
+"altura": "33,3 metros",
+"duração": "1:36",
+"elevação": "Colina de elevação por corrente (lift hill)",
+"extensão": "689 metros",
+"fabricante": "Vekoma",
+"imagem": "FireWhip (8).JPG",
+"inauguração": "2008 (no Beto Carrero)",
+"inversões": "5",
+"legenda": "A montanha-russa FireWhip em operação.",
+"localização": "Beto Carrero World",
+"modelo": "Suspended Looping Coaster (SLC Standard)",
+"nome": "FireWhip",
+"restrição_altura": "130 cm",
+"seção": "Aventura Radical",
+"status": "Em operação",
+"tipo": "Aço / Invertida",
+"trens": "2 trens com 10 vagões. 1 fileira por vagão, 2 assentos por fileira.",
+"velocidade": "80 km/h"
+},
+"ref": "Firewhip",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Goliath",
+"park": "Six Flags Over Georgia",
+"raw": {
+"altura": "61 m",
+"capacidade": "1220",
+"comprimento": "1365,5 m",
+"custo": "US$ 20.000.000",
+"duração": "3:30",
+"elevador": "Ascensão por corrente",
+"estado": "Fechada",
+"fabricante": "Bolliger & Mabillard",
+"imagem": "Goliath3.jpg",
+"inauguração": "1 de abril de 2006",
+"inversões": "0",
+"legenda": "A primeira queda de 51,8 metros da Goliath",
+"local": "Six Flags Over Georgia",
+"modelo": "Hyper Coaster",
+"nome": "Goliath",
+"percurso": "Ida e volta",
+"queda": "53,3 m",
+"restrição": "137 cm",
+"seção": "USA Section",
+"tipo": "Aço",
+"trava": "Trava de colo",
+"trens": "2 trens com 9 vagões (36 passageiros por trem)",
+"velocidade": "113 km/h",
+"ângulo": "59"
+},
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Hagrid's Magical Creatures Motorbike Adventure",
+"park": "Universal Islands of Adventure",
+"raw": {
+"altura": "20 m",
+"capacidade": "1.700",
+"comprimento": "1540 m",
+"custo": "US$ 300 milhões",
+"elevador": "Lançamento por motor síncrono linear (LSM)",
+"estado": "Em operação",
+"fabricante": "Intamin",
+"imagem": "HagridsMagicalCreaturesMotorbikeAdventureEntrance.jpg",
+"inauguração": "13 de junho de 2019",
+"inversões": "0",
+"legenda": "Entrada da atração Hagrid's Magical Creatures Motorbike Adventure",
+"local": "Universal Islands of Adventure",
+"nome": "Hagrid's Magical Creatures Motorbike Adventure",
+"pre_estreia": "11 de junho de 2019",
+"projetista": "Universal Creative",
+"queda": "5 m (queda vertical dos trilhos)",
+"restrição": "122 cm",
+"seção": "The Wizarding World of Harry Potter - Hogsmeade",
+"substituiu": "Dragon Challenge",
+"tema": "Floresta Proibida (Harry Potter)",
+"tipo": "Aço / Lançamento / Moto",
+"trens": "12 trens com 7 vagões (2 passageiros por fileira)",
+"velocidade": "80 km/h",
+"ângulo": "70"
+},
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Harry Potter and the Escape from Gringotts",
+"park": "Universal Studios Florida",
+"raw": {
+"comprimento": "600 m",
+"duração": "5:00",
+"elevador": "Lançamento por pneus de fricção (Drive tire)",
+"estado": "Em operação",
+"fabricante": "Intamin",
+"imagem": "Diagon Alley3.jpg",
+"inauguração": "8 de julho de 2014",
+"inversões": "0",
+"legenda": "O dragão Barriga-de-Ferro Ucraniano no topo do Banco Gringotes, que abriga a atração.",
+"local": "Universal Studios Florida",
+"nome": "Harry Potter and the Escape from Gringotts",
+"projetista": "Universal Creative",
+"restrição": "107 cm",
+"seção": "The Wizarding World of Harry Potter – Diagon Alley",
+"substituiu": "Jaws: The Ride",
+"tamanho_imagem": "250px",
+"tema": "Banco Gringotes (Harry Potter)",
+"tipo": "Aço / Lançamento / Indoor (Fechada)",
+"trens": "11 trens com 2 vagões (3 fileiras por vagão, 4 passageiros por fileira)",
+"área": "6.967 m²",
+"ângulo": "50"
+},
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Katapul",
+"park": "Hopi Hari, Vinhedo, São Paulo",
+"raw": {
+"altura": "42 m",
+"comprimento": "220,1 m",
+"duração": "0:38",
+"elevador": "Lançamento por queda de peso",
+"estado": "Em operação",
+"fabricante": "Schwarzkopf",
+"imagem": "Katapul - Hopi Hari - Vinhedo - SP - panoramio.jpg",
+"inauguração": "1999",
+"inversões": "1",
+"legenda": "Vista do primeiro assento da montanha-russa Katapul no parque Hopi Hari.",
+"local": "Hopi Hari, Vinhedo, São Paulo",
+"modelo": "Shuttle Loop",
+"nome": "Katapul",
+"projetista": "Werner Stengel",
+"seção": "Aribabiba",
+"tamanho_imagem": "250px",
+"tipo": "Aço / Lançamento (Shuttle)",
+"trens": "1 trem com 7 vagões (4 passageiros por fileira)",
+"velocidade": "85,3 km/h",
+"ângulo": "70"
+},
+"ref": "Katapul",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Manta",
+"park": "SeaWorld Orlando",
+"raw": {
+"altura": "43 m",
+"capacidade": "1.500 passageiros por hora",
+"comprimento": "1024 m",
+"custo": "US$ 50 milhões",
+"duração": "2:36",
+"elevador": "Ascensão por corrente",
+"estado": "Em operação",
+"fabricante": "Bolliger & Mabillard",
+"forca_g": "3,7",
+"imagem": "mantawater.jpg",
+"inauguração": "22 de maio de 2009",
+"inversões": "4",
+"legenda": "Uma fonte sincronizada dispara água assim que um dos trens se aproxima da superfície.",
+"local": "SeaWorld Orlando",
+"modelo": "Flying Coaster – Manta",
+"nome": "Manta",
+"pre_estreia": "5 de maio de 2009",
+"projetista": "PGAV Destinations",
+"queda": "34 m",
+"restrição": "137 cm",
+"seção": "Sea of Shallows",
+"tamanho_imagem": "250px",
+"tipo": "Aço / Voadora (Flying)",
+"trens": "3 trens com 8 vagões (4 passageiros por fileira)",
+"velocidade": "90 km/h"
+},
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Millennium Force",
+"park": "Cedar Point",
+"raw": {
+"altura": "94,5",
+"capacidade": "1300",
+"comprimento": "2010",
+"custo": "US$ 25 000 000",
+"duração": "2:20",
+"elevador": "Elevação por cabo",
+"estado": "Em operação",
+"fabricante": "Intamin",
+"fila_virtual": "Fast Lane Plus",
+"forca_g": "4.5",
+"imagem": "Millennium Force (Cedar Point) 06.JPG",
+"inversões": "0",
+"legenda": "A elevação de 94,5 m e a curva de 122 graus da Millennium Force",
+"local": "Cedar Point",
+"modelo": "Giga Coaster",
+"nome": "Millennium Force",
+"percurso": "Out and back",
+"projetista": "Werner Stengel",
+"queda": "91",
+"restrição": "1,22 a 1,98 m",
+"seção": "Millennium Midway",
+"substituiu": "Giant Wheel",
+"tipo": "Aço",
+"trens": "3 trens de 9 vagões (36 passageiros por trem)",
+"velocidade": "150",
+"ângulo": "80"
+},
+"ref": "Millennium Force",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Mine-Cart Madness",
+"park": "Universal Epic Universe e Universal Studios Japan",
+"raw": {
+"estado": "Em operação",
+"imagem": "Mine-Cart Madness on-ride view - Universal Epic Universe.png",
+"inversões": "0",
+"legenda": "Visão do percurso da montanha-russa Mine-Cart Madness no Epic Universe",
+"local": "Universal Epic Universe e Universal Studios Japan",
+"nome": "Mine-Cart Madness",
+"projetista": "Universal Creative",
+"restrição": "102 cm",
+"seção": "Super Nintendo World - Donkey Kong Country",
+"tema": "Donkey Kong Country",
+"tipo": "Aço / Boom Coaster / Familiar",
+"trens": "Vagões de duas fileiras para 4 passageiros"
+},
+"ref": "Mine-Cart Madness",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Montezum",
+"park": null,
+"raw": {
+"altura": "42,4 metros",
+"duração": "0:58 (a partir da primeira queda)",
+"elevação": "Colina de elevação por corrente (lift hill)",
+"extensão": "1030,2 metros",
+"fabricante": "Roller Coaster Corporation of America (RCCA)",
+"imagem": "Montezum.jpg",
+"inauguração": "Novembro de 1999",
+"inversões": "0",
+"localização": "Hopi Hari",
+"nome": "Montezum",
+"queda": "44,5 metros",
+"seção": "Mistieri",
+"status": "Em operação",
+"tipo": "Madeira",
+"trens": "2 trens com 4 vagões. Cada vagão comporta 6 passageiros (24 passageiros por trem).",
+"velocidade": "103 km/h"
+},
+"ref": "Montezum",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Seven Dwarfs Mine Train",
+"park": "Magic Kingdom e Shanghai Disneyland",
+"raw": {
+"comprimento": "2000 pés",
+"coordenadas": "Magic Kingdom; ; Shanghai Disneyland;",
+"duração": "2 minutos e 50 segundos",
+"elevador": "Duas correntes de elevação",
+"estado": "Em operação",
+"fabricante": "Vekoma",
+"imagem": "Seven Dwarfs Mine Train.jpg",
+"inauguração": "Magic Kingdom; ; Shanghai Disneyland;",
+"inversões": "0",
+"legenda": "A maior queda e a ponte da Seven Dwarfs Mine Train no Magic Kingdom",
+"local": "Magic Kingdom e Shanghai Disneyland",
+"logo": "Seven Dwarfs Mine Train logo.svg",
+"modelo": "Personalizado",
+"nome": "Seven Dwarfs Mine Train",
+"nome_alternativo": "七个小矮人矿山车",
+"percurso": "MK700 J",
+"pre_estreia": "7 de maio de 2016 (Shanghai Disneyland)",
+"projetista": "Walt Disney Imagineering",
+"queda": "39 pés",
+"restrição": "38 polegadas",
+"seção": "Fantasyland (Floresta Encantada)",
+"site": "Magic Kingdom; Shanghai Disneyland",
+"substituiu": "20000 Leagues Under the Sea Submarine Voyage (1971 a 1994); Ariels Grotto (1996 a 2004); Poohs Playful Spot (2005 a 2010)",
+"tema": "Branca de Neve e os Sete Anões",
+"tipo": "Aço (Trem de mina)",
+"trens": "5 trens com 5 vagões cada (2 fileiras de 2 passageiros por vagão)",
+"velocidade": "34 mph"
+},
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Star Mountain",
+"park": null,
+"raw": {
+"altura": "22,9 metros",
+"elevação": "Colina de elevação por corrente (lift hill)",
+"encerramento": "14 de setembro de 2026",
+"extensão": "731,5 metros",
+"fabricante": "Vekoma",
+"imagem": "Star_World_Mountain_-_Beto_Carrero_World.jpg",
+"inauguração": "1998",
+"inversões": "2",
+"legenda": "A montanha-russa Star Mountain em operação no Beto Carrero World.",
+"localização": "Beto Carrero World",
+"modelo": "MK-1200 (Corkscrew with Bayerncurve)",
+"nome": "Star Mountain",
+"nomes_anteriores": "Corkscrew (no Italpark); Star World Mountain",
+"restrição_altura": "120 cm",
+"status": "Desativada",
+"tipo": "Aço",
+"trens": "2 trens com 6 vagões. 2 fileiras por vagão, 2 assentos por fileira (24 passageiros por trem).",
+"velocidade": "64,4 km/h"
+},
+"ref": "Star Mountain",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Stardust Racers",
+"park": "Universal Epic Universe",
+"raw": {
+"altura": "40,5 metros",
+"designer": "Universal Creative",
+"elevação": "Motores Síncronos Lineares (LSM)",
+"extensão": "1.524 metros (em cada via)",
+"fabricante": "Mack Rides",
+"imagem": "Stardust Racers in twilight.jpg",
+"inversões": "1 (em cada via)",
+"local": "Universal Epic Universe",
+"modelo": "Lançamento Duplo",
+"nome": "Stardust Racers",
+"restrição_altura": "1,22 m",
+"seção": "Celestial Park",
+"status": "Em operação",
+"tipo": "Aço / Duelo",
+"trens": "4 trens por via, com 5 vagões por trem. 2 fileiras por vagão, 2 assentos por fileira (20 passageiros por trem).",
+"velocidade": "100 km/h"
+},
+"ref": "Stardust Racers",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Superman The Ride",
+"park": "Six Flags New England",
+"raw": {
+"altura": "63,4",
+"capacidade": "1300",
+"comprimento": "1646",
+"custo": "Aprox. US$ 12 000 000",
+"duração": "2:35",
+"elevador": "Elevação por corrente",
+"estado": "Em operação",
+"fabricante": "Intamin",
+"forca_g": "3.6",
+"imagem": "Superman The Ride 1.jpg",
+"inversões": "0",
+"local": "Six Flags New England",
+"modelo": "Mega Coaster",
+"nome": "Superman The Ride",
+"projetista": "Werner Stengel",
+"queda": "67,4",
+"restrição": "1,37 a 1,93 m",
+"seção": "DC Universe",
+"substituiu": "Riverside Park Speedway",
+"tipo": "Aço",
+"trens": "2 trens de 9 vagões (36 passageiros por trem)",
+"velocidade": "124",
+"ângulo": "72"
+},
+"ref": "Superman The Ride",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "The Incredible Hulk Coaster",
+"park": "Universal Islands of Adventure",
+"raw": {
+"aceleração": "0 a 64 km/h em 2 segundos",
+"altura": "34 m",
+"capacidade": "1920 passageiros por hora",
+"comprimento": "1128 m",
+"duração": "2:15",
+"elevador": "Lançamento por pneus",
+"estado": "Em operação",
+"fabricante": "Bolliger & Mabillard",
+"forca_g": "4",
+"imagem": "The Hulk Coaster (5143123646).jpg",
+"inauguração": "28 de maio de 1999",
+"inversões": "7",
+"legenda": "A atração The Incredible Hulk em 2007",
+"local": "Universal Islands of Adventure",
+"modelo": "Sitting Coaster – Custom",
+"nome": "The Incredible Hulk Coaster",
+"pre_estreia": "27 de março de 1999",
+"projetista": "Werner Stengel",
+"queda": "32 m",
+"restrição": "137 cm",
+"seção": "Marvel Super Hero Island",
+"tamanho_imagem": "280px",
+"tema": "Hulk",
+"tipo": "Aço / Lançamento",
+"trens": "Trens com 8 vagões (4 passageiros por fileira)",
+"velocidade": "108 km/h"
+},
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Tron Lightcycle Power Run",
+"park": "Shanghai Disneyland e Magic Kingdom",
+"raw": {
+"altura": "23,8 m",
+"capacidade": "1680",
+"comprimento": "966 m",
+"coordenadas": "Shanghai Disneyland; ; Magic Kingdom;",
+"duração": "Aproximadamente 1 minuto",
+"elevador": "Lançamento por motor linear (LIM / LSM)",
+"estado": "Em operação",
+"fabricante": "Vekoma",
+"forca_g": "4",
+"imagem": "TRON Lightcycle Power Run, attraction exterior.jpg",
+"inauguração": "Shanghai Disneyland; ; Magic Kingdom;",
+"inversões": "0",
+"legenda": "Exterior da atração na Shanghai Disneyland",
+"local": "Shanghai Disneyland e Magic Kingdom",
+"logo": "TRON Lightcycle Run logo.svg",
+"modelo": "Montanha-russa de motocicleta",
+"nome": "Tron Lightcycle Power Run",
+"nome_alternativo": "创极速光轮; TRON Lightcycle / Run",
+"patrocinador": "Chevrolet (Xangai); Enterprise Rent-A-Car (Magic Kingdom)",
+"pre_estreia": "Magic Kingdom;",
+"projetista": "Walt Disney Imagineering",
+"restrição": "122 cm",
+"seção": "Tomorrowland",
+"tamanho_imagem": "250px",
+"tamanho_logo": "250px",
+"tema": "Tron",
+"tipo": "Aço (Lançamento)",
+"trava": "Apoio nas costas e restrição de pernas",
+"trens": "7 trens com 7 vagões cada (1 fileira de 2 passageiros por vagão)",
+"velocidade": "95,4 km/h"
+},
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jurassic World VelociCoaster",
+"park": "Islands of Adventure",
+"raw": {
+"altura": "47 m",
+"comprimento": "1430 m",
+"elevador": "Motor síncrono linear (LSM)",
+"estado": "Em operação",
+"fabricante": "Intamin",
+"imagem": "Islands of Adventure Orlando (51149417278) (cropped).jpg",
+"inversões": "4",
+"legenda": "A VelociCoaster vista do outro lado do lago",
+"local": "Islands of Adventure",
+"modelo": "LSM Launch Coaster",
+"nome": "Jurassic World VelociCoaster",
+"pre_estreia": "7 de maio de 2021",
+"projetista": "Universal Creative",
+"queda": "43 m",
+"restrição": "130 cm",
+"seção": "Jurassic Park",
+"substituiu": "Triceratops Encounter",
+"tema": "Velociraptor (Jurassic World)",
+"tipo": "Aço / Lançamento",
+"trens": "4 trens com 6 vagões (24 passageiros por trem)",
+"velocidade": "112 km/h",
+"ângulo": "80"
+},
+"ref": "VelociCoaster",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Vurang",
+"park": "Hopi Hari, Vinhedo, São Paulo",
+"raw": {
+"estado": "Em operação",
+"fabricante": "Intamin",
+"inauguração": "27 de novembro de 1999",
+"local": "Hopi Hari, Vinhedo, São Paulo",
+"modelo": "Twist and Turn Coaster",
+"nome": "Vurang",
+"restrição": "140 cm",
+"seção": "Mistieri",
+"tamanho_imagem": "250px",
+"tipo": "Aço / Indoor / Giratória",
+"trens": "Vagões com assentos giratórios",
+"velocidade": "45 km/h"
+},
+"ref": "Vurang",
+"source": "ptwiki"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Woody Woodpecker's Nuthouse Coaster",
+"park": null,
+"raw": {
+"altura": "8,5 metros",
+"capacidade": "780 passageiros por hora",
+"designer": "Universal Creative",
+"duração": "0:44",
+"elevação": "Colina de elevação por corrente (lift hill)",
+"encerramento": "15 de janeiro de 2023",
+"extensão": "207 metros",
+"fabricante": "Vekoma",
+"imagem": "Woody Woodpeckers Nuthouse Coaster entrance.jpg",
+"inauguração": "13 de março de 1999",
+"inversões": "0",
+"legenda": "Entrada da atração.",
+"localização": "Universal Studios Florida",
+"modelo": "Junior Coaster",
+"nome": "Woody Woodpecker's Nuthouse Coaster",
+"restrição_altura": "91 cm",
+"seção": "Woody Woodpecker's KidZone",
+"status": "Fechada",
+"tipo": "Aço / Infantil",
+"trens": "1 trem com 8 vagões. 1 fileira por vagão, 2 assentos por fileira (16 passageiros por trem).",
+"velocidade": "35 km/h"
+},
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki"
 }
 ],
 "matches": [
@@ -749708,6 +754345,118 @@
 "status": "linked"
 },
 {
+"coaster_id": 1378,
+"method": "wikidata",
+"ref": "Cobra (vuoristorata)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 4529,
+"method": "wikidata",
+"ref": "Half Pipe",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1382,
+"method": "wikidata",
+"ref": "Hype",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1368,
+"method": "wikidata",
+"ref": "Kirnu (vuoristorata)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 3147,
+"method": "name+park",
+"ref": "Konect",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1013,
+"method": "wikidata",
+"ref": "Mindbender",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1384,
+"method": "wikidata",
+"ref": "MotoGee",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1376,
+"method": "wikidata",
+"ref": "Pitts Special (vuoristorata)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1369,
+"method": "wikidata",
+"ref": "Salama (vuoristorata)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1383,
+"method": "wikidata",
+"ref": "Särkänniemen Tornado",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1367,
+"method": "wikidata",
+"ref": "Taiga (vuoristorata)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1036,
+"method": "name+park",
+"ref": "Top Thrill 2",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 4535,
+"method": "wikidata",
+"ref": "Tukkijoki (Särkänniemi)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1373,
+"method": "wikidata",
+"ref": "Tulireki",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1371,
+"method": "wikidata",
+"ref": "Ukko (vuoristorata)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1370,
+"method": "wikidata",
+"ref": "Vuoristorata (Linnanmäki)",
+"source": "fiwiki",
+"status": "linked"
+},
+{
 "coaster_id": 4221,
 "method": "wikidata",
 "ref": "10 Inversion Roller Coaster",
@@ -753565,6 +758314,97 @@
 "status": "linked"
 },
 {
+"coaster_id": 1942,
+"method": "wikidata",
+"ref": "T 익스프레스",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 532,
+"method": "wikidata",
+"ref": "다카비샤",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 718,
+"method": "wikidata",
+"ref": "더 비스트 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1944,
+"method": "wikidata",
+"ref": "독수리 요새 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1951,
+"method": "wikidata",
+"ref": "드라켄 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1941,
+"method": "wikidata",
+"ref": "레이싱 코스터",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1943,
+"method": "wikidata",
+"ref": "롤링 엑스 트레인",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 287,
+"method": "wikidata",
+"ref": "밴시 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1234,
+"method": "wikidata",
+"ref": "선 오브 비스트",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 289,
+"method": "wikidata",
+"ref": "오리온 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 3198,
+"method": "wikidata",
+"ref": "자이언트 디거",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1952,
+"method": "wikidata",
+"ref": "파에톤 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
+"coaster_id": 1948,
+"method": "wikidata",
+"ref": "후렌치 레볼루션 (롤러코스터)",
+"source": "kowiki",
+"status": "linked"
+},
+{
 "coaster_id": 935,
 "method": "wikidata",
 "ref": "Abismo",
@@ -755760,7 +760600,14 @@
 "method": "name+park",
 "ref": "Rock 'n' Roller Coaster",
 "source": "nlwiki",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 1223,
+"method": "name+park",
+"ref": "Rock 'n' Roller Coaster",
+"source": "nlwiki",
+"status": "ambiguous"
 },
 {
 "coaster_id": 694,
@@ -761909,6 +766756,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 1199,
+"method": "name+coords",
+"ref": "way/1387301790",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 144,
 "method": "name+coords",
 "ref": "way/1387304829",
@@ -764065,13 +768919,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 1199,
-"method": "name+coords",
-"ref": "way/645190306",
-"source": "osm",
-"status": "linked"
-},
-{
 "coaster_id": 384,
 "method": "name+coords",
 "ref": "way/649252650",
@@ -765826,6 +770673,132 @@
 "method": "wikidata",
 "ref": "Zadra (kolejka górska)",
 "source": "plwiki",
+"status": "linked"
+},
+{
+"coaster_id": 730,
+"method": "wikidata",
+"ref": "Dragon Challenge",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 674,
+"method": "wikidata",
+"ref": "Goliath (Six Flags Over Georgia)",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 634,
+"method": "wikidata",
+"ref": "Hagrid's Magical Creatures Motorbike Adventure",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 681,
+"method": "wikidata",
+"ref": "Harry Potter and the Escape from Gringotts",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 2396,
+"method": "name+park",
+"ref": "Katapul",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 655,
+"method": "wikidata",
+"ref": "Manta (SeaWorld Orlando)",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 101,
+"method": "wikidata",
+"ref": "Millennium Force",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 555,
+"method": "name+park",
+"ref": "Mine-Cart Madness",
+"source": "ptwiki",
+"status": "ambiguous"
+},
+{
+"coaster_id": 1142,
+"method": "name+park",
+"ref": "Mine-Cart Madness",
+"source": "ptwiki",
+"status": "ambiguous"
+},
+{
+"coaster_id": 2397,
+"method": "wikidata",
+"ref": "Montezum",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 725,
+"method": "wikidata",
+"ref": "Seven Dwarfs Mine Train",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1144,
+"method": "wikidata",
+"ref": "Stardust Racers",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 444,
+"method": "wikidata",
+"ref": "Superman The Ride",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 1178,
+"method": "wikidata",
+"ref": "The Incredible Hulk Coaster",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 837,
+"method": "wikidata",
+"ref": "Tron Lightcycle Power Run",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 638,
+"method": "wikidata",
+"ref": "VelociCoaster",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 2399,
+"method": "name+park",
+"ref": "Vurang",
+"source": "ptwiki",
+"status": "linked"
+},
+{
+"coaster_id": 684,
+"method": "wikidata",
+"ref": "Woody Woodpecker's Nuthouse Coaster",
+"source": "ptwiki",
 "status": "linked"
 }
 ],
@@ -969499,6 +974472,10 @@ null
 ]
 },
 "eswiki|7 Picos": {
+"closed": [
+"2005-09-13",
+"day"
+],
 "dur": [
 86,
 null
@@ -969514,6 +974491,10 @@ null
 "manu": [
 "Schwarzkopf",
 null
+],
+"opened": [
+"1969-05-15",
+"day"
 ],
 "s": [
 37.3,
@@ -969533,6 +974514,10 @@ null
 1328.7,
 null
 ],
+"opened": [
+"2006-06-27",
+"day"
+],
 "s": [
 65.2,
 null
@@ -969540,8 +974525,12 @@ null
 },
 "eswiki|Alice in Wonderland (Disneyland)": {
 "dur": [
-2280,
+218,
 null
+],
+"opened": [
+"1958-06-14",
+"day"
 ]
 },
 "eswiki|Anubis The Ride": {
@@ -969557,13 +974546,27 @@ null
 "Gerstlauer",
 null
 ],
+"opened": [
+"2009-04-05",
+"day"
+],
 "s": [
 55.9,
 null
 ]
 },
-"eswiki|Arendelle: World of Frozen": {},
-"eswiki|Barrio del Artista": {},
+"eswiki|Arendelle: World of Frozen": {
+"opened": [
+"2023",
+"year"
+]
+},
+"eswiki|Barrio del Artista": {
+"opened": [
+"1941-05-05",
+"day"
+]
+},
 "eswiki|Batman: Arkham Asylum (montaña rusa)": {
 "dur": [
 75,
@@ -969580,6 +974583,10 @@ null
 "manu": [
 "Bolliger & Mabillard",
 null
+],
+"opened": [
+"2002-04-06",
+"day"
 ],
 "s": [
 49.7,
@@ -969603,6 +974610,10 @@ null
 "Bolliger & Mabillard",
 null
 ],
+"opened": [
+"1992",
+"year"
+],
 "s": [
 50.0,
 null
@@ -969612,9 +974623,17 @@ null
 "h": [
 75.5,
 null
+],
+"opened": [
+"1955-07-17",
+"day"
 ]
 },
 "eswiki|Coaster-Express": {
+"closed": [
+"2021",
+"year"
+],
 "dur": [
 120,
 null
@@ -969631,6 +974650,10 @@ null
 "Roller Coaster Corporation of America",
 null
 ],
+"opened": [
+"2002-04-06",
+"day"
+],
 "s": [
 59.0,
 null
@@ -969644,30 +974667,54 @@ null
 "dur": [
 900,
 null
+],
+"opened": [
+"1989",
+"year"
 ]
 },
 "eswiki|Disney Dreams!": {
 "dur": [
 1200,
 null
+],
+"opened": [
+"2012-04-01",
+"day"
 ]
 },
 "eswiki|Disney Dreams! of christmas": {
 "dur": [
 1200,
 null
+],
+"opened": [
+"2013-11-10",
+"day"
 ]
 },
 "eswiki|Disney's LuminAria": {
+"closed": [
+"2002-01-06",
+"day"
+],
 "dur": [
 600,
 null
+],
+"opened": [
+"2001-11-09",
+"day"
 ]
 },
 "eswiki|Disney's World of Color": {
 "dur": [
 1740,
 null
+],
+"opened": [
+"2010-06-11",
+"day"
 ]
 },
 "eswiki|Doble Loop": {
@@ -969682,6 +974729,10 @@ null
 "manu": [
 "Soquet",
 null
+],
+"opened": [
+"2004-07-12",
+"day"
 ],
 "s": [
 56.0,
@@ -969709,6 +974760,10 @@ null
 "Bolliger & Mabillard",
 null
 ],
+"opened": [
+"1995-05-01",
+"day"
+],
 "s": [
 68.4,
 null
@@ -969726,6 +974781,10 @@ null
 "manu": [
 "Bolliger & Mabillard",
 null
+],
+"opened": [
+"2018",
+"year"
 ],
 "s": [
 72.7,
@@ -969749,13 +974808,27 @@ null
 "Arrow Dynamics",
 null
 ],
+"opened": [
+"1995-05-02",
+"day"
+],
 "s": [
 37.3,
 null
 ]
 },
-"eswiki|El Viejo Caserón": {},
-"eswiki|El paseo salvaje del Sr. Toad": {},
+"eswiki|El Viejo Caserón": {
+"opened": [
+"1989",
+"year"
+]
+},
+"eswiki|El paseo salvaje del Sr. Toad": {
+"opened": [
+"1955-07-17",
+"day"
+]
+},
 "eswiki|Estrella de Puebla": {
 "dur": [
 1200,
@@ -969764,6 +974837,10 @@ null
 "h": [
 262.5,
 null
+],
+"opened": [
+"2013-07-22",
+"day"
 ]
 },
 "eswiki|Euthanasia Coaster": {
@@ -969792,6 +974869,10 @@ null
 "dur": [
 1320,
 null
+],
+"opened": [
+"1992-05",
+"month"
 ]
 },
 "eswiki|Ferrocarril Tour": {
@@ -969803,6 +974884,10 @@ null
 7217.8,
 null
 ],
+"opened": [
+"1995-05-01",
+"day"
+],
 "s": [
 6.8,
 null
@@ -969810,7 +974895,7 @@ null
 },
 "eswiki|Flight Deck (California's Great America)": {
 "dur": [
-1560,
+146,
 null
 ],
 "h": [
@@ -969847,6 +974932,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"2007-06-07",
+"day"
+],
 "s": [
 77.5,
 null
@@ -969868,6 +974957,10 @@ null
 "manu": [
 "Bolliger & Mabillard",
 null
+],
+"opened": [
+"2015-03-28",
+"day"
 ],
 "s": [
 95.1,
@@ -969891,6 +974984,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"1995-05-02",
+"day"
+],
 "s": [
 9.3,
 null
@@ -969900,11 +974997,15 @@ null
 "h": [
 183.0,
 null
+],
+"opened": [
+"2017-05-27",
+"day"
 ]
 },
 "eswiki|Hurakan Condor": {
 "dur": [
-300,
+65,
 null
 ],
 "h": [
@@ -969918,6 +975019,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2005-05-20",
+"day"
 ],
 "s": [
 70.8,
@@ -969945,6 +975050,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"2007-07-21",
+"day"
+],
 "s": [
 37.0,
 null
@@ -969971,6 +975080,10 @@ null
 "Arrow Dynamics",
 null
 ],
+"opened": [
+"1987-06-11",
+"day"
+],
 "s": [
 40.0,
 null
@@ -969988,6 +975101,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"1966-05-28",
+"day"
 ]
 },
 "eswiki|Jurassic Park: The Ride": {
@@ -969999,12 +975116,20 @@ null
 84.0,
 null
 ],
+"opened": [
+"1996-06-21",
+"day"
+],
 "s": [
 50.0,
 null
 ]
 },
 "eswiki|Kingda Ka": {
+"closed": [
+"2024-11-11",
+"day"
+],
 "dur": [
 28,
 null
@@ -970020,6 +975145,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2005-05-21",
+"day"
 ],
 "s": [
 128.0,
@@ -970043,12 +975172,20 @@ null
 328.1,
 null
 ],
+"opened": [
+"2002",
+"year"
+],
 "s": [
 49.7,
 null
 ]
 },
 "eswiki|Magnus Colossus": {
+"closed": [
+"2015",
+"year"
+],
 "dur": [
 180,
 null
@@ -970064,6 +975201,10 @@ null
 "manu": [
 "Roller Coaster Corporation of America",
 null
+],
+"opened": [
+"2000-07-27",
+"day"
 ],
 "s": [
 57.2,
@@ -970091,6 +975232,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"2007-05-26",
+"day"
+],
 "s": [
 70.0,
 null
@@ -970100,11 +975245,24 @@ null
 null
 ]
 },
-"eswiki|Mickey & Minnie's Runaway Railway": {},
+"eswiki|Mickey & Minnie's Runaway Railway": {
+"opened": [
+"2020-03-04",
+"day"
+]
+},
 "eswiki|Mickey Mouse Revue": {
+"closed": [
+"1980-09-14",
+"day"
+],
 "dur": [
-1800,
+570,
 null
+],
+"opened": [
+"1971-10-01",
+"day"
 ]
 },
 "eswiki|Millennium Force": {
@@ -970124,6 +975282,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"2000-05-13",
+"day"
+],
 "s": [
 93.0,
 null
@@ -970141,6 +975303,10 @@ null
 "l": [
 1312.3,
 null
+],
+"opened": [
+"1928",
+"year"
 ],
 "s": [
 31.1,
@@ -970163,6 +975329,10 @@ null
 "manu": [
 "Premier Rides",
 null
+],
+"opened": [
+"1998",
+"year"
 ],
 "s": [
 70.0,
@@ -970190,6 +975360,10 @@ null
 "Vekoma",
 null
 ],
+"opened": [
+"2008-12-23",
+"day"
+],
 "s": [
 49.7,
 null
@@ -970209,12 +975383,21 @@ null
 213.3,
 null
 ],
+"opened": [
+"2000",
+"year"
+],
 "s": [
 3.7,
 null
 ]
 },
-"eswiki|Pasaje del terror": {},
+"eswiki|Pasaje del terror": {
+"opened": [
+"1988",
+"year"
+]
+},
 "eswiki|Pipeline: The Surf Coaster": {
 "dur": [
 110,
@@ -970232,12 +975415,21 @@ null
 "Bolliger & Mabillard",
 null
 ],
+"opened": [
+"2023",
+"year"
+],
 "s": [
 60.3,
 null
 ]
 },
-"eswiki|Radiator Springs Racers": {},
+"eswiki|Radiator Springs Racers": {
+"opened": [
+"2012-06-15",
+"day"
+]
+},
 "eswiki|Red Force": {
 "dur": [
 24,
@@ -970255,6 +975447,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"2017-04-06",
+"day"
+],
 "s": [
 111.8,
 null
@@ -970264,6 +975460,10 @@ null
 "dur": [
 750,
 null
+],
+"opened": [
+"2003-05-22",
+"day"
 ]
 },
 "eswiki|Río Bravo (atracción)": {
@@ -970278,10 +975478,27 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2002",
+"year"
 ]
 },
-"eswiki|Sea Odyssey": {},
+"eswiki|Sea Odyssey": {
+"closed": [
+"2014",
+"year"
+],
+"opened": [
+"2000",
+"year"
+]
+},
 "eswiki|Shambhala (montaña rusa)": {
+"dur": [
+180,
+null
+],
 "h": [
 249.3,
 null
@@ -970294,6 +975511,10 @@ null
 "Bolliger & Mabillard",
 null
 ],
+"opened": [
+"2012-05-12",
+"day"
+],
 "s": [
 83.3,
 null
@@ -970301,7 +975522,7 @@ null
 },
 "eswiki|Silver River Flume": {
 "dur": [
-1800,
+390,
 null
 ],
 "h": [
@@ -970316,20 +975537,32 @@ null
 "MACK Rides",
 null
 ],
+"opened": [
+"1995-05-01",
+"day"
+],
 "s": [
 34.2,
 null
 ]
 },
 "eswiki|Snow White's Enchanted Wish": {
+"closed": [
+"2012-05-31",
+"day"
+],
 "dur": [
-3060,
+111,
 null
+],
+"opened": [
+"1955-07-17",
+"day"
 ]
 },
 "eswiki|Space Mountain (Hong Kong Disneyland)": {
 "dur": [
-2700,
+165,
 null
 ],
 "l": [
@@ -970339,6 +975572,10 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"2005-09-12",
+"day"
 ],
 "s": [
 32.0,
@@ -970361,6 +975598,10 @@ null
 "manu": [
 "Custom Coasters International",
 null
+],
+"opened": [
+"1997-03-17",
+"day"
 ],
 "s": [
 46.0,
@@ -970388,6 +975629,10 @@ null
 "Morgan",
 null
 ],
+"opened": [
+"2000-08-01",
+"day"
+],
 "s": [
 95.0,
 null
@@ -970401,6 +975646,10 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"2006-07",
+"month"
 ]
 },
 "eswiki|Stunt Fall": {
@@ -970419,6 +975668,10 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"2002-08-08",
+"day"
 ],
 "s": [
 65.6,
@@ -970446,6 +975699,10 @@ null
 "Morgan",
 null
 ],
+"opened": [
+"2004-11-19",
+"day"
+],
 "s": [
 74.6,
 null
@@ -970467,6 +975724,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"1997-03-15",
+"day"
 ],
 "s": [
 100.0,
@@ -970494,6 +975755,10 @@ null
 "Bolliger & Mabillard",
 null
 ],
+"opened": [
+"2002-04-05",
+"day"
+],
 "s": [
 62.1,
 null
@@ -970503,7 +975768,16 @@ null
 null
 ]
 },
-"eswiki|T2 3-D: Battle Across Time": {},
+"eswiki|T2 3-D: Battle Across Time": {
+"closed": [
+"2017-10-08",
+"day"
+],
+"opened": [
+"1996-04-27",
+"day"
+]
+},
 "eswiki|Tami Tami": {
 "dur": [
 44,
@@ -970516,6 +975790,10 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"1998-07-15",
+"day"
 ],
 "s": [
 21.7,
@@ -970535,6 +975813,10 @@ null
 2066.9,
 null
 ],
+"opened": [
+"2005-05-14",
+"day"
+],
 "s": [
 42.3,
 null
@@ -970553,6 +975835,10 @@ null
 "MACK Rides",
 null
 ],
+"opened": [
+"2009-03-21",
+"day"
+],
 "s": [
 30.0,
 null
@@ -970566,6 +975852,10 @@ null
 "dur": [
 360,
 null
+],
+"opened": [
+"2008-05-19",
+"day"
 ]
 },
 "eswiki|Tom & Jerry (montaña rusa)": {
@@ -970584,6 +975874,10 @@ null
 "manu": [
 "Zierer",
 null
+],
+"opened": [
+"2002-04-06",
+"day"
 ],
 "s": [
 22.4,
@@ -970611,6 +975905,10 @@ null
 "Custom Coasters International",
 null
 ],
+"opened": [
+"1997-03-17",
+"day"
+],
 "s": [
 40.6,
 null
@@ -970637,6 +975935,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"2003-05-04",
+"day"
+],
 "s": [
 119.9,
 null
@@ -970655,6 +975957,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"1999-05-23",
+"day"
+],
 "s": [
 49.7,
 null
@@ -970662,16 +975968,29 @@ null
 },
 "eswiki|Tower of Terror (atracción)": {
 "dur": [
-600,
+190,
 null
 ],
 "h": [
 199.0,
 null
+],
+"opened": [
+"1994-07-22",
+"day"
 ]
 },
-"eswiki|Toy Story Land": {},
+"eswiki|Toy Story Land": {
+"opened": [
+"2011-11-18",
+"day"
+]
+},
 "eswiki|Tsunami (Montaña Rusa)": {
+"closed": [
+"2014-11-09",
+"day"
+],
 "dur": [
 120,
 null
@@ -970687,6 +976006,10 @@ null
 "manu": [
 "Schwarzkopf",
 null
+],
+"opened": [
+"2008-04-27",
+"day"
 ],
 "s": [
 54.0,
@@ -970714,6 +976037,10 @@ null
 "Intamin",
 null
 ],
+"opened": [
+"1995-05-01",
+"day"
+],
 "s": [
 34.8,
 null
@@ -970727,6 +976054,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2023-06-16",
+"day"
 ]
 },
 "eswiki|Warner Bros. Studio Tour London – The Making of Harry Potter": {
@@ -970736,9 +976067,17 @@ null
 ]
 },
 "eswiki|Wonders of China": {
+"closed": [
+"2003-03-25",
+"day"
+],
 "dur": [
 1140,
 null
+],
+"opened": [
+"1982-10-01",
+"day"
 ]
 },
 "eswiki|Xcelerator": {
@@ -970764,8 +976103,506 @@ null
 ]
 },
 "eswiki|¡Oh Canadá! (película)": {
+"closed": [
+"2019-08-01",
+"day"
+],
 "dur": [
 833,
+null
+],
+"opened": [
+"1982-10-01",
+"day"
+]
+},
+"fiwiki|Cobra (vuoristorata)": {
+"dur": [
+110,
+null
+],
+"h": [
+116.5,
+null
+],
+"l": [
+935.0,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"2005",
+"year"
+],
+"s": [
+47.2,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"fiwiki|Euthanasia Coaster": {
+"dur": [
+180,
+null
+],
+"h": [
+1673.2,
+null
+],
+"l": [
+24606.3,
+null
+],
+"s": [
+223.7,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"fiwiki|Half Pipe": {
+"dur": [
+120,
+null
+],
+"h": [
+98.4,
+null
+],
+"l": [
+229.7,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2003",
+"year"
+],
+"s": [
+43.5,
+null
+]
+},
+"fiwiki|High Voltage (Särkänniemi)": {
+"manu": [
+"Zamperla",
+null
+],
+"opened": [
+"2014",
+"year"
+]
+},
+"fiwiki|Hype": {
+"dur": [
+55,
+null
+],
+"h": [
+150.9,
+null
+],
+"l": [
+853.0,
+null
+],
+"manu": [
+"Premier Rides",
+null
+],
+"opened": [
+"2017",
+"year"
+],
+"s": [
+62.1,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"fiwiki|Jurassic Park Rapids Adventure": {
+"opened": [
+"2010",
+"year"
+]
+},
+"fiwiki|Jurassic Park: The Ride": {
+"dur": [
+330,
+null
+],
+"h": [
+85.3,
+null
+],
+"l": [
+1902.9,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"1996",
+"year"
+]
+},
+"fiwiki|Jurassic World: The Ride": {
+"dur": [
+439,
+null
+],
+"h": [
+85.3,
+null
+],
+"opened": [
+"2019",
+"year"
+],
+"s": [
+49.7,
+null
+]
+},
+"fiwiki|Kingi (huvipuistolaite)": {
+"h": [
+246.1,
+null
+]
+},
+"fiwiki|Kirnu (vuoristorata)": {
+"dur": [
+60,
+null
+],
+"h": [
+82.0,
+null
+],
+"l": [
+465.9,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2007",
+"year"
+],
+"s": [
+37.3,
+null
+]
+},
+"fiwiki|Konect": {
+"h": [
+88.6,
+null
+],
+"l": [
+1722.4,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"2026",
+"year"
+],
+"s": [
+42.3,
+null
+]
+},
+"fiwiki|Mindbender": {
+"dur": [
+73,
+null
+],
+"h": [
+145.0,
+null
+],
+"l": [
+4198.2,
+null
+],
+"manu": [
+"Schwarzkopf",
+null
+],
+"opened": [
+"1985",
+"year"
+],
+"s": [
+60.0,
+null
+]
+},
+"fiwiki|MotoGee": {
+"h": [
+42.7,
+null
+],
+"l": [
+1194.2,
+null
+],
+"manu": [
+"Zamperla",
+null
+],
+"s": [
+37.3,
+null
+]
+},
+"fiwiki|Pitts Special (vuoristorata)": {
+"h": [
+142.7,
+null
+],
+"l": [
+2273.6,
+null
+],
+"manu": [
+"Gerstlauer",
+null
+],
+"opened": [
+"2020",
+"year"
+],
+"s": [
+62.1,
+null
+]
+},
+"fiwiki|Salama (vuoristorata)": {
+"dur": [
+90,
+null
+],
+"h": [
+55.8,
+null
+],
+"l": [
+1378.0,
+null
+],
+"opened": [
+"2008",
+"year"
+],
+"s": [
+37.3,
+null
+]
+},
+"fiwiki|Särkänniemen Tornado": {
+"dur": [
+140,
+null
+],
+"h": [
+82.0,
+null
+],
+"l": [
+2296.6,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2001",
+"year"
+],
+"s": [
+46.6,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"fiwiki|Särkänniemen X": {
+"h": [
+98.4,
+null
+],
+"manu": [
+"Zamperla",
+null
+],
+"opened": [
+"2016",
+"year"
+],
+"s": [
+49.7,
+null
+]
+},
+"fiwiki|Taiga (vuoristorata)": {
+"dur": [
+90,
+null
+],
+"h": [
+170.6,
+null
+],
+"l": [
+3622.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2019",
+"year"
+],
+"s": [
+65.9,
+null
+]
+},
+"fiwiki|Top Thrill 2": {
+"dur": [
+30,
+null
+],
+"h": [
+419.9,
+null
+],
+"l": [
+2788.7,
+null
+],
+"manu": [
+"Zamperla",
+null
+],
+"opened": [
+"2003",
+"year"
+],
+"s": [
+119.9,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"fiwiki|Tukkijoki (Särkänniemi)": {
+"dur": [
+300,
+null
+],
+"opened": [
+"1982",
+"year"
+]
+},
+"fiwiki|Tulireki": {
+"dur": [
+120,
+null
+],
+"h": [
+54.1,
+null
+],
+"l": [
+1102.4,
+null
+],
+"manu": [
+"MACK Rides",
+null
+],
+"opened": [
+"2004",
+"year"
+],
+"s": [
+36.0,
+null
+]
+},
+"fiwiki|Ukko (vuoristorata)": {
+"h": [
+164.0,
+null
+],
+"l": [
+492.1,
+null
+],
+"opened": [
+"2011",
+"year"
+],
+"s": [
+65.2,
+null
+]
+},
+"fiwiki|Vuoristorata (Linnanmäki)": {
+"dur": [
+135,
+null
+],
+"h": [
+78.7,
+null
+],
+"l": [
+3149.6,
+null
+],
+"opened": [
+"1951",
+"year"
+],
+"s": [
+37.3,
+null
+],
+"type": [
+"Wood",
 null
 ]
 },
@@ -983079,6 +988916,18 @@ null
 "l": [
 2870.7,
 null
+],
+"opened": [
+"2014",
+"year"
+],
+"s": [
+58.0,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Avengers Assemble: Flight Force": {
@@ -983093,11 +988942,23 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"2022",
+"year"
+],
+"s": [
+56.5,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Blue Tornado": {
 "dur": [
-1800,
+150,
 null
 ],
 "h": [
@@ -983110,6 +988971,14 @@ null
 ],
 "manu": [
 "Vekoma",
+null
+],
+"opened": [
+"1998",
+"year"
+],
+"s": [
+49.7,
 null
 ]
 },
@@ -983124,6 +988993,14 @@ null
 ],
 "l": [
 2050.5,
+null
+],
+"opened": [
+"1976",
+"year"
+],
+"s": [
+47.8,
 null
 ]
 },
@@ -983147,6 +989024,18 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2012",
+"year"
+],
+"s": [
+68.4,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|E.T. Adventure": {
@@ -983156,6 +989045,14 @@ null
 ],
 "manu": [
 "Intamin",
+null
+],
+"opened": [
+"1990",
+"year"
+],
+"s": [
+5.0,
 null
 ]
 },
@@ -983179,6 +989076,18 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2010-11-04",
+"day"
+],
+"s": [
+148.5,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Fuga da Atlantide": {
@@ -983201,6 +989110,14 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2003",
+"year"
+],
+"s": [
+46.6,
+null
 ]
 },
 "itwiki|Fury 325": {
@@ -983214,6 +989131,18 @@ null
 ],
 "manu": [
 "Bolliger & Mabillard",
+null
+],
+"opened": [
+"2015",
+"year"
+],
+"s": [
+95.0,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983233,6 +989162,14 @@ null
 "manu": [
 "Bolliger & Mabillard",
 null
+],
+"opened": [
+"2013",
+"year"
+],
+"s": [
+67.1,
+null
 ]
 },
 "itwiki|Hades 360": {
@@ -983251,9 +989188,25 @@ null
 "manu": [
 "Gravity Group",
 null
+],
+"opened": [
+"2005",
+"year"
+],
+"s": [
+60.0,
+null
+],
+"type": [
+"Wood",
+null
 ]
 },
 "itwiki|Hagrid's Magical Creatures Motorbike Adventure": {
+"dur": [
+180,
+null
+],
 "h": [
 65.6,
 null
@@ -983268,6 +989221,18 @@ null
 ],
 "manu": [
 "Intamin",
+null
+],
+"opened": [
+"2019",
+"year"
+],
+"s": [
+49.7,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983287,9 +989252,21 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2014",
+"year"
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|I Corsari: la vendetta del fantasma": {
+"closed": [
+"2024",
+"year"
+],
 "dur": [
 660,
 null
@@ -983301,6 +989278,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"1992",
+"year"
 ]
 },
 "itwiki|ISpeed": {
@@ -983323,6 +989304,18 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2009",
+"year"
+],
+"s": [
+74.6,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Jumanji - The Adventure": {
@@ -983333,6 +989326,10 @@ null
 "l": [
 941.6,
 null
+],
+"opened": [
+"2022",
+"year"
 ]
 },
 "itwiki|Jungle Rapids": {
@@ -983347,6 +989344,10 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"1998",
+"year"
 ]
 },
 "itwiki|Katun (attrazione)": {
@@ -983369,9 +989370,25 @@ null
 "manu": [
 "Bolliger & Mabillard",
 null
+],
+"opened": [
+"2000",
+"year"
+],
+"s": [
+64.6,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Kingda Ka": {
+"closed": [
+"2024",
+"year"
+],
 "dur": [
 28,
 null
@@ -983390,6 +989407,18 @@ null
 ],
 "manu": [
 "Intamin",
+null
+],
+"opened": [
+"2005",
+"year"
+],
+"s": [
+128.0,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983413,6 +989442,18 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"2008",
+"year"
+],
+"s": [
+31.1,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Millennium Force": {
@@ -983435,6 +989476,14 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2000",
+"year"
+],
+"s": [
+93.0,
+null
 ]
 },
 "itwiki|Mystic Timbers": {
@@ -983449,9 +989498,25 @@ null
 "manu": [
 "Great Coasters International",
 null
+],
+"opened": [
+"2017",
+"year"
+],
+"s": [
+52.8,
+null
+],
+"type": [
+"Wood",
+null
 ]
 },
 "itwiki|Oblivion (attrazione)": {
+"dur": [
+70,
+null
+],
 "h": [
 139.4,
 null
@@ -983466,6 +989531,18 @@ null
 ],
 "manu": [
 "Bolliger & Mabillard",
+null
+],
+"opened": [
+"2015",
+"year"
+],
+"s": [
+62.2,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983485,16 +989562,45 @@ null
 "manu": [
 "Pinfari",
 null
+],
+"opened": [
+"1990",
+"year"
+],
+"s": [
+24.9,
+null
 ]
 },
-"itwiki|Palablù": {},
+"itwiki|Palablù": {
+"closed": [
+"2012",
+"year"
+],
+"opened": [
+"1997",
+"year"
+]
+},
 "itwiki|Ramses: Il risveglio": {
+"closed": [
+"2020",
+"year"
+],
 "dur": [
 480,
 null
 ],
 "l": [
 895.7,
+null
+],
+"opened": [
+"2009",
+"year"
+],
+"s": [
+1.6,
 null
 ]
 },
@@ -983518,6 +989624,18 @@ null
 "manu": [
 "Bolliger & Mabillard",
 null
+],
+"opened": [
+"2011",
+"year"
+],
+"s": [
+55.9,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Red Force": {
@@ -983536,9 +989654,25 @@ null
 "manu": [
 "Intamin",
 null
+],
+"opened": [
+"2017",
+"year"
+],
+"s": [
+111.8,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Sequoia Magic Loop": {
+"closed": [
+"2020-01-06",
+"day"
+],
 "dur": [
 85,
 null
@@ -983549,6 +989683,14 @@ null
 ],
 "inv": [
 3,
+null
+],
+"opened": [
+"2005-04-30",
+"day"
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983572,15 +989714,39 @@ null
 "manu": [
 "Vekoma",
 null
+],
+"opened": [
+"1985",
+"year"
+],
+"s": [
+43.5,
+null
 ]
 },
 "itwiki|Sierra Tonante": {
+"closed": [
+"2007",
+"year"
+],
 "h": [
 114.8,
 null
 ],
 "l": [
 3280.8,
+null
+],
+"opened": [
+"1992",
+"year"
+],
+"s": [
+62.1,
+null
+],
+"type": [
+"Wood",
 null
 ]
 },
@@ -983599,6 +989765,18 @@ null
 ],
 "manu": [
 "Vekoma",
+null
+],
+"opened": [
+"1995",
+"year"
+],
+"s": [
+44.1,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983622,6 +989800,14 @@ null
 "manu": [
 "Gerstlauer",
 null
+],
+"opened": [
+"2013",
+"year"
+],
+"s": [
+52.8,
+null
 ]
 },
 "itwiki|The Twilight Zone Tower of Terror": {
@@ -983632,10 +989818,28 @@ null
 "h": [
 187.0,
 null
+],
+"opened": [
+"2007",
+"year"
+],
+"s": [
+39.1,
+null
 ]
 },
-"itwiki|The Wizarding World of Harry Potter (Universal Studios Hollywood)": {},
-"itwiki|The Wizarding World of Harry Potter (Universal Studios Japan)": {},
+"itwiki|The Wizarding World of Harry Potter (Universal Studios Hollywood)": {
+"opened": [
+"2016",
+"year"
+]
+},
+"itwiki|The Wizarding World of Harry Potter (Universal Studios Japan)": {
+"opened": [
+"2014",
+"year"
+]
+},
 "itwiki|Top Thrill 2": {
 "dur": [
 90,
@@ -983655,6 +989859,18 @@ null
 ],
 "manu": [
 "Zamperla",
+null
+],
+"opened": [
+"2024",
+"year"
+],
+"s": [
+120.0,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -983678,6 +989894,18 @@ null
 "manu": [
 "Arrow Dynamics",
 null
+],
+"opened": [
+"1990",
+"year"
+],
+"s": [
+68.4,
+null
+],
+"type": [
+"Steel",
+null
 ]
 },
 "itwiki|Wodan Timbur Coaster": {
@@ -983696,6 +989924,18 @@ null
 "manu": [
 "Great Coasters International",
 null
+],
+"opened": [
+"2012",
+"year"
+],
+"s": [
+62.1,
+null
+],
+"type": [
+"Wood",
+null
 ]
 },
 "itwiki|Zadra (attrazione)": {
@@ -983713,6 +989953,14 @@ null
 ],
 "l": [
 4317.6,
+null
+],
+"opened": [
+"2019",
+"year"
+],
+"s": [
+75.2,
 null
 ]
 },
@@ -984530,6 +990778,293 @@ null
 null
 ]
 },
+"kowiki|T 익스프레스": {
+"dur": [
+190,
+null
+],
+"h": [
+183.8,
+null
+],
+"l": [
+5383.9,
+null
+],
+"opened": [
+"2008-03-14",
+"day"
+],
+"s": [
+64.6,
+null
+],
+"type": [
+"Wood",
+null
+]
+},
+"kowiki|다카비샤": {
+"dur": [
+160,
+null
+],
+"h": [
+141.1,
+null
+],
+"l": [
+3294.0,
+null
+],
+"opened": [
+"2011-07-16",
+"day"
+],
+"s": [
+62.1,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"kowiki|더 비스트 (롤러코스터)": {
+"dur": [
+250,
+null
+],
+"h": [
+111.5,
+null
+],
+"l": [
+7358.9,
+null
+],
+"opened": [
+"1979-04-14",
+"day"
+],
+"s": [
+64.8,
+null
+]
+},
+"kowiki|독수리 요새 (롤러코스터)": {
+"closed": [
+"2014-09",
+"month"
+],
+"l": [
+3323.5,
+null
+],
+"manu": [
+"Arrow Dynamics",
+null
+],
+"opened": [
+"1992-09-08",
+"day"
+]
+},
+"kowiki|드라켄 (롤러코스터)": {
+"h": [
+206.7,
+null
+],
+"l": [
+3107.0,
+null
+],
+"manu": [
+"Bolliger & Mabillard",
+null
+]
+},
+"kowiki|레이싱 코스터": {
+"l": [
+1030.2,
+null
+],
+"opened": [
+"2005-10-01",
+"day"
+]
+},
+"kowiki|롤링 엑스 트레인": {
+"h": [
+98.4,
+null
+],
+"l": [
+2296.6,
+null
+],
+"s": [
+40.4,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"kowiki|밴시 (롤러코스터)": {
+"dur": [
+160,
+null
+],
+"h": [
+167.3,
+null
+],
+"l": [
+4124.0,
+null
+],
+"opened": [
+"2014-04-18",
+"day"
+],
+"s": [
+67.7,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"kowiki|선 오브 비스트": {
+"closed": [
+"2012-07-27",
+"day"
+],
+"dur": [
+140,
+null
+],
+"h": [
+216.5,
+null
+],
+"l": [
+7030.8,
+null
+],
+"opened": [
+"2000-05-26",
+"day"
+],
+"s": [
+78.4,
+null
+]
+},
+"kowiki|스플릿-렉스 코스터": {},
+"kowiki|오리온 (롤러코스터)": {
+"dur": [
+180,
+null
+],
+"h": [
+285.4,
+null
+],
+"l": [
+5321.5,
+null
+],
+"opened": [
+"2020-07-02",
+"day"
+],
+"s": [
+90.7,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"kowiki|자이언트 디거": {
+"h": [
+124.7,
+null
+],
+"l": [
+3464.6,
+null
+],
+"manu": [
+"MACK Rides",
+null
+],
+"opened": [
+"2022-03-31",
+"day"
+],
+"s": [
+62.1,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"kowiki|파에톤 (롤러코스터)": {
+"dur": [
+140,
+null
+],
+"h": [
+148.0,
+null
+],
+"l": [
+3280.8,
+null
+],
+"opened": [
+"2007-05-05",
+"day"
+],
+"s": [
+55.9,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"kowiki|후렌치 레볼루션 (롤러코스터)": {
+"h": [
+91.9,
+null
+],
+"l": [
+2066.9,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"1989-07-12",
+"day"
+],
+"s": [
+43.5,
+null
+]
+},
 "nlwiki|Abismo": {
 "dur": [
 60,
@@ -985112,7 +991647,7 @@ null
 },
 "nlwiki|Atlantica SuperSplash": {
 "dur": [
-1200,
+200,
 null
 ],
 "h": [
@@ -985156,7 +991691,7 @@ null
 },
 "nlwiki|Avalanche (Pleasure Beach Blackpool)": {
 "dur": [
-1320,
+82,
 null
 ],
 "l": [
@@ -985178,7 +991713,7 @@ null
 },
 "nlwiki|Avengers Assemble: Flight Force": {
 "dur": [
-1320,
+82,
 null
 ],
 "h": [
@@ -985268,7 +991803,7 @@ null
 },
 "nlwiki|Back Lot Stunt Coaster (Canada's Wonderland)": {
 "dur": [
-240,
+64,
 null
 ],
 "h": [
@@ -985302,7 +991837,7 @@ null
 },
 "nlwiki|Backlot Stunt Coaster (Kings Island)": {
 "dur": [
-240,
+64,
 null
 ],
 "h": [
@@ -985362,7 +991897,7 @@ null
 },
 "nlwiki|Balagos – Flying Flame": {
 "dur": [
-480,
+68,
 null
 ],
 "h": [
@@ -985430,7 +991965,7 @@ null
 },
 "nlwiki|Banshee (achtbaan)": {
 "dur": [
-2400,
+160,
 null
 ],
 "h": [
@@ -985494,7 +992029,7 @@ null
 "month"
 ],
 "dur": [
-1800,
+150,
 null
 ],
 "h": [
@@ -985542,7 +992077,7 @@ null
 },
 "nlwiki|Batman - The Dark Knight": {
 "dur": [
-1200,
+140,
 null
 ],
 "h": [
@@ -985638,7 +992173,7 @@ null
 "day"
 ],
 "dur": [
-120,
+122,
 null
 ],
 "h": [
@@ -985720,7 +992255,7 @@ null
 },
 "nlwiki|Big Dipper (Pleasure Beach Blackpool)": {
 "dur": [
-1680,
+148,
 null
 ],
 "h": [
@@ -985806,7 +992341,7 @@ null
 },
 "nlwiki|Big Loop": {
 "dur": [
-1200,
+80,
 null
 ],
 "h": [
@@ -985840,7 +992375,7 @@ null
 },
 "nlwiki|Big Spin": {
 "dur": [
-3060,
+111,
 null
 ],
 "h": [
@@ -985940,7 +992475,7 @@ null
 },
 "nlwiki|Black Mamba": {
 "dur": [
-2820,
+47,
 null
 ],
 "h": [
@@ -986038,7 +992573,7 @@ null
 },
 "nlwiki|Blue Fire Megacoaster": {
 "dur": [
-1800,
+150,
 null
 ],
 "h": [
@@ -986136,7 +992671,7 @@ null
 "day"
 ],
 "dur": [
-600,
+130,
 null
 ],
 "h": [
@@ -986264,7 +992799,7 @@ null
 },
 "nlwiki|Boomerang Coast to Coaster": {
 "dur": [
-2880,
+108,
 null
 ],
 "h": [
@@ -986388,7 +992923,7 @@ null
 },
 "nlwiki|Calamity Mine": {
 "dur": [
-1200,
+140,
 null
 ],
 "h": [
@@ -986582,7 +993117,7 @@ null
 },
 "nlwiki|Cobra (Walibi Belgium)": {
 "dur": [
-2880,
+108,
 null
 ],
 "h": [
@@ -986616,7 +993151,7 @@ null
 },
 "nlwiki|Colorado Adventure": {
 "dur": [
-3300,
+175,
 null
 ],
 "h": [
@@ -986672,7 +993207,7 @@ null
 },
 "nlwiki|Colossus (Thorpe Park)": {
 "dur": [
-1920,
+92,
 null
 ],
 "h": [
@@ -986778,7 +993313,7 @@ null
 "year"
 ],
 "dur": [
-1200,
+80,
 null
 ],
 "h": [
@@ -986845,6 +993380,10 @@ null
 ]
 },
 "nlwiki|Crazy Bats": {
+"dur": [
+240,
+null
+],
 "h": [
 38.4,
 null
@@ -986876,7 +993415,7 @@ null
 },
 "nlwiki|Crush's Coaster": {
 "dur": [
-3300,
+115,
 null
 ],
 "h": [
@@ -987134,7 +993673,7 @@ null
 },
 "nlwiki|Desert Race": {
 "dur": [
-2940,
+49,
 null
 ],
 "h": [
@@ -987163,6 +993702,10 @@ null
 ]
 },
 "nlwiki|Diamondback": {
+"dur": [
+180,
+null
+],
 "h": [
 230.0,
 null
@@ -987226,7 +993769,7 @@ null
 "day"
 ],
 "dur": [
-3300,
+55,
 null
 ],
 "h": [
@@ -987286,7 +993829,7 @@ null
 },
 "nlwiki|Dominator (Kings Dominion)": {
 "dur": [
-360,
+126,
 null
 ],
 "h": [
@@ -987478,7 +994021,7 @@ null
 "year"
 ],
 "dur": [
-1800,
+210,
 null
 ],
 "h": [
@@ -987624,7 +994167,7 @@ null
 },
 "nlwiki|Dreamcatcher (Bobbejaanland)": {
 "dur": [
-2640,
+164,
 null
 ],
 "h": [
@@ -987654,7 +994197,7 @@ null
 },
 "nlwiki|Dwervelwind": {
 "dur": [
-3120,
+112,
 null
 ],
 "h": [
@@ -987684,7 +994227,7 @@ null
 },
 "nlwiki|Dynamite Express": {
 "dur": [
-3420,
+57,
 null
 ],
 "h": [
@@ -987804,7 +994347,7 @@ null
 },
 "nlwiki|Ednör – L'Attaque": {
 "dur": [
-2160,
+96,
 null
 ],
 "h": [
@@ -987950,7 +994493,7 @@ null
 },
 "nlwiki|Euro-Mir": {
 "dur": [
-2820,
+287,
 null
 ],
 "h": [
@@ -987980,7 +994523,7 @@ null
 "day"
 ],
 "dur": [
-1080,
+198,
 null
 ],
 "h": [
@@ -988014,7 +994557,7 @@ null
 },
 "nlwiki|Excalibur (Frontier City)": {
 "dur": [
-3060,
+171,
 null
 ],
 "h": [
@@ -988092,7 +994635,7 @@ null
 },
 "nlwiki|Fahrenheit (achtbaan)": {
 "dur": [
-1500,
+85,
 null
 ],
 "h": [
@@ -988228,7 +994771,7 @@ null
 "day"
 ],
 "dur": [
-600,
+130,
 null
 ],
 "h": [
@@ -988262,7 +994805,7 @@ null
 "year"
 ],
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -988352,7 +994895,7 @@ null
 },
 "nlwiki|Flight Deck (Canada's Wonderland)": {
 "dur": [
-1680,
+88,
 null
 ],
 "h": [
@@ -988381,6 +994924,10 @@ null
 ]
 },
 "nlwiki|Flight of Fear (Kings Island)": {
+"dur": [
+60,
+null
+],
 "h": [
 74.1,
 null
@@ -988596,7 +995143,7 @@ null
 "year"
 ],
 "dur": [
-1200,
+80,
 null
 ],
 "h": [
@@ -988626,7 +995173,7 @@ null
 },
 "nlwiki|Fujiyama (achtbaan)": {
 "dur": [
-2160,
+216,
 null
 ],
 "h": [
@@ -988750,7 +995297,7 @@ null
 },
 "nlwiki|Fury (Bobbejaanland)": {
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -988806,7 +995353,7 @@ null
 },
 "nlwiki|Fēnix": {
 "dur": [
-3000,
+110,
 null
 ],
 "h": [
@@ -988840,7 +995387,7 @@ null
 },
 "nlwiki|G'sengte Sau": {
 "dur": [
-2400,
+100,
 null
 ],
 "h": [
@@ -988870,7 +995417,7 @@ null
 },
 "nlwiki|Galactica (achtbaan)": {
 "dur": [
-2400,
+100,
 null
 ],
 "h": [
@@ -988918,7 +995465,7 @@ null
 },
 "nlwiki|Galaxy Orbiter": {
 "dur": [
-1620,
+87,
 null
 ],
 "h": [
@@ -988948,7 +995495,7 @@ null
 },
 "nlwiki|GateKeeper (achtbaan)": {
 "dur": [
-2400,
+160,
 null
 ],
 "h": [
@@ -989086,7 +995633,7 @@ null
 },
 "nlwiki|Ghost Chasers": {
 "dur": [
-3000,
+110,
 null
 ],
 "h": [
@@ -989332,7 +995879,7 @@ null
 },
 "nlwiki|Goliath (Six Flags Great America)": {
 "dur": [
-2400,
+100,
 null
 ],
 "h": [
@@ -989486,7 +996033,7 @@ null
 "year"
 ],
 "dur": [
-1920,
+92,
 null
 ],
 "h": [
@@ -989508,7 +996055,7 @@ null
 },
 "nlwiki|Goudurix": {
 "dur": [
-1200,
+80,
 null
 ],
 "h": [
@@ -989564,7 +996111,7 @@ null
 },
 "nlwiki|Gravity Max": {
 "dur": [
-1560,
+146,
 null
 ],
 "h": [
@@ -989598,7 +996145,7 @@ null
 },
 "nlwiki|Great Bear": {
 "dur": [
-3300,
+175,
 null
 ],
 "h": [
@@ -989646,7 +996193,7 @@ null
 "day"
 ],
 "dur": [
-1800,
+150,
 null
 ],
 "h": [
@@ -989748,7 +996295,7 @@ null
 "year"
 ],
 "dur": [
-1980,
+33,
 null
 ],
 "h": [
@@ -989888,7 +996435,7 @@ null
 },
 "nlwiki|Hagrid's Magical Creatures Motorbike Adventure": {
 "dur": [
-3300,
+175,
 null
 ],
 "h": [
@@ -990304,7 +996851,7 @@ null
 },
 "nlwiki|Infusion": {
 "dur": [
-1380,
+83,
 null
 ],
 "h": [
@@ -990326,7 +996873,7 @@ null
 },
 "nlwiki|Invertigo (Kings Island)": {
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -990360,7 +996907,7 @@ null
 },
 "nlwiki|Irn Bru Revolution": {
 "dur": [
-360,
+66,
 null
 ],
 "h": [
@@ -990416,7 +996963,7 @@ null
 },
 "nlwiki|Iron Rattler": {
 "dur": [
-3120,
+112,
 null
 ],
 "h": [
@@ -990713,6 +997260,10 @@ null
 ]
 },
 "nlwiki|K3 Roller Skater": {
+"dur": [
+66,
+null
+],
 "h": [
 42.7,
 null
@@ -990814,7 +997365,7 @@ null
 "day"
 ],
 "dur": [
-600,
+70,
 null
 ],
 "h": [
@@ -990850,6 +997401,10 @@ null
 "closed": [
 "2001",
 "year"
+],
+"dur": [
+120,
+null
 ],
 "h": [
 95.1,
@@ -990946,7 +997501,7 @@ null
 },
 "nlwiki|Kopermijn (achtbaan)": {
 "dur": [
-2100,
+95,
 null
 ],
 "h": [
@@ -990998,7 +997553,7 @@ null
 },
 "nlwiki|Kraken (SeaWorld Orlando)": {
 "dur": [
-120,
+122,
 null
 ],
 "h": [
@@ -991265,6 +997820,10 @@ null
 ]
 },
 "nlwiki|Leap-The-Dips": {
+"dur": [
+60,
+null
+],
 "h": [
 41.0,
 null
@@ -991336,7 +997895,7 @@ null
 },
 "nlwiki|Lightning Racer": {
 "dur": [
-1200,
+140,
 null
 ],
 "h": [
@@ -991370,7 +997929,7 @@ null
 },
 "nlwiki|LikeMe Coaster": {
 "dur": [
-1200,
+80,
 null
 ],
 "h": [
@@ -991638,7 +998197,7 @@ null
 },
 "nlwiki|Magnum XL-200": {
 "dur": [
-2700,
+165,
 null
 ],
 "h": [
@@ -991724,7 +998283,7 @@ null
 },
 "nlwiki|Manta (SeaWorld Orlando)": {
 "dur": [
-2100,
+155,
 null
 ],
 "h": [
@@ -991754,7 +998313,7 @@ null
 },
 "nlwiki|Matterhorn Bobsleds": {
 "dur": [
-420,
+127,
 null
 ],
 "h": [
@@ -991780,7 +998339,7 @@ null
 },
 "nlwiki|Matterhorn-Blitz": {
 "dur": [
-300,
+185,
 null
 ],
 "h": [
@@ -991952,7 +998511,7 @@ null
 },
 "nlwiki|Mighty Canadian Minebuster": {
 "dur": [
-120,
+122,
 null
 ],
 "h": [
@@ -992034,7 +998593,7 @@ null
 "year"
 ],
 "dur": [
-780,
+73,
 null
 ],
 "h": [
@@ -992068,7 +998627,7 @@ null
 },
 "nlwiki|Mine Train (Slagharen)": {
 "dur": [
-120,
+62,
 null
 ],
 "h": [
@@ -992180,7 +998739,7 @@ null
 },
 "nlwiki|Montaña Suiza": {
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -992210,7 +998769,7 @@ null
 "year"
 ],
 "dur": [
-2400,
+100,
 null
 ],
 "h": [
@@ -992273,6 +998832,10 @@ null
 ]
 },
 "nlwiki|Movie Park Studios": {
+"dur": [
+120,
+null
+],
 "l": [
 1745.4,
 null
@@ -992370,7 +998933,7 @@ null
 },
 "nlwiki|Naga Bay": {
 "dur": [
-1500,
+85,
 null
 ],
 "h": [
@@ -992429,6 +998992,10 @@ null
 ]
 },
 "nlwiki|New Texas Giant": {
+"dur": [
+120,
+null
+],
 "h": [
 144.4,
 null
@@ -992860,7 +999427,7 @@ null
 "day"
 ],
 "dur": [
-2580,
+103,
 null
 ],
 "h": [
@@ -992894,7 +999461,7 @@ null
 },
 "nlwiki|Pegasus (Europa-Park)": {
 "dur": [
-600,
+70,
 null
 ],
 "h": [
@@ -992928,7 +999495,7 @@ null
 "year"
 ],
 "dur": [
-3420,
+117,
 null
 ],
 "h": [
@@ -992992,7 +999559,7 @@ null
 },
 "nlwiki|Poseidon (achtbaan)": {
 "dur": [
-3000,
+350,
 null
 ],
 "h": [
@@ -993184,7 +999751,7 @@ null
 },
 "nlwiki|ROAR (Six Flags America)": {
 "dur": [
-3120,
+112,
 null
 ],
 "h": [
@@ -993218,7 +999785,7 @@ null
 },
 "nlwiki|Racer (Kennywood)": {
 "dur": [
-1920,
+92,
 null
 ],
 "h": [
@@ -993368,7 +999935,7 @@ null
 },
 "nlwiki|Raptor (Cedar Point)": {
 "dur": [
-960,
+136,
 null
 ],
 "h": [
@@ -993574,7 +1000141,7 @@ null
 },
 "nlwiki|Ridderstrijd (Avonturenpark Hellendoorn)": {
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -993638,7 +1000205,7 @@ null
 "day"
 ],
 "dur": [
-1080,
+138,
 null
 ],
 "h": [
@@ -993664,7 +1000231,7 @@ null
 },
 "nlwiki|Rioolrat (achtbaan)": {
 "dur": [
-2280,
+98,
 null
 ],
 "l": [
@@ -993690,7 +1000257,7 @@ null
 },
 "nlwiki|Rita (achtbaan)": {
 "dur": [
-1500,
+25,
 null
 ],
 "h": [
@@ -993913,6 +1000480,10 @@ null
 ]
 },
 "nlwiki|Rodelbaan (De Waarbeek)": {
+"dur": [
+60,
+null
+],
 "h": [
 13.1,
 null
@@ -993992,7 +1000563,7 @@ null
 "day"
 ],
 "dur": [
-600,
+130,
 null
 ],
 "h": [
@@ -994022,7 +1000593,7 @@ null
 },
 "nlwiki|Rougarou (achtbaan)": {
 "dur": [
-2400,
+160,
 null
 ],
 "h": [
@@ -994228,7 +1000799,7 @@ null
 },
 "nlwiki|Schweizer Bobbahn (Europa-Park)": {
 "dur": [
-2700,
+105,
 null
 ],
 "h": [
@@ -994254,7 +1000825,7 @@ null
 },
 "nlwiki|Schweizer Bobbahn (Heide-Park)": {
 "dur": [
-2400,
+100,
 null
 ],
 "h": [
@@ -994284,7 +1000855,7 @@ null
 },
 "nlwiki|Scorpion (achtbaan)": {
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -994400,7 +1000971,7 @@ null
 },
 "nlwiki|Seven Dwarfs Mine Train": {
 "dur": [
-1800,
+150,
 null
 ],
 "manu": [
@@ -994486,7 +1001057,7 @@ null
 },
 "nlwiki|Shock (Rainbow MagicLand)": {
 "dur": [
-1200,
+80,
 null
 ],
 "h": [
@@ -994545,6 +1001116,10 @@ null
 ]
 },
 "nlwiki|Shockwave (Drayton Manor)": {
+"dur": [
+120,
+null
+],
 "h": [
 119.8,
 null
@@ -994700,7 +1001275,7 @@ null
 },
 "nlwiki|Sky Rocket (Kennywood)": {
 "dur": [
-300,
+65,
 null
 ],
 "h": [
@@ -994793,6 +1001368,10 @@ null
 "2009-06",
 "month"
 ],
+"dur": [
+180,
+null
+],
 "h": [
 217.8,
 null
@@ -994824,7 +1001403,7 @@ null
 },
 "nlwiki|Sonic Spinball (achtbaan)": {
 "dur": [
-900,
+75,
 null
 ],
 "h": [
@@ -994890,7 +1001469,7 @@ null
 },
 "nlwiki|Speed Monster": {
 "dur": [
-540,
+69,
 null
 ],
 "h": [
@@ -994958,7 +1001537,7 @@ null
 "year"
 ],
 "dur": [
-1500,
+85,
 null
 ],
 "h": [
@@ -995104,7 +1001683,7 @@ null
 },
 "nlwiki|Star Trek: Operation Enterprise": {
 "dur": [
-1440,
+144,
 null
 ],
 "h": [
@@ -995140,6 +1001719,10 @@ null
 "closed": [
 "2003-08-23",
 "day"
+],
+"dur": [
+240,
+null
 ],
 "h": [
 318.2,
@@ -995202,7 +1001785,7 @@ null
 },
 "nlwiki|Storm Runner": {
 "dur": [
-3000,
+50,
 null
 ],
 "h": [
@@ -995236,7 +1001819,7 @@ null
 "year"
 ],
 "dur": [
-2400,
+100,
 null
 ],
 "h": [
@@ -995336,7 +1001919,7 @@ null
 },
 "nlwiki|Superman the Ride": {
 "dur": [
-2100,
+155,
 null
 ],
 "h": [
@@ -995459,6 +1002042,10 @@ null
 ]
 },
 "nlwiki|Superman: Ultimate Flight": {
+"dur": [
+120,
+null
+],
 "manu": [
 "Bolliger & Mabillard",
 null
@@ -995500,7 +1002087,7 @@ null
 "year"
 ],
 "dur": [
-2160,
+96,
 null
 ],
 "h": [
@@ -995582,7 +1002169,7 @@ null
 },
 "nlwiki|Takabisha": {
 "dur": [
-3120,
+112,
 null
 ],
 "h": [
@@ -995826,7 +1002413,7 @@ null
 },
 "nlwiki|The Bat (Kings Island)": {
 "dur": [
-3120,
+112,
 null
 ],
 "h": [
@@ -995856,7 +1002443,7 @@ null
 },
 "nlwiki|The Beast (Kings Island)": {
 "dur": [
-600,
+250,
 null
 ],
 "h": [
@@ -996118,7 +1002705,7 @@ null
 "year"
 ],
 "dur": [
-900,
+135,
 null
 ],
 "h": [
@@ -996186,7 +1002773,7 @@ null
 },
 "nlwiki|The Joker's Jinx": {
 "dur": [
-3360,
+56,
 null
 ],
 "h": [
@@ -996396,7 +1002983,7 @@ null
 },
 "nlwiki|The Wild One (Six Flags America)": {
 "dur": [
-3120,
+112,
 null
 ],
 "h": [
@@ -996498,7 +1003085,7 @@ null
 "day"
 ],
 "dur": [
-2520,
+102,
 null
 ],
 "h": [
@@ -996532,7 +1003119,7 @@ null
 },
 "nlwiki|Thunder Run (Kentucky Kingdom)": {
 "dur": [
-3240,
+114,
 null
 ],
 "h": [
@@ -996596,7 +1003183,7 @@ null
 "year"
 ],
 "dur": [
-360,
+66,
 null
 ],
 "h": [
@@ -996738,7 +1003325,7 @@ null
 },
 "nlwiki|Tom & Jerry (achtbaan)": {
 "dur": [
-300,
+65,
 null
 ],
 "h": [
@@ -996798,7 +1003385,7 @@ null
 },
 "nlwiki|Tonnerre 2 Zeus": {
 "dur": [
-300,
+125,
 null
 ],
 "h": [
@@ -996982,7 +1003569,7 @@ null
 },
 "nlwiki|Toutatis (achtbaan)": {
 "dur": [
-180,
+123,
 null
 ],
 "h": [
@@ -997084,7 +1003671,7 @@ null
 },
 "nlwiki|Troy (Toverland)": {
 "dur": [
-3000,
+110,
 null
 ],
 "h": [
@@ -997166,7 +1003753,7 @@ null
 },
 "nlwiki|Tweestryd": {
 "dur": [
-900,
+75,
 null
 ],
 "h": [
@@ -997234,7 +1003821,7 @@ null
 },
 "nlwiki|Twistrix": {
 "dur": [
-900,
+75,
 null
 ],
 "inv": [
@@ -997322,6 +1003909,10 @@ null
 "closed": [
 "2019",
 "year"
+],
+"dur": [
+454,
+null
 ],
 "h": [
 108.3,
@@ -997432,7 +1004023,7 @@ null
 },
 "nlwiki|Valravn (Cedar Point)": {
 "dur": [
-3480,
+118,
 null
 ],
 "h": [
@@ -997458,7 +1004049,7 @@ null
 },
 "nlwiki|Vampire (Walibi Belgium)": {
 "dur": [
-2160,
+96,
 null
 ],
 "h": [
@@ -997488,7 +1004079,7 @@ null
 },
 "nlwiki|Van Helsing's Factory": {
 "dur": [
-3000,
+110,
 null
 ],
 "h": [
@@ -997556,7 +1004147,7 @@ null
 "day"
 ],
 "dur": [
-2040,
+94,
 null
 ],
 "h": [
@@ -997650,7 +1004241,7 @@ null
 },
 "nlwiki|Viper (Six Flags Great America)": {
 "dur": [
-2700,
+105,
 null
 ],
 "h": [
@@ -997830,7 +1004421,7 @@ null
 },
 "nlwiki|Vogel Rok": {
 "dur": [
-2460,
+101,
 null
 ],
 "h": [
@@ -997868,7 +1004459,7 @@ null
 "year"
 ],
 "dur": [
-600,
+70,
 null
 ],
 "h": [
@@ -997962,7 +1004553,7 @@ null
 "day"
 ],
 "dur": [
-1800,
+150,
 null
 ],
 "h": [
@@ -997996,7 +1004587,7 @@ null
 },
 "nlwiki|Vuoristorata": {
 "dur": [
-900,
+135,
 null
 ],
 "h": [
@@ -998092,7 +1004683,7 @@ null
 "year"
 ],
 "dur": [
-300,
+125,
 null
 ],
 "h": [
@@ -998144,7 +1004735,7 @@ null
 "day"
 ],
 "dur": [
-2280,
+158,
 null
 ],
 "h": [
@@ -998212,7 +1004803,7 @@ null
 "day"
 ],
 "dur": [
-2400,
+40,
 null
 ],
 "h": [
@@ -998370,7 +1004961,7 @@ null
 },
 "nlwiki|Wild Mouse (Pleasure Beach Blackpool)": {
 "dur": [
-1800,
+90,
 null
 ],
 "l": [
@@ -998466,7 +1005057,7 @@ null
 },
 "nlwiki|Wilde Maus (Toverland)": {
 "dur": [
-3000,
+110,
 null
 ],
 "h": [
@@ -998514,7 +1005105,7 @@ null
 },
 "nlwiki|Wile E. Coyote Canyon Blaster": {
 "dur": [
-1680,
+88,
 null
 ],
 "l": [
@@ -998614,7 +1005205,7 @@ null
 },
 "nlwiki|Woodstock Express (Kings Island)": {
 "dur": [
-1800,
+90,
 null
 ],
 "h": [
@@ -998644,7 +1005235,7 @@ null
 },
 "nlwiki|X-Flight (Six Flags Great America)": {
 "dur": [
-900,
+75,
 null
 ],
 "h": [
@@ -998834,7 +1005425,7 @@ null
 "year"
 ],
 "dur": [
-1560,
+86,
 null
 ],
 "h": [
@@ -1004107,6 +1010698,556 @@ null
 ],
 "s": [
 75.2,
+null
+]
+},
+"ptwiki|Dragon Challenge": {
+"dur": [
+145,
+null
+],
+"h": [
+125.0,
+null
+],
+"inv": [
+5,
+null
+],
+"l": [
+3200.1,
+null
+],
+"manu": [
+"Bolliger & Mabillard",
+null
+],
+"opened": [
+"1999",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Firewhip": {
+"dur": [
+96,
+null
+],
+"h": [
+109.3,
+null
+],
+"inv": [
+5,
+null
+],
+"l": [
+2260.5,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"2008",
+"year"
+],
+"s": [
+49.7,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Goliath (Six Flags Over Georgia)": {
+"dur": [
+210,
+null
+],
+"h": [
+200.1,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+4480.0,
+null
+],
+"manu": [
+"Bolliger & Mabillard",
+null
+],
+"opened": [
+"2006-04-01",
+"day"
+],
+"s": [
+70.2,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Hagrid's Magical Creatures Motorbike Adventure": {
+"h": [
+65.6,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+5052.5,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2019",
+"year"
+],
+"s": [
+49.7,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Harry Potter and the Escape from Gringotts": {
+"dur": [
+300,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+1968.5,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2014",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Katapul": {
+"dur": [
+38,
+null
+],
+"h": [
+137.8,
+null
+],
+"inv": [
+1,
+null
+],
+"l": [
+722.1,
+null
+],
+"manu": [
+"Schwarzkopf",
+null
+],
+"opened": [
+"1999",
+"year"
+],
+"s": [
+53.0,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Manta (SeaWorld Orlando)": {
+"dur": [
+156,
+null
+],
+"h": [
+141.1,
+null
+],
+"inv": [
+4,
+null
+],
+"l": [
+3359.6,
+null
+],
+"manu": [
+"Bolliger & Mabillard",
+null
+],
+"opened": [
+"2009",
+"year"
+],
+"s": [
+55.9,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Millennium Force": {
+"dur": [
+140,
+null
+],
+"h": [
+310.0,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+6594.5,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"s": [
+93.2,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Mine-Cart Madness": {
+"inv": [
+0,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Montezum": {
+"dur": [
+58,
+null
+],
+"h": [
+139.1,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+3379.9,
+null
+],
+"manu": [
+"Roller Coaster Corporation of America",
+null
+],
+"opened": [
+"1999",
+"year"
+],
+"s": [
+64.0,
+null
+],
+"type": [
+"Wood",
+null
+]
+},
+"ptwiki|Seven Dwarfs Mine Train": {
+"dur": [
+170,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+6561.7,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"s": [
+34.0,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Star Mountain": {
+"h": [
+75.1,
+null
+],
+"inv": [
+2,
+null
+],
+"l": [
+2399.9,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"1998",
+"year"
+],
+"s": [
+40.0,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Stardust Racers": {
+"h": [
+132.9,
+null
+],
+"inv": [
+1,
+null
+],
+"l": [
+5000.0,
+null
+],
+"manu": [
+"MACK Rides",
+null
+],
+"s": [
+62.1,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Superman The Ride": {
+"dur": [
+155,
+null
+],
+"h": [
+208.0,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+5400.3,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"s": [
+77.1,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|The Incredible Hulk Coaster": {
+"dur": [
+135,
+null
+],
+"h": [
+111.5,
+null
+],
+"inv": [
+7,
+null
+],
+"l": [
+3700.8,
+null
+],
+"manu": [
+"Bolliger & Mabillard",
+null
+],
+"opened": [
+"1999",
+"year"
+],
+"s": [
+67.1,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Tron Lightcycle Power Run": {
+"dur": [
+60,
+null
+],
+"h": [
+78.1,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+3169.3,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"s": [
+59.3,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|VelociCoaster": {
+"h": [
+154.2,
+null
+],
+"inv": [
+4,
+null
+],
+"l": [
+4691.6,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"s": [
+69.6,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Vurang": {
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"1999",
+"year"
+],
+"s": [
+28.0,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"ptwiki|Woody Woodpecker's Nuthouse Coaster": {
+"dur": [
+44,
+null
+],
+"h": [
+27.9,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+679.1,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"1999",
+"year"
+],
+"s": [
+21.7,
+null
+],
+"type": [
+"Steel",
 null
 ]
 }
