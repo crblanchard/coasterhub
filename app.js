@@ -4373,7 +4373,7 @@
           // with the site: 3 from 41 lists): left out. Testing n < 2 let rides
           // on exactly 2 lists in with no place, and their undefined pos broke
           // the sort, so Home's top 10 showed #1, #2, #3, #14... (2026-12-01).
-          if (!g.pos) { one++; low.push({ c: c, n: g.n, score: g.score }); return; }
+          if (!g.pos) { one++; low.push({ c: c, n: g.n, score: g.score, who: g.who, g: g }); return; }
           if (g.under) return;   // the pair's other side: shown inside its row
           rows.push({ c: c, n: g.n, score: g.score, who: g.who, pos: g.pos, g: g });
         });
@@ -4410,11 +4410,12 @@
           low.sort(function (a, b) { return b.score - a.score || b.n - a.n; });
           return '<p class="rnone">' + (rows.length ? one + ' more, on fewer than ' + bar + ' lists:' : 'No Global places here yet (that takes ' + bar + ' lists). Ranked so far:') + '</p>'
             + '<div class="panel rlow">' + (st.allLow ? low : low.slice(0, FOLD)).map(function (r) {
-              var c = r.c, me = R && R[c.id];
-              return '<a class="crow" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">&ndash;</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
+              // Opens in place like the ranked rows above (Carter, 2026-12-10).
+              var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
+              return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">&ndash;</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
                 + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + '</span></span>'
                 + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
-                + '<span class="gmeta"><b></b>' + (me ? '<span class="gy">your #' + me + '</span>' : r.n + (r.n === 1 ? ' list' : ' lists')) + '</span></a>';
+                + '<span class="gmeta"><b></b>' + (me ? '<span class="gy">your #' + me + '</span>' : r.n + (r.n === 1 ? ' list' : ' lists')) + '</span>' + chev + '</a>';
             }).join("") + '</div>'
             + (low.length > FOLD ? '<p class="rnone"><a class="rlowmore" href="#">' + (st.allLow ? "Show fewer" : "Show all " + low.length) + '</a></p>' : '');
         }
