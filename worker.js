@@ -425,6 +425,121 @@ function prettyPage(path) {
   return null;
 }
 
+// ---- Coaster and park pages, filled in on the server (Carter, 2026-12-10:
+// structured data for search, "Reddit definitely"). Both pages draw themselves
+// from script, so a crawler or a link preview (Reddit, iMessage, Discord) saw
+// "Coaster Hub — Coaster" and the generic card. For /park/<park> and
+// /park/<park>/<coaster> the Worker now writes the real title, description,
+// photo and canonical address into the head, plus schema.org JSON-LD
+// (TouristAttraction / AmusementPark and a BreadcrumbList). Exact slugs only:
+// an old or renamed address keeps the generic head and the page's own script
+// still heals it. Any failure serves the page untouched.
+// app.js's slugify, which park and coaster URLs use (rider slugs, slugify()
+// further down, keep apostrophes as dashes and must not change).
+function pageSlug(s) {
+  return String(s == null ? "" : s).toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+let PARK_ROWS = null, PARK_ROWS_AT = 0;
+async function parkRows(env) {
+  if (PARK_ROWS && Date.now() - PARK_ROWS_AT < 600000) return PARK_ROWS;
+  PARK_ROWS = (await env.DB.prepare("SELECT name, lat, lon, region, travel FROM parks").all()).results || [];
+  PARK_ROWS_AT = Date.now();
+  return PARK_ROWS;
+}
+const SITE = "https://coasterhub.org";
+function regionParts(region) {
+  const m = String(region || "").match(/^(.+),\s*US$/);
+  return m ? { addressRegion: m[1], addressCountry: "US" } : (region ? { addressCountry: region } : null);
+}
+function yearOf(d) { const m = String(d || "").match(/^(\d{4})/); return m ? m[1] : null; }
+async function pagePreview(path, env) {
+  const m = path.replace(/\/+$/, "").match(/^\/park\/([^/]+)(?:\/([^/]+))?$/);
+  if (!m || !env.DB) return null;
+  let ps, cs;
+  try { ps = decodeURIComponent(m[1]).toLowerCase(); cs = m[2] ? decodeURIComponent(m[2]).toLowerCase() : null; } catch (e) { return null; }
+  const park = (await parkRows(env)).find(p => pageSlug(p.name) === ps);
+  if (!park) return null;
+  const parkUrl = SITE + "/park/" + pageSlug(park.name);
+  const us = /,\s*US$/.test(park.region || "");
+  const where = park.travel ? "a travelling showman" + (park.region ? " in " + park.region : "") : (park.region || "");
+  const geo = park.lat != null && park.lon != null ? { "@type": "GeoCoordinates", latitude: park.lat, longitude: park.lon } : undefined;
+  const addr = regionParts(park.region);
+  const crumbs = [{ "@type": "ListItem", position: 1, name: "Coaster Hub", item: SITE + "/" },
+                  { "@type": "ListItem", position: 2, name: park.name, item: parkUrl }];
+  if (!cs) {
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n, SUM(closed IS NULL AND COALESCE(yr, 0) <= CAST(strftime('%Y','now') AS INTEGER)) AS open FROM coasters WHERE park = ?").bind(park.name).first();
+    let image = null;
+    try {
+      const pick = await env.DB.prepare("SELECT url FROM park_photo_pick WHERE park = ?").bind(park.name).first().catch(() => null);
+      if (!(pick && pick.url === "none")) {
+        const g = await env.DB.prepare("SELECT url, thumb FROM open_park_gallery WHERE nonfree = 0 AND park = ?1 ORDER BY (url = ?2) DESC, score DESC, width DESC LIMIT 1").bind(park.name, (pick && pick.url) || "").first();
+        image = g && (g.thumb || g.url) || null;
+      }
+    } catch (e) { image = null; }
+    const count = n && n.n ? n.n + " roller coaster" + (n.n === 1 ? "" : "s") + (n.open && n.open !== n.n ? " (" + n.open + " operating)" : "") : "Roller coasters";
+    const desc = count + " at " + park.name + (where ? ", " + where : "") + ": stats, photos and who has ridden them on Coaster Hub.";
+    return {
+      title: park.name, desc, image, canon: parkUrl,
+      ld: [Object.assign({ "@context": "https://schema.org", "@type": "AmusementPark", name: park.name, url: parkUrl, description: desc },
+                         geo ? { geo } : {}, addr ? { address: Object.assign({ "@type": "PostalAddress" }, addr) } : {}, image ? { image } : {}),
+           { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }],
+    };
+  }
+  const rows = (await env.DB.prepare("SELECT id, name, park, type, manu, model, h, s, l, inv, yr, opened, closed FROM coasters WHERE park = ?").bind(park.name).all()).results || [];
+  const c = rows.find(r => pageSlug(r.name) === cs);
+  if (!c) return null;
+  const url = parkUrl + "/" + pageSlug(c.name);
+  let image = null;
+  try { const ph = await coasterPhotos(env, c.id, false, false); image = ph[0] && (ph[0].thumb || ph[0].url) || null; } catch (e) { image = null; }
+  const len = ft => us ? Math.round(ft).toLocaleString("en-US") + " ft" : Math.round(ft * 0.3048).toLocaleString("en-US") + " m";
+  const spd = mph => us ? Math.round(mph) + " mph" : Math.round(mph * 1.609344) + " km/h";
+  const opened = yearOf(c.opened) || (c.yr ? String(c.yr) : null);
+  const nowYear = new Date().getUTCFullYear();
+  const status = c.closed ? "Closed" + (yearOf(c.closed) ? " " + yearOf(c.closed) : "") + "."
+    : opened && Number(opened) > nowYear ? "Opening " + opened + "." : null;
+  const kind = [c.type, "roller coaster"].filter(Boolean).join(" ").replace(/^./, x => x.toUpperCase());
+  // "By Intamin (Intamin Giga)": the model strings mostly carry the maker already.
+  const maker = /^in-house$/i.test(c.manu || "") ? "the park itself" : c.manu ? c.manu + (c.model && c.model !== c.manu && !/^(wood|steel|kiddie)$/i.test(c.model) ? " (" + c.model + ")" : "") : null;
+  const at = park.travel ? " run by " + park.name + (where ? ", " + where : "") : " at " + park.name + (where ? ", " + where : "");
+  const stats = [c.h ? len(c.h) + " tall" : null, c.s ? spd(c.s) : null, c.l ? len(c.l) + " long" : null,
+                 c.inv ? c.inv + " inversion" + (c.inv === 1 ? "" : "s") : null].filter(Boolean).join(", ");
+  const desc = [kind + at + (opened && !(Number(opened) > nowYear) ? ", opened " + opened : "") + ".",
+                maker ? "By " + maker + "." : null, stats ? stats.replace(/^./, x => x.toUpperCase()) + "." : null, status,
+                "Rankings and riders on Coaster Hub."].filter(Boolean).join(" ");
+  crumbs.push({ "@type": "ListItem", position: 3, name: c.name, item: url });
+  return {
+    title: c.name + " at " + park.name, desc, image, canon: url,
+    ld: [Object.assign({ "@context": "https://schema.org", "@type": "TouristAttraction", name: c.name, url, description: desc,
+                         containedInPlace: Object.assign({ "@type": "AmusementPark", name: park.name, url: parkUrl }, addr ? { address: Object.assign({ "@type": "PostalAddress" }, addr) } : {}) },
+                       geo ? { geo } : {}, image ? { image } : {}),
+         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }],
+  };
+}
+async function withPreview(res, path, env) {
+  if (typeof HTMLRewriter === "undefined" || !res.ok || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  let p = null;
+  try { p = await pagePreview(path, env); } catch (e) { p = null; }
+  if (!p) return res;
+  const ldTag = p.ld.map(o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "</script>").join("");
+  const extra = '<link rel="canonical" href="' + escAttr(p.canon) + '">' +
+    '<meta property="og:description" content="' + escAttr(p.desc) + '">' +
+    '<meta property="og:url" content="' + escAttr(p.canon) + '">' +
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Coaster Hub">' +
+    '<meta name="twitter:card" content="' + (p.image ? "summary_large_image" : "summary") + '">' + ldTag;
+  const out = new HTMLRewriter()
+    .on("title", { element(e) { e.setInnerContent(p.title + " — Coaster Hub"); } })
+    .on('meta[name="description"]', { element(e) { e.setAttribute("content", p.desc); } })
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", p.title); } })
+    .on('meta[property="og:image"]', { element(e) { if (p.image) e.setAttribute("content", p.image); } })
+    .on("head", { element(e) { e.append(extra, { html: true }); } })
+    .transform(res);
+  return out;
+}
+function escAttr(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
 async function devSkin(res, env) {
   if (!devAs(env)) return res;
   const type = res.headers.get("content-type") || "";
@@ -3701,10 +3816,10 @@ export default {
         const page = prettyPage(path);
         if (page) {
           const alt = await env.ASSETS.fetch(new Request(new URL(page, request.url).toString(), request));
-          if (alt.ok) return devSkin(alt, env);
+          if (alt.ok) return devSkin(await withPreview(alt, path, env), env);
         }
       }
-      return devSkin(res, env);
+      return devSkin(path.startsWith("/park/") ? await withPreview(res, path, env) : res, env);
     }
     if (!env.DB) return err(503, "database not bound yet");
 

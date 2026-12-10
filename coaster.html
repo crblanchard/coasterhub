@@ -383,9 +383,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // for nothing. The address it arrived on does not go in the back stack.
   var canon=CoasterHub.coasterHref(C);
   if(canon!==location.pathname) history.replaceState(null,'',canon+location.search+location.hash);
-  var link=document.createElement('link');
+  // The Worker may have written one already (worker.js withPreview); one tag, this address.
+  var link=document.querySelector('link[rel="canonical"]')||document.head.appendChild(document.createElement('link'));
   link.rel='canonical'; link.href='https://coasterhub.org'+canon;
-  document.head.appendChild(link);
 
   var meta=parks[C.park]||{};
   document.querySelector('.hero h1').textContent=C.name;
