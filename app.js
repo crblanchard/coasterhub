@@ -4150,10 +4150,9 @@
       var order = (rk.order || []).filter(function (id) {
         var c = byId[id]; if (!c) return false; var k = rideKey(c); if (seen[k]) return false; seen[k] = 1; return true;
       });
-      // A list counts once it has 10 rides (Carter, 2026-10-05): two
-      // half-started picks out of 242 credits read as near-perfect scores and
-      // weighed almost like a full list.
-      if (order.length < 10) return;
+      // Every list counts, however short (Carter, 2026-12-10: "undo the <10
+      // rule"; from 2026-10-05 a list needed 10 rides).
+      if (!order.length) return;
       var D = Math.max((credits && credits[rk.slug]) || 0, order.length), w = Math.min(Math.sqrt(D), 20);
       ws.push(w);
       order.forEach(function (id, pos) {
