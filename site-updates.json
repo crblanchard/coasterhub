@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-10T20:28:25Z",
+   "text": "Follower and following lists sort A to Z regardless of capital letters, and coasters with no known maker show their wood model."
+  },
+  {
    "at": "2026-12-10T00:09:00Z",
    "text": "Coaster pages show which category a ride is in, and every ranked list now counts toward Global, however short. Also: rides still being built no longer count as operating, a cleaner Top Thrill in the skyline."
   },

@@ -2745,7 +2745,7 @@ async function getCategories(env, slug) {
 async function getFollows(env, slug) {
   const SQL = (cols, join, where) =>
     "SELECT " + cols + " FROM follows f JOIN users u ON u.slug = f." + join +
-    " WHERE f." + where + " = ? ORDER BY u.name";
+    " WHERE f." + where + " = ? ORDER BY u.name COLLATE NOCASE";
   const ask = async (cols) => ({
     followers: (await env.DB.prepare(SQL(cols, "follower", "followee")).bind(slug).all()).results,
     following: (await env.DB.prepare(SQL(cols, "followee", "follower")).bind(slug).all()).results,
