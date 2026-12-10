@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-12-08",
+"retrieved": "2026-12-10",
 "images": [
 {
 "source": "enwiki",
@@ -70800,6 +70800,38 @@
 "nonfree": 0,
 "page": "https://coasterpedia.net/wiki/File:Rabalder_(Liseberg)_2012_01.jpg",
 "taken": "2012-06-27"
+},
+{
+"source": "enwiki",
+"ref": "Serpent's Curse",
+"kind": "image",
+"file": "Serpent's Curse's first drop and top hat element close up.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Serpent%27s_Curse%27s_first_drop_and_top_hat_element_close_up.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Serpent%27s_Curse%27s_first_drop_and_top_hat_element_close_up.jpg/1280px-Serpent%27s_Curse%27s_first_drop_and_top_hat_element_close_up.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 675,
+"author": "CoasterBloom",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Serpent%27s_Curse%27s_first_drop_and_top_hat_element_close_up.jpg",
+"taken": "2026-10-29"
+},
+{
+"source": "wikidata",
+"ref": "Q1477806",
+"kind": "image",
+"file": "Nemesis Reborn.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Nemesis_Reborn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Nemesis_Reborn.jpg/1280px-Nemesis_Reborn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 900,
+"author": "Cz98",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:Nemesis_Reborn.jpg",
+"taken": "2024-03-19"
 }
 ]
 }
