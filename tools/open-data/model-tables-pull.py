@@ -5,9 +5,7 @@ An article like Boomerang, SLC, Jet Star or Zyklon often lists every unit
 built, with park, years and, for travelling ones, the showman: the small-park
 and fair rides the infobox pulls never reach.
 
-Starts from English Wikipedia's "Category:Roller coaster models" (and its
-subcategories, one level), follows that category's interlanguage links to the
-same category in LANGS, and saves the wikitext of every article in them that
+Finds list and model articles by search in each of LANGS (SEARCH) and saves the wikitext of every article in them that
 holds a table. Parsing is done later, locally, so a change of mind costs no
 re-pull.
 
@@ -18,7 +16,6 @@ import json, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = 'CoasterHubBot/1.0 (https://coasterhub.org)'
 OUT = 'tools/open-data/wikipedia/model-tables.jsonl'
-ROOT = 'Category:Roller coaster models'
 LANGS = sys.argv[1:] or ['en', 'de', 'fr', 'nl', 'es', 'it', 'pt', 'pl', 'sv']
 
 
@@ -56,26 +53,35 @@ def members(lang, cat, ns):
         time.sleep(1)
 
 
-# The root category's name in each language.
-roots = {'en': ROOT}
-j = get('en', dict(action='query', titles=ROOT, prop='langlinks', lllimit='max'))
-for p in (j or {}).get('query', {}).get('pages', []):
-    for l in p.get('langlinks', []):
-        if l['lang'] in LANGS:
-            roots[l['lang']] = l['title']
-print('roots', roots, file=sys.stderr, flush=True)
+# English has no single models category; the tables live in list articles
+# ("List of Vekoma roller coasters") and model articles. Found by search.
+SEARCH = {
+    'en': ['intitle:"list of" intitle:"roller coasters"', 'intitle:"list of" intitle:rides insource:wikitable',
+           '"roller coaster model" insource:wikitable', 'intitle:"roller coaster" "installations" insource:wikitable'],
+    'de': ['intitle:Liste intitle:Achterbahnen', 'Achterbahnmodell insource:wikitable', 'Achterbahn Modell Standorte insource:wikitable'],
+    'fr': ['intitle:Liste intitle:"montagnes russes"', '"modèle de montagnes russes" insource:wikitable'],
+    'nl': ['intitle:Lijst intitle:achtbanen', 'achtbaanmodel insource:wikitable'],
+    'es': ['intitle:"montañas rusas" intitle:Anexo', '"modelo de montaña rusa" insource:wikitable'],
+    'it': ['intitle:"montagne russe" intitle:Lista', '"modello di montagne russe" insource:wikitable'],
+    'pt': ['intitle:"montanhas-russas" intitle:Lista'],
+    'pl': ['intitle:"kolejek górskich" intitle:Lista'],
+    'sv': ['intitle:Lista intitle:berg-och-dalbanor'],
+}
+
+
+def search(lang, q):
+    j = get(lang, dict(action='query', list='search', srsearch=q, srnamespace='0', srlimit='100'))
+    return [m['title'] for m in (j or {}).get('query', {}).get('search', [])]
+
 
 n = 0
 with open(OUT, 'w') as f:
     for lang in LANGS:
-        if lang not in roots:
-            continue
-        cats = [roots[lang]] + members(lang, roots[lang], 'subcat')
         pages = []
-        for c in cats:
-            pages += [t for t in members(lang, c, 'page') if t not in pages]
+        for q in SEARCH.get(lang, []):
+            pages += [t for t in search(lang, q) if t not in pages]
             time.sleep(1)
-        print(lang, len(cats), 'categories', len(pages), 'articles', file=sys.stderr, flush=True)
+        print(lang, len(pages), 'articles', file=sys.stderr, flush=True)
         for i in range(0, len(pages), 20):
             j = get(lang, dict(action='query', titles='|'.join(pages[i:i + 20]), prop='revisions|pageprops',
                                rvprop='content', rvslots='main', ppprop='wikibase_item'))
