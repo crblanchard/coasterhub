@@ -6742,3 +6742,12 @@ Import ("easy switching", same day): import.html already reads any CSV/xlsx/past
 and picks the park and coaster columns by header or content. The coaster-count and Captain
 Coaster export layouts are unverified (coaster-count.com is unreachable from the sandbox),
 and ride dates in an imported file are not read yet.
+
+## rides.added: when each ride was logged (2026-12-10, migration 409)
+
+Carter: "just want to log it in the backend", no public view and no /updates entry for
+now. rides.added (UTC ISO) is filled by the D1 trigger `rides_added` on every INSERT,
+whichever path writes it (worker.js, imports, SQL), so worker.js was not changed. Rows
+from before 2026-12-10 23:15 UTC are NULL. UPDATEs keep the original time. No API
+returns it; keep it that way until Carter asks for a view. If a test schema or
+staging-seed ever needs it, add the column and trigger there too.
