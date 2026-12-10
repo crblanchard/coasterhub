@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-10T22:42:20Z",
-   "text": "Links to coaster and park pages now show the ride's name, stats and photo when shared on Reddit, iMessage or Discord, and help Google list them. Also: follower lists sort A to Z, and the logo's two words sit a touch closer."
+   "at": "2026-12-10T23:08:37Z",
+   "text": "Shared links to coasters, parks and riders now preview with real details (a rider's count, parks and #1 ride) on Reddit, iMessage or Discord, and help Google list them. Also: follower lists sort A to Z, and the logo's two words sit a touch closer."
   },
   {
    "at": "2026-12-10T00:09:00Z",

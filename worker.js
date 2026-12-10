@@ -455,7 +455,43 @@ function regionParts(region) {
   return m ? { addressRegion: m[1], addressCountry: "US" } : (region ? { addressCountry: region } : null);
 }
 function yearOf(d) { const m = String(d || "").match(/^(\d{4})/); return m ? m[1] : null; }
+// A rider's profile, /user/<slug> (Carter, 2026-12-10: "here's my count"
+// links should read well in a group chat): their name, credits, parks,
+// countries and #1 ride, their picture as the card's image.
+async function riderPreview(path, env) {
+  const m = path.replace(/\/+$/, "").match(/^\/user\/([^/]+)$/);
+  if (!m || !env.DB) return null;
+  let slug;
+  try { slug = decodeURIComponent(m[1]).toLowerCase(); } catch (e) { return null; }
+  const u = await env.DB.prepare("SELECT slug, name, avatar FROM users WHERE slug = ?").bind(slug).first().catch(() => null)
+    || await env.DB.prepare("SELECT slug, name, NULL AS avatar FROM users WHERE slug = ?").bind(slug).first();
+  if (!u) return null;
+  const n = await env.DB.prepare(
+    // A relocated ride is one credit, as app.js rideKey counts it.
+    "SELECT COUNT(DISTINCT COALESCE((SELECT s.ride FROM same_ride s WHERE s.coaster = r.coaster_id), r.coaster_id)) AS credits, COUNT(DISTINCT c.park) AS parks, " +
+    "COUNT(DISTINCT CASE WHEN p.travel = 1 THEN NULL WHEN p.region LIKE '%, US' THEN 'US' ELSE p.region END) AS countries " +
+    "FROM rides r JOIN coasters c ON c.id = r.coaster_id LEFT JOIN parks p ON p.name = c.park WHERE r.user_slug = ?").bind(u.slug).first();
+  let top = null;
+  try {
+    top = await env.DB.prepare("SELECT c.name, c.park FROM rankings k JOIN coasters c ON c.id = k.coaster_id WHERE k.user_slug = ? ORDER BY k.pos LIMIT 1").bind(u.slug).first();
+  } catch (e) { top = null; }
+  const name = u.name || u.slug;
+  const credits = (n && n.credits) || 0, parks = (n && n.parks) || 0, countries = (n && n.countries) || 0;
+  const url = SITE + "/user/" + encodeURIComponent(u.slug);
+  const title = credits ? name + ": " + credits.toLocaleString("en-US") + " coaster credit" + (credits === 1 ? "" : "s") : name + " on Coaster Hub";
+  const desc = [credits ? credits.toLocaleString("en-US") + " credit" + (credits === 1 ? "" : "s") + " at " + parks.toLocaleString("en-US") + " park" + (parks === 1 ? "" : "s")
+      + (countries > 1 ? " in " + countries + " countries" : "") + "." : name + "’s coaster count.",
+    top ? "#1: " + top.name + " (" + top.park + ")." : null,
+    "Rankings, maps and every ride on Coaster Hub."].filter(Boolean).join(" ");
+  const image = u.avatar ? SITE + "/avatars/" + u.avatar : null;
+  return {
+    title, desc, image, small: true, canon: url,
+    ld: [Object.assign({ "@context": "https://schema.org", "@type": "ProfilePage", url, name: title, description: desc,
+                         mainEntity: Object.assign({ "@type": "Person", name, url }, image ? { image } : {}) })],
+  };
+}
 async function pagePreview(path, env) {
+  if (path.startsWith("/user/")) return riderPreview(path, env);
   const m = path.replace(/\/+$/, "").match(/^\/park\/([^/]+)(?:\/([^/]+))?$/);
   if (!m || !env.DB) return null;
   let ps, cs;
@@ -528,8 +564,13 @@ async function withPreview(res, path, env) {
     '<meta property="og:description" content="' + escAttr(p.desc) + '">' +
     '<meta property="og:url" content="' + escAttr(p.canon) + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Coaster Hub">' +
-    '<meta name="twitter:card" content="' + (p.image ? "summary_large_image" : "summary") + '">' + ldTag;
+    '<meta name="twitter:card" content="' + (p.image && !p.small ? "summary_large_image" : "summary") + '">' + ldTag;
+  // The page's own copies of these go (profile.html carries a generic
+  // og:description and og:type), or a preview could read the first one.
+  const drop = { element(e) { e.remove(); } };
   const out = new HTMLRewriter()
+    .on('meta[property="og:description"]', drop).on('meta[property="og:url"]', drop).on('meta[property="og:type"]', drop)
+    .on('meta[property="og:site_name"]', drop).on('meta[name="twitter:card"]', drop).on('link[rel="canonical"]', drop)
     .on("title", { element(e) { e.setInnerContent(p.title + " — Coaster Hub"); } })
     .on('meta[name="description"]', { element(e) { e.setAttribute("content", p.desc); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute("content", p.title); } })
@@ -3819,7 +3860,7 @@ export default {
           if (alt.ok) return devSkin(await withPreview(alt, path, env), env);
         }
       }
-      return devSkin(path.startsWith("/park/") ? await withPreview(res, path, env) : res, env);
+      return devSkin(path.startsWith("/park/") || path.startsWith("/user/") ? await withPreview(res, path, env) : res, env);
     }
     if (!env.DB) return err(503, "database not bound yet");
 

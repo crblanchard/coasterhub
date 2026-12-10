@@ -6727,3 +6727,18 @@ rankings, a coaster's rider count and site totals stay single.
   "This is a Möbius coaster. Count it as two credits?", with the full
   explanation in its tooltip. The three riders ticked automatically by 380
   have no default set.
+
+## Rider profile link previews (2026-12-10)
+
+Carter picked "profile link previews" from the growth ideas. worker.js riderPreview():
+/user/<slug> gets the title "Carter: 610 coaster credits", a description like "610 credits
+at 129 parks in 12 countries. #1: Steel Vengeance (Cedar Point). ...", the avatar as
+og:image (twitter:card summary, not large: the avatar is a 256px square) and ProfilePage
+JSON-LD. Credits count a relocated ride once (same_ride, as app.js rideKey does).
+withPreview now REMOVES the page's own og:description / og:type / og:url / og:site_name /
+twitter:card / canonical before appending its own, because profile.html carried a generic
+og:description.
+Import ("easy switching", same day): import.html already reads any CSV/xlsx/pasted list
+and picks the park and coaster columns by header or content. The coaster-count and Captain
+Coaster export layouts are unverified (coaster-count.com is unreachable from the sandbox),
+and ride dates in an imported file are not read yet.
