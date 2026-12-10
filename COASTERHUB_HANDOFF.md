@@ -6685,6 +6685,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   space": `tools/wordmark-gap.py --narrow` took 9 of the 18 units back out (wordmark
   511 units: brand-word img 145x34, .chlogo 129px / sprite 127.75px, H folds by
   -65.35px, launch .w translateX 43.4px). Store images were not re-rendered.
+  2026-12-10, Carter: "a tiiiiny bit closer": `narrow(p, units=3, at=348, width=511)` on the same
+  nine rasters (wordmark 508 units: brand-word img 144x34, .chlogo 128px / sprite 127px, H folds by
+  -64.6px, launch .w translateX 43px, chLetters H 351-410, u 410-458, b 458-508).
 
 - **1.0.1 sent to TestFlight 2026-12-08** (ios.yml run 47994705847): CH icon, launch
   screen, swipe-back colour, errorPath. MARKETING_VERSION bumped to 1.0.1 because 1.0
