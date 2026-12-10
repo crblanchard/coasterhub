@@ -156,7 +156,11 @@ $('hubsearch').addEventListener('click', function(){ CoasterHub.openSearch(''); 
 // The cards' counts, from the two lists every page already caches.
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function(r){
   var cs=r[0].coasters||[], parks=r[1]||{};
-  $('x_parks').textContent=nf(Object.keys(parks).length)+' parks';
+  // Parks and travelling fair operators apart (Carter, 2026-12-10), two lines
+  // like the Coasters card.
+  var pk=0, fair=0;
+  Object.keys(parks).forEach(function(n){ if(parks[n]&&parks[n].travel) fair++; else pk++; });
+  $('x_parks').innerHTML=nf(pk)+' parks<br>'+nf(fair)+' fair operators';
   // The same words the pages they open use (critique, 2026-10-02).
   // Operating and defunct rather than one total (Carter, 2026-12-04); rides
   // still being built count as neither.
