@@ -1,0 +1,26 @@
+name: Commons coaster categories
+
+# Maps every roller-coaster category on Wikimedia Commons (tools/open-data/
+# commons-cats-pull.py) and commits the result, so rides that only Commons
+# knows about can reach the sources review. Started by hand for now.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/open-data/commons-cats-pull.py --minutes=45
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add tools/open-data/commons-cats.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Commons coaster categories"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
