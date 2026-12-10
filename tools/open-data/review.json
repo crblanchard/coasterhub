@@ -89,61 +89,6 @@
 "status": null
 },
 {
-"name": "The Fly",
-"park": "Canada's Wonderland",
-"refs": [
-{
-"ref": "way/1167305084",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "The Fly",
-"park": "Canada's Wonderland",
-"refs": [
-{
-"ref": "way/1361553511",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "The Fly",
-"park": "Canada's Wonderland",
-"refs": [
-{
-"ref": "way/1361553512",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "The Fly",
-"park": "Canada's Wonderland",
-"refs": [
-{
-"ref": "way/1361553513",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "The Fly",
-"park": "Canada's Wonderland",
-"refs": [
-{
-"ref": "way/899059684",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Treetop Adventure",
 "park": "Canada's Wonderland",
 "refs": [
@@ -182,6 +127,39 @@
 "refs": [
 {
 "ref": "way/914428821",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Tor saneczkowy",
+"park": "Czorsztyn-ski Kluszkowce",
+"refs": [
+{
+"ref": "node/11420298332",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Luge Alpine Coaster",
+"park": "Domaine des Planards",
+"refs": [
+{
+"ref": "way/183147908",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Luge Alpine Coaster de Chamonix",
+"park": "Domaine des Planards",
+"refs": [
+{
+"ref": "way/186887102",
 "source": "osm"
 }
 ],
@@ -331,17 +309,6 @@
 "status": null
 },
 {
-"name": "Josefinas kaiserliche Zauberreise",
-"park": "Europa Park",
-"refs": [
-{
-"ref": "way/163420138",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Madame Freudenreich Curiosités",
 "park": "Europa Park",
 "refs": [
@@ -369,17 +336,6 @@
 "refs": [
 {
 "ref": "way/299513543",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Swiss Bobsleigh Run",
-"park": "Europa Park",
-"refs": [
-{
-"ref": "relation/16290174",
 "source": "osm"
 }
 ],
@@ -584,6 +540,17 @@
 "status": null
 },
 {
+"name": "Bobbahn Jakobsbad",
+"park": "Jakobsbad",
+"refs": [
+{
+"ref": "way/263595874",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Le Bateau des Corsaires",
 "park": "Jardin d'Acclimatation",
 "refs": [
@@ -639,44 +606,11 @@
 "status": null
 },
 {
-"name": "Dragon coaster",
-"park": "Kamine Park",
-"refs": [
-{
-"ref": "way/998037872",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Dream coaster",
 "park": "Kamine Park",
 "refs": [
 {
 "ref": "way/411292264",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Dream coaster",
-"park": "Kamine Park",
-"refs": [
-{
-"ref": "way/998037871",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Dream coaster",
-"park": "Kamine Park",
-"refs": [
-{
-"ref": "way/998037873",
 "source": "osm"
 }
 ],
@@ -787,17 +721,6 @@
 "refs": [
 {
 "ref": "way/679290231",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "The Dragon",
-"park": "Legoland Billund",
-"refs": [
-{
-"ref": "node/3592588233",
 "source": "osm"
 }
 ],
@@ -930,50 +853,6 @@
 "refs": [
 {
 "ref": "node/8180546427",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Cyclops",
-"park": "Noah's Ark Water Park",
-"refs": [
-{
-"ref": "way/1074576439",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Cyclops",
-"park": "Noah's Ark Water Park",
-"refs": [
-{
-"ref": "way/1268339487",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Cyclops",
-"park": "Noah's Ark Water Park",
-"refs": [
-{
-"ref": "way/1268339488",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Little Titans",
-"park": "Noah's Ark Water Park",
-"refs": [
-{
-"ref": "way/1272399772",
 "source": "osm"
 }
 ],
@@ -1178,17 +1057,6 @@
 "status": null
 },
 {
-"name": "Schweinefahrt",
-"park": "Potts Park",
-"refs": [
-{
-"ref": "way/38280042",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Taxi No. 1",
 "park": "Real Madrid World",
 "refs": [
@@ -1359,28 +1227,6 @@
 "refs": [
 {
 "ref": "way/1545742856",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Zeus",
-"park": "Timber Falls Adventure Park",
-"refs": [
-{
-"ref": "way/1039425511",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Zeus",
-"park": "Timber Falls Adventure Park",
-"refs": [
-{
-"ref": "way/1039425512",
 "source": "osm"
 }
 ],
@@ -13744,11 +13590,25 @@
 ],
 "suggestions": [
 {
+"coaster_id": 2043,
+"reason": "similar name, at the park",
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
 "coaster_id": 3124,
 "reason": "similar name, within 5 km",
 "ref": "Dragon's Apprentice (Legoland Dubai)",
 "score": 0.99,
 "source": "coasterpedia"
+},
+{
+"coaster_id": 3465,
+"reason": "similar name, within 5 km",
+"ref": "way/1081737835",
+"score": 0.99,
+"source": "osm"
 },
 {
 "coaster_id": 4634,
@@ -13772,11 +13632,25 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 4823,
+"reason": "similar name, within 5 km",
+"ref": "node/295394132",
+"score": 0.99,
+"source": "osm"
+},
+{
 "coaster_id": 6126,
 "reason": "similar name, within 5 km",
 "ref": "Dragon (Legoland Dubai)",
 "score": 0.99,
 "source": "coasterpedia"
+},
+{
+"coaster_id": 6589,
+"reason": "similar name, within 5 km",
+"ref": "way/27500540",
+"score": 0.99,
+"source": "osm"
 },
 {
 "coaster_id": 6596,
@@ -13816,6 +13690,13 @@
 {
 "coaster_id": 2043,
 "reason": "carries a former name, nearby",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"score": 0.95,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2043,
+"reason": "carries a former name, nearby",
 "ref": "Q7646145",
 "score": 0.95,
 "source": "wikidata"
@@ -13825,6 +13706,27 @@
 "reason": "similar name, within 5 km",
 "ref": "node/10593431315",
 "score": 0.95,
+"source": "osm"
+},
+{
+"coaster_id": 3002,
+"reason": "similar name, within 5 km",
+"ref": "way/1079499178",
+"score": 0.92,
+"source": "osm"
+},
+{
+"coaster_id": 3391,
+"reason": "similar name, within 5 km",
+"ref": "relation/5751999",
+"score": 0.88,
+"source": "osm"
+},
+{
+"coaster_id": 2874,
+"reason": "similar name, within 5 km",
+"ref": "way/116388249",
+"score": 0.87,
 "source": "osm"
 },
 {
@@ -13849,11 +13751,88 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 2679,
+"reason": "similar name, within 5 km",
+"ref": "way/1443292605",
+"score": 0.84,
+"source": "osm"
+},
+{
+"coaster_id": 1326,
+"reason": "similar name, within 5 km",
+"ref": "way/1018545103",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 1705,
+"reason": "similar name, within 5 km",
+"ref": "way/386752559",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 2631,
+"reason": "similar name, within 5 km",
+"ref": "node/10063918857",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 2780,
+"reason": "similar name, within 5 km",
+"ref": "node/13989988821",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 2981,
+"reason": "similar name, within 5 km",
+"ref": "way/843877220",
+"score": 0.8,
+"source": "osm"
+},
+{
 "coaster_id": 3124,
 "reason": "similar name, within 5 km",
 "ref": "Dragon (Legoland Dubai)",
 "score": 0.8,
 "source": "coasterpedia"
+},
+{
+"coaster_id": 3340,
+"reason": "similar name, within 5 km",
+"ref": "way/1017192433",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 3357,
+"reason": "similar name, within 5 km",
+"ref": "node/11414239360",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 3389,
+"reason": "similar name, within 5 km",
+"ref": "node/9449785475",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 3390,
+"reason": "similar name, within 5 km",
+"ref": "node/13192427644",
+"score": 0.8,
+"source": "osm"
+},
+{
+"coaster_id": 3443,
+"reason": "similar name, within 5 km",
+"ref": "node/11414233847",
+"score": 0.8,
+"source": "osm"
 },
 {
 "coaster_id": 6126,

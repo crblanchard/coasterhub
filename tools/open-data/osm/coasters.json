@@ -84,6 +84,21 @@
 "type": "node"
 },
 {
+"id": 295394132,
+"lat": 51.3124717,
+"lon": 8.4377451,
+"tags": {
+"attraction": "alpine_coaster",
+"min_age": "8",
+"min_height": "1",
+"name": "Trapper Slider",
+"tourism": "attraction",
+"website": "https://fortfun.de/attraktion/trapper-slider",
+"wheelchair": "no"
+},
+"type": "node"
+},
+{
 "id": 428470471,
 "lat": 48.2620778,
 "lon": 7.722643,
@@ -173,6 +188,17 @@
 "wheelchair": "no",
 "wikidata": "Q451449",
 "wikipedia": "de:Expedition GeForce"
+},
+"type": "node"
+},
+{
+"id": 508356734,
+"lat": 51.5249049,
+"lon": 6.9678977,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Sommerrodelbahn",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -296,6 +322,27 @@
 "type": "node"
 },
 {
+"id": 745957624,
+"lat": 49.5318285,
+"lon": 11.9656154,
+"tags": {
+"addr:city": "Hirschau",
+"addr:housenumber": "116",
+"addr:postcode": "92242",
+"addr:street": "Wolfgang-Droßbach-Straße",
+"attraction": "alpine_coaster",
+"contact:email": "info@montecoaster.de",
+"contact:phone": "+49 9622 703713",
+"contact:website": "https://sc-montekaolino.de/erlebniswelten/montecoaster/",
+"length": "1050",
+"name": "MonteCoaster - Rodelbahn am weißen Berg",
+"operator": "SC Monte Kaolino GmbH",
+"tourism": "attraction",
+"wheelchair": "no"
+},
+"type": "node"
+},
+{
 "id": 748170122,
 "lat": 54.0756617,
 "lon": 10.7794681,
@@ -336,6 +383,18 @@
 "website:en": "http://www.tokyodisneyresort.jp/en/tdl/atrc/western/mountain/index.html",
 "wikidata": "Q859406",
 "wikipedia": "en:Big Thunder Mountain Railroad"
+},
+"type": "node"
+},
+{
+"id": 907975501,
+"lat": 50.8275179,
+"lon": 15.5233476,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster",
+"tourism": "attraction",
+"wheelchair": "no"
 },
 "type": "node"
 },
@@ -851,6 +910,18 @@
 "tourism": "attraction",
 "wikidata": "Q1104428",
 "wikipedia": "es:Coaster-Express"
+},
+"type": "node"
+},
+{
+"id": 1414399158,
+"lat": 46.1048739,
+"lon": 7.9272172,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Feeblitz Rodelbobbahn",
+"tourism": "attraction",
+"website": "https://www.feeblitz.ch"
 },
 "type": "node"
 },
@@ -1410,6 +1481,18 @@
 "type": "node"
 },
 {
+"id": 2446787101,
+"lat": 50.6014165,
+"lon": 15.8469435,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobová Dráha",
+"phone": "+420 499 940 950",
+"website": "https://mladebuky.cz/bobova-draha-bobovka-buky"
+},
+"type": "node"
+},
+{
 "id": 2458247429,
 "lat": 51.4614584,
 "lon": -0.6501816,
@@ -1750,6 +1833,26 @@
 "attraction": "roller_coaster",
 "name": "Весёлые горки",
 "wheelchair": "no"
+},
+"type": "node"
+},
+{
+"id": 3631695412,
+"lat": 49.1676374,
+"lon": 20.2822879,
+"tags": {
+"attraction": "alpine_coaster",
+"distance": "482",
+"email": "tatrabob@gmail.com",
+"fee": "yes",
+"maxweight": "0.12",
+"min_age": "10",
+"name": "Tatrabob",
+"opening_hours": "Mo-Su 09:00-12:00,13:00-18:00",
+"operator": "Tatranské športové atrakcie s.r.o.",
+"phone": "+421 918 507 992",
+"tourism": "attraction",
+"website": "http://www.tatrabob.sk/"
 },
 "type": "node"
 },
@@ -2214,6 +2317,21 @@
 "attraction": "roller_coaster",
 "name": "The Coaster At Goats On The Roof",
 "tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 4335834786,
+"lat": 50.9559534,
+"lon": -118.150077,
+"tags": {
+"attraction": "alpine_coaster",
+"email": "info@revelstokemountainresort.com",
+"fax": "+1-250-837-4675",
+"name": "Pipe Mountain Coaster",
+"phone": "+1-250-814-0087",
+"tourism": "attraction",
+"website": "https://www.revelstokemountainresort.com/lessons-activities/mountain-coaster"
 },
 "type": "node"
 },
@@ -3198,6 +3316,17 @@
 "type": "node"
 },
 {
+"id": 5808431665,
+"lat": 42.7784952,
+"lon": 1.2997884,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Luge Guzet Express",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
 "id": 5810221079,
 "lat": 24.819893,
 "lon": 121.1831477,
@@ -4119,6 +4248,22 @@
 "type": "node"
 },
 {
+"id": 7429405813,
+"lat": 43.7231053,
+"lon": 18.5595961,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Planinski bob",
+"name:sr": "Планински боб",
+"name:sr-Latn": "Planinski bob",
+"operator": "OC Jahorina",
+"roller_coaster": "station",
+"seasonal": "yes",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
 "id": 7499860347,
 "lat": -8.949799,
 "lon": 13.2928875,
@@ -4258,6 +4403,17 @@
 "type": "node"
 },
 {
+"id": 7748179429,
+"lat": 47.9235768,
+"lon": 7.0298425,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Luge d'été",
+"website": "https://www.lemarkstein.net/"
+},
+"type": "node"
+},
+{
 "id": 7762407211,
 "lat": 49.1355353,
 "lon": 2.5681569,
@@ -4309,6 +4465,17 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "丛林飞龙"
+},
+"type": "node"
+},
+{
+"id": 7852050012,
+"lat": 46.5612778,
+"lon": 13.2529878,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Pendolino",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -5447,6 +5614,22 @@
 "type": "node"
 },
 {
+"id": 9449785475,
+"lat": 46.0245642,
+"lon": 6.6443313,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7 EUR",
+"entrance": "main",
+"fee": "yes",
+"name": "Speed Dragoz",
+"seasonal": "no",
+"tourism": "attraction",
+"url": "https://www.lescarroz.com/lugesurrail/"
+},
+"type": "node"
+},
+{
 "id": 9453681607,
 "lat": 43.7277956,
 "lon": 19.7050372,
@@ -5584,6 +5767,17 @@
 "lon": 114.9619175,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "node"
+},
+{
+"id": 9577875747,
+"lat": 42.5725706,
+"lon": 2.0532304,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Lou Bac Mountain",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -5786,6 +5980,20 @@
 "type": "node"
 },
 {
+"id": 9961450679,
+"lat": 45.2024934,
+"lon": 6.701544,
+"tags": {
+"attraction": "alpine_coaster",
+"contact:phone": "+33 4 79 05 53 07",
+"name": "Norma Loops",
+"opening_hours:url": "https://normaloops.fr/index.php/horaires/",
+"source": "https://www.auvergne-rhone-alpes.developpement-durable.gouv.fr",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
 "id": 9962454099,
 "lat": 57.2680183,
 "lon": 9.6582946,
@@ -5844,6 +6052,17 @@
 "type": "node"
 },
 {
+"id": 10011123247,
+"lat": 47.7236171,
+"lon": 14.3295501,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Wurbauerkogel",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
 "id": 10041158328,
 "lat": 39.6713327,
 "lon": 140.0739985,
@@ -5861,6 +6080,25 @@
 "attraction": "roller_coaster",
 "name": "过山车",
 "tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 10063918857,
+"lat": 49.7601842,
+"lon": 11.4119267,
+"tags": {
+"attraction": "alpine_coaster",
+"length": "1250",
+"maxweight": "150 kg",
+"min_age": "8",
+"min_height": "1.35",
+"name": "Gelber Frankenbob",
+"operator": "Wiegand Erlebnisberge GmbH",
+"tourism": "attraction",
+"website": "https://www.erlebnisfelsen-pottenstein.de/sommersaison/gelber-frankenbob/",
+"wheelchair": "yes",
+"year": "2003"
 },
 "type": "node"
 },
@@ -6117,6 +6355,21 @@
 "type": "node"
 },
 {
+"id": 10657667167,
+"lat": 46.8992959,
+"lon": 25.32858,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "6 EUR",
+"ele": "900",
+"fee": "yes",
+"image": "https://partiatoplita.ro/wp-content/uploads/2024/03/754-2048x1367.jpg",
+"name": "Pista de Bob Alpine Coaster",
+"website": "https://www.partiatoplita.ro"
+},
+"type": "node"
+},
+{
 "id": 10719587498,
 "lat": 53.545985,
 "lon": -6.4605503,
@@ -6288,6 +6541,18 @@
 "wheelchair": "no",
 "wikidata": "Q2202814",
 "wikipedia": "en:Toxic Garden"
+},
+"type": "node"
+},
+{
+"id": 10960610569,
+"lat": 47.4396588,
+"lon": 12.0569587,
+"tags": {
+"attraction": "alpine_coaster",
+"min_age": "3",
+"name": "Drachenflitzer",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -6501,6 +6766,17 @@
 "operator": "Movie Park Germany",
 "tourism": "attraction",
 "wheelchair": "no"
+},
+"type": "node"
+},
+{
+"id": 11135818290,
+"lat": 50.5004471,
+"lon": 9.9423592,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Rhönbob",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -6727,6 +7003,17 @@
 "type": "node"
 },
 {
+"id": 11382496655,
+"lat": 44.0826769,
+"lon": -71.2292361,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Nor'Easter Mountain Coaster",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
 "id": 11383194605,
 "lat": 30.0476747,
 "lon": 31.337644,
@@ -6780,6 +7067,16 @@
 "type": "node"
 },
 {
+"id": 11393428341,
+"lat": 30.1731383,
+"lon": 31.4767346,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes"
+},
+"type": "node"
+},
+{
 "id": 11393428342,
 "lat": 30.1740118,
 "lon": 31.4774045,
@@ -6824,6 +7121,103 @@
 "type": "node"
 },
 {
+"id": 11412843190,
+"lat": 49.4130786,
+"lon": 8.1058482,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Kurpfalz-Coaster",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11414233847,
+"lat": 46.7786729,
+"lon": 9.5413645,
+"tags": {
+"attraction": "alpine_coaster",
+"contact:facebook": "Pradaschier",
+"contact:instagram": "erlebnisbergpradaschier",
+"fee": "yes",
+"name": "Rodelbahn Pradaschier",
+"opening_hours": "Mo-Su 09:30-17:00",
+"phone": "+41 81 356 21 80",
+"tourism": "attraction",
+"website": "https://www.pradaschier.ch/sommer-rodelbahn/"
+},
+"type": "node"
+},
+{
+"id": 11414239360,
+"lat": 47.0922532,
+"lon": 9.2799816,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Floomzer",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11414254390,
+"lat": 46.3267258,
+"lon": 7.2049928,
+"tags": {
+"attraction": "alpine_coaster",
+"contact:website": "http://www.myswitzerland.com/en/alpine-coaster.html",
+"name": "Alpine Coaster",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11414499567,
+"lat": 43.8431234,
+"lon": 18.4156072,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Sunnyland",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11414569020,
+"lat": 48.9505941,
+"lon": -0.8649451,
+"tags": {
+"attraction": "alpine_coaster",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11415141979,
+"lat": 50.4347709,
+"lon": 2.5849803,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Luge 4 Saisons",
+"operator": "Parc d'Olhain",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11415165599,
+"lat": 46.8117826,
+"lon": 13.798584,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Kaiserburg Bob",
+"opening_hours": "10:00-16:00",
+"tourism": "attraction",
+"website": "https://www.badkleinkirchheim.com/en/cable-cars-summer/activities/kaiserburg-bob/"
+},
+"type": "node"
+},
+{
 "id": 11416670005,
 "lat": 50.3826467,
 "lon": 12.4489023,
@@ -6855,6 +7249,53 @@
 "source": "Bavaria DOP 80cm",
 "tourism": "attraction",
 "website": "https://sommerrodeln.de/attraktion/da-voglwuide-sepp/"
+},
+"type": "node"
+},
+{
+"id": 11420289335,
+"lat": 51.012948,
+"lon": 21.5503398,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Rollercoaster",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11420298332,
+"lat": 49.4568284,
+"lon": 20.3139889,
+"tags": {
+"attraction": "alpine_coaster",
+"comment": "tagowanie zgodne z https://wiki.openstreetmap.org/wiki/Tag:attraction%3Dalpine_coaster",
+"name": "Tor saneczkowy",
+"operator": "Czorsztyn-ski",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11420311563,
+"lat": 52.3998725,
+"lon": 16.9786312,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Tor saneczkowy",
+"tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 11420350314,
+"lat": 42.5742559,
+"lon": 2.0673662,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Lou Bac Mountain",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -6905,6 +7346,18 @@
 "minimum_height_requirement": "0.9",
 "name": "LikeMe coaster",
 "old_name": "Viktor's Race;Dongo's Race;De Keverbaan"
+},
+"type": "node"
+},
+{
+"id": 11429334538,
+"lat": 47.4578067,
+"lon": 12.5394291,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Timoks Coaster",
+"tourism": "attraction",
+"website": "https://www.fieberbrunn.com/alpinecoaster"
 },
 "type": "node"
 },
@@ -7008,6 +7461,17 @@
 "type": "node"
 },
 {
+"id": 11527369113,
+"lat": 27.742038,
+"lon": 100.7576754,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "滑道",
+"name:en": "Alpine Coaster"
+},
+"type": "node"
+},
+{
 "id": 11628129111,
 "lat": 48.9098083,
 "lon": 24.6937229,
@@ -7075,6 +7539,19 @@
 "tourism": "attraction",
 "wikidata": "Q874106",
 "wikipedia": "de:Pegasus – Die YoungStar Achterbahn"
+},
+"type": "node"
+},
+{
+"id": 11652498015,
+"lat": 45.505575,
+"lon": 2.8522274,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Super Coaster",
+"start_date": "2024-02",
+"tourism": "attraction",
+"website": "https://superbesse.com/"
 },
 "type": "node"
 },
@@ -7230,6 +7707,22 @@
 "attraction": "roller_coaster",
 "name": "Taka Waka",
 "survey:date": "2024-04-28"
+},
+"type": "node"
+},
+{
+"id": 11871599148,
+"lat": 22.3222875,
+"lon": 103.8665583,
+"tags": {
+"addr:district": "thị xã Sa Pa",
+"addr:housenumber": "Tổ 3",
+"addr:province": "Lào Cai",
+"addr:subdistrict": "phường Cầu Mây",
+"attraction": "alpine_coaster",
+"leisure": "park",
+"name": "Alpine Coaster Sapa",
+"opening_hours": "Mo-Su 08:00-21:00"
 },
 "type": "node"
 },
@@ -7475,6 +7968,19 @@
 "type": "node"
 },
 {
+"id": 12039741522,
+"lat": -36.5032539,
+"lon": 148.3045703,
+"tags": {
+"attraction": "alpine_coaster",
+"min_age": "3",
+"minimum_height_requirement": "1.35 m",
+"name": "Thredbo Alpine Coaster",
+"operator": "EVT Ltd"
+},
+"type": "node"
+},
+{
 "id": 12040467888,
 "lat": 51.1538084,
 "lon": 13.1247193,
@@ -7560,6 +8066,22 @@
 "name": "Dragon Adventure",
 "ref": "153",
 "tourism": "attraction"
+},
+"type": "node"
+},
+{
+"id": 12108494939,
+"lat": 44.368709,
+"lon": 6.6004134,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"min_age": "3",
+"name": "Praloops",
+"opening_hours": "Dec-Mar Mo-Su 10:30-18:30; Jul-Aug Mo-Su 10:30-12:30,13:30-18:30",
+"tourism": "attraction",
+"website": "https://praloops.fr/",
+"wheelchair": "yes"
 },
 "type": "node"
 },
@@ -8029,6 +8551,20 @@
 "type": "node"
 },
 {
+"id": 12684667891,
+"lat": 46.7038761,
+"lon": 8.8130508,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7 CHF / 1 ride; 50 CHF / 10 rides",
+"fee": "yes",
+"name": "Catrina Rodelbahn",
+"roller_coaster": "station",
+"website": "https://www.andermatt-sedrun-disentis.ch/en/service-providers/catrina-rodelbahn"
+},
+"type": "node"
+},
+{
 "id": 12706023271,
 "lat": 28.4419052,
 "lon": -81.4462874,
@@ -8217,6 +8753,17 @@
 "name": "Tabalugas Achterbahn",
 "tourism": "attraction",
 "wheelchair": "no"
+},
+"type": "node"
+},
+{
+"id": 12921099256,
+"lat": 46.4737112,
+"lon": 10.3013047,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Family Bob",
+"website": "https://www.bormio.eu/en/family-bob"
 },
 "type": "node"
 },
@@ -8437,6 +8984,16 @@
 "type": "node"
 },
 {
+"id": 13034415902,
+"lat": 41.5080332,
+"lon": -7.7962999,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster"
+},
+"type": "node"
+},
+{
 "id": 13049474738,
 "lat": 50.0001719,
 "lon": 19.4028551,
@@ -8632,6 +9189,21 @@
 "type": "node"
 },
 {
+"id": 13104449444,
+"lat": 44.7202791,
+"lon": 6.8480667,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Molines Sensation",
+"phone": "+33 4 92 45 83 37",
+"reservation": "no",
+"tourism": "attraction",
+"website": "https://lequeyras.com/offres/luge-molines-sensation-molines-en-queyras-fr-3259580/"
+},
+"type": "node"
+},
+{
 "id": 13113989363,
 "lat": 22.5468877,
 "lon": 113.9778878,
@@ -8692,6 +9264,16 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Balaurul"
+},
+"type": "node"
+},
+{
+"id": 13192427644,
+"lat": 45.3132873,
+"lon": 6.5419793,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "La Mine"
 },
 "type": "node"
 },
@@ -8843,6 +9425,16 @@
 "minimum_height_requirement": "1",
 "name": "Mini-Mouse Cartoon",
 "website": "https://www.parcsaintpaul.fr/attraction-details/mini-mouse-cartoon/"
+},
+"type": "node"
+},
+{
+"id": 13282902186,
+"lat": 50.1771316,
+"lon": 16.9079175,
+"tags": {
+"attraction": "alpine_coaster",
+"website": "https://www.mujkralicak.cz/bobova-draha.htm"
 },
 "type": "node"
 },
@@ -9130,6 +9722,21 @@
 "type": "node"
 },
 {
+"id": 13409818363,
+"lat": 49.380552,
+"lon": -123.0797447,
+"tags": {
+"access": "customers",
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Grouse Gravity Coaster",
+"operator": "Grouse Mountain",
+"operator:type": "business",
+"website": "https://www.grousemountain.com/gravity-coaster"
+},
+"type": "node"
+},
+{
 "id": 13410364136,
 "lat": 52.3911017,
 "lon": 6.4348617,
@@ -9214,6 +9821,24 @@
 "type": "node"
 },
 {
+"id": 13575533993,
+"lat": 50.4247493,
+"lon": 12.966348,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7 EUR",
+"fee": "yes",
+"maxweight": "0.15",
+"min_age": "8",
+"minimum_height_requirement": "1.35 m",
+"name": "O'thal-Coaster",
+"opening_hours": "Mo-Su 10:00-17:00",
+"tourism": "attraction",
+"website": "https://othal.de/sommer/aktiv/othal-coaster/"
+},
+"type": "node"
+},
+{
 "id": 13584089602,
 "lat": 49.4211951,
 "lon": 1.9837403,
@@ -9223,6 +9848,16 @@
 "minimum_height_requirement": "1",
 "name": "L'Aérotrain",
 "website": "https://www.parcsaintpaul.fr/attraction-details/laerotrain/"
+},
+"type": "node"
+},
+{
+"id": 13623542488,
+"lat": 50.2569971,
+"lon": 16.8239656,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Czarna Żmija"
 },
 "type": "node"
 },
@@ -9639,6 +10274,24 @@
 "type": "node"
 },
 {
+"id": 13979082919,
+"lat": 35.7200774,
+"lon": -83.5098672,
+"tags": {
+"addr:city": "Gatlinburg",
+"addr:housenumber": "306",
+"addr:postcode": "37738",
+"addr:state": "TN",
+"addr:street": "Parkway",
+"attraction": "alpine_coaster",
+"name": "Moonshine Mountain Coaster",
+"opening_hours": "Su-Sa 10:00-23:00",
+"tourism": "attraction",
+"website": "https://www.moonshinemountaincoaster.com/"
+},
+"type": "node"
+},
+{
 "id": 13984587354,
 "lat": 23.4312535,
 "lon": 113.2380456,
@@ -9664,6 +10317,23 @@
 "type": "node"
 },
 {
+"id": 13989988821,
+"lat": 45.0896197,
+"lon": 6.0778751,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7.00 EUR",
+"description": "Vivez une descente riche en sensations avec la luge sur rail de l’Alpe d’Huez !\nÉté comme hiver, embarquez pour une aventure palpitante entre virages, bosses et tunnels !",
+"fee": "yes",
+"min_age": "3",
+"name": "Luge sur rail des Bergers",
+"opening_hours": "Jul 04 - Aug 30 09:30-18:45",
+"phone": "+33476803030",
+"website": "https://skipass.alpedhuez.com/ete/tous-les-forfaits/activites-et-animations/luge-sur-rail-4-saisons/"
+},
+"type": "node"
+},
+{
 "id": 13990573352,
 "lat": 42.9276857,
 "lon": -78.3828587,
@@ -9671,6 +10341,18 @@
 "attraction": "roller_coaster",
 "name": "Rolling Thunder",
 "website": "https://www.sixflags.com/darienlake/attractions/rolling-thunder"
+},
+"type": "node"
+},
+{
+"id": 13999582644,
+"lat": 47.1018906,
+"lon": 11.3243696,
+"tags": {
+"attraction": "alpine_coaster",
+"loc_name": "Alpine Coaster Elfer;Sommerrodelbahn Elfer",
+"name": "Elfercoaster Ziel",
+"tourism": "attraction"
 },
 "type": "node"
 },
@@ -9718,6 +10400,18 @@
 "type": "node"
 },
 {
+"id": 14023949773,
+"lat": 37.0902039,
+"lon": -3.4001503,
+"tags": {
+"attraction": "alpine_coaster",
+"distance": "0.800",
+"name": "Trineo Ruso Mirlo Blanco",
+"opening_hours": "10:00-17:15"
+},
+"type": "node"
+},
+{
 "id": 14047397035,
 "lat": 52.2782603,
 "lon": 76.9474793,
@@ -9749,6 +10443,16 @@
 "roller_coaster:type": "wild_mouse",
 "tourism": "attraction",
 "wheelchair": "no"
+},
+"type": "node"
+},
+{
+"id": 14051770366,
+"lat": 50.3568731,
+"lon": 12.8401408,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobová dráha Plešivec"
 },
 "type": "node"
 },
@@ -9984,6 +10688,19 @@
 "type": "node"
 },
 {
+"id": 14352610669,
+"lat": 49.4077326,
+"lon": 18.9321238,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Bobová dráha Alpin Coaster",
+"operator": "Snowparadise Veľká Rača",
+"website": "https://snowparadise.sk/bobova-draha-v-lete/"
+},
+"type": "node"
+},
+{
 "id": 14355009864,
 "lat": 48.8720694,
 "lon": 2.7718663,
@@ -10138,6 +10855,18 @@
 "type": "relation"
 },
 {
+"id": 5751999,
+"lat": 44.4919246,
+"lon": 6.5597827,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "L'Orrian Express",
+"tourism": "attraction",
+"type": "site"
+},
+"type": "relation"
+},
+{
 "id": 6267961,
 "lat": 49.1308944,
 "lon": 2.5739056,
@@ -10208,6 +10937,18 @@
 "attraction": "roller_coaster",
 "name": "Matterhorn Blitz",
 "type": "site"
+},
+"type": "relation"
+},
+{
+"id": 8764004,
+"lat": 55.8856521,
+"lon": -3.2085657,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster",
+"type": "multipolygon",
+"website": "https://www.midlothian.gov.uk/info/200281/snowsports_centre/586/destination_hillend/2"
 },
 "type": "relation"
 },
@@ -10396,6 +11137,19 @@
 "type": "relation"
 },
 {
+"id": 16224888,
+"lat": 45.2039255,
+"lon": 6.7030223,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "NormaLoops",
+"route": "alpine_coaster",
+"type": "route",
+"website": "https://normaloops.fr/"
+},
+"type": "relation"
+},
+{
 "id": 16288299,
 "lat": 48.2637537,
 "lon": 7.7239998,
@@ -10555,6 +11309,22 @@
 "type": "relation"
 },
 {
+"id": 16820978,
+"lat": 50.3839614,
+"lon": 12.4487307,
+"tags": {
+"attraction": "alpine_coaster",
+"brand": "WieLi",
+"description": "Erlebnisbahn",
+"fee": "yes",
+"name": "WieLi",
+"site": "alpine_coaster",
+"tourism": "attraction",
+"type": "site"
+},
+"type": "relation"
+},
+{
 "id": 17186745,
 "lat": 35.1426928,
 "lon": -106.588004,
@@ -10591,6 +11361,22 @@
 "tourism": "attraction",
 "type": "multipolygon",
 "wikipedia": "en:Tornado (Adventureland)"
+},
+"type": "relation"
+},
+{
+"id": 17280769,
+"lat": 61.1569497,
+"lon": 13.2004078,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "90 SEK",
+"fee": "yes",
+"min_age": "3",
+"name": "Mountain Coaster",
+"payment:prepaid_ticket": "only",
+"type": "multipolygon",
+"website": "https://www.skistar.com/sv/vara-skidorter/salen/sommar-i-salen/aktiviteter/mountain-coaster/"
 },
 "type": "relation"
 },
@@ -10756,6 +11542,50 @@
 "type": "relation"
 },
 {
+"id": 21946311,
+"lat": 47.2452455,
+"lon": 10.7076926,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Imst",
+"route": "alpine_coaster",
+"tourism": "attraction",
+"type": "route",
+"website": "https://www.imster-bergbahnen.at/alpine-coaster/"
+},
+"type": "relation"
+},
+{
+"id": 21952438,
+"lat": 50.9095232,
+"lon": 15.3200893,
+"tags": {
+"attraction": "alpine_coaster",
+"construction_date": "2021",
+"name": "Ski&Sun Coaster",
+"operator": "Ski&Sun",
+"route": "alpine_coaster",
+"tourism": "attraction",
+"type": "route",
+"website": "https://skisun.pl/eventy/skisun-coaster/"
+},
+"type": "relation"
+},
+{
+"id": 21952449,
+"lat": 50.7785988,
+"lon": 15.7272103,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Gołębiewski Alpine Coaster",
+"route": "alpine_coaster",
+"tourism": "attraction",
+"type": "route",
+"website": "https://www.golebiewski.pl/mikolajki/caloroczny-tor-saneczkowy"
+},
+"type": "relation"
+},
+{
 "id": 22182969,
 "lat": 42.0391615,
 "lon": -72.6143581,
@@ -10880,6 +11710,84 @@
 "type": "way"
 },
 {
+"id": 26647244,
+"lat": 47.5574914,
+"lon": 10.1428168,
+"tags": {
+"attraction": "alpine_coaster",
+"contact:phone": "+49 8325 252",
+"contact:website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
+"fee": "yes",
+"leisure": "track",
+"lit": "yes",
+"name": "Alpsee Coaster",
+"operator": "BergWelt GmbH & Co.KG",
+"source": "Bavaria Satellite;GPS",
+"tourism": "attraction",
+"wheelchair": "no"
+},
+"type": "way"
+},
+{
+"id": 27500540,
+"lat": 47.560855,
+"lon": 10.1398296,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"fee": "yes",
+"layer": "1",
+"leisure": "track",
+"lit": "yes",
+"name": "Alpsee Coaster",
+"operator": "BergWelt GmbH & Co.KG",
+"phone": "+49 8325 252",
+"source": "Bavaria Satellite;GPS",
+"tourism": "attraction",
+"website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
+"wheelchair": "no"
+},
+"type": "way"
+},
+{
+"id": 27500541,
+"lat": 47.5608901,
+"lon": 10.1394832,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"leisure": "track",
+"lit": "yes",
+"name": "Alpsee Coaster",
+"operator": "BergWelt GmbH & Co.KG",
+"phone": "+49 8325 252",
+"source": "Bavaria Satellite;GPS",
+"tourism": "attraction",
+"website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
+"wheelchair": "no"
+},
+"type": "way"
+},
+{
+"id": 27696975,
+"lat": 48.2645169,
+"lon": 8.1989713,
+"tags": {
+"attraction": "alpine_coaster"
+},
+"type": "way"
+},
+{
+"id": 27756123,
+"lat": 47.2451784,
+"lon": 10.7076667,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1"
+},
+"type": "way"
+},
+{
 "id": 34300977,
 "lat": 36.9647131,
 "lon": -122.0153253,
@@ -10938,6 +11846,35 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Potts Blitz"
+},
+"type": "way"
+},
+{
+"id": 41404011,
+"lat": 48.264864,
+"lon": 8.2003798,
+"tags": {
+"attraction": "alpine_coaster"
+},
+"type": "way"
+},
+{
+"id": 41404013,
+"lat": 48.264994,
+"lon": 8.201153,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1"
+},
+"type": "way"
+},
+{
+"id": 41404014,
+"lat": 48.265309,
+"lon": 8.2015619,
+"tags": {
+"attraction": "alpine_coaster"
 },
 "type": "way"
 },
@@ -11193,6 +12130,16 @@
 "type": "way"
 },
 {
+"id": 62003103,
+"lat": 49.5332133,
+"lon": 11.9650573,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 68705449,
 "lat": 54.3198378,
 "lon": 59.3735022,
@@ -11202,6 +12149,17 @@
 "name": "Весёлые горки",
 "source": "Bing",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 69427182,
+"lat": 46.3612844,
+"lon": 14.1050043,
+"tags": {
+"attraction": "alpine_coaster",
+"note": "monorail",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -12249,6 +13207,35 @@
 "type": "way"
 },
 {
+"id": 115801496,
+"lat": 45.925878,
+"lon": 6.8834452,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 116388249,
+"lat": 47.2418591,
+"lon": 10.7213774,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"ele": "1050",
+"name": "Alpine Coaster Imst",
+"tourism": "attraction",
+"website": "https://www.imster-bergbahnen.at/alpine-coaster/",
+"wheelchair": "limited"
+},
+"type": "way"
+},
+{
 "id": 116587330,
 "lat": 59.9731914,
 "lon": 30.2527208,
@@ -12390,6 +13377,26 @@
 "website": "https://www.portaventuraworld.com/atracciones/tami-tami",
 "wikidata": "Q1979332",
 "wikipedia": "es:Tami Tami"
+},
+"type": "way"
+},
+{
+"id": 119160985,
+"lat": 49.5321888,
+"lon": 11.9642167,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 119160990,
+"lat": 49.5324882,
+"lon": 11.9652722,
+"tags": {
+"aerialway": "drag_lift",
+"attraction": "alpine_coaster"
 },
 "type": "way"
 },
@@ -12561,6 +13568,17 @@
 "lon": 113.1105046,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 134462703,
+"lat": 46.3419888,
+"lon": 11.5771366,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Gardonè",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -12877,6 +13895,20 @@
 "type": "way"
 },
 {
+"id": 161220039,
+"lat": 33.3126242,
+"lon": 35.772592,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "מזחלת הרים",
+"name:en": "Bobsled",
+"name:he": "מזחלת הרים"
+},
+"type": "way"
+},
+{
 "id": 161293672,
 "lat": 51.4033517,
 "lon": -0.5128982,
@@ -13075,6 +14107,58 @@
 "type": "way"
 },
 {
+"id": 177030277,
+"lat": 47.4212489,
+"lon": 13.6224309,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Rittisberg Coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 177433760,
+"lat": 45.7118963,
+"lon": 6.2765554,
+"tags": {
+"attraction": "alpine_coaster",
+"fixme": "position is approximate;find a good way to tag a luge on rails track (all-year)",
+"layer": "1",
+"name": "Luge sur rail",
+"oneway": "yes",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 179249260,
+"lat": 47.4220969,
+"lon": 13.6232486,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Rittisberg Coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 179249261,
+"lat": 47.4219314,
+"lon": 13.6230192,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Rittisberg Coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 179322798,
 "lat": 52.5925968,
 "lon": 1.735901,
@@ -13176,6 +14260,49 @@
 "type": "way"
 },
 {
+"id": 181802347,
+"lat": 48.5143262,
+"lon": 9.5577342,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Sommerrodelbahn Donnstetten",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 183147908,
+"lat": 45.9251164,
+"lon": 6.8803543,
+"tags": {
+"addr:housenumber": "351",
+"addr:street": "Chemin du Pied du Grépon",
+"alt_name": "Luge d'été;Luge 4 saisons",
+"attraction": "alpine_coaster",
+"building": "yes",
+"contact:facebook": "domainedesplanards",
+"contact:instagram": "domaine.des.planards",
+"name": "Luge Alpine Coaster",
+"phone": "+33 4 50 53 08 97",
+"tourism": "attraction",
+"website": "https://www.planards.fr/"
+},
+"type": "way"
+},
+{
+"id": 184779285,
+"lat": 47.4002699,
+"lon": 10.2462025,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 185105170,
 "lat": 33.2651627,
 "lon": 130.2811072,
@@ -13194,6 +14321,82 @@
 "layer": "2",
 "roller_coaster": "track",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 185901209,
+"lat": 40.356283,
+"lon": 116.0137833,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Спуск на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 186887102,
+"lat": 45.9254844,
+"lon": 6.882493,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"layer": "1",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 186887103,
+"lat": 45.9263525,
+"lon": 6.8844001,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"layer": "1",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 186887107,
+"lat": 45.9256566,
+"lon": 6.8827689,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"layer": "1",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 186887109,
+"lat": 45.926523,
+"lon": 6.8847546,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -13364,6 +14567,70 @@
 "type": "way"
 },
 {
+"id": 195116602,
+"lat": 48.2644565,
+"lon": 8.1999258,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1"
+},
+"type": "way"
+},
+{
+"id": 196196041,
+"lat": 49.7619938,
+"lon": 11.4122161,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 196196043,
+"lat": 49.7617223,
+"lon": 11.4120817,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 196196045,
+"lat": 49.7610028,
+"lon": 11.4124681,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 196647820,
+"lat": 49.7616489,
+"lon": 11.4119341,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 196647821,
+"lat": 49.7616728,
+"lon": 11.412027,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 197364385,
 "lat": 49.6025733,
 "lon": 1.0812232,
@@ -13467,6 +14734,17 @@
 "type": "way"
 },
 {
+"id": 204515101,
+"lat": 48.0350522,
+"lon": 6.971455,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Schlitte Mountain",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 205605183,
 "lat": 55.6729903,
 "lon": 12.5669686,
@@ -13480,6 +14758,16 @@
 "wheelchair": "no",
 "wikidata": "Q2177877",
 "wikipedia": "da:Rutschebanen i Tivoli"
+},
+"type": "way"
+},
+{
+"id": 209215467,
+"lat": 49.7604561,
+"lon": 11.4122073,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -13621,6 +14909,40 @@
 "type": "way"
 },
 {
+"id": 220151511,
+"lat": 49.7618858,
+"lon": 11.4130909,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 220151512,
+"lat": 49.7619623,
+"lon": 11.4126854,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 220719062,
+"lat": 47.3192736,
+"lon": 9.3279725,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 221049328,
 "lat": 48.2646652,
 "lon": 7.719724,
@@ -13688,6 +15010,23 @@
 "type": "way"
 },
 {
+"id": 225853042,
+"lat": 39.4793121,
+"lon": -106.0670051,
+"tags": {
+"addr:state": "CO",
+"attraction": "alpine_coaster",
+"building": "yes",
+"layer": "1",
+"name": "Gold Runner Alpine Coaster",
+"seasonal": "summer",
+"source": "Bing",
+"tourism": "attraction",
+"website": "https://summitretreats.net/breckenridge-alpine-slide/"
+},
+"type": "way"
+},
+{
 "id": 226432705,
 "lat": 51.6195937,
 "lon": 6.9764777,
@@ -13697,6 +15036,69 @@
 "name": "Ghost Chaser",
 "tourism": "attraction",
 "wikidata": "Q5557058"
+},
+"type": "way"
+},
+{
+"id": 229824046,
+"lat": 47.402363,
+"lon": 10.245819,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction",
+"visibility": "street"
+},
+"type": "way"
+},
+{
+"id": 229824047,
+"lat": 47.4025857,
+"lon": 10.245698,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction",
+"visibility": "street"
+},
+"type": "way"
+},
+{
+"id": 229824048,
+"lat": 47.4020732,
+"lon": 10.2458965,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"name": "Sommerrodelbahn Söllereck",
+"oneway": "yes",
+"sport": "toboggan",
+"tourism": "attraction",
+"website": "http://www.familienberg-soellereck.de/"
+},
+"type": "way"
+},
+{
+"id": 229824050,
+"lat": 47.4023585,
+"lon": 10.2459296,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"name": "Sommerrodelbahn Söllereck",
+"oneway": "yes",
+"sport": "toboggan",
+"tourism": "attraction",
+"visibility": "street",
+"website": "http://www.familienberg-soellereck.de/"
 },
 "type": "way"
 },
@@ -13736,6 +15138,20 @@
 "roller_coaster": "station",
 "tourism": "attraction",
 "wikidata": "Q14705861"
+},
+"type": "way"
+},
+{
+"id": 231415314,
+"lat": 47.4015461,
+"lon": 10.2454316,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
 },
 "type": "way"
 },
@@ -13783,6 +15199,16 @@
 "website": "https://www.dorneypark.com/play/rides/wild-mouse",
 "wheelchair": "yes",
 "wikipedia": "en:Wild Mouse roller coaster"
+},
+"type": "way"
+},
+{
+"id": 232815739,
+"lat": 49.7614645,
+"lon": 11.4118977,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -14210,6 +15636,19 @@
 "type": "way"
 },
 {
+"id": 251808665,
+"lat": 45.9253945,
+"lon": 6.8815064,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 256457171,
 "lat": 53.7891439,
 "lon": -3.0543341,
@@ -14314,6 +15753,44 @@
 "type": "way"
 },
 {
+"id": 259517838,
+"lat": 48.0354433,
+"lon": 6.9707573,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Schlitte Mountain",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 259517839,
+"lat": 48.0364401,
+"lon": 6.9705106,
+"tags": {
+"attraction": "alpine_coaster",
+"covered": "yes",
+"layer": "-1",
+"name": "Schlitte Mountain",
+"roller_coaster": "track",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 259517840,
+"lat": 48.0358744,
+"lon": 6.9707326,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Schlitte Mountain",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 261946117,
 "lat": 35.4155212,
 "lon": 138.6511532,
@@ -14343,6 +15820,188 @@
 "type": "way"
 },
 {
+"id": 263595874,
+"lat": 47.3193854,
+"lon": 9.3280975,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596264,
+"lat": 47.3167689,
+"lon": 9.3271662,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596265,
+"lat": 47.318184,
+"lon": 9.3274498,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596266,
+"lat": 47.315494,
+"lon": 9.3269627,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596267,
+"lat": 47.315636,
+"lon": 9.3271314,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596268,
+"lat": 47.315775,
+"lon": 9.3269667,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596269,
+"lat": 47.3159227,
+"lon": 9.327732,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596335,
+"lat": 47.3178827,
+"lon": 9.3279214,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596336,
+"lat": 47.3187158,
+"lon": 9.3278121,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596337,
+"lat": 47.31756,
+"lon": 9.3276826,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596338,
+"lat": 47.3172998,
+"lon": 9.3278838,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596662,
+"lat": 47.31618,
+"lon": 9.328338,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263596666,
+"lat": 47.3167484,
+"lon": 9.3280074,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bobbahn Jakobsbad",
+"oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 263643957,
+"lat": 43.4216207,
+"lon": -72.7228405,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
 "id": 266074156,
 "lat": 33.8126695,
 "lon": -117.9203586,
@@ -14362,6 +16021,18 @@
 "website": "https://disneyland.disney.go.com/attractions/disneyland/big-thunder-mountain-railroad/",
 "wikidata": "Q859406",
 "wikipedia": "en:Big Thunder Mountain Railroad"
+},
+"type": "way"
+},
+{
+"id": 267059003,
+"lat": 44.4922708,
+"lon": 6.5599314,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"oneway": "yes",
+"piste:type": "sled"
 },
 "type": "way"
 },
@@ -14487,6 +16158,54 @@
 "wheelchair": "limited",
 "wikidata": "Q13764101",
 "wikipedia": "de:Karacho (Achterbahn)"
+},
+"type": "way"
+},
+{
+"id": 284441855,
+"lat": 46.3413226,
+"lon": 11.5781271,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Gardonè",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 284441856,
+"lat": 46.3417184,
+"lon": 11.5762048,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Coaster Gardonè",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 284441857,
+"lat": 46.3414866,
+"lon": 11.5776058,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Coaster Gardonè",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 284441858,
+"lat": 46.341508,
+"lon": 11.5767993,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Gardonè",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -15001,6 +16720,19 @@
 "type": "way"
 },
 {
+"id": 303205581,
+"lat": 47.5932478,
+"lon": 11.039182,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 304532096,
 "lat": 47.9098897,
 "lon": 106.9220747,
@@ -15106,6 +16838,23 @@
 "type": "way"
 },
 {
+"id": 312091500,
+"lat": 46.4851514,
+"lon": 13.7688513,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Besna Pehta",
+"roller_coaster": "track",
+"seasonal": "spring;summer;autumn",
+"source": "Mapbox",
+"sport": "toboggan",
+"tourism": "attraction",
+"website": "https://kranjska-gora.si/en/activities/summer-toboggan-furious-pehta/"
+},
+"type": "way"
+},
+{
 "id": 312168131,
 "lat": 41.7131098,
 "lon": 12.4481609,
@@ -15152,6 +16901,72 @@
 "name": "サーフコースター　リヴァイアサン",
 "name:en": "Surf Coaster LEVIATHAN",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 316794156,
+"lat": 44.492432,
+"lon": 6.5596019,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "down",
+"layer": "1",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 316794157,
+"lat": 44.4921155,
+"lon": 6.5600569,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "down",
+"layer": "1",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 316794158,
+"lat": 44.4923863,
+"lon": 6.5585324,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "down",
+"layer": "1",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 316794159,
+"lat": 44.4923382,
+"lon": 6.5595644,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 316794160,
+"lat": 44.4915134,
+"lon": 6.5609613,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"oneway": "yes",
+"piste:type": "sled"
 },
 "type": "way"
 },
@@ -15390,6 +17205,33 @@
 "attraction": "roller_coaster",
 "layer": "1",
 "oneway": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 346330717,
+"lat": 45.9259301,
+"lon": 6.8833302,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 346330727,
+"lat": 45.9261025,
+"lon": 6.8836471,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"layer": "1",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
 "roller_coaster": "track"
 },
 "type": "way"
@@ -15674,6 +17516,42 @@
 "type": "way"
 },
 {
+"id": 378346217,
+"lat": 48.514706,
+"lon": 9.5578211,
+"tags": {
+"aerialway": "drag_lift",
+"aerialway:capacity": "120",
+"aerialway:duration": "3",
+"attraction": "alpine_coaster",
+"name": "Sommerrodelbahn Donnstetten"
+},
+"type": "way"
+},
+{
+"id": 378346218,
+"lat": 48.5145377,
+"lon": 9.5598631,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Sommerrodelbahn Donnstetten",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 378346219,
+"lat": 48.5143826,
+"lon": 9.5598905,
+"tags": {
+"attraction": "alpine_coaster",
+"covered": "yes",
+"name": "Sommerrodelbahn Donnstetten",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 383664623,
 "lat": 27.9922418,
 "lon": -81.6912602,
@@ -15720,6 +17598,95 @@
 "attraction": "roller_coaster",
 "name": "Wildfire",
 "operator": "Kolmårdens djurpark",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 386507584,
+"lat": 44.4925822,
+"lon": 6.5583447,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 386507585,
+"lat": 44.4918079,
+"lon": 6.5598173,
+"tags": {
+"attraction": "alpine_coaster",
+"direction": "uphill",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 386508161,
+"lat": 44.4918852,
+"lon": 6.5605138,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"layer": "-1",
+"oneway": "yes",
+"piste:type": "sled",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 386508162,
+"lat": 44.4922018,
+"lon": 6.5593575,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"layer": "-1",
+"oneway": "yes",
+"piste:type": "sled",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 386508164,
+"lat": 44.492026,
+"lon": 6.5603038,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 386508166,
+"lat": 44.4922313,
+"lon": 6.5589394,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"oneway": "yes",
+"piste:type": "sled"
+},
+"type": "way"
+},
+{
+"id": 386752559,
+"lat": 47.8985163,
+"lon": 13.8201916,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "sports_centre",
+"contact:website": "https://www.gruenberg.info/de/wandern-aktivitaeten/attraktionen/sommerrodelbahn-gruenberg-flitzer",
+"name": "Sommerrodelbahn Grünberg-Flitzer",
 "tourism": "attraction"
 },
 "type": "way"
@@ -15798,6 +17765,17 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Tigor Mountain"
+},
+"type": "way"
+},
+{
+"id": 400384191,
+"lat": 40.7090981,
+"lon": -111.557498,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Slide",
+"source": "Bing"
 },
 "type": "way"
 },
@@ -16161,6 +18139,18 @@
 "type": "way"
 },
 {
+"id": 429272062,
+"lat": 35.7898822,
+"lon": -83.5972716,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 431092727,
 "lat": 48.2664206,
 "lon": 7.722811,
@@ -16305,6 +18295,28 @@
 "attraction": "roller_coaster",
 "name": "White Lightning Roller Coaster",
 "roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 435947265,
+"lat": -29.9874302,
+"lon": 151.3009202,
+"tags": {
+"attraction": "alpine_coaster",
+"source": "NSW LPI Base Map",
+"source:date": "2016-08"
+},
+"type": "way"
+},
+{
+"id": 441678194,
+"lat": 51.2286651,
+"lon": 19.433621,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -16459,6 +18471,31 @@
 "type": "way"
 },
 {
+"id": 483213721,
+"lat": 47.4224016,
+"lon": 13.6238246,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Rittisberg Coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 483213722,
+"lat": 47.4223576,
+"lon": 13.6238386,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Rittisberg Coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 484841779,
 "lat": 43.6142507,
 "lon": -89.7895622,
@@ -16509,6 +18546,44 @@
 "fee": "no",
 "name": "Katapul",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 488430941,
+"lat": 50.4884272,
+"lon": 12.5959404,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Allwetter-Bobbahn",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 488430943,
+"lat": 50.4893929,
+"lon": 12.5969687,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Allwetter-Bobbahn",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 488430944,
+"lat": 50.4893033,
+"lon": 12.5966024,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "AllwetterBobbahn",
+"roller_coaster": "track",
+"surface": "metal"
 },
 "type": "way"
 },
@@ -16612,6 +18687,26 @@
 "type": "way"
 },
 {
+"id": 495662193,
+"lat": 40.3557491,
+"lon": 116.0141241,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
 "id": 498508278,
 "lat": 58.1861257,
 "lon": 8.1409407,
@@ -16707,6 +18802,27 @@
 "roller_coaster": "station",
 "tourism": "attraction",
 "wikidata": "Q2403629"
+},
+"type": "way"
+},
+{
+"id": 506105614,
+"lat": 49.7619344,
+"lon": 11.4120206,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 506105618,
+"lat": 49.7618291,
+"lon": 11.4120698,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -17130,6 +19246,17 @@
 "layer": "1",
 "name": "Super Grover's Box Car Derby",
 "roller_coaster": "station"
+},
+"type": "way"
+},
+{
+"id": 550481398,
+"lat": 47.0369011,
+"lon": 10.5798559,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"name": "Schneisenfeger"
 },
 "type": "way"
 },
@@ -17760,6 +19887,26 @@
 "type": "way"
 },
 {
+"id": 570588335,
+"lat": 47.2477556,
+"lon": 10.6968089,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1"
+},
+"type": "way"
+},
+{
+"id": 570588336,
+"lat": 47.248213,
+"lon": 10.6953235,
+"tags": {
+"attraction": "alpine_coaster"
+},
+"type": "way"
+},
+{
 "id": 572218779,
 "lat": 38.5135456,
 "lon": -90.6735858,
@@ -18206,6 +20353,18 @@
 "type": "way"
 },
 {
+"id": 612261390,
+"lat": 45.1704271,
+"lon": 5.5457379,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 612947466,
 "lat": 49.2297923,
 "lon": 6.1581871,
@@ -18588,6 +20747,17 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Mini Express"
+},
+"type": "way"
+},
+{
+"id": 636473546,
+"lat": 40.7108971,
+"lon": -111.5568923,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Slide",
+"source": "Bing"
 },
 "type": "way"
 },
@@ -19167,6 +21337,18 @@
 "type": "way"
 },
 {
+"id": 654582725,
+"lat": 35.7911621,
+"lon": -83.5964673,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 654763697,
 "lat": 41.4855887,
 "lon": -82.6902925,
@@ -19379,6 +21561,20 @@
 "type": "way"
 },
 {
+"id": 656315686,
+"lat": 43.5444466,
+"lon": -71.3698803,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
 "id": 656889969,
 "lat": 19.2956888,
 "lon": -99.2058711,
@@ -19471,6 +21667,98 @@
 "type": "way"
 },
 {
+"id": 657696018,
+"lat": 43.4218079,
+"lon": -72.7214257,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 657696020,
+"lat": 43.4221388,
+"lon": -72.7179192,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 657696023,
+"lat": 43.421941,
+"lon": -72.7198343,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 659333015,
+"lat": 47.595419,
+"lon": 11.0468892,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 659333016,
+"lat": 47.5939781,
+"lon": 11.0453052,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"leisure": "track",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 659333017,
+"lat": 47.5928796,
+"lon": 11.0330002,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"leisure": "track",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 659333018,
+"lat": 47.5921833,
+"lon": 11.0304399,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 660834928,
 "lat": 35.7071843,
 "lon": 139.7523119,
@@ -19513,6 +21801,38 @@
 "oneway": "yes",
 "roller_coaster": "track",
 "tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 662319736,
+"lat": 45.4182203,
+"lon": 6.3677889,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Luge La Comète",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
+},
+"type": "way"
+},
+{
+"id": 662319740,
+"lat": 45.4180851,
+"lon": 6.3681625,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "4.50 EUR",
+"fee": "yes",
+"min_age": "3",
+"name": "Luge La Comète",
+"opening_hours": "Mo-Su 11:00-13:00, 14:00-19:00, We 11:00-13:00, 14:00-20:00",
+"operator": "Saint-François LABELLEMONTAGNE",
+"roller_coaster": "track",
+"roller_coaster:track": "moving",
+"tourism": "attraction",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
 },
 "type": "way"
 },
@@ -19874,6 +22194,68 @@
 "layer": "1",
 "roller_coaster": "track",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 683774789,
+"lat": 48.9504846,
+"lon": -0.8647075,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "1",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 683774790,
+"lat": 48.9502684,
+"lon": -0.8644693,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"level": "1",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 683774792,
+"lat": 48.9493533,
+"lon": -0.8633939,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 683774795,
+"lat": 48.9504867,
+"lon": -0.8641366,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "down",
+"level": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 683774796,
+"lat": 48.9507097,
+"lon": -0.864489,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -21281,6 +23663,16 @@
 "type": "way"
 },
 {
+"id": 730859565,
+"lat": 50.778601,
+"lon": 15.7285849,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track"
+},
+"type": "way"
+},
+{
 "id": 730908539,
 "lat": 32.7672286,
 "lon": -117.2275408,
@@ -21309,6 +23701,34 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Mariehønen"
+},
+"type": "way"
+},
+{
+"id": 735347492,
+"lat": 33.3123196,
+"lon": 35.7721472,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "מזחלת הרים",
+"name:en": "Bobsled",
+"name:he": "מזחלת הרים"
+},
+"type": "way"
+},
+{
+"id": 735347493,
+"lat": 33.313326,
+"lon": 35.7726713,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "2",
+"name": "מזחלת הרים",
+"name:en": "Bobsled",
+"name:he": "מזחלת הרים"
 },
 "type": "way"
 },
@@ -21798,6 +24218,19 @@
 "tourism": "attraction",
 "wikidata": "Q28403757",
 "wikipedia": "en:Icon (roller coaster)"
+},
+"type": "way"
+},
+{
+"id": 815729051,
+"lat": 50.0500525,
+"lon": 11.8118165,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"name": "Alpine Coaster",
+"opening_hours": "Mo-Su 10:00-17:30",
+"website": "https://www.ochsenkopf.info/sommer/alpine-coaster/"
 },
 "type": "way"
 },
@@ -22728,6 +25161,45 @@
 "type": "way"
 },
 {
+"id": 843877219,
+"lat": 45.4181888,
+"lon": 6.3659688,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "4.50 EUR",
+"fee": "yes",
+"min_age": "3",
+"name": "Luge La Comète",
+"opening_hours": "Mo-Su 11:00-13:00, 14:00-19:00, We 11:00-13:00, 14:00-20:00",
+"operator": "Saint-François LABELLEMONTAGNE",
+"roller_coaster": "track",
+"roller_coaster:track": "brake_run",
+"tourism": "attraction",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
+},
+"type": "way"
+},
+{
+"id": 843877220,
+"lat": 45.4183083,
+"lon": 6.3663774,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "4.50 EUR",
+"fee": "yes",
+"layer": "1",
+"min_age": "3",
+"name": "Luge La Comète",
+"opening_hours": "Mo-Su 11:00-13:00, 14:00-19:00, We 11:00-13:00, 14:00-20:00",
+"operator": "Saint-François LABELLEMONTAGNE",
+"roller_coaster": "track",
+"roller_coaster:track": "moving",
+"tourism": "attraction",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
+},
+"type": "way"
+},
+{
 "id": 844463815,
 "lat": 41.4827617,
 "lon": -82.6867966,
@@ -23270,6 +25742,26 @@
 "type": "way"
 },
 {
+"id": 876116215,
+"lat": 48.2651956,
+"lon": 8.2021503,
+"tags": {
+"attraction": "alpine_coaster"
+},
+"type": "way"
+},
+{
+"id": 876116216,
+"lat": 48.2652861,
+"lon": 8.2020844,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"tunnel": "building_passage"
+},
+"type": "way"
+},
+{
 "id": 877268642,
 "lat": 54.2083224,
 "lon": -0.8080013,
@@ -23765,6 +26257,17 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Jurassic Coaster"
+},
+"type": "way"
+},
+{
+"id": 890691314,
+"lat": 51.2298279,
+"lon": 19.4347196,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -24561,6 +27064,46 @@
 "type": "way"
 },
 {
+"id": 961735284,
+"lat": 38.4158144,
+"lon": 48.576474,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "سورتمه ریلی حیران"
+},
+"type": "way"
+},
+{
+"id": 961735285,
+"lat": 38.4156105,
+"lon": 48.577197,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "سورتمه ریلی حیران"
+},
+"type": "way"
+},
+{
+"id": 961735286,
+"lat": 38.4147102,
+"lon": 48.5778224,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "سورتمه ریلی حیران"
+},
+"type": "way"
+},
+{
+"id": 961735287,
+"lat": 38.4143114,
+"lon": 48.5783326,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "سورتمه ریلی حیران"
+},
+"type": "way"
+},
+{
 "id": 961792994,
 "lat": 35.2419079,
 "lon": -101.8320308,
@@ -24577,6 +27120,105 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "Red & White Mousetrap"
+},
+"type": "way"
+},
+{
+"id": 962251157,
+"lat": 50.1519835,
+"lon": 16.8203793,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 962251158,
+"lat": 50.1519541,
+"lon": 16.820521,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 962251159,
+"lat": 50.1519734,
+"lon": 16.8208528,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 962251160,
+"lat": 50.1518749,
+"lon": 16.8220291,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 962251161,
+"lat": 50.1517301,
+"lon": 16.8275953,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"source": "survey;strava",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 962251162,
+"lat": 50.1514156,
+"lon": 16.8233326,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"surface": "metal",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 962251163,
+"lat": 50.1523741,
+"lon": 16.8182064,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"source": "survey;strava",
+"surface": "metal"
 },
 "type": "way"
 },
@@ -24611,6 +27253,21 @@
 "name": "Delfinexpressen",
 "oneway": "yes",
 "roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 963578692,
+"lat": 50.1515662,
+"lon": 16.8235109,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"source": "survey;strava",
+"surface": "metal"
 },
 "type": "way"
 },
@@ -24658,6 +27315,19 @@
 "name": "Ripley's Mountain Coaster",
 "phone": "+1-865-430-7800",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 969995527,
+"lat": 50.151233,
+"lon": 16.823234,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"surface": "metal"
 },
 "type": "way"
 },
@@ -24822,6 +27492,26 @@
 "type": "way"
 },
 {
+"id": 977426896,
+"lat": 45.1707468,
+"lon": 5.5456286,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 977426897,
+"lat": 45.1695929,
+"lon": 5.5457338,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 977451320,
 "lat": 53.8072202,
 "lon": 21.5593578,
@@ -24847,6 +27537,20 @@
 "type": "way"
 },
 {
+"id": 977567071,
+"lat": 50.4523337,
+"lon": 18.1640236,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 977780387,
 "lat": 48.7247462,
 "lon": 37.5875523,
@@ -24863,6 +27567,44 @@
 "lon": 37.5857214,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 978378630,
+"lat": 45.1715173,
+"lon": 5.5455443,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 978721327,
+"lat": 45.2730432,
+"lon": 6.052856,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7 EUR",
+"fee": "yes",
+"name": "Wizluge",
+"operator": "Station des 7 Laux",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 980227628,
+"lat": 47.4223473,
+"lon": 13.6238363,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Rittisberg Coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
 },
 "type": "way"
 },
@@ -25101,6 +27843,35 @@
 "type": "way"
 },
 {
+"id": 1000645455,
+"lat": 45.2727553,
+"lon": 6.0546473,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7 EUR",
+"fee": "yes",
+"name": "Wizluge",
+"operator": "Station des 7 Laux",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1000645456,
+"lat": 45.2727795,
+"lon": 6.0542875,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7 EUR",
+"fee": "yes",
+"layer": "1",
+"name": "Wizluge",
+"operator": "Station des 7 Laux",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1001087342,
 "lat": 35.7941729,
 "lon": -83.5285642,
@@ -25247,6 +28018,19 @@
 "type": "way"
 },
 {
+"id": 1012579734,
+"lat": 40.7104761,
+"lon": -111.5564188,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Slide",
+"source": "Bing"
+},
+"type": "way"
+},
+{
 "id": 1014130329,
 "lat": 37.4298546,
 "lon": 122.1150206,
@@ -25283,11 +28067,656 @@
 "type": "way"
 },
 {
+"id": 1017192431,
+"lat": 44.0542657,
+"lon": -71.1081471,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017192432,
+"lat": 44.0541409,
+"lon": -71.1080631,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017192433,
+"lat": 44.0534842,
+"lon": -71.1066942,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017192434,
+"lat": 44.0552157,
+"lon": -71.1097572,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017192435,
+"lat": 44.0550874,
+"lon": -71.1096002,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203352,
+"lat": 43.5430602,
+"lon": -71.3670169,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203353,
+"lat": 43.5432394,
+"lon": -71.367448,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203354,
+"lat": 43.5438169,
+"lon": -71.3683717,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203355,
+"lat": 43.5443693,
+"lon": -71.3692079,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203356,
+"lat": 43.5446752,
+"lon": -71.3699076,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203357,
+"lat": 43.5444388,
+"lon": -71.3705679,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203358,
+"lat": 43.5444553,
+"lon": -71.370425,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203359,
+"lat": 43.5444466,
+"lon": -71.370481,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203360,
+"lat": 43.5440607,
+"lon": -71.3678713,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203361,
+"lat": 43.5447066,
+"lon": -71.3692949,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203362,
+"lat": 43.5428583,
+"lon": -71.3668141,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017203363,
+"lat": 43.5432509,
+"lon": -71.3664759,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017915964,
+"lat": 43.6226964,
+"lon": -72.7968345,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "The Beast Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017915965,
+"lat": 43.6213833,
+"lon": -72.7969317,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "The Beast Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017915970,
+"lat": 43.6241808,
+"lon": -72.7971666,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "The Beast Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946116,
+"lat": 42.6220581,
+"lon": -72.8738795,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946117,
+"lat": 42.622628,
+"lon": -72.8709766,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946118,
+"lat": 42.6227859,
+"lon": -72.8716942,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946119,
+"lat": 42.6228161,
+"lon": -72.8715769,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946120,
+"lat": 42.6227796,
+"lon": -72.8715566,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946121,
+"lat": 42.6223445,
+"lon": -72.8737216,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946122,
+"lat": 42.6222524,
+"lon": -72.8732317,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946123,
+"lat": 42.6216749,
+"lon": -72.8753932,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1017946124,
+"lat": 42.6222401,
+"lon": -72.8744156,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018277341,
+"lat": 42.5530361,
+"lon": -73.2927125,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018277342,
+"lat": 42.5535519,
+"lon": -73.2920881,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018277343,
+"lat": 42.554807,
+"lon": -73.2914928,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018277344,
+"lat": 42.5547737,
+"lon": -73.2915693,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018277345,
+"lat": 42.554304,
+"lon": -73.2918767,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018277346,
+"lat": 42.5538402,
+"lon": -73.2921428,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018287740,
+"lat": 42.2610143,
+"lon": -78.6900955,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Sky Flyer Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018287741,
+"lat": 42.2615171,
+"lon": -78.6886804,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Sky Flyer Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018287742,
+"lat": 42.2611022,
+"lon": -78.6908085,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Sky Flyer Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018314078,
+"lat": 41.1885048,
+"lon": -74.5062185,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018328563,
+"lat": 41.1868202,
+"lon": -74.5053221,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018328564,
+"lat": 41.1867439,
+"lon": -74.5051445,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018328565,
+"lat": 41.1880644,
+"lon": -74.5069288,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018328566,
+"lat": 41.1871241,
+"lon": -74.5058648,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018357453,
+"lat": 41.0488358,
+"lon": -75.3485659,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
 "id": 1018527613,
 "lat": 30.3204772,
 "lon": 121.1769831,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1018545102,
+"lat": 41.049506,
+"lon": -75.3481698,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018545103,
+"lat": 41.0490278,
+"lon": -75.3482754,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018545104,
+"lat": 41.0502507,
+"lon": -75.3486836,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018545105,
+"lat": 41.0500682,
+"lon": -75.3480489,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018553556,
+"lat": 35.7922392,
+"lon": -83.5970426,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1018553557,
+"lat": 35.7919292,
+"lon": -83.5966801,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1018553558,
+"lat": 35.7926141,
+"lon": -83.5967756,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1018553559,
+"lat": 35.7926255,
+"lon": -83.5973273,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -25399,6 +28828,18 @@
 "type": "way"
 },
 {
+"id": 1022802802,
+"lat": 48.063034,
+"lon": 7.0221223,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"fee": "yes",
+"source": "cadastre-dgi-fr source : Direction Générale des Finances Publiques - Cadastre. Mise à jour : 2022"
+},
+"type": "way"
+},
+{
 "id": 1023370509,
 "lat": 43.2685964,
 "lon": 5.7290593,
@@ -25407,6 +28848,18 @@
 "layer": "1",
 "name": "Gold Rush",
 "railway": "miniature"
+},
+"type": "way"
+},
+{
+"id": 1024834570,
+"lat": 46.025416,
+"lon": 6.6471063,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Speed Dragoz",
+"roller_coaster": "track",
+"roller_coaster:track": "moving"
 },
 "type": "way"
 },
@@ -25627,6 +29080,20 @@
 "type": "way"
 },
 {
+"id": 1050880748,
+"lat": 35.7092851,
+"lon": -83.5058985,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"layer": "1",
+"name": "Rail Runner",
+"roller_coaster": "station",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 1051179068,
 "lat": 42.2012944,
 "lon": -79.4213806,
@@ -25645,6 +29112,22 @@
 "manufacturer": "SBF-VISA Group",
 "name": "Ladybird Loop",
 "website": "https://www.emeraldpark.ie/attraction/lady-bird-loop/"
+},
+"type": "way"
+},
+{
+"id": 1052394558,
+"lat": 31.9925821,
+"lon": 112.0232232,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "Adult: Uplink 40 CNY, Down 60 CNY, Roundtrip 80 CNY. Children (under 130cm): Uplink 30 CNY, Down 40 CNY, Roundtrip 50 CNY.",
+"fee": "yes",
+"name": "隆中滑道",
+"name:en": "Longzhong Slideway",
+"name:ja": "隆中滑走路",
+"name:ko": "중앙 활주로",
+"name:zh": "隆中滑道"
 },
 "type": "way"
 },
@@ -26023,6 +29506,91 @@
 "type": "way"
 },
 {
+"id": 1079499178,
+"lat": 46.7668314,
+"lon": 6.3577135,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"charge": "7.00 EUR",
+"descent": "103 m",
+"distance": "710 m",
+"email": "contact@smmo-metabief.com",
+"fee": "yes",
+"fixme": "Emprise à corriger",
+"min_age": "3",
+"name": "La luge des cimes",
+"phone": "+33 3 81 49 20 00",
+"start_date": "2022-07-14",
+"tourism": "attraction",
+"website": "https://www.tourisme-metabief.com/fiche/luge-sur-rails-de-metabief"
+},
+"type": "way"
+},
+{
+"id": 1080158387,
+"lat": 35.7932009,
+"lon": -83.5965056,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1080158388,
+"lat": 35.7926889,
+"lon": -83.5963684,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1080158389,
+"lat": 35.7893047,
+"lon": -83.5969734,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1080158768,
+"lat": 35.7912799,
+"lon": -83.5969416,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1080158769,
+"lat": 35.7906082,
+"lon": -83.5970132,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1080457385,
 "lat": 35.8194871,
 "lon": -83.5768337,
@@ -26055,6 +29623,95 @@
 "type": "way"
 },
 {
+"id": 1081737829,
+"lat": 48.1368033,
+"lon": 7.0878527,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "service",
+"roller_coaster": "station"
+},
+"type": "way"
+},
+{
+"id": 1081737830,
+"lat": 48.1369586,
+"lon": 7.0875449,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Tricky Track",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1081737831,
+"lat": 48.1368122,
+"lon": 7.0876944,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Tricky Track",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1081737832,
+"lat": 48.1387266,
+"lon": 7.0869317,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Tricky Track",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1081737833,
+"lat": 48.137906,
+"lon": 7.0874492,
+"tags": {
+"aerialway": "drag_lift",
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Tricky Track",
+"roller_coaster": "track",
+"roller_coaster:lift_hill": "cable_lift",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1081737834,
+"lat": 48.1373113,
+"lon": 7.0878217,
+"tags": {
+"aerialway": "drag_lift",
+"attraction": "alpine_coaster",
+"name": "Tricky Track",
+"roller_coaster": "track",
+"roller_coaster:lift_hill": "cable_lift"
+},
+"type": "way"
+},
+{
+"id": 1081737835,
+"lat": 48.1367404,
+"lon": 7.0881713,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "commercial",
+"email": "info@tricky-track.com",
+"name": "Tricky Track",
+"phone": "+33 6 15 10 86 82",
+"start_date": "2019",
+"tourism": "attraction",
+"website": "https://www.tricky-track.com/"
+},
+"type": "way"
+},
+{
 "id": 1081798276,
 "lat": 50.6971047,
 "lon": 4.5851054,
@@ -26071,11 +29728,154 @@
 "type": "way"
 },
 {
+"id": 1082178194,
+"lat": 46.3627158,
+"lon": 14.1048617,
+"tags": {
+"attraction": "alpine_coaster",
+"note": "monorail",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1082178195,
+"lat": 46.362533,
+"lon": 14.104853,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"note": "monorail",
+"roller_coaster": "track",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1082252126,
+"lat": 35.7895724,
+"lon": -83.5969104,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1082252127,
+"lat": 35.7898583,
+"lon": -83.5968307,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1083697417,
 "lat": 41.4406044,
 "lon": -81.7576121,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1084609818,
+"lat": 47.6151889,
+"lon": 10.4961408,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Alpspitz Coaster",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1084609819,
+"lat": 47.616737,
+"lon": 10.4960884,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpspitz Coaster",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1084609820,
+"lat": 47.6156967,
+"lon": 10.4962994,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpspitz Coaster",
+"tourism": "attraction",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1085144425,
+"lat": 43.544445,
+"lon": -71.3708851,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1085144426,
+"lat": 43.5443735,
+"lon": -71.3705821,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1085144427,
+"lat": 43.543138,
+"lon": -71.3666839,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"layer": "2",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1085144428,
+"lat": 43.5430157,
+"lon": -71.3668993,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "up",
+"layer": "1",
+"name": "Gunstock Mountain Coaster",
+"oneway": "yes",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -26102,6 +29902,65 @@
 "type": "way"
 },
 {
+"id": 1086582246,
+"lat": 47.6126467,
+"lon": 10.4970726,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Alpspitz Coaster",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1086582247,
+"lat": 47.6172365,
+"lon": 10.4953593,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpspitz Coaster",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1086582248,
+"lat": 47.613726,
+"lon": 10.4966864,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"name": "Alpspitz Coaster",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1087062204,
+"lat": 48.349514,
+"lon": 24.4083129,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"name": "Rodelban Буковель",
+"name:uk": "Rodelban Буковель"
+},
+"type": "way"
+},
+{
+"id": 1087062205,
+"lat": 48.3546632,
+"lon": 24.4082517,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"name": "Rodelban Буковель",
+"name:uk": "Родельбан Буковель"
+},
+"type": "way"
+},
+{
 "id": 1087781049,
 "lat": 44.9114529,
 "lon": 0.9331258,
@@ -26111,6 +29970,181 @@
 "min_age": "3",
 "name": "Chevaux galopants",
 "surface": "grass"
+},
+"type": "way"
+},
+{
+"id": 1089488566,
+"lat": 43.4221683,
+"lon": -72.7206892,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488567,
+"lat": 43.4221122,
+"lon": -72.7209329,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "2",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488632,
+"lat": 43.4221023,
+"lon": -72.7199182,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488633,
+"lat": 43.4221244,
+"lon": -72.7189465,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488634,
+"lat": 43.4216172,
+"lon": -72.7217927,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "2",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488635,
+"lat": 43.4216088,
+"lon": -72.7220138,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488636,
+"lat": 43.4221017,
+"lon": -72.7204207,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488637,
+"lat": 43.4215813,
+"lon": -72.7220932,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488638,
+"lat": 43.4215717,
+"lon": -72.7221839,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488639,
+"lat": 43.4216343,
+"lon": -72.7219569,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488640,
+"lat": 43.4221505,
+"lon": -72.7184477,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488641,
+"lat": 43.4221192,
+"lon": -72.7185655,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488642,
+"lat": 43.421368,
+"lon": -72.7226112,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1089488643,
+"lat": 43.4216406,
+"lon": -72.7220219,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Timber Ripper Mountain Coaster",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -26271,6 +30305,27 @@
 "type": "way"
 },
 {
+"id": 1099299082,
+"lat": 49.7620179,
+"lon": 11.4121335,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1099299083,
+"lat": 49.7619385,
+"lon": 11.4121972,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1100731744,
 "lat": 41.6521148,
 "lon": -93.5000038,
@@ -26421,6 +30476,167 @@
 "type": "way"
 },
 {
+"id": 1109970014,
+"lat": 15.996408,
+"lon": 107.9898479,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970015,
+"lat": 15.9966169,
+"lon": 107.9900954,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970016,
+"lat": 15.997053,
+"lon": 107.9895958,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970017,
+"lat": 15.9971154,
+"lon": 107.9897264,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970022,
+"lat": 15.9971326,
+"lon": 107.9891119,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970023,
+"lat": 15.9971254,
+"lon": 107.9891243,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970024,
+"lat": 15.997182,
+"lon": 107.9897079,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970025,
+"lat": 15.9964475,
+"lon": 107.989418,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970026,
+"lat": 15.996435,
+"lon": 107.9894238,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970027,
+"lat": 15.9966202,
+"lon": 107.9897062,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "2",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970028,
+"lat": 15.9966329,
+"lon": 107.9900783,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "3",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970029,
+"lat": 15.9969189,
+"lon": 107.9902895,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970030,
+"lat": 15.9966072,
+"lon": 107.9901019,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970031,
+"lat": 15.9969246,
+"lon": 107.9902988,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1109970032,
+"lat": 15.9968138,
+"lon": 107.9896157,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1112237704,
 "lat": -27.9578246,
 "lon": 153.4263702,
@@ -26548,6 +30764,33 @@
 "type": "way"
 },
 {
+"id": 1124161289,
+"lat": 47.4012988,
+"lon": 10.2455552,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1124161290,
+"lat": 47.4017587,
+"lon": 10.2457527,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction",
+"visibility": "street"
+},
+"type": "way"
+},
+{
 "id": 1125690727,
 "lat": 40.1508324,
 "lon": -77.0313537,
@@ -26555,6 +30798,31 @@
 "attraction": "roller_coaster",
 "name": "Cyclone",
 "operator": "Williams Grove Amusement Park"
+},
+"type": "way"
+},
+{
+"id": 1130857980,
+"lat": 35.7931817,
+"lon": -83.5962799,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1130857981,
+"lat": 35.7928689,
+"lon": -83.5961738,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Smoky Mountain Alpine Coaster",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -26616,6 +30884,21 @@
 "name:en": "Happy Coaster",
 "name:hy": "Ուրախ Քոսթեր",
 "name:ru": "Весёлый коастер"
+},
+"type": "way"
+},
+{
+"id": 1136397136,
+"lat": 48.9078708,
+"lon": -0.4756531,
+"tags": {
+"attraction": "alpine_coaster",
+"contact:city": "Clécy",
+"contact:phone": "+332 31 68 63 64",
+"contact:postcode": "14570",
+"name": "Clécy Gliss",
+"tourism": "attraction",
+"website": "https://luge-en-normandie.fr/"
 },
 "type": "way"
 },
@@ -26691,6 +30974,15 @@
 "type": "way"
 },
 {
+"id": 1145568225,
+"lat": 47.2422568,
+"lon": 10.7198324,
+"tags": {
+"attraction": "alpine_coaster"
+},
+"type": "way"
+},
+{
 "id": 1147534366,
 "lat": 52.9569087,
 "lon": 6.3347485,
@@ -26743,6 +31035,30 @@
 "type": "way"
 },
 {
+"id": 1153059888,
+"lat": 48.1369892,
+"lon": 7.0875923,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Tricky Track",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1153059889,
+"lat": 48.1391243,
+"lon": 7.0866814,
+"tags": {
+"aerialway": "drag_lift",
+"attraction": "alpine_coaster",
+"name": "Tricky Track",
+"roller_coaster": "track",
+"roller_coaster:lift_hill": "cable_lift"
+},
+"type": "way"
+},
+{
 "id": 1153076592,
 "lat": 37.4336873,
 "lon": 47.7071385,
@@ -26783,6 +31099,187 @@
 "tags": {
 "attraction": "roller_coaster",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1155843506,
+"lat": 42.6221804,
+"lon": -72.872613,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843507,
+"lat": 42.6223875,
+"lon": -72.872173,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843508,
+"lat": 42.622202,
+"lon": -72.8731554,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1155843509,
+"lat": 42.6221706,
+"lon": -72.8730836,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843510,
+"lat": 42.6226722,
+"lon": -72.8706981,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843511,
+"lat": 42.6226226,
+"lon": -72.870955,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843512,
+"lat": 42.6222221,
+"lon": -72.873193,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843513,
+"lat": 42.6224194,
+"lon": -72.8720074,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843514,
+"lat": 42.6222159,
+"lon": -72.8730618,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843515,
+"lat": 42.6217427,
+"lon": -72.8753551,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843516,
+"lat": 42.6219009,
+"lon": -72.8746934,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843517,
+"lat": 42.6221743,
+"lon": -72.8744666,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843518,
+"lat": 42.6222638,
+"lon": -72.874614,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843519,
+"lat": 42.6220785,
+"lon": -72.8747257,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1155843520,
+"lat": 42.6218814,
+"lon": -72.8748128,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Thunderbolt Mountain Coaster",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -27052,6 +31549,23 @@
 "type": "way"
 },
 {
+"id": 1175604461,
+"lat": 51.8573004,
+"lon": 10.3526181,
+"tags": {
+"area": "yes",
+"attraction": "alpine_coaster",
+"contact:website": "https://www.erlebnisbocksberg.de/sommersaison/sommerrodelbahn/",
+"fee": "yes",
+"image": "File:Sommerrodelbahn BocksBergBob, Hahnenklee 4.jpg",
+"layer": "2",
+"name": "Bocksbergbob",
+"operator": "ErlebnisBocksBerg Hahnenklee GmbH & Co. KG",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 1177219021,
 "lat": 53.5469839,
 "lon": -6.4601938,
@@ -27176,6 +31690,80 @@
 "type": "way"
 },
 {
+"id": 1189867858,
+"lat": 41.1900523,
+"lon": -74.5065915,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1189867859,
+"lat": 41.1899537,
+"lon": -74.506804,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1189867860,
+"lat": 41.1900936,
+"lon": -74.5065951,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1189867861,
+"lat": 41.1899726,
+"lon": -74.5067455,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1189867862,
+"lat": 41.1865478,
+"lon": -74.5050804,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1189867863,
+"lat": 41.1870031,
+"lon": -74.5056171,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
 "id": 1190377523,
 "lat": 52.0506126,
 "lon": -0.7319959,
@@ -27296,6 +31884,105 @@
 "name": "アクロバット",
 "name:en": "Acrobat",
 "roller_coaster": "station"
+},
+"type": "way"
+},
+{
+"id": 1199291381,
+"lat": 41.1897044,
+"lon": -74.5068826,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199291382,
+"lat": 41.1894342,
+"lon": -74.507002,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199291384,
+"lat": 41.1872583,
+"lon": -74.5062583,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199291385,
+"lat": 41.1874998,
+"lon": -74.5066996,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199291388,
+"lat": 41.1890267,
+"lon": -74.5069496,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199291389,
+"lat": 41.1886372,
+"lon": -74.5068194,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199324193,
+"lat": 41.1870686,
+"lon": -74.5057891,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"type": "way"
+},
+{
+"id": 1199324194,
+"lat": 41.1869719,
+"lon": -74.5056575,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Alpine Mountain Coaster",
+"railway": "narrow_gauge"
 },
 "type": "way"
 },
@@ -27480,6 +32167,20 @@
 "name:en": "RC Racer",
 "name:zh": "沖天遙控車",
 "website": "https://www.hongkongdisneyland.com/attractions/rc-racer/"
+},
+"type": "way"
+},
+{
+"id": 1208466667,
+"lat": 36.9787579,
+"lon": 128.3382068,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "만천하 알파인코스터",
+"operator": "단양관광공사",
+"railway": "alpine_coaster"
 },
 "type": "way"
 },
@@ -27761,6 +32462,136 @@
 "type": "way"
 },
 {
+"id": 1229462438,
+"lat": 43.2818515,
+"lon": 20.8101032,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1229462439,
+"lat": 43.2813716,
+"lon": 20.8102349,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1229462440,
+"lat": 43.2823338,
+"lon": 20.8104521,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1229463837,
+"lat": 43.2813172,
+"lon": 20.8102642,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1229463838,
+"lat": 43.2811429,
+"lon": 20.8103043,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1229463839,
+"lat": 43.2833016,
+"lon": 20.8100888,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1229463840,
+"lat": 43.2832784,
+"lon": 20.8101962,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track",
+"tourism": "attraction",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1229463842,
+"lat": 43.2814143,
+"lon": 20.8103466,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1230821242,
+"lat": 48.9493072,
+"lon": -0.8635619,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "up",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 1230886142,
+"lat": 45.9252918,
+"lon": 6.8814179,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 1231033031,
+"lat": 48.1368287,
+"lon": 7.0879874,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Tricky Track",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1231622298,
 "lat": 40.1553505,
 "lon": -83.1181657,
@@ -27791,6 +32622,18 @@
 "attraction": "roller_coaster",
 "fee": "yes",
 "name": "Dragon Coaster"
+},
+"type": "way"
+},
+{
+"id": 1232975140,
+"lat": 46.0248487,
+"lon": 6.6468002,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Speed Dragoz",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
 },
 "type": "way"
 },
@@ -27929,6 +32772,48 @@
 "attraction": "roller_coaster",
 "roller_coaster": "track",
 "source": "GSImaps/std"
+},
+"type": "way"
+},
+{
+"id": 1241179428,
+"lat": 47.7413917,
+"lon": 11.7745961,
+"tags": {
+"addr:city": "Gmund",
+"addr:country": "DE",
+"addr:housenumber": "3",
+"addr:postcode": "83703",
+"addr:street": "Angerlweber",
+"alpine_coaster": "drag_lift",
+"attraction": "alpine_coaster",
+"email": "lift@oedberg.de",
+"min_age": "3",
+"name": "Sommerrodelbahn Am Ödberg",
+"operator": "Ödberg GmbH",
+"phone": "+49 8022 7195",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1241179429,
+"lat": 47.7414288,
+"lon": 11.7753158,
+"tags": {
+"addr:city": "Gmund",
+"addr:country": "DE",
+"addr:housenumber": "3",
+"addr:postcode": "83703",
+"addr:street": "Angerlweber",
+"attraction": "alpine_coaster",
+"email": "lift@oedberg.de",
+"min_age": "3",
+"name": "Sommerrodelbahn Am Ödberg",
+"operator": "Ödberg GmbH",
+"phone": "+49 8022 7195",
+"roller_coaster": "track",
+"tourism": "attraction"
 },
 "type": "way"
 },
@@ -28087,11 +32972,303 @@
 "type": "way"
 },
 {
+"id": 1247416565,
+"lat": 46.1470375,
+"lon": 6.6591584,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "27%",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1247416566,
+"lat": 46.1481295,
+"lon": 6.6581239,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "27%",
+"layer": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1247416567,
+"lat": 46.1472572,
+"lon": 6.658949,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"incline": "down",
+"layer": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1247416568,
+"lat": 46.1466582,
+"lon": 6.6598379,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1247416569,
+"lat": 46.1484863,
+"lon": 6.6578055,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "27%",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1247416570,
+"lat": 46.1488105,
+"lon": 6.6576596,
+"tags": {
+"attraction": "alpine_coaster",
+"roller_coaster": "track",
+"tunnel": "building_passage"
+},
+"type": "way"
+},
+{
+"id": 1247416571,
+"lat": 46.1477572,
+"lon": 6.6582664,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1250025774,
 "lat": 23.1493344,
 "lon": -81.2512786,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1250479537,
+"lat": 40.3557294,
+"lon": 116.0141179,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal",
+"tunnel": "yes"
+},
+"type": "way"
+},
+{
+"id": 1250479538,
+"lat": 40.3562844,
+"lon": 116.0137802,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Спуск на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479539,
+"lat": 40.3560073,
+"lon": 116.0129055,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479540,
+"lat": 40.3559924,
+"lon": 116.0129045,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479541,
+"lat": 40.3556678,
+"lon": 116.0149246,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479542,
+"lat": 40.3556461,
+"lon": 116.0149301,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479605,
+"lat": 40.3562473,
+"lon": 116.0122656,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479606,
+"lat": 40.3562413,
+"lon": 116.0122485,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Подъём на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479607,
+"lat": 40.3561129,
+"lon": 116.0123467,
+"tags": {
+"access": "no",
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Спуск на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1250479608,
+"lat": 40.3561277,
+"lon": 116.0123461,
+"tags": {
+"access": "no",
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"name": "北京八达岭双通滑车",
+"name:en": "Badaling Pulley Car Rail",
+"name:ru": "Спуск на роликовых санях",
+"name:zh": "北京八达岭双通滑车",
+"name:zh-Hans": "北京八达岭双通滑车",
+"name:zh-Hant": "北京八達嶺雙通滑車",
+"oneway": "yes",
+"operator": "北京市八达岭双通滑车输送有限责任公司",
+"roller_coaster": "track",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1252038805,
+"lat": 45.8657904,
+"lon": 6.6158012,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Piste de luge 4 saisons 13 courbes \nEnfant de plus de 3 ans",
+"maxweight": "150 kg",
+"min_age": "3",
+"name": "Luge 4S",
+"tourism": "attraction",
+"website": "https://www.lesportesdumontblanc.fr/hiver/luge-4s/",
+"website:2": "https://www.megeve-tourisme.fr/activites-loisirs/activites-sportives/outdoor/luge-ete/"
 },
 "type": "way"
 },
@@ -28236,6 +33413,34 @@
 "type": "way"
 },
 {
+"id": 1277629135,
+"lat": 41.1993877,
+"lon": 1.5776967,
+"tags": {
+"addr:city": "Calafell",
+"addr:postcode": "43820",
+"addr:street": "Camí de Ca la Manela",
+"attraction": "alpine_coaster",
+"charge": "3 EUR",
+"description": "Calafell Slide es un tobogán de trineos de verano. Tiene 700 metros de longitud.",
+"email": "email@calafellslide.com",
+"fee": "yes",
+"min_age": "3",
+"name": "Calafell Slide",
+"nohousenumber": "yes",
+"opening_hours": "Mar 21-Jun 24,Sep 01-Oct 30 Th,Fr 17:00-20:00; Mar 21-Jun 24,Sep 01-Oct 30 Sa,Su 11:00-20:00; Jun 25-Aug 31 Mo-Fr 17:00-22:00; Jun 25-Aug 31 Sa,Su 11:00-14:00,17:00-22:00; Mar 30-Apr 01 17:00-20:00; Apr 02-06,May 01,Jun 24,Sep 11,Oct 12 11:00-20:00",
+"operator": "Calafell Slide SA",
+"payment:cash": "yes",
+"payment:mastercard": "yes",
+"payment:visa": "yes",
+"phone": "+34 697 54 37 27",
+"start_date": "1989-7-6",
+"tourism": "attraction",
+"website": "https://calafellslide.com"
+},
+"type": "way"
+},
+{
 "id": 1279192242,
 "lat": 39.943544,
 "lon": -74.0697119,
@@ -28347,6 +33552,17 @@
 "type": "way"
 },
 {
+"id": 1291631358,
+"lat": 52.3012899,
+"lon": -113.6853325,
+"tags": {
+"attraction": "alpine_coaster",
+"note": "Traced from aerial imagery. GPS survey track would be very helpful",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1293810240,
 "lat": 32.7651468,
 "lon": -117.22192,
@@ -28419,6 +33635,23 @@
 "lon": 112.7709868,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1300585988,
+"lat": 49.3931688,
+"lon": -123.2096664,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "35.00 CAD",
+"fee": "yes",
+"name": "Eagle Coaster",
+"operator": "Cypress Mountain",
+"operator:type": "private",
+"roller_coaster": "track",
+"seasonal": "yes",
+"website": "https://cypressmountain.com/summer-activities/eagle-coaster"
 },
 "type": "way"
 },
@@ -28745,11 +33978,56 @@
 "type": "way"
 },
 {
+"id": 1326509437,
+"lat": 47.5913848,
+"lon": 11.0276823,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"lit": "no",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction",
+"wheelchair": "no"
+},
+"type": "way"
+},
+{
+"id": 1326509438,
+"lat": 47.5914411,
+"lon": 11.0278813,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"leisure": "track",
+"lit": "no",
+"name": "Alpine Coaster",
+"seasonal": "no",
+"tourism": "attraction",
+"wheelchair": "no"
+},
+"type": "way"
+},
+{
 "id": 1327132280,
 "lat": 39.9497973,
 "lon": 116.2724757,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1327286211,
+"lat": 47.3997683,
+"lon": 10.2461,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
 },
 "type": "way"
 },
@@ -28802,6 +34080,56 @@
 "tags": {
 "attraction": "roller_coaster",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1341246443,
+"lat": 46.0246261,
+"lon": 6.6446375,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Speed Dragoz",
+"roller_coaster": "track",
+"roller_coaster:track": "station"
+},
+"type": "way"
+},
+{
+"id": 1341252629,
+"lat": 45.4182854,
+"lon": 6.3662421,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "4.50 EUR",
+"fee": "yes",
+"min_age": "3",
+"name": "Luge La Comète",
+"opening_hours": "Mo-Su 11:00-13:00, 14:00-19:00, We 11:00-13:00, 14:00-20:00",
+"operator": "Saint-François LABELLEMONTAGNE",
+"roller_coaster": "track",
+"roller_coaster:track": "moving",
+"tourism": "attraction",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
+},
+"type": "way"
+},
+{
+"id": 1341252630,
+"lat": 45.4184449,
+"lon": 6.3658031,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "4.50 EUR",
+"fee": "yes",
+"min_age": "3",
+"name": "Luge La Comète",
+"opening_hours": "Mo-Su 11:00-13:00, 14:00-19:00, We 11:00-13:00, 14:00-20:00",
+"operator": "Saint-François LABELLEMONTAGNE",
+"roller_coaster": "track",
+"roller_coaster:track": "station",
+"tourism": "attraction",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
 },
 "type": "way"
 },
@@ -28950,6 +34278,19 @@
 "type": "way"
 },
 {
+"id": 1348737448,
+"lat": 50.4255752,
+"lon": 12.9644122,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "O'thal-Coaster",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
 "id": 1348965025,
 "lat": 50.3940964,
 "lon": 5.8720047,
@@ -29049,6 +34390,16 @@
 "type": "way"
 },
 {
+"id": 1353798296,
+"lat": 48.9483413,
+"lon": -0.8626901,
+"tags": {
+"attraction": "alpine_coaster",
+"incline": "down"
+},
+"type": "way"
+},
+{
 "id": 1354537684,
 "lat": 43.3508673,
 "lon": -73.6893601,
@@ -29056,6 +34407,19 @@
 "attraction": "roller_coaster",
 "name": "Frankie's Mine Train",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1357575530,
+"lat": 45.1241113,
+"lon": 5.8788522,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"name": "Luge Coaster",
+"opening_hours": "Dec 21-Mar 08 Mo-We,Fr,Su 10:45-18:00; Dec 21-Mar 08 Th,Sa 10:45-20:00; Mar 09-Apr 06 10:45-18:00",
+"website": "https://www.chamrousse.com/luge-park-luge-coaster-luge-sur-rail.html"
 },
 "type": "way"
 },
@@ -29183,6 +34547,20 @@
 "type": "way"
 },
 {
+"id": 1373387153,
+"lat": 47.9265707,
+"lon": 15.4720544,
+"tags": {
+"attraction": "alpine_coaster",
+"charge": "7.20 EUR",
+"fee": "yes",
+"name": "EIBL Jet",
+"opening_hours": "Fr-Su 09:00-18:00",
+"website": "https://www.tuernitz.at/"
+},
+"type": "way"
+},
+{
 "id": 1373440516,
 "lat": 30.3725409,
 "lon": -87.6581061,
@@ -29269,6 +34647,67 @@
 "type": "way"
 },
 {
+"id": 1376699570,
+"lat": 46.4735591,
+"lon": 10.3012139,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Family Bob",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1376699571,
+"lat": 46.4734526,
+"lon": 10.3011847,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "0",
+"name": "Family Bob",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1376699572,
+"lat": 46.4733883,
+"lon": 10.3012743,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Family Bob",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1376699573,
+"lat": 46.4730673,
+"lon": 10.301581,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Family Bob",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1376699577,
+"lat": 46.4726812,
+"lon": 10.3016786,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "0",
+"name": "Family Bob",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1378266723,
 "lat": 56.1357643,
 "lon": 10.1979545,
@@ -29292,6 +34731,18 @@
 "wikidata": "Q2534605",
 "wikimedia_commons": "Category:Patriot (California's Great America)",
 "wikipedia": "en:Patriot (California's Great America)"
+},
+"type": "way"
+},
+{
+"id": 1378947067,
+"lat": 48.0355684,
+"lon": 6.971315,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Schlitte Mountain",
+"roller_coaster": "track",
+"roller_coaster:lift_hill": "cable_lift"
 },
 "type": "way"
 },
@@ -29338,6 +34789,16 @@
 "lon": -8.3150336,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1393004924,
+"lat": 48.3520665,
+"lon": 24.4087051,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Родельбан Буковель"
 },
 "type": "way"
 },
@@ -29419,6 +34880,18 @@
 "type": "way"
 },
 {
+"id": 1394048622,
+"lat": 50.0692827,
+"lon": 19.9960091,
+"tags": {
+"access": "customers",
+"attraction": "alpine_coaster",
+"height": "3",
+"length": "22"
+},
+"type": "way"
+},
+{
 "id": 1394118204,
 "lat": 54.1751972,
 "lon": -1.5675866,
@@ -29468,6 +34941,17 @@
 "type": "way"
 },
 {
+"id": 1409907181,
+"lat": 39.993135,
+"lon": 32.6503427,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1"
+},
+"type": "way"
+},
+{
 "id": 1412994654,
 "lat": 49.8064086,
 "lon": 73.0802459,
@@ -29495,6 +34979,107 @@
 "attraction": "roller_coaster",
 "name": "Flagermusen",
 "wheelchair": "no"
+},
+"type": "way"
+},
+{
+"id": 1415148866,
+"lat": 47.4010689,
+"lon": 10.2460206,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1415148867,
+"lat": 47.4008359,
+"lon": 10.2460278,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1415148868,
+"lat": 47.4007435,
+"lon": 10.2463104,
+"tags": {
+"attraction": "alpine_coaster",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1415148869,
+"lat": 47.4008388,
+"lon": 10.2463197,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"description": "Sommerrodelbahn",
+"leisure": "track",
+"oneway": "yes",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1416351649,
+"lat": 45.926713,
+"lon": 6.8851422,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Luge Alpine Coaster de Chamonix",
+"operator": "Société d’Équipements des Planards",
+"roller_coaster": "track",
+"roller_coaster:track": "lift_hill"
+},
+"type": "way"
+},
+{
+"id": 1416709381,
+"lat": 46.7044251,
+"lon": 8.8105403,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Catrina Rodelbahn",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1416709384,
+"lat": 46.7040829,
+"lon": 8.8115773,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Catrina Rodelbahn",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1416709385,
+"lat": 46.7041519,
+"lon": 8.812204,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Catrina Rodelbahn",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -29544,6 +35129,18 @@
 "roller_coaster": "station",
 "source": "survey",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1422718445,
+"lat": 47.582495,
+"lon": 16.0061652,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Corona Coaster",
+"website": "https://www.wexlarena.at/de/deine-wexlarena/erlebnisse-sommer/sommerrodelbahn"
 },
 "type": "way"
 },
@@ -29726,6 +35323,31 @@
 "type": "way"
 },
 {
+"id": 1443292605,
+"lat": 42.392724,
+"lon": 18.7933739,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"charge": "8 EUR",
+"duration": "3-5 min",
+"fee": "yes",
+"maxweight": "150 kg",
+"min_age": "3",
+"minimum_height_requirement": "1.35 m",
+"name": "Kotor Alpine Coaster",
+"name:cnr": "Kotor Alpine Coaster",
+"name:cnr-Cyrl": "Котор Алпине Цоастер",
+"name:cnr-Latn": "Kotor Alpine Coaster",
+"note": "minimum unaccompanied age is 8",
+"opening_hours": "10:00-18:00",
+"roller_coaster": "station",
+"tourism": "attraction",
+"website": "https://www.kotorcablecar.me/experience/adventures/alpine-coaster"
+},
+"type": "way"
+},
+{
 "id": 1445737912,
 "lat": 43.1827892,
 "lon": 10.5474019,
@@ -29733,6 +35355,19 @@
 "attraction": "roller_coaster",
 "name": "Wild Mine",
 "operator": "Parco Divertimenti Cavallino Matto"
+},
+"type": "way"
+},
+{
+"id": 1446002065,
+"lat": 8.1999008,
+"lon": 124.8592296,
+"tags": {
+"attraction": "alpine_coaster",
+"leisure": "track",
+"name": "Razor Back Mountain Coaster",
+"oneway": "yes",
+"tourism": "attraction"
 },
 "type": "way"
 },
@@ -29876,6 +35511,75 @@
 "lon": -105.5240343,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1458517948,
+"lat": 49.5328901,
+"lon": 11.9646629,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1459576338,
+"lat": 45.0699765,
+"lon": 6.6973642,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "-1",
+"name": "Bardonecchia Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1459576339,
+"lat": 45.0693793,
+"lon": 6.6968315,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bardonecchia Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1459576340,
+"lat": 45.0687878,
+"lon": 6.6964276,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"name": "Bardonecchia Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1459576341,
+"lat": 45.0688595,
+"lon": 6.6964484,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bardonecchia Alpine Coaster",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1459576342,
+"lat": 45.0691631,
+"lon": 6.6973641,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "Bardonecchia Alpine Coaster",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -30446,6 +36150,18 @@
 "type": "way"
 },
 {
+"id": 1522579479,
+"lat": 46.7041758,
+"lon": 8.8111592,
+"tags": {
+"attraction": "alpine_coaster",
+"level": "1",
+"name": "Catrina Rodelbahn",
+"roller_coaster": "track"
+},
+"type": "way"
+},
+{
 "id": 1523101457,
 "lat": 44.9901084,
 "lon": 0.8876325,
@@ -30652,12 +36368,50 @@
 "type": "way"
 },
 {
+"id": 1533558317,
+"lat": 35.7100056,
+"lon": -83.5026847,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "roof",
+"layer": "1",
+"name": "Hellbender",
+"roller_coaster": "station",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
 "id": 1533600275,
 "lat": 12.832349,
 "lon": 77.400037,
 "tags": {
 "attraction": "roller_coaster",
 "name": "Garuda Glide"
+},
+"type": "way"
+},
+{
+"id": 1536776356,
+"lat": 47.0988438,
+"lon": 11.3235307,
+"tags": {
+"attraction": "alpine_coaster",
+"building": "yes",
+"loc_name": "Alpine Coaster Elfer;Sommerrodelbahn Elfer",
+"name": "Elfercoaster Start",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1537148359,
+"lat": 46.5284192,
+"lon": 15.6027519,
+"tags": {
+"attraction": "alpine_coaster",
+"fixme": "This feature is not permanent. Please add tags for when it's in place.",
+"roller_coaster": "track"
 },
 "type": "way"
 },
@@ -30672,11 +36426,31 @@
 "type": "way"
 },
 {
+"id": 1537397068,
+"lat": 54.5742698,
+"lon": -6.0330942,
+"tags": {
+"attraction": "alpine_coaster",
+"name": "The Black Bull Run"
+},
+"type": "way"
+},
+{
 "id": 1540957236,
 "lat": 42.5751489,
 "lon": 3.0361483,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1543063163,
+"lat": 51.3170276,
+"lon": -116.9626321,
+"tags": {
+"attraction": "alpine_coaster",
+"tourism": "attraction"
 },
 "type": "way"
 },
@@ -30762,6 +36536,37 @@
 "attraction": "roller_coaster",
 "name": "Le Serpent",
 "tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1550299453,
+"lat": 50.150682,
+"lon": 16.8312562,
+"tags": {
+"attraction": "alpine_coaster",
+"covered": "yes",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"source": "survey;strava",
+"surface": "metal"
+},
+"type": "way"
+},
+{
+"id": 1550299454,
+"lat": 50.1506474,
+"lon": 16.8310796,
+"tags": {
+"attraction": "alpine_coaster",
+"layer": "1",
+"leisure": "track",
+"name": "Mamutí horská dráha",
+"oneway": "yes",
+"source": "survey;strava",
+"surface": "metal"
 },
 "type": "way"
 },
@@ -30923,6 +36728,96 @@
 "tags": {
 "attraction": "roller_coaster",
 "name": "TNT Train"
+},
+"type": "way"
+},
+{
+"id": 1579945356,
+"lat": 50.4519933,
+"lon": 18.164359,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1579945357,
+"lat": 50.4524141,
+"lon": 18.164153,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"fee": "yes",
+"layer": "1",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1579945358,
+"lat": 50.4518417,
+"lon": 18.1644479,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"fee": "yes",
+"layer": "1",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1579945359,
+"lat": 50.4524127,
+"lon": 18.1644173,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1579945360,
+"lat": 50.4528003,
+"lon": 18.1637613,
+"tags": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
+},
+"type": "way"
+},
+{
+"id": 1579945361,
+"lat": 50.4529033,
+"lon": 18.1635548,
+"tags": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"fee": "yes",
+"layer": "1",
+"name": "Zjeżdżalnia grawitacyjna",
+"oneway": "yes",
+"roller_coaster": "track",
+"tourism": "attraction"
 },
 "type": "way"
 },
