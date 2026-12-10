@@ -26,10 +26,11 @@ OUT = 'tools/open-data/yt-povs.json'
 API = 'https://www.googleapis.com/youtube/v3/'
 # Not a single-coaster POV (Carter, 2026-12-02: "some videos that are all
 # off-ride or compilations of everything at a park"). Horizon-levelled POVs
-# too (2026-12-04: "Horizon locked POVs are weird"): the next video wins.
+# too (2026-12-04: "Horizon locked POVs are weird"): the next video wins. Rider
+# reaction videos too (2026-12-10).
 NOTPOV = re.compile(r'off-?ride|compilation|all (the )?(roller ?)?coasters|every (roller ?)?coaster|coasters? at|'
                     r'ridercam|rider cam|park tour|tour of|walkthrough|walk-?through|review|top \d+|vlog|trip report|highlights|'
-                    r'\bmontage\b|horizon|\b(and|&)\b.*\bpov\b.*\b(and|&)\b', re.I)
+                    r'\bmontage\b|horizon|reaction|\breacts?\b|\b(and|&)\b.*\bpov\b.*\b(and|&)\b', re.I)
 POVWORD = re.compile(r'\b(pov|on-?ride|onride|front seat|back seat|front row)\b', re.I)
 GENERIC = {'park', 'parks', 'amusement', 'theme', 'the', 'and', 'of', 'de', 'la', 'le', 'resort', 'fun', 'parc', 'parque',
            'freizeitpark', 'attractiepark', 'pleasure', 'family', 'land', 'world', 'adventure', 'city', 'kingdom',
@@ -158,6 +159,10 @@ def match(vids, coasters, park_aliases, coaster_aliases):
         # Back seat only when there is no other (2026-12-04: "Prioritize front
         # seat but if there is no front seat backseat is okay"), from either channel.
         rank += len(HANDLES) * bool(re.search(r'\b(back|rear) ?(seat|row)\b', v['title'], re.I))
+        # Night POVs last of all (Carter, 2026-12-10: "a nighttime pov ... is
+        # fine if there's no others but would rather avoid"); rider-reaction
+        # videos are not POVs at all (NOTPOV, same day).
+        rank += 2 * len(HANDLES) * bool(re.search(r'\b(night|nighttime|night ?ride|after dark|in the dark)\b', v['title'], re.I))
         key = lambda r, pub: (r, -int(pub.replace('-', '')) if pub else 0)   # not back seat, preferred channel, then newest
         if not cur or key(rank, v['published']) < key(cur['rank'], cur['published']):
             best[c['id']] = {'video': v['id'], 'title': v['title'], 'published': v['published'], 'channel': v.get('channel'), 'rank': rank}
