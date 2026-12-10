@@ -19,7 +19,7 @@ jobs:
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/open-data/commons-cats.json
           git diff --cached --quiet && exit 0
           git commit -m "Commons coaster categories"
