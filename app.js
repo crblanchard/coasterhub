@@ -3948,10 +3948,17 @@
     var us = /, US$/.test(reg) || reg === "US", name = us ? "United States" : reg, img = flagImg(name);
     return img ? '<span class="lnk cfl" data-href="' + (us ? "/location/us" : locationHref(name)) + '">' + img + '</span>' : "";
   }
+  // A park's name as a row shows it: a travelling show gets " (Fair)" after
+  // it (Carter, 2026-12-10: "add (Fair) after fair operators ... everywhere
+  // that lists the park"). Only for display: links and lookups keep the bare
+  // name. Needs fetchParks() to have run; before that it is the bare name.
+  function parkName(p) {
+    return p && traveling(PARKS_SEEN[p]) ? p + " (Fair)" : (p || "");
+  }
   function ctxLinks(c, kind) {
     var E = searchEsc, parts = [];
     if (kind === "place" || kind === "park") {
-      if (c.park && c.park !== "\u2014") parts.push([c.park, parkHref(c.park)]);
+      if (c.park && c.park !== "\u2014") parts.push([parkName(c.park), parkHref(c.park)]);
       var reg = kind === "place" ? (PARKS_SEEN[c.park] || {}).region : null;
       if (reg) parts.push([reg, locationHref(reg)]);
     } else if (kind === "model") {
@@ -4943,7 +4950,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, traveling: traveling, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
+              riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1006,7 +1006,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261210d"></script>
+<script src="/app.js?v=20261210e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -3396,7 +3396,7 @@ function save(then){
 function srowName(c, mk, label){
   var L=function(t,h){ return h ? '<a href="'+esc(h)+'">'+esc(t)+'</a>' : esc(t); };
   return '<span class="n"><b>'+L(label||c.name, c.park ? CoasterHub.coasterHref(c) : '')+'</b><span class="sub">'
-    +'<span class="pl">'+L(c.park, c.park ? CoasterHub.parkHref(c.park) : '')
+    +'<span class="pl">'+L(CoasterHub.parkName(c.park), c.park ? CoasterHub.parkHref(c.park) : '')
     +(c.loc?'<span class="lc"> \u00b7 '+L(c.loc.replace(/, US$/,''), CoasterHub.locationHref(c.loc))+'</span>':'')+'</span>'
     +(mk?'<span class="mk">'+L(mk, c.manu ? CoasterHub.makerHref(c.manu, c.model||null) : '')+'</span>':'')+'</span></span>';
 }
@@ -3419,7 +3419,7 @@ function headLinks(c, name){
   var L=function(t,h){ return h ? '<a href="'+esc(h)+'">'+esc(t)+'</a>' : esc(t); };
   var mk=CoasterHub.maker(c);
   return '<span class="nm"><b>'+L(name||c.name||'', c.park ? CoasterHub.coasterHref(c) : '')+'</b><span class="sub">'
-    +'<span class="pl">'+L(c.park||'', c.park ? CoasterHub.parkHref(c.park) : '')
+    +'<span class="pl">'+L(CoasterHub.parkName(c.park), c.park ? CoasterHub.parkHref(c.park) : '')
     +(c.loc?'<span class="lc"> \u00b7 '+L(c.loc, CoasterHub.locationHref(c.loc))+'</span>':'')+'</span>'
     +(mk?'<span class="mk">'+L(mk, c.manu ? CoasterHub.makerHref(c.manu, c.model||null) : '')+'</span>':'')
     +'</span></span>';

@@ -654,7 +654,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261210d"></script>
+<script src="/app.js?v=20261210e"></script>
 <script src="/profile-edit.js?v=20261206a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -833,7 +833,7 @@ function mountAmong(slug, name, mine){
       var top=all ? groups : groups.slice(0,6);
       var rest=groups.slice(top.length).reduce(function(n,g){ return n+g.cs.length; },0);
       return top.map(function(g){
-          return '<div class="apr"><p class="apk"><a href="'+e(CoasterHub.parkHref(g.park))+'">'+e(g.park||'')+'</a>'
+          return '<div class="apr"><p class="apk"><a href="'+e(CoasterHub.parkHref(g.park))+'">'+e(CoasterHub.parkName(g.park))+'</a>'
             +(g.where ? '<span>'+e(g.where)+'</span>' : '')+'</p><p class="acs">'
             +g.cs.map(function(c){ return '<a href="'+e(CoasterHub.coasterHref(c))+'">'+e(c.name)+'</a>'; }).join(', ')
             +'</p></div>';
@@ -1382,7 +1382,7 @@ function render(s){
   const fmt=v=>typeof v==='number'?(Number.isInteger(v)?v.toLocaleString():v.toLocaleString(undefined,{maximumFractionDigits:1})):v;
   const recs=order.filter(([key])=>R[key]);
   document.getElementById('records').style.setProperty('--rows', Math.ceil(recs.length/2));
-  document.getElementById('records').innerHTML=recs.map(([key,label])=>{const r=R[key];return '<div class="rec"><span class="tag">'+label+'</span><span class="rname">'+esc(r.name)+(r.park?'<span class="rsub"><a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(r.park)+'</a></span>':'')+'</span><span class="rval">'+fmt(r.val)+' <span>'+r.unit+'</span></span></div>';}).join('');
+  document.getElementById('records').innerHTML=recs.map(([key,label])=>{const r=R[key];return '<div class="rec"><span class="tag">'+label+'</span><span class="rname">'+esc(r.name)+(r.park?'<span class="rsub"><a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(CoasterHub.parkName(r.park))+'</a></span>':'')+'</span><span class="rval">'+fmt(r.val)+' <span>'+r.unit+'</span></span></div>';}).join('');
 
   // On This Day
   (function(){
@@ -1485,7 +1485,7 @@ function render(s){
     var top=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || a.localeCompare(b); })[0];
     var nf2=function(n){ return Number(n).toLocaleString(); };
     var fmt=function(d){ var p=d.split('-'); return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).toLocaleDateString(undefined,{timeZone:'UTC',month:'short',day:'numeric'}); };
-    var plink=function(p){ return '<a href="'+esc(CoasterHub.parkHref(p))+'">'+esc(p)+'</a>'; };
+    var plink=function(p){ return '<a href="'+esc(CoasterHub.parkHref(p))+'">'+esc(CoasterHub.parkName(p))+'</a>'; };
     // No ride counts kept (every credit once): "credits ridden" would just repeat
     // New credits, so it goes (Carter, 2026-11-25).
     var figs=[[newCred,'New credits']].concat(has.activity?[[cur.length,'Rides']]:[]).concat([[nDays,'Park days'],[nParks,'Parks']]);

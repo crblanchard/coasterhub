@@ -334,7 +334,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261210d"></script>
+<script src="/app.js?v=20261210e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -403,7 +403,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   showNotes(C);
   document.title=C.name+' — '+C.park+' — Coaster Hub';
   // "Coaster · Cedar Point", as every database page reads (critique, 2026-10-02).
-  CoasterHub.kindLine($('hero_sub'), 'Coaster', C.park, CoasterHub.parkHref(C.park));
+  CoasterHub.kindLine($('hero_sub'), 'Coaster', CoasterHub.parkName(C.park), CoasterHub.parkHref(C.park));
   // Then its country (or state), which is what the trail used to add.
   if(meta.region){
     var tr=CoasterHub.placeTrail(meta.region), last=tr[tr.length-1];
@@ -444,7 +444,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
       var op=yr(x), cl=x.closed?String(x.closed).slice(0,4):'', now=i===0 && !x.closed;
       var when=now ? (op?op+' \u2013 now':'Now') : (op||cl ? (op||'?')+'\u2013'+cl : '');
       return '<div class="st'+(now?' now':'')+'">'+(when?'<span class="y">'+esc(when)+'</span>':'')
-        +'<span class="n">'+esc(x.name)+'</span> <span class="p">at <a href="'+esc(CoasterHub.parkHref(x.park))+'">'+esc(x.park)+'</a></span></div>';
+        +'<span class="n">'+esc(x.name)+'</span> <span class="p">at <a href="'+esc(CoasterHub.parkHref(x.park))+'">'+esc(CoasterHub.parkName(x.park))+'</a></span></div>';
     }).join('');
     $('reloc_wrap').style.display='block';
   }
@@ -722,7 +722,7 @@ function more(S){
     });
     seen={};
     var at=pick(function(x){ return x.park===C.park; });
-    if(at.length) html+='<div class="sect morehd"><span>More at <a href="'+esc(CoasterHub.parkHref(C.park))+'">'+esc(C.park)+'</a></span><a href="'+esc(CoasterHub.parkHref(C.park))+'">Park page &rarr;</a></div>'
+    if(at.length) html+='<div class="sect morehd"><span>More at <a href="'+esc(CoasterHub.parkHref(C.park))+'">'+esc(CoasterHub.parkName(C.park))+'</a></span><a href="'+esc(CoasterHub.parkHref(C.park))+'">Park page &rarr;</a></div>'
       +fold(at, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'model'}); });
     if(html){
       $('more_wrap').innerHTML=html; $('more_wrap').hidden=false;
@@ -798,7 +798,7 @@ function riders(){
       var chips=(l.notYet?['<span class="chip notyet">You<i>none</i><button type="button" id="addme" title="Add it to your credits">+ add</button></span>']:[])
         .concat(l.out.map(function(p){ return chip(p, l.mine===p, l.row); }));
       var more=chips.length>CAP ? chips.length-CAP : 0;
-      return (moved?'<p class="at">At <a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(r.park)+'</a>'
+      return (moved?'<p class="at">At <a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(CoasterHub.parkName(r.park))+'</a>'
           +(r.name!==C.name?' (as '+esc(r.name)+')':'')+'</p>':'')
         +'<div class="chips">'+chips.slice(0,CAP).join('')
         +(more?'<span class="rest" hidden>'+chips.slice(CAP).join('')+'</span>'

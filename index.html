@@ -635,7 +635,7 @@ window.HERO_V = '2026-11-29b';
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261210d"></script>
+<script src="/app.js?v=20261210e"></script>
 <script src="/changes-feed.js?v=20261201c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -775,7 +775,7 @@ CoasterHub.me().then(function(acct){
         var mon = dt.toLocaleString('en-US', { month: 'short' }), dd = dt.getDate(), yy = dt.getFullYear();
         $('daycard').innerHTML = '<div class="stub"><small>' + esc(mon) + '</small><b>' + dd + '</b><small>' + yy + '</small></div>'
           + '<div class="tix"><span class="lab2">Last park day</span><h3>'
-          + pk.map(function(p){ return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(p) + '</a>'; }).join(' &amp; ') + '</h3>'
+          + pk.map(function(p){ return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(CoasterHub.parkName(p)) + '</a>'; }).join(' &amp; ') + '</h3>'
           + '<p class="dsum"><b>' + nfx(dayRides.length) + '</b> ' + (dayRides.length === 1 ? 'ride' : 'rides')
           + (newOnes.length ? ' &middot; <b>' + newOnes.length + '</b> new ' + (newOnes.length === 1 ? 'credit' : 'credits') : '')
           // A phone folds the coasters away until asked (Carter, 2026-11-29: Home
@@ -816,12 +816,12 @@ CoasterHub.me().then(function(acct){
       if (yrs.length || opens.length) {
         $('otdcard').innerHTML = '<span class="lab2">On this day</span>' + opens.map(function(o){
           return '<p class="oopen"><a href="' + CoasterHub.coasterHref(o.c) + '">' + esc(o.c.name) + '</a> opened <span class="ago">'
-            + o.ago + (o.ago === 1 ? ' year' : ' years') + ' ago</span> at <a href="' + CoasterHub.parkHref(o.c.park) + '">' + esc(o.c.park) + '</a></p>'; }).join('')
+            + o.ago + (o.ago === 1 ? ' year' : ' years') + ' ago</span> at <a href="' + CoasterHub.parkHref(o.c.park) + '">' + esc(CoasterHub.parkName(o.c.park)) + '</a></p>'; }).join('')
           + yrs.map(function(y){
           var ago = now.getFullYear() - (+y), b = byYr[y];
           var dday = y + '-' + md;
           return '<div class="oyr"><p><span class="ago">' + ago + (ago === 1 ? ' year' : ' years') + ' ago</span> &middot; '
-            + Object.keys(b.parks).map(function(p){ return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(p) + '</a>'; }).join(', ')
+            + Object.keys(b.parks).map(function(p){ return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(CoasterHub.parkName(p)) + '</a>'; }).join(', ')
             + ' &middot; ' + nfx(b.n) + (b.n === 1 ? ' ride' : ' rides')
             + (b.order.length ? '<button type="button" class="oshow" aria-expanded="false">Rides<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '')
             + '</p>'
@@ -845,7 +845,7 @@ CoasterHub.me().then(function(acct){
       var names = Object.keys(parks);
       if (last && names.length) {
         $('hy_last').innerHTML = 'Latest: ' + names.map(function(p){
-          return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(p) + '</a>'; }).join(', ')
+          return '<a href="' + CoasterHub.parkHref(p) + '">' + esc(CoasterHub.parkName(p)) + '</a>'; }).join(', ')
           + ' &middot; ' + CoasterHub.mdy(last);
         $('hy_last').hidden = false;
       }

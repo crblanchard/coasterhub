@@ -107,7 +107,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261210d"></script>
+<script src="/app.js?v=20261210e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('location');
@@ -220,7 +220,7 @@ function place(reg, ps, MINE, R){
     var sub=[us && c.p.region ? shortName(c.p.region) : '', CoasterHub.riddenOf(c.cs, MINE)].filter(Boolean).join(' \u00b7 ');
     var list=c.cs.slice().sort(CoasterHub.needFirst(MINE));   // ones you need first (2026-10-01)
     return '<details class="mdl"><summary>'
-      +'<span class="mtwo"><a class="nm" href="'+esc(CoasterHub.parkHref(c.p.name))+'">'+esc(c.p.name)+'</a><span class="msub">'+esc(sub)+'</span></span>'
+      +'<span class="mtwo"><a class="nm" href="'+esc(CoasterHub.parkHref(c.p.name))+'">'+esc(CoasterHub.parkName(c.p.name))+'</a><span class="msub">'+esc(sub)+'</span></span>'
       +CoasterHub.countsTag(c.open, c.gone)+'</summary>'
       +list.map(function(x){ return crow(x, MINE); }).join('')+'</details>';
   }).join('')+'</div>'

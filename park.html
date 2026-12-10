@@ -155,7 +155,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261210d"></script>
+<script src="/app.js?v=20261210e"></script>
 <script>
 // Picker thumbnails: bigger thumbnail, then the original, never hidden (2026-12-10).
 function CPIMG(im){
@@ -406,7 +406,7 @@ function elsewhere(c){
       return;
     }
     var n=ELSEWHO[x.id].length;
-    if(n) lines.push(n+' rider'+(n===1?'':'s')+' rode it at <a href="'+esc(CoasterHub.parkHref(x.park))+'">'+esc(x.park)+'</a>'
+    if(n) lines.push(n+' rider'+(n===1?'':'s')+' rode it at <a href="'+esc(CoasterHub.parkHref(x.park))+'">'+esc(CoasterHub.parkName(x.park))+'</a>'
       +(x.name!==c.name?' as <a href="'+esc(CoasterHub.coasterHref(x))+'">'+esc(x.name)+'</a>':'')+'.');
   });
   return lines.length ? '<p class="nobody elsewhere">'+lines.join(' ')+'</p>' : '';
