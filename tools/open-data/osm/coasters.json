@@ -26961,8 +26961,8 @@
 },
 {
 "id": 1167564039,
-"lat": 45.477288,
-"lon": 10.726119,
+"lat": 45.4772371,
+"lon": 10.7260628,
 "tags": {
 "attraction": "roller_coaster",
 "building": "yes",
@@ -30966,6 +30966,33 @@
 "attraction": "roller_coaster",
 "layer": "1",
 "roller_coaster": "track"
+},
+"type": "way"
+},
+{
+"id": 1591821926,
+"lat": 39.4526815,
+"lon": 76.0674053,
+"tags": {
+"attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1591821927,
+"lat": 39.4544647,
+"lon": 76.0660509,
+"tags": {
+"attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1591821928,
+"lat": 39.4549488,
+"lon": 76.0675296,
+"tags": {
+"attraction": "roller_coaster"
 },
 "type": "way"
 }

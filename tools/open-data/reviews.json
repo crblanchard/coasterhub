@@ -493,6 +493,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Ark Venture",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Arnolds Park#Roller Coaster#",
 "source": "coasterpedia"
 },
@@ -4229,6 +4236,13 @@
 },
 {
 "coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Fun City#Unknown Powered Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
 "decision": "approve",
 "kind": "add",
 "ref": "Fun Forest Amusement Park#Broadway Trip",
@@ -5118,56 +5132,56 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Adventure Canyon",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Aladdin's Circus Ride",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Alpine Log Flume",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Apache Falls",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Balloon Ride",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Barrel Ride",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Billy Bob's Bi Planes",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Chair-O-Plane",
 "source": "coasterpedia"
@@ -5181,154 +5195,154 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Cycle Monorail",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Desperado Drop",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Dino Safari Tours",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Dodgems",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Fire Brigade",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Flight of the Pteranodon",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Flying Elephants",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Galleons",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Giant Slide",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Gilly's Princess Ride",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Gulliver's Railroad",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Gully's Grand Prix",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Hatchery",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Joker",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Ladybird Ride",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Leonard's Flying Raft",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Mad Hatter's Tea Party",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Munchkin Motors",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Music Express",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Overdrive",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Pirate Ship",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Pirate's Cove",
 "source": "coasterpedia"
@@ -5356,49 +5370,49 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Safari Jeeps",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Safari Swings",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Smuggler's Boating School",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Temple Raider",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Togo Tower",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Toy-town Ride",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Tractor Ride",
 "source": "coasterpedia"
@@ -5412,7 +5426,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Gulliver's World#Winged Monkeys",
 "source": "coasterpedia"
@@ -7512,49 +7526,49 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Cozmojet",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Disco",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Dropping Tower",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Endeavour",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Frisbee",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Swing Tower",
 "source": "coasterpedia"
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Magic City#Thunderbolt",
 "source": "coasterpedia"
@@ -7774,6 +7788,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Mark 1",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
+"ref": "Masters of Spinjitzu (Legoland Japan)",
 "source": "coasterpedia"
 },
 {
@@ -10809,7 +10830,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Sommerrodelbahn Gutach#Wiegand",
 "source": "coasterpedia"
@@ -13588,7 +13609,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "La Descente du Nil",
 "source": "dewiki"
@@ -14666,7 +14687,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Q5451597",
 "source": "wikidata"
@@ -15736,13 +15757,6 @@
 "source": "coasterpedia"
 },
 {
-"coaster_id": 3630,
-"decision": "approve",
-"kind": "match",
-"ref": "Afterburner (Fun Spot Park)",
-"source": "coasterpedia"
-},
-{
 "coaster_id": 4135,
 "decision": "approve",
 "kind": "match",
@@ -16191,13 +16205,6 @@
 "source": "coasterpedia"
 },
 {
-"coaster_id": 3794,
-"decision": "approve",
-"kind": "match",
-"ref": "Cyclone (Revere Beach)",
-"source": "coasterpedia"
-},
-{
 "coaster_id": 4521,
 "decision": "approve",
 "kind": "match",
@@ -16303,13 +16310,6 @@
 "source": "coasterpedia"
 },
 {
-"coaster_id": 5743,
-"decision": "approve",
-"kind": "match",
-"ref": "Dragon Wagon (Talley Amusements)",
-"source": "coasterpedia"
-},
-{
 "coaster_id": 6279,
 "decision": "approve",
 "kind": "match",
@@ -16408,13 +16408,6 @@
 "source": "coasterpedia"
 },
 {
-"coaster_id": 5749,
-"decision": "approve",
-"kind": "match",
-"ref": "Frank' N Coaster",
-"source": "coasterpedia"
-},
-{
 "coaster_id": 5777,
 "decision": "approve",
 "kind": "match",
@@ -16430,13 +16423,6 @@
 },
 {
 "coaster_id": 3153,
-"decision": "approve",
-"kind": "match",
-"ref": "Frankie's Mine Train (Great Escape)",
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4720,
 "decision": "approve",
 "kind": "match",
 "ref": "Frankie's Mine Train (Great Escape)",
@@ -16472,6 +16458,13 @@
 },
 {
 "coaster_id": 5209,
+"decision": "approve",
+"kind": "match",
+"ref": "Fun City#Unknown Powered Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5210,
 "decision": "approve",
 "kind": "match",
 "ref": "Fun City#Unknown Powered Coaster",
@@ -17136,6 +17129,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 2521,
+"decision": "approve",
+"kind": "match",
+"ref": "Masters of Spinjitzu (Legoland Japan)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 467,
 "decision": "approve",
 "kind": "match",
@@ -17605,6 +17605,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 2063,
+"decision": "approve",
+"kind": "match",
+"ref": "Silverpony Express",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 5554,
 "decision": "approve",
 "kind": "match",
@@ -17669,7 +17676,7 @@
 },
 {
 "coaster_id": 5289,
-"decision": "approve",
+"decision": "reject",
 "kind": "match",
 "ref": "Splash City Adventures#Unknown#",
 "source": "coasterpedia"
@@ -19404,13 +19411,6 @@
 "source": "osm"
 },
 {
-"coaster_id": 864,
-"decision": "approve",
-"kind": "match",
-"ref": "node/1088029243",
-"source": "osm"
-},
-{
 "coaster_id": 1634,
 "decision": "approve",
 "kind": "match",
@@ -20105,13 +20105,6 @@
 },
 {
 "coaster_id": 509,
-"decision": "approve",
-"kind": "match",
-"ref": "relation/6267961",
-"source": "osm"
-},
-{
-"coaster_id": 864,
 "decision": "approve",
 "kind": "match",
 "ref": "relation/6267961",
@@ -21329,13 +21322,6 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 3794,
-"decision": "approve",
-"kind": "match",
-"ref": "Q15047489",
-"source": "wikidata"
-},
-{
 "coaster_id": 4521,
 "decision": "approve",
 "kind": "match",
@@ -21350,7 +21336,7 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 2308,
+"coaster_id": 2307,
 "decision": "approve",
 "kind": "match",
 "ref": "Q15047527",
@@ -21379,7 +21365,7 @@
 },
 {
 "coaster_id": 4632,
-"decision": "approve",
+"decision": "reject",
 "kind": "match",
 "ref": "Q1609030",
 "source": "wikidata"
@@ -21448,13 +21434,6 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 3630,
-"decision": "approve",
-"kind": "match",
-"ref": "Q2131335",
-"source": "wikidata"
-},
-{
 "coaster_id": 4135,
 "decision": "approve",
 "kind": "match",
@@ -21485,6 +21464,13 @@
 {
 "coaster_id": 4414,
 "decision": "approve",
+"kind": "match",
+"ref": "Q2229119",
+"source": "wikidata"
+},
+{
+"coaster_id": 6482,
+"decision": "reject",
 "kind": "match",
 "ref": "Q2229119",
 "source": "wikidata"
@@ -21651,13 +21637,6 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 3795,
-"decision": "approve",
-"kind": "match",
-"ref": "Q5261501",
-"source": "wikidata"
-},
-{
 "coaster_id": 4522,
 "decision": "approve",
 "kind": "match",
@@ -21686,14 +21665,7 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 864,
-"decision": "approve",
-"kind": "match",
-"ref": "Q586854",
-"source": "wikidata"
-},
-{
-"coaster_id": 4128,
+"coaster_id": 3807,
 "decision": "approve",
 "kind": "match",
 "ref": "Q6189183",
@@ -21777,7 +21749,7 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 4127,
+"coaster_id": 3799,
 "decision": "approve",
 "kind": "match",
 "ref": "Q7718972",
@@ -21805,14 +21777,7 @@
 "source": "wikidata"
 },
 {
-"coaster_id": 4256,
-"decision": "approve",
-"kind": "match",
-"ref": "Q888394",
-"source": "wikidata"
-},
-{
-"coaster_id": 4258,
+"coaster_id": 4257,
 "decision": "approve",
 "kind": "match",
 "ref": "Q888394",
@@ -28094,6 +28059,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Mon(t) Magic Family Park|coasterpedia:M\u00e0gic Gliss",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Mont Mosan|coasterpedia:Chenille (Mont Mosan)",
 "source": ""
 },
@@ -32722,6 +32694,90 @@
 "decision": "skip",
 "kind": "value",
 "ref": "manu|Unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5831,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|Wood Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4920,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|Wooden",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3724,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4369,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4790,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4869,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4909,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5144,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5947,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6175,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6176,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6177,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|unknown",
 "source": "coasterpedia"
 },
 {
