@@ -431,16 +431,6 @@
 "park": "PortAventura Park"
 },
 {
-"id": 962,
-"name": "Tuff-Tuff Tåget",
-"park": "Gröna Lund"
-},
-{
-"id": 966,
-"name": "Godiståget",
-"park": "Kolmården"
-},
-{
 "id": 973,
 "name": "Gruvbanan",
 "park": "Skara Sommarland"
@@ -754,11 +744,6 @@
 "id": 1403,
 "name": "Jungle Rally",
 "park": "Djurs Sommerland"
-},
-{
-"id": 1416,
-"name": "Super Splash",
-"park": "Tusenfryd"
 },
 {
 "id": 1419,
@@ -1389,11 +1374,6 @@
 "id": 2080,
 "name": "Tigers Den",
 "park": "Adventureland (New York)"
-},
-{
-"id": 2081,
-"name": "Unknown",
-"park": "Walibi Belgium"
 },
 {
 "id": 2082,
@@ -3556,11 +3536,6 @@
 "park": "Speelpark Oud Valkeveen"
 },
 {
-"id": 3001,
-"name": "Loco Motion",
-"park": "St. Louis Union Station"
-},
-{
 "id": 3002,
 "name": "Luge des Cimes",
 "park": "Station de Métabief"
@@ -4659,11 +4634,6 @@
 "id": 3381,
 "name": "Rally",
 "park": "Kid's Inn"
-},
-{
-"id": 3382,
-"name": "Roller Coaster",
-"park": "Kiddieland"
 },
 {
 "id": 3383,
@@ -7971,11 +7941,6 @@
 "park": "Children’s Carnival"
 },
 {
-"id": 6576,
-"name": "Pedal Coaster",
-"park": "Caterpillar Family Amusement Park"
-},
-{
 "id": 6578,
 "name": "Luge en Auge",
 "park": "Luges d'Été La Schlucht"
@@ -8644,11 +8609,6 @@
 "id": 3411,
 "name": "Looping Star",
 "park": "Mirabilandia (Olinda)"
-},
-{
-"id": 3414,
-"name": "X-Smile",
-"park": "Movieland Park"
 },
 {
 "id": 3433,
@@ -11388,6 +11348,11 @@
 {
 "id": 4381,
 "name": "Gravity Railroad",
+"park": "Lakemont Park"
+},
+{
+"id": 4382,
+"name": "Little Leaper",
 "park": "Lakemont Park"
 },
 {
