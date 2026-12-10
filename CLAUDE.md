@@ -123,17 +123,16 @@ The GitHub connector can also start Actions, which matters for the next section.
    the D1 console does neither — after SQL, the `<rider>.json` files sit stale until
    the Sync static JSON action is run by hand.
 
-### Pull the static JSON every now and then — it does not update itself
+### The static JSON syncs itself after site edits; SQL still needs a manual sync
 
 `coasters.json`, `parks.json` and each `<rider>.json` are the fallback the site
 uses when D1 is unreachable, and they are what every local tool here matches
-against. They are refreshed by the **Sync static JSON from D1** action, which is
-supposed to run on its own: the Worker pings GitHub after each write
-(`dispatchSync`). It never has. `dispatchSync` opens with
-`if (!env.GITHUB_TOKEN) return;`, the secret is not set on the Worker, and every
-run in the repo's history was started by hand. (Found 2026-09-20. The fix is one
-command of Carter's: `npx wrangler secret put GITHUB_TOKEN` with a fine-grained
-token for this repo, Contents: read and write.)
+against. They are refreshed by the **Sync static JSON from D1** action. Since
+2026-12-10 the Worker's `dispatchSync` really does start it after each write made
+through the site (Carter replaced a dead `GITHUB_TOKEN` secret with a fine-grained
+token, Contents read/write; the first `repository_dispatch` run ever was 20:17 UTC
+that day). Raw SQL on D1 (the MCP tool, the console) skips the Worker, so after
+SQL you still start the sync yourself. It also runs Mondays on a schedule.
 
 **So refresh them yourself when the answer depends on them** — before matching
 somebody's list, before quoting a count, and at the start of a session that will
