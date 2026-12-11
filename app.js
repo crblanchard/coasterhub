@@ -374,6 +374,9 @@
       if (kv[0] === "state") states.add(kv[1]); else countries.add(kv[1]);
     });
     var nCountries = countries.size + (states.size ? 1 : 0);
+    // Every park with a credit, fairs and unpinned ones too, as Home counts them
+    // (Carter, 2026-12-11: the map said 127, Home 129).
+    var nParks = Object.keys(parkCredits).filter(function (p) { return p && p !== "undefined"; }).length;
 
     var topParks = hasFullLog ? topN(parkRides, 12, "park", "val") : topN(parkCredits, 12, "park", "val");
 
@@ -399,7 +402,7 @@
         visits: hasFullLog ? Object.keys(visitSet).length : null,
         steel: steel, wood: wood,
         year_min: yrMin, year_max: yrMax, span: yrMin != null ? yrMax - yrMin + 1 : null,
-        parks: parksGeo.length, states: states.size, countries: nCountries,
+        parks: nParks, states: states.size, countries: nCountries,
         miles: hasCounts ? Math.round(distFt / 5280) : null,
         miles_unique: Math.round(uniqueFt / 5280),
         inversions: hasCounts ? invExp : null,
@@ -427,7 +430,7 @@
       day_detail: dayDetail,
       first_rides: firstRides,
       geo: { states: [...states].sort(), countries: [...countries].sort(),
-             n_states: states.size, n_countries: nCountries, n_parks: parksGeo.length },
+             n_states: states.size, n_countries: nCountries, n_parks: nParks },
       parksGeo: parksGeo,
       // One entry per CREDIT, keyed by the row that stands for it (`rep`), so
       // a list built from this shows a relocated ride once. Its rides, first
