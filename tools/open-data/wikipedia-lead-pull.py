@@ -37,7 +37,7 @@ IN = 'tools/open-data/commons-wanted.json'
 OUT = 'tools/open-data/wikipedia-lead.json'
 MINUTES = next((float(a.split('=')[1]) for a in sys.argv if a.startswith('--minutes=')), 25)
 COASTER = re.compile(r'roller ?coaster|\bcoaster\b|achterbahn|bobbahn|looping', re.I)
-BAD = re.compile(r'\blogo\b|\bmap\b|karte|\bplan\b|diagram|layout|\.svg$|\.pdf$|\.tiff?$', re.I)
+BAD = re.compile(r'\blogo\b|\bmap\b|karte|\bplan\b|diagram|layout|\bsign\b|schild|entrance|\.svg$|\.pdf$|\.tiff?$', re.I)
 OK_LIC = re.compile(r'^(cc0|public domain|pd\b|pd-|cc[ -]by(-sa)?[ -]?\d|cc[ -]by(-sa)?$|attribution|gfdl|fal\b|free art)', re.I)
 GENERIC = {'park', 'parks', 'amusement', 'theme', 'the', 'and', 'of', 'de', 'la', 'le', 'resort', 'fun', 'parc', 'parque',
            'freizeitpark', 'attractiepark', 'pleasure', 'family', 'land', 'world', 'adventure', 'city', 'water', 'beach',
@@ -116,6 +116,12 @@ def article_image(wiki, c):
     for p in (d.get('query') or {}).get('pages', []):
         f = (p.get('pageprops') or {}).get('page_image_free')
         intro = p.get('extract') or ''
+        # A file saying where it was taken must say THIS park: an article on
+        # a ride at several parks leads with one of them ("Flight of the
+        # Hippogriff at Islands of Adventure" for the Japan one, 2026-12-11).
+        at = re.search(r'\b(?:at|in|im|auf)\s+(.+?)\.\w+$', (f or '').replace('_', ' '), re.I)
+        if at and not names_park(norm(at.group(1)), c['park']):
+            continue
         if f and not BAD.search(f) and COASTER.search(intro) and names_park(norm(intro), c['park']):
             return {'file': f.replace('_', ' '), 'article': p.get('fullurl')}
     return None
@@ -128,6 +134,10 @@ except Exception:
 searched, photos = st.get('searched', {}), st.get('photos', [])
 want = {str(c['id']): c for c in json.load(open(IN)).get('coasters', [])}
 photos = [p for p in photos if str(p['coaster_id']) in want]
+if st.get('rules') != '2':  # stricter file rules (2026-12-11): look again at the ones kept
+    for p in photos:
+        searched.pop(str(p['coaster_id']), None)
+    photos = []
 today = time.strftime('%Y-%m-%d')
 stale = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 28 * 86400))
 jobs = [k for k in want if searched.get(k, '') < stale]
@@ -135,7 +145,7 @@ print(len(want), 'coasters with no photo,', len(jobs), 'to look up on Wikipedia'
 
 
 def save():
-    json.dump({'retrieved': today, 'searched': searched, 'photos': photos}, open(OUT, 'w'), indent=0, ensure_ascii=False)
+    json.dump({'retrieved': today, 'rules': '2', 'searched': searched, 'photos': photos}, open(OUT, 'w'), indent=0, ensure_ascii=False)
 
 
 t0, n, stop = time.time(), 0, False
