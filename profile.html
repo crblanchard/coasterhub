@@ -77,6 +77,8 @@
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
   .panel h3{font-size:1.05rem;margin-bottom:4px}
   .panel .cap{color:var(--muted);font-size:.82rem;margin-bottom:16px}
+  /* Charts with no caption under the title (Carter, 2026-12-11) keep the gap. */
+  .panel h3 + .cwrap{margin-top:14px}
   .panel.wide{grid-column:1/-1}
   .cwrap{position:relative;height:300px}
   /* Records as rows, like the top ten: what, which, how much. Two columns on a
@@ -634,10 +636,10 @@
 <section class="block" id="sec_breakdown"><div class="container">
   <h2>The breakdown</h2>
   <div class="chart-grid">
-    <div class="panel"><h3 id="parks_title">Top parks by rides</h3><div class="cap">Home turf</div><div class="cwrap" style="height:360px"><canvas id="cParks"></canvas></div></div>
-    <div class="panel"><h3>Top manufacturers</h3><div class="cap">By credits ridden</div><div class="cwrap" style="height:360px"><canvas id="cManu"></canvas></div></div>
-    <div class="panel" id="panel_days"><h3>Biggest single days</h3><div class="cap">Most rides in one day &middot; tap a bar for the park</div><div class="cwrap" style="height:360px"><canvas id="cDays"></canvas></div></div>
-    <div class="panel"><h3>Steel vs wood</h3><div class="cap">Credit breakdown</div><div class="cwrap"><canvas id="cType"></canvas></div></div>
+    <div class="panel"><h3 id="parks_title">Top parks by rides</h3><div class="cwrap" style="height:360px"><canvas id="cParks"></canvas></div></div>
+    <div class="panel"><h3>Top manufacturers</h3><div class="cwrap" style="height:360px"><canvas id="cManu"></canvas></div></div>
+    <div class="panel" id="panel_days"><h3>Biggest single days</h3><div class="cwrap" style="height:360px"><canvas id="cDays"></canvas></div></div>
+    <div class="panel"><h3>Steel vs wood</h3><div class="cwrap"><canvas id="cType"></canvas></div></div>
   </div>
 </div></section>
 
