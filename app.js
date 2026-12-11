@@ -1147,6 +1147,10 @@
   function isPastName(former, current) {
     var x = squashName(former), y = squashName(current);
     if (!x || x === y) return false;
+    // The current name plus a subtitle it dropped is a real past name:
+    // "Rita - Queen of Speed" under Rita (Carter, 2026-12-11).
+    var f = String(former || ""), cur = String(current || "");
+    if (cur && f.toLowerCase().indexOf(cur.toLowerCase()) === 0 && /^\s*[-–—:]\s+\S/.test(f.slice(cur.length))) return true;
     if ((x.length >= 4 && y.indexOf(x) >= 0) || (y.length >= 4 && x.indexOf(y) >= 0)) return false;
     return !nearlySame(x, y);
   }
