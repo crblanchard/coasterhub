@@ -59,8 +59,14 @@
   .adnt a{color:var(--accent2);text-decoration:none}
   .adnt small{color:var(--muted)}
   .adnn{color:var(--muted)}
-  .adpr{margin:0 0 14px}
-  .adpr a{color:var(--accent2);font-weight:700;text-decoration:none}
+  /* The two review queues, side by side at the top (Carter, 2026-12-11). */
+  .adpr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .adpr a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-weight:700;font-size:.92rem;text-decoration:none}
+  .adpr a:hover{border-color:var(--accent2)}
+  .adpr a b{color:var(--accent2)}
+  .adsub{color:var(--muted);font-size:.85rem;margin:-4px 0 12px}
+  details.adfold{margin-top:26px}
+  details.adfold summary{cursor:pointer;font-weight:700;font-size:1.15rem;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -86,9 +92,14 @@
 <section class="block" style="padding-top:20px"><div class="container">
   <div id="gate" class="gate" data-loading>Loading&hellip;</div>
   <div id="dash" hidden>
-    <!-- Riders' uploaded photos wait here for approval (Carter, 2026-12-09). -->
-    <p class="adpr"><a href="/photo-review" id="prlink">Photo review &rarr;</a></p>
+    <!-- The review queues: riders' photos (2026-12-09) and the open-data
+         sources (2026-12-11: "link to sources review at the top with photo review"). -->
+    <p class="adpr"><a href="/photo-review" id="prlink">Photo review &rarr;</a><a href="/sources/review">Sources review &rarr;</a></p>
+    <div class="adhead"><h2>Activity</h2></div>
     <div class="adtiles" id="tiles"></div>
+    <div class="adhead"><h2>Logged</h2></div>
+    <p class="adsub" id="sitesize"></p>
+    <div class="adtiles" id="logged"></div>
     <!-- How riders use the site (Carter, 2026-12-01). Every rider has an
          account now (no unclaimed imported lists), so it is out of all riders. -->
     <div class="adhead"><h2>How riders use it</h2></div>
@@ -104,8 +115,8 @@
     <div class="adwho" id="who"></div>
     <!-- Every note on an assumption (coaster_notes), so they can be checked
          later (Carter, 2026-11-26: "keep a table of them saved"). -->
-    <div class="adhead"><h2>Notes</h2></div>
-    <div class="adnotes" id="notes"><p class="adnn">Loading&hellip;</p></div>
+    <details class="adfold"><summary>Notes</summary>
+    <div class="adnotes" id="notes"><p class="adnn">Loading&hellip;</p></div></details>
   </div>
 </div></section>
 
@@ -158,20 +169,23 @@ function draw(){
       + (list.length > 10 ? '<small>+' + nf(list.length - 10) + ' more</small>' : '') + '</div>';
     return '<div class="adtile' + (tip ? ' hastip' : '') + '"' + (tip ? ' tabindex="0"' : '') + '><b>' + num + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '<i>' + label + '</i>' + tip + '</div>';
   };
-  // The numbers that matter most: who is here and how much is logged.
+  // Who is here.
   $('tiles').innerHTML = [
     tile(nf(t.active.day), '', 'active today', who(since(864e5), seenNote, bySeen)),
     tile(nf(t.active.week), '', 'active this week', who(since(7 * 864e5), seenNote, bySeen)),
     tile(nf(t.active.month), '', 'active this month', who(since(30 * 864e5), seenNote, bySeen)),
-    tile(nf(N), '', 'riders', who(function(){ return true; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); })),
-    tile(nf(sum('credits')), '', 'credits logged', top(function(r){ return r.credits; }, 'credits')),
-    tile(nf(t.rides), '', 'rides logged', top(function(r){ return r.rides; }, 'rides')),
+    tile(nf(N), '', 'riders', who(function(){ return true; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); }))
+  ].join('');
+  // How much is logged. "Additional rides" is rides beyond each rider's credits
+  // (rerides and repeat laps): it shows who uses ride logging, not just the
+  // count (Carter, 2026-12-11).
+  var extra = function(r){ return Math.max(0, (r.rides || 0) - (r.credits || 0)); };
+  $('sitesize').textContent = nf(t.coasters) + ' coasters \u00b7 ' + nf(t.parks) + ' parks on the site';
+  $('logged').innerHTML = [
+    tile(nf(sum('credits')), withCredits.length ? 'avg ' + nf(Math.round(sum('credits') / withCredits.length)) + ' a rider' : '', 'credits logged', top(function(r){ return r.credits; }, 'credits')),
+    tile(nf(R.reduce(function(a, r){ return a + extra(r); }, 0)), nf(cnt(function(r){ return extra(r) > 0; })) + ' riders', 'additional rides logged', top(extra, 'extra')),
     tile(nf(sum('days')), '', 'park days logged', top(function(r){ return r.days; }, 'days')),
-    tile(nf(sum('ranked')), '', 'coasters ranked', top(function(r){ return r.ranked; }, 'ranked')),
-    tile(nf(t.follows), '', 'follows', top(function(r){ return r.following; }, 'following')),
-    tile(nf(withCredits.length ? Math.round(sum('credits') / withCredits.length) : 0), '', 'average credits', top(function(r){ return r.credits; }, 'credits')),
-    tile(nf(t.coasters), '', 'coasters', null),
-    tile(nf(t.parks), '', 'parks', null)
+    tile(nf(sum('ranked')), '', 'coasters ranked', top(function(r){ return r.ranked; }, 'ranked'))
   ].join('');
   // How riders use it, as shares of all riders.
   var of = function(n){ return 'of ' + nf(N) + ' riders' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : ''); };
@@ -179,7 +193,7 @@ function draw(){
   $('use').innerHTML = [
     share(function(r){ return r.following > 0; }, 'follow someone', top(function(r){ return r.following; }, 'following')),
     share(function(r){ return r.followers > 0; }, 'have a follower', top(function(r){ return r.followers; }, 'followers')),
-    share(function(r){ return r.rides > r.credits; }, 'log rerides, not just credits', top(function(r){ return r.rides - r.credits; }, 'rerides')),
+    share(function(r){ return extra(r) > 0; }, 'log additional rides', top(extra, 'extra')),
     share(function(r){ return r.dated > 0; }, 'log dated park days', top(function(r){ return r.days; }, 'days')),
     share(function(r){ return r.lastride && r.lastride >= monthAgo; }, 'rode in the last 30 days', who(function(r){ return r.lastride && r.lastride >= monthAgo; }, function(r){ return day(r.lastride); }, function(a, b){ return b.lastride.localeCompare(a.lastride); })),
     share(function(r){ return !r.credits; }, 'have nothing logged', who(function(r){ return !r.credits; }, function(r){ return r.joined ? 'joined ' + day(r.joined) : ''; }, function(a, b){ return (b.joined || '').localeCompare(a.joined || ''); })),
@@ -200,7 +214,7 @@ function draw(){
   });
   $('who').innerHTML = list.map(function(r){
     var d = when(r.seen), fresh = d && Date.now() - d.getTime() < 864e5;
-    var bits = [nf(r.credits) + ' credits', nf(r.ranked) + ' ranked', 'follows ' + nf(r.following), nf(r.followers) + ' followers'];
+    var bits = [nf(r.credits) + ' credits'].concat(extra(r) ? ['+' + nf(extra(r)) + ' rides'] : []).concat([nf(r.ranked) + ' ranked', 'follows ' + nf(r.following), nf(r.followers) + ' followers']);
     if (r.lastride) bits.push('last ride ' + day(r.lastride));
     if (r.joined) bits.push('joined ' + day(r.joined));
     if (r.admin) bits.push('admin');
