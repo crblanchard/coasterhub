@@ -120,7 +120,9 @@
     // Standardized US locations from the Captain Coaster import: "<State>, US".
     var mUS = /^(.*),\s*US$/.exec(reg || "");
     if (mUS) return ["state", mUS[1]];
-    if (US_STATES.has(reg)) return ["state", reg];
+    // A bare state name is an old US region, except Georgia: parks.json uses
+    // bare "Georgia" for the country (Tbilisi), and US parks say "Georgia, US".
+    if (US_STATES.has(reg) && reg !== "Georgia") return ["state", reg];
     if (reg === "Abu Dhabi" || reg === "Dubai") return ["country", "United Arab Emirates"];
     return ["country", reg];
   }
