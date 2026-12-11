@@ -1151,7 +1151,7 @@
     var seen = {};
     return ((list && list.aliases) || [])
       .filter(function (a) {
-        if (a.c !== id || !isPastName(a.n, current)) return false;
+        if (a.c !== id || a.s || !isPastName(a.n, current)) return false;
         var k = squashName(a.n); if (seen[k]) return false; seen[k] = 1; return true;
       })
       .map(function (a) { return a.n; });
@@ -4661,7 +4661,7 @@
         // somebody may type it); only a real past name gets the label.
         out.push({ k: "coaster", t: c.name, sub: c.park || "", h: coasterHref(c), n: norm(a.n),
                    ini: initials(norm(a.n)), gone: !!c.closed,
-                   was: isPastName(a.n, c.name) ? a.n : null, moved: null,
+                   was: !a.s && isPastName(a.n, c.name) ? a.n : null, moved: null,
                    w: words(a.n, c.park) });
       });
       // A park's former names find it too, labelled with the one that matched

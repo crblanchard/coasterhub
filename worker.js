@@ -876,7 +876,11 @@ async function getAliases(env) {
     // which is not when the park changed the sign.
     aliases: c.results.map(r => r.note === "renamed" && r.added
       ? { c: r.coaster_id, n: r.former_name, d: r.added }
+      : r.note === "search" ? { c: r.coaster_id, n: r.former_name, s: 1 }
       : { c: r.coaster_id, n: r.former_name }),
+    // note "search" above: a search term never on the sign, such as a
+    // translation (Hundeprutten = "Dog Fart", Carter 2026-12-11). It finds the
+    // coaster but is never shown as a former name.
     parkAliases: p.results.map(r => ({ p: r.park, n: r.former_name })),
     fairs: f.results.map(r => Object.assign({ p: r.operator, f: r.fair }, r.place ? { w: r.place } : {}, r.years ? { y: r.years } : {})),
   };
