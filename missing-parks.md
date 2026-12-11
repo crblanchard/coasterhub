@@ -402,3 +402,4 @@ Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it ha
   La Colmiane, Val d'Allos, Risoul (France); Heimwehfluh, Kaisereggbahnen Schwarzsee, Jakobsbad (Switzerland).
 - B. Duck City Funs Xinda Jinmao Plaza (China): pin estimated at 984 Guangzhou Ave North, Baiyun, Guangzhou (2026-12-09, migration 400).
 - Children’s Carnival (China): pin estimated at Xinbei district centre, Changzhou (2026-12-09, migration 400).
+- Beechfield Park (Fremington, Devon, UK): pin estimated at the village (2026-12-11).
