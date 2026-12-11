@@ -274,6 +274,8 @@ a.crow .pk .lap{margin-left:6px}
 /* The add ring on an unridden row (CoasterHub.coasterRow opts.add): the park
    page's, now on every page. ::before widens the target past the glyph
    without moving the names. */
+a.crow .tick.else{color:var(--muted)}
+a.crow .pk i.else{font-style:normal;color:var(--muted)}
 a.crow .tick.add,a.crow .tick.undo{position:relative;cursor:pointer}
 a.crow .tick.add::before,a.crow .tick.undo::before{content:"";position:absolute;inset:-14px -12px}
 a.crow .tick.add::after{content:"";display:inline-block;width:.7em;height:.7em;border:1.5px solid var(--line);border-radius:50%;vertical-align:-.05em}

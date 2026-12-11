@@ -4029,9 +4029,31 @@
     if (reg && out.length === 2) return out[0] + '<span class="lc"> \u00b7 ' + out[1] + '</span>';
     return out.join(" \u00b7 ");
   }
+  // The same ride at another park that `mine` has, for a row you have not
+  // ridden HERE: a relocated ride ridden at one of its other stops (Carter,
+  // 2026-12-11: "because I rode these at other parks i want to see it marked").
+  var sameIdx = null, sameIdxOf = null;
+  function riddenElsewhere(mine, c) {
+    if (!mine || !c || !c.same) return null;
+    if (sameIdxOf !== COASTERS_SEEN) {
+      sameIdx = {}; sameIdxOf = COASTERS_SEEN;
+      COASTERS_SEEN.forEach(function (x) { if (x.same) (sameIdx[x.same] = sameIdx[x.same] || []).push(x); });
+    }
+    var hit = null;
+    (sameIdx[c.same] || []).forEach(function (x) { if (!hit && x.park !== c.park && mine[x.id]) hit = x; });
+    return hit;
+  }
   function coasterRow(c, opts) {
     opts = opts || {};
     var E = searchEsc, got = opts.mine && hasAny(opts.mine, c);
+    var away = opts.mine && !got ? riddenElsewhere(opts.mine, c) : null;
+    if (away) {
+      var at = "Rode it at " + parkName(away.park) + (away.name !== c.name ? " (as " + away.name + ")" : "");
+      return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + ' got else" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
+        + '<span class="tick else" title="' + E(at) + '">*</span>'
+        + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + (opts.ctx ? (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') + ' \u00b7 ' : '') + '<i class="else">*' + E(at.charAt(0).toLowerCase() + at.slice(1)) + '</i>' + (opts.beside ? ' ' + opts.beside : '') + '</span></span>'
+        + '<span class="end">' + (opts.end != null ? opts.end : lifeTag(c, opts.val)) + '</span></a>';
+    }
     // opts.add (the database pages, 2026-10-02: "every coaster row let you
     // add a ride with a tap"): an unridden row's tick slot is a faint ring that
     // adds it to YOUR credits — so only where opts.mine is the reader's own.
