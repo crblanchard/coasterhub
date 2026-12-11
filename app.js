@@ -3763,7 +3763,8 @@
     var op = c.opened ? String(c.opened).slice(0, 4) : (c.yr ? String(c.yr) : "");
     var cl = c.closed ? String(c.closed).slice(0, 4) : "";
     if (!op && c.building) op = "Unknown";   // announced, no year yet (Carter, 2026-12-11)
-    if (!op && !cl && val == null) return "";
+    if (!op && !cl && val == null)
+      return fairRide(c) && !c.building ? '<span class="life"><span class="stat on">Operating</span></span>' : "";
     var years = val != null ? E(val) : cl ? (op ? E(op) + "–" + E(cl) : "closed " + E(cl)) : E(op);
     return '<span class="life">' + (c.building ? UNDER_CONSTRUCTION : c.closing ? CLOSING_SOON : '<span class="stat' + (cl ? ' off' : ' on') + '">' + (cl ? (c.same && c.same !== c.id ? "Relocated" : "Defunct") : "Operating") + '</span>')
       + '<span class="yrs">' + years + '</span></span>';
@@ -3901,7 +3902,10 @@
   // Unknown is a ride with no opening year, no closing and not under
   // construction: the source never said it was running, so it sits between
   // operating and defunct, greyed like defunct, with no tag (Carter, 2026-12-11).
-  function noStatus(c) { return !c.closed && !c.building && !c.opened && !c.yr; }
+  // A travelling fair's ride with no dates is taken as operating (Carter,
+  // 2026-12-11: "assume fair rides are operating unless otherwise specified").
+  function fairRide(c) { var g = PARKS_SEEN[c.park]; return !!g && traveling(g); }
+  function noStatus(c) { return !c.closed && !c.building && !c.opened && !c.yr && !fairRide(c); }
   function lifeRank(c) { return c.closed ? 2 : noStatus(c) ? 1 : 0; }
   function needFirst(mine) {
     return function (a, b) {
