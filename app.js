@@ -3257,7 +3257,9 @@
     // shortened in model ... but not manufacturer"); the short one stays in models.
     if (c.model) kv(info, amg(among && among.model) + (c.manu ? '<a href="' + E(makerHref(c.manu, c.model)) + '">' + E(modelLabel(c.model)) + '</a>' : E(modelLabel(c.model))), "Model");
     if (c.opened) kv(info, E(when(c.opened, c.openedPrec)), c.building ? "Opening" : "Opened"); else if (c.yr) kv(info, E(c.yr), c.building ? "Opening" : "Opened");
-    else if (c.building) kv(info, "Future", "Opening");
+    // No year known: say so, the same word everywhere (Carter, 2026-12-11:
+    // "just say 'Unknown' everywhere in opening year when it's not known").
+    else kv(info, "Unknown", c.building ? "Opening" : "Opened");
     if (c.closed) kv(info, E(when(c.closed, c.closedPrec)), "Closed");
     if (c.closing) kv(info, '<span style="color:var(--bad)">' + E(when(c.closing, c.closingPrec)) + '</span>', "Closing");
     if (c.h != null) kv(nums, lenVal(c.h), "Height (" + lenUnit() + ")");
@@ -3708,6 +3710,7 @@
     var E = searchEsc;
     var op = c.opened ? String(c.opened).slice(0, 4) : (c.yr ? String(c.yr) : "");
     var cl = c.closed ? String(c.closed).slice(0, 4) : "";
+    if (!op && c.building) op = "Unknown";   // announced, no year yet (Carter, 2026-12-11)
     if (!op && !cl && val == null) return "";
     var years = val != null ? E(val) : cl ? (op ? E(op) + "–" + E(cl) : "closed " + E(cl)) : E(op);
     return '<span class="life">' + (c.building ? UNDER_CONSTRUCTION : c.closing ? CLOSING_SOON : '<span class="stat' + (cl ? ' off' : ' on') + '">' + (cl ? (c.same && c.same !== c.id ? "Relocated" : "Defunct") : "Operating") + '</span>')
