@@ -2005,6 +2005,9 @@ async function getRiderAdds(env) {
     "(SELECT group_concat(DISTINCT r.user_slug) FROM rides r WHERE r.coaster_id = c.id) AS riders " +
     "FROM activity a JOIN coasters c ON c.id = json_extract(a.detail, '$.id') " +
     "WHERE a.kind = 'coaster_added' AND a.at >= '2026-11-01' " +
+    // Coasters added by a migration (Carter's screenshots) carry detail.via =
+    // 'sql' and are not riders' adds (Carter, 2026-12-11).
+    "AND json_extract(a.detail, '$.via') IS NULL " +
     "AND NOT EXISTS (SELECT 1 FROM rider_add_reviews v WHERE v.coaster_id = c.id) " +
     // Unnamed adds only from 1 December (Pacific): before that, unnamed adds
     // were mostly migrations of Carter's screenshots, already reviewed.

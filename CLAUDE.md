@@ -186,7 +186,10 @@ No `site-updates.json` entry for data (see above).
   name, park, type (Steel/Wood), manu, model, h (ft), s (mph), l (ft), inv, dur
   (seconds), yr, opened, openedPrec, closed, closedPrec, laps (1). Dates are
   `YYYY-MM-DD`/`day`, `YYYY-MM`/`month`, or `YYYY`/`year`; NULL what you don't know.
-- **Activity:** a `coaster_added` row for each new coaster (copy 167's statement).
+- **Activity:** a `coaster_added` row for each new coaster (copy 167's statement),
+  with `'via', 'sql'` in its `json_object(...)` detail: without it the coaster lands in
+  the Sources review's "Added by riders" tab (Carter, 2026-12-11: "don't need them to
+  go into added by riders").
   A rename gets `coaster_renamed`; a new category `clone_set`.
 - **Former names:** `coaster_aliases (coaster_id, former_name, note, added)`, note
   `'rcdb'`. Use note `'renamed'` only for a rename Carter reports happening now
