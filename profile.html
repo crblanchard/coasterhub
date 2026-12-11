@@ -627,9 +627,9 @@
 <section class="block" id="sec_overtime"><div class="container">
   <h2>Rides over time</h2>
   <div class="chart-grid">
-    <div class="panel wide"><h3>Credits over time</h3><div class="cap" id="cCumCap">Cumulative new coasters ridden by year</div><div class="cwrap"><canvas id="cCum"></canvas></div></div>
-    <div class="panel" id="panel_rides_year"><h3>Rides per year</h3><div class="cap">Total rides incl. rerides</div><div class="cwrap"><canvas id="cRides"></canvas></div></div>
-    <div class="panel"><h3>New credits per year</h3><div class="cap">First-time coasters</div><div class="cwrap"><canvas id="cNew"></canvas></div></div>
+    <div class="panel wide"><h3>Credits over time</h3><div class="cap" id="cCumCap" hidden></div><div class="cwrap"><canvas id="cCum"></canvas></div></div>
+    <div class="panel" id="panel_rides_year"><h3>Rides per year</h3><div class="cwrap"><canvas id="cRides"></canvas></div></div>
+    <div class="panel"><h3>New credits per year</h3><div class="cwrap"><canvas id="cNew"></canvas></div></div>
   </div>
 </div></section>
 
@@ -1766,9 +1766,8 @@ function render(s){
                 cubicInterpolationMode:'monotone',pointRadius:2,borderWidth:2}];
   if(floor) cumDs.push({data:s.years.map(()=>floor),borderColor:AX,borderDash:[5,5],borderWidth:1.5,pointRadius:0,fill:false});
   const cap=document.getElementById('cCumCap');
-  if(cap) cap.textContent = floor
-    ? 'Total credits by year. Dashed: '+floor.toLocaleString()+' with no first-ridden date.'
-    : 'Cumulative new coasters ridden by year';
+  // Only the dashed line needs explaining; no caption otherwise (Carter, 2026-12-11).
+  if(cap){ cap.hidden = !floor; cap.textContent = floor ? 'Dashed: '+floor.toLocaleString()+' with no first-ridden date.' : ''; }
   CH.push(new Chart(cCum,{type:'line',data:{labels:s.years,datasets:cumDs},options:{responsive:true,maintainAspectRatio:false,...noLeg,scales:{x:grid,y:{...grid,beginAtZero:true}}}}));
   CH.push(new Chart(cNew,{type:'bar',data:{labels:s.years,datasets:[{data:s.new_credits_per_year,backgroundColor:ACC2,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,...noLeg,scales:{x:grid,y:{...grid,beginAtZero:true}}}}));
   }
