@@ -6636,6 +6636,19 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   `coasterpedia`; the park infobox picture scores 6, the rest 2). First pull
   2026-12-02: 4,964 photos, 3,416 showable, 700 parks. Former park names from the
   same pages went in as migration 309 (210 park_aliases, note 'coasterpedia').
+- **Wikipedia lead images** (2026-12-11, Carter picked this from a list of
+  sources): `wikipedia-lead-pull.py` -> `build-wikipedia-lead-sql.py` ->
+  `240e-open-data-wikipedia-lead.sql`, a step of images.yml after the Commons
+  search, on the same `commons-wanted.json`. English, else German, article whose
+  title minus a bracket IS the ride's name, intro names the park and says
+  coaster/Achterbahn, and a FREE lead image (pageprops page_image_free). Source
+  'wikipedia', ref = coaster id; worker coasterPhotos shows it before the
+  Commons-search and Openverse finds. Untested from the sandbox (Wikipedia 429s
+  here); first real run was the images dispatch that day.
+- **Next, waiting on keys:** Geograph (UK/Ireland, all CC BY-SA, search near the
+  park pin) and then Flickr's own API. Carter makes the free API keys and adds
+  them as GitHub secrets GEOGRAPH_KEY / FLICKR_KEY. geograph.org.uk is outside
+  this sandbox's network, so its docs could not be read here either.
 - Still to try: linking more coasters to Wikidata (no link, no Commons photos);
   POV videos (Coasterpedia `video` = a YouTube id only; channel via oEmbed).
 
