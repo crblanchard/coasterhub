@@ -10,8 +10,11 @@ up to 300 (syndicator.php, location=lat,lon, format=JSON). Then:
   - a coaster with no photo (commons-wanted.json) gets a photo whose title or
     tags name the ride (a name under 8 letters also needs a coaster word
     there; an everyday name like "Boomerang" or an unnamed ride is skipped);
-  - the park gets a photo whose title names the park, or names a ride
-    (roller coaster, big wheel, log flume ...) and was taken within 600 m.
+  - the park gets a photo whose title or tags name a ride or fairground
+    (roller coaster, big wheel, log flume ...) AND whose title has the park's
+    whole name or that was taken within 600 m. A park's name alone was not
+    enough: names hold towns ("Walton Pier" kept "Walton Promenade"), the
+    first run's lesson (2026-12-11).
 Up to 6 per coaster and 12 per park, the larger/landscape ones first. The
 kept photos' sizes come from the photo API (api/photo/<id>/<key>).
 
@@ -45,7 +48,10 @@ VAGUE = re.compile(r'^(roller ?coaster|coaster|kiddie coaster|family coaster|wil
 COASTER_WORD = re.compile(r'roller ?coaster|\bcoaster\b|\bride\b|\bloop', re.I)
 RIDE_WORD = re.compile(r'roller ?coaster|\bcoaster\b|big wheel|ferris|observation wheel|log flume|water ?chute|\bflume\b|'
                        r'carousel|gallopers|waltzer|helter.?skelter|funfair|fairground|\bride\b|\brides\b|drop tower|'
-                       r'theme park|amusement park|pleasure beach|pleasure park', re.I)
+                       r'theme park|amusement park|pleasure beach|pleasure park|rapids|river ride|dodgems?|'
+                       r'teacups|go.?karts?|swing ride|chairoplane|amusements', re.I)
+NOT_RIDE = re.compile(r'park (and|&) ride|donkey|car ?park|\bbus\b|caravan|golf', re.I)
+RULES = '2'  # bump to re-judge every park on the next run
 
 
 def norm(s):
@@ -112,6 +118,8 @@ try:
     st = json.load(open(OUT))
 except Exception:
     st = {'fetched': {}, 'photos': []}
+if st.get('rules') != RULES:
+    st = {'fetched': {}, 'photos': []}
 fetched, photos = st.get('fetched', {}), st.get('photos', [])
 parks = json.load(open('parks.json'))
 here = {n: g for n, g in parks.items() if g.get('region') in REGIONS and not g.get('travel') and g.get('lat') is not None and g.get('lon') is not None}
@@ -129,7 +137,7 @@ print(len(here), 'UK/Irish parks with a pin,', len(want_ids), 'coasters there wi
 
 
 def save():
-    json.dump({'retrieved': today, 'fetched': fetched, 'photos': photos}, open(OUT, 'w'), indent=0, ensure_ascii=False)
+    json.dump({'retrieved': today, 'rules': RULES, 'fetched': fetched, 'photos': photos}, open(OUT, 'w'), indent=0, ensure_ascii=False)
 
 
 t0, n, stop = time.time(), 0, False
@@ -154,8 +162,11 @@ for park in jobs:
         print('Geograph refused; stopping, the next run carries on', file=sys.stderr)
         break
     cands = []  # (kind, coaster or None, item)
-    per = {}
+    per, seen = {}, set()
     for it in items:
+        if it.get('guid') in seen:
+            continue  # pages can repeat a photo
+        seen.add(it.get('guid'))
         if 'by-sa' not in str(it.get('licence') or '') and 'by/' not in str(it.get('licence') or ''):
             continue
         title = re.sub(r'^[A-Z]{1,2}\d{2,10}\s*:\s*', '', it.get('title') or '')  # "SD3033 : " grid reference
@@ -167,7 +178,8 @@ for park in jobs:
         for c in wanted.get(park, []):
             if per.get(c['id'], 0) < PER_COASTER and ride_ok(c, t):
                 cands.append(('coaster', c, it, title)); per[c['id']] = per.get(c['id'], 0) + 1
-        if per.get('park', 0) < PER_PARK and (names_park(norm(title), park) or (d <= 0.6 and RIDE_WORD.search(title))):
+        whole = bare(park)
+        if per.get('park', 0) < PER_PARK and RIDE_WORD.search(t) and not NOT_RIDE.search(title) and ((len(whole) >= 6 and (' ' + whole + ' ') in norm(title)) or d <= 0.6):
             cands.append(('park', None, it, title)); per['park'] = per.get('park', 0) + 1
     keep = []
     for kind, c, it, title in cands:
