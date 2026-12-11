@@ -43,7 +43,7 @@
   .factline a:hover{color:var(--accent2);text-decoration:underline}
   .factline .dim{color:var(--muted)}
   /* The dot rides on the end of each part, so a wrap never starts a line with one. */
-  .factline > :not(:last-child)::after{content:"\00a0\00b7";color:var(--muted);font-weight:400}
+  .factline > :not(:last-child)::after{content:"\00a0\00b7";color:var(--muted);font-weight:400;display:inline-block;text-decoration:none}   /* inline-block: a hovered link's underline stops at its own word (2026-12-11) */
 
 
   /* The page reworked (Carter, 2026-10-01, "these are so plain"): what kind of
