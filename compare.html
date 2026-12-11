@@ -283,8 +283,9 @@ Promise.all([
     if(rr) h+='<div class="sect">Records</div><div class="recs">'+rr+'</div>';
 
     // The rides themselves.
-    var tallest=function(x,y){ return (y.h||0)-(x.h||0) || String(x.name).localeCompare(String(y.name)); };
-    var L={ a:onlyA.sort(tallest), b:onlyB.sort(tallest), both:both.sort(tallest) };
+    // By park A-Z, then operating first, then name (Carter, 2026-12-11; was tallest first).
+    var byPark=function(x,y){ return String(x.park||'').localeCompare(String(y.park||'')) || (CoasterHub.lifeRank(x)-CoasterHub.lifeRank(y)) || String(x.name).localeCompare(String(y.name)); };
+    var L={ a:onlyA.sort(byPark), b:onlyB.sort(byPark), both:both.sort(byPark) };
     h+='<div class="sect">Coasters</div><div class="tabs" id="tabs">'
       +'<button type="button" data-t="a" class="on">Only '+esc(A.name)+' ('+L.a.length+')</button>'
       +'<button type="button" data-t="b">Only '+esc(B.name)+' ('+L.b.length+')</button>'
