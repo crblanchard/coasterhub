@@ -94,6 +94,13 @@
   /* Comparing: the other rider's tick, in red — the colour of their
      "only them" parks — and the same two colours in the headline. */
   .pp li .tick.them{color:#ff5a5f}
+  /* A relocated ride you rode at another of its parks (Carter, 2026-12-11:
+     "some sort of check when you open those parks with relocations ... some
+     asterisk saying you rode it at a different park"): a muted tick with an
+     asterisk, and where you rode it in small type after the name. It is not
+     counted as ridden HERE, so the park's numbers stay what they were. */
+  .pp li .tick.else{color:var(--muted)}
+  .pp li small.else{color:var(--muted);font-size:.74rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pp .k1{color:var(--accent2)} .pp .k2{color:#ff5a5f}
   /* Grey means defunct, as on /count's park view (2026-09-24); not ridden
      is the missing tick. */
@@ -215,7 +222,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261211a"></script>
+<script src="/app.js?v=20261211b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('map');
@@ -307,6 +314,10 @@ Promise.all([
 ]).then(function(res){
   var log=res[0], coasters=res[1].coasters, parks=res[2], acct=res[3], who=res[4];
   var MINE={}; if(log) (log.rides||[]).forEach(function(r){ MINE[r.c]=1; });
+  // Which row of each relocated ride the rider has, by the ride's home id,
+  // so its other parks can say "rode at ..." (see .tick.else).
+  var BYID={}, RODE={}; coasters.forEach(function(c){ BYID[c.id]=c; });
+  Object.keys(MINE).forEach(function(id){ var c=BYID[id]; if(c && c.same && !RODE[c.same]) RODE[c.same]=c; });
   // Somebody else's map: a rider in the URL who is not the one signed in.
   var others = !!(slug && log && !(acct && acct.slug===slug));
   // What the map calls its rider: "You" on your own, their name on theirs.
@@ -349,13 +360,16 @@ Promise.all([
   }
   function row(c){
     var got=!!MINE[c.id], cl=c.closed ? String(c.closed).slice(0,4) : '';
+    var other=!got && log && c.same && RODE[c.same] && RODE[c.same].id!==c.id ? RODE[c.same] : null;
+    var otherTxt=other ? (other.park===c.park ? 'rode it as '+other.name : 'rode it at '+CoasterHub.parkName(other.park)) : '';
     var theirs=CMP && !!CMP.has[c.id];
     var op=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
     var yrs = cl ? (op ? esc(op)+'–'+cl : 'closed '+cl) : esc(op);
     return '<li class="'+(log?((got||theirs)?'got':'miss'):'')+(cl?' gone':'')+'">'
-      +(log ? tick(got,'',YOU) : '')
+      +(log ? (other ? '<span class="tick else" title="'+esc(YOU)+': '+esc(otherTxt)+'">✓*</span>' : tick(got,'',YOU)) : '')
       +(CMP ? tick(theirs,' them',CMP.name) : '')
       +'<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'
+      +(other ? '<small class="else">*'+esc(otherTxt)+'</small>' : '')
       +(yrs ? '<span class="yrs'+(cl?'':' op')+'">'+yrs+'</span>' : '')
       +'</li>';
   }

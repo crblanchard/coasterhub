@@ -4408,7 +4408,7 @@
             + (me ? '<span class="gy">your #' + me + '</span>' : (opts.lists === false ? '' : r.n + ' lists'))
             + '</span>'
             + chev + '</a>';
-        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet. Rank yours and it could be the first.</p>')
+        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet.</p>')
           // Rides ranked but short of the bar for a Global place (st.glob.min,
           // 3 at 60+ lists), not "only one list" (Carter, 2026-12-01).
           + (one && !opts.moreHref ? lowList() : '');
