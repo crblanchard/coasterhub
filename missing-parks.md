@@ -293,8 +293,6 @@ Walibi Belgium's Grand 8 (= Le Grand Huit), Drievliet's Xtreme (= Alien Taxi).
   Thunder, plus a Vekoma Roller Skate Coaster; the fair's location wasn't found
 - Royal Agricultural Society Showground (Sydney): a Luna Park Sydney Wild Mouse ran there between
   stints, but the site has only the 1995 Wild Mouse, no older one to link
-- Rows missing at parks we have: Movie Park Germany's Black Hole and Marienkäferbahn (Geiselwind's
-  came from there), Adventure Island's Tidal Wave Spinning Coaster, M&D's Cobra and Express
 - Tivoli Karolinelund's opening years (the Vekoma list says the Boomerang came in 1985, the
   Boomerang article says 2005), so they're blank
 
@@ -403,3 +401,5 @@ Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it ha
 - Beechfield Park (Fremington, Devon, UK): pin estimated at the village (2026-12-11).
 - Pins estimated from the address (2026-12-11, migration 415; Overpass was down): LennyPark, LandErlebnis Janßen, Karls Erlebnis-Dorf Loxstedt, Go Bananas, Scene75 Romeoville, Frankie's (Raleigh), The Branson Coaster, Jacko's Coaster (Pahiatua), GAST resort (Mekelle), Fantawild Oriental Legend (Ziyang, city centre), Trans Studio Mini Mataram / Palembang / Semarang. City-centre guesses, mall unknown: RM Roma Land, Sale City, Sparky's (all Riyadh). Parque Bicentenário still unpinned (Mexico City or Querétaro?).
 - Pins estimated from street addresses (2026-12-11, migrations 418-419): Malibu Jack's (Thornton), (North Richland Hills), (Ashland), (Lexington), (Bettendorf); Wild Willy's Adventure Zone; Zao Island. Jester FEC was not a park: it runs Malibu Jack's (Kowabunga is at Thornton).
+- Adventure Island (Orange Beach, AL): pin estimated from Perdido Beach Blvd (2026-12-11, migration 420). Done in 420: Black Hole (Neue Traumland -> Geiselwind -> Drachen Höhle), Tidal Wave (Jenkinson's -> Orange Beach), M&D's Cobra / Express.
+- Alpenblitz is on the site twice for one 1986 season (Movie Park Germany and Neue Traumland), linked as the same ride; probably one row should go.
