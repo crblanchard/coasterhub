@@ -334,7 +334,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261211e"></script>
+<script src="/app.js?v=20261211g"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -710,7 +710,7 @@ function more(S){
         if(skip[x.id] || !test(x)) return false;
         var k=key(x); if(seen[k]) return false; seen[k]=1; return true;
       // Operating first, then A–Z (Carter, 2026-10-02: not "ones you need" first).
-      }).sort(function(a,b){ return (!!a.closed-!!b.closed) || String(a.name).localeCompare(String(b.name)); });
+      }).sort(function(a,b){ return (CoasterHub.lifeRank(a)-CoasterHub.lifeRank(b)) || String(a.name).localeCompare(String(b.name)); });
     }
     var html='';
     // One section per model, its own first (Carter, 2026-12-04: "just one

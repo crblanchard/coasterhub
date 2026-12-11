@@ -3882,10 +3882,16 @@
   // Operating first, then A–Z. It used to put the ones you still need first
   // (2026-10-01); Carter took that back the next day ("dont show not ridden at
   // the top"), so `mine` is accepted and ignored.
+  // Where a row sorts in a list: operating 0, status unknown 1, closed 2.
+  // Unknown is a ride with no opening year, no closing and not under
+  // construction: the source never said it was running, so it sits between
+  // operating and defunct, greyed like defunct, with no tag (Carter, 2026-12-11).
+  function noStatus(c) { return !c.closed && !c.building && !c.opened && !c.yr; }
+  function lifeRank(c) { return c.closed ? 2 : noStatus(c) ? 1 : 0; }
   function needFirst(mine) {
     return function (a, b) {
       // Same name (every Batman: The Ride): by park, A-Z (Carter, 2026-12-02).
-      return (!!a.closed - !!b.closed) || String(a.name).localeCompare(String(b.name)) || String(a.park || "").localeCompare(String(b.park || ""));
+      return (lifeRank(a) - lifeRank(b)) || String(a.name).localeCompare(String(b.name)) || String(a.park || "").localeCompare(String(b.park || ""));
     };
   }
   // A long list shows its first n and opens to the rest in place ("Show all N"
@@ -4022,7 +4028,7 @@
     var tick = !opts.mine ? '' : got ? '<span class="tick">✓</span>'
       : opts.add ? '<span class="tick add" data-tick="' + c.id + '" role="button" aria-label="Add to your credits" title="Ridden it? Tap to add it to your credits"></span>'
       : '<span class="tick"></span>';
-    return '<a class="crow std' + (c.closed ? ' gone' : '') + (opts.mine ? (got ? ' got' : ' miss') : '') + '" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
+    return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + (opts.mine ? (got ? ' got' : ' miss') : '') + '" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
       + tick
       + '<span class="two"><span class="cn">' + E(c.name) + '</span>' + (opts.ctx ? '<span class="pk">' + (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') + (opts.beside ? ' ' + opts.beside : '') + '</span>' : '') + '</span>'
       + '<span class="end">' + (opts.end != null ? opts.end : lifeTag(c, opts.val)) + '</span></a>';
@@ -4455,7 +4461,7 @@
         function lowList() {
           var bar = (st.glob && st.glob.min) || 2;
           low.sort(function (a, b) { return b.score - a.score || b.n - a.n; });
-          return '<p class="rnone">' + (rows.length ? one + ' more, on fewer than ' + bar + ' lists:' : 'No Global places here yet (that takes ' + bar + ' lists). Ranked so far:') + '</p>'
+          return '<p class="rnone">' + (rows.length ? one + ' more, on fewer than ' + bar + ' lists:' : (low.length === 1 ? 'Ranked on' : 'These are ranked on') + ' fewer than ' + bar + ' lists, so no Global place yet:') + '</p>'
             + '<div class="panel rlow">' + (st.allLow ? low : low.slice(0, FOLD)).map(function (r) {
               // Opens in place like the ranked rows above (Carter, 2026-12-10).
               var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
@@ -4990,7 +4996,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
+              riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);
