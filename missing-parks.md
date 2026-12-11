@@ -403,3 +403,4 @@ Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it ha
 - B. Duck City Funs Xinda Jinmao Plaza (China): pin estimated at 984 Guangzhou Ave North, Baiyun, Guangzhou (2026-12-09, migration 400).
 - Children’s Carnival (China): pin estimated at Xinbei district centre, Changzhou (2026-12-09, migration 400).
 - Beechfield Park (Fremington, Devon, UK): pin estimated at the village (2026-12-11).
+- Pins estimated from the address (2026-12-11, migration 415; Overpass was down): LennyPark, LandErlebnis Janßen, Karls Erlebnis-Dorf Loxstedt, Go Bananas, Scene75 Romeoville, Frankie's (Raleigh), The Branson Coaster, Jacko's Coaster (Pahiatua), GAST resort (Mekelle), Fantawild Oriental Legend (Ziyang, city centre), Trans Studio Mini Mataram / Palembang / Semarang. City-centre guesses, mall unknown: RM Roma Land, Sale City, Sparky's (all Riyadh). Parque Bicentenário still unpinned (Mexico City or Querétaro?).
