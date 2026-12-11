@@ -3407,6 +3407,7 @@
     if (p.source === "upload") return "Coaster Hub";   // a rider's own, approved on /photo-review
     var pg = String(p.page || "");
     if (/flickr\.com/i.test(pg)) return "Flickr";
+    if (/geograph\.org\.uk/i.test(pg)) return "Geograph";
     if (/wikimedia\.org|wikipedia\.org/i.test(pg) || p.source !== "openverse") return "Wikimedia";
     var m = /^https?:\/\/(?:www\.)?([^\/]+)/i.exec(pg);
     return m ? m[1] : "Openverse";

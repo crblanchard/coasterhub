@@ -1,0 +1,71 @@
+name: Geograph photos for UK and Irish parks
+
+# Photos within 1 km of each UK/Irish park's pin, from Geograph (every photo
+# CC BY-SA 2.0), kept when they name a coaster with no photo, or the park or
+# a ride (Carter, 2026-12-11; key in the GEOGRAPH_KEY secret). Its own job so
+# it can run without the long images.yml; images.yml reloads the committed
+# 240f file after its own DELETEs, so these survive its Monday run. Mondays
+# after images.yml, or by hand. Skips itself without the key.
+
+on:
+  schedule:
+    - cron: '41 16 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geograph
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pull Geograph photos
+        env:
+          GEOGRAPH_KEY: ${{ secrets.GEOGRAPH_KEY }}
+        run: |
+          [ -n "$GEOGRAPH_KEY" ] || { echo "::warning::GEOGRAPH_KEY is not set; nothing to do"; exit 0; }
+          python3 -I tools/open-data/geograph-pull.py --minutes=25 || echo "::warning::Geograph stopped early; the next run carries on"
+          [ -f tools/open-data/geograph.json ] && python3 -I tools/open-data/build-geograph-sql.py > migrations/240f-open-data-geograph.sql
+          head -n 1 migrations/240f-open-data-geograph.sql || true
+
+      - name: Commit
+        run: |
+          [ -f tools/open-data/geograph.json ] || exit 0
+          git add tools/open-data/geograph.json migrations/240f-open-data-geograph.sql
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qm "Open data: Geograph photos refreshed"
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break
+              [ "$i" = 5 ] && exit 1; sleep $((i * 10))
+            done
+          fi
+
+      - name: Load into D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          FILE=migrations/240f-open-data-geograph.sql
+          [ -f "$FILE" ] || exit 0
+          if grep -vE '^\s*(--|$)' "$FILE" | grep -viE '^(DELETE FROM open_|INSERT OR REPLACE INTO open_)' | grep -q .; then
+            echo "::error::$FILE touches something other than open_* tables"; exit 1
+          fi
+          # Output to a file, not the log (this repo's logs are public).
+          if ! npx --yes wrangler@4 d1 execute coasterhub --remote --yes --file "$FILE" > "$RUNNER_TEMP/wrangler.log" 2>&1; then
+            tail -n 20 "$RUNNER_TEMP/wrangler.log" | sed -E 's#https?://[^ ]+#[link removed]#g'
+            echo "::error::loading the photos failed"; exit 1
+          fi
+          echo "$FILE loaded"
