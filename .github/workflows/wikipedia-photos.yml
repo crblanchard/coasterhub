@@ -1,0 +1,63 @@
+name: Wikipedia lead photos (long run)
+
+# The Wikipedia lead-image lookup on its own (Carter, 2026-12-11: "can it look
+# up the remaining now"). Inside images.yml it is capped at 20 minutes (about
+# 500 coasters) so that job stays under its timeout; this runs the same
+# resumable script for up to 150 minutes, enough for the whole list, then
+# commits and loads 240e. By hand only; images.yml keeps the weekly top-up.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wikipedia-photos
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Look up Wikipedia lead photos
+        run: |
+          python3 -I tools/open-data/wikipedia-lead-pull.py --minutes=150 || echo "::warning::Wikipedia lookup stopped early; run again to carry on"
+          python3 -I tools/open-data/build-wikipedia-lead-sql.py > migrations/240e-open-data-wikipedia-lead.sql
+          head -n 1 migrations/240e-open-data-wikipedia-lead.sql
+
+      - name: Commit
+        run: |
+          git add tools/open-data/wikipedia-lead.json migrations/240e-open-data-wikipedia-lead.sql
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qm "Open data: Wikipedia lead photos refreshed"
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break
+              [ "$i" = 5 ] && exit 1; sleep $((i * 10))
+            done
+          fi
+
+      - name: Load into D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          FILE=migrations/240e-open-data-wikipedia-lead.sql
+          if grep -vE '^\s*(--|$)' "$FILE" | grep -viE '^(DELETE FROM open_|INSERT OR REPLACE INTO open_)' | grep -q .; then
+            echo "::error::$FILE touches something other than open_* tables"; exit 1
+          fi
+          # Output to a file, not the log (this repo's logs are public).
+          if ! npx --yes wrangler@4 d1 execute coasterhub --remote --yes --file "$FILE" > "$RUNNER_TEMP/wrangler.log" 2>&1; then
+            tail -n 20 "$RUNNER_TEMP/wrangler.log" | sed -E 's#https?://[^ ]+#[link removed]#g'
+            echo "::error::loading the photos failed"; exit 1
+          fi
+          echo "$FILE loaded"
