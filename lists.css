@@ -27,6 +27,7 @@ details.mdl:target{border-color:var(--accent2)}
 .mlist details.mdl[open] > summary{background:var(--soft)}
 .mlist details.mdl:target > summary{background:var(--soft)}
 .mlist details.mdl[open] > summary .nm{color:var(--accent2)}
+.mlist details.mdl.gone > summary .nm{color:var(--muted)}
 /* Opened from a #model link: clear of the sticky header. */
 details.mdl{scroll-margin-top:84px}
 

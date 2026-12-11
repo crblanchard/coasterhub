@@ -11,7 +11,7 @@
 <title>Parks — Coaster Hub</title>
 <meta name="description" content="Every amusement park on Coaster Hub.">
 <link rel="stylesheet" href="/style.css?v=20261210a">
-<link rel="stylesheet" href="/lists.css?v=20261211a">
+<link rel="stylesheet" href="/lists.css?v=20261211b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -158,7 +158,8 @@ function draw(){
   list.forEach(function(p){ p.mi=miles(p); });
   if(so==='most') list.sort(function(a,b){ return b.open-a.open || b.gone-a.gone || a.name.localeCompare(b.name); });
   else if(so==='near' && HERE) list.sort(function(a,b){ if(a.mi==null) return 1; if(b.mi==null) return -1; return a.mi-b.mi; });
-  else list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  // A-Z, parks with nothing operating last (Carter, 2026-12-11), greyed below.
+  else list.sort(function(a,b){ return (!a.open-!b.open) || a.name.localeCompare(b.name); });
   $('shown').innerHTML='<b>'+list.length.toLocaleString()+'</b> park'+(list.length===1?'':'s')
     +(MINE ? ' · you have been to <b>'+list.filter(function(p){ return p.been; }).length.toLocaleString()+'</b>' : '');
   var near = so==='near' && HERE;
@@ -169,7 +170,7 @@ function draw(){
   $('rows').innerHTML=list.map(function(p){
     var mi = near && p.mi!=null ? (p.mi<10?p.mi.toFixed(1):Math.round(p.mi).toLocaleString())+' mi' : '';
     var sub=[p.trav?'Fair operator':'', p.region?short(p.region):'', mi].filter(Boolean).join(' \u00b7 ');
-    return '<details class="mdl" data-park="'+esc(p.name)+'"><summary>'
+    return '<details class="mdl'+(p.open?'':' gone')+'" data-park="'+esc(p.name)+'"><summary>'
       +(MINE ? '<span class="tick">'+(p.been?'\u2713':'')+'</span>' : '')
       +'<span class="mtwo"><a class="nm" href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(p.name)+'</a><span class="msub">'+esc(sub)+'</span></span>'
       +CoasterHub.countsTag(p.open, p.gone)+'</summary></details>';
