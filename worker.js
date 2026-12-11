@@ -2518,7 +2518,9 @@ async function coasterPhotos(env, id, all, skipPick, max) {
   // rides no source had a photo of, so it is keyed by the coaster's own id
   // (ref) rather than through open_links, and comes after everything else.
   const ov = await safe("SELECT i.thumb, i.url, i.width, i.height, i.author, i.license, i.license_url, i.page, i.source, i.taken FROM open_images i " +
-    "WHERE i.source IN ('commons', 'openverse') AND i.kind = 'image' AND i.nonfree = 0 AND (i.ref = CAST(?1 AS TEXT) OR i.ref IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (i.source = 'commons') DESC");
+    "WHERE i.source IN ('wikipedia', 'commons', 'openverse') AND i.kind = 'image' AND i.nonfree = 0 AND (i.ref = CAST(?1 AS TEXT) OR i.ref IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY CASE i.source WHEN 'wikipedia' THEN 0 WHEN 'commons' THEN 1 ELSE 2 END");
+  // Wikipedia lead images (wikipedia-lead-pull.py, 2026-12-11) lead them: the
+  // photo an article on the ride chose, en or de, for rides with no Wikidata link.
   ov.forEach(p => img.push(p));
   // A gallery photo beats the sources' main photo only when it scores well:
   // wide, large and named after the ride, or named as a wide shot.

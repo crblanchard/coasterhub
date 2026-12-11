@@ -50,7 +50,7 @@ concurrency:
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -130,6 +130,17 @@ jobs:
             tail -n 5 "$RUNNER_TEMP/csw.err" | sed -E 's#https?://[^ ]+#[link removed]#g'; echo "::warning::could not read the coasters with no photo; Commons search skipped"
           fi
 
+      - name: Wikipedia lead photos for coasters with no photo
+        run: |
+          # The same list as the Commons search (commons-wanted.json): each
+          # coaster's English, else German, Wikipedia article by its exact
+          # name, when the intro names the park, and its FREE lead image
+          # (Carter, 2026-12-11). Time-boxed and resumable; 28-day re-look.
+          if [ -f tools/open-data/commons-wanted.json ]; then
+            python3 -I tools/open-data/wikipedia-lead-pull.py --minutes=20 || echo "::warning::Wikipedia lookup stopped early; the next run carries on"
+            [ -f tools/open-data/wikipedia-lead.json ] && python3 -I tools/open-data/build-wikipedia-lead-sql.py > migrations/240e-open-data-wikipedia-lead.sql
+          fi
+
       - name: Commit
         run: |
           git add tools/open-data/images.json migrations/233-open-data-images.sql
@@ -139,6 +150,7 @@ jobs:
           [ -f tools/open-data/coasterpedia-park-gallery.json ] && git add tools/open-data/coasterpedia-park-gallery.json migrations/240c-open-data-cp-park-gallery.sql || true
           [ -f tools/open-data/openverse.json ] && git add tools/open-data/openverse.json tools/open-data/openverse-wanted.json migrations/240b-open-data-openverse.sql || true
           [ -f tools/open-data/commons-search.json ] && git add tools/open-data/commons-search.json tools/open-data/commons-wanted.json migrations/240d-open-data-commons-search.sql || true
+          [ -f tools/open-data/wikipedia-lead.json ] && git add tools/open-data/wikipedia-lead.json migrations/240e-open-data-wikipedia-lead.sql || true
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -155,7 +167,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240c-open-data-cp-park-gallery.sql migrations/240b-open-data-openverse.sql migrations/240d-open-data-commons-search.sql; do
+          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240c-open-data-cp-park-gallery.sql migrations/240b-open-data-openverse.sql migrations/240d-open-data-commons-search.sql migrations/240e-open-data-wikipedia-lead.sql; do
           [ -f "$FILE" ] || continue
           if grep -vE '^\s*(--|$)' "$FILE" | grep -viE '^(CREATE (TABLE|INDEX) IF NOT EXISTS open_|DELETE FROM open_|INSERT OR REPLACE INTO open_)' | grep -q .; then
             echo "::error::$FILE touches something other than open_* tables"; exit 1
