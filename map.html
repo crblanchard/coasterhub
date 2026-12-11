@@ -222,7 +222,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/explore">Explore</a> &nbsp;&middot;&nbsp; <a href="/map">Map</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261211b"></script>
+<script src="/app.js?v=20261211c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('map');
@@ -343,11 +343,14 @@ Promise.all([
   });
   var all=Object.keys(P).map(function(k){ return P[k]; });
   all.forEach(function(p){
+    // One row per ride (CoasterHub.collapseSamePark): M&D's three names for one ride are one row.
+    var one=CoasterHub.collapseSamePark(p.open.concat(p.closed));
+    p.open=one.filter(function(c){ return !c.closed; }); p.closed=one.filter(function(c){ return c.closed; });
     p.open.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.soon.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.closed.sort(function(a,b){ return a.name.localeCompare(b.name); });
-    p.been = !!log && p.open.concat(p.closed).some(function(c){ return MINE[c.id]; });
+    p.been = !!log && p.open.concat(p.closed).some(function(c){ return CoasterHub.hasAny(MINE, c); });
   });
   var placed=all.filter(function(p){ return p.lat!=null && p.lon!=null; });
-  function theyBeen(p){ return !!CMP && p.open.concat(p.closed).some(function(c){ return CMP.has[c.id]; }); }
+  function theyBeen(p){ return !!CMP && p.open.concat(p.closed).some(function(c){ return CoasterHub.hasAny(CMP.has, c); }); }
 
   // One row per coaster, operating or defunct: a tick when there is somebody
   // to tick for (two when comparing — the map's rider in teal, the other in
@@ -359,10 +362,10 @@ Promise.all([
     return '<span class="tick'+cls+'" aria-label="'+esc(who)+': '+(got?'ridden':'not ridden')+'">'+(got?'✓':'')+'</span>';
   }
   function row(c){
-    var got=!!MINE[c.id], cl=c.closed ? String(c.closed).slice(0,4) : '';
+    var got=!!CoasterHub.hasAny(MINE, c), cl=c.closed ? String(c.closed).slice(0,4) : '';
     var other=!got && log && c.same && RODE[c.same] && RODE[c.same].id!==c.id ? RODE[c.same] : null;
     var otherTxt=other ? (other.park===c.park ? 'rode it as '+other.name : 'rode it at '+CoasterHub.parkName(other.park)) : '';
-    var theirs=CMP && !!CMP.has[c.id];
+    var theirs=CMP && !!CoasterHub.hasAny(CMP.has, c);
     var op=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
     var yrs = cl ? (op ? esc(op)+'–'+cl : 'closed '+cl) : esc(op);
     return '<li class="'+(log?((got||theirs)?'got':'miss'):'')+(cl?' gone':'')+'">'
@@ -383,14 +386,14 @@ Promise.all([
   // Comparing, the second half is each of you: "11 operating · you 13 · Sean 4".
   function popup(p){
     var both=p.open.concat(p.closed);
-    var ridden=both.filter(function(c){ return MINE[c.id]; }).length;
+    var ridden=both.filter(function(c){ return CoasterHub.hasAny(MINE, c); }).length;
     var h='<div class="pp"><h3><a href="'+esc(CoasterHub.parkHref(p.name))+'">'+esc(p.name)+' →</a></h3>'
       +'<small>'+esc(p.region)+'</small>'
       // Into the trip planner (2026-10-17), which keeps whatever trip you had.
       +(p.open.length ? ' <a class="tripadd" href="/trip?add='+esc(CoasterHub.slugify(p.name))+'">+ Add to trip</a>' : '')
       +'<div class="n">'+(p.open.length ? p.open.length+' operating' : 'No operating coasters');
     if(CMP){
-      var th=both.filter(function(c){ return CMP.has[c.id]; }).length;
+      var th=both.filter(function(c){ return CoasterHub.hasAny(CMP.has, c); }).length;
       h+=' · <span class="k1">✓ '+esc(YOU.toLowerCase()==='you'?'you':YOU)+' '+ridden+'</span>'
         +' · <span class="k2">✓ '+esc(CMP.name)+' '+th+'</span>';
     } else if(log) h+=' · '+ridden+' ridden';
@@ -454,10 +457,10 @@ Promise.all([
   // disc is the rider's credits at the park, defunct ones included, on a ramp
   // of its own. Ticking Not visited back on brings back operating coasters.
   function ownOnly(){ return !!(log && !CMP && SHOW && SHOW.been && !SHOW.not); }
-  function riddenAt(p){ return p.open.concat(p.closed).filter(function(c){ return MINE[c.id]; }).length; }
+  function riddenAt(p){ return p.open.concat(p.closed).filter(function(c){ return CoasterHub.hasAny(MINE, c); }).length; }
   function iconFor(p){
     var own=ownOnly(), n=own ? riddenAt(p) : p.open.length;
-    var full = log && p.open.length && p.open.every(function(c){ return MINE[c.id]; });
+    var full = log && p.open.length && p.open.every(function(c){ return CoasterHub.hasAny(MINE, c); });
     var col = n ? ramp(n, KIND[kind(p)].R, own ? MAXR : MAX) : null;
     return L.divIcon({className:'pk'+(n?'':' none')+(full?' mine':''),
       html:'<span'+(col ? ' style="background-color:'+col.bg+';color:'+col.fg+'"' : '')+'>'+n+'</span>',

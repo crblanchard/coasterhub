@@ -151,6 +151,41 @@
     for (var i = 0; i < coasters.length; i++) if (coasters[i].id === c.same) return coasters[i];
     return c;
   }
+  // One row per ride per park (Carter, 2026-12-11: "for stuff like m&ds only
+  // show one row for the same ride"). A ride that ran at one park under several
+  // names (M&D's Cobra, Express, Space Coaster) is shown once: the running row,
+  // else the latest. The kept row is a COPY carrying alsoIds / alsoNames, so a
+  // credit on any of the names ticks it (see hasAny). Other parks' stops are
+  // not touched: leaving a park is still a defunct ride there.
+  function collapseSamePark(cs) {
+    var groups = {}, order = [];
+    cs.forEach(function (c) {
+      var k = c.same ? c.same + "|" + c.park : "id" + c.id;
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(c);
+    });
+    var when = function (c) { return String(c.closed && c.closed !== "?" ? c.closed : c.opened || c.yr || ""); };
+    return order.map(function (k) {
+      var g = groups[k];
+      if (g.length === 1) return g[0];
+      var keep = g.filter(function (c) { return !c.closed; })[0]
+        || g.slice().sort(function (a, b) { return when(b).localeCompare(when(a)); })[0];
+      var rest = g.filter(function (c) { return c !== keep; });
+      var out = {}; Object.keys(keep).forEach(function (p) { out[p] = keep[p]; });
+      out.alsoIds = rest.map(function (c) { return c.id; });
+      out.alsoNames = rest.map(function (c) { return c.name; });
+      return out;
+    });
+  }
+  // A rider's log entry for a (possibly collapsed) row: its own, else one of
+  // the names it absorbed.
+  function hasAny(mine, c) {
+    if (!mine || !c) return null;
+    if (mine[c.id]) return mine[c.id];
+    var ids = c.alsoIds || [];
+    for (var i = 0; i < ids.length; i++) if (mine[ids[i]]) return mine[ids[i]];
+    return null;
+  }
   // The other rows of c's relocated ride, oldest park first by opening date.
   function sameRideRows(coasters, c) {
     if (!c || !c.same) return [];
@@ -3215,10 +3250,10 @@
         // count you can no longer add to, so "19 of 23" with three gone read
         // as four to go. A list that is all defunct counts all of it.
         var live = cs.filter(isLive), base = live.length ? live : cs;
-        var rode = base.filter(function (c) { return y.rides[c.id]; }).length, left = base.length - rode;
+        var rode = base.filter(function (c) { return hasAny(y.rides, c); }).length, left = base.length - rode;
         // No word "operating" in it: the Operating tile right beside it says
         // what the number is out of, and with it the line wrapped on a phone.
-        bits.push(!rode ? (cs.some(function (c) { return y.rides[c.id]; }) ? "None of the " + base.length + " yet" : none || "Not been yet")
+        bits.push(!rode ? (cs.some(function (c) { return hasAny(y.rides, c); }) ? "None of the " + base.length + " yet" : none || "Not been yet")
           : !left ? "You&rsquo;ve ridden all <b>" + base.length + "</b>"
           // No "N to go" (Carter, 2026-10-05: "Remove 6 to go").
           : "You&rsquo;ve ridden <b>" + rode + "</b> of " + base.length);
@@ -3978,7 +4013,7 @@
   }
   function coasterRow(c, opts) {
     opts = opts || {};
-    var E = searchEsc, got = opts.mine && opts.mine[c.id];
+    var E = searchEsc, got = opts.mine && hasAny(opts.mine, c);
     // opts.add (the database pages, 2026-10-02: "every coaster row let you
     // add a ride with a tap"): an unridden row's tick slot is a faint ring that
     // adds it to YOUR credits — so only where opts.mine is the reader's own.
@@ -4943,7 +4978,7 @@
     }, { passive: false });
   }
 
-  var api = { computeStats: computeStats, regionKind: regionKind, rideKey: rideKey, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
+  var api = { computeStats: computeStats, regionKind: regionKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
               slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, CLOSING_SOON: CLOSING_SOON, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames, formerNamesDated: formerNamesDated,
