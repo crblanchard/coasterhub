@@ -289,8 +289,6 @@ Hamel's Thunderail, Branson USA and Fun-Plex's Big Ohhhh!), Keller's Flea Market
 Walibi Belgium's Grand 8 (= Le Grand Huit), Drievliet's Xtreme (= Alien Taxi).
 
 **Still not on the site, need Carter's screenshots (no usable source found):**
-- Jester FEC (Lexington KY): Malibu Jack's Kowabunga; no Kowabunga row is on the site either
-- Wild Willy's Adventure Zone, Zao Island (Valparaiso IN): Spin-o-Saurus / Spinning Coaster
 - International Dream Exchange Fair (Japan, 1997): Fantasilandia's Raptor ran there as Dream
   Thunder, plus a Vekoma Roller Skate Coaster; the fair's location wasn't found
 - Royal Agricultural Society Showground (Sydney): a Luna Park Sydney Wild Mouse ran there between
@@ -404,3 +402,4 @@ Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it ha
 - Children’s Carnival (China): pin estimated at Xinbei district centre, Changzhou (2026-12-09, migration 400).
 - Beechfield Park (Fremington, Devon, UK): pin estimated at the village (2026-12-11).
 - Pins estimated from the address (2026-12-11, migration 415; Overpass was down): LennyPark, LandErlebnis Janßen, Karls Erlebnis-Dorf Loxstedt, Go Bananas, Scene75 Romeoville, Frankie's (Raleigh), The Branson Coaster, Jacko's Coaster (Pahiatua), GAST resort (Mekelle), Fantawild Oriental Legend (Ziyang, city centre), Trans Studio Mini Mataram / Palembang / Semarang. City-centre guesses, mall unknown: RM Roma Land, Sale City, Sparky's (all Riyadh). Parque Bicentenário still unpinned (Mexico City or Querétaro?).
+- Pins estimated from street addresses (2026-12-11, migrations 418-419): Malibu Jack's (Thornton), (North Richland Hills), (Ashland), (Lexington), (Bettendorf); Wild Willy's Adventure Zone; Zao Island. Jester FEC was not a park: it runs Malibu Jack's (Kowabunga is at Thornton).
