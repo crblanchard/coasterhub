@@ -700,7 +700,10 @@
   body:has(#mine:not(.readonly)) #hero_p,body:has(#mine:not(.readonly)) #rprog{display:none}
   /* The Models filter clears on Edit (dragging needs the whole list), so its
      button goes while editing. */
-  #mine:not(.readonly) #mfbtn{display:none}
+  #mine:not(.readonly) #mfbtn,#mine:not(.readonly) #afbtn{display:none}
+  /* Global's filters (2026-12-12): the three pills on one wrapping row. */
+  .gpills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .gpills[hidden]{display:none}
   /* Rank more · Cancel · Save in a dock above the tab bar on a phone. */
   .editdock{display:none}
   @media (max-width:680px){
@@ -825,6 +828,10 @@
         <p id="shared_sub"></p>
       </div>
       <div class="seg gfilt" id="gfilt" hidden><button type="button" class="on" data-f="">All</button><button type="button" data-f="y">Ridden</button><button type="button" data-f="n">Not ridden</button></div>
+      <!-- Manufacturers · Models · Locations over the Global list (Carter,
+           2026-12-12). Rows hide; Global numbers stay as they are. -->
+      <div class="gpills" id="gpills" hidden><button class="catpill" id="gmkbtn" type="button" aria-expanded="false" aria-controls="gmkpanel">Manufacturers<span class="n" id="gmkn"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="catpill" id="gmdbtn" type="button" aria-expanded="false" aria-controls="gmdpanel">Models<span class="n" id="gmdn"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="catpill" id="glcbtn" type="button" aria-expanded="false" aria-controls="glcpanel">Locations<span class="n" id="glcn"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mfpanel" id="gmkpanel" hidden><input type="search" id="gmkq" placeholder="Search manufacturers&hellip;" autocomplete="off" aria-label="Search manufacturers"><div class="mflist" id="gmklist"></div><div class="mfacts"><button type="button" class="ghost" data-clear="mk">Clear</button><button type="button" class="ghost" data-done="mk">Done</button></div></div><div class="mfpanel" id="gmdpanel" hidden><input type="search" id="gmdq" placeholder="Search models&hellip;" autocomplete="off" aria-label="Search models"><div class="mflist" id="gmdlist"></div><div class="mfacts"><button type="button" class="ghost" data-clear="md">Clear</button><button type="button" class="ghost" data-done="md">Done</button></div></div><div class="mfpanel" id="glcpanel" hidden><input type="search" id="glcq" placeholder="Search countries and states&hellip;" autocomplete="off" aria-label="Search countries and states"><div class="mflist" id="glclist"></div><div class="mfacts"><button type="button" class="ghost" data-clear="lc">Clear</button><button type="button" class="ghost" data-done="lc">Done</button></div></div></div>
+      <p class="mfnote" id="gnote" hidden></p>
       <div class="shared" id="shared"></div>
     </div>
 
@@ -853,6 +860,11 @@
            filter where you can search or check from a list ... all the rmc
            hybrids i've been on"). Read-only view only: dragging needs the
            whole list, so Edit clears it. -->
+      <!-- By maker too (Carter, 2026-12-12: "and manufacturers to personal ranking"). -->
+      <button class="catpill" id="afbtn" type="button" aria-expanded="false" aria-controls="afpanel">Manufacturers<span class="n" id="afn"></span>
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/></svg></button>
       <button class="catpill" id="mfbtn" type="button" aria-expanded="false" aria-controls="mfpanel">Models<span class="n" id="mfn"></span>
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
           stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -876,6 +888,11 @@
       <button class="primary" id="save">Save</button>
       <!-- After Cancel / Save, so opening it never splits the buttons in two
            (Carter, 2026-09-28: "the boxes are funky"). -->
+      <div class="mfpanel" id="afpanel" hidden>
+        <input type="search" id="afq" placeholder="Search manufacturers&hellip;" autocomplete="off" aria-label="Search manufacturers">
+        <div class="mflist" id="aflist"></div>
+        <div class="mfacts"><button type="button" class="ghost" id="afclear">Clear</button><button type="button" class="ghost" id="afdone">Done</button></div>
+      </div>
       <div class="mfpanel" id="mfpanel" hidden>
         <input type="search" id="mfq" placeholder="Search models&hellip;" autocomplete="off" aria-label="Search models">
         <div class="mflist" id="mflist"></div>
@@ -1191,6 +1208,7 @@ if(!slug){
       // One open at a time (Carter, 2026-09-28 — this used to keep each row
       // independent, for comparing two side by side).
       srowToggles($('shared'));
+      gWire(shared.map(function(t){ return t.id; }));
       // All · Ridden · Not ridden (2026-11-17): the crowd's order over your own
       // credits, or the best-rated rides you still need. Global numbers stay
       // as they are; the rows just hide. Signed in only — it is about YOUR count.
@@ -1202,11 +1220,7 @@ if(!slug){
         f.onclick=function(e){
           var b=e.target.closest('button[data-f]'); if(!b) return;
           f.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
-          var want=b.getAttribute('data-f');
-          $('shared').querySelectorAll('.srow').forEach(function(row){
-            var has=!!got[row.getAttribute('data-k')];
-            row.hidden = want==='y' ? !has : want==='n' ? has : false;
-          });
+          GF.ridden=b.getAttribute('data-f'); GF.got=got; applyG();
         };
       }).catch(function(){});
     } else {
@@ -1538,6 +1552,67 @@ function myRidesLine(id){
   return '<div class="myrides"><span><b>'+o.n+'</b> '+(o.n===1?'ride':'rides')+'</span>'
     +(o.first?'<span>First ridden <b>'+esc(CoasterHub.mdy(o.first))+'</b></span>':'')+'</div>';
 }
+// ---- Global list filters (2026-12-12) ---------------------------------------
+// Manufacturers (stored maker), Models (CoasterHub.maker: the model, else the
+// maker) and Locations (a country, or a US state; "United States" takes in
+// every state), ANDed with All · Ridden · Not ridden. Rows only hide.
+var GF={ridden:'', got:{}, mk:{}, md:{}, lc:{}, ids:[]};
+var GKEY={
+  mk: function(c){ return c.manu||''; },
+  md: function(c){ return CoasterHub.maker(c)||''; },
+  lc: function(c){ return c.loc||''; }
+};
+function gHit(k, c){
+  var sel=GF[k]; if(!Object.keys(sel).length) return true;
+  var v=GKEY[k](c); return !!sel[v] || (k==='lc' && !!sel['United States'] && /, US$/.test(v));
+}
+function applyG(){
+  var shown=0, total=0;
+  $('shared').querySelectorAll('.srow').forEach(function(row){
+    var id=row.getAttribute('data-k'), c=BYID[id]||{}, has=!!GF.got[id];
+    var ok=(GF.ridden==='y' ? has : GF.ridden==='n' ? !has : true) && gHit('mk',c) && gHit('md',c) && gHit('lc',c);
+    row.hidden=!ok; total++; if(ok) shown++;
+  });
+  var bits=[];
+  if(Object.keys(GF.mk).length) bits.push(Object.keys(GF.mk).map(function(m){ return esc(CoasterHub.manuLabel(m)||m); }).sort().join(', '));
+  if(Object.keys(GF.md).length) bits.push(Object.keys(GF.md).sort().map(function(m){ return esc(/s$/i.test(m)?m:m+'s'); }).join(', '));
+  if(Object.keys(GF.lc).length) bits.push('in '+Object.keys(GF.lc).sort().map(function(m){ return esc(m.replace(/, US$/,'')); }).join(', '));
+  var n=$('gnote');
+  if(bits.length){ n.hidden=false; n.innerHTML=(shown ? 'Showing '+nf(shown)+' of '+nf(total) : 'Nothing on the Global list matches')+' &middot; '+bits.join(' &middot; ')+' &middot; <a href="#" id="goff" style="color:var(--accent2)">show all</a>';
+    $('goff').onclick=function(e){ e.preventDefault(); GF.mk={}; GF.md={}; GF.lc={}; ['mk','md','lc'].forEach(function(k){ $('g'+k+'q').value=''; gDraw(k); }); applyG(); }; }
+  else n.hidden=true;
+}
+function gDraw(k){
+  var q=($('g'+k+'q').value||'').trim().toLowerCase(), n={};
+  GF.ids.forEach(function(id){ var c=BYID[id]; if(!c) return; var v=GKEY[k](c); if(!v) return;
+    n[v]=(n[v]||0)+1; if(k==='lc' && /, US$/.test(v)) n['United States']=(n['United States']||0)+1; });
+  var lab=function(v){ return k==='mk' ? (CoasterHub.manuLabel(v)||v) : v; };
+  var names=Object.keys(n).filter(function(v){ return !q || (v+' '+lab(v)).toLowerCase().indexOf(q)>=0; })
+    .sort(function(a,b){ var sa=k==='lc'&&/, US$/.test(a)?1:0, sb=k==='lc'&&/, US$/.test(b)?1:0; return sa-sb || n[b]-n[a] || a.localeCompare(b); });
+  $('g'+k+'list').innerHTML=names.map(function(v){
+    return '<label><input type="checkbox" data-v="'+esc(v)+'"'+(GF[k][v]?' checked':'')+'><span title="'+esc(v)+'">'+esc(lab(v))+'</span><i>'+n[v]+'</i></label>';
+  }).join('') || '<p class="mfnote" style="margin:6px 0">Nothing called that on the Global list.</p>';
+  var c=Object.keys(GF[k]).length; $('g'+k+'n').textContent = c ? String(c) : '';
+}
+function gWire(ids){
+  GF.ids=ids; var box=$('gpills'); if(box._wired){ ['mk','md','lc'].forEach(gDraw); applyG(); return; }
+  box._wired=1; box.hidden=false;
+  ['mk','md','lc'].forEach(function(k){
+    $('g'+k+'btn').onclick=function(){ var p=$('g'+k+'panel'), open=p.hidden;
+      ['mk','md','lc'].forEach(function(o){ $('g'+o+'panel').hidden=true; $('g'+o+'btn').setAttribute('aria-expanded','false'); });
+      if(open){ p.hidden=false; this.setAttribute('aria-expanded','true'); gDraw(k);
+        if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) $('g'+k+'q').focus(); } };
+    $('g'+k+'q').addEventListener('input', function(){ gDraw(k); });
+    $('g'+k+'list').addEventListener('change', function(e){ var v=e.target.getAttribute('data-v'); if(v==null) return;
+      if(e.target.checked) GF[k][v]=1; else delete GF[k][v]; gDraw(k); applyG(); });
+  });
+  box.addEventListener('click', function(e){
+    var c=e.target.getAttribute('data-clear'), d=e.target.getAttribute('data-done');
+    if(c){ GF[c]={}; $('g'+c+'q').value=''; gDraw(c); applyG(); }
+    if(d){ $('g'+d+'panel').hidden=true; $('g'+d+'btn').setAttribute('aria-expanded','false'); }
+  });
+}
+
 // ---- model filter ------------------------------------------------------------
 // Which models to show (maker() — the model, or the maker when there is none).
 // Empty = everything. Rows keep their real numbers; a category row stays when
@@ -1547,7 +1622,9 @@ var MSEL={};
 // rankings extras). It rides on the model filter's machinery, so a found ride
 // can still be dragged in edit mode the same way a filtered one can.
 var FQ='';
-function mselOn(){ return Object.keys(MSEL).length>0 || lselOn(); }
+// Manufacturers ticked, by the stored maker name (2026-12-12).
+var ASEL={};
+function mselOn(){ return Object.keys(MSEL).length>0 || Object.keys(ASEL).length>0 || lselOn(); }
 // Locations ticked: a country or a US state ("Ohio, US"); "United States"
 // takes in every state.
 var LSEL={};
@@ -1555,7 +1632,7 @@ function lselOn(){ return Object.keys(LSEL).length>0; }
 function locOf(id){ return String((BYID[id]||{}).loc||''); }
 function locHit(id){ var l=locOf(id); return !!LSEL[l] || (!!LSEL['United States'] && /, US$/.test(l)); }
 function fqHit(id){ var c=BYID[id]||{}; return (String(c.name||'')+' '+String(c.park||'')).toLowerCase().indexOf(FQ)>=0; }
-function idMatch(id){ return (!Object.keys(MSEL).length || !!MSEL[CoasterHub.maker(BYID[id]||{})]) && (!lselOn() || locHit(id)) && (!FQ || fqHit(id)); }
+function idMatch(id){ return (!Object.keys(MSEL).length || !!MSEL[CoasterHub.maker(BYID[id]||{})]) && (!Object.keys(ASEL).length || !!ASEL[(BYID[id]||{}).manu||'']) && (!lselOn() || locHit(id)) && (!FQ || fqHit(id)); }
 function lfDraw(){
   var q=($('lfq').value||'').trim().toLowerCase(), n={}, seen={};
   ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var l=locOf(id); if(!l) return;
@@ -1571,6 +1648,18 @@ function lfDraw(){
   var k=Object.keys(LSEL).length;
   $('lfn').textContent = k ? String(k) : '';
 }
+function afDraw(){
+  var q=($('afq').value||'').trim().toLowerCase(), n={}, seen={};
+  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var m=(BYID[id]||{}).manu; if(m) n[m]=(n[m]||0)+1; });
+  var lab=function(m){ return CoasterHub.manuLabel(m)||m; };
+  var names=Object.keys(n).filter(function(m){ return !q || (m+' '+lab(m)).toLowerCase().indexOf(q)>=0; })
+    .sort(function(a,b){ return n[b]-n[a] || a.localeCompare(b); });
+  $('aflist').innerHTML=names.map(function(m){
+    return '<label><input type="checkbox" data-a="'+esc(m)+'"'+(ASEL[m]?' checked':'')+'><span title="'+esc(m)+'">'+esc(lab(m))+'</span><i>'+n[m]+'</i></label>';
+  }).join('') || '<p class="mfnote" style="margin:6px 0">No manufacturer called that in this list.</p>';
+  var k=Object.keys(ASEL).length;
+  $('afn').textContent = k ? String(k) : '';
+}
 function mfOn(){ return mselOn() || !!FQ; }
 function mfMatch(b){ return b.ids.some(idMatch) || (!!FQ && !mselOn() && b.g && String(b.g.name||'').toLowerCase().indexOf(FQ)>=0); }
 function mfDraw(){
@@ -1585,7 +1674,7 @@ function mfDraw(){
   $('mfn').textContent = k ? String(k) : '';
 }
 function mfWire(){
-  $('mfbtn').onclick=function(){ var p=$('mfpanel'); p.hidden=!p.hidden; this.setAttribute('aria-expanded',String(!p.hidden)); if(!p.hidden){ $('lfpanel').hidden=true; mfDraw();
+  $('mfbtn').onclick=function(){ var p=$('mfpanel'); p.hidden=!p.hidden; this.setAttribute('aria-expanded',String(!p.hidden)); if(!p.hidden){ $('lfpanel').hidden=true; $('afpanel').hidden=true; mfDraw();
     // Straight into the search on a computer; not on a phone, where focusing it
     // throws the keyboard over the list (Carter, 2026-09-28).
     if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) $('mfq').focus(); } };
@@ -1596,12 +1685,19 @@ function mfWire(){
   $('fq').addEventListener('input', function(){ FQ=this.value.trim().toLowerCase(); renderRank(); });
   $('mfdone').onclick=function(){ $('mfpanel').hidden=true; $('mfbtn').setAttribute('aria-expanded','false'); };
   $('lfbtn').onclick=function(){ var p=$('lfpanel'); p.hidden=!p.hidden; this.setAttribute('aria-expanded',String(!p.hidden));
-    if(!p.hidden){ $('mfpanel').hidden=true; lfDraw(); if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) $('lfq').focus(); } };
+    if(!p.hidden){ $('mfpanel').hidden=true; $('afpanel').hidden=true; lfDraw(); if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) $('lfq').focus(); } };
   $('lfq').addEventListener('input', lfDraw);
   $('lflist').addEventListener('change', function(e){ var m=e.target.getAttribute('data-l'); if(m==null) return;
     if(e.target.checked) LSEL[m]=1; else delete LSEL[m]; lfDraw(); renderRank(); });
   $('lfclear').onclick=function(){ LSEL={}; $('lfq').value=''; lfDraw(); renderRank(); };
   $('lfdone').onclick=function(){ $('lfpanel').hidden=true; $('lfbtn').setAttribute('aria-expanded','false'); };
+  $('afbtn').onclick=function(){ var p=$('afpanel'); p.hidden=!p.hidden; this.setAttribute('aria-expanded',String(!p.hidden));
+    if(!p.hidden){ $('mfpanel').hidden=true; $('lfpanel').hidden=true; afDraw(); if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) $('afq').focus(); } };
+  $('afq').addEventListener('input', afDraw);
+  $('aflist').addEventListener('change', function(e){ var m=e.target.getAttribute('data-a'); if(m==null) return;
+    if(e.target.checked) ASEL[m]=1; else delete ASEL[m]; afDraw(); renderRank(); });
+  $('afclear').onclick=function(){ ASEL={}; $('afq').value=''; afDraw(); renderRank(); };
+  $('afdone').onclick=function(){ $('afpanel').hidden=true; $('afbtn').setAttribute('aria-expanded','false'); };
 }
 
 // Swipe left on a row (touch, editing only) to bring out its Delete. One row
@@ -1645,6 +1741,7 @@ function renderRank(){
   var shown = mf ? bs.filter(mfMatch).reduce(function(t,b){ var n=b.ids.filter(idMatch).length; return t+(n||b.ids.length); },0) : 0;
   var what = [];
   // "Showing 19 of your credits · B&M Inverts" — always plural (Carter, 2026-09-27).
+  if(Object.keys(ASEL).length) what.push(Object.keys(ASEL).map(function(m){ return esc(CoasterHub.manuLabel(m)||m); }).sort().join(', '));
   if(Object.keys(MSEL).length) what.push(Object.keys(MSEL).sort(function(a,b){ return a.localeCompare(b); }).map(function(m){ return esc(/s$/i.test(m)?m:m+'s'); }).join(', '));
   if(lselOn()) what.push('in '+Object.keys(LSEL).sort().map(function(m){ return esc(m.replace(/, US$/,'')); }).join(', '));
   if(FQ) what.push('&ldquo;'+esc(FQ)+'&rdquo;');
@@ -1775,7 +1872,7 @@ function renderRank(){
         
       +'</span>'+members+(b.g?'':statsFor(b.ids[0]))+'</div>';
   }).join('');
-  if($('mfoff')) $('mfoff').onclick=function(e){ e.preventDefault(); MSEL={}; LSEL={}; FQ=''; $('fq').value=''; mfDraw(); lfDraw(); renderRank(); };
+  if($('mfoff')) $('mfoff').onclick=function(e){ e.preventDefault(); MSEL={}; LSEL={}; ASEL={}; FQ=''; $('fq').value=''; mfDraw(); lfDraw(); afDraw(); renderRank(); };
   // The find box only earns its place on a list long enough to lose a ride in.
   $('findbar').hidden = ORDER.length < 15;
   // Read-only only: in edit mode a tap on a row is the start of a drag.

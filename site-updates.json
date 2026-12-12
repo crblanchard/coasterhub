@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-12T01:36:51Z",
+   "text": "Global rankings can now be filtered by manufacturer, model and location, and every ranking list gets a Manufacturers filter."
+  },
+  {
    "at": "2026-12-11T01:44:10Z",
    "text": "Shared coaster, park and rider links now preview with real details on Reddit, iMessage and Discord. Also: rides you rode at another park get an asterisk, and rides with no known status are greyed."
   },
