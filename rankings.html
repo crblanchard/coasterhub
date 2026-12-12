@@ -1573,6 +1573,7 @@ function applyG(){
     var ok=(GF.ridden==='y' ? has : GF.ridden==='n' ? !has : true) && gHit('mk',c) && gHit('md',c) && gHit('lc',c);
     row.hidden=!ok; total++; if(ok) shown++;
   });
+  ['mk','md','lc'].forEach(function(k){ if(!$('g'+k+'panel').hidden) gDraw(k); });
   var bits=[];
   if(Object.keys(GF.mk).length) bits.push(Object.keys(GF.mk).map(function(m){ return esc(CoasterHub.manuLabel(m)||m); }).sort().join(', '));
   if(Object.keys(GF.md).length) bits.push(Object.keys(GF.md).sort().map(function(m){ return esc(/s$/i.test(m)?m:m+'s'); }).join(', '));
@@ -1584,8 +1585,13 @@ function applyG(){
 }
 function gDraw(k){
   var q=($('g'+k+'q').value||'').trim().toLowerCase(), n={};
-  GF.ids.forEach(function(id){ var c=BYID[id]; if(!c) return; var v=GKEY[k](c); if(!v) return;
+  // Only rows the other filters (and All · Ridden · Not ridden) leave showing.
+  GF.ids.forEach(function(id){ var c=BYID[id]; if(!c) return;
+    if(GF.ridden==='y' ? !GF.got[id] : GF.ridden==='n' ? !!GF.got[id] : false) return;
+    if(['mk','md','lc'].some(function(o){ return o!==k && !gHit(o,c); })) return;
+    var v=GKEY[k](c); if(!v) return;
     n[v]=(n[v]||0)+1; if(k==='lc' && /, US$/.test(v)) n['United States']=(n['United States']||0)+1; });
+  keepTicked(n, GF[k]);
   var lab=function(v){ return k==='mk' ? (CoasterHub.manuLabel(v)||v) : v; };
   var names=Object.keys(n).filter(function(v){ return !q || (v+' '+lab(v)).toLowerCase().indexOf(q)>=0; })
     .sort(function(a,b){ var sa=k==='lc'&&/, US$/.test(a)?1:0, sb=k==='lc'&&/, US$/.test(b)?1:0; return sa-sb || n[b]-n[a] || a.localeCompare(b); });
@@ -1633,10 +1639,19 @@ function locOf(id){ return String((BYID[id]||{}).loc||''); }
 function locHit(id){ var l=locOf(id); return !!LSEL[l] || (!!LSEL['United States'] && /, US$/.test(l)); }
 function fqHit(id){ var c=BYID[id]||{}; return (String(c.name||'')+' '+String(c.park||'')).toLowerCase().indexOf(FQ)>=0; }
 function idMatch(id){ return (!Object.keys(MSEL).length || !!MSEL[CoasterHub.maker(BYID[id]||{})]) && (!Object.keys(ASEL).length || !!ASEL[(BYID[id]||{}).manu||'']) && (!lselOn() || locHit(id)) && (!FQ || fqHit(id)); }
+// Each panel lists only what the OTHER panels leave showing (Carter,
+// 2026-12-12: "show only stuff within other filters"); a ticked entry stays
+// listed even when nothing else is left under it, so it can be unticked.
+function selOk(id, skip){ var c=BYID[id]||{};
+  return (skip==='m' || !Object.keys(MSEL).length || !!MSEL[CoasterHub.maker(c)])
+      && (skip==='a' || !Object.keys(ASEL).length || !!ASEL[c.manu||''])
+      && (skip==='l' || !lselOn() || locHit(id)); }
+function keepTicked(n, sel){ Object.keys(sel).forEach(function(k){ if(!(k in n)) n[k]=0; }); }
 function lfDraw(){
   var q=($('lfq').value||'').trim().toLowerCase(), n={}, seen={};
-  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var l=locOf(id); if(!l) return;
+  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; if(!selOk(id,'l')) return; var l=locOf(id); if(!l) return;
     n[l]=(n[l]||0)+1; if(/, US$/.test(l)) n['United States']=(n['United States']||0)+1; });
+  keepTicked(n, LSEL);
   var names=Object.keys(n).filter(function(m){ return !q || m.toLowerCase().indexOf(q)>=0; })
     // Countries first, then US states as "Ohio, US", each by how many rides;
     // a ticked one stays where it is rather than jumping to the front
@@ -1650,7 +1665,8 @@ function lfDraw(){
 }
 function afDraw(){
   var q=($('afq').value||'').trim().toLowerCase(), n={}, seen={};
-  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var m=(BYID[id]||{}).manu; if(m) n[m]=(n[m]||0)+1; });
+  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; if(!selOk(id,'a')) return; var m=(BYID[id]||{}).manu; if(m) n[m]=(n[m]||0)+1; });
+  keepTicked(n, ASEL);
   var lab=function(m){ return CoasterHub.manuLabel(m)||m; };
   var names=Object.keys(n).filter(function(m){ return !q || (m+' '+lab(m)).toLowerCase().indexOf(q)>=0; })
     .sort(function(a,b){ return n[b]-n[a] || a.localeCompare(b); });
@@ -1664,7 +1680,8 @@ function mfOn(){ return mselOn() || !!FQ; }
 function mfMatch(b){ return b.ids.some(idMatch) || (!!FQ && !mselOn() && b.g && String(b.g.name||'').toLowerCase().indexOf(FQ)>=0); }
 function mfDraw(){
   var q=($('mfq').value||'').trim().toLowerCase(), n={}, seen={};
-  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; var m=CoasterHub.maker(BYID[id]||{}); if(m) n[m]=(n[m]||0)+1; });
+  ORDER.forEach(function(id){ var k=KEY(id); if(seen[k]) return; seen[k]=1; if(!selOk(id,'m')) return; var m=CoasterHub.maker(BYID[id]||{}); if(m) n[m]=(n[m]||0)+1; });
+  keepTicked(n, MSEL);
   var names=Object.keys(n).filter(function(m){ return !q || m.toLowerCase().indexOf(q)>=0; })
     .sort(function(a,b){ return n[b]-n[a] || a.localeCompare(b); });   // ticked ones stay put (Carter, 2026-12-01)
   $('mflist').innerHTML=names.map(function(m){
