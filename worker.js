@@ -3103,6 +3103,10 @@ async function addRides(env, b) {
   if (unknown.length) return { bad: [400, "unknown coaster id(s): " + unknown.join(", ")] };
 
   const batch = [];
+  // Which coaster each undated "have I ridden it" insert is for, by its place in
+  // `batch`, so the feed line can list the credits that were really new
+  // (Carter, 2026-12-12: "let me see what Patrick rode").
+  const creditOf = [];
   // One row per lap, so each ride stays individually deletable.
   //
   // An undated entry is only inserted if that coaster has no undated row yet:
@@ -3120,6 +3124,7 @@ async function addRides(env, b) {
         "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?,?,NULL WHERE NOT EXISTS " +
         "(SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ?)"
       ).bind(slug, e.c, slug, e.c));
+      creditOf[batch.length - 1] = e.c;
     } else {
       for (let k = 0; k < e.n; k++) {
         batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").bind(slug, e.c, d));
@@ -3140,9 +3145,14 @@ async function addRides(env, b) {
   // to mean twelve rows, not twelve ticks.
   const CHUNK = 90;                            // D1 caps statements per batch call
   let inserted = 0;
+  const newIds = [];
   for (let i = 0; i < batch.length; i += CHUNK) {
     const res = await env.DB.batch(batch.slice(i, i + CHUNK));
-    for (const r of res) inserted += (r.meta && r.meta.changes) || 0;
+    res.forEach((r, j) => {
+      const ch = (r.meta && r.meta.changes) || 0;
+      inserted += ch;
+      if (ch && creditOf[i + j]) newIds.push(creditOf[i + j]);
+    });
   }
 
   const total = await userTotal(env, slug);
@@ -3157,7 +3167,7 @@ async function addRides(env, b) {
                                       credits: total.credits - wasCredits, day: d });
     } else if (d === null) {
       await recordCredits(env, slug, { rides: inserted, coasters: norm.length,
-                                       newCredits: total.credits - wasCredits });
+                                       newCredits: total.credits - wasCredits, ids: newIds });
     } else {
       // A day copied from a friend's (/log's "Copy to a friend", `copyOf` is
       // the rider it came from) sits in the feed one minute after THEIR line
@@ -3330,7 +3340,11 @@ async function recordImport(env, slug, { rides, credits, day }) {
   });
 }
 
-async function recordCredits(env, slug, { rides, coasters, newCredits }) {
+// `ids`: the coasters this added, so the feed line opens to list them. Capped,
+// since a merged hour can be a whole park list and the line only needs names.
+const CREDIT_IDS_MAX = 300;
+async function recordCredits(env, slug, { rides, coasters, newCredits, ids }) {
+  ids = Array.isArray(ids) ? ids : [];
   const now = new Date().toISOString();
   try {
     const prev = await env.DB.prepare(
@@ -3344,6 +3358,7 @@ async function recordCredits(env, slug, { rides, coasters, newCredits }) {
         newCredits: (d.newCredits || 0) + (newCredits || 0),
         date: null,
         saves: (d.saves || 1) + 1,
+        ids: [...new Set([...(Array.isArray(d.ids) ? d.ids : []), ...ids])].slice(0, CREDIT_IDS_MAX),
       };
       await env.DB.prepare("UPDATE activity SET at = ?, n = ?, detail = ? WHERE id = ?")
         .bind(now, merged.rides, JSON.stringify(merged), prev.id).run();
@@ -3352,7 +3367,7 @@ async function recordCredits(env, slug, { rides, coasters, newCredits }) {
   } catch (e) { /* fall through and just record it normally */ }
   await recordActivity(env, "credits", {
     actor: slug, n: rides,
-    detail: { rides, coasters, newCredits: newCredits || 0, date: null, saves: 1 },
+    detail: { rides, coasters, newCredits: newCredits || 0, date: null, saves: 1, ids: ids.slice(0, CREDIT_IDS_MAX) },
   });
 }
 

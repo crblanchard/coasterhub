@@ -189,7 +189,17 @@
     }
     if (e.kind === 'credits') {
       var n = d.rides || e.n || 0;
-      return (who || 'Someone') + ' added ' + plural(n, 'coaster') + ' to their count';
+      // Rows written since 2026-12-12 carry the coasters' ids: the count opens to
+      // list them (Carter: "any easy way to let me see what Patrick rode? So I
+      // can click"). Older rows only know how many.
+      var ids = (Array.isArray(d.ids) ? d.ids : []).filter(function(id){ return NAME_BY_ID[id]; });
+      if (!ids.length) return (who || 'Someone') + ' added ' + plural(n, 'coaster') + ' to their count';
+      var list = ids.map(function(id){
+        var nm = NAME_BY_ID[id], pk = PARK_BY_ID && PARK_BY_ID[id];
+        return '<li>' + rideLink(nm, pk, esc(nm)) + (pk ? ' <span class="at">' + parkLink(pk, esc(pk)) + '</span>' : '') + '</li>';
+      }).join('');
+      return (who || 'Someone') + ' added <button type="button" class="cl" aria-expanded="false">'
+        + plural(n, 'coaster') + '</button> to their count<ul class="cl" hidden>' + list + '</ul>';
     }
     if (e.kind === 'ride_removed') {
       return (who || 'Someone') + ' removed a ride'
@@ -369,7 +379,8 @@
             rides: (a.rides || 0) + (b.rides || 0),
             coasters: (a.coasters || 0) + (b.coasters || 0),
             newCredits: (a.newCredits || 0) + (b.newCredits || 0),
-            saves: (a.saves || 1) + (b.saves || 1)
+            saves: (a.saves || 1) + (b.saves || 1),
+            ids: (Array.isArray(a.ids) ? a.ids : []).concat((Array.isArray(b.ids) ? b.ids : []).filter(function(x){ return !(a.ids || []).includes(x); }))
           };
           last.n = (a.rides ? 0 : (last.n || 0)) + (b.rides ? 0 : (e.n || 0));
         }
@@ -467,6 +478,14 @@
       });
       COMPACT = false;
       feedEl.innerHTML = html;
+      if (!feedEl._cl) {
+        feedEl._cl = 1;
+        feedEl.addEventListener('click', function(ev){
+          var b = ev.target.closest && ev.target.closest('button.cl'); if (!b) return;
+          var ul = b.parentNode.querySelector('ul.cl'); if (!ul) return;
+          ul.hidden = !ul.hidden; b.setAttribute('aria-expanded', String(!ul.hidden));
+        });
+      }
     }
 
     if (filterEl) {
