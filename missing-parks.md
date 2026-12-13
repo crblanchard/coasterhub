@@ -405,3 +405,4 @@ Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it ha
 - Adventure Island (Orange Beach, AL): pin estimated from Perdido Beach Blvd (2026-12-11, migration 420). Done in 420: Black Hole (Neue Traumland -> Geiselwind -> Drachen Höhle), Tidal Wave (Jenkinson's -> Orange Beach), M&D's Cobra / Express.
 - Alpenblitz is on the site twice for one 1986 season (Movie Park Germany and Neue Traumland), linked as the same ride; probably one row should go.
 - B. Duck City Funs Wuzhong, Tianhe, Huidong, Chancheng, Xihu, Binjiang, Chaoyang, Panyu, Weiyang: pins at the district centre, host malls unknown (2026-12-13).
+- Orion (Frozen, ex-Drievliet Jet Star / Schwarzkopf City Jet): relocation stop not in the DB (2026-12-13).
