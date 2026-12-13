@@ -1525,3 +1525,7 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .cxpovt:hover img{opacity:1}
 .cxpovt .pl{position:absolute;left:50%;top:50%;width:60px;height:42px;margin:-21px 0 0 -30px;border-radius:11px;background-color:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
 .cxpovt .pl::after{content:"";border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff;margin-left:4px}
+/* An opened coaster's Global place (CoasterHub.openableCoasters), under the facts on every page, as the profile sets its own apart (2026-12-13). */
+.cx .tmine.cxglob{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.cx .tmine.cxglob b{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
+.cx .tmine.cxglob:not(:has(span:not(:empty))){display:none}

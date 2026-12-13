@@ -3793,6 +3793,20 @@
             };
           }
         }
+        // Its Global place on every page (Carter, 2026-12-13: "Some pages have
+        // the global ranking and some don't please add this everywhere"), set
+        // apart under the facts as the profile has it. A page that draws its
+        // own (.tglob in opts.more) keeps that one.
+        if (!inner.querySelector(".tglob")) {
+          var gk = rideKey(c), gl = document.createElement("div");
+          gl.className = "tmine cxglob"; gl.innerHTML = '<span class="tglob"></span>';
+          var mo = inner.querySelector(".cxmore");
+          if (mo) inner.insertBefore(gl, mo); else inner.appendChild(gl);
+          globalTally().then(function (t) {
+            var g = t[gk], el = gl.querySelector(".tglob");
+            if (g && g.pos) el.innerHTML = 'Global <b>#' + g.pos + (g.to ? "–" + g.to : "") + "</b>"; else gl.remove();
+          }).catch(function () { gl.remove(); });
+        }
         photoInto(inner, id, { cls: "cxphoto", w: cxW(), first: true });
         povInto(inner, id);   // every page (Carter, 2026-12-02: "povs on every page")
       });
