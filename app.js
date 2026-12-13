@@ -3672,8 +3672,21 @@
       img.className = (opts.cls || "cphoto-sm") + " ph"; img.alt = ""; img.decoding = "async";
       img.referrerPolicy = "no-referrer";
       var size = function (u) { return photoSize(u, opts.w); };
-      // Near the box's 3:2 it fills it; square, tall or panoramic is shown whole.
-      img.onload = function () { var r = img.naturalWidth / (img.naturalHeight || 1); if (r < 1.24 || r > 2.1) img.classList.add("fit"); img.classList.add("in"); };
+      // The ranking pair's photos take the photo's own shape (Carter, 2026-12-13;
+      // style.css img.hhphoto.ph): from the record at once, else when it loads.
+      var hh = opts.cls === "hhphoto";
+      var arOf = function (w, h) { return Math.max(0.5625, Math.min(2, w / h)); };
+      if (hh && +list[0].width > 0 && +list[0].height > 0) img.style.setProperty("--ar", String(arOf(+list[0].width, +list[0].height)));
+      // Near the box's shape it fills it; square, tall or panoramic is shown whole.
+      img.onload = function () {
+        var r = img.naturalWidth / (img.naturalHeight || 1);
+        if (hh) {
+          if (!img.style.getPropertyValue("--ar")) img.style.setProperty("--ar", String(arOf(img.naturalWidth, img.naturalHeight)));
+          var box = img.clientWidth / (img.clientHeight || 1);
+          img.classList.toggle("fit", Math.abs(r - box) / box > 0.2);
+        } else if (r < 1.24 || r > 2.1) img.classList.add("fit");
+        img.classList.add("in");
+      };
       img.onerror = function () {
         // That size refused (a picture smaller than it): the original, then the next one.
         var p = list[at];

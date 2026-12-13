@@ -1334,7 +1334,11 @@ div.seg > button.on,div.modesw > button.on,.rsw a.on,.hero .segsw a.on{backgroun
    (CoasterHub.photoInto, 2026-11-24): nothing until it has loaded. */
 img.cxphoto,img.hhphoto{display:none}
 img.cxphoto.ph{display:block;width:100%;max-width:480px;aspect-ratio:3/2;height:auto;max-height:270px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:2px 0 12px;background-color:var(--soft)}
-img.hhphoto.ph{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;margin:0 0 10px;background-color:var(--soft)}
+/* The two photos while ranking take each photo's own shape (--ar, set by
+   photoInto; Carter, 2026-12-13: "while looking at rankings between two coasters
+   so it's more prominent"): a fixed height, the width following the photo, so
+   an upright one is a tall narrow frame and a landscape one fills the card. */
+img.hhphoto.ph{display:block;--hh:min(24vh,220px);height:var(--hh);width:min(100%,calc(var(--hh) * var(--ar,1.5)));object-fit:cover;border-radius:8px;margin:0 auto 10px;background-color:var(--soft)}
 /* A loaded photo sits on the right with the facts beside it on wider screens,
    rather than above them with empty space to its right (Carter, 2026-11-24).
    Beside a photo there is room for one column of facts until the screen is wide. */
