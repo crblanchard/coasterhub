@@ -4718,6 +4718,16 @@ export default {
       // one rider following another, and the shared admin password is nobody.
       // Sits above the write gate because that gate is admin-shaped and this is
       // the most ordinary thing a signed-in person can do.
+      // Who follows whom, the whole site in one answer, for /users to show
+      // follow buttons, who follows you and mutual friends on every row
+      // (Carter, 2026-12-13). Each profile's lists are public already; this
+      // is the same facts at once, for a signed-in reader. [follower, followee].
+      if (request.method === "GET" && path === "/api/follow-graph") {
+        if (!await haveFollows(env)) return json({ edges: [] });
+        if (!(acct && acct.slug)) return err(401, "sign in first");
+        const rs = (await env.DB.prepare("SELECT follower, followee FROM follows").all()).results || [];
+        return json({ edges: rs.map(r => [r.follower, r.followee]) });
+      }
       const fw = path.match(/^\/api\/follow\/([A-Za-z0-9_-]+)$/);
       if (fw && (request.method === "POST" || request.method === "DELETE")) {
         if (!await haveFollows(env)) return err(503, "run migrations/010-follows.sql first");

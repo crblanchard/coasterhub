@@ -61,8 +61,15 @@
     <!-- Sort the riders (Carter, 2026-12-01: "make all users sortable by
          name/username/number of credits/number ranked"). -->
     <div class="usort"><span>Sort by</span><div class="seg" id="usort">
-      <button type="button" data-s="name">Name</button><button type="button" data-s="slug">Username</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button>
+      <button type="button" data-s="name">Name</button><button type="button" data-s="slug">Username</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button><button type="button" data-s="mutual" hidden>Mutuals</button>
     </div></div>
+    <!-- Friends (Carter, 2026-12-13: "make it easier to find mutual friends ...
+         follow/unfollow buttons and more features to sort by mutuals"). Signed in only. -->
+    <div class="usort" id="ushow_wrap" hidden><span>Show</span><div class="seg" id="ushow">
+      <button type="button" data-f="">Everyone</button><button type="button" data-f="mutual">Mutuals</button><button type="button" data-f="followers">Follow you</button><button type="button" data-f="following">Following</button><button type="button" data-f="friends">Friends</button><button type="button" data-f="new">Not following</button>
+    </div></div>
+    <input type="search" id="uq" class="uq" placeholder="Search name or @username" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="ucount" id="ucount"></p>
     <div class="riderlist" id="list"></div>
   </div>
 </div></section>
@@ -76,6 +83,26 @@
   .usort{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
   .usort > span{font-size:.85rem;font-weight:600;color:var(--muted)}
   @media (max-width:430px){ .usort div.seg > button{padding:7px 11px;font-size:.84rem} }
+  /* One line that scrolls sideways on a phone, rather than a pill broken in two. */
+  .usort div.seg{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .usort div.seg::-webkit-scrollbar{display:none}
+  .usort div.seg > button{flex:none;white-space:nowrap}
+  .uq{display:block;width:100%;max-width:420px;margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;
+    background-color:var(--panel);color:var(--fg);font-family:inherit;font-size:1rem}
+  .ucount{margin:8px 0 0;color:var(--muted);font-size:.85rem}
+  /* A follow button beside each row (the suggested rows' .sugf), and a line
+     saying how you are connected. */
+  #list .sugrow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  #list .sugrow:last-child{border-bottom-style:none}
+  #list .sugrow .riderrow{flex:1 1 auto;min-width:0;border-bottom-style:none}
+  #list .sugrow .riderrow .who{min-width:0;overflow:hidden}
+  #list .sugrow .riderrow .nm,#list .sugrow .riderrow .un{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #list .sugrow .riderrow .sub{white-space:normal}
+  #list .sub.why{color:var(--fg)}
+  #list .sub.why b{color:var(--accent2);font-weight:700}
+  #list .rk{display:none}
+  @media (max-width:560px){ #list .sugrow .riderrow .nums{display:none} #list .rk{display:inline} }
+  #list .sugf{min-width:84px;min-height:38px;padding:6px 12px;font-size:.85rem;margin:0 12px 0 0}
 </style>
 <script src="/app.js?v=20261213c"></script>
 <script>
@@ -115,15 +142,79 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
     ranked:function(a,b){ return ((by[b.slug]||{}).ranked||0)-((by[a.slug]||{}).ranked||0) || SORTS.slug(a,b); }
   };
   var sortBy='slug'; try{ var k=localStorage.getItem('ch_usort'); if(SORTS[k]) sortBy=k; }catch(e){}
+  // Friends, for a signed-in reader (Carter, 2026-12-13): the whole follow
+  // graph at once, so every row can say whether they follow you, how many of
+  // the people you follow follow them (mutual friends, as Suggested counts
+  // them), and carry a Follow button.
+  var me=r[3]&&r[3].slug, G=null, showF='';
+  var mine={}, fans={}, mut={};
+  function graph(edges){
+    mine={}; fans={}; var into={};
+    edges.forEach(function(e){ if(e[0]===me) mine[e[1]]=1; if(e[1]===me) fans[e[0]]=1; (into[e[1]]=into[e[1]]||[]).push(e[0]); });
+    mut={}; Object.keys(into).forEach(function(t){ mut[t]=into[t].filter(function(f){ return mine[f]; }).length; });
+  }
+  SORTS.mutual=function(a,b){ return (mut[b.slug]||0)-(mut[a.slug]||0) || (fans[b.slug]?1:0)-(fans[a.slug]?1:0) || ((by[b.slug]||{}).ranked||0)-((by[a.slug]||{}).ranked||0) || SORTS.slug(a,b); };
+  var FILTERS={
+    mutual:function(u){ return (mut[u.slug]||0)>0 && !mine[u.slug]; },
+    followers:function(u){ return !!fans[u.slug]; },
+    following:function(u){ return !!mine[u.slug]; },
+    friends:function(u){ return !!(mine[u.slug]&&fans[u.slug]); },
+    'new':function(u){ return !mine[u.slug]; }
+  };
+  try{ var f0=localStorage.getItem('ch_ushow'); if(FILTERS[f0]) showF=f0; }catch(e){}
+  function why(u){
+    var bits=[], m=mut[u.slug]||0;
+    if(mine[u.slug]&&fans[u.slug]) bits.push('<b>Friends</b>');
+    else if(fans[u.slug]) bits.push('<b>Follows you</b>');
+    if(m) bits.push((bits.length?'':'<b>')+m+' mutual friend'+(m>1?'s':'')+(bits.length?'':'</b>'));
+    return bits.join(' &middot; ');
+  }
+  function row(u){
+    var x=by[u.slug]||{}, html=CoasterHub.riderRow(u, x.credits||0, x.rides==null?null:x.rides, x.ranked||0);
+    if(!G||!me) return html;
+    var w=u.slug===me?'':why(u);
+    // A phone has no room for the ranked number beside the button: it moves
+    // into the credits line there (.rk, shown only on narrow screens).
+    html=html.replace(/(<span class="sub">)([^<]*)/,'$1$2<span class="rk"> &middot; '+nf(x.ranked||0)+' ranked</span>');
+    if(w) html=html.replace('</span><span class="nums">','<span class="sub why">'+w+'</span></span><span class="nums">');
+    var btn=u.slug===me||!u.claimed ? '' : '<button type="button" class="sugf'+(mine[u.slug]?' on':'')+'" data-slug="'+esc(u.slug)+'">'
+      +(mine[u.slug]?'Following':fans[u.slug]?'Follow back':'Follow')+'</button>';
+    return '<div class="sugrow">'+html+btn+'</div>';
+  }
   function drawList(){
     users.sort(SORTS[sortBy]);
     $('usort').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-s')===sortBy); });
-    $('list').innerHTML=users.map(function(u){ var x=by[u.slug]||{};
-      return CoasterHub.riderRow(u, x.credits||0, x.rides==null?null:x.rides, x.ranked||0); }).join('');
+    $('ushow').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f')===showF); });
+    var q=$('uq').value.trim().toLowerCase().replace(/^@/,'');
+    var list=users.filter(function(u){ return (!G||!showF||(u.slug!==me&&FILTERS[showF](u))) && (!q || (String(u.name||'')+' '+u.slug).toLowerCase().indexOf(q)>=0); });
+    $('ucount').textContent=(q||(G&&showF)) ? nf(list.length)+' rider'+(list.length===1?'':'s') : '';
+    $('list').innerHTML=list.length ? list.map(row).join('') : '<p class="muted" style="padding:14px 16px">'+(showF==='mutual'?'Nobody new yet: follow a few riders and the people they follow show up here.':'Nobody here.')+'</p>';
   }
   $('usort').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
     sortBy=b.getAttribute('data-s'); try{ localStorage.setItem('ch_usort', sortBy); }catch(x){} drawList(); };
+  $('ushow').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
+    showF=b.getAttribute('data-f'); try{ localStorage.setItem('ch_ushow', showF); }catch(x){} drawList(); };
+  $('uq').oninput=drawList;
+  // Follow / unfollow right on the row; the counts and lines redraw after.
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('.sugf'); if(!b) return;
+    var slug=b.getAttribute('data-slug'), on=!!mine[slug]; b.disabled=true;
+    fetch('/api/follow/'+encodeURIComponent(slug),{method:on?'DELETE':'POST',credentials:'same-origin'})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+      .then(function(j){ CoasterHub.noteWrite();
+        if(j.you) G.push([me,slug]); else G=G.filter(function(x){ return !(x[0]===me&&x[1]===slug); });
+        graph(G); drawList(); })
+      .catch(function(err){ console.error(err); b.disabled=false; b.textContent='Try again'; });
+  });
+  if(sortBy==='mutual'&&!me) sortBy='slug';
   drawList();
+  if(me) fetch('/api/follow-graph',{credentials:'same-origin',cache:'no-store'})
+    .then(function(res){ return res.ok?res.json():null; })
+    .then(function(j){ if(!j||!j.edges) return;
+      G=j.edges; graph(G);
+      $('ushow_wrap').hidden=false; $('usort').querySelector('[data-s="mutual"]').hidden=false;
+      drawList(); })
+    .catch(function(){});
   $('loading').style.display='none'; $('ui').style.display='';
   CoasterHub.suggestFriends($('sug'), $('sug_wrap'), 5);
 }).catch(function(e){
