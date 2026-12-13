@@ -63,11 +63,6 @@
     <div class="usort"><span>Sort by</span><div class="seg" id="usort">
       <button type="button" data-s="name">Name</button><button type="button" data-s="slug">Username</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button><button type="button" data-s="mutual" hidden>Mutuals</button>
     </div></div>
-    <!-- Friends (Carter, 2026-12-13: "make it easier to find mutual friends ...
-         follow/unfollow buttons and more features to sort by mutuals"). Signed in only. -->
-    <div class="usort" id="ushow_wrap" hidden><span>Show</span><div class="seg" id="ushow">
-      <button type="button" data-f="">Everyone</button><button type="button" data-f="mutual">Mutuals</button><button type="button" data-f="followers">Follow you</button><button type="button" data-f="following">Following</button><button type="button" data-f="friends">Friends</button><button type="button" data-f="new">Not following</button>
-    </div></div>
     <input type="search" id="uq" class="uq" placeholder="Search name or @username" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p class="ucount" id="ucount"></p>
     <div class="riderlist" id="list"></div>
@@ -84,9 +79,12 @@
   .usort > span{font-size:.85rem;font-weight:600;color:var(--muted)}
   @media (max-width:430px){ .usort div.seg > button{padding:7px 11px;font-size:.84rem} }
   /* One line that scrolls sideways on a phone, rather than a pill broken in two. */
-  .usort div.seg{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
-  .usort div.seg::-webkit-scrollbar{display:none}
-  .usort div.seg > button{flex:none;white-space:nowrap}
+  /* Every sort in view, on two rows if it must (Carter, 2026-12-13: "make
+     sort by two rows so I can see everything"). */
+  .usort div.seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:18px}
+  .usort div.seg > button{white-space:nowrap}
+  .usort div.seg > button[hidden]{display:none}
+  @media (min-width:600px){ .usort div.seg{grid-template-columns:repeat(5,auto);width:auto} }
   .uq{display:block;width:100%;max-width:420px;margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;
     background-color:var(--panel);color:var(--fg);font-family:inherit;font-size:1rem}
   .ucount{margin:8px 0 0;color:var(--muted);font-size:.85rem}
@@ -164,7 +162,8 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
     friends:function(u){ return !!(mine[u.slug]&&fans[u.slug]); },
     'new':function(u){ return !mine[u.slug]; }
   };
-  try{ var f0=localStorage.getItem('ch_ushow'); if(FILTERS[f0]) showF=f0; }catch(e){}
+  // The Show filters went the same day (Carter: "Remove the 'show' thing");
+  // FILTERS stays for showF, which is now always '' (everyone).
   function why(u){
     var bits=[], m=mut[u.slug]||0;
     if(mine[u.slug]&&fans[u.slug]) bits.push('<b>Friends</b>');
@@ -187,7 +186,6 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   function drawList(){
     users.sort(SORTS[sortBy]);
     $('usort').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-s')===sortBy); });
-    $('ushow').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f')===showF); });
     var q=$('uq').value.trim().toLowerCase().replace(/^@/,'');
     var list=users.filter(function(u){ return (!G||!showF||(u.slug!==me&&FILTERS[showF](u))) && (!q || (String(u.name||'')+' '+u.slug).toLowerCase().indexOf(q)>=0); });
     $('ucount').textContent=(q||(G&&showF)) ? nf(list.length)+' rider'+(list.length===1?'':'s') : '';
@@ -195,8 +193,6 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   }
   $('usort').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
     sortBy=b.getAttribute('data-s'); try{ localStorage.setItem('ch_usort', sortBy); }catch(x){} drawList(); };
-  $('ushow').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
-    showF=b.getAttribute('data-f'); try{ localStorage.setItem('ch_ushow', showF); }catch(x){} drawList(); };
   $('uq').oninput=drawList;
   // Follow / unfollow right on the row; the counts and lines redraw after.
   $('list').addEventListener('click',function(e){
@@ -215,7 +211,7 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(j){ if(!j||!j.edges) return;
       G=j.edges; graph(G);
-      $('ushow_wrap').hidden=false; $('usort').querySelector('[data-s="mutual"]').hidden=false;
+      $('usort').querySelector('[data-s="mutual"]').hidden=false;
       drawList(); })
     .catch(function(){});
   $('loading').style.display='none'; $('ui').style.display='';
