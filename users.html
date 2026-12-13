@@ -61,7 +61,7 @@
     <!-- Sort the riders (Carter, 2026-12-01: "make all users sortable by
          name/username/number of credits/number ranked"). -->
     <div class="usort"><span>Sort by</span><div class="seg" id="usort">
-      <button type="button" data-s="name">Name</button><button type="button" data-s="slug">Username</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button><button type="button" data-s="mutual" hidden>Mutuals</button>
+      <button type="button" data-s="name">Name</button><button type="button" data-s="slug">Username</button><button type="button" data-s="mutual" hidden>Mutuals</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button>
     </div></div>
     <input type="search" id="uq" class="uq" placeholder="Search name or @username" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p class="ucount" id="ucount"></p>
@@ -81,10 +81,10 @@
   /* One line that scrolls sideways on a phone, rather than a pill broken in two. */
   /* Every sort in view, on two rows if it must (Carter, 2026-12-13: "make
      sort by two rows so I can see everything"). */
-  .usort div.seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:18px}
-  .usort div.seg > button{white-space:nowrap}
+  .usort div.seg{display:flex;flex-wrap:wrap;justify-content:center;width:100%;border-radius:18px}
+  .usort div.seg > button{white-space:nowrap;flex:0 0 calc((100% - 4px) / 3)}
   .usort div.seg > button[hidden]{display:none}
-  @media (min-width:600px){ .usort div.seg{grid-template-columns:repeat(5,auto);width:auto} }
+  @media (min-width:600px){ .usort div.seg{flex-wrap:nowrap;width:auto} .usort div.seg > button{flex:none} }
   .uq{display:block;width:100%;max-width:420px;margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;
     background-color:var(--panel);color:var(--fg);font-family:inherit;font-size:1rem}
   .ucount{margin:8px 0 0;color:var(--muted);font-size:.85rem}
