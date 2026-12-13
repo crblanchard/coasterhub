@@ -118,7 +118,7 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   var blocked=(r[3]&&r[3].blocked)||[];
   var users=(CoasterHub.USERS||[]).filter(function(u){ return blocked.indexOf(u.slug)<0; }), sum=r[1]||[], ranks=r[2]||[];
   var by={}; sum.forEach(function(x){ by[x.slug]=x; });
-  var distinct={}; ranks.forEach(function(x){ (x.order||[]).forEach(function(id){ distinct[id]=1; }); });
+  var distinct={}, placed=0; ranks.forEach(function(x){ placed+=(x.order||[]).length; (x.order||[]).forEach(function(id){ distinct[id]=1; }); });
   var started=0, credits=0, rides=0;
   users.forEach(function(u){
     var x=by[u.slug]||{};
@@ -131,6 +131,9 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   $('tiles').innerHTML=tile(nf(users.length),'Users')
     +tile(nf(started),'Lists started')
     +tile(nf(Object.keys(distinct).length),'Coasters ranked')
+    // Every place on every list added up (Carter, 2026-12-13), beside the
+    // coasters those places cover, so the counts sit in pairs.
+    +tile(nf(placed),'Total rankings')
     +tile(nf(credits),'Credits logged')
     +tile(nf(rides),'Rides logged');
   // Username A–Z by default (Carter, 2026-09-29); name A–Z, or most credits
