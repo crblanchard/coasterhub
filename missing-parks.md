@@ -7,6 +7,7 @@ give you real coords for all of them eventually." Colorado and Hong Kong got
 Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
 (143), and Carter sent Keansburg and Old Town. Still guessed:
 
+- Antic's Land (Sharjah Mega Mall), Fun Works (Yas Mall, Abu Dhabi), Lioran (Le Lioran resort), Magic Planet Sharjah (taken as City Centre Sharjah; could be the Al Zahia branch) — 438, from the malls' positions, 2026-12-13
 - Canyon Coaster Adventure Park (700 E Route 66, Williams, Arizona; from the address) — 292
 - Parque de Atracciones de Montjuïc (Barcelona; site now Jardins de Joan Brossa) — 163
 - Playcenter São Paulo (closed 2012; site by the Marginal Tietê) — 164
