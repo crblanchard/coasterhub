@@ -4646,7 +4646,7 @@
 "prec": null,
 "ref": "Nitro (Six Flags Great Adventure)",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 75,
@@ -9942,7 +9942,7 @@
 "prec": null,
 "ref": "Raging Bull",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 159,
@@ -12878,7 +12878,7 @@
 "prec": null,
 "ref": "Apollo's Chariot",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 213,
@@ -17566,7 +17566,7 @@
 "prec": null,
 "ref": "Diamondback",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Staggered"
 },
 {
 "coaster_id": 291,
@@ -23582,7 +23582,7 @@
 "prec": null,
 "ref": "Behemoth",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Staggered"
 },
 {
 "coaster_id": 398,
@@ -25414,7 +25414,7 @@
 "prec": null,
 "ref": "Candymonium",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 426,
@@ -33350,7 +33350,7 @@
 "prec": null,
 "ref": "Hollywood Dream: The Ride",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 557,
@@ -35470,7 +35470,7 @@
 "prec": null,
 "ref": "Thunder Striker",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Staggered"
 },
 {
 "coaster_id": 602,
@@ -37862,7 +37862,7 @@
 "prec": null,
 "ref": "Mako",
 "source": "coasterpedia",
-"value": "Hyper Coaster Custom"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 654,
@@ -38862,7 +38862,7 @@
 "prec": null,
 "ref": "Goliath (Six Flags Over Georgia)",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 674,
@@ -46790,7 +46790,7 @@
 "prec": null,
 "ref": "Namazu",
 "source": "coasterpedia",
-"value": "Multi Dimension Coaster ; Family Launch Coaster Custom"
+"value": "Multi Dimension Coaster - Family Launch Coaster Custom"
 },
 {
 "coaster_id": 872,
@@ -48478,7 +48478,7 @@
 "prec": null,
 "ref": "Silver Star",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 899,
@@ -51718,7 +51718,7 @@
 "prec": null,
 "ref": "Shambhala",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Staggered"
 },
 {
 "coaster_id": 952,
@@ -66018,6 +66018,14 @@
 },
 {
 "coaster_id": 1358,
+"field": "closed",
+"prec": "day",
+"ref": "Mad Mouse (Clarence Pier)",
+"source": "coasterpedia",
+"value": "2026-09-27"
+},
+{
+"coaster_id": 1358,
 "field": "h",
 "prec": null,
 "ref": "Mad Mouse (Clarence Pier)",
@@ -66111,6 +66119,14 @@
 "ref": "Runaway Train (William Bond)",
 "source": "coasterpedia",
 "value": "Steel"
+},
+{
+"coaster_id": 1360,
+"field": "closed",
+"prec": "day",
+"ref": "Tidal Wave (Clarence Pier)",
+"source": "coasterpedia",
+"value": "2026-09-27"
 },
 {
 "coaster_id": 1360,
@@ -84382,7 +84398,7 @@
 "prec": null,
 "ref": "Goliath (La Ronde)",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 1749,
@@ -95797,6 +95813,46 @@
 "field": "type",
 "prec": null,
 "ref": "DC Rivals HyperCoaster",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 2043,
+"field": "inv",
+"prec": null,
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 2043,
+"field": "manu",
+"prec": null,
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 2043,
+"field": "model",
+"prec": null,
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
+"source": "coasterpedia",
+"value": "Half Pipe"
+},
+{
+"coaster_id": 2043,
+"field": "opened",
+"prec": "day",
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
+"source": "coasterpedia",
+"value": "2024-04-13"
+},
+{
+"coaster_id": 2043,
+"field": "type",
+"prec": null,
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -146766,7 +146822,7 @@
 "prec": null,
 "ref": "Flight of the Himalayan Eagle Music Roller Coaster",
 "source": "coasterpedia",
-"value": "Custom Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 3186,
@@ -150788,7 +150844,7 @@
 "coaster_id": 3285,
 "field": "inv",
 "prec": null,
-"ref": "Piste Luge (short / 2011)",
+"ref": "Piste Luge (long / 2011)",
 "source": "coasterpedia",
 "value": 0
 },
@@ -150796,15 +150852,15 @@
 "coaster_id": 3285,
 "field": "l",
 "prec": null,
-"ref": "Piste Luge (short / 2011)",
+"ref": "Piste Luge (long / 2011)",
 "source": "coasterpedia",
-"value": 295.3
+"value": 492.1
 },
 {
 "coaster_id": 3285,
 "field": "manu",
 "prec": null,
-"ref": "Piste Luge (short / 2011)",
+"ref": "Piste Luge (long / 2011)",
 "source": "coasterpedia",
 "value": "Edsun"
 },
@@ -150812,7 +150868,7 @@
 "coaster_id": 3285,
 "field": "opened",
 "prec": "year",
-"ref": "Piste Luge (short / 2011)",
+"ref": "Piste Luge (long / 2011)",
 "source": "coasterpedia",
 "value": "2011"
 },
@@ -150820,7 +150876,7 @@
 "coaster_id": 3285,
 "field": "type",
 "prec": null,
-"ref": "Piste Luge (short / 2011)",
+"ref": "Piste Luge (long / 2011)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -153406,7 +153462,7 @@
 "prec": null,
 "ref": "Storm (Dubai Hills Mall)",
 "source": "coasterpedia",
-"value": "LSM Launch Coaster ; Vertical LSM Coaster Custom"
+"value": "LSM Launch Coaster - Vertical LSM Coaster Custom"
 },
 {
 "coaster_id": 3345,
@@ -207982,7 +208038,7 @@
 "prec": null,
 "ref": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)",
 "source": "coasterpedia",
-"value": "Hyper Coaster"
+"value": "Hyper Coaster Standard"
 },
 {
 "coaster_id": 4660,
@@ -220988,7 +221044,7 @@
 "coaster_id": 5290,
 "field": "closed",
 "prec": "year",
-"ref": "Tangxia Guanguang Park#Dragon Roller Coaster",
+"ref": "Dragon Roller Coaster",
 "source": "coasterpedia",
 "value": "2015"
 },
@@ -220996,9 +221052,17 @@
 "coaster_id": 5290,
 "field": "opened",
 "prec": "year",
-"ref": "Tangxia Guanguang Park#Dragon Roller Coaster",
+"ref": "Dragon Roller Coaster",
 "source": "coasterpedia",
 "value": "2003"
+},
+{
+"coaster_id": 5290,
+"field": "type",
+"prec": null,
+"ref": "Dragon Roller Coaster",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 5291,
@@ -226850,9 +226914,17 @@
 },
 {
 "coaster_id": 5555,
+"field": "closed",
+"prec": "year",
+"ref": "Giant Dip",
+"source": "coasterpedia",
+"value": "1919"
+},
+{
+"coaster_id": 5555,
 "field": "opened",
 "prec": "year",
-"ref": "Six Flags New England#Giant Dip",
+"ref": "Giant Dip",
 "source": "coasterpedia",
 "value": "1912"
 },
@@ -226860,7 +226932,7 @@
 "coaster_id": 5555,
 "field": "type",
 "prec": null,
-"ref": "Six Flags New England#Giant Dip",
+"ref": "Giant Dip",
 "source": "coasterpedia",
 "value": "Wood"
 },
@@ -226868,31 +226940,23 @@
 "coaster_id": 5556,
 "field": "closed",
 "prec": "year",
-"ref": "Six Flags New England#Lightning",
+"ref": "Lightning (Riverside Park)",
 "source": "coasterpedia",
 "value": "1933"
 },
 {
 "coaster_id": 5556,
-"field": "manu",
-"prec": null,
-"ref": "Six Flags New England#Lightning",
-"source": "coasterpedia",
-"value": "John A. Miller"
-},
-{
-"coaster_id": 5556,
 "field": "opened",
-"prec": "year",
-"ref": "Six Flags New England#Lightning",
+"prec": "day",
+"ref": "Lightning (Riverside Park)",
 "source": "coasterpedia",
-"value": "1920"
+"value": "1920-05-22"
 },
 {
 "coaster_id": 5556,
 "field": "type",
 "prec": null,
-"ref": "Six Flags New England#Lightning",
+"ref": "Lightning (Riverside Park)",
 "source": "coasterpedia",
 "value": "Wood"
 },
@@ -226900,23 +226964,23 @@
 "coaster_id": 5557,
 "field": "closed",
 "prec": "year",
-"ref": "Six Flags New England#Whirlwind Racer",
+"ref": "Whirlwind Racer (Riverside Park)",
 "source": "coasterpedia",
 "value": "1933"
 },
 {
 "coaster_id": 5557,
-"field": "manu",
+"field": "inv",
 "prec": null,
-"ref": "Six Flags New England#Whirlwind Racer",
+"ref": "Whirlwind Racer (Riverside Park)",
 "source": "coasterpedia",
-"value": "Traver Engineering"
+"value": 0
 },
 {
 "coaster_id": 5557,
 "field": "opened",
 "prec": "year",
-"ref": "Six Flags New England#Whirlwind Racer",
+"ref": "Whirlwind Racer (Riverside Park)",
 "source": "coasterpedia",
 "value": "1928"
 },
@@ -226924,49 +226988,113 @@
 "coaster_id": 5557,
 "field": "type",
 "prec": null,
-"ref": "Six Flags New England#Whirlwind Racer",
+"ref": "Whirlwind Racer (Riverside Park)",
 "source": "coasterpedia",
 "value": "Wood"
 },
 {
 "coaster_id": 5558,
+"field": "inv",
+"prec": null,
+"ref": "Wild Mouse (Riverside Park)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 5558,
 "field": "manu",
 "prec": null,
-"ref": "Six Flags New England#Wild Mouse",
+"ref": "Wild Mouse (Riverside Park)",
 "source": "coasterpedia",
 "value": "B. A. Schiff & Associates"
 },
 {
 "coaster_id": 5558,
+"field": "model",
+"prec": null,
+"ref": "Wild Mouse (Riverside Park)",
+"source": "coasterpedia",
+"value": "Wild Mouse"
+},
+{
+"coaster_id": 5558,
 "field": "opened",
 "prec": "year",
-"ref": "Six Flags New England#Wild Mouse",
+"ref": "Wild Mouse (Riverside Park)",
 "source": "coasterpedia",
 "value": "1957"
+},
+{
+"coaster_id": 5558,
+"field": "type",
+"prec": null,
+"ref": "Wild Mouse (Riverside Park)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 5559,
 "field": "closed",
 "prec": "year",
-"ref": "Six Flags New England#WildCat",
+"ref": "WildCat (Riverside Park)",
 "source": "coasterpedia",
 "value": "1983"
 },
 {
 "coaster_id": 5559,
+"field": "h",
+"prec": null,
+"ref": "WildCat (Riverside Park)",
+"source": "coasterpedia",
+"value": 50.0
+},
+{
+"coaster_id": 5559,
+"field": "inv",
+"prec": null,
+"ref": "WildCat (Riverside Park)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 5559,
+"field": "l",
+"prec": null,
+"ref": "WildCat (Riverside Park)",
+"source": "coasterpedia",
+"value": 1837.0
+},
+{
+"coaster_id": 5559,
 "field": "manu",
 "prec": null,
-"ref": "Six Flags New England#WildCat",
+"ref": "WildCat (Riverside Park)",
 "source": "coasterpedia",
 "value": "Schwarzkopf"
 },
 {
 "coaster_id": 5559,
+"field": "model",
+"prec": null,
+"ref": "WildCat (Riverside Park)",
+"source": "coasterpedia",
+"value": "Wildcat 65m"
+},
+{
+"coaster_id": 5559,
 "field": "opened",
 "prec": "year",
-"ref": "Six Flags New England#WildCat",
+"ref": "WildCat (Riverside Park)",
 "source": "coasterpedia",
 "value": "1968"
+},
+{
+"coaster_id": 5559,
+"field": "type",
+"prec": null,
+"ref": "WildCat (Riverside Park)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 5560,
@@ -238897,6 +239025,46 @@
 "value": "Steel"
 },
 {
+"coaster_id": 6189,
+"field": "inv",
+"prec": null,
+"ref": "RipTide (Deggeller Attractions)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6189,
+"field": "manu",
+"prec": null,
+"ref": "RipTide (Deggeller Attractions)",
+"source": "coasterpedia",
+"value": "SDC"
+},
+{
+"coaster_id": 6189,
+"field": "model",
+"prec": null,
+"ref": "RipTide (Deggeller Attractions)",
+"source": "coasterpedia",
+"value": "Galaxi Small"
+},
+{
+"coaster_id": 6189,
+"field": "opened",
+"prec": "month",
+"ref": "RipTide (Deggeller Attractions)",
+"source": "coasterpedia",
+"value": "2009-11"
+},
+{
+"coaster_id": 6189,
+"field": "type",
+"prec": null,
+"ref": "RipTide (Deggeller Attractions)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
 "coaster_id": 6190,
 "field": "inv",
 "prec": null,
@@ -248713,6 +248881,70 @@
 "value": "Steel"
 },
 {
+"coaster_id": 6597,
+"field": "inv",
+"prec": null,
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6597,
+"field": "manu",
+"prec": null,
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 6597,
+"field": "model",
+"prec": null,
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia",
+"value": "Family Coaster 92m Version 1"
+},
+{
+"coaster_id": 6597,
+"field": "opened",
+"prec": "day",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia",
+"value": "2016-10-31"
+},
+{
+"coaster_id": 6597,
+"field": "type",
+"prec": null,
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6598,
+"field": "closed",
+"prec": "year",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"source": "coasterpedia",
+"value": "2020"
+},
+{
+"coaster_id": 6598,
+"field": "manu",
+"prec": null,
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 6598,
+"field": "opened",
+"prec": "year",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"source": "coasterpedia",
+"value": "2007"
+},
+{
 "coaster_id": 6599,
 "field": "closed",
 "prec": "year",
@@ -248783,6 +249015,94 @@
 "ref": "Drievliet Family Park#Xtreme",
 "source": "coasterpedia",
 "value": "2004"
+},
+{
+"coaster_id": 6621,
+"field": "dur",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"value": 200
+},
+{
+"coaster_id": 6621,
+"field": "h",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"value": 82.0
+},
+{
+"coaster_id": 6621,
+"field": "inv",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6621,
+"field": "l",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"value": 2755.9
+},
+{
+"coaster_id": 6621,
+"field": "manu",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"value": "In-House"
+},
+{
+"coaster_id": 6621,
+"field": "s",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"value": 28.0
+},
+{
+"coaster_id": 6622,
+"field": "inv",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6622,
+"field": "l",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "coasterpedia",
+"value": 3280.8
+},
+{
+"coaster_id": 6622,
+"field": "manu",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "coasterpedia",
+"value": "Maurer Rides"
+},
+{
+"coaster_id": 6622,
+"field": "opened",
+"prec": "day",
+"ref": "Fiorano GT Challenge",
+"source": "coasterpedia",
+"value": "2010-11-04"
+},
+{
+"coaster_id": 6622,
+"field": "type",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 9,
@@ -295473,6 +295793,102 @@
 "value": "Wood"
 },
 {
+"coaster_id": 6621,
+"field": "dur",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "dewiki",
+"value": 200
+},
+{
+"coaster_id": 6621,
+"field": "h",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "dewiki",
+"value": 82.0
+},
+{
+"coaster_id": 6621,
+"field": "inv",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "dewiki",
+"value": 0
+},
+{
+"coaster_id": 6621,
+"field": "l",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "dewiki",
+"value": 2755.9
+},
+{
+"coaster_id": 6621,
+"field": "s",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "dewiki",
+"value": 28.0
+},
+{
+"coaster_id": 6621,
+"field": "type",
+"prec": null,
+"ref": "Orphan Rocker",
+"source": "dewiki",
+"value": "Steel"
+},
+{
+"coaster_id": 6622,
+"field": "inv",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"value": 0
+},
+{
+"coaster_id": 6622,
+"field": "l",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"value": 3280.8
+},
+{
+"coaster_id": 6622,
+"field": "manu",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"value": "Maurer Rides"
+},
+{
+"coaster_id": 6622,
+"field": "opened",
+"prec": "day",
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"value": "2010-11-04"
+},
+{
+"coaster_id": 6622,
+"field": "s",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"value": 59.0
+},
+{
+"coaster_id": 6622,
+"field": "type",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"value": "Steel"
+},
+{
 "coaster_id": 5,
 "field": "dur",
 "prec": null,
@@ -333322,14 +333738,6 @@
 },
 {
 "coaster_id": 1267,
-"field": "opened",
-"prec": "year",
-"ref": "Werewolf Gorge",
-"source": "enwiki",
-"value": "2028"
-},
-{
-"coaster_id": 1267,
 "field": "s",
 "prec": null,
 "ref": "Werewolf Gorge",
@@ -333754,11 +334162,19 @@
 },
 {
 "coaster_id": 1335,
+"field": "dur",
+"prec": null,
+"ref": "Storm Chaser (Paultons Park)",
+"source": "enwiki",
+"value": 116
+},
+{
+"coaster_id": 1335,
 "field": "h",
 "prec": null,
 "ref": "Storm Chaser (Paultons Park)",
 "source": "enwiki",
-"value": 65.6
+"value": 64.0
 },
 {
 "coaster_id": 1335,
@@ -333767,6 +334183,14 @@
 "ref": "Storm Chaser (Paultons Park)",
 "source": "enwiki",
 "value": 0
+},
+{
+"coaster_id": 1335,
+"field": "l",
+"prec": null,
+"ref": "Storm Chaser (Paultons Park)",
+"source": "enwiki",
+"value": 1505.9
 },
 {
 "coaster_id": 1335,
@@ -333791,6 +334215,14 @@
 "ref": "Storm Chaser (Paultons Park)",
 "source": "enwiki",
 "value": "2021-04-12"
+},
+{
+"coaster_id": 1335,
+"field": "s",
+"prec": null,
+"ref": "Storm Chaser (Paultons Park)",
+"source": "enwiki",
+"value": 36.9
 },
 {
 "coaster_id": 1335,
@@ -333823,6 +334255,14 @@
 "ref": "Raven (Paultons Park)",
 "source": "enwiki",
 "value": 0
+},
+{
+"coaster_id": 1336,
+"field": "l",
+"prec": null,
+"ref": "Raven (Paultons Park)",
+"source": "enwiki",
+"value": 1476.4
 },
 {
 "coaster_id": 1336,
@@ -341361,6 +341801,70 @@
 "value": "Steel"
 },
 {
+"coaster_id": 1983,
+"field": "dur",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": 90
+},
+{
+"coaster_id": 1983,
+"field": "h",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": 28.0
+},
+{
+"coaster_id": 1983,
+"field": "inv",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": 0
+},
+{
+"coaster_id": 1983,
+"field": "l",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": 1148.0
+},
+{
+"coaster_id": 1983,
+"field": "manu",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 1983,
+"field": "model",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": "Twister roller coaster"
+},
+{
+"coaster_id": 1983,
+"field": "opened",
+"prec": "day",
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": "2009-06-03"
+},
+{
+"coaster_id": 1983,
+"field": "type",
+"prec": null,
+"ref": "Hornet (roller coaster)",
+"source": "enwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 1986,
 "field": "inv",
 "prec": null,
@@ -344309,70 +344813,6 @@
 "field": "type",
 "prec": null,
 "ref": "Recoil (Wonderla Hyderabad)",
-"source": "enwiki",
-"value": "Steel"
-},
-{
-"coaster_id": 3071,
-"field": "h",
-"prec": null,
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": 14.8
-},
-{
-"coaster_id": 3071,
-"field": "inv",
-"prec": null,
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": 0
-},
-{
-"coaster_id": 3071,
-"field": "l",
-"prec": null,
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": 419.9
-},
-{
-"coaster_id": 3071,
-"field": "manu",
-"prec": null,
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": "Zierer"
-},
-{
-"coaster_id": 3071,
-"field": "model",
-"prec": null,
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": "Force - One"
-},
-{
-"coaster_id": 3071,
-"field": "opened",
-"prec": "year",
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": "1993"
-},
-{
-"coaster_id": 3071,
-"field": "s",
-"prec": null,
-"ref": "Hundeprutterutchebane",
-"source": "enwiki",
-"value": 18.6
-},
-{
-"coaster_id": 3071,
-"field": "type",
-"prec": null,
-"ref": "Hundeprutterutchebane",
 "source": "enwiki",
 "value": "Steel"
 },
@@ -360085,46 +360525,6 @@
 "field": "type",
 "prec": null,
 "ref": "Formula Rossa",
-"source": "frwiki",
-"value": "Steel"
-},
-{
-"coaster_id": 301,
-"field": "inv",
-"prec": null,
-"ref": "Fiorano GT Challenge",
-"source": "frwiki",
-"value": 0
-},
-{
-"coaster_id": 301,
-"field": "l",
-"prec": null,
-"ref": "Fiorano GT Challenge",
-"source": "frwiki",
-"value": 3543.0
-},
-{
-"coaster_id": 301,
-"field": "manu",
-"prec": null,
-"ref": "Fiorano GT Challenge",
-"source": "frwiki",
-"value": "Maurer Rides"
-},
-{
-"coaster_id": 301,
-"field": "s",
-"prec": null,
-"ref": "Fiorano GT Challenge",
-"source": "frwiki",
-"value": 59.0
-},
-{
-"coaster_id": 301,
-"field": "type",
-"prec": null,
-"ref": "Fiorano GT Challenge",
 "source": "frwiki",
 "value": "Steel"
 },
@@ -375981,6 +376381,46 @@
 "field": "type",
 "prec": null,
 "ref": "Big Thunder Mountain",
+"source": "frwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 6622,
+"field": "inv",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "frwiki",
+"value": 0
+},
+{
+"coaster_id": 6622,
+"field": "l",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "frwiki",
+"value": 3543.0
+},
+{
+"coaster_id": 6622,
+"field": "manu",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "frwiki",
+"value": "Maurer Rides"
+},
+{
+"coaster_id": 6622,
+"field": "s",
+"prec": null,
+"ref": "Fiorano GT Challenge",
+"source": "frwiki",
+"value": 59.0
+},
+{
+"coaster_id": 6622,
+"field": "type",
+"prec": null,
+"ref": "Fiorano GT Challenge",
 "source": "frwiki",
 "value": "Steel"
 },
@@ -406233,6 +406673,14 @@
 "value": "Vekoma"
 },
 {
+"coaster_id": 3002,
+"field": "opened",
+"prec": "day",
+"ref": "way/1079499178",
+"source": "osm",
+"value": "2022-07-14"
+},
+{
 "coaster_id": 3019,
 "field": "l",
 "prec": null,
@@ -406263,6 +406711,14 @@
 "ref": "node/13827319639",
 "source": "osm",
 "value": "2025-10-03"
+},
+{
+"coaster_id": 3465,
+"field": "opened",
+"prec": "year",
+"ref": "way/1081737835",
+"source": "osm",
+"value": "2019"
 },
 {
 "coaster_id": 3936,
@@ -406343,6 +406799,22 @@
 "ref": "way/1136147334",
 "source": "osm",
 "value": 72.2
+},
+{
+"coaster_id": 6622,
+"field": "manu",
+"prec": null,
+"ref": "way/855448346",
+"source": "osm",
+"value": "Maurer Söhne"
+},
+{
+"coaster_id": 6622,
+"field": "opened",
+"prec": "year",
+"ref": "way/855448346",
+"source": "osm",
+"value": "2010"
 },
 {
 "coaster_id": 78,
@@ -416136,6 +416608,7 @@
 "opened": "March 27, 1999",
 "park": "Busch Gardens Williamsburg",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "riders/hour": "1750",
 "riders/train": "36",
 "speed": "73",
@@ -421113,6 +421586,7 @@
 "opened": "4 May 2008",
 "park": "Canada's Wonderland",
 "product": "Hyper Coaster",
+"product_variant": "Staggered",
 "riders/hour": "1545",
 "riders/train": "32",
 "section": "Action Zone",
@@ -430907,6 +431381,7 @@
 "opened": "July 3, 2020",
 "park": "Hersheypark",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "restraints": "Lap-bars",
 "riders/train": "28",
 "speed": "76",
@@ -438618,6 +439093,7 @@
 "height": "79",
 "image": "Corkscrew (Michigan's Adventure) 2006 01.jpg",
 "inversions": "2",
+"layout": "Double Out and Back",
 "length": "2350",
 "lift/launch": "Chain lift hill",
 "location": "Muskegon",
@@ -438627,13 +439103,14 @@
 "opened": "1979",
 "park": "Michigan's Adventure",
 "product": "Corkscrew",
+"restraints1": "Over-the-shoulder",
 "riders/train": "24",
 "speed": "45",
 "state": "Michigan",
 "status": "operating",
 "track_material": "Steel",
 "units": "imperial",
-"video": "cDKLE6oBFLE"
+"video": "b2PX5WAC9K0"
 },
 "ref": "Corkscrew (Michigan's Adventure)",
 "source": "coasterpedia"
@@ -445460,6 +445937,7 @@
 "opened": "April 18, 2009",
 "park": "Kings Island",
 "product": "Hyper Coaster",
+"product_variant": "Staggered",
 "restraints": "Lap-bars",
 "riders/hour": "1620",
 "riders/train": "32",
@@ -448882,6 +449360,10 @@
 "lift/launch": "Tire propelled lift",
 "location": "Iskandar Puteri, Johor",
 "manufacturer": "Zierer",
+"min_age": "4",
+"min_age_unaccompanied": "8",
+"min_height": "105",
+"min_height_unaccompanied": "130",
 "name": "Dragon",
 "opened": "15 September 2012",
 "park": "Legoland Malaysia",
@@ -450316,6 +450798,27 @@
 "video": "_goAQ6HYsJk"
 },
 "ref": "Dragon Roaring Heaven",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Dragon Roller Coaster",
+"park": "Tangxia Guanguang Park",
+"raw": {
+"class": "powered",
+"closed": "2015-2016",
+"country": "China",
+"location": "Tangxia, Dongguan, Guangdong",
+"name": "Dragon Roller Coaster",
+"opened": "2003 or earlier",
+"park": "Tangxia Guanguang Park",
+"status": "defunct",
+"support_material": "Steel",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Dragon Roller Coaster",
 "source": "coasterpedia"
 },
 {
@@ -452603,6 +453106,30 @@
 "video": "qqcYns3eEv4"
 },
 "ref": "Drifter (Sochi Park)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Driving Terror",
+"park": "Dinosaur Planet",
+"raw": {
+"category1": "Launched",
+"category2": "Dark Ride",
+"class": "roller",
+"country": "China",
+"lift/launch": "LSM",
+"location": "Xinbei, Changzhou, Jiangsu",
+"manufacturer": "Vekoma",
+"name": "Driving Terror",
+"opened": "2028",
+"park": "Dinosaur Planet",
+"state": "metric",
+"status": "Under Construction",
+"track_material": "steel",
+"units": "metric"
+},
+"ref": "Driving Terror",
 "source": "coasterpedia"
 },
 {
@@ -461277,7 +461804,8 @@
 "name": "Flight of the Himalayan Eagle Music Roller Coaster",
 "opened": "31 May 2019",
 "park": "Happy Valley",
-"product": "Custom Hyper Coaster",
+"product": "Hyper Coaster",
+"product_variant": "Standard",
 "riders/train": "36",
 "speed": "96.4",
 "status": "operating",
@@ -466595,6 +467123,7 @@
 "park": "Bobbejaanland",
 "product": "Infinity Coaster",
 "product_variant": "Custom",
+"restraints": "Lap-bars",
 "riders/train": "12",
 "section": "Land of Legends",
 "soundtrack": "IMAscore",
@@ -471270,6 +471799,7 @@
 "product": "Infinity Coaster",
 "product_variant": "400",
 "replaced": "Thunder Loop",
+"restraints": "Lap-bars",
 "riders/hour": "800",
 "riders/train": "20",
 "speed": "95",
@@ -471966,6 +472496,7 @@
 "opened": "13 May 2006",
 "park": "La Ronde",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "riders/train": "36",
 "speed": "110",
 "status": "Standing but not operating",
@@ -472127,6 +472658,7 @@
 "opened": "April 1, 2006",
 "park": "Six Flags Over Georgia",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "replaced": "Great Gasp ; Looping Starship",
 "riders/hour": "1220",
 "riders/train": "36",
@@ -479819,6 +480351,7 @@
 "opened": "9 March 2007",
 "park": "Universal Studios Japan",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "riders/train": "36",
 "section": "Hollywood",
 "speed": "90",
@@ -487686,6 +488219,7 @@
 "park": "PowerPark",
 "product": "Infinity Coaster",
 "product_variant": "860",
+"restraints": "Lap-bars",
 "riders/train": "8",
 "speed": "104.4",
 "status": "operating",
@@ -495610,8 +496144,7 @@
 "section": "Parachute Land",
 "status": "defunct",
 "track_material": "Steel",
-"units": "metric",
-"video": "fO04KOlWcYE"
+"units": "metric"
 },
 "ref": "Linear Gale",
 "source": "coasterpedia"
@@ -501137,6 +501670,7 @@
 "park": "Clarence Pier",
 "raw": {
 "class": "roller",
+"closed": "27 September 2026",
 "coord_lat": "50.7858911",
 "coord_long": "-1.1016372",
 "country": "UK",
@@ -501157,7 +501691,7 @@
 "product": "Cyclon Coaster",
 "replaced": "Skyways",
 "riders/train": "4",
-"status": "operating",
+"status": "defunct",
 "track_material": "Steel",
 "units": "metric",
 "video": "b7ZW6TAX3TA"
@@ -501741,6 +502275,7 @@
 "park": "Motiongate",
 "product": "Infinity Coaster",
 "product_variant": "Custom",
+"restraints": "Lap-bars",
 "riders/train": "8",
 "section": "Dreamworks Animation",
 "speed": "83",
@@ -502992,7 +503527,7 @@
 "opened": "June 10, 2016",
 "park": "SeaWorld Orlando",
 "product": "Hyper Coaster",
-"product_variant": "Custom",
+"product_variant": "Standard",
 "riders/train": "28",
 "speed": "73",
 "state": "Florida",
@@ -509128,6 +509663,7 @@
 "product": "Infinity Coaster",
 "product_variant": "Custom",
 "replaced": "River Rapids Log Flume",
+"restraints": "Lap-bars",
 "riders/hour": "500",
 "riders/train": "8",
 "speed": "65",
@@ -512266,7 +512802,7 @@
 "name": "Namazu",
 "opened": "10 July 2021",
 "park": "Vulcania",
-"product": "Multi Dimension Coaster ; Family Launch Coaster",
+"product": "Multi Dimension Coaster - Family Launch Coaster",
 "product_variant": "Custom",
 "riders/train": "12",
 "speed": "69",
@@ -514336,6 +514872,7 @@
 "opened": "April 7, 2001",
 "park": "Six Flags Great Adventure",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "replaced": "Fantasy Fling",
 "riders/train": "36",
 "section": "Pine Barrens",
@@ -517527,6 +518064,7 @@
 "park": "Cotaland",
 "product": "Infinity Coaster",
 "product_variant": "Custom",
+"restraints": "Lap-bars",
 "rider_inversions": "4",
 "riders/train": "12",
 "speed": "51",
@@ -521043,6 +521581,7 @@
 "park": "PowerPark",
 "product": "Infinity Coaster",
 "product_variant": "Custom",
+"restraints": "Lap-bars",
 "speed": "100",
 "status": "operating",
 "track_material": "Steel",
@@ -524487,6 +525026,7 @@
 "height": "72",
 "image": "Python (Busch Gardens Tampa) 1977 01.jpg",
 "inversions": "2",
+"layout": "Double Out and Back",
 "length": "1200",
 "lift/launch": "Chain lift hill",
 "location": "Tampa",
@@ -526004,6 +526544,7 @@
 "opened": "May 1, 1999",
 "park": "Six Flags Great America",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "replaced": "Rolling Thunder",
 "riders/hour": "1560",
 "riders/train": "36",
@@ -528953,18 +529494,18 @@
 "lat": null,
 "lon": null,
 "name": "RipTide",
-"park": null,
+"park": "Deggeller Attractions",
 "raw": {
 "caption": "The roller coaster when it was called Wild Cat",
 "country": "USA",
 "image": "Wild Cat (50th State Fair) 01.jpg",
 "inversions": "0",
 "lift/launch": "Chain lift hill",
-"location": "Travelling",
+"location": "Traveling",
 "manufacturer": "SDC",
 "name": "RipTide",
 "opened": "2009-11",
-"owner": "Deggeller Attractions",
+"park": "Deggeller Attractions",
 "product": "Galaxi",
 "product_variant": "Small",
 "riders/train": "8",
@@ -537655,6 +538196,7 @@
 "park": "Hansa-Park",
 "product": "Infinity Coaster",
 "product_variant": "Custom",
+"restraints": "Lap-bars",
 "riders/train": "16",
 "section": "The Realms of the North",
 "soundtrack": "Yes, by IMAscore",
@@ -539760,6 +540302,7 @@
 "opened": "12 May 2012",
 "park": "PortAventura Park",
 "product": "Hyper Coaster",
+"product_variant": "Staggered",
 "riders/hour": "1680",
 "riders/train": "32",
 "section": "China",
@@ -541232,6 +541775,7 @@
 "opened": "23 March 2002",
 "park": "Europa-Park",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "riders/hour": "1620",
 "riders/train": "36",
 "section": "France",
@@ -551347,7 +551891,7 @@
 "name": "Storm",
 "opened": "17 February 2022",
 "park": "Dubai Hills Mall",
-"product": "LSM Launch Coaster ; Vertical LSM Coaster",
+"product": "LSM Launch Coaster - Vertical LSM Coaster",
 "product_variant": "Custom",
 "speed": "77",
 "status": "operating",
@@ -554999,27 +555543,6 @@
 "video": "dtdF0Q5L5yA"
 },
 "ref": "Tami Tami",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Dragon Roller Coaster",
-"park": "Tangxia Guanguang Park",
-"raw": {
-"closed": "2015-2016",
-"country": "China",
-"location": "Tangxia, Dongguan, Guangdong",
-"name": "Dragon Roller Coaster",
-"opened": "2003 or earlier",
-"park": "Tangxia Guanguang Park",
-"section": "Past › Coasters",
-"source_table": "Tangxia Guanguang Park",
-"state": null,
-"status": "Closed",
-"type": "Sit Down"
-},
-"ref": "Tangxia Guanguang Park#Dragon Roller Coaster",
 "source": "coasterpedia"
 },
 {
@@ -560034,6 +560557,7 @@
 "opened": "March 27, 2010",
 "park": "Carowinds",
 "product": "Hyper Coaster",
+"product_variant": "Staggered",
 "replaced": "Wild Thornberry's River Adventure",
 "riders/hour": "1600",
 "riders/train": "32",
@@ -560903,6 +561427,7 @@
 "category1": "Spinning",
 "category2": "Kiddie",
 "class": "roller",
+"closed": "27 September 2026",
 "coord_lat": "50.7854311",
 "coord_long": "-1.1012134",
 "country": "UK",
@@ -560925,7 +561450,7 @@
 "riders/hour": "560",
 "riders/train": "20",
 "speed": "32.4",
-"status": "operating",
+"status": "defunct",
 "track_material": "Steel",
 "units": "metric",
 "video": "fUWxDDnZk-0"
@@ -569726,6 +570251,7 @@
 "name": "Unknown",
 "park": "Hot Go Dreamworld",
 "product": "Hyper Coaster",
+"product_variant": "Standard",
 "status": "standing but not operating",
 "track_material": "Steel",
 "units": "metric"
@@ -578211,21 +578737,24 @@
 "source": "coasterpedia"
 },
 {
-"lat": null,
-"lon": null,
+"lat": 27.912128,
+"lon": -81.979844,
 "name": "Wild Mouse",
-"park": null,
+"park": "Primetime Carnival",
 "raw": {
 "caption": "The ride in storage in Florida",
 "category1": "Wild Mouse",
+"coord_lat": "27.912128",
+"coord_long": "-81.979844",
 "country": "USA",
 "image": "Wild Mouse (Primetime Carnival) 2026 01.jpg",
 "inversions": "0",
 "lift/launch": "Chain lift hill",
+"location": "In storage",
 "manufacturer": "L&T Systems",
 "name": "Wild Mouse",
 "opened": "2023 or earlier",
-"owner": "Primetime Carnival",
+"park": "Primetime Carnival",
 "product": "Wild Mouse",
 "product_variant": "30x20",
 "riders/train": "4",
@@ -580873,6 +581402,7 @@
 "height": "85",
 "image": "Wolverine Wildcat (Michigan's Adventure) 2004 01.jpg",
 "inversions": "0",
+"layout": "Double Out and Back",
 "length": "3000",
 "lift/launch": "Chain lift hill",
 "location": "Muskegon",
@@ -580881,6 +581411,7 @@
 "name": "Wolverine Wildcat",
 "opened": "May 14, 1988",
 "park": "Michigan's Adventure",
+"restraints1": "Lap-bars",
 "riders/hour": "700",
 "speed": "55",
 "state": "Michigan",
@@ -610977,6 +611508,7 @@
 "raw": {
 "capacity": "1260",
 "caption": "View of Bandit from above",
+"carspertrain": "7",
 "duration": "2:18",
 "height_ft": "167.3",
 "image": "Bandit Coaster Yomiuriland Overview.jpg",
@@ -610989,8 +611521,11 @@
 "name": "Bandit",
 "opened": "25 March 1988",
 "restriction_in": "47.24",
+"ridersperrow": "2",
+"rowspercar": "2",
 "speed_mph": "68.3",
 "status": "Open",
+"trains": "3",
 "type": "Steel"
 },
 "ref": "Bandit (Yomiuriland)",
@@ -612418,6 +612953,7 @@
 "angle": "65",
 "capacity": "760",
 "caption": "Boomerang: Coast to Coaster at Six Flags Fiesta Texas",
+"carspertrain": "7",
 "designer": "Vekoma",
 "duration": "1:48",
 "gforce": "5.2",
@@ -612803,6 +613339,7 @@
 "park": "Great Escape",
 "raw": {
 "caption": "Loading station, both lift hills with flume of the Desperado Plunge in right foreground.",
+"carspertrain": "5",
 "duration": "2 min. 30 sec.",
 "height_ft": "56",
 "image": "Canyon Blaster 1.JPG",
@@ -612817,9 +613354,12 @@
 "opened": "June 27, 2003",
 "previousnames": "; Rock n' Roller Coaster at Opryland USA (late 1970s–1997)",
 "restriction_in": "42",
+"ridersperrow": "2",
+"rowspercar": "3",
 "section": "Ghosttown",
 "speed_mph": "45",
 "status": "Operating",
+"trains": "2",
 "type": "Steel",
 "type2": "Mine Train",
 "virtual_queue_image": "Cedar Fair Fast Lane availability icon.svg",
@@ -615408,7 +615948,7 @@
 "name": "Dragon Slayer",
 "park": "Adventureland (Iowa)",
 "raw": {
-"carspertrain": "2",
+"carspertrain": "1",
 "cost": "$7,000,000",
 "designer": "Alan Schilke",
 "height_ft": "112",
@@ -615423,10 +615963,11 @@
 "previousattraction": "Dragon",
 "restriction_in": "48",
 "ridersperrow": "4",
-"rowspercar": "1",
+"rowspercar": "2",
 "section": "Dragon Island",
 "speed_mph": "34",
 "status": "Operating",
+"trains": "2",
 "type": "Steel",
 "type2": "4th Dimension",
 "type3": "Wing Coaster"
@@ -617372,7 +617913,6 @@
 "section": "Boomerang Bay",
 "speed_mph": "30",
 "status": "Removed",
-"trains": "Several",
 "type": "Steel",
 "type2": "Suspended",
 "type3": "Family"
@@ -620212,7 +620752,7 @@
 "type2": "Family",
 "year": "1993"
 },
-"ref": "Hundeprutterutchebane",
+"ref": "Hundeprutten",
 "source": "enwiki"
 },
 {
@@ -620778,6 +621318,7 @@
 "park": "Gröna Lund",
 "raw": {
 "caption": "Insane in 2017",
+"carspertrain": "1",
 "gforce": "3.5",
 "height_m": "35.5",
 "image": "Insane Gröna Lund 2011.jpg",
@@ -620788,6 +621329,8 @@
 "name": "Insane",
 "opened": "25 April 2009",
 "restriction_in": "55",
+"ridersperrow": "4",
+"rowspercar": "2",
 "speed_km/h": "60",
 "status": "Operating",
 "type": "Steel",
@@ -625757,6 +626300,7 @@
 "angle": "55",
 "capacity": "1,550",
 "caption": "Orient Express in 2002",
+"carspertrain": "7",
 "closed": "2003-10-26",
 "designer": "Ron Toomer",
 "drop_ft": "115",
@@ -625773,10 +626317,13 @@
 "name": "Orient Express",
 "opened": "1980-04-04",
 "restriction_in": "48",
+"ridersperrow": "2",
+"rowspercar": "2",
 "section": "Orient",
 "speed_mph": "50",
 "status": "Removed",
 "track": "Terrain",
+"trains": "3",
 "type": "Steel",
 "year": "1980"
 },
@@ -627168,6 +627715,7 @@
 "park": "Busch Gardens Tampa Bay",
 "raw": {
 "caption": "Python's double-corkscrew element (chain lift and first drop in background)",
+"carspertrain": "6",
 "closed": "2006-10-31",
 "cost": "US$2 million; ($ in dollars)",
 "designer": "Ron Toomer",
@@ -627185,9 +627733,12 @@
 "previousnames": "The Python",
 "replacement": "Jungala",
 "restriction_in": "42",
+"ridersperrow": "2",
+"rowspercar": "2",
 "section": "Congo",
 "speed_mph": "40",
 "status": "Removed",
+"trains": "2",
 "type": "Steel"
 },
 "ref": "Python (Busch Gardens Tampa Bay)",
@@ -627863,15 +628414,19 @@
 "name": "Raven",
 "park": "Paultons Park",
 "raw": {
+"capacity": "720",
 "closed": "2025-09-07 (as Cobra)",
 "height_ft": "54.2",
 "inversions": "0",
+"length_m": "450",
 "location": "Paultons Park",
 "logo": "Raven_roller_coaster_logo.png",
 "manufacturer": "Gerstlauer",
 "model": "Bobsled Coaster",
 "name": "Raven",
 "previousnames": "Cobra (2006&ndash;2025)",
+"restraint_type": "Lap-bar",
+"restriction_cm": "130",
 "section": "Valgard: Realm of the Vikings",
 "speed_mph": "31.1",
 "status": "Operating",
@@ -628017,7 +628572,6 @@
 "sigfig_speed": "3",
 "speed_km/h": "180",
 "status": "Operating",
-"trains": "3",
 "type": "Steel",
 "type2": "Launched",
 "video": "Red Force POV, audio removed.webm",
@@ -629530,6 +630084,7 @@
 "park": "Sea World",
 "raw": {
 "caption": "The Sea Viper's station.",
+"carspertrain": "7",
 "closed": "2014-07-17",
 "duration": "1:35 minutes",
 "height_m": "28",
@@ -629548,6 +630103,8 @@
 "opened": "1982-09-17",
 "previousnames": "Corkscrew",
 "restriction_cm": "130",
+"riderspercar": "2",
+"rowspercar": "2",
 "speed_km/h": "70",
 "status": "Removed",
 "type": "Steel"
@@ -629594,6 +630151,7 @@
 "raw": {
 "capacity": "500",
 "caption": "Serpent in 2004",
+"carspertrain": "6",
 "closed": "2005-10-30",
 "duration": "1:29",
 "height_ft": "20",
@@ -629607,8 +630165,11 @@
 "name": "Serpent",
 "opened": "1969",
 "restriction_in": "36",
+"ridersperrow": "2",
+"rowspercar": "2",
 "speed_mph": "14",
 "status": "Removed",
+"trains": "1",
 "type": "Steel"
 },
 "ref": "Serpent (roller coaster)",
@@ -630258,6 +630819,7 @@
 "angle": "68.5",
 "capacity": "1,750",
 "caption": "Silver Star's first drop",
+"carspertrain": "9",
 "drop_m": "67",
 "gforce": "4",
 "height_m": "73",
@@ -630272,10 +630834,13 @@
 "name": "Silver Star",
 "opened": "23 March 2002",
 "restriction_cm": "140",
+"ridersperrow": "4",
+"rowspercar": "1",
 "section": "Monaco",
 "speed_km/h": "127",
 "status": "Open",
 "track": "Out and Back",
+"trains": "3",
 "type": "Steel"
 },
 "ref": "Silver Star (roller coaster)",
@@ -630773,7 +631338,7 @@
 "park": "Hersheypark",
 "raw": {
 "capacity": "1,175",
-"caption": "SooperDooperLooper's station",
+"caption": "SooperDooperLooper's station (1977-2026)",
 "carspertrain": "6",
 "cost": "$3 million",
 "drop_ft": "75",
@@ -631875,12 +632440,16 @@
 "name": "Storm Chaser",
 "park": "Paultons Park",
 "raw": {
+"capacity": "1000",
 "carspertrain": "4",
 "cost": "£4.5 million",
 "custom_label_1": "Website",
-"height_ft": "65.6",
-"image": "Storm Chaser (Paultons Park) 1.jpg",
+"drop_m": "12.5",
+"duration": "1:56",
+"height_m": "19.5",
+"image": "Storm Chaser (Paultons Park) 2.jpg",
 "inversions": "0",
+"length_m": "459",
 "lift": "Chain lift hill",
 "location": "Paultons Park",
 "manufacturer": "Mack Rides",
@@ -631891,6 +632460,7 @@
 "ridersperrow": "2",
 "rowspercar": "2",
 "section": "Tornado Springs",
+"speed_km/h": "59.4",
 "status": "Operating",
 "trains": "2",
 "type": "Steel",
@@ -632975,6 +633545,7 @@
 "name": "Texas Stingray",
 "park": "SeaWorld San Antonio",
 "raw": {
+"carspertrain": "12",
 "designer": "Dustin Sloane, Skyline Attractions",
 "drop_ft": "100",
 "height_ft": "96",
@@ -632987,10 +633558,13 @@
 "name": "Texas Stingray",
 "opened": "February 22, 2020",
 "restriction_in": "46",
+"ridersperrow": "2",
+"rowspercar": "1",
 "soft_opened": "February 21, 2020",
 "speed_mph": "55",
 "status": "Operating",
 "track": "Twister",
+"trains": "2",
 "type": "Wood",
 "year": "2020"
 },
@@ -633693,6 +634267,7 @@
 "opened": "2009-03-28",
 "previousattraction": "Flying Super Saturator",
 "previousnames": "The Mind Eraser at Geauga Lake/Six Flags Ohio/Six Flags Worlds of Adventure (1996–2003); Head Spin at Geauga Lake (2004–2007); Carolina Cobra at Carowinds (2009–2016)",
+"restraint": "Vest",
 "restriction_in": "48",
 "ridersperrow": "2",
 "rowspercar": "2",
@@ -635208,6 +635783,7 @@
 "park": "PowerPark",
 "raw": {
 "caption": "Thunderbird in the PowerPark amusement park.",
+"carspertrain": "12",
 "drop_ft": "80",
 "duration": "1:33",
 "height_ft": "82",
@@ -635219,9 +635795,12 @@
 "name": "Thunderbird",
 "opened": "29 April 2006",
 "restriction_cm": "130",
+"ridersperrow": "2",
+"rowspercar": "1",
 "speed_mph": "48",
 "status": "Open",
 "track": "Twister roller coaster",
+"trains": "2",
 "type": "Wood"
 },
 "ref": "Thunderbird (PowerPark)",
@@ -637575,6 +638154,7 @@
 "raw": {
 "angle": "40",
 "capacity": "800",
+"carspertrain": "1",
 "designer": "Werner Stengel, Wendelin Stückl",
 "duration": "1:34",
 "height_ft": "68.11",
@@ -637586,8 +638166,11 @@
 "model": "Bobsled Coaster (Custom)",
 "name": "Vilda Musen",
 "opened": "18 April 2003",
+"ridersperrow": "2",
+"rowspercar": "2",
 "speed_mph": "34.2",
 "status": "Closed",
+"trains": "6",
 "type": "Steel"
 },
 "ref": "Vildare Musen",
@@ -638264,7 +638847,6 @@
 "logo": "Werewolf Gorge logo.png",
 "manufacturer": "Vekoma",
 "name": "Werewolf Gorge",
-"opened": "2028",
 "previousattraction": "Big Bender and Whirlpool",
 "section": "Crackaxle Canyon Steampunk District",
 "speed_mph": "45",
@@ -651813,7 +652395,6 @@
 "inversion": "1",
 "langue du titre": "en",
 "lieu": "Tokyo DisneySea",
-"logo": "logo disney-Ragingspirits.jpg",
 "longueur": "600",
 "légende": "Entrée de Raging Spirits.",
 "nom": "Raging Spirits",
@@ -675792,6 +676373,8 @@
 "park": null,
 "raw": {
 "attraction": "roller_coaster",
+"manufacturer": "Vekoma",
+"model": "Two Face",
 "name": "Diabolik Invertigo"
 },
 "ref": "node/12207659536",
@@ -683678,8 +684261,6 @@
 "entrance": "main",
 "fee": "yes",
 "name": "Speed Dragoz",
-"roller_coaster": "track",
-"roller_coaster:track": "moving",
 "seasonal": "no",
 "tourism": "attraction",
 "url": "https://www.lescarroz.com/lugesurrail/"
@@ -684619,6 +685200,22 @@
 "source": "osm"
 },
 {
+"lat": 47.2452455,
+"lon": 10.7076926,
+"name": "Alpine Coaster Imst",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"name": "Alpine Coaster Imst",
+"route": "alpine_coaster",
+"tourism": "attraction",
+"type": "route",
+"website": "https://www.imster-bergbahnen.at/alpine-coaster/"
+},
+"ref": "relation/21946311",
+"source": "osm"
+},
+{
 "lat": 50.9095232,
 "lon": 15.3200893,
 "name": "Ski&Sun Coaster",
@@ -684940,6 +685537,21 @@
 "source": "osm"
 },
 {
+"lat": 44.0550874,
+"lon": -71.1096002,
+"name": "Cranmore Mountain Coaster",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"ref": "way/1017192435",
+"source": "osm"
+},
+{
 "lat": 43.5432394,
 "lon": -71.367448,
 "name": "Gunstock Mountain Coaster",
@@ -685047,6 +685659,21 @@
 "source": "osm"
 },
 {
+"lat": 41.0500682,
+"lon": -75.3480489,
+"name": "Appalachian Express Mountain Coaster",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"bridge": "yes",
+"layer": "1",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"ref": "way/1018545105",
+"source": "osm"
+},
+{
 "lat": 51.1993375,
 "lon": 4.908981,
 "name": "Revolution",
@@ -685065,7 +685692,7 @@
 },
 {
 "lat": 44.3380214,
-"lon": 12.2670088,
+"lon": 12.2670042,
 "name": "Katun",
 "park": null,
 "raw": {
@@ -685190,6 +685817,20 @@
 "roller_coaster": "station"
 },
 "ref": "way/1023370509",
+"source": "osm"
+},
+{
+"lat": 46.025416,
+"lon": 6.6471063,
+"name": "Speed Dragoz",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"name": "Speed Dragoz",
+"roller_coaster": "track",
+"roller_coaster:track": "moving"
+},
+"ref": "way/1024834570",
 "source": "osm"
 },
 {
@@ -685974,23 +686615,35 @@
 "source": "osm"
 },
 {
-"lat": 48.1367404,
-"lon": 7.0881713,
+"lat": 48.137906,
+"lon": 7.0874492,
 "name": "Tricky Track",
 "park": null,
 "raw": {
 "aerialway": "drag_lift",
 "attraction": "alpine_coaster",
-"building": "commercial",
-"email": "info@tricky-track.com",
 "layer": "-1",
 "name": "Tricky Track",
-"phone": "+33 6 15 10 86 82",
 "roller_coaster": "track",
 "roller_coaster:lift_hill": "cable_lift",
+"tunnel": "yes"
+},
+"ref": "way/1081737833",
+"source": "osm"
+},
+{
+"lat": 48.1367404,
+"lon": 7.0881713,
+"name": "Tricky Track",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"building": "commercial",
+"email": "info@tricky-track.com",
+"name": "Tricky Track",
+"phone": "+33 6 15 10 86 82",
 "start_date": "2019",
 "tourism": "attraction",
-"tunnel": "yes",
 "website": "https://www.tricky-track.com/"
 },
 "ref": "way/1081737835",
@@ -686810,9 +687463,7 @@
 "building": "yes",
 "ele": "1050",
 "name": "Alpine Coaster Imst",
-"route": "alpine_coaster",
 "tourism": "attraction",
-"type": "route",
 "website": "https://www.imster-bergbahnen.at/alpine-coaster/",
 "wheelchair": "limited"
 },
@@ -688656,6 +689307,27 @@
 "tourism": "attraction"
 },
 "ref": "way/1334671122",
+"source": "osm"
+},
+{
+"lat": 45.4182854,
+"lon": 6.3662421,
+"name": "Luge La Comète",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"charge": "4.50 EUR",
+"fee": "yes",
+"min_age": "3",
+"name": "Luge La Comète",
+"opening_hours": "Mo-Su 11:00-13:00, 14:00-19:00, We 11:00-13:00, 14:00-20:00",
+"operator": "Saint-François LABELLEMONTAGNE",
+"roller_coaster": "track",
+"roller_coaster:track": "moving",
+"tourism": "attraction",
+"url": "http://www.saintfrancoislongchamp.com/fr/activites/activites/luge-la-comete"
+},
+"ref": "way/1341252629",
 "source": "osm"
 },
 {
@@ -692450,6 +693122,29 @@
 "source": "osm"
 },
 {
+"lat": 47.5574914,
+"lon": 10.1428168,
+"name": "Alpsee Coaster",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"contact:phone": "+49 8325 252",
+"contact:website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
+"fee": "yes",
+"leisure": "track",
+"lit": "yes",
+"name": "Alpsee Coaster",
+"operator": "BergWelt GmbH & Co.KG",
+"phone": "+49 8325 252",
+"source": "Bavaria Satellite;GPS",
+"tourism": "attraction",
+"website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
+"wheelchair": "no"
+},
+"ref": "way/26647244",
+"source": "osm"
+},
+{
 "lat": 47.560855,
 "lon": 10.1398296,
 "name": "Alpsee Coaster",
@@ -692457,8 +693152,6 @@
 "raw": {
 "attraction": "alpine_coaster",
 "bridge": "yes",
-"contact:phone": "+49 8325 252",
-"contact:website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
 "fee": "yes",
 "layer": "1",
 "leisure": "track",
@@ -710973,20 +711666,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 6126,
-"method": "name+coords",
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
-"coaster_id": 6596,
-"method": "name+park",
-"ref": "Dragon (Legoland Dubai)",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 1275,
 "method": "name+park",
 "ref": "Dragon (Legoland Florida)",
@@ -711358,6 +712037,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5290,
+"method": "name+park",
+"ref": "Dragon Roller Coaster",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 919,
 "method": "name+park",
 "ref": "Dragon Roller Coaster (Energylandia)",
@@ -711498,18 +712184,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 3124,
-"method": "name+coords",
-"ref": "Dragon's Apprentice (Legoland Dubai)",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6597,
-"method": "name+park",
+"method": "approved",
 "ref": "Dragon's Apprentice (Legoland Dubai)",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 2520,
@@ -713613,6 +714292,13 @@
 },
 {
 "coaster_id": 301,
+"method": "name+park",
+"ref": "Fiorano GT Challenge",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6622,
 "method": "name+park",
 "ref": "Fiorano GT Challenge",
 "source": "coasterpedia",
@@ -715764,6 +716450,13 @@
 "coaster_id": 3198,
 "method": "name+park",
 "ref": "Giant Digger",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5555,
+"method": "name+park",
+"ref": "Giant Dip",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -721557,6 +722250,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5556,
+"method": "name+park",
+"ref": "Lightning (Riverside Park)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 4458,
 "method": "approved",
 "ref": "Lightning Bolt",
@@ -722097,7 +722797,7 @@
 },
 {
 "coaster_id": 4569,
-"method": "name+coords",
+"method": "name+park",
 "ref": "Little Rickies Little Twister",
 "source": "coasterpedia",
 "status": "linked"
@@ -726548,6 +727248,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6621,
+"method": "name+park",
+"ref": "Orphan Rocker",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 714,
 "method": "name+park",
 "ref": "Ortobruco Tour",
@@ -727551,7 +728258,7 @@
 {
 "coaster_id": 3285,
 "method": "name+park",
-"ref": "Piste Luge (short / 2011)",
+"ref": "Piste Luge (long / 2011)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -729288,6 +729995,13 @@
 "coaster_id": 2347,
 "method": "name+park",
 "ref": "Rioolrat",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6189,
+"method": "name+park",
+"ref": "RipTide (Deggeller Attractions)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -732253,41 +732967,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 5555,
-"method": "name+park",
-"ref": "Six Flags New England#Giant Dip",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5556,
-"method": "name+park",
-"ref": "Six Flags New England#Lightning",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5557,
-"method": "name+park",
-"ref": "Six Flags New England#Whirlwind Racer",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5558,
-"method": "name+park",
-"ref": "Six Flags New England#Wild Mouse",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5559,
-"method": "name+park",
-"ref": "Six Flags New England#WildCat",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 2142,
 "method": "name+park",
 "ref": "Six Flags New Orleans#Batman: The Ride",
@@ -735102,13 +735781,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 5290,
-"method": "name+park",
-"ref": "Tangxia Guanguang Park#Dragon Roller Coaster",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 5291,
 "method": "name+park",
 "ref": "Tangxia Guanguang Park#Forest Squirrel",
@@ -735574,6 +736246,13 @@
 "coaster_id": 160,
 "method": "approved",
 "ref": "The Dark Knight Coaster (Six Flags Great America)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 2043,
+"method": "approved",
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -739407,25 +740086,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 2043,
-"method": "name+coords",
-"ref": "Wet'n'Wild Gold Coast#Surfrider",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
-"coaster_id": 4636,
-"method": "name+coords",
-"ref": "Wet'n'Wild Gold Coast#Surfrider",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6598,
-"method": "name+park",
+"method": "approved",
 "ref": "Wet'n'Wild Gold Coast#Surfrider",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 3461,
@@ -739501,6 +740166,13 @@
 "coaster_id": 417,
 "method": "name+park",
 "ref": "Whirlwind (Waldameer)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5557,
+"method": "name+park",
+"ref": "Whirlwind Racer (Riverside Park)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -740135,6 +740807,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5558,
+"method": "name+park",
+"ref": "Wild Mouse (Riverside Park)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3816,
 "method": "name+park",
 "ref": "Wild Mouse (Riverview Park Iowa)",
@@ -740327,6 +741006,13 @@
 "coaster_id": 4206,
 "method": "name+park",
 "ref": "WildCat (Cedar Point)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5559,
+"method": "name+park",
+"ref": "WildCat (Riverside Park)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -742802,6 +743488,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6622,
+"method": "name+park",
+"ref": "Fiorano GT Challenge",
+"source": "dewiki",
+"status": "linked"
+},
+{
 "coaster_id": 182,
 "method": "name+park",
 "ref": "Firebird (Achterbahn)",
@@ -744289,6 +744982,13 @@
 "coaster_id": 289,
 "method": "name+park",
 "ref": "Orion (Kings Island)",
+"source": "dewiki",
+"status": "linked"
+},
+{
+"coaster_id": 6621,
+"method": "name+park",
+"ref": "Orphan Rocker",
 "source": "dewiki",
 "status": "linked"
 },
@@ -748479,9 +749179,9 @@
 "status": "linked"
 },
 {
-"coaster_id": 3071,
+"coaster_id": 1983,
 "method": "name+park",
-"ref": "Hundeprutterutchebane",
+"ref": "Hornet (roller coaster)",
 "source": "enwiki",
 "status": "linked"
 },
@@ -753757,7 +754457,7 @@
 "status": "linked"
 },
 {
-"coaster_id": 301,
+"coaster_id": 6622,
 "method": "wikidata",
 "ref": "Fiorano GT Challenge",
 "source": "frwiki",
@@ -760274,6 +760974,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6581,
+"method": "approved",
+"ref": "node/10593431315",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 884,
 "method": "approved",
 "ref": "node/1061865213",
@@ -760522,6 +761229,20 @@
 "coaster_id": 3385,
 "method": "name+coords",
 "ref": "node/11412843190",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 3443,
+"method": "approved",
+"ref": "node/11414233847",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 3357,
+"method": "approved",
+"ref": "node/11414239360",
 "source": "osm",
 "status": "linked"
 },
@@ -761051,6 +761772,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5756,
+"method": "name+coords",
+"ref": "node/12927124634",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 426,
 "method": "name+coords",
 "ref": "node/12994453317",
@@ -761201,6 +761929,13 @@
 "coaster_id": 560,
 "method": "approved",
 "ref": "node/13061871496",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 3390,
+"method": "approved",
+"ref": "node/13192427644",
 "source": "osm",
 "status": "linked"
 },
@@ -761572,6 +762307,13 @@
 "coaster_id": 1229,
 "method": "name+coords",
 "ref": "node/13989236618",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 2780,
+"method": "approved",
+"ref": "node/13989988821",
 "source": "osm",
 "status": "linked"
 },
@@ -761978,6 +762720,13 @@
 "coaster_id": 1869,
 "method": "name+coords",
 "ref": "node/2947557812",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 4823,
+"method": "approved",
+"ref": "node/295394132",
 "source": "osm",
 "status": "linked"
 },
@@ -763438,6 +764187,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 3389,
+"method": "approved",
+"ref": "node/9449785475",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 1511,
 "method": "name+coords",
 "ref": "node/9469384872",
@@ -763756,6 +764512,13 @@
 "coaster_id": 899,
 "method": "name+coords",
 "ref": "relation/5504334",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 3391,
+"method": "approved",
+"ref": "relation/5751999",
 "source": "osm",
 "status": "linked"
 },
@@ -764152,6 +764915,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 3002,
+"method": "approved",
+"ref": "way/1079499178",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 1960,
 "method": "name+coords",
 "ref": "way/1080686772",
@@ -764162,6 +764932,13 @@
 "coaster_id": 872,
 "method": "name+coords",
 "ref": "way/1080836846",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 3465,
+"method": "approved",
+"ref": "way/1081737835",
 "source": "osm",
 "status": "linked"
 },
@@ -764400,6 +765177,13 @@
 "coaster_id": 3074,
 "method": "name+coords",
 "ref": "way/1162435860",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 2874,
+"method": "approved",
+"ref": "way/116388249",
 "source": "osm",
 "status": "linked"
 },
@@ -765202,13 +765986,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 1199,
-"method": "name+coords",
-"ref": "way/1387301790",
-"source": "osm",
-"status": "linked"
-},
-{
 "coaster_id": 144,
 "method": "name+coords",
 "ref": "way/1387304829",
@@ -765380,6 +766157,13 @@
 "coaster_id": 1820,
 "method": "name+coords",
 "ref": "way/144036517",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 2679,
+"method": "approved",
+"ref": "way/1443292605",
 "source": "osm",
 "status": "linked"
 },
@@ -766791,6 +767575,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 1705,
+"method": "approved",
+"ref": "way/386752559",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 2348,
 "method": "approved",
 "ref": "way/391091372",
@@ -767368,6 +768159,13 @@
 "coaster_id": 975,
 "method": "name+coords",
 "ref": "way/643149236",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 1199,
+"method": "name+coords",
+"ref": "way/645190306",
 "source": "osm",
 "status": "linked"
 },
@@ -768072,6 +768870,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 2981,
+"method": "approved",
+"ref": "way/843877220",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 110,
 "method": "name+coords",
 "ref": "way/844463815",
@@ -768136,6 +768941,13 @@
 },
 {
 "coaster_id": 301,
+"method": "name+coords",
+"ref": "way/855448346",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 6622,
 "method": "name+coords",
 "ref": "way/855448346",
 "source": "osm",
@@ -773779,7 +774591,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -777893,7 +778705,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Staggered",
 null
 ],
 "opened": [
@@ -786064,7 +786876,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -798362,7 +799174,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Staggered",
 null
 ],
 "opened": [
@@ -802559,6 +803371,20 @@ null
 null
 ]
 },
+"coasterpedia|Dragon Roller Coaster": {
+"closed": [
+"2015",
+"year"
+],
+"opened": [
+"2003",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Dragon Roller Coaster (Energylandia)": {
 "h": [
 63.3,
@@ -804389,6 +805215,20 @@ null
 "s": [
 17.9,
 null
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Driving Terror": {
+"manu": [
+"Vekoma",
+null
+],
+"opened": [
+"2028",
+"year"
 ],
 "type": [
 "Steel",
@@ -811498,7 +812338,7 @@ null
 null
 ],
 "model": [
-"Custom Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -820187,7 +821027,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -820335,7 +821175,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -826128,7 +826968,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -843864,6 +844704,10 @@ null
 ]
 },
 "coasterpedia|Mad Mouse (Clarence Pier)": {
+"closed": [
+"2026-09-27",
+"day"
+],
 "h": [
 32.8,
 null
@@ -845241,7 +846085,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster Custom",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -853061,7 +853905,7 @@ null
 null
 ],
 "model": [
-"Multi Dimension Coaster ; Family Launch Coaster Custom",
+"Multi Dimension Coaster - Family Launch Coaster Custom",
 null
 ],
 "opened": [
@@ -854600,7 +855444,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -863587,7 +864431,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -875549,7 +876393,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Staggered",
 null
 ],
 "opened": [
@@ -876893,7 +877737,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "opened": [
@@ -885157,7 +886001,7 @@ null
 null
 ],
 "model": [
-"LSM Launch Coaster ; Vertical LSM Coaster Custom",
+"LSM Launch Coaster - Vertical LSM Coaster Custom",
 null
 ],
 "opened": [
@@ -888505,16 +889349,6 @@ null
 "type": [
 "Steel",
 null
-]
-},
-"coasterpedia|Tangxia Guanguang Park#Dragon Roller Coaster": {
-"closed": [
-"2015",
-"year"
-],
-"opened": [
-"2003",
-"year"
 ]
 },
 "coasterpedia|Tangxia Guanguang Park#Forest Squirrel": {
@@ -892769,7 +893603,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Staggered",
 null
 ],
 "opened": [
@@ -893554,6 +894388,10 @@ null
 ]
 },
 "coasterpedia|Tidal Wave (Clarence Pier)": {
+"closed": [
+"2026-09-27",
+"day"
+],
 "h": [
 27.6,
 null
@@ -901245,7 +902083,7 @@ null
 null
 ],
 "model": [
-"Hyper Coaster",
+"Hyper Coaster Standard",
 null
 ],
 "type": [
@@ -952739,7 +953577,7 @@ null
 null
 ]
 },
-"enwiki|Hundeprutterutchebane": {
+"enwiki|Hundeprutten": {
 "h": [
 14.8,
 null
@@ -960334,6 +961172,10 @@ null
 0,
 null
 ],
+"l": [
+1476.4,
+null
+],
 "manu": [
 "Gerstlauer",
 null
@@ -964250,12 +965092,20 @@ null
 ]
 },
 "enwiki|Storm Chaser (Paultons Park)": {
+"dur": [
+116,
+null
+],
 "h": [
-65.6,
+64.0,
 null
 ],
 "inv": [
 0,
+null
+],
+"l": [
+1505.9,
 null
 ],
 "manu": [
@@ -964269,6 +965119,10 @@ null
 "opened": [
 "2021-04-12",
 "day"
+],
+"s": [
+36.9,
+null
 ],
 "type": [
 "Steel",
@@ -970563,10 +971417,6 @@ null
 "manu": [
 "Vekoma",
 null
-],
-"opened": [
-"2028",
-"year"
 ],
 "s": [
 45.0,
@@ -1004332,7 +1005182,16 @@ null
 "osm|node/12136324550": {},
 "osm|node/12136324566": {},
 "osm|node/12152253456": {},
-"osm|node/12207659536": {},
+"osm|node/12207659536": {
+"manu": [
+"Vekoma",
+null
+],
+"model": [
+"Two Face",
+null
+]
+},
 "osm|node/12216523335": {},
 "osm|node/1223042462": {},
 "osm|node/1223042502": {},
@@ -1005481,6 +1006340,7 @@ null
 },
 "osm|relation/21162196": {},
 "osm|relation/21303989": {},
+"osm|relation/21946311": {},
 "osm|relation/21952438": {},
 "osm|relation/21952449": {},
 "osm|relation/22754616": {},
@@ -1005551,6 +1006411,7 @@ null
 "osm|way/1012185444": {},
 "osm|way/1012579734": {},
 "osm|way/1017192433": {},
+"osm|way/1017192435": {},
 "osm|way/1017203353": {},
 "osm|way/1017915964": {},
 "osm|way/1017946119": {},
@@ -1005558,6 +1006419,7 @@ null
 "osm|way/1018287742": {},
 "osm|way/1018328564": {},
 "osm|way/1018545103": {},
+"osm|way/1018545105": {},
 "osm|way/101863280": {
 "opened": [
 "1989-06",
@@ -1005583,6 +1006445,7 @@ null
 "osm|way/1022676708": {},
 "osm|way/1022733507": {},
 "osm|way/1023370509": {},
+"osm|way/1024834570": {},
 "osm|way/1025732072": {
 "opened": [
 "2021-07-01",
@@ -1005676,6 +1006539,7 @@ null
 },
 "osm|way/1080686772": {},
 "osm|way/1080836846": {},
+"osm|way/1081737833": {},
 "osm|way/1081737835": {
 "opened": [
 "2019",
@@ -1005922,6 +1006786,7 @@ null
 "osm|way/1326509438": {},
 "osm|way/1331304738": {},
 "osm|way/1334671122": {},
+"osm|way/1341252629": {},
 "osm|way/1341537969": {},
 "osm|way/1343003638": {},
 "osm|way/1343586251": {},
@@ -1006305,6 +1007170,7 @@ null
 null
 ]
 },
+"osm|way/26647244": {},
 "osm|way/27500540": {},
 "osm|way/276758284": {},
 "osm|way/279641737": {
@@ -1009509,5 +1010375,5 @@ null
 ]
 }
 },
-"retrieved": "2026-12-10"
+"retrieved": "2026-12-13"
 }

@@ -732,6 +732,7 @@ http://www.wikidata.org/entity/Q1104733,P373,Cobra (Conny-Land),,,,,http://wikib
 http://www.wikidata.org/entity/Q1104733,P625,Point(9.05653 47.6145),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1104733,P625,Point(9.05653 47.6145),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1108603,P131,http://www.wikidata.org/entity/Q1076338,Chessy,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q1108603,P17,http://www.wikidata.org/entity/Q142,France,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1108603,P176,http://www.wikidata.org/entity/Q660675,Intamin Amusement Rides Int. Corp. Est.,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1108603,P18,http://commons.wikimedia.org/wiki/Special:FilePath/RC%20Racer%20HK.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1108603,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
@@ -1707,7 +1708,7 @@ http://www.wikidata.org/entity/Q122460555,P176,http://www.wikidata.org/entity/Q1
 http://www.wikidata.org/entity/Q122460555,P31,http://www.wikidata.org/entity/Q1130875,indoor roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460555,P31,http://www.wikidata.org/entity/Q1144661,amusement ride,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460555,P361,http://www.wikidata.org/entity/Q3304238,Mega Speelstad,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q122460556,P131,http://www.wikidata.org/entity/Q468920,Stavelot,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q122460556,P131,http://www.wikidata.org/entity/Q468920,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460556,P17,http://www.wikidata.org/entity/Q31,Belgium,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460556,P176,http://www.wikidata.org/entity/Q162810,Gerstlauer Amusement Rides GmbH,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460556,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Wickie%20The%20Ride%20%C3%A0%20Plopsa%20Coo.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -1716,7 +1717,7 @@ http://www.wikidata.org/entity/Q122460556,P31,http://www.wikidata.org/entity/Q11
 http://www.wikidata.org/entity/Q122460556,P31,http://www.wikidata.org/entity/Q1476801,spinning roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460556,P361,http://www.wikidata.org/entity/Q2197655,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460556,P625,Point(5.87523133 50.394667),,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q122460557,P131,http://www.wikidata.org/entity/Q468920,Stavelot,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q122460557,P131,http://www.wikidata.org/entity/Q468920,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460557,P17,http://www.wikidata.org/entity/Q31,Belgium,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460557,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q122460557,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Coo%20%28Stavelot%29%20-%20Plopsa%20Coo%2C%20Halvar%20%2801%29.JPG,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2840,6 +2841,7 @@ http://www.wikidata.org/entity/Q135004002,P17,http://www.wikidata.org/entity/Q73
 http://www.wikidata.org/entity/Q135004002,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q135004002,P625,Point(-74.091965 4.666909),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q135295837,P131,http://www.wikidata.org/entity/Q3846,Minden,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q135295837,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q135295837,P176,http://www.wikidata.org/entity/Q131617947,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q135295837,P2043,182.0,,182.0,http://www.wikidata.org/entity/Q11573,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q135295837,P2048,16.0,,16.0,http://www.wikidata.org/entity/Q11573,,http://wikiba.se/ontology#NormalRank,false
@@ -5682,7 +5684,6 @@ http://www.wikidata.org/entity/Q1760009,P646,/m/0h3zw0,,,,,http://wikiba.se/onto
 http://www.wikidata.org/entity/Q1760350,P17,http://www.wikidata.org/entity/Q145,United Kingdom,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1760350,P176,http://www.wikidata.org/entity/Q605169,British Rail,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1760350,P18,http://commons.wikimedia.org/wiki/Special:FilePath/UltimateLifthills.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q1760350,P31,http://www.wikidata.org/entity/Q1144661,amusement ride,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1760350,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1760350,P373,Ultimate (roller coaster),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1760350,P576,2023-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
@@ -7290,7 +7291,7 @@ http://www.wikidata.org/entity/Q2229119,P18,http://commons.wikimedia.org/wiki/Sp
 http://www.wikidata.org/entity/Q2229119,P2671,/g/122xf9t5,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2229119,P276,http://www.wikidata.org/entity/Q823531,St Kilda,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2229119,P31,http://www.wikidata.org/entity/Q973560,wooden roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q2229119,P361,http://www.wikidata.org/entity/Q2750308,Luna Park,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q2229119,P361,http://www.wikidata.org/entity/Q2750308,"Luna Park, Melbourne",,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2229119,P373,Scenic Railway,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2229119,P625,Point(144.97658333 -37.86783889),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2229119,P856,https://lunapark.com.au/the-great-scenic-railway,,,,,http://wikiba.se/ontology#NormalRank,false

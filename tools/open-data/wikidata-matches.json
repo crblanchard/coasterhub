@@ -26,11 +26,6 @@
 "qid": "Q38252218"
 },
 {
-"coaster_id": 6482,
-"method": "name+park",
-"qid": "Q2229119"
-},
-{
 "coaster_id": 5358,
 "method": "name+park",
 "qid": "Q7537977"
@@ -1447,7 +1442,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Morgan"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -14245,6 +14240,30 @@
 "osm": null,
 "qid": "Q131465731"
 },
+"1059": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": true,
+"prec": "day",
+"v": "2026-05-28"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Flying Fox (roller coaster)",
+"method": "approved",
+"osm": null,
+"qid": "Q142446304"
+},
 "1064": {
 "captainCoaster": null,
 "facts": {
@@ -20347,7 +20366,7 @@
 }
 },
 "label": "Texas Tornado",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q7708177"
 },
@@ -23371,7 +23390,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Dinn Corporation"
+"v": "Intamin"
 },
 "opened": {
 "cites_rcdb": false,
@@ -24866,6 +24885,45 @@
 "osm": null,
 "qid": "Q1516621"
 },
+"4634": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 89
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 116.5
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 935.0
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1988"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 47.0
+}
+},
+"label": "Boomerang",
+"method": "approved",
+"osm": null,
+"qid": "Q30742297"
+},
 "4640": {
 "captainCoaster": null,
 "facts": {
@@ -24939,7 +24997,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -25123,6 +25181,48 @@
 "method": "approved",
 "osm": null,
 "qid": "Q859406"
+},
+"6621": {
+"captainCoaster": null,
+"facts": {},
+"label": "Orphan Rocker",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1283422"
+},
+"6622": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 85
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 68.9
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 3280.8
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2010-11-04"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Fiorano GT Challenge",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1418585"
 }
 },
 "records": {
@@ -29791,7 +29891,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -39774,7 +39874,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Morgan"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -39926,7 +40026,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Dinn Corporation"
+"v": "Intamin"
 },
 "opened": {
 "cites_rcdb": false,
@@ -40024,7 +40124,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Rocky Mountain Construction"
+"v": "Custom Coasters International"
 },
 "opened": {
 "cites_rcdb": false,
@@ -43486,5 +43586,5 @@
 }
 }
 },
-"retrieved": "2026-12-10"
+"retrieved": "2026-12-13"
 }

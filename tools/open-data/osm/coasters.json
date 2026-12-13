@@ -8198,6 +8198,8 @@
 "lon": 10.726134,
 "tags": {
 "attraction": "roller_coaster",
+"manufacturer": "Vekoma",
+"model": "Two Face",
 "name": "Diabolik Invertigo"
 },
 "type": "node"
@@ -28723,7 +28725,7 @@
 {
 "id": 1020333719,
 "lat": 44.3380214,
-"lon": 12.2670088,
+"lon": 12.2670042,
 "tags": {
 "area": "yes",
 "attraction": "roller_coaster",
@@ -31463,7 +31465,6 @@
 "tags": {
 "attraction": "roller_coaster",
 "building": "yes",
-"fee": "no",
 "roller_coaster": "station"
 },
 "type": "way"

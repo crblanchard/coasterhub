@@ -8200,6 +8200,13 @@
 "coaster_id": 0,
 "decision": "reject",
 "kind": "add",
+"ref": "Myrtle Waves Water Park#Ride Name Here##",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
 "ref": "Myrtle Waves Water Park#Ride Name Here###",
 "source": "coasterpedia"
 },
@@ -16366,6 +16373,34 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 3124,
+"decision": "reject",
+"kind": "match",
+"ref": "Dragon (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6126,
+"decision": "approve",
+"kind": "match",
+"ref": "Dragon (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6596,
+"decision": "approve",
+"kind": "match",
+"ref": "Dragon (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6597,
+"decision": "approve",
+"kind": "match",
+"ref": "Dragon (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1,
 "decision": "approve",
 "kind": "match",
@@ -16391,6 +16426,34 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Dragon Wagon (Talley Amusements)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3124,
+"decision": "approve",
+"kind": "match",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6126,
+"decision": "reject",
+"kind": "match",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6596,
+"decision": "reject",
+"kind": "match",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6597,
+"decision": "approve",
+"kind": "match",
+"ref": "Dragon's Apprentice (Legoland Dubai)",
 "source": "coasterpedia"
 },
 {
@@ -18025,6 +18088,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 2043,
+"decision": "approve",
+"kind": "match",
+"ref": "The Flash: Speed Force (Warner Bros. Movie World)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 635,
 "decision": "approve",
 "kind": "match",
@@ -18316,6 +18386,27 @@
 "decision": "approve",
 "kind": "match",
 "ref": "West View Park#Wild Mouse",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2043,
+"decision": "reject",
+"kind": "match",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4636,
+"decision": "approve",
+"kind": "match",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6598,
+"decision": "approve",
+"kind": "match",
+"ref": "Wet'n'Wild Gold Coast#Surfrider",
 "source": "coasterpedia"
 },
 {
@@ -19019,6 +19110,13 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 6600,
+"decision": "reject",
+"kind": "match",
+"ref": "Big Dipper (Luna Park Sydney, 2021)",
+"source": "enwiki"
+},
+{
 "coaster_id": 3072,
 "decision": "approve",
 "kind": "match",
@@ -19537,10 +19635,24 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 2631,
+"decision": "reject",
+"kind": "match",
+"ref": "node/10063918857",
+"source": "osm"
+},
+{
 "coaster_id": 1445,
 "decision": "approve",
 "kind": "match",
 "ref": "node/10182402329",
+"source": "osm"
+},
+{
+"coaster_id": 6581,
+"decision": "approve",
+"kind": "match",
+"ref": "node/10593431315",
 "source": "osm"
 },
 {
@@ -19590,6 +19702,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "node/11393503069",
+"source": "osm"
+},
+{
+"coaster_id": 3443,
+"decision": "approve",
+"kind": "match",
+"ref": "node/11414233847",
+"source": "osm"
+},
+{
+"coaster_id": 3357,
+"decision": "approve",
+"kind": "match",
+"ref": "node/11414239360",
 "source": "osm"
 },
 {
@@ -19688,6 +19814,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "node/13061871496",
+"source": "osm"
+},
+{
+"coaster_id": 3390,
+"decision": "approve",
+"kind": "match",
+"ref": "node/13192427644",
 "source": "osm"
 },
 {
@@ -19803,6 +19936,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 2780,
+"decision": "approve",
+"kind": "match",
+"ref": "node/13989988821",
+"source": "osm"
+},
+{
 "coaster_id": 1914,
 "decision": "approve",
 "kind": "match",
@@ -19870,6 +20010,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "node/2410163589",
+"source": "osm"
+},
+{
+"coaster_id": 4823,
+"decision": "approve",
+"kind": "match",
+"ref": "node/295394132",
 "source": "osm"
 },
 {
@@ -20167,6 +20314,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 3389,
+"decision": "approve",
+"kind": "match",
+"ref": "node/9449785475",
+"source": "osm"
+},
+{
 "coaster_id": 3478,
 "decision": "approve",
 "kind": "match",
@@ -20251,10 +20405,31 @@
 "source": "osm"
 },
 {
+"coaster_id": 3391,
+"decision": "approve",
+"kind": "match",
+"ref": "relation/5751999",
+"source": "osm"
+},
+{
 "coaster_id": 509,
 "decision": "approve",
 "kind": "match",
 "ref": "relation/6267961",
+"source": "osm"
+},
+{
+"coaster_id": 3340,
+"decision": "reject",
+"kind": "match",
+"ref": "way/1017192433",
+"source": "osm"
+},
+{
+"coaster_id": 1326,
+"decision": "reject",
+"kind": "match",
+"ref": "way/1018545103",
 "source": "osm"
 },
 {
@@ -20307,6 +20482,20 @@
 "source": "osm"
 },
 {
+"coaster_id": 3002,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1079499178",
+"source": "osm"
+},
+{
+"coaster_id": 3465,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1081737835",
+"source": "osm"
+},
+{
 "coaster_id": 858,
 "decision": "approve",
 "kind": "match",
@@ -20346,6 +20535,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "way/1161217979",
+"source": "osm"
+},
+{
+"coaster_id": 2874,
+"decision": "approve",
+"kind": "match",
+"ref": "way/116388249",
 "source": "osm"
 },
 {
@@ -20559,6 +20755,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 2679,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1443292605",
+"source": "osm"
+},
+{
 "coaster_id": 3001,
 "decision": "approve",
 "kind": "match",
@@ -20685,6 +20888,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 6589,
+"decision": "reject",
+"kind": "match",
+"ref": "way/27500540",
+"source": "osm"
+},
+{
 "coaster_id": 886,
 "decision": "approve",
 "kind": "match",
@@ -20759,6 +20969,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "way/370059176",
+"source": "osm"
+},
+{
+"coaster_id": 1705,
+"decision": "approve",
+"kind": "match",
+"ref": "way/386752559",
 "source": "osm"
 },
 {
@@ -21098,6 +21315,13 @@
 "source": "osm"
 },
 {
+"coaster_id": 2981,
+"decision": "approve",
+"kind": "match",
+"ref": "way/843877220",
+"source": "osm"
+},
+{
 "coaster_id": 856,
 "decision": "approve",
 "kind": "match",
@@ -21368,6 +21592,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q140484881",
+"source": "wikidata"
+},
+{
+"coaster_id": 1059,
+"decision": "approve",
+"kind": "match",
+"ref": "Q142446304",
 "source": "wikidata"
 },
 {
@@ -21644,6 +21875,13 @@
 "source": "wikidata"
 },
 {
+"coaster_id": 4634,
+"decision": "approve",
+"kind": "match",
+"ref": "Q30742297",
+"source": "wikidata"
+},
+{
 "coaster_id": 5,
 "decision": "reject",
 "kind": "match",
@@ -21865,6 +22103,27 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q7572428",
+"source": "wikidata"
+},
+{
+"coaster_id": 2043,
+"decision": "reject",
+"kind": "match",
+"ref": "Q7646145",
+"source": "wikidata"
+},
+{
+"coaster_id": 4636,
+"decision": "reject",
+"kind": "match",
+"ref": "Q7646145",
+"source": "wikidata"
+},
+{
+"coaster_id": 6598,
+"decision": "reject",
+"kind": "match",
+"ref": "Q7646145",
 "source": "wikidata"
 },
 {
@@ -33387,6 +33646,13 @@
 "decision": "skip",
 "kind": "value",
 "ref": "opened|1978-07-04",
+"source": "enwiki"
+},
+{
+"coaster_id": 2043,
+"decision": "skip",
+"kind": "value",
+"ref": "opened|2024-05-13",
 "source": "enwiki"
 },
 {
