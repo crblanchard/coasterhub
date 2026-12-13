@@ -3467,6 +3467,61 @@
     };
     probe.src = src;
   }
+  // Upload photo (Carter, 2026-12-09; parks too from 2026-12-13): your own
+  // photo, shrunk to 2000px on the long side here, sent to /api/photo-upload
+  // and held for review on /photo-review. Nothing shows until an admin
+  // approves it. opts: {name, query} where query is "id=<coaster>" or
+  // "park=<name>". The styles are .upbox and friends in style.css.
+  function uploadPhoto(opts) {
+    var w = document.createElement("div");
+    w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+    w.innerHTML = '<div class="chdlg-box upbox">'
+      + '<b style="display:block;font-size:1.05rem">Upload a photo of ' + escAttr(opts.name) + '</b>'
+      + '<p class="upnote">Photos must be taken by you, for licensing reasons. By uploading, you give Coaster Hub the right to use it. Every photo is reviewed before it goes live.</p>'
+      + '<label class="uppick"><input type="file" id="up_file" accept="image/*"><span id="up_name">Choose a photo</span></label>'
+      + '<img id="up_prev" alt="" hidden>'
+      + '<label class="upok"><input type="checkbox" id="up_ok"> I took this photo myself</label>'
+      + '<p id="up_msg" class="upmsg"></p>'
+      + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_no">Cancel</button><button type="button" class="cpbtn upgo" id="up_go" disabled>Upload</button></div></div>';
+    document.body.appendChild(w);
+    var q = function (id) { return w.querySelector("#" + id); }, blob = null, dims = null;
+    var close = function () { w.remove(); };
+    w.addEventListener("click", function (e) { if (e.target === w) close(); });
+    q("up_no").onclick = close;
+    var ready = function () { q("up_go").disabled = !(blob && q("up_ok").checked); };
+    q("up_ok").onchange = ready;
+    q("up_file").onchange = function () {
+      var f = this.files && this.files[0]; blob = null; ready(); if (!f) return;
+      q("up_name").textContent = f.name; q("up_msg").textContent = "";
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () {
+        // The three-argument draw: the browser has already turned the photo upright.
+        var k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(u);
+        cv.toBlob(function (b) {
+          if (!b) { q("up_msg").textContent = "Could not read that photo."; return; }
+          blob = b; dims = [cv.width, cv.height];
+          q("up_prev").src = URL.createObjectURL(b); q("up_prev").hidden = false; ready();
+        }, "image/jpeg", 0.86);
+      };
+      img.onerror = function () { q("up_msg").textContent = "That file is not a photo this browser can read."; };
+      img.src = u;
+    };
+    q("up_go").onclick = function () {
+      if (!blob) return;
+      q("up_go").disabled = true; q("up_msg").textContent = "Uploading…";
+      fetch("/api/photo-upload?" + opts.query + "&w=" + dims[0] + "&h=" + dims[1], { method: "POST", credentials: "same-origin", headers: { "content-type": "image/jpeg" }, body: blob })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
+        .then(function () {
+          w.querySelector(".upbox").innerHTML = '<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">Your photo is waiting for review. It shows on this page once it&rsquo;s approved.</p>'
+            + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_done">Done</button></div>';
+          q("up_done").onclick = close;
+        })
+        .catch(function (e) { q("up_msg").textContent = "Could not upload it: " + e.message; q("up_go").disabled = false; });
+    };
+  }
   function photoGallery(list, opts) {
     opts = opts || {};
     var E = searchEsc, g = document.createElement("div");
@@ -3476,7 +3531,11 @@
     // a standard landscape photo just keep it landscape"), within 3:4 to 2:1,
     // so a landscape one is not cropped tall and a square or upright one gets
     // the height it needs. Known from the record, else from the loaded picture.
-    function shape(w, h) { if (w > 0 && h > 0) g.style.setProperty("--ar", String(Math.max(0.75, Math.min(2, w / h)))); }
+    // Down to 9:16 since 2026-12-13, so a phone photo taken upright fills its
+    // frame instead of sitting in a wide one with grey either side (Keltan, via
+    // Carter); style.css keeps a tall frame under 52% of the screen's height by
+    // narrowing it, centred, rather than filling the phone with one photo.
+    function shape(w, h) { if (w > 0 && h > 0) g.style.setProperty("--ar", String(Math.max(0.5625, Math.min(2, w / h)))); }
     if (list[0]) shape(+list[0].width, +list[0].height);
     var foot = document.createElement("div"); foot.className = "pgfoot"; g.appendChild(foot);
     var live = [];
@@ -5036,7 +5095,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;

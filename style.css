@@ -981,6 +981,17 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .chdlg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background-color:rgba(0,0,0,.45)}
 .chdlg-box{background-color:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:20px;width:100%;max-width:360px;box-shadow:0 12px 40px var(--shadow)}
 .chdlg-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+/* Upload photo, a coaster's or a park's (app.js uploadPhoto; 2026-12-13). */
+.upbox{max-width:420px}
+.upnote{color:var(--muted);font-size:.86rem;line-height:1.45;margin:8px 0 14px}
+.uppick{display:block;position:relative;border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;color:var(--accent2);font-weight:600;font-size:.9rem}
+.uppick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#up_prev{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin:10px 0 0;background-color:var(--soft)}
+#up_prev[hidden]{display:none}
+.upok{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:.9rem}
+.upmsg{color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em}
+.upgo{background-color:var(--accent2);color:#04121c;border-color:var(--accent2)}
+.upgo:disabled{opacity:.45;cursor:default}
 .srchbrowse{display:flex;flex-wrap:wrap;gap:8px;padding:4px 12px 12px}
 .srchbrowse a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background-color:var(--soft);color:var(--fg);font-size:.9rem;font-weight:600;text-decoration:none}
 .srchbrowse a:hover{border-color:var(--accent2)}
@@ -1356,10 +1367,12 @@ img.hhphoto.ph{display:block;width:100%;height:120px;object-fit:cover;border-rad
 .whol > .lbl{color:var(--muted);font-size:.8rem;font-weight:700;margin:0 0 6px}
 img.cxphoto.fit,img.hhphoto.fit{object-fit:contain}
 .facts.nonum{grid-template-columns:minmax(0,1fr)}
-/* The photo carousel (photoGallery in app.js; Carter, 2026-11-25): one 3:2
-   frame, swiped or stepped with the arrows, the count and credit beneath. */
+/* The photo carousel (photoGallery in app.js; Carter, 2026-11-25): one frame
+   in the first photo's shape (--ar; upright ones too from 2026-12-13, Keltan:
+   "if a photo is taken with a vertical aspect ratio ... shift slightly to match
+   it"), swiped or stepped with the arrows, the count and credit beneath. */
 .pgal{position:relative;max-width:480px;margin:2px 0 12px}
-.pgtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;border:1px solid var(--line);background-color:var(--soft);aspect-ratio:3/2;overscroll-behavior-x:contain}
+.pgtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;border:1px solid var(--line);background-color:var(--soft);aspect-ratio:var(--ar,3/2);width:min(100%,calc(52vh * var(--ar,1.5)));margin:0 auto;overscroll-behavior-x:contain}
 .pgtrack::-webkit-scrollbar{display:none}
 .pgs{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
 .pgs img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
