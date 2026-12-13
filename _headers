@@ -45,3 +45,9 @@
 /profile-edit.js
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+# The screenshot reader on /import (2026-12-13): the folder is named after its
+# version, so a copy never goes stale.
+/vendor/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

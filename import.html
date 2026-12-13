@@ -113,7 +113,7 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">Import credit list</h1>
-  <p>Paste a list, a spreadsheet or a Google Sheets link. Anything we can&rsquo;t match, you pick.</p>
+  <p>Paste a list, a spreadsheet, a Google Sheets link or screenshots of a list. Anything we can&rsquo;t match, you pick.</p>
 </div></section>
 
 <div id="gate" class="gate">
@@ -156,8 +156,8 @@
     <textarea id="src" spellcheck="false" placeholder="Cedar Point&#10;Millennium Force&#10;Steel Vengeance&#10;Magnum XL-200"></textarea>
     <div class="drop" id="drop">
       Or drop a file here &mdash; <b id="pick">choose one</b>
-      <input id="file" type="file" accept=".xlsx,.csv,.tsv,.txt">
-      <div style="margin-top:5px;font-size:.79rem">.xlsx, .csv, .tsv or .txt</div>
+      <input id="file" type="file" accept=".xlsx,.csv,.tsv,.txt,image/*" multiple>
+      <div style="margin-top:5px;font-size:.79rem">.xlsx, .csv, .tsv, .txt or screenshots of a list</div>
       <input type="hidden">
     </div>
     <div class="tot">
@@ -638,10 +638,102 @@ function loadOwned(){
 function wireFile(){
   var d=$('drop'), f=$('file');
   $('pick').onclick=function(){ f.click(); };
-  f.onchange=function(){ if(f.files&&f.files[0]) loadFile(f.files[0]); };
+  f.onchange=function(){ if(f.files&&f.files[0]) takeFiles(f.files); f.value=''; };
   ['dragenter','dragover'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.preventDefault(); d.classList.add('over'); }); });
   ['dragleave','drop'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.preventDefault(); d.classList.remove('over'); }); });
-  d.addEventListener('drop',function(e){ if(e.dataTransfer.files&&e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+  d.addEventListener('drop',function(e){ if(e.dataTransfer.files&&e.dataTransfer.files[0]) takeFiles(e.dataTransfer.files); });
+  // A screenshot pasted straight into the box reads the same way.
+  $('src').addEventListener('paste',function(e){
+    var fs=[].slice.call((e.clipboardData&&e.clipboardData.files)||[]).filter(isImage);
+    if(fs.length){ e.preventDefault(); readShots(fs); }
+  });
+}
+function isImage(f){ return /^image\//.test(f.type||'') || /\.(png|jpe?g|heic|webp|gif|bmp)$/i.test(f.name||''); }
+// Screenshots go to readShots, all of them; anything else is one file as before.
+function takeFiles(list){
+  var fs=[].slice.call(list), shots=fs.filter(isImage);
+  if(shots.length) readShots(shots); else loadFile(fs[0]);
+}
+
+// ---- screenshots -------------------------------------------------------------
+// A screenshot of a list (Notes, a spreadsheet, a message) read on the phone
+// itself with Tesseract (Carter, 2026-12-13, asked by bugmonster1: "Is there a
+// way for the importer to be able to read pictures"). Nothing is uploaded. The
+// reader is ours, under /vendor (Apache-2.0), about 7 MB with the English
+// data, and only downloaded when somebody picks a screenshot. What it reads
+// goes in the box like a paste, so every misread is a fix-up row, not a loss.
+// Absolute: the reader runs in a Web Worker made from a blob, where a path
+// starting "/" has no page to be relative to.
+var TESS=location.origin+'/vendor/tesseract-7.0.0', TESS_W=null;
+function tessWorker(log){
+  if(TESS_W) return TESS_W;
+  TESS_W=new Promise(function(ok,no){
+    if(window.Tesseract) return ok();
+    var s=document.createElement('script'); s.src=TESS+'/tesseract.min.js'; s.onload=ok; s.onerror=function(){ no(new Error('the reader would not load')); };
+    document.head.appendChild(s);
+  }).then(function(){
+    return Tesseract.createWorker('eng', 1, { workerPath: TESS+'/worker.min.js', corePath: TESS+'/core', langPath: TESS+'/lang', logger: function(m){ if(log.fn) log.fn(m); } });
+  });
+  TESS_W.catch(function(){ TESS_W=null; });
+  return TESS_W;
+}
+// Dark mode is light text on black, which the reader handles badly: such a
+// picture is turned negative first. Small ones are drawn larger.
+function shotCanvas(file){
+  return new Promise(function(ok,no){
+    var img=new Image(), u=URL.createObjectURL(file);
+    img.onload=function(){
+      var k=img.naturalWidth<1000 ? 2 : 1, cv=document.createElement('canvas');
+      cv.width=img.naturalWidth*k; cv.height=img.naturalHeight*k;
+      var g=cv.getContext('2d'); g.drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(u);
+      var d=g.getImageData(0,0,cv.width,cv.height), px=d.data, sum=0, n=0;
+      for(var i=0;i<px.length;i+=4*97){ sum+=px[i]*.3+px[i+1]*.59+px[i+2]*.11; n++; }
+      if(n && sum/n<110){ for(var j=0;j<px.length;j+=4){ px[j]=255-px[j]; px[j+1]=255-px[j+1]; px[j+2]=255-px[j+2]; } g.putImageData(d,0,0); }
+      ok(cv);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(u); no(new Error(file.name+' is not a picture this browser can open')); };
+    img.src=u;
+  });
+}
+// What comes off a screenshot that is not a ride: the clock and signal in the
+// status bar, checklist circles, bullets, list numbers, stray marks.
+function shotLines(txt){
+  return String(txt||'').split(/\r?\n/).map(function(l){
+    // Bullets and boxes off the front, then a list number ("12." "3)"), but
+    // not a number that is part of the name (1001 Nachts, 7th Dimension).
+    // An empty checklist circle often comes out as a letter O (or 0, o, @).
+    return l.replace(/^[\s\u2022\u25CB\u25CF\u25A1\u2610\u2611\u2713\u2714\u00BB\u00AB\u00B7\-*>~=+|_]+/,'')
+      .replace(/^[oO0@\u00A9\u00AE]\s+(?=[A-Z0-9])/,'')
+      .replace(/^\d{1,4}[.)]\s+/,'').replace(/\s{2,}/g,' ').trim();
+  }).filter(function(l){
+    if((l.match(/[A-Za-z\u00C0-\u024F]/g)||[]).length<3) return false;
+    if(/^\d{1,2}:\d{2}\b/.test(l)) return false;
+    if(/^(LTE|5G|4G|Done|Edit|Notes|Back|Messages)$/i.test(l)) return false;
+    return true;
+  });
+}
+function readShots(files){
+  var m=$('parse_msg'), log={fn:null}, out=[], i=0;
+  m.className='msg'; m.textContent='Getting the screenshot reader ready\u2026';
+  tessWorker(log).then(function(w){
+    var next=function(){
+      if(i>=files.length) return Promise.resolve();
+      var f=files[i], at=i+1;
+      log.fn=function(x){ if(x.status==='recognizing text') m.textContent='Reading screenshot '+at+' of '+files.length+'\u2026 '+Math.round((x.progress||0)*100)+'%'; };
+      m.textContent='Reading screenshot '+at+' of '+files.length+'\u2026';
+      return shotCanvas(f).then(function(cv){ return w.recognize(cv); })
+        .then(function(r){ out=out.concat(shotLines(r && r.data && r.data.text)); i++; return next(); });
+    };
+    return next();
+  }).then(function(){
+    log.fn=null;
+    if(!out.length){ m.className='msg bad'; m.textContent='No list found in '+(files.length>1?'those screenshots':'that screenshot')+'. A clear, cropped one works best.'; return; }
+    var box=$('src'), had=box.value.trim();
+    box.value=(had ? had+'\n' : '')+out.join('\n');
+    m.className='msg ok';
+    m.textContent='Read '+out.length+' line'+(out.length===1?'':'s')+' from '+files.length+' screenshot'+(files.length===1?'':'s')+'. Anything misread shows below for you to pick.';
+    run();
+  }).catch(function(e){ log.fn=null; m.className='msg bad'; m.textContent='Could not read the screenshot: '+(e&&e.message||e); });
 }
 
 // CSV to the tab-separated text the parser reads: RFC 4180 quoting ("" is a
