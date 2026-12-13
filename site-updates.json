@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-13T22:20:38Z",
-   "text": "Explore finds riders to follow four ways: mutual friends, who follows you, same credits, and whose rankings match yours. The riders list has Follow buttons and sorts by mutuals."
+   "at": "2026-12-13T22:24:09Z",
+   "text": "Explore shows riders to follow by mutual friends and who follows you, with more on tap. The riders list has Follow buttons and sorts and filters by mutuals."
   },
   {
    "at": "2026-12-13T17:19:52Z",

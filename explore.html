@@ -93,9 +93,6 @@
   .pmore{display:block;margin:-18px auto 30px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background-color:var(--panel);
     color:var(--accent2);font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
   .pmore[hidden]{display:none}
-  /* A taste match: a short bar under the name. */
-  .pbar{display:block;width:120px;max-width:100%;height:6px;margin:5px 0 2px;border-radius:99px;background-color:var(--soft);overflow:hidden}
-  .pbar > span{display:block;height:100%;background-color:var(--accent2);border-radius:99px}
 </style>
 </head>
 <body>
@@ -148,7 +145,7 @@
     </div>
   </div>
   <div class="sughead"><span class="eyebrow">Riders</span><a href="/users">All <span id="x_users">riders</span> &rarr;</a></div>
-  <!-- People to follow, four ways (Carter, 2026-12-13: "I like how you see
+  <!-- People to follow, two ways (Carter, 2026-12-13: "I like how you see
        five with mutuals but can do more with that as well ... be creative").
        Signed in only; each tab shows five, Show more adds five. -->
   <div id="sug_wrap" hidden>
@@ -196,9 +193,8 @@ CoasterHub.fetchUsers().then(function(){
 // People to follow (Carter, 2026-12-13, replacing the five Suggested rows):
 //   Mutual friends   riders the people you follow follow, most in common first
 //   Follow you       people following you that you haven't followed back
-//   Same credits     most coasters ridden in common, as a share of yours
-//   Ranks like you   whose ranking agrees with yours on the coasters you both
-//                    ranked (Spearman's rank correlation, 8+ shared), as a %
+// (Same credits and Ranks like you tabs were tried the same day and dropped:
+// "Maybe just mutuals and follows you here".)
 // Each shows five, Show more adds five; Follow works right on the row.
 (function(){
   var E=function(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
@@ -209,34 +205,11 @@ CoasterHub.fetchUsers().then(function(){
     var users=(CoasterHub.USERS||[]).filter(function(u){ return u.claimed && u.slug!==me && blocked.indexOf(u.slug)<0; });
     var U={}; users.forEach(function(u){ U[u.slug]=u; });
     return Promise.all([
-      fetch('/api/follow-graph',{credentials:'same-origin',cache:'no-store'}).then(function(x){ return x.ok?x.json():null; }).catch(function(){ return null; }),
-      CoasterHub.fetchAllRides().catch(function(){ return null; }),
-      CoasterHub.fetchAllRankings().catch(function(){ return null; })
+      fetch('/api/follow-graph',{credentials:'same-origin',cache:'no-store'}).then(function(x){ return x.ok?x.json():null; }).catch(function(){ return null; })
     ]).then(function(d){
       var edges=(d[0]&&d[0].edges)||[], mine={}, fans={}, into={};
       edges.forEach(function(e){ if(e[0]===me) mine[e[1]]=1; if(e[1]===me) fans[e[0]]=1; (into[e[1]]=into[e[1]]||[]).push(e[0]); });
       var mut={}; Object.keys(into).forEach(function(t){ mut[t]=into[t].filter(function(f){ return mine[f]; }).length; });
-      // Credits in common.
-      var shared={}, myN=0;
-      if(d[1]){
-        var mineC={}, rs=d[1].filter(function(x){ return x.slug===me; })[0];
-        ((rs&&rs.rides)||[]).forEach(function(x){ mineC[x.c]=1; }); myN=Object.keys(mineC).length;
-        d[1].forEach(function(x){ if(!U[x.slug]) return; var seen={}, n=0;
-          (x.rides||[]).forEach(function(y){ if(mineC[y.c]&&!seen[y.c]){ seen[y.c]=1; n++; } }); shared[x.slug]=n; });
-      }
-      // Taste match from the two rankings' shared coasters.
-      var taste={};
-      if(d[2]){
-        var myR=d[2].filter(function(x){ return x.slug===me; })[0], pos={};
-        ((myR&&myR.order)||[]).forEach(function(id,i){ pos[id]=i; });
-        d[2].forEach(function(x){ if(!U[x.slug]) return;
-          var both=(x.order||[]).filter(function(id){ return pos[id]!=null; }), n=both.length; if(n<8) return;
-          var mineOrder=both.slice().sort(function(a,b){ return pos[a]-pos[b]; }), rk={};
-          mineOrder.forEach(function(id,i){ rk[id]=i; });
-          var dd=0; both.forEach(function(id,i){ var t=rk[id]-i; dd+=t*t; });
-          var rho=1-6*dd/(n*(n*n-1));
-          taste[x.slug]={ pct:Math.round((rho+1)*50), n:n }; });
-      }
       var nf=function(n){ return Number(n||0).toLocaleString(); };
       var ranked=function(u){ return (by[u.slug]||{}).ranked||0; };
       var TABS=[
@@ -245,13 +218,7 @@ CoasterHub.fetchUsers().then(function(){
           why:function(u){ return '<b>'+mut[u.slug]+' mutual friend'+(mut[u.slug]>1?'s':'')+'</b>'+(fans[u.slug]?' &middot; follows you':''); } },
         { k:'fans', t:'Follow you', sub:'They follow you; follow them back.',
           list:users.filter(function(u){ return fans[u.slug]&&!mine[u.slug]; }).sort(function(a,b){ return (mut[b.slug]||0)-(mut[a.slug]||0)||ranked(b)-ranked(a); }),
-          why:function(u){ return '<b>Follows you</b>'+(mut[u.slug]?' &middot; '+mut[u.slug]+' mutual':''); } },
-        { k:'credits', t:'Same credits', sub:'Who has ridden the most of what you have.',
-          list:users.filter(function(u){ return !mine[u.slug]&&shared[u.slug]>0; }).sort(function(a,b){ return shared[b.slug]-shared[a.slug]; }),
-          why:function(u){ return '<b>'+nf(shared[u.slug])+' credits in common</b>'+(myN?' &middot; '+Math.round(100*shared[u.slug]/myN)+'% of yours':''); } },
-        { k:'taste', t:'Ranks like you', sub:'Whose rankings agree with yours on the coasters you have both ranked.',
-          list:users.filter(function(u){ return taste[u.slug]&&taste[u.slug].pct>=50; }).sort(function(a,b){ return taste[b.slug].pct-taste[a.slug].pct||taste[b.slug].n-taste[a.slug].n; }),
-          why:function(u){ var t=taste[u.slug]; return '<b>'+t.pct+'% taste match</b> &middot; '+t.n+' both ranked<span class="pbar"><span style="width:'+t.pct+'%"></span></span>'; } }
+          why:function(u){ return '<b>Follows you</b>'+(mut[u.slug]?' &middot; '+mut[u.slug]+' mutual':''); } }
       ].filter(function(t){ return t.list.length; });
       if(!TABS.length) return;
       var cur=TABS[0].k, shown=5;
