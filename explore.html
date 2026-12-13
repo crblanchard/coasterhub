@@ -82,6 +82,20 @@
   .xgrid.xbig.x3.x2{grid-template-columns:1fr 1fr}
   .sughead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
   .sughead a{color:var(--accent2);font-weight:600;font-size:.9rem;text-decoration:none}
+  /* People tabs: one line that scrolls sideways on a phone. */
+  .ptabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:2px 0}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptabs button{flex:none;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background-color:var(--panel);color:var(--fg);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .ptabs button i{font-style:normal;font-size:.75rem;font-weight:700;min-width:20px;padding:1px 6px;border-radius:999px;background-color:var(--soft);color:var(--muted);text-align:center}
+  .ptabs button.on{background-color:var(--accentfill);border-color:transparent;color:var(--onaccent)}
+  .ptabs button.on i{background-color:rgba(0,0,0,.12);color:inherit}
+  .pmore{display:block;margin:-18px auto 30px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background-color:var(--panel);
+    color:var(--accent2);font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+  .pmore[hidden]{display:none}
+  /* A taste match: a short bar under the name. */
+  .pbar{display:block;width:120px;max-width:100%;height:6px;margin:5px 0 2px;border-radius:99px;background-color:var(--soft);overflow:hidden}
+  .pbar > span{display:block;height:100%;background-color:var(--accent2);border-radius:99px}
 </style>
 </head>
 <body>
@@ -134,9 +148,14 @@
     </div>
   </div>
   <div class="sughead"><span class="eyebrow">Riders</span><a href="/users">All <span id="x_users">riders</span> &rarr;</a></div>
+  <!-- People to follow, four ways (Carter, 2026-12-13: "I like how you see
+       five with mutuals but can do more with that as well ... be creative").
+       Signed in only; each tab shows five, Show more adds five. -->
   <div id="sug_wrap" hidden>
-    <p class="sugsub">Suggested for you</p>
+    <div class="ptabs" id="ptabs" role="tablist"></div>
+    <p class="sugsub" id="psub"></p>
     <div class="riderlist suglist" id="sug"></div>
+    <button type="button" class="pmore" id="pmore" hidden>Show more</button>
   </div>
 </div></section>
 
@@ -174,8 +193,101 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
 CoasterHub.fetchUsers().then(function(){
   $('x_users').textContent=nf((CoasterHub.USERS||[]).length)+' riders';   // "All 14 riders →"
 }).catch(function(){});
-// Suggested for you: CoasterHub.suggestFriends (app.js), shared with /users.
-CoasterHub.suggestFriends($('sug'), $('sug_wrap'), 5);
+// People to follow (Carter, 2026-12-13, replacing the five Suggested rows):
+//   Mutual friends   riders the people you follow follow, most in common first
+//   Follow you       people following you that you haven't followed back
+//   Same credits     most coasters ridden in common, as a share of yours
+//   Ranks like you   whose ranking agrees with yours on the coasters you both
+//                    ranked (Spearman's rank correlation, 8+ shared), as a %
+// Each shows five, Show more adds five; Follow works right on the row.
+(function(){
+  var E=function(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  Promise.all([CoasterHub.me().catch(function(){ return null; }), CoasterHub.fetchUsers(), CoasterHub.fetchSummary()]).then(function(r){
+    var who=r[0]; if(!who||!who.slug) return;
+    var me=who.slug, blocked=who.blocked||[], by={};
+    (r[2]||[]).forEach(function(x){ by[x.slug]=x; });
+    var users=(CoasterHub.USERS||[]).filter(function(u){ return u.claimed && u.slug!==me && blocked.indexOf(u.slug)<0; });
+    var U={}; users.forEach(function(u){ U[u.slug]=u; });
+    return Promise.all([
+      fetch('/api/follow-graph',{credentials:'same-origin',cache:'no-store'}).then(function(x){ return x.ok?x.json():null; }).catch(function(){ return null; }),
+      CoasterHub.fetchAllRides().catch(function(){ return null; }),
+      CoasterHub.fetchAllRankings().catch(function(){ return null; })
+    ]).then(function(d){
+      var edges=(d[0]&&d[0].edges)||[], mine={}, fans={}, into={};
+      edges.forEach(function(e){ if(e[0]===me) mine[e[1]]=1; if(e[1]===me) fans[e[0]]=1; (into[e[1]]=into[e[1]]||[]).push(e[0]); });
+      var mut={}; Object.keys(into).forEach(function(t){ mut[t]=into[t].filter(function(f){ return mine[f]; }).length; });
+      // Credits in common.
+      var shared={}, myN=0;
+      if(d[1]){
+        var mineC={}, rs=d[1].filter(function(x){ return x.slug===me; })[0];
+        ((rs&&rs.rides)||[]).forEach(function(x){ mineC[x.c]=1; }); myN=Object.keys(mineC).length;
+        d[1].forEach(function(x){ if(!U[x.slug]) return; var seen={}, n=0;
+          (x.rides||[]).forEach(function(y){ if(mineC[y.c]&&!seen[y.c]){ seen[y.c]=1; n++; } }); shared[x.slug]=n; });
+      }
+      // Taste match from the two rankings' shared coasters.
+      var taste={};
+      if(d[2]){
+        var myR=d[2].filter(function(x){ return x.slug===me; })[0], pos={};
+        ((myR&&myR.order)||[]).forEach(function(id,i){ pos[id]=i; });
+        d[2].forEach(function(x){ if(!U[x.slug]) return;
+          var both=(x.order||[]).filter(function(id){ return pos[id]!=null; }), n=both.length; if(n<8) return;
+          var mineOrder=both.slice().sort(function(a,b){ return pos[a]-pos[b]; }), rk={};
+          mineOrder.forEach(function(id,i){ rk[id]=i; });
+          var dd=0; both.forEach(function(id,i){ var t=rk[id]-i; dd+=t*t; });
+          var rho=1-6*dd/(n*(n*n-1));
+          taste[x.slug]={ pct:Math.round((rho+1)*50), n:n }; });
+      }
+      var nf=function(n){ return Number(n||0).toLocaleString(); };
+      var ranked=function(u){ return (by[u.slug]||{}).ranked||0; };
+      var TABS=[
+        { k:'mutual', t:'Mutual friends', sub:'Followed by people you follow.',
+          list:users.filter(function(u){ return !mine[u.slug]&&mut[u.slug]>0; }).sort(function(a,b){ return mut[b.slug]-mut[a.slug]||ranked(b)-ranked(a); }),
+          why:function(u){ return '<b>'+mut[u.slug]+' mutual friend'+(mut[u.slug]>1?'s':'')+'</b>'+(fans[u.slug]?' &middot; follows you':''); } },
+        { k:'fans', t:'Follow you', sub:'They follow you; follow them back.',
+          list:users.filter(function(u){ return fans[u.slug]&&!mine[u.slug]; }).sort(function(a,b){ return (mut[b.slug]||0)-(mut[a.slug]||0)||ranked(b)-ranked(a); }),
+          why:function(u){ return '<b>Follows you</b>'+(mut[u.slug]?' &middot; '+mut[u.slug]+' mutual':''); } },
+        { k:'credits', t:'Same credits', sub:'Who has ridden the most of what you have.',
+          list:users.filter(function(u){ return !mine[u.slug]&&shared[u.slug]>0; }).sort(function(a,b){ return shared[b.slug]-shared[a.slug]; }),
+          why:function(u){ return '<b>'+nf(shared[u.slug])+' credits in common</b>'+(myN?' &middot; '+Math.round(100*shared[u.slug]/myN)+'% of yours':''); } },
+        { k:'taste', t:'Ranks like you', sub:'Whose rankings agree with yours on the coasters you have both ranked.',
+          list:users.filter(function(u){ return taste[u.slug]&&taste[u.slug].pct>=50; }).sort(function(a,b){ return taste[b.slug].pct-taste[a.slug].pct||taste[b.slug].n-taste[a.slug].n; }),
+          why:function(u){ var t=taste[u.slug]; return '<b>'+t.pct+'% taste match</b> &middot; '+t.n+' both ranked<span class="pbar"><span style="width:'+t.pct+'%"></span></span>'; } }
+      ].filter(function(t){ return t.list.length; });
+      if(!TABS.length) return;
+      var cur=TABS[0].k, shown=5;
+      try{ var k0=localStorage.getItem('ch_ptab'); if(TABS.some(function(t){ return t.k===k0; })) cur=k0; }catch(e){}
+      function tab(){ return TABS.filter(function(t){ return t.k===cur; })[0]; }
+      function draw(){
+        var T=tab();
+        $('ptabs').innerHTML=TABS.map(function(t){ return '<button type="button" role="tab" data-k="'+t.k+'" class="'+(t.k===cur?'on':'')+'" aria-selected="'+(t.k===cur)+'">'+t.t+'<i>'+nf(t.list.length)+'</i></button>'; }).join('');
+        $('psub').textContent=T.sub;
+        $('sug').innerHTML=T.list.slice(0,shown).map(function(u){ var x=by[u.slug]||{};
+          var pic=u.avatar?'<span class="av" style="background-image:url(/avatars/'+encodeURIComponent(u.avatar)+')"></span>':'<span class="av">'+E((u.name||'?').charAt(0).toUpperCase())+'</span>';
+          return '<div class="sugrow"><a class="riderrow" href="'+CoasterHub.userPageHref(u.slug,'profile')+'">'+pic
+            +'<span class="who"><b class="nm">'+E(u.name)+'</b><span class="un">@'+E(u.slug)+'</span>'
+            +'<span class="sub">'+nf(x.credits)+' credits'+(x.ranked?' &middot; '+nf(x.ranked)+' ranked':'')+'</span><span class="sub why">'+T.why(u)+'</span></span></a>'
+            +'<button type="button" class="sugf'+(mine[u.slug]?' on':'')+'" data-slug="'+E(u.slug)+'">'+(mine[u.slug]?'Following':fans[u.slug]?'Follow back':'Follow')+'</button></div>';
+        }).join('');
+        $('pmore').hidden=T.list.length<=shown;
+        $('sug_wrap').hidden=false;
+      }
+      $('ptabs').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; cur=b.getAttribute('data-k'); shown=5;
+        try{ localStorage.setItem('ch_ptab',cur); }catch(x){} draw(); };
+      $('pmore').onclick=function(){ shown+=5; draw(); };
+      // A follow stays on the list (as Following) until the page is left, so
+      // nothing jumps out from under the next tap.
+      $('sug').addEventListener('click',function(e){
+        var b=e.target.closest('.sugf'); if(!b) return;
+        var slug=b.getAttribute('data-slug'), on=!!mine[slug]; b.disabled=true;
+        fetch('/api/follow/'+encodeURIComponent(slug),{method:on?'DELETE':'POST',credentials:'same-origin'})
+          .then(function(x){ if(!x.ok) throw new Error('HTTP '+x.status); return x.json(); })
+          .then(function(j){ CoasterHub.noteWrite(); if(j.you) mine[slug]=1; else delete mine[slug]; draw(); })
+          .catch(function(err){ console.error(err); b.disabled=false; b.textContent='Try again'; });
+      });
+      draw();
+    });
+  }).catch(function(){ /* no section rather than a broken one */ });
+})();
 </script>
 </body>
 </html>
