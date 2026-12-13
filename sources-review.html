@@ -207,12 +207,12 @@
   <div id="ui" hidden>
     <p class="intro">Every Monday Coasterpedia, Wikidata, Wikipedia and OpenStreetMap are pulled again, and anything new lands in these lists. Approving here changes the live site.</p>
     <div class="tracker" id="tracker"></div>
-    <!-- The ten newest coasters, each to its own page (Carter, 2026-12-13:
-         "just show recent 10 and let me go to page for the coaster itself"). -->
-    <div class="recent10" id="recent10" hidden><h3>Recently added</h3><ol id="recent10l"></ol></div>
 
     <h2 id="tab-h"></h2>
     <p class="intro" id="tab-p"></p>
+    <!-- The ten newest coasters, each to its own page (Carter, 2026-12-13:
+         "just show recent 10 and let me go to page for the coaster itself"). -->
+    <div class="recent10" id="recent10" hidden><h3>Recently added</h3><ol id="recent10l"></ol></div>
     <div class="controls">
       <input id="q" type="search" placeholder="Search coaster or park…">
       <select id="filt"></select>
@@ -386,7 +386,7 @@ function go(t, first) {
 }
 function recent10() {
   const r = D.recent || [];
-  $('recent10').hidden = !r.length;
+  $('recent10').hidden = !r.length || tab !== 'riderAdds';   // only on Added by riders (Carter, 2026-12-13)
   $('recent10l').innerHTML = r.map(x => '<li><a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '">' + esc(x.name) + '</a> <small>' + esc(x.park) + ' &middot; '
     + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small></li>').join('');
 }
