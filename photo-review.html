@@ -24,7 +24,8 @@
   .prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
   .prcard{background-color:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
   .prcard a.pim{display:block;background-color:var(--soft)}
-  .prcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+  /* The whole photo, uncropped, to judge its framing (Carter, 2026-12-13). */
+  .prcard img{display:block;width:100%;height:auto;max-height:85vh;object-fit:contain;background:var(--well)}
   .prcard .pin{padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
   .prcard .pin b a{color:var(--fg);text-decoration:none}
   .prcard .pin span{color:var(--muted);font-size:.8rem}
