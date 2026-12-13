@@ -188,7 +188,9 @@
         + (moves.length ? ' \u2014 ' + moves.join(', ') : '');
     }
     if (e.kind === 'credits') {
-      var n = d.rides || e.n || 0;
+      // New credits when the row knows them: "added 2 coasters" was the ride
+      // count, and one coaster plus an extra lap on it is one coaster (2026-12-13).
+      var n = d.newCredits || d.rides || e.n || 0;
       // Rows written since 2026-12-12 carry the coasters' ids: the count opens to
       // list them (Carter: "any easy way to let me see what Patrick rode? So I
       // can click"). Older rows only know how many.
