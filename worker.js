@@ -2213,7 +2213,9 @@ async function applyPostLaunch(env, acct, b, ctx, request) {
         if (await env.DB.prepare("SELECT 1 FROM parks WHERE lower(name) = lower(?)").bind(park).first()) return err(409, park + " is already a park on the site; give this one another name");
         const cs = (Array.isArray(x.coasters) ? x.coasters : []).filter(c => c && String(c.name || "").trim() && Array.isArray(c.refs) && c.refs.length);
         if (!cs.length) return err(400, "tick at least one coaster");
-        await env.DB.prepare("INSERT INTO parks (name, lat, lon, region, travel) VALUES (?, ?, ?, ?, 0)").bind(park, lat, lon, region).run();
+        // x.travel: the card's "Travelling fair" box (Carter, 2026-12-13: "add a
+        // checkbox so i can make parks fairs ... the first time they come in").
+        await env.DB.prepare("INSERT INTO parks (name, lat, lon, region, travel) VALUES (?, ?, ?, ?, ?)").bind(park, lat, lon, region, x.travel ? 1 : 0).run();
         for (const c of cs) {
           const name = await openName(env, park, String(c.name).trim());
           if (await env.DB.prepare("SELECT 1 FROM coasters WHERE park = ? AND lower(name) = lower(?)").bind(park, name).first()) continue;

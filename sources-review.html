@@ -535,6 +535,7 @@ const VIEW = {
       + '<div class="npf"><input type="checkbox" class="np-tick" title="Include in Add all ticked parks"' + (parkTicked(p) ? ' checked' : '') + '>'
       + '<label>Park <input class="np-name" value="' + esc(EDIT[p.k] && EDIT[p.k].park || p.park) + '"></label>'
       + '<label>Region <input class="np-region" placeholder="State, US or country" value="' + esc(EDIT[p.k] && EDIT[p.k].region != null ? EDIT[p.k].region : (p.region || '')) + '"></label>'
+      + '<label class="np-fairl"><input type="checkbox" class="np-fair"' + (npFair(p) ? ' checked' : '') + '> Travelling fair</label>'
       + '<label>Lat <input class="np-lat" value="' + esc(EDIT[p.k] && EDIT[p.k].lat != null ? EDIT[p.k].lat : (p.lat ?? '')) + '" size="9"></label><label>Lon <input class="np-lon" value="' + esc(EDIT[p.k] && EDIT[p.k].lon != null ? EDIT[p.k].lon : (p.lon ?? '')) + '" size="9"></label>'
       + (p.lat != null ? '<a class="go" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + p.lat + '&mlon=' + p.lon + '#map=15/' + p.lat + '/' + p.lon + '">check the pin ↗</a>' : '<span class="chip bad">no pin yet</span>')
       + (p.taken ? ' <span class="chip bad">a park with this name is already on the site: rename it</span>' : '') + '</div>'
@@ -591,8 +592,9 @@ document.addEventListener('click', e => {
     const lat = card.querySelector('.np-lat').value.trim(), lon = card.querySelector('.np-lon').value.trim();
     const picked = [...card.querySelectorAll('.npc input[data-j]:checked')].map(x => p.coasters[+x.dataset.j]).map(c => ({ name: c.name, refs: c.refs.map(r => ({ source: r.source, ref: r.ref })) }));
     if (!picked.length) return alert('Tick at least one coaster.');
-    if (!confirm('Add ' + name + (region ? ' (' + region + ')' : '') + ' with ' + picked.length + ' coaster' + (picked.length > 1 ? 's' : '') + '?' + (lat ? '' : '\n\nIt has no map pin yet.'))) return;
-    return after(post('/api/cutover/apply', { kind: 'addpark', k: p.k, park: name, region, lat, lon, coasters: picked }), b);
+    const travel = card.querySelector('.np-fair').checked;
+    if (!confirm('Add ' + name + (region ? ' (' + region + ')' : '') + (travel ? ' as a travelling fair' : '') + ' with ' + picked.length + ' coaster' + (picked.length > 1 ? 's' : '') + '?' + (lat ? '' : '\n\nIt has no map pin yet.'))) return;
+    return after(post('/api/cutover/apply', { kind: 'addpark', k: p.k, park: name, region, lat, lon, travel, coasters: picked }), b);
   }
   if (b.dataset.a) {
     if (b.dataset.a === 'add' && !confirm('Add ' + b.dataset.name + ' at ' + b.dataset.park + ' to the site?')) return;
@@ -683,17 +685,21 @@ const PUNTICK = new Set(), PTICK = new Set(), EDIT = {}, CUNTICK = {};
 const aliveC = c => !/not operat|nicht in betrieb|sbno/i.test(c.status || '') && /operat|construct|open|betrieb/i.test(c.status || '');
 const parkReady = p => p.lat != null && !!p.region && latin(p.park) && !p.taken && !/^(standalone|travel+ing|none|unknown)$/i.test(p.park.trim()) && !/state ?fair|county ?fair|kermis|kirmes|volksfest/i.test(p.park);
 const parkTicked = p => PUNTICK.has(p.k) ? false : PTICK.has(p.k) ? true : parkReady(p);
+// A travelling fair or carnival rather than a park (parks.travel = 1), chosen on
+// the card (Carter, 2026-12-13). Ticked to start when the name says so.
+const npFair = p => EDIT[p.k] && EDIT[p.k].travel != null ? EDIT[p.k].travel : /carnival|fun ?fair|state ?fair|county ?fair|\bshows?\b|amusements|kermis|kirmes|volksfest|fête foraine/i.test(p.park);
 const parkBody = p => {
   const e = EDIT[p.k] || {};
   const un = CUNTICK[p.k] || {};
   const coasters = p.coasters.map((c, j) => ({ c, j })).filter(({ j }) => j in un ? !un[j] : true)   // closed ones too, by default (Carter, 2026-11-30)
     .map(({ c }) => ({ name: c.name, refs: c.refs.map(r => ({ source: r.source, ref: r.ref })) }));
   return { kind: 'addpark', k: p.k, park: (e.park || p.park).trim(), region: e.region != null ? e.region : (p.region || ''),
-           lat: e.lat != null ? e.lat : (p.lat ?? ''), lon: e.lon != null ? e.lon : (p.lon ?? ''), coasters };
+           lat: e.lat != null ? e.lat : (p.lat ?? ''), lon: e.lon != null ? e.lon : (p.lon ?? ''), travel: npFair(p), coasters };
 };
 document.addEventListener('change', e => {
   const card = e.target.closest('.np'); if (!card) return;
   const k = card.dataset.k, cl = e.target.classList;
+  if (cl.contains('np-fair')) { (EDIT[k] = EDIT[k] || {}).travel = e.target.checked; return; }
   if (cl.contains('np-tick')) { (e.target.checked ? PTICK : PUNTICK).add(k); (e.target.checked ? PUNTICK : PTICK).delete(k); }
   else if (cl.contains('np-name') || cl.contains('np-region') || cl.contains('np-lat') || cl.contains('np-lon')) {
     const f = cl.contains('np-name') ? 'park' : cl.contains('np-region') ? 'region' : cl.contains('np-lat') ? 'lat' : 'lon';
