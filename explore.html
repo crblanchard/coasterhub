@@ -195,7 +195,8 @@ CoasterHub.fetchUsers().then(function(){
 //   Follow you       people following you that you haven't followed back
 // (Same credits and Ranks like you tabs were tried the same day and dropped:
 // "Maybe just mutuals and follows you here".)
-// Each shows five, Show more adds five; Follow works right on the row.
+// Each shows five, Show more adds ten (Carter, 2026-12-13: "a lot of
+// clicking"); Follow works right on the row.
 (function(){
   var E=function(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   Promise.all([CoasterHub.me().catch(function(){ return null; }), CoasterHub.fetchUsers(), CoasterHub.fetchSummary()]).then(function(r){
@@ -240,7 +241,7 @@ CoasterHub.fetchUsers().then(function(){
       }
       $('ptabs').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; cur=b.getAttribute('data-k'); shown=5;
         try{ localStorage.setItem('ch_ptab',cur); }catch(x){} draw(); };
-      $('pmore').onclick=function(){ shown+=5; draw(); };
+      $('pmore').onclick=function(){ shown+=10; draw(); };
       // A follow stays on the list (as Following) until the page is left, so
       // nothing jumps out from under the next tap.
       $('sug').addEventListener('click',function(e){
