@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-13T17:11:38Z",
-   "text": "Import can now read screenshots of a list, from Notes or anywhere else: pick one or several, or paste one into the box, and it reads the rides right on your phone."
+   "at": "2026-12-13T17:19:52Z",
+   "text": "Import can now read screenshots of a list, right on your phone. A numbered list can also be saved as your ranking, in its order."
   },
   {
    "at": "2026-12-13T08:54:41Z",

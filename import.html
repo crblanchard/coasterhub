@@ -84,6 +84,9 @@
   .msg.ok{color:var(--accent2)} .msg.bad{color:var(--bad)}
   .msg a{color:var(--accent2)}
   .tot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:16px 0 0}
+  .rankopt{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-weight:600;font-size:.95rem;cursor:pointer}
+  .rankopt[hidden]{display:none}
+  .rankopt i{font-style:normal;color:var(--muted);font-weight:400}
   .tot .big{font-weight:800;font-size:1.05rem}
   /* On a phone a fix row is four controls deep, so every part gets its own line
      rather than three truncated boxes fighting over 350px. */
@@ -169,6 +172,9 @@
 
   <div id="review" style="display:none">
     <div id="buckets"></div>
+    <!-- Shown when the list is numbered (2026-12-13, Carter: "if people have
+         coasters ranked with numbers already could it pick that up"). -->
+    <label class="rankopt" id="rankopt" hidden><input type="checkbox" id="rankme"><span>Also save this order as my ranking <i id="rankn"></i></span></label>
     <div class="tot">
       <span class="big" id="chosen">0 selected</span>
       <button class="primary" id="save" disabled>Add to count</button>
@@ -201,6 +207,7 @@ CoasterHub.initNav('log');
 // FIXES remembers every park/ride picked by hand, keyed by the source line, so
 // re-checking the list, saving, or reloading the database never makes anyone do
 // that work twice.
+var PARSED=[], RANKED=false;
 var TOKEN='', COASTERS=[], PARKS={}, ALIAS=[], PALIAS=[], OWNED={}, ROWS={}, FIXES={};
 function $(id){return document.getElementById(id);}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -399,10 +406,17 @@ function pickCols(rows){
   if(P<0&&R<0){ for(var i=0;i<n;i++) if(text(i)){ if(P<0) P=i; else if(R<0){ R=i; break; } } }
   else if(R<0){ for(var j=0;j<n;j++) if(j!==P&&text(j)){ R=j; break; } }
   else if(P<0){ for(var k=0;k<n;k++) if(k!==R&&text(k)){ P=k; break; } }
-  return {park:P, name:R, drop:(hp>=0||hr>=0)?1:0};
+  // A rank column (2026-12-13): titled #, rank, no., position..., or else the
+  // first column that is nearly all whole numbers. Its numbers order the list
+  // when the rider saves it as their ranking.
+  var RANK_HEAD=/^(#|no\.?|nr\.?|rank|ranking|position|pos\.?|place|top)$/i, K=-1;
+  head.forEach(function(c,i){ if(K<0&&RANK_HEAD.test(c)) K=i; });
+  if(K<0) for(var q=0;q<n;q++) if(q!==P&&q!==R&&full[q]>=3&&num[q]>=full[q]*0.8){ K=q; break; }
+  return {park:P, name:R, rank:K, drop:(hp>=0||hr>=0)?1:0};
 }
 function colName(i){ return i<0?'?':String.fromCharCode(65+i); }
 
+function rankOf(v){ var m=/^#?\s*(\d{1,4})\.?$/.exec(String(v||'').trim()); return m?+m[1]:null; }
 function parseText(text){
   var lines=String(text).replace(/\r\n?/g,'\n').split('\n');
   var out=[], park=null, dflt=null;
@@ -418,7 +432,8 @@ function parseText(text){
     if(c.drop) lines.splice(first,1), cells.splice(first,1);
     lines=cells.map(function(r){
       if(!r.join('').trim()) return '';
-      return String(c.park>=0?r[c.park]||'':'').trim()+'\t'+String(c.name>=0?r[c.name]||'':'').trim();
+      return String(c.park>=0?r[c.park]||'':'').trim()+'\t'+String(c.name>=0?r[c.name]||'':'').trim()
+        +'\t'+String(c.rank>=0?r[c.rank]||'':'').trim();
     });
   }
 
@@ -436,29 +451,33 @@ function parseText(text){
     if(!raw.trim()){ blockStart=true; return; }
     if(useTabs){
       var cell=raw.split('\t').map(function(s){return s.trim();});
-      var a=cell[0]||'', b=cell[1]||'';
-      if(a&&b){ park=a; out.push({park:a,name:b}); return; }
+      var a=cell[0]||'', b=cell[1]||'', rk=rankOf(cell[2]||'');
+      if(a&&b){ park=a; out.push({park:a,name:b,rank:rk}); return; }
       // A park column filled on the first row of a block and blank after it is
       // the normal spreadsheet shape, so the park carries down. An UNKNOWN name
       // in that column still becomes the current park — otherwise its coasters
       // silently inherit the park above and get credited to the wrong place.
-      if(a&&!b){ if(findPark(a)){ park=a; return; } out.push({park:park||dflt,name:a}); return; }
-      if(b) out.push({park:park||dflt,name:b});
+      if(a&&!b){ if(findPark(a)){ park=a; return; } out.push({park:park||dflt,name:a,rank:rk}); return; }
+      if(b) out.push({park:park||dflt,name:b,rank:rk});
       return;
     }
-    var line=raw.trim().replace(/^[-*•]\s*/,'').replace(/^\d+[.)]\s*/,'');
+    // A list number ("12." "12)" "#12") is the rider's rank for that ride
+    // (2026-12-13); kept so the list can be saved as their ranking.
+    var line=raw.trim().replace(/^[-*•]\s*/,''), rk=null;
+    var nm=/^#?(\d{1,4})(?:[.)]\s*|\s*[-\u2013:]\s+|\s+(?=#))/.exec(line) || /^#(\d{1,4})\s+/.exec(line);
+    if(nm){ rk=+nm[1]; line=line.slice(nm[0].length); }
     if(!line){ return; }
     var wasStart=blockStart; blockStart=false;
     var atP=line.split(' @ ');
-    if(atP.length===2&&findPark(atP[1].trim())){ out.push({park:atP[1].trim(),name:atP[0].trim()}); return; }
-    if(findPark(line)){ park=line; return; }   // a bare park name is a heading
+    if(atP.length===2&&findPark(atP[1].trim())){ out.push({park:atP[1].trim(),name:atP[0].trim(),rank:rk}); return; }
+    if(rk==null&&findPark(line)){ park=line; return; }   // a bare park name is a heading
     // A line opening a block that matches NOTHING in the database — not a
     // coaster at the park above, not a coaster anywhere — is far more likely to
     // be a park we don't have than a ride. Carrying it as an unknown park keeps
     // everything under it out of the park above's count; those lines land in the
     // fix-up list showing the heading, which is a question, not a wrong answer.
-    if(wasStart&&!findCoaster(line,park||'').c&&!findAnywhere(line).list.length){ park=line; return; }
-    out.push({park:park||dflt,name:line});
+    if(rk==null&&wasStart&&!findCoaster(line,park||'').c&&!findAnywhere(line).list.length){ park=line; return; }
+    out.push({park:park||dflt,name:line,rank:rk});
   });
   return out;
 }
@@ -552,6 +571,7 @@ function boot(){
   $('clear').onclick=function(){ $('src').value=''; $('review').style.display='none';
     FIXES={}; $('parse_msg').textContent=''; $('msg').textContent=''; };
   $('save').onclick=save;
+  $('rankme').onchange=tally;
   wireFile(); wireRiderAdd();
 }
 
@@ -699,12 +719,11 @@ function shotCanvas(file){
 // status bar, checklist circles, bullets, list numbers, stray marks.
 function shotLines(txt){
   return String(txt||'').split(/\r?\n/).map(function(l){
-    // Bullets and boxes off the front, then a list number ("12." "3)"), but
-    // not a number that is part of the name (1001 Nachts, 7th Dimension).
+    // Bullets and boxes off the front. A list number ("12.") stays: parseText
+    // reads it as the rank.
     // An empty checklist circle often comes out as a letter O (or 0, o, @).
     return l.replace(/^[\s\u2022\u25CB\u25CF\u25A1\u2610\u2611\u2713\u2714\u00BB\u00AB\u00B7\-*>~=+|_]+/,'')
-      .replace(/^[oO0@\u00A9\u00AE]\s+(?=[A-Z0-9])/,'')
-      .replace(/^\d{1,4}[.)]\s+/,'').replace(/\s{2,}/g,' ').trim();
+      .replace(/^[oO0@\u00A9\u00AE]\s+(?=[A-Z0-9])/,'').replace(/\s{2,}/g,' ').trim();
   }).filter(function(l){
     if((l.match(/[A-Za-z\u00C0-\u024F]/g)||[]).length<3) return false;
     if(/^\d{1,2}:\d{2}\b/.test(l)) return false;
@@ -841,6 +860,13 @@ function run(){
   var raw=$('src').value.trim();
   if(SHEET_RE.test(raw) && raw.indexOf('\n')<0) return loadSheet(raw);
   var parsed=parseText($('src').value);
+  PARSED=parsed;
+  // Numbered (most lines carry one): offer to save the order as a ranking. A
+  // heading over such a list that is no park we have is its title ("My top
+  // coasters"), not a park, so its rides are looked for everywhere.
+  var nr=parsed.filter(function(p){ return p.rank!=null; }).length;
+  RANKED=nr>=3&&nr>=parsed.length*0.6;
+  if(RANKED) parsed.forEach(function(p){ if(p.park&&!findPark(p.park)&&!nearPark(p.park)) p.park=null; });
   var m=$('parse_msg');
   if(!parsed.length){ m.className='msg bad'; m.textContent='Nothing to read there yet.'; $('review').style.display='none'; return; }
 
@@ -860,14 +886,14 @@ function run(){
       // Big Sheep is not Rampage at Alabama Adventure.
       var only=!p.park&&FIXES[fr.key]==null?(fr.pick?fr.c:nearCoaster(p.name,fr.alts)):null;
       if(only){ park=only.park; hit={c:only,how:'found at '+only.park}; }
-      else { fix.push(fr); return; }
+      else { fix.push(fr); p.row=fr; return; }
     }
     if(!hit) hit=findCoaster(p.name,park);
     if(!hit.c&&hit.how==='ambiguous'){
       var one=nearCoaster(p.name,hit.opts);
       if(one) hit={c:one,how:'close match',opts:hit.opts};
     }
-    if(!hit.c){ fix.push(fixRow(p,hit.how==='ambiguous'?'more than one match':'')); return; }
+    if(!hit.c){ fix.push(p.row=fixRow(p,hit.how==='ambiguous'?'more than one match':'')); return; }
     if(seen[hit.c.id]){
       // The same ride twice. Usually a repeat, but sometimes a second ride of
       // the same name ("Big Apple", two "Ice Mountain"s), so it goes in the
@@ -881,8 +907,9 @@ function run(){
       return;
     }
     seen[hit.c.id]=hit.c.name;
-    if(OWNED[hit.c.id]){ owned.push({src:p,c:hit.c}); return; }
+    if(OWNED[hit.c.id]){ owned.push(p.row={src:p,c:hit.c,own:true}); return; }
     var rec={src:p,park:park,c:hit.c,how:near+hit.how,opts:hit.opts||[],pick:true};
+    p.row=rec;
     if(!near&&(hit.how==='exact'||hit.how.indexOf('former name')===0)) ready.push(rec); else check.push(rec);
   });
 
@@ -890,7 +917,7 @@ function run(){
   // rest of their count, not in a list of things still to do — which is what it
   // would otherwise look like after saving, since saving re-checks the list.
   fix=fix.filter(function(r){
-    if(r.c&&OWNED[r.c.id]){ owned.push({src:r.src,c:r.c}); return false; }
+    if(r.c&&OWNED[r.c.id]){ owned.push(r.src.row={src:r.src,c:r.c,own:true}); return false; }
     return true;
   });
 
@@ -899,6 +926,8 @@ function run(){
   // Just the count (Carter, 2026-10-04: "cut that to x coasters read"); which
   // column was which still decides everything, it just isn't narrated.
   m.textContent=parsed.length+' coaster'+(parsed.length===1?'':'s')+' read.';
+  $('rankopt').hidden=!RANKED;
+  if(!RANKED) $('rankme').checked=false;
   renderReview();
   $('review').style.display='block';
 }
@@ -1109,6 +1138,22 @@ function chosen(){
     if(r.pick&&r.c&&!ids[r.c.id]&&!OWNED[r.c.id]){ ids[r.c.id]=1; out.push(r.c.id); } }); });
   return out;
 }
+// The list's order as a ranking (2026-12-13): by the numbers on the lines, a
+// line with none keeping its place after the one above. Every ride that is or
+// is about to be in the count; an unticked one is left out, since ranking a
+// ride credits it (worker.js creditRanked).
+function rankIds(){
+  if(!RANKED) return [];
+  var last=0, list=PARSED.map(function(p,i){ var k=p.rank!=null?p.rank:last+0.001; last=k; return {p:p,k:k,i:i}; });
+  list.sort(function(a,b){ return a.k-b.k || a.i-b.i; });
+  var ids=[], seen={};
+  list.forEach(function(x){
+    var r=x.p.row; if(!r||!r.c||seen[r.c.id]) return;
+    if(!(r.own||OWNED[r.c.id]||r.pick)) return;
+    seen[r.c.id]=1; ids.push(r.c.id);
+  });
+  return ids;
+}
 function unresolved(){
   return (ROWS.fix||[]).filter(function(r){ return !r.c&&!r.dup; }).length;
 }
@@ -1116,14 +1161,40 @@ function tally(){
   var n=chosen().length, left=unresolved();
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
+  var rk=$('rankme').checked?rankIds().length:0;
   $('chosen').textContent=n+' selected'+(left?(' · '+left+' not found'):'');
-  $('save').disabled=!n;
+  $('rankn').textContent=RANKED?'('+rankIds().length+' ride'+(rankIds().length===1?'':'s')+')':'';
+  $('save').disabled=!n&&!rk;
+  $('save').textContent=n?(rk?'Add to count and save ranking':'Add to count'):'Save ranking';
 }
 
 function save(){
+  var rider=$('rider').value, rk=$('rankme').checked?rankIds():[];
+  if(!rk.length) return saveCredits();
+  // Their ranking now, to ask before replacing it.
+  $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Checking the current ranking…';
+  fetch('/api/rankings/'+encodeURIComponent(rider),{cache:'no-store',credentials:'same-origin'})
+    .then(function(r){ return r.ok?r.json():{order:[]}; }).catch(function(){ return {order:[]}; })
+    .then(function(j){
+      var had=((j&&j.order)||[]).length, whose=ME?'your':$('rider').options[$('rider').selectedIndex].text+"'s";
+      $('msg').textContent=''; tally();
+      if(had&&!confirm('Replace '+whose+' current ranking ('+had+' ride'+(had===1?'':'s')+') with this list\'s order ('+rk.length+')?\n\nThe current one is not kept.')) return;
+      var putRank=function(){
+        var pre=/\bok\b/.test($('msg').className)?$('msg').innerHTML+' ':'';
+        $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Saving the ranking…';
+        return api('PUT','/api/rankings/'+encodeURIComponent(rider),{order:rk}).then(function(){
+          $('msg').className='msg ok';
+          $('msg').innerHTML=pre+'Saved '+whose+' ranking of '+rk.length+' ride'+(rk.length===1?'':'s')+'. <a href="/user/'+encodeURIComponent(rider)+'/rankings">See it &rarr;</a>';
+          $('rankme').checked=false; run();
+        }).catch(function(e){ $('save').disabled=false; $('msg').className='msg bad'; $('msg').textContent='Could not save the ranking: '+(e.message||e); });
+      };
+      if(chosen().length) saveCredits(putRank); else putRank();
+    });
+}
+function saveCredits(after, asked){
   var ids=chosen(), rider=$('rider').value, left=unresolved();
   if(!ids.length) return;
-  if(!confirm('Add '+ids.length+' coaster'+(ids.length===1?'':'s')+' to '+
+  if(!asked&&!confirm('Add '+ids.length+' coaster'+(ids.length===1?'':'s')+' to '+
       (ME?'your':$('rider').options[$('rider').selectedIndex].text+"'s")+" count?\n\n"+
       'They go in without dates, which is right for a list built from memory.'+
       (left?('\n\n'+left+' line'+(left===1?'':'s')+' still have no ride picked and will NOT go in. '
@@ -1138,6 +1209,7 @@ function save(){
       $('msg').className='msg ok';
       $('msg').innerHTML='Added '+r.added+' coaster'+(r.added===1?'':'s')+'. Now on <b>'+
         r.credits.toLocaleString()+'</b>. <a href="/user/'+encodeURIComponent(rider)+'/credits">See the list →</a>';
+      if(after) return after();
       run();
     })
     .catch(function(e){ $('save').disabled=false; $('msg').className='msg bad'; $('msg').textContent=String(e.message||e); });
