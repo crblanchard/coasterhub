@@ -3535,8 +3535,20 @@
     // frame instead of sitting in a wide one with grey either side (Keltan, via
     // Carter); style.css keeps a tall frame under 52% of the screen's height by
     // narrowing it, centred, rather than filling the phone with one photo.
-    function shape(w, h) { if (w > 0 && h > 0) g.style.setProperty("--ar", String(Math.max(0.5625, Math.min(2, w / h)))); }
-    if (list[0]) shape(+list[0].width, +list[0].height);
+    // But an upright first photo leading a mostly landscape set made every
+    // other photo small in a tall frame (Carter, 2026-12-13: "it shrinks a lot
+    // as soon as you scroll ... maybe we can just default to horizontal"), so a
+    // gallery of several takes the upright shape only when most of its photos
+    // are upright; otherwise the first landscape photo's, else 3:2.
+    var fixed = false;
+    function shape(w, h) { if (!fixed && w > 0 && h > 0) g.style.setProperty("--ar", String(Math.max(0.5625, Math.min(2, w / h)))); }
+    var dimsOf = function (p) { return +p.width > 0 && +p.height > 0 ? +p.width / +p.height : 0; };
+    var upright = list.filter(function (p) { var r = dimsOf(p); return r && r < 0.9; }).length;
+    if (list.length > 1 && upright * 2 <= list.length) {
+      var wide = list.filter(function (p) { return dimsOf(p) >= 0.9; })[0];
+      if (wide) shape(+wide.width, +wide.height); else shape(3, 2);
+      fixed = true;
+    } else if (list[0]) shape(+list[0].width, +list[0].height);
     var foot = document.createElement("div"); foot.className = "pgfoot"; g.appendChild(foot);
     var live = [];
     // Where the arrows are heading: a click while the last one is still
