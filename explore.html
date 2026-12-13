@@ -223,7 +223,6 @@ CoasterHub.fetchUsers().then(function(){
       ].filter(function(t){ return t.list.length; });
       if(!TABS.length) return;
       var cur=TABS[0].k, shown=5;
-      try{ var k0=localStorage.getItem('ch_ptab'); if(TABS.some(function(t){ return t.k===k0; })) cur=k0; }catch(e){}
       function tab(){ return TABS.filter(function(t){ return t.k===cur; })[0]; }
       function draw(){
         var T=tab();
@@ -239,8 +238,7 @@ CoasterHub.fetchUsers().then(function(){
         $('pmore').hidden=T.list.length<=shown;
         $('sug_wrap').hidden=false;
       }
-      $('ptabs').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; cur=b.getAttribute('data-k'); shown=5;
-        try{ localStorage.setItem('ch_ptab',cur); }catch(x){} draw(); };
+      $('ptabs').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; cur=b.getAttribute('data-k'); shown=5; draw(); };
       $('pmore').onclick=function(){ shown+=10; draw(); };
       // A follow stays on the list (as Following) until the page is left, so
       // nothing jumps out from under the next tap.
