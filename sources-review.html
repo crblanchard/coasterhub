@@ -31,6 +31,11 @@
   .tracker button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--fg);display:grid;gap:4px}
   .tracker button.on{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2) inset}
   .tracker .tt{font-size:.82rem;font-weight:600}
+  .recent10{margin:18px 0 6px}
+  .recent10 h3{font-size:1rem;margin:0 0 6px}
+  .recent10 ol{margin:0;padding-left:1.4em;font-size:.9rem;line-height:1.7}
+  .recent10 a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .recent10 small{color:var(--muted)}
   .tracker b{font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.1}
   .tracker b small{font-size:.9rem;color:var(--muted);font-weight:500}
   .tracker .bar{display:block;height:7px;border-radius:999px;background:var(--well);overflow:hidden}
@@ -202,6 +207,9 @@
   <div id="ui" hidden>
     <p class="intro">Every Monday Coasterpedia, Wikidata, Wikipedia and OpenStreetMap are pulled again, and anything new lands in these lists. Approving here changes the live site.</p>
     <div class="tracker" id="tracker"></div>
+    <!-- The ten newest coasters, each to its own page (Carter, 2026-12-13:
+         "just show recent 10 and let me go to page for the coaster itself"). -->
+    <div class="recent10" id="recent10" hidden><h3>Recently added</h3><ol id="recent10l"></ol></div>
 
     <h2 id="tab-h"></h2>
     <p class="intro" id="tab-p"></p>
@@ -261,11 +269,6 @@ const TABS = {
   riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
     p: 'Every coaster a rider put on the list with Add, newest first. Approve leaves it as it is (fix its details on its page with Edit) and takes it off this list; Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
     f: [['', 'All'], ['bare', 'Name only (no maker or dates)']] },
-  // Every coaster added in the last 30 days, however it came in (Carter,
-  // 2026-12-13): to look over after approving. Nothing here changes a coaster.
-  recent: { t: 'Recently added', h: 'Coasters added in the last 30 days',
-    p: 'Everything added lately, from this page, by riders or by Claude, newest first, with its details. Open one to fix it with Edit. &ldquo;Looks good&rdquo; takes it off this list and changes nothing else.',
-    f: [['', 'All'], ['week', 'Last 7 days'], ['nomodel', 'No model'], ['nostats', 'No height, speed or length'], ['nodate', 'No opening date'], ['rider', 'Added by riders']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
     p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no maker, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article, and they arrive here on the next Monday refresh.',
     f: [['ridden', 'Ridden by someone here'], ['bare', 'Name only'], ['', 'All'], ['nolink', 'No open source at all']] },
@@ -381,6 +384,12 @@ function go(t, first) {
   $('filt').innerHTML = TABS[t].f.map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('');
   LIMIT = 100; render();
 }
+function recent10() {
+  const r = D.recent || [];
+  $('recent10').hidden = !r.length;
+  $('recent10l').innerHTML = r.map(x => '<li><a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '">' + esc(x.name) + '</a> <small>' + esc(x.park) + ' &middot; '
+    + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small></li>').join('');
+}
 function tracker() {
   // New parks counts only the ones with a pin (Carter, 2026-11-24); the
   // unpinned stay on the list, below a break, but not in the number.
@@ -406,22 +415,19 @@ function rows() {
     .map((x, i) => [x, i]).sort((a, b) => ((a[0].lat == null) - (b[0].lat == null)) || a[1] - b[1]).map(a => a[0]);
   if (tab === 'models') return (D.models || []).filter(x => !q || ((x.name || '') + ' ' + (x.park || '') + ' ' + (x.manu || '') + ' ' + (x.suggest || '')).toLowerCase().includes(q))
     .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'mine' ? x.mine : f === 'fix' ? !!x.now : f === 'open' ? !x.closed : true);
-  if (tab === 'recent') { const wk = new Date(Date.now() - 7 * 864e5).toISOString();
-    return (D.recent || []).filter(has).filter(x => f === 'week' ? x.at >= wk : f === 'nomodel' ? !x.model : f === 'nostats' ? x.h == null && x.s == null && x.l == null
-      : f === 'nodate' ? !x.opened : f === 'rider' ? !!x.rider : true); }
   if (tab === 'riderAdds') return (D.riderAdds || []).filter(has).filter(x => f !== 'bare' || (!x.manu && !x.opened && x.h == null));
   return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }
 function render() {
-  tracker();
+  tracker(); recent10();
   LIST = rows();
   // A filter that hides everything (New parks opens on "Ready", and when none
   // is ready the tab looked empty beside a count of 29): fall back to All
   // (Carter, 2026-11-24).
   if (!LIST.length && $('filt').value && $('q').value.trim() === '' && TABS[tab].f.some(o => o[0] === '')) { $('filt').value = ''; LIST = rows(); }
   const f = $('filt').value;
-  $('bulk').hidden = !((tab === 'recent' || tab === 'gaps' || tab === 'adds' || tab === 'newParks' || tab === 'models' || (tab === 'matches' && f !== 'done')) && LIST.length);
-  $('bulk').textContent = tab === 'recent' ? 'Looks good: all ' + fmt(LIST.length) + ' shown' : tab === 'gaps' || tab === 'models' ? 'Use all ' + fmt(LIST.length) + ' shown' : tab === 'adds' ? 'Add all ticked (' + fmt(LIST.filter(ticked).length) + ')'
+  $('bulk').hidden = !((tab === 'gaps' || tab === 'adds' || tab === 'newParks' || tab === 'models' || (tab === 'matches' && f !== 'done')) && LIST.length);
+  $('bulk').textContent = tab === 'gaps' || tab === 'models' ? 'Use all ' + fmt(LIST.length) + ' shown' : tab === 'adds' ? 'Add all ticked (' + fmt(LIST.filter(ticked).length) + ')'
     : tab === 'newParks' ? 'Add all ticked parks (' + fmt(LIST.filter(parkTicked).length) + ')'
     : 'Link all near-certain (' + fmt(D.matches.filter(sure).length) + ')';
   $('copy').hidden = tab !== 'nosource';
@@ -547,14 +553,6 @@ const VIEW = {
     + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
     + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'nobody has it saved') + '</small>'
     + '<div class="mdrow"><button type="button" class="btn sm" data-raok>Approve</button><button type="button" class="ghost sm" data-rano>Reject</button></div></div>').join('') + '</div>',
-  recent: list => '<div class="cards">' + list.map(x => '<div class="card rc" data-id="' + x.id + '"><div class="one">'
-    + '<a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '" target="_blank"><b>' + esc(x.name) + '</b></a> <small>' + esc(x.park)
-    + [x.type, x.manu, x.model && x.model !== x.manu ? x.model : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('') + '</small></div>'
-    + '<small class="facts1">' + recentFacts(x) + '</small>'
-    + '<small class="mdfrom">' + 'Added ' + (x.via === 'sql' ? 'by Claude' : x.actor ? 'by <b>' + esc(x.actor) + '</b>' : '') + ' '
-    + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
-    + ' &middot; ' + (x.riders ? x.riders + ' rider' + (x.riders === 1 ? '' : 's') : 'no riders yet') + '</small>'
-    + '<div class="mdrow"><button type="button" class="btn sm" data-rcok>Looks good</button></div></div>').join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
     '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
     + '<a class="go" target="_blank" rel="noopener" href="https://coasterpedia.net/w/index.php?search=' + encodeURIComponent(r.name) + '">Coasterpedia</a> · '
@@ -562,17 +560,6 @@ const VIEW = {
     + '<a class="go" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=' + encodeURIComponent(r.name + ' ' + r.park) + '+roller+coaster">web</a></td></tr>').join('') + '</tbody></table></div>',
 };
 
-// One line of a recent add's numbers and dates; a blank reads "no …" so gaps stand out.
-function recentFacts(x) {
-  const H = CoasterHub, d = (v, p) => !v ? null : v === '?' ? 'date unknown' : p === 'year' ? String(v).slice(0, 4) : String(v);
-  return [x.h != null ? H.fmtLen(x.h) + ' tall' : 'no height', x.s != null ? H.fmtSpd(x.s) : 'no speed', x.l != null ? H.fmtLen(x.l) + ' long' : 'no length',
-    x.inv != null ? x.inv + ' inversion' + (x.inv === 1 ? '' : 's') : null, x.dur ? x.dur + ' s' : null,
-    x.opened ? 'opened ' + d(x.opened, x.openedPrec) : 'no opening date', x.closed ? 'closed ' + d(x.closed, x.closedPrec) : null].filter(Boolean).map(esc).join(' &middot; ');
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-rcok]'); if (!b) return;
-  after(post('/api/admin/recent-check', { ids: [+b.closest('.rc').dataset.id] }), b);
-});
 function post(url, body) {
   return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
     .then(r => r.json().then(j => r.ok ? j : Promise.reject(j.error || r.status)));
@@ -733,7 +720,6 @@ async function bulkParks() {
 }
 function bulk() {
   if (tab === 'newParks') return bulkParks();
-  if (tab === 'recent') return confirm('Mark all ' + fmt(LIST.length) + ' shown as looked over?') && after(post('/api/admin/recent-check', { ids: LIST.map(x => x.id) }), $('bulk'));
   if (tab === 'adds') return bulkAdd();
   if (tab === 'models') return bulkModels();
   if (tab === 'gaps') {

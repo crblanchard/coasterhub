@@ -1986,30 +1986,20 @@ async function getPostLaunch(env) {
            counts: { gaps: gaps.length, changed: changed.length, matches: cut.changes.length,
                      // Every one still to decide, closed ones too (Carter, 2026-11-25).
                      adds: adds2.length, newParks: parks2.length, nosource: nosource.length, models: models.length,
-                     riderAdds: riderAdds.length, recent: recent.length } };
+                     riderAdds: riderAdds.length } };
 }
 
-// Every coaster added in the last 30 days, however it came in (this page's
-// adds, a rider's Add, a migration), newest first, with all its details, to
-// look over after approving (Carter, 2026-12-13: "a list of recently added
-// rides so I can review in more depth after I approve"). "Looks good" files it
-// in recent_checks and it leaves the list; nothing else changes.
+// The ten newest coasters, however they came in, each linked to its page, to
+// look over after approving (Carter, 2026-12-13). It began that day as a
+// 30-day tab with a rider count per row, which read millions of rows (rides
+// has no coaster_id index) and made the page crawl; then "just show recent 10".
 async function getRecentAdds(env) {
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS recent_checks (coaster_id INTEGER PRIMARY KEY, by TEXT, at TEXT)").run();
-  const since = new Date(Date.now() - 30 * 864e5).toISOString();
   const rows = (await env.DB.prepare(
-    "SELECT a.at, a.actor, json_extract(a.detail, '$.via') AS via, c.id, c.name, c.park, c.type, c.manu, c.model, " +
-    "c.h, c.s, c.l, c.inv, c.dur, c.opened, c.openedPrec, c.closed, c.closedPrec, " +
-    "(SELECT COUNT(DISTINCT r.user_slug) FROM rides r WHERE r.coaster_id = c.id) AS riders " +
+    "SELECT a.at, a.actor, json_extract(a.detail, '$.via') AS via, c.id, c.name, c.park " +
     "FROM activity a JOIN coasters c ON c.id = json_extract(a.detail, '$.id') " +
-    "WHERE a.kind = 'coaster_added' AND a.at >= ? " +
-    "AND NOT EXISTS (SELECT 1 FROM recent_checks k WHERE k.coaster_id = c.id) " +
-    "ORDER BY a.at DESC LIMIT 6000").bind(since).all()).results || [];
-  let admins = [];
-  try { admins = ((await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results || []).map(r => r.slug); } catch (e) { admins = []; }
+    "WHERE a.kind = 'coaster_added' ORDER BY a.at DESC, a.id DESC LIMIT 30").all()).results || [];
   const seen = new Set();
-  return rows.filter(r => !seen.has(r.id) && seen.add(r.id))
-    .map(r => ({ ...r, rider: !!(r.actor && !r.via && !admins.includes(r.actor)) }));
+  return rows.filter(r => !seen.has(r.id) && seen.add(r.id)).slice(0, 10);
 }
 
 // Coasters riders put on the list themselves with Add (Carter, 2026-12-02: "a
@@ -5376,17 +5366,6 @@ export default {
         await env.DB.prepare("INSERT OR REPLACE INTO rider_add_reviews (coaster_id, decision, by, at) VALUES (?, ?, ?, ?)")
           .bind(id, dec, acct ? acct.slug : "password", new Date().toISOString()).run();
         return json({ ok: true });
-      }
-      // Recently added, looked over (getRecentAdds): {ids: [...]}.
-      if (request.method === "POST" && path === "/api/admin/recent-check") {
-        const b = await request.json().catch(() => ({}));
-        const ids = (Array.isArray(b.ids) ? b.ids : [b.id]).map(Number).filter(n => n > 0).slice(0, 6000);
-        if (!ids.length) return err(400, "need ids");
-        await env.DB.prepare("CREATE TABLE IF NOT EXISTS recent_checks (coaster_id INTEGER PRIMARY KEY, by TEXT, at TEXT)").run();
-        const by = acct ? acct.slug : "password", at = new Date().toISOString();
-        const st = env.DB.prepare("INSERT OR IGNORE INTO recent_checks (coaster_id, by, at) VALUES (?, ?, ?)");
-        for (let i = 0; i < ids.length; i += 100) await env.DB.batch(ids.slice(i, i + 100).map(id => st.bind(id, by, at)));
-        return json({ ok: true, n: ids.length });
       }
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");
