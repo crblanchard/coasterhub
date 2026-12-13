@@ -465,14 +465,17 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   $('factline').innerHTML=facts.join(' ');
   // "Intamin · Giga", not "Intamin · Intamin Giga".
   var kind=[];
-  // Short names here too: "B&M · Hyper", "Vekoma · SLC" (Carter, 2026-11-26).
-  var manuShow=CoasterHub.manuLabel(S.manu), mlab=CoasterHub.modelLabel(S.model);
+  // The maker's full name on its own page (Carter, 2026-12-13: "Manufacturer
+  // should say MACK Rides ... We don't want abbreviations here"), so "Bolliger &
+  // Mabillard · Hyper"; from 2026-11-26 it was the short one ("B&M · Hyper").
+  // The model still drops the maker it starts with, full or short.
+  var manuShow=String(S.manu||'').trim(), manuShort=CoasterHub.manuLabel(S.manu), mlab=CoasterHub.modelLabel(S.model);
   if(S.manu) kind.push('<a href="'+esc(CoasterHub.makerHref(S.manu))+'" title="'+esc(S.manu)+'">'+esc(manuShow)+'</a>');
-  var mshow=!mlab ? mlab : S.manu && mlab.indexOf(S.manu+' ')===0 ? mlab.slice(S.manu.length+1) : manuShow && mlab.indexOf(manuShow+' ')===0 ? mlab.slice(manuShow.length+1) : mlab;
+  var mshow=!mlab ? mlab : S.manu && mlab.indexOf(S.manu+' ')===0 ? mlab.slice(S.manu.length+1) : manuShort && mlab.indexOf(manuShort+' ')===0 ? mlab.slice(manuShort.length+1) : mlab;
   if(S.model) kind.push(S.manu ? '<a href="'+esc(CoasterHub.makerHref(S.manu,S.model))+'">'+esc(mshow)+'</a>' : '<span>'+esc(S.model)+'</span>');
   // Any more models it is (coaster_models), each a link the same way.
   (S.xmodels||[]).forEach(function(xm){
-    var xl=CoasterHub.modelLabel(xm), xs=S.manu && xl.indexOf(S.manu+' ')===0 ? xl.slice(S.manu.length+1) : manuShow && xl.indexOf(manuShow+' ')===0 ? xl.slice(manuShow.length+1) : xl;
+    var xl=CoasterHub.modelLabel(xm), xs=S.manu && xl.indexOf(S.manu+' ')===0 ? xl.slice(S.manu.length+1) : manuShort && xl.indexOf(manuShort+' ')===0 ? xl.slice(manuShort.length+1) : xl;
     kind.push('<span class="dim">&middot;</span> '+(S.manu ? '<a href="'+esc(CoasterHub.makerHref(S.manu,xm))+'">'+esc(xs)+'</a>' : '<span>'+esc(xm)+'</span>'));
   });
   if(S.type) kind.push('<span class="dim">'+esc(S.type)+'</span>');
