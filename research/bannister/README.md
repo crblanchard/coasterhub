@@ -796,7 +796,7 @@ on the site under another name, and some "missing_park" parks are under another 
 ## Review, 2026-12-14
 
 `park-pages.json` is Rick's park pages parsed (maker, year built, defunct) and `tools/` the
-matchers. The 413 "missing at a park we have" broke down as 37 linked (same ride, other name:
-his name added as a 'search' alias where it differs; see migration 458), 154 to check
+matchers. The 413 "missing at a park we have" broke down as 37 that are already on the site
+under another name (nothing changed on the site for these), 154 to check
 (`to-check.json`, each beside the coasters we list at that park), and 222 whose park is
 really not on the site.
