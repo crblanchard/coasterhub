@@ -6764,3 +6764,14 @@ whichever path writes it (worker.js, imports, SQL), so worker.js was not changed
 from before 2026-12-10 23:15 UTC are NULL. UPDATEs keep the original time. No API
 returns it; keep it that way until Carter asks for a view. If a test schema or
 staging-seed ever needs it, add the column and trigger there too.
+
+## 2026-12-14: weekly jobs on Sunday evening; near-copy former names hidden
+
+- GitHub starts this repo's scheduled runs 12-14 hours late (open-data's Monday 09:43
+  ran at 23:16). Carter: "schedule github run for 6pm sunday or something then so it
+  runs 6am monday". open-data Sun 17:43 UTC, images 20:23, pov 21:41, sync-static
+  22:47, geograph 23:41 (all were Monday).
+- `parkPastName` (app.js) now also hides an alias that is the current name give or
+  take filler words (park, family, resort, travelling, the town in a qualifier) or a
+  two-letter typo. The rows stay in park_aliases: search and list imports match on
+  them. Paramount's Kings Island-style names (real words added) still show.
