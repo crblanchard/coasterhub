@@ -144,6 +144,17 @@
 "status": null
 },
 {
+"name": "Flintstone Ride",
+"park": "Dinopark",
+"refs": [
+{
+"ref": "node/6772962268",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Luge Alpine Coaster",
 "park": "Domaine des Planards",
 "refs": [
@@ -353,6 +364,17 @@
 "status": null
 },
 {
+"name": "31. Анаконда",
+"park": "Fantasy World",
+"refs": [
+{
+"ref": "way/1456288879",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Flying Dreams",
 "park": "Ferrari Land",
 "refs": [
@@ -430,17 +452,6 @@
 "status": null
 },
 {
-"name": "Lilla bergbanan",
-"park": "Furuvik",
-"refs": [
-{
-"ref": "node/810658058",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Eagle Mountain",
 "park": "Genting SkyWorlds",
 "refs": [
@@ -485,6 +496,17 @@
 "status": null
 },
 {
+"name": "Tyrolienne",
+"park": "Happylon Adventure Park",
+"refs": [
+{
+"ref": "node/11104886255",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Cycle Monorail",
 "park": "Hirakata Park",
 "refs": [
@@ -512,17 +534,6 @@
 "refs": [
 {
 "ref": "node/9533788240",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Speedy Gonzales",
-"park": "Jacquou Parc",
-"refs": [
-{
-"ref": "way/1523101457",
 "source": "osm"
 }
 ],
@@ -600,17 +611,6 @@
 "refs": [
 {
 "ref": "way/411292265",
-"source": "osm"
-}
-],
-"status": null
-},
-{
-"name": "Dream coaster",
-"park": "Kamine Park",
-"refs": [
-{
-"ref": "way/411292264",
 "source": "osm"
 }
 ],
@@ -749,17 +749,6 @@
 "status": null
 },
 {
-"name": "103: Safari Tour",
-"park": "Legoland Deutschland",
-"refs": [
-{
-"ref": "node/11393478195",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Rollercoaster",
 "park": "Legoland Shanghai",
 "refs": [
@@ -881,6 +870,17 @@
 "status": null
 },
 {
+"name": "Rollercoaster",
+"park": "Park Rozrywki",
+"refs": [
+{
+"ref": "node/11420289335",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Conchas locas",
 "park": "Parque Diversiones",
 "refs": [
@@ -958,15 +958,15 @@
 "status": "Operating"
 },
 {
-"name": "Ride Name Here",
-"park": "Pavilion Park",
+"name": "103: Safari Tour",
+"park": "Peppa Pig Park Germany",
 "refs": [
 {
-"ref": "Myrtle Waves Water Park#Ride Name Here#",
-"source": "coasterpedia"
+"ref": "node/11393478195",
+"source": "osm"
 }
 ],
-"status": "Operating"
+"status": null
 },
 {
 "name": "Würmling Express",
@@ -1073,6 +1073,17 @@
 "refs": [
 {
 "ref": "node/9432209174",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "TNT Train",
+"park": "Safari Park (Pombia)",
+"refs": [
+{
+"ref": "way/1578302798",
 "source": "osm"
 }
 ],
@@ -1420,17 +1431,6 @@
 "status": null
 },
 {
-"name": "Happy Coaster",
-"park": "Yerevan Park",
-"refs": [
-{
-"ref": "way/1136375130",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Pony Trek",
 "park": "Yerevan Park",
 "refs": [
@@ -1573,28 +1573,6 @@
 "park": "Crystal Mountain",
 "pin": null,
 "region": "Michigan, US"
-},
-{
-"closed_only": false,
-"coasters": [
-{
-"name": "Driving Terror",
-"refs": [
-{
-"ref": "Driving Terror",
-"source": "coasterpedia"
-}
-],
-"status": "Under Construction"
-}
-],
-"country": "China",
-"lat": 31.86447,
-"location": "Xinbei, Changzhou, Jiangsu",
-"lon": 119.95625,
-"park": "Dinosaur Planet",
-"pin": "town",
-"region": "China"
 },
 {
 "closed_only": false,
@@ -3219,60 +3197,6 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Wild Mouse",
-"refs": [
-{
-"ref": "Wild Mouse (Primetime Carnival)",
-"source": "coasterpedia"
-}
-],
-"status": "in storage"
-}
-],
-"country": "USA",
-"lat": 27.91213,
-"location": "In storage",
-"lon": -81.97984,
-"park": "Primetime Carnival",
-"pin": null,
-"region": null
-},
-{
-"closed_only": true,
-"coasters": [
-{
-"name": "Bobs",
-"refs": [
-{
-"ref": "Bobs (roller coaster)",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-},
-{
-"name": "Jetstream",
-"refs": [
-{
-"ref": "Jetstream (roller coaster)",
-"source": "enwiki"
-}
-],
-"status": "Removed"
-}
-],
-"country": null,
-"lat": 40.39119,
-"location": "Riverview Park",
-"lon": -75.95086,
-"park": "Riverview Park",
-"pin": "wikidata Q6109292",
-"region": "Pennsylvania, US"
-},
-{
-"closed_only": true,
-"coasters": [
-{
 "name": "Devil's Backbone",
 "refs": [
 {
@@ -3846,7 +3770,7 @@
 "lat": null,
 "lon": null,
 "name": "Snoopy's Great Race",
-"park": "Universal Studios Japan | Universal Wonderland | Universal Studios Japan",
+"park": "Universal Wonderland | Universal Studios Japan | Universal Studios Japan",
 "ref": "Q106467186"
 },
 {
@@ -4252,7 +4176,7 @@
 "lat": 51.646722,
 "lon": 5.051608,
 "name": "Joris en de Draak",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q1130871"
 },
 {
@@ -4322,14 +4246,14 @@
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Särkänniemi | Elitch Gardens Theme Park",
+"park": "Elitch Gardens Theme Park | Särkänniemi",
 "ref": "Q1135493"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Särkänniemi | Elitch Gardens Theme Park",
+"park": "Elitch Gardens Theme Park | Särkänniemi",
 "ref": "Q1135493"
 },
 {
@@ -5764,7 +5688,7 @@
 "lat": null,
 "lon": null,
 "name": "Snoopy's Flying Ace Adventure",
-"park": "Universal Studios Japan | Universal Wonderland",
+"park": "Universal Wonderland | Universal Studios Japan",
 "ref": "Q137998858"
 },
 {
@@ -5925,7 +5849,7 @@
 "lat": 48.8668,
 "lon": 2.77642,
 "name": "RC Racer",
-"park": "RC Racer | Toy Story Playland (Disney Adventure World) | Disney Adventure World",
+"park": "Toy Story Playland (Disney Adventure World) | RC Racer | Disney Adventure World",
 "ref": "Q140363359"
 },
 {
@@ -6121,7 +6045,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Great America | Six Flags Over Georgia | Six Flags Magic Mountain",
+"park": "Six Flags Magic Mountain | Six Flags Great America | Six Flags Over Georgia",
 "ref": "Q1427260"
 },
 {
@@ -6709,7 +6633,7 @@
 "lat": null,
 "lon": null,
 "name": "Teststrecke",
-"park": "Playcenter | Dorney Park & Wildwater Kingdom",
+"park": "Dorney Park & Wildwater Kingdom | Playcenter",
 "ref": "Q1529557"
 },
 {
@@ -7339,7 +7263,7 @@
 "lat": 51.64833,
 "lon": 5.050972,
 "name": "Baron 1898",
-"park": "Efteling | Kaatsheuvel | Efteling",
+"park": "Efteling | Efteling | Kaatsheuvel",
 "ref": "Q18285730"
 },
 {
@@ -9730,8 +9654,8 @@
 "ref": "Q30742297"
 },
 {
-"lat": 44.185,
-"lon": 0.574444444,
+"lat": 45.621944444,
+"lon": 5.568888888,
 "name": "Boomerang",
 "park": null,
 "ref": "Q30742297"
@@ -9754,7 +9678,7 @@
 "lat": 33.8153,
 "lon": -117.919,
 "name": "Gadget's Go Coaster",
-"park": "Tokyo Disneyland | Disneyland",
+"park": "Disneyland | Tokyo Disneyland",
 "ref": "Q3094227"
 },
 {
@@ -9985,7 +9909,7 @@
 "lat": null,
 "lon": null,
 "name": "Greezed Lightnin'",
-"park": "Six Flags AstroWorld | Joyland Amusement Park",
+"park": "Joyland Amusement Park | Six Flags AstroWorld",
 "ref": "Q3353664"
 },
 {
@@ -11238,7 +11162,7 @@
 "lat": 51.648055555,
 "lon": 5.047222222,
 "name": "Max & Moritz",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q59799476"
 },
 {
@@ -11357,7 +11281,7 @@
 "lat": 34.4211,
 "lon": -118.6,
 "name": "Apocalypse",
-"park": "Six Flags Magic Mountain | Terminator",
+"park": "Terminator | Six Flags Magic Mountain",
 "ref": "Q618766"
 },
 {
@@ -12694,14 +12618,14 @@
 "lat": 43.83871111,
 "lon": -79.54118056,
 "name": "Backlot Stunt Coaster",
-"park": "Canada's Wonderland | Kings Dominion",
+"park": "Kings Dominion | Canada's Wonderland",
 "ref": "Q798461"
 },
 {
 "lat": 43.83871111,
 "lon": -79.54118056,
 "name": "Backlot Stunt Coaster",
-"park": "Canada's Wonderland | Kings Dominion",
+"park": "Kings Dominion | Canada's Wonderland",
 "ref": "Q798461"
 },
 {
@@ -13233,7 +13157,7 @@
 "lat": 51.64805,
 "lon": 5.047392,
 "name": "Bobbaan",
-"park": "Efteling | Kaatsheuvel | Efteling",
+"park": "Efteling | Efteling | Kaatsheuvel",
 "ref": "Q888394"
 },
 {
@@ -13296,7 +13220,7 @@
 "lat": 42.3681,
 "lon": -87.9372,
 "name": "Viper",
-"park": "Six Flags Great America | Southwest Territory",
+"park": "Southwest Territory | Six Flags Great America",
 "ref": "Q917156"
 },
 {
@@ -13429,7 +13353,7 @@
 "lat": null,
 "lon": null,
 "name": "Stunt Fall",
-"park": "Parque Warner Madrid | Movie World Studios | Parque Warner Madrid",
+"park": "Movie World Studios | Parque Warner Madrid | Parque Warner Madrid",
 "ref": "Q955517"
 },
 {
@@ -13568,39 +13492,200 @@
 ],
 "suggestions": [
 {
-"coaster_id": 3071,
+"coaster_id": 2419,
 "reason": "similar name, at the park",
-"ref": "Hundeprutten",
+"ref": "Tobot Train",
 "score": 0.99,
-"source": "enwiki"
+"source": "coasterpedia"
 },
 {
-"coaster_id": 6589,
-"reason": "similar name, within 5 km",
-"ref": "way/26647244",
+"coaster_id": 2947,
+"reason": "similar name, at the park",
+"ref": "Hoverla (Oktyabrskiy Park)",
 "score": 0.99,
-"source": "osm"
+"source": "coasterpedia"
 },
 {
-"coaster_id": 1326,
+"coaster_id": 3114,
 "reason": "similar name, within 5 km",
-"ref": "way/1018545105",
-"score": 0.8,
-"source": "osm"
+"ref": "Papa Wutz' Achterbahn",
+"score": 0.99,
+"source": "coasterpedia"
 },
 {
-"coaster_id": 3340,
+"coaster_id": 4370,
 "reason": "similar name, within 5 km",
-"ref": "way/1017192435",
-"score": 0.8,
-"source": "osm"
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"score": 0.99,
+"source": "coasterpedia"
 },
 {
-"coaster_id": 4725,
+"coaster_id": 4390,
+"reason": "similar name, at the park",
+"ref": "Kosmos Coaster",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4577,
 "reason": "similar name, within 5 km",
-"ref": "Q30642331",
-"score": 0.8,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4577,
+"reason": "similar name, at the park",
+"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4578,
+"reason": "similar name, within 5 km",
+"ref": "Rolling Thunder Mine Train",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4856,
+"reason": "similar name, within 5 km",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5226,
+"reason": "similar name, at the park",
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5508,
+"reason": "similar name, within 5 km",
+"ref": "Legoland Florida#Fiesta Express",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5603,
+"reason": "similar name, at the park",
+"ref": "Bridlington Fun Park#Runaway Train#",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5806,
+"reason": "similar name, at the park",
+"ref": "Fabrikus World#Pomme",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5807,
+"reason": "similar name, at the park",
+"ref": "Fabrikus World#Wilde Maus",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6689,
+"reason": "similar name, within 5 km",
+"ref": "Rolling Thunder Mine Train",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6707,
+"reason": "similar name, at the park",
+"ref": "Kosmos Coaster",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6708,
+"reason": "similar name, at the park",
+"ref": "Legoland Florida#Fiesta Express",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6738,
+"reason": "similar name, at the park",
+"ref": "Tobot Train",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6804,
+"reason": "similar name, at the park",
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6857,
+"reason": "similar name, at the park",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6890,
+"reason": "similar name, within 5 km",
+"ref": "Hoverla (Oktyabrskiy Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6964,
+"reason": "similar name, within 5 km",
+"ref": "Papa Wutz' Achterbahn",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6981,
+"reason": "similar name, within 5 km",
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6653,
+"reason": "one of several candidates",
+"ref": "Q1774843",
+"score": 0.9,
 "source": "wikidata"
+},
+{
+"coaster_id": 6668,
+"reason": "one of several candidates",
+"ref": "Fabrikus World#Pomme",
+"score": 0.9,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6669,
+"reason": "one of several candidates",
+"ref": "Fabrikus World#Wilde Maus",
+"score": 0.9,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6705,
+"reason": "one of several candidates",
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"score": 0.9,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6651,
+"reason": "similar name, at the park",
+"ref": "Drayton Manor Resort#Jumbo Jet",
+"score": 0.85,
+"source": "coasterpedia"
 }
 ]
 }

@@ -111505,62 +111505,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 2419,
-"field": "dur",
-"prec": null,
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": 56
-},
-{
-"coaster_id": 2419,
-"field": "inv",
-"prec": null,
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 2419,
-"field": "l",
-"prec": null,
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": 390.4
-},
-{
-"coaster_id": 2419,
-"field": "manu",
-"prec": null,
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": "Zamperla"
-},
-{
-"coaster_id": 2419,
-"field": "model",
-"prec": null,
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": "Powered Coaster Twin Helix"
-},
-{
-"coaster_id": 2419,
-"field": "opened",
-"prec": "day",
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": "1990-09-21"
-},
-{
-"coaster_id": 2419,
-"field": "type",
-"prec": null,
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 2420,
 "field": "h",
 "prec": null,
@@ -135889,46 +135833,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 2947,
-"field": "inv",
-"prec": null,
-"ref": "Hoverla (Oktyabrskiy Park)",
-"source": "coasterpedia",
-"value": 1
-},
-{
-"coaster_id": 2947,
-"field": "manu",
-"prec": null,
-"ref": "Hoverla (Oktyabrskiy Park)",
-"source": "coasterpedia",
-"value": "Analog"
-},
-{
-"coaster_id": 2947,
-"field": "model",
-"prec": null,
-"ref": "Hoverla (Oktyabrskiy Park)",
-"source": "coasterpedia",
-"value": "Hoverla"
-},
-{
-"coaster_id": 2947,
-"field": "opened",
-"prec": "year",
-"ref": "Hoverla (Oktyabrskiy Park)",
-"source": "coasterpedia",
-"value": "2009"
-},
-{
-"coaster_id": 2947,
-"field": "type",
-"prec": null,
-"ref": "Hoverla (Oktyabrskiy Park)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 2948,
 "field": "h",
 "prec": null,
@@ -143149,46 +143053,6 @@
 "field": "type",
 "prec": null,
 "ref": "Kiddie Coaster (Lake Compounce)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
-"coaster_id": 3114,
-"field": "inv",
-"prec": null,
-"ref": "Papa Wutz' Achterbahn",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 3114,
-"field": "manu",
-"prec": null,
-"ref": "Papa Wutz' Achterbahn",
-"source": "coasterpedia",
-"value": "Zamperla"
-},
-{
-"coaster_id": 3114,
-"field": "model",
-"prec": null,
-"ref": "Papa Wutz' Achterbahn",
-"source": "coasterpedia",
-"value": "Family Coaster 155m"
-},
-{
-"coaster_id": 3114,
-"field": "opened",
-"prec": "day",
-"ref": "Papa Wutz' Achterbahn",
-"source": "coasterpedia",
-"value": "2024-05-19"
-},
-{
-"coaster_id": 3114,
-"field": "type",
-"prec": null,
-"ref": "Papa Wutz' Achterbahn",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -176529,54 +176393,6 @@
 "value": "Wood"
 },
 {
-"coaster_id": 3884,
-"field": "closed",
-"prec": "month",
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "2021-11"
-},
-{
-"coaster_id": 3884,
-"field": "inv",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 3884,
-"field": "manu",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "SBF Visa"
-},
-{
-"coaster_id": 3884,
-"field": "model",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "Dangle Coaster"
-},
-{
-"coaster_id": 3884,
-"field": "opened",
-"prec": "year",
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "2006"
-},
-{
-"coaster_id": 3884,
-"field": "type",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 3885,
 "field": "closed",
 "prec": "year",
@@ -196249,54 +196065,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 4370,
-"field": "closed",
-"prec": "year",
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"value": "2007"
-},
-{
-"coaster_id": 4370,
-"field": "inv",
-"prec": null,
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 4370,
-"field": "manu",
-"prec": null,
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"value": "SDC"
-},
-{
-"coaster_id": 4370,
-"field": "model",
-"prec": null,
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"value": "Galaxi"
-},
-{
-"coaster_id": 4370,
-"field": "opened",
-"prec": "year",
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"value": "2003"
-},
-{
-"coaster_id": 4370,
-"field": "type",
-"prec": null,
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 4371,
 "field": "closed",
 "prec": "day",
@@ -197005,38 +196773,6 @@
 "field": "type",
 "prec": null,
 "ref": "Kolejka Górska",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
-"coaster_id": 4390,
-"field": "closed",
-"prec": "year",
-"ref": "Kosmos Coaster",
-"source": "coasterpedia",
-"value": "2013"
-},
-{
-"coaster_id": 4390,
-"field": "inv",
-"prec": null,
-"ref": "Kosmos Coaster",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 4390,
-"field": "opened",
-"prec": "year",
-"ref": "Kosmos Coaster",
-"source": "coasterpedia",
-"value": "2003"
-},
-{
-"coaster_id": 4390,
-"field": "type",
-"prec": null,
-"ref": "Kosmos Coaster",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -204309,150 +204045,6 @@
 "field": "type",
 "prec": null,
 "ref": "Bob Racing",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
-"coaster_id": 4577,
-"field": "closed",
-"prec": "day",
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": "2013-08-31"
-},
-{
-"coaster_id": 4577,
-"field": "dur",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": 90
-},
-{
-"coaster_id": 4577,
-"field": "inv",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 4577,
-"field": "l",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": 1607.6
-},
-{
-"coaster_id": 4577,
-"field": "manu",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": "Zamperla"
-},
-{
-"coaster_id": 4577,
-"field": "model",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": "Powered Coaster Custom"
-},
-{
-"coaster_id": 4577,
-"field": "opened",
-"prec": "year",
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": "1998"
-},
-{
-"coaster_id": 4577,
-"field": "s",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": 21.7
-},
-{
-"coaster_id": 4577,
-"field": "type",
-"prec": null,
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
-"coaster_id": 4578,
-"field": "closed",
-"prec": "day",
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": "2013-08-31"
-},
-{
-"coaster_id": 4578,
-"field": "dur",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": 90
-},
-{
-"coaster_id": 4578,
-"field": "inv",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 4578,
-"field": "l",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": 1967.8
-},
-{
-"coaster_id": 4578,
-"field": "manu",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": "Soquet"
-},
-{
-"coaster_id": 4578,
-"field": "model",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": "Train de la Mine"
-},
-{
-"coaster_id": 4578,
-"field": "opened",
-"prec": "year",
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": "1994"
-},
-{
-"coaster_id": 4578,
-"field": "s",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"value": 26.8
-},
-{
-"coaster_id": 4578,
-"field": "type",
-"prec": null,
-"ref": "Rolling Thunder Mine Train",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -212825,30 +212417,6 @@
 "value": "2022"
 },
 {
-"coaster_id": 4856,
-"field": "closed",
-"prec": "year",
-"ref": "Window of the World (Guangdong)#Underground Exploration",
-"source": "coasterpedia",
-"value": "2017"
-},
-{
-"coaster_id": 4856,
-"field": "manu",
-"prec": null,
-"ref": "Window of the World (Guangdong)#Underground Exploration",
-"source": "coasterpedia",
-"value": "Beijing Shibaolai Amusement Equipment"
-},
-{
-"coaster_id": 4856,
-"field": "opened",
-"prec": "year",
-"ref": "Window of the World (Guangdong)#Underground Exploration",
-"source": "coasterpedia",
-"value": "2010"
-},
-{
 "coaster_id": 4858,
 "field": "closed",
 "prec": "day",
@@ -219737,22 +219305,6 @@
 "value": "2017"
 },
 {
-"coaster_id": 5226,
-"field": "closed",
-"prec": "day",
-"ref": "Kurashiki Tivoli Park#Bullet Train",
-"source": "coasterpedia",
-"value": "2008-12-31"
-},
-{
-"coaster_id": 5226,
-"field": "manu",
-"prec": null,
-"ref": "Kurashiki Tivoli Park#Bullet Train",
-"source": "coasterpedia",
-"value": "Sansei Technologies"
-},
-{
 "coaster_id": 5227,
 "field": "closed",
 "prec": "day",
@@ -225913,30 +225465,6 @@
 "value": "1993"
 },
 {
-"coaster_id": 5508,
-"field": "closed",
-"prec": "day",
-"ref": "Legoland Florida#Fiesta Express",
-"source": "coasterpedia",
-"value": "2008-11-16"
-},
-{
-"coaster_id": 5508,
-"field": "manu",
-"prec": null,
-"ref": "Legoland Florida#Fiesta Express",
-"source": "coasterpedia",
-"value": "Zamperla"
-},
-{
-"coaster_id": 5508,
-"field": "opened",
-"prec": "day",
-"ref": "Legoland Florida#Fiesta Express",
-"source": "coasterpedia",
-"value": "2004-11-26"
-},
-{
 "coaster_id": 5509,
 "field": "closed",
 "prec": "year",
@@ -228095,30 +227623,6 @@
 "ref": "Bridlington Fun Park#Crazy Mouse",
 "source": "coasterpedia",
 "value": "2004"
-},
-{
-"coaster_id": 5603,
-"field": "closed",
-"prec": "year",
-"ref": "Bridlington Fun Park#Runaway Train",
-"source": "coasterpedia",
-"value": "1990"
-},
-{
-"coaster_id": 5603,
-"field": "manu",
-"prec": null,
-"ref": "Bridlington Fun Park#Runaway Train",
-"source": "coasterpedia",
-"value": "Big Country Motioneering"
-},
-{
-"coaster_id": 5603,
-"field": "opened",
-"prec": "year",
-"ref": "Bridlington Fun Park#Runaway Train",
-"source": "coasterpedia",
-"value": "1989"
 },
 {
 "coaster_id": 5604,
@@ -232239,22 +231743,6 @@
 "ref": "Celoron Park#Loop-the-Loop",
 "source": "coasterpedia",
 "value": "1904"
-},
-{
-"coaster_id": 5806,
-"field": "opened",
-"prec": "year",
-"ref": "Fabrikus World#Pomme",
-"source": "coasterpedia",
-"value": "2005"
-},
-{
-"coaster_id": 5807,
-"field": "manu",
-"prec": null,
-"ref": "Fabrikus World#Wilde Maus",
-"source": "coasterpedia",
-"value": "Maurer Rides"
 },
 {
 "coaster_id": 5808,
@@ -244770,6 +244258,14 @@
 },
 {
 "coaster_id": 6373,
+"field": "closed",
+"prec": "year",
+"ref": "Roller Coaster (Suomen Tivoli)",
+"source": "coasterpedia",
+"value": "2026"
+},
+{
+"coaster_id": 6373,
 "field": "inv",
 "prec": null,
 "ref": "Roller Coaster (Suomen Tivoli)",
@@ -249103,6 +248599,350 @@
 "ref": "Fiorano GT Challenge",
 "source": "coasterpedia",
 "value": "Steel"
+},
+{
+"coaster_id": 6627,
+"field": "inv",
+"prec": null,
+"ref": "Wild Mouse (Primetime Carnival)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6627,
+"field": "manu",
+"prec": null,
+"ref": "Wild Mouse (Primetime Carnival)",
+"source": "coasterpedia",
+"value": "L&T Systems"
+},
+{
+"coaster_id": 6627,
+"field": "model",
+"prec": null,
+"ref": "Wild Mouse (Primetime Carnival)",
+"source": "coasterpedia",
+"value": "Wild Mouse 30x20"
+},
+{
+"coaster_id": 6627,
+"field": "opened",
+"prec": "year",
+"ref": "Wild Mouse (Primetime Carnival)",
+"source": "coasterpedia",
+"value": "2023"
+},
+{
+"coaster_id": 6627,
+"field": "type",
+"prec": null,
+"ref": "Wild Mouse (Primetime Carnival)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6628,
+"field": "manu",
+"prec": null,
+"ref": "Driving Terror",
+"source": "coasterpedia",
+"value": "Vekoma"
+},
+{
+"coaster_id": 6628,
+"field": "opened",
+"prec": "year",
+"ref": "Driving Terror",
+"source": "coasterpedia",
+"value": "2028"
+},
+{
+"coaster_id": 6628,
+"field": "type",
+"prec": null,
+"ref": "Driving Terror",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6638,
+"field": "closed",
+"prec": "year",
+"ref": "Drievliet Family Park#Jet Star",
+"source": "coasterpedia",
+"value": "1995"
+},
+{
+"coaster_id": 6638,
+"field": "manu",
+"prec": null,
+"ref": "Drievliet Family Park#Jet Star",
+"source": "coasterpedia",
+"value": "Schwarzkopf"
+},
+{
+"coaster_id": 6649,
+"field": "closed",
+"prec": "day",
+"ref": "Bosque Mágico#Zombie Ride",
+"source": "coasterpedia",
+"value": "2022-08-28"
+},
+{
+"coaster_id": 6649,
+"field": "manu",
+"prec": null,
+"ref": "Bosque Mágico#Zombie Ride",
+"source": "coasterpedia",
+"value": "Premier Rides"
+},
+{
+"coaster_id": 6649,
+"field": "opened",
+"prec": "day",
+"ref": "Bosque Mágico#Zombie Ride",
+"source": "coasterpedia",
+"value": "2015-07-31"
+},
+{
+"coaster_id": 6650,
+"field": "closed",
+"prec": "day",
+"ref": "Bosque Mágico#Tornado",
+"source": "coasterpedia",
+"value": "2022-08-28"
+},
+{
+"coaster_id": 6650,
+"field": "manu",
+"prec": null,
+"ref": "Bosque Mágico#Tornado",
+"source": "coasterpedia",
+"value": "Vekoma"
+},
+{
+"coaster_id": 6650,
+"field": "opened",
+"prec": "day",
+"ref": "Bosque Mágico#Tornado",
+"source": "coasterpedia",
+"value": "2001-04-07"
+},
+{
+"coaster_id": 6653,
+"field": "closed",
+"prec": "year",
+"ref": "Drayton Manor Resort#Klondike Gold Mine",
+"source": "coasterpedia",
+"value": "2004"
+},
+{
+"coaster_id": 6653,
+"field": "manu",
+"prec": null,
+"ref": "Drayton Manor Resort#Klondike Gold Mine",
+"source": "coasterpedia",
+"value": "Pinfari"
+},
+{
+"coaster_id": 6653,
+"field": "opened",
+"prec": "year",
+"ref": "Drayton Manor Resort#Klondike Gold Mine",
+"source": "coasterpedia",
+"value": "1984"
+},
+{
+"coaster_id": 6654,
+"field": "closed",
+"prec": "year",
+"ref": "Drayton Manor Resort#Super Dragon",
+"source": "coasterpedia",
+"value": "2007"
+},
+{
+"coaster_id": 6654,
+"field": "manu",
+"prec": null,
+"ref": "Drayton Manor Resort#Super Dragon",
+"source": "coasterpedia",
+"value": "Pinfari"
+},
+{
+"coaster_id": 6654,
+"field": "opened",
+"prec": "year",
+"ref": "Drayton Manor Resort#Super Dragon",
+"source": "coasterpedia",
+"value": "1984"
+},
+{
+"coaster_id": 6684,
+"field": "opened",
+"prec": "year",
+"ref": "Funland (Indonesia)#Dino Tracker",
+"source": "coasterpedia",
+"value": "2008"
+},
+{
+"coaster_id": 6755,
+"field": "closed",
+"prec": "year",
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"value": "2015"
+},
+{
+"coaster_id": 6755,
+"field": "inv",
+"prec": null,
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6755,
+"field": "manu",
+"prec": null,
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"value": "Golden Horse"
+},
+{
+"coaster_id": 6755,
+"field": "model",
+"prec": null,
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"value": "Spinning Coaster"
+},
+{
+"coaster_id": 6755,
+"field": "opened",
+"prec": "day",
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"value": "2012-07-07"
+},
+{
+"coaster_id": 6755,
+"field": "type",
+"prec": null,
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6779,
+"field": "closed",
+"prec": "month",
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "2021-11"
+},
+{
+"coaster_id": 6779,
+"field": "inv",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6779,
+"field": "manu",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "SBF Visa"
+},
+{
+"coaster_id": 6779,
+"field": "model",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "Dangle Coaster"
+},
+{
+"coaster_id": 6779,
+"field": "opened",
+"prec": "year",
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "2006"
+},
+{
+"coaster_id": 6779,
+"field": "type",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6837,
+"field": "inv",
+"prec": null,
+"ref": "TL*3 Coaster",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6837,
+"field": "manu",
+"prec": null,
+"ref": "TL*3 Coaster",
+"source": "coasterpedia",
+"value": "D.P.V. Rides"
+},
+{
+"coaster_id": 6837,
+"field": "model",
+"prec": null,
+"ref": "TL*3 Coaster",
+"source": "coasterpedia",
+"value": "Brucomela"
+},
+{
+"coaster_id": 6837,
+"field": "opened",
+"prec": "year",
+"ref": "TL*3 Coaster",
+"source": "coasterpedia",
+"value": "2007"
+},
+{
+"coaster_id": 6837,
+"field": "type",
+"prec": null,
+"ref": "TL*3 Coaster",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6997,
+"field": "closed",
+"prec": "year",
+"ref": "Bridlington Fun Park#Runaway Train",
+"source": "coasterpedia",
+"value": "1990"
+},
+{
+"coaster_id": 6997,
+"field": "manu",
+"prec": null,
+"ref": "Bridlington Fun Park#Runaway Train",
+"source": "coasterpedia",
+"value": "Big Country Motioneering"
+},
+{
+"coaster_id": 6997,
+"field": "opened",
+"prec": "year",
+"ref": "Bridlington Fun Park#Runaway Train",
+"source": "coasterpedia",
+"value": "1989"
 },
 {
 "coaster_id": 9,
@@ -334361,78 +334201,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 1342,
-"field": "dur",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": 100
-},
-{
-"coaster_id": 1342,
-"field": "h",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": 120.0
-},
-{
-"coaster_id": 1342,
-"field": "inv",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": 4
-},
-{
-"coaster_id": 1342,
-"field": "l",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": 1640.4
-},
-{
-"coaster_id": 1342,
-"field": "manu",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": "Intamin"
-},
-{
-"coaster_id": 1342,
-"field": "model",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": "Sit-Down/Looping"
-},
-{
-"coaster_id": 1342,
-"field": "opened",
-"prec": "year",
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": "1994"
-},
-{
-"coaster_id": 1342,
-"field": "s",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": 56.0
-},
-{
-"coaster_id": 1342,
-"field": "type",
-"prec": null,
-"ref": "The Wave (Drayton Manor)",
-"source": "enwiki",
-"value": "Steel"
-},
-{
 "coaster_id": 1343,
 "field": "dur",
 "prec": null,
@@ -337421,6 +337189,78 @@
 "field": "type",
 "prec": null,
 "ref": "Monster (Gröna Lund)",
+"source": "enwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 1597,
+"field": "dur",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": 100
+},
+{
+"coaster_id": 1597,
+"field": "h",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": 120.0
+},
+{
+"coaster_id": 1597,
+"field": "inv",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": 4
+},
+{
+"coaster_id": 1597,
+"field": "l",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": 1640.4
+},
+{
+"coaster_id": 1597,
+"field": "manu",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": "Intamin"
+},
+{
+"coaster_id": 1597,
+"field": "model",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": "Sit-Down/Looping"
+},
+{
+"coaster_id": 1597,
+"field": "opened",
+"prec": "year",
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": "1994"
+},
+{
+"coaster_id": 1597,
+"field": "s",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
+"source": "enwiki",
+"value": 56.0
+},
+{
+"coaster_id": 1597,
+"field": "type",
+"prec": null,
+"ref": "The Wave (Drayton Manor)",
 "source": "enwiki",
 "value": "Steel"
 },
@@ -344813,6 +344653,70 @@
 "field": "type",
 "prec": null,
 "ref": "Recoil (Wonderla Hyderabad)",
+"source": "enwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 3071,
+"field": "h",
+"prec": null,
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": 14.8
+},
+{
+"coaster_id": 3071,
+"field": "inv",
+"prec": null,
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": 0
+},
+{
+"coaster_id": 3071,
+"field": "l",
+"prec": null,
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": 419.9
+},
+{
+"coaster_id": 3071,
+"field": "manu",
+"prec": null,
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": "Zierer"
+},
+{
+"coaster_id": 3071,
+"field": "model",
+"prec": null,
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": "Force - One"
+},
+{
+"coaster_id": 3071,
+"field": "opened",
+"prec": "year",
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": "1993"
+},
+{
+"coaster_id": 3071,
+"field": "s",
+"prec": null,
+"ref": "Hundeprutten",
+"source": "enwiki",
+"value": 18.6
+},
+{
+"coaster_id": 3071,
+"field": "type",
+"prec": null,
+"ref": "Hundeprutten",
 "source": "enwiki",
 "value": "Steel"
 },
@@ -376425,6 +376329,54 @@
 "value": "Steel"
 },
 {
+"coaster_id": 6725,
+"field": "h",
+"prec": null,
+"ref": "Bat Coaster",
+"source": "frwiki",
+"value": 65.6
+},
+{
+"coaster_id": 6725,
+"field": "inv",
+"prec": null,
+"ref": "Bat Coaster",
+"source": "frwiki",
+"value": 2
+},
+{
+"coaster_id": 6725,
+"field": "l",
+"prec": null,
+"ref": "Bat Coaster",
+"source": "frwiki",
+"value": 1148.3
+},
+{
+"coaster_id": 6725,
+"field": "manu",
+"prec": null,
+"ref": "Bat Coaster",
+"source": "frwiki",
+"value": "Pinfari"
+},
+{
+"coaster_id": 6725,
+"field": "s",
+"prec": null,
+"ref": "Bat Coaster",
+"source": "frwiki",
+"value": 38.0
+},
+{
+"coaster_id": 6725,
+"field": "type",
+"prec": null,
+"ref": "Bat Coaster",
+"source": "frwiki",
+"value": "Steel"
+},
+{
 "coaster_id": 29,
 "field": "dur",
 "prec": null,
@@ -404815,6 +404767,150 @@
 "ref": "Capitale Express",
 "source": "nlwiki",
 "value": "Steel"
+},
+{
+"coaster_id": 6650,
+"field": "closed",
+"prec": "year",
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": "1999"
+},
+{
+"coaster_id": 6650,
+"field": "h",
+"prec": null,
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": 64.0
+},
+{
+"coaster_id": 6650,
+"field": "inv",
+"prec": null,
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": 2
+},
+{
+"coaster_id": 6650,
+"field": "l",
+"prec": null,
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": 1148.3
+},
+{
+"coaster_id": 6650,
+"field": "manu",
+"prec": null,
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": "Vekoma"
+},
+{
+"coaster_id": 6650,
+"field": "opened",
+"prec": "year",
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": "1982"
+},
+{
+"coaster_id": 6650,
+"field": "s",
+"prec": null,
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": 37.3
+},
+{
+"coaster_id": 6650,
+"field": "type",
+"prec": null,
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 6702,
+"field": "inv",
+"prec": null,
+"ref": "Dipsy Doodle",
+"source": "nlwiki",
+"value": 0
+},
+{
+"coaster_id": 6702,
+"field": "type",
+"prec": null,
+"ref": "Dipsy Doodle",
+"source": "nlwiki",
+"value": "Steel"
+},
+{
+"coaster_id": 6731,
+"field": "closed",
+"prec": "year",
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": "2021"
+},
+{
+"coaster_id": 6731,
+"field": "dur",
+"prec": null,
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": 60
+},
+{
+"coaster_id": 6731,
+"field": "h",
+"prec": null,
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": 20.0
+},
+{
+"coaster_id": 6731,
+"field": "inv",
+"prec": null,
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": 0
+},
+{
+"coaster_id": 6731,
+"field": "l",
+"prec": null,
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": 68.9
+},
+{
+"coaster_id": 6731,
+"field": "manu",
+"prec": null,
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": "Sunkid"
+},
+{
+"coaster_id": 6731,
+"field": "opened",
+"prec": "year",
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": "2017"
+},
+{
+"coaster_id": 6731,
+"field": "s",
+"prec": null,
+"ref": "Vliegende Schatkist (De Valkenier)",
+"source": "nlwiki",
+"value": 24.9
 },
 {
 "coaster_id": 5,
@@ -533072,6 +533168,7 @@
 "name": "Roller Coaster",
 "park": "Suomen Tivoli",
 "raw": {
+"closed": "2026",
 "country": "Finland",
 "inversions": "0",
 "lift/launch": "Chain lift hill",
@@ -533082,7 +533179,7 @@
 "park": "Suomen Tivoli",
 "product": "Mini Mega Coaster MM29",
 "riders/train": "24",
-"status": "operating",
+"status": "in storage",
 "track_material": "Steel",
 "units": "metric",
 "video": "5Gqpz-umNKJ"
@@ -631630,6 +631727,7 @@
 "acceleration_mph": "55.9",
 "capacity": "700",
 "caption": "SpeedMonster in 2013",
+"carspertrain": "3",
 "cost": "€7.5 million",
 "designer": "Stengel Engineering",
 "duration": "1:09",
@@ -631645,8 +631743,11 @@
 "name": "SpeedMonster",
 "opened": "April 23, 2006",
 "restriction_in": "55",
+"ridersperrow": "2",
+"rowspercar": "2",
 "speed_mph": "55.9",
 "status": "Open",
+"trains": "2",
 "type": "Steel",
 "type2": "Launched"
 },
@@ -685522,6 +685623,19 @@
 "source": "osm"
 },
 {
+"lat": 44.0542657,
+"lon": -71.1081471,
+"name": "Cranmore Mountain Coaster",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"name": "Cranmore Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"ref": "way/1017192431",
+"source": "osm"
+},
+{
 "lat": 44.0534842,
 "lon": -71.1066942,
 "name": "Cranmore Mountain Coaster",
@@ -685641,6 +685755,19 @@
 "tunnel": "yes"
 },
 "ref": "way/1018328564",
+"source": "osm"
+},
+{
+"lat": 41.0488358,
+"lon": -75.3485659,
+"name": "Appalachian Express Mountain Coaster",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"name": "Appalachian Express Mountain Coaster",
+"railway": "narrow_gauge"
+},
+"ref": "way/1018357453",
 "source": "osm"
 },
 {
@@ -693135,10 +693262,8 @@
 "lit": "yes",
 "name": "Alpsee Coaster",
 "operator": "BergWelt GmbH & Co.KG",
-"phone": "+49 8325 252",
 "source": "Bavaria Satellite;GPS",
 "tourism": "attraction",
-"website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
 "wheelchair": "no"
 },
 "ref": "way/26647244",
@@ -693165,6 +693290,27 @@
 "wheelchair": "no"
 },
 "ref": "way/27500540",
+"source": "osm"
+},
+{
+"lat": 47.5608901,
+"lon": 10.1394832,
+"name": "Alpsee Coaster",
+"park": null,
+"raw": {
+"attraction": "alpine_coaster",
+"fee": "yes",
+"leisure": "track",
+"lit": "yes",
+"name": "Alpsee Coaster",
+"operator": "BergWelt GmbH & Co.KG",
+"phone": "+49 8325 252",
+"source": "Bavaria Satellite;GPS",
+"tourism": "attraction",
+"website": "https://www.alpsee-bergwelt.de/spass/alpsee-coaster.html",
+"wheelchair": "no"
+},
+"ref": "way/27500541",
 "source": "osm"
 },
 {
@@ -706584,6 +706730,20 @@
 "status": "linked"
 },
 {
+"coaster_id": 6650,
+"method": "name+park",
+"ref": "Bosque Mágico#Tornado",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6649,
+"method": "name+park",
+"ref": "Bosque Mágico#Zombie Ride",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 4757,
 "method": "name+park",
 "ref": "Bostanci Luna Park#Elma Kurdu",
@@ -706759,7 +706919,7 @@
 "status": "linked"
 },
 {
-"coaster_id": 5603,
+"coaster_id": 6997,
 "method": "name+park",
 "ref": "Bridlington Fun Park#Runaway Train",
 "source": "coasterpedia",
@@ -712352,6 +712512,20 @@
 "status": "linked"
 },
 {
+"coaster_id": 6653,
+"method": "name+park",
+"ref": "Drayton Manor Resort#Klondike Gold Mine",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6654,
+"method": "name+park",
+"ref": "Drayton Manor Resort#Super Dragon",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3092,
 "method": "name+coords",
 "ref": "Dream Coaster (Dream City)",
@@ -712513,6 +712687,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6638,
+"method": "name+park",
+"ref": "Drievliet Family Park#Jet Star",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 6609,
 "method": "name+park",
 "ref": "Drievliet Family Park#Xtreme",
@@ -712523,6 +712704,13 @@
 "coaster_id": 2549,
 "method": "name+park",
 "ref": "Drifter (Sochi Park)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6628,
+"method": "name+park",
+"ref": "Driving Terror",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -713350,14 +713538,28 @@
 "method": "name+park",
 "ref": "Fabrikus World#Pomme",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6668,
+"method": "name+park",
+"ref": "Fabrikus World#Pomme",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 5807,
 "method": "name+park",
 "ref": "Fabrikus World#Wilde Maus",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6669,
+"method": "name+park",
+"ref": "Fabrikus World#Wilde Maus",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 3412,
@@ -714792,7 +714994,14 @@
 "method": "name+coords",
 "ref": "Flying Dragon (First World Indoor Theme Park)",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6981,
+"method": "name+coords",
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 171,
@@ -715586,6 +715795,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6684,
+"method": "name+park",
+"ref": "Funland (Indonesia)#Dino Tracker",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 5930,
 "method": "name+park",
 "ref": "Funland Hayling Island#Funlandasaurus",
@@ -716024,7 +716240,14 @@
 "method": "name+coords",
 "ref": "Galaxi (Riverview Park & Waterworld)",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6804,
+"method": "name+park",
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 3846,
@@ -718859,7 +719082,14 @@
 "method": "name+park",
 "ref": "Hoverla (Oktyabrskiy Park)",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6890,
+"method": "name+coords",
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 4134,
@@ -720297,13 +720527,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 4869,
-"method": "name+park",
-"ref": "Julianatoren#Roller Coaster",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 4868,
 "method": "name+park",
 "ref": "Julianatoren#Texas Twister",
@@ -721400,7 +721623,14 @@
 "method": "name+park",
 "ref": "Kosmos Coaster",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6707,
+"method": "name+park",
+"ref": "Kosmos Coaster",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 193,
@@ -721547,7 +721777,14 @@
 "method": "name+park",
 "ref": "Kurashiki Tivoli Park#Bullet Train",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6705,
+"method": "name+park",
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 6030,
@@ -722121,7 +722358,14 @@
 "method": "name+coords",
 "ref": "Legoland Florida#Fiesta Express",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6708,
+"method": "name+park",
+"ref": "Legoland Florida#Fiesta Express",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 1279,
@@ -727546,7 +727790,14 @@
 "method": "name+coords",
 "ref": "Papa Wutz' Achterbahn",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6964,
+"method": "name+coords",
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 234,
@@ -730811,7 +731062,7 @@
 "status": "linked"
 },
 {
-"coaster_id": 3884,
+"coaster_id": 6779,
 "method": "name+park",
 "ref": "Roller Coaster (Sparky’s Hayat)",
 "source": "coasterpedia",
@@ -730969,7 +731220,14 @@
 "method": "name+coords",
 "ref": "Rolling Thunder Mine Train",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6689,
+"method": "name+coords",
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 1943,
@@ -734297,6 +734555,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6755,
+"method": "name+park",
+"ref": "Spinning Coaster (Victory Kingdom)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 4681,
 "method": "name+park",
 "ref": "Spinning Coaster (Western Playland)",
@@ -735686,6 +735951,13 @@
 "coaster_id": 1401,
 "method": "name+park",
 "ref": "T-Rex Family Coaster",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6837,
+"method": "name+park",
+"ref": "TL*3 Coaster",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -737409,7 +737681,14 @@
 "method": "name+park",
 "ref": "Tobot Train",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6738,
+"method": "name+park",
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 2939,
@@ -740786,6 +741065,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6627,
+"method": "name+park",
+"ref": "Wild Mouse (Primetime Carnival)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 2019,
 "method": "name+park",
 "ref": "Wild Mouse (Quassy Amusement Park)",
@@ -741301,7 +741587,14 @@
 "method": "name+coords",
 "ref": "Window of the World (Guangdong)#Underground Exploration",
 "source": "coasterpedia",
-"status": "linked"
+"status": "ambiguous"
+},
+{
+"coaster_id": 6857,
+"method": "name+park",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"source": "coasterpedia",
+"status": "ambiguous"
 },
 {
 "coaster_id": 2355,
@@ -749186,6 +749479,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 3071,
+"method": "approved",
+"ref": "Hundeprutten",
+"source": "enwiki",
+"status": "linked"
+},
+{
 "coaster_id": 1667,
 "method": "name+park",
 "ref": "Huracan (Belantis)",
@@ -751916,7 +752216,7 @@
 "status": "linked"
 },
 {
-"coaster_id": 1342,
+"coaster_id": 1597,
 "method": "name+park",
 "ref": "The Wave (Drayton Manor)",
 "source": "enwiki",
@@ -753753,6 +754053,13 @@
 "coaster_id": 470,
 "method": "wikidata",
 "ref": "Baron 1898",
+"source": "frwiki",
+"status": "linked"
+},
+{
+"coaster_id": 6725,
+"method": "name+park",
+"ref": "Bat Coaster",
 "source": "frwiki",
 "status": "linked"
 },
@@ -758146,6 +758453,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6702,
+"method": "name+park",
+"ref": "Dipsy Doodle",
+"source": "nlwiki",
+"status": "linked"
+},
+{
 "coaster_id": 3281,
 "method": "wikidata",
 "ref": "Disco Twister",
@@ -760421,6 +760735,13 @@
 "status": "ambiguous"
 },
 {
+"coaster_id": 6650,
+"method": "name+park",
+"ref": "Tornado (Bosque Mágico)",
+"source": "nlwiki",
+"status": "linked"
+},
+{
 "coaster_id": 1306,
 "method": "wikidata",
 "ref": "Tornado (Salitre Magico)",
@@ -760585,6 +760906,13 @@
 "coaster_id": 29,
 "method": "wikidata",
 "ref": "Viper (Six Flags Magic Mountain)",
+"source": "nlwiki",
+"status": "linked"
+},
+{
+"coaster_id": 6731,
+"method": "name+park",
+"ref": "Vliegende Schatkist (De Valkenier)",
 "source": "nlwiki",
 "status": "linked"
 },
@@ -763788,6 +764116,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6687,
+"method": "name+coords",
+"ref": "node/810658058",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 2454,
 "method": "approved",
 "ref": "node/8141946978",
@@ -764565,6 +764900,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 3340,
+"method": "approved",
+"ref": "way/1017192435",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 1322,
 "method": "name+coords",
 "ref": "way/1017915964",
@@ -764589,6 +764931,13 @@
 "coaster_id": 2933,
 "method": "name+coords",
 "ref": "way/1018328564",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 1326,
+"method": "approved",
+"ref": "way/1018545105",
 "source": "osm",
 "status": "linked"
 },
@@ -765114,6 +765463,13 @@
 "coaster_id": 5138,
 "method": "name+coords",
 "ref": "way/1136147334",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 6763,
+"method": "name+coords",
+"ref": "way/1136375130",
 "source": "osm",
 "status": "linked"
 },
@@ -766343,6 +766699,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6700,
+"method": "name+coords",
+"ref": "way/1523101457",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 3377,
 "method": "name+coords",
 "ref": "way/1523101458",
@@ -766483,6 +766846,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6839,
+"method": "name+coords",
+"ref": "way/1548010027",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 2709,
 "method": "name+coords",
 "ref": "way/1548566061",
@@ -766542,6 +766912,13 @@
 "coaster_id": 1355,
 "method": "name+coords",
 "ref": "way/1575079016",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 6820,
+"method": "name+coords",
+"ref": "way/1578302793",
 "source": "osm",
 "status": "linked"
 },
@@ -767113,6 +767490,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6589,
+"method": "approved",
+"ref": "way/26647244",
+"source": "osm",
+"status": "linked"
+},
+{
 "coaster_id": 711,
 "method": "name+coords",
 "ref": "way/276758284",
@@ -767627,6 +768011,13 @@
 "coaster_id": 917,
 "method": "name+coords",
 "ref": "way/411222846",
+"source": "osm",
+"status": "linked"
+},
+{
+"coaster_id": 6703,
+"method": "name+coords",
+"ref": "way/411292264",
 "source": "osm",
 "status": "linked"
 },
@@ -870228,6 +870619,10 @@ null
 ]
 },
 "coasterpedia|Roller Coaster (Suomen Tivoli)": {
+"closed": [
+"2026",
+"year"
+],
 "inv": [
 0,
 null
@@ -1006410,6 +1006805,7 @@ null
 "osm|way/1003665942": {},
 "osm|way/1012185444": {},
 "osm|way/1012579734": {},
+"osm|way/1017192431": {},
 "osm|way/1017192433": {},
 "osm|way/1017192435": {},
 "osm|way/1017203353": {},
@@ -1006418,6 +1006814,7 @@ null
 "osm|way/1018277344": {},
 "osm|way/1018287742": {},
 "osm|way/1018328564": {},
+"osm|way/1018357453": {},
 "osm|way/1018545103": {},
 "osm|way/1018545105": {},
 "osm|way/101863280": {
@@ -1007172,6 +1007569,7 @@ null
 },
 "osm|way/26647244": {},
 "osm|way/27500540": {},
+"osm|way/27500541": {},
 "osm|way/276758284": {},
 "osm|way/279641737": {
 "opened": [
@@ -1010375,5 +1010773,5 @@ null
 ]
 }
 },
-"retrieved": "2026-12-13"
+"retrieved": "2026-12-14"
 }

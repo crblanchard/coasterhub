@@ -8200,6 +8200,13 @@
 "coaster_id": 0,
 "decision": "reject",
 "kind": "add",
+"ref": "Myrtle Waves Water Park#Ride Name Here#",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
 "ref": "Myrtle Waves Water Park#Ride Name Here##",
 "source": "coasterpedia"
 },
@@ -14197,7 +14204,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Q124288848",
 "source": "wikidata"
@@ -14386,7 +14393,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Q1426900",
 "source": "wikidata"
@@ -14687,7 +14694,7 @@
 },
 {
 "coaster_id": 0,
-"decision": "approve",
+"decision": "reject",
 "kind": "add",
 "ref": "Q28649619",
 "source": "wikidata"
@@ -19243,6 +19250,13 @@
 "source": "enwiki"
 },
 {
+"coaster_id": 3071,
+"decision": "approve",
+"kind": "match",
+"ref": "Hundeprutten",
+"source": "enwiki"
+},
+{
 "coaster_id": 1214,
 "decision": "approve",
 "kind": "match",
@@ -20426,10 +20440,24 @@
 "source": "osm"
 },
 {
+"coaster_id": 3340,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1017192435",
+"source": "osm"
+},
+{
 "coaster_id": 1326,
 "decision": "reject",
 "kind": "match",
 "ref": "way/1018545103",
+"source": "osm"
+},
+{
+"coaster_id": 1326,
+"decision": "approve",
+"kind": "match",
+"ref": "way/1018545105",
 "source": "osm"
 },
 {
@@ -20885,6 +20913,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "way/259294803",
+"source": "osm"
+},
+{
+"coaster_id": 6589,
+"decision": "approve",
+"kind": "match",
+"ref": "way/26647244",
 "source": "osm"
 },
 {
@@ -21872,6 +21907,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q3036455",
+"source": "wikidata"
+},
+{
+"coaster_id": 4725,
+"decision": "approve",
+"kind": "match",
+"ref": "Q30642331",
 "source": "wikidata"
 },
 {
@@ -24245,6 +24287,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Didi'Land|coasterpedia:Drakkar (Didi'Land)",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Dinosaur Planet|coasterpedia:Driving Terror",
 "source": ""
 },
 {
@@ -29810,6 +29859,13 @@
 "decision": "approve",
 "kind": "park",
 "ref": "Pretpark de Valkenier|coasterpedia:De Valkenier#Green Snake",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
+"ref": "Primetime Carnival|coasterpedia:Wild Mouse (Primetime Carnival)",
 "source": ""
 },
 {

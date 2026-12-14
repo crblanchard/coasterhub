@@ -44,6 +44,11 @@
 "coaster_id": 6598,
 "method": "name+coords",
 "qid": "Q7646145"
+},
+{
+"coaster_id": 6653,
+"method": "name+park",
+"qid": "Q1774843"
 }
 ],
 "matches": {
@@ -1442,7 +1447,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Morgan"
 },
 "type": {
 "cites_rcdb": false,
@@ -11571,6 +11576,45 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q98016144"
+},
+"874": {
+"captainCoaster": null,
+"facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 89
+},
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 116.5
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 935.0
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "1988"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 47.0
+}
+},
+"label": "Boomerang",
+"method": "name+coords",
+"osm": null,
+"qid": "Q30742297"
 },
 "875": {
 "captainCoaster": null,
@@ -24997,7 +25041,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -25009,6 +25053,20 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q14754866"
+},
+"4725": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Sesquicentennial Cyclone",
+"method": "approved",
+"osm": null,
+"qid": "Q30642331"
 },
 "5136": {
 "captainCoaster": null,
@@ -29891,7 +29949,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -39874,7 +39932,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Morgan"
 },
 "type": {
 "cites_rcdb": false,
@@ -43586,5 +43644,5 @@
 }
 }
 },
-"retrieved": "2026-12-13"
+"retrieved": "2026-12-14"
 }
