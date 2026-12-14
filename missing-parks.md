@@ -7,6 +7,8 @@ give you real coords for all of them eventually." Colorado and Hong Kong got
 Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
 (143), and Carter sent Keansburg and Old Town. Still guessed:
 
+- Rick's new parks (469, 2026-12-14): all 105 non-travelling parks in 469 are town/city-level
+  Wikidata estimates (several share a city centre: the Almaty, Astana and Moscow parks).
 - Sparky's (468, 2026-12-14): city centres for Abu Dhabi, Jeddah, Dammam, Fujairah, Howtat Bani Tamim,
   Medina, Jizan, Dawadmi, Ras al-Khaimah, Dubai, Abha; Funtura at Lulu Mall Kochi. Riyadh, Ta'if and
   Al Mubarraz are OSM points. Riyadh's seven rides share one park (malls unknown).
