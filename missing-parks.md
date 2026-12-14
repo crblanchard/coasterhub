@@ -341,7 +341,6 @@ linked as the same ride (one credit across parks).
 - International Dream Exchange Fair (Japan) — Fantasilandia's Raptor (as Dream Thunder)
 - VulQano Park — Fantasilandia's Cyclon (as Krákaton)
 - Trans Studio Bali — Pleasure Island's Boomerang; Trans Studio Mini — its Mini Mine Train
-- Dixie Landin' — Hafan y Môr's Boomerang (as Ragin' Cajun)
 - Family Fun — Tivoli Karolinelund's Looping, Kålormen and Boomerang
 - PPS Park Platja d'Aro — Montjuïc's Ciclón; Coney Island Park — its Loco Ratón
 - Parque de Atracciones de Zaragoza — Montjuïc's Vikingo (as Ramses)
@@ -353,6 +352,14 @@ Rows missing at parks we DO have: Walibi Belgium's Grand 8 (Walibi Rhône-Alpes'
 Morey's Piers' Jumbo Jet (Salitre's Tornado, its first stop), Knoebels' Whirlwind, Adventure Island's Tidal Wave Spinning
 Coaster (if it is our UK Adventure Island).
 
+## Added 2026-12-14, pins ESTIMATED (Wikipedia rate-limited the lookup)
+- Nut Tree Park (Vacaville, CA), Florida Parc (Brochon, France), Silk Road Dreamland
+  (Jiayuguan city centre).
+- Relocation stop not in the DB: Fun Fair Park (Gilbeau's Galaxi, between Pontchartrain
+  Beach and Dixie Landin').
+- Suzhou Amusement Land is its own RCDB park, separate from Forest World: needs its
+  coaster pages.
+
 ## Boomerang parks (Carter's RCDB model list, 2026-11-06)
 
 Every park with a Vekoma Boomerang that is not in the database, in RCDB's
@@ -360,11 +367,8 @@ order. Page 1 is done (162-166). Next sweeps Carter wants: SLCs, then maybe
 Zierer Tivolis ("that will have a ton"), and TOGO Ultra Twisters (Carter, 2026-11-06).
 
 Page 2: done (migrations 170-174, 2026-11-06).
-Page 3: American Adventure Theme Park, Dixie Landin' (also Hafan y Môr's
-Boomerang), Wonderla Bangalore / Hyderabad / Kochi, Enchanted Kingdom, Fantawild
-Dreamland, Fantawild Adventure, Oriental Heritage, Fantawild Asian Legend, Silk
-Road Dreamland, Aladdin's Kingdom, Trimper Rides, World Expo Park, Floraland
-Continent Park.
+Page 3: done (World Expo Park, Silk Road Dreamland 2026-12-14) except Floraland
+Continent Park (Qingdao's Boomerang went there as Whirly Roller Coaster; needs its page).
 Page 4: done.
 
 ## Added from page 2, still to link (2026-11-06)
