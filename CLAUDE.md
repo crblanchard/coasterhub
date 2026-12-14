@@ -232,7 +232,8 @@ No `site-updates.json` entry for data (see above).
   unbuilt there, no opening date) is left out too (Carter, 2026-12-01, migrations
   297-298). Its open_reviews 'add' row gets decision 'storage' with the source's
   status as the note; the review offers it again once a re-import changes that.
-- Skip rides that closed last century unless Carter asks for them.
+- Rides that closed last century go in like any other (Carter, 2026-12-14: "forget that
+  old pre-2000 rule"; it used to say skip them unless he asked).
 - Future rides: `yr` = the opening year, opened `'2027'`/`year`; the site shows
   them as Under construction. Unnamed ones are called `Unknown`.
 - Model: no model when Carter says so; NULL beats a guess.
