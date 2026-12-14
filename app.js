@@ -1157,9 +1157,46 @@
   // A park's former name worth saying: not the current one minus its city in
   // brackets ("Boomers!" under "Boomers! (El Cajon)" is only how the site told
   // two parks apart) or minus punctuation (Carter, 2026-12-11).
+  // A park's alias is shown as "Formerly ..." only when it reads as a different
+  // name. Near-copies stay in the data (search and list imports match on them)
+  // but are not shown (Carter, 2026-12-14, of "Woodlands Park, Maidenhead" on
+  // Woodlands Park (Maidenhead): "find similar parks where former names are very
+  // very similar"): the same words give or take filler (Park, Family, Resort,
+  // the town in a qualifier: Barth / Barth Family, Heide Park / Heide Park
+  // Resort, Woodlands Park, Maidenhead / Woodlands Park (Maidenhead)), or a
+  // spelling slip of two letters or fewer (Friezeitpark). Paramount's Kings
+  // Island or Six Flags Kentucky Kingdom still show: those words are the name.
+  var PARK_FILLER = /^(the|and|of|park|parc|parque|amusement|amusements|theme|family|families|travelling|resort|fec|inc|zoo|water)$/;
+  function parkWords(t) {
+    return String(t || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+  }
+  // The qualifier's words: in brackets, after a comma, or after " - ".
+  function parkPlaceWords(t) {
+    var s = String(t || ""), q = [];
+    s.replace(/\(([^)]*)\)/g, function (m, x) { q.push(x); return ""; });
+    var c = s.replace(/\([^)]*\)/g, "").split(/,| - /); if (c.length > 1) q = q.concat(c.slice(1));
+    return parkWords(q.join(" "));
+  }
+  function nearName(a, b) {
+    var x = parkWords(a), y = parkWords(b), place = parkPlaceWords(a).concat(parkPlaceWords(b));
+    var extra = function (p, q) { return p.filter(function (w) { return q.indexOf(w) < 0; }); };
+    var filler = function (ws) { return ws.every(function (w) { return PARK_FILLER.test(w) || place.indexOf(w) >= 0; }); };
+    if (filler(extra(x, y)) && filler(extra(y, x))) return true;
+    var s = x.join(""), t = y.join("");
+    if (Math.min(s.length, t.length) < 8 || Math.abs(s.length - t.length) > 2) return false;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= t.length; j++) prev[j] = j;
+    for (i = 1; i <= s.length; i++) {
+      cur = [i];
+      for (j = 1; j <= t.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (s[i - 1] === t[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[t.length] <= 2;
+  }
   function parkPastName(former, current) {
     var x = squashName(former);
-    return !!x && x !== squashName(current);
+    return !!x && x !== squashName(current) && !nearName(former, current);
   }
   function formerNames(list, id, current) {
     var seen = {};

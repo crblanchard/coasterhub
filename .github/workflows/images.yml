@@ -22,7 +22,7 @@ name: Coaster photos from the open sources
 
 on:
   schedule:
-    - cron: '23 12 * * 1'   # Mondays, after the open-data refresh
+    - cron: '23 20 * * 0'  # Sundays, after the open-data refresh (both moved from Monday, 2026-12-14)
   workflow_dispatch:
     inputs:
       sources:

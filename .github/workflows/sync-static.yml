@@ -11,7 +11,7 @@ on:
   # week)"), Mondays after the open-data and photo refreshes, so the fallback
   # JSON never drifts far even when nobody starts it by hand.
   schedule:
-    - cron: '47 13 * * 1'
+    - cron: '47 22 * * 0'
 
 # Debounce. While you keep editing, each new ping starts a fresh run and cancels
 # the previous one, so only the run after your LAST edit survives. Together with

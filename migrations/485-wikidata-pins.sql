@@ -20,3 +20,8 @@ UPDATE parks SET lat = 41.20391, lon = -96.0204 WHERE name = 'Fun-Plex';        
 -- nowhere. Carter: "ridge rider is a butterfly kinda thing at a park in maidenhead so
 -- it's okay". Park added, pin ESTIMATED at Woodlands Park village.
 INSERT INTO parks (name, lat, lon, region, travel) SELECT 'Woodlands Park (Maidenhead)', 51.5045, -0.7400, 'United Kingdom', 0 WHERE NOT EXISTS (SELECT 1 FROM parks WHERE name = 'Woodlands Park (Maidenhead)');
+
+-- Carter, on the park page's "Formerly Maidenhead Play Area, Woodlands Park, Maidenhead":
+-- "remove all former names here please". (Near-copies elsewhere are hidden by
+-- app.js parkPastName, not deleted: search and list imports still match on them.)
+DELETE FROM park_aliases WHERE park = 'Woodlands Park (Maidenhead)';

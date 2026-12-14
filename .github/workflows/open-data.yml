@@ -16,7 +16,7 @@ name: Load open dataset into D1
 
 on:
   schedule:
-    - cron: '43 9 * * 1'   # Mondays, after the nightly backup
+    - cron: '43 17 * * 0'  # Sundays 17:43 UTC: GitHub starts weekly jobs 12+ hours late, so this lands Monday morning (Carter, 2026-12-14)
   workflow_dispatch:
     inputs:
       file:
