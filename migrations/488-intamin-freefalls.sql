@@ -1,0 +1,5 @@
+-- 488, Carter 2026-12-14: "make Intamin FreeFalls a category". Every coaster whose model
+-- is Intamin FreeFall joins; 216 now lists it so later ones join too.
+INSERT INTO clone_groups (name, note, created) SELECT 'Intamin FreeFalls', 'Intamin FreeFall (2026-12-14)', date('now') WHERE NOT EXISTS (SELECT 1 FROM clone_groups WHERE name = 'Intamin FreeFalls');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', 'Intamin FreeFalls', (SELECT COUNT(*) FROM coasters c WHERE c.model = 'Intamin FreeFall' AND NOT EXISTS (SELECT 1 FROM clone_members m WHERE m.coaster = c.id)), json_object('made', 1, 'via', '488') WHERE NOT EXISTS (SELECT 1 FROM activity WHERE kind = 'clone_set' AND detail LIKE '%"via":"488"%');
+INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM coasters c, clone_groups g WHERE g.name = 'Intamin FreeFalls' AND c.model = 'Intamin FreeFall' AND NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id);
