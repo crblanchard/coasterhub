@@ -1,4 +1,4 @@
-# Rick Bannister's credits vs CoasterHub
+# Rick Bannister's credits vs Coaster Hub
 
 Source: bannister.org/coasters/order.htm, fetched 2026-12-14. `steel-wood.json` (3,304) and
 `powered.json` (243) hold every credit with `st`: have / missing (park is on the site, ride
