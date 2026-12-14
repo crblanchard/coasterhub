@@ -409,3 +409,4 @@ Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it ha
 - Frankie's Fun Park (Columbia), (North Charleston), (Cumming): pins estimated from street addresses; Cumming is the planned Bagwell Dr site (2026-12-14).
   - Waiting (Carter, 2026-12-14): Orion at VDNKh was ALSO once called Attrapark, but it is a different park from our Attrapark (Izmaylovsky Park). Our 'Attrapark' and 'Attrapark (VVC)' rows may mix the two; do not merge or rename until Carter says.
 - Magic Planet (Alexandria) and (6th of October City), Egypt: pins estimated at City Centre Alexandria and Mall of Egypt (2026-12-14).
+- RM Roma Land (Dammam): pin estimated in central Dammam (2026-12-14).
