@@ -13,6 +13,8 @@ session was started on a feature branch. **Except major changes — ask first** 
 such as bottom bar on mobile. It's pretty good as is so just looking for improvements"*).
 Navigation, page structure, a redesign of a whole page, anything that moves where things live:
 propose it and wait. Fixes and small improvements still go straight to `main`.
+**The name is "Coaster Hub", two words**, in replies, pages and copy (Carter, 2026-12-14:
+"coaster hub two spaces again please"); `coasterhub` only in the domain and code.
 And keep replies short: say what changed once (no migration numbers in replies;
 Carter, 2026-12-04: "I don't need migration number every time"),
 and leave out the local test-harness narration (still run the checks; just don't report them).
