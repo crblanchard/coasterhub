@@ -1914,7 +1914,7 @@ async function getPostLaunch(env) {
     const raw = await q("SELECT r.source, r.ref, r.k, r.v FROM open_raw r JOIN open_reviews o ON o.kind = 'add' AND o.decision = 'storage' AND o.source = r.source AND o.ref = r.ref WHERE r.k IN ('closed','fate','opened','section','status') ORDER BY r.k");
     for (const x of raw) { const k = x.source + "|" + x.ref; nowFp.set(k, (nowFp.has(k) ? nowFp.get(k) + "|" : "") + x.k + "=" + (x.v == null ? "" : x.v)); }
   }
-  const addDone = new Set(reviews.filter(r => r.kind === "add" && (r.decision !== "storage" || (nowFp.get(r.source + "|" + r.ref) || "") === (r.note || ""))).map(r => r.source + "|" + r.ref));
+  const addDone = new Set(reviews.filter(r => r.kind === "add" && (r.decision !== "storage" || (nowFp.get(r.source + "|" + r.ref) || "") === (r.note || ""))).map(r => r.source + "|" + String(r.ref).replace(/#+$/, "")));
   const home = new Map(same.map(s => [s.coaster, s.ride]));
   const riders = new Map();
   for (const r of rides) { const g = home.get(r.coaster_id) || r.coaster_id; riders.set(g, (riders.get(g) || 0) + 1); }
@@ -1945,7 +1945,10 @@ async function getPostLaunch(env) {
   // Travelling fairs are flagged: Carter brings traditional parks in first.
   const fairPark = new Set((await q("SELECT name FROM parks WHERE travel = 1")).map(p => p.name));
   const addList = adds.map(a => ({ ...a, fair: fairPark.has(a.park) ? 1 : 0, refs: JSON.parse(a.refs || "[]").map(r => ({ ...r, name: item.get(r.source + "|" + r.ref) || null })) }))
-    .filter(a => a.refs.length && !addDone.has(a.refs[0].source + "|" + a.refs[0].ref) && !here.has(openSquash(a.name) + "|" + a.park));
+    .filter(a => a.refs.length && // Trailing "#"s dropped on both sides: an empty table cell made the same row's
+    // ref grow or lose them between refreshes, so a reject never stuck ("Ride Name
+    // Here" at Pavilion Park, rejected five times; Carter, 2026-12-14).
+    !addDone.has(a.refs[0].source + "|" + String(a.refs[0].ref).replace(/#+$/, "")) && !here.has(openSquash(a.name) + "|" + a.park));
   // Parks not on the site, with their coasters, for Carter to check first.
   const parkDone = new Set(reviews.filter(r => r.kind === "park").map(r => r.ref));
   const parkNames = new Set((await q("SELECT name FROM parks")).map(p => p.name.toLowerCase()));
