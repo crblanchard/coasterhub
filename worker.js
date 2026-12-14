@@ -3448,8 +3448,12 @@ function foldActivity(rows) {
   };
   for (const r of rows) {
     if (String(r.at).length <= 10) { out.push(r); continue; }
-    if (g && g.anchor - atMs(r.at) > FOLD_MS) flush();
-    if (!g) g = { anchor: atMs(r.at), members: [] };
+    // Chained: a batch runs on while each change is within two hours of the
+    // one after it, so an addition an hour all day is one line, not one per
+    // two-hour window (Carter, 2026-12-14: "keep it all together").
+    if (g && g.last - atMs(r.at) > FOLD_MS) flush();
+    if (!g) g = { members: [] };
+    g.last = atMs(r.at);
     g.members.push(r);
   }
   flush();
@@ -3466,10 +3470,11 @@ async function getActivity(env, limit, ridersOnly, fold) {
     "ORDER BY at DESC, id DESC LIMIT ?"
   ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), ...(fold ? foldKinds : []), limit).all();
   if (fold) {
-    // Every coaster row back to the oldest of the others (a day of margin for
-    // the two `at` formats sorting apart), so a batch is counted whole.
+    // Every coaster row back to the oldest of the others (three days of margin:
+    // the two `at` formats sort apart, and a chained batch can run long), so a
+    // batch is counted whole.
     const oldest = results.length >= limit ? atMs(results[results.length - 1].at) : NaN;
-    const since = isNaN(oldest) ? "" : new Date(oldest - 86400000).toISOString().slice(0, 10);
+    const since = isNaN(oldest) ? "" : new Date(oldest - 3 * 86400000).toISOString().slice(0, 10);
     const fr = await env.DB.prepare(
       "SELECT id, at, actor, kind, subject, n, detail FROM activity WHERE kind IN (" +
       foldKinds.map(() => "?").join(",") + ") AND at >= ? ORDER BY at DESC, id DESC LIMIT 5000"

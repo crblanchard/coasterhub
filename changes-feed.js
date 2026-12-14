@@ -400,8 +400,8 @@
   }
 
   // A batch of database changes is one line (Carter, 2026-12-01): every coaster
-  // added, merged, relocated, renamed, removed or updated within two hours of
-  // the newest of them (Carter, 2026-12-14: "auto group additions within 2 hrs
+  // added, merged, relocated, renamed, removed or updated, chained while each is
+  // within two hours of the next (Carter, 2026-12-14: "auto group additions within 2 hrs
   // to one item"), when there are 5 or more, reads "339 coasters added,
   // 12 merged and 3 relocated". Park merges and renames and model changes keep
   // their own lines; so does anything riders did. The worker folds them the
@@ -415,11 +415,15 @@
     var cluster = new Array(list.length), groups = [];
     for (var i = 0; i < list.length; i++) {
       if (cluster[i] != null || !FOLD[list[i].kind] || isDayOnly(list[i].at)) continue;
-      var anchor = atTime(list[i].at), g = { first: i, members: [] };
+      // Chained, not a fixed window: the batch runs on while each change is
+      // within two hours of the one before it (Carter, 2026-12-14: an update
+      // an hour all day should end as one line, "keep it all together").
+      var last = atTime(list[i].at), g = { first: i, members: [] };
       for (var k = i; k < list.length; k++) {
         var e = list[k];
-        if (!isDayOnly(e.at) && anchor - atTime(e.at) > FOLD_MS) break;
-        if (FOLD[e.kind] && cluster[k] == null && !isDayOnly(e.at)) { cluster[k] = groups.length; g.members.push(e); }
+        if (isDayOnly(e.at) || !FOLD[e.kind] || cluster[k] != null) continue;
+        if (last - atTime(e.at) > FOLD_MS) break;
+        cluster[k] = groups.length; g.members.push(e); last = atTime(e.at);
       }
       groups.push(g);
     }

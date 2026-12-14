@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-14T03:28:09Z",
-   "text": "Database additions and friends' rankings within two hours now group into one line, matching on Home and /updates. Also: a subtle page shade, and moved rides count as defunct only once every stop closes."
+   "at": "2026-12-14T03:47:06Z",
+   "text": "Database additions and friends' rankings now group into one line while each follows the last within two hours. Also: a subtle page shade, and moved rides count as defunct only once every stop closes."
   },
   {
    "at": "2026-12-13T22:43:47Z",
