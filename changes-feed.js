@@ -342,18 +342,22 @@
   // right, and six rows saying "Batman clones category modified" is noise about
   // one afternoon's decision. It chains on the SUBJECT rather than the actor,
   // because the actor on an admin write is nobody.
-  var GROUP_MS = 60 * 60 * 1000;
+  //
+  // Two hours, not one, since 2026-12-14 (Carter: "same two-hour breakdown"
+  // as /updates), and a rider's run no longer has to be unbroken in the list:
+  // on You & friends another friend's line in between used to split one
+  // sitting into three "ranked 5 new coasters" lines.
+  var GROUP_MS = 2 * 60 * 60 * 1000;
   var GROUPS = { ranking: 1, credits: 1, clone_set: 1 };
   var BY_SUBJECT = { clone_set: 1 };
   function groupRuns(list){
-    var out = [];
+    var out = [], open = {};
     list.forEach(function(e){
-      var last = out[out.length - 1];
-      var same = BY_SUBJECT[e.kind] ? (last && last.subject === e.subject)
-                                    : (last && last.actor === e.actor);
-      if (GROUPS[e.kind] && last && last.kind === e.kind && same
-          && !isDayOnly(e.at) && !isDayOnly(last.at)
-          && atTime(last.at) - atTime(e.at) < GROUP_MS) {
+      var key = GROUPS[e.kind] ? e.kind + '|' + (BY_SUBJECT[e.kind] ? e.subject : e.actor) : null;
+      var last = key ? open[key] : null;
+      if (last && !isDayOnly(e.at) && !isDayOnly(last.at)
+          && atTime(last._oldest || last.at) - atTime(e.at) < GROUP_MS) {
+        last._oldest = e.at;
         var a = last.detail || {}, b = e.detail || {};
         // Whichever half of the run created it, the run created it. `last` is
         // the newer, so its member count is the one that survives.
@@ -388,17 +392,22 @@
         }
         return;
       }
-      out.push(Object.assign({}, e, { detail: Object.assign({}, e.detail) }));
+      var copy = Object.assign({}, e, { detail: Object.assign({}, e.detail) });
+      if (key) open[key] = copy;
+      out.push(copy);
     });
     return out;
   }
 
   // A batch of database changes is one line (Carter, 2026-12-01): every coaster
-  // added, merged, relocated, renamed, removed or updated within 15 minutes of
-  // the newest of them, when there are 10 or more, reads "339 coasters added,
+  // added, merged, relocated, renamed, removed or updated within two hours of
+  // the newest of them (Carter, 2026-12-14: "auto group additions within 2 hrs
+  // to one item"), when there are 5 or more, reads "339 coasters added,
   // 12 merged and 3 relocated". Park merges and renames and model changes keep
-  // their own lines; so does anything riders did.
-  var FOLD_MS = 15 * 60 * 1000, FOLD_MIN = 10;
+  // their own lines; so does anything riders did. The worker folds them the
+  // same way (?fold=1, foldActivity) so a short list counts the whole batch:
+  // Home read 40 rows and said "28 added" where /updates said 115.
+  var FOLD_MS = 2 * 60 * 60 * 1000, FOLD_MIN = 5;
   var FOLD = { coaster_added: 'added', coaster_merged: 'merged', same_ride_set: 'relocated', coaster_renamed: 'renamed',
                coaster_deleted: 'removed', coaster_edited: 'updated', model_assigned: 'updated', clone_set: 'categorized' };
   var FOLD_ORDER = ['added', 'merged', 'relocated', 'renamed', 'removed', 'updated', 'categorized'];
@@ -527,7 +536,7 @@
       var full = !limit && !WHO && !NOT;
       var riders = full ? fetch('/api/activity?limit=300&riders=1').then(function(r){ return r.ok ? r.json() : { events: [] }; }).catch(function(){ return { events: [] }; })
                         : Promise.resolve({ events: [] });
-      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(40, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1' : ''))
+      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(40, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1' : '&fold=1'))
         .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); }), site, me, riders])
         .then(function(both){
           var j = both[0], blocked = (both[2] && both[2].blocked) || [];

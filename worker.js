@@ -3417,13 +3417,66 @@ const FEED_HIDDEN = ["clone_set", "clone_removed",
 // home page's You & friends: a day of adding parks writes thousands of
 // coaster_added rows, which buried every ride in the last 300 rows (2026-11-20).
 const RIDER_FEED_KINDS = ["rides", "credits", "ranking", "ride_removed", "user_added", "claimed", "import", "day_edited"];
-async function getActivity(env, limit, ridersOnly) {
-  const { results } = await env.DB.prepare(
+// A batch of database changes reads as one line (changes-feed.js foldAdds has
+// the same rule): coaster rows added, merged, relocated, renamed or removed
+// within two hours of the newest of them, five or more, become one
+// "coaster_bulk" event carrying the counts. Done here for ?fold=1 because the
+// page only ever sees `limit` rows: Home read 40 and said "28 coasters added"
+// for the batch /updates called 115 (Carter, 2026-12-14: "it should always be
+// consistent").
+const FOLD_KINDS = { coaster_added: "added", coaster_merged: "merged", same_ride_set: "relocated",
+                     coaster_renamed: "renamed", coaster_deleted: "removed" };
+const FOLD_MS = 2 * 60 * 60 * 1000, FOLD_MIN = 5;
+const atMs = at => {
+  const s = String(at || "");
+  if (s.length <= 10) return Date.parse(s);
+  return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s.replace(" ", "T") : s.replace(" ", "T") + "Z");
+};
+function foldActivity(rows) {
+  const out = [];
+  let g = null;
+  const flush = () => {
+    if (!g) return;
+    if (g.members.length < FOLD_MIN) out.push(...g.members);
+    else {
+      const counts = {};
+      for (const m of g.members) counts[FOLD_KINDS[m.kind]] = (counts[FOLD_KINDS[m.kind]] || 0) + 1;
+      out.push({ id: "b" + g.members[0].id, at: g.members[0].at, actor: null, kind: "coaster_bulk",
+                 subject: null, n: g.members.length, detail: JSON.stringify({ counts }) });
+    }
+    g = null;
+  };
+  for (const r of rows) {
+    if (String(r.at).length <= 10) { out.push(r); continue; }
+    if (g && g.anchor - atMs(r.at) > FOLD_MS) flush();
+    if (!g) g = { anchor: atMs(r.at), members: [] };
+    g.members.push(r);
+  }
+  flush();
+  return out;
+}
+async function getActivity(env, limit, ridersOnly, fold) {
+  const foldKinds = Object.keys(FOLD_KINDS);
+  fold = fold && !ridersOnly;
+  let { results } = await env.DB.prepare(
     "SELECT id, at, actor, kind, subject, n, detail FROM activity " +
     "WHERE kind NOT IN (" + FEED_HIDDEN.map(() => "?").join(",") + ") " +
     (ridersOnly ? "AND kind IN (" + RIDER_FEED_KINDS.map(() => "?").join(",") + ") " : "") +
+    (fold ? "AND kind NOT IN (" + foldKinds.map(() => "?").join(",") + ") " : "") +
     "ORDER BY at DESC, id DESC LIMIT ?"
-  ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), limit).all();
+  ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), ...(fold ? foldKinds : []), limit).all();
+  if (fold) {
+    // Every coaster row back to the oldest of the others (a day of margin for
+    // the two `at` formats sorting apart), so a batch is counted whole.
+    const oldest = results.length >= limit ? atMs(results[results.length - 1].at) : NaN;
+    const since = isNaN(oldest) ? "" : new Date(oldest - 86400000).toISOString().slice(0, 10);
+    const fr = await env.DB.prepare(
+      "SELECT id, at, actor, kind, subject, n, detail FROM activity WHERE kind IN (" +
+      foldKinds.map(() => "?").join(",") + ") AND at >= ? ORDER BY at DESC, id DESC LIMIT 5000"
+    ).bind(...foldKinds, since).all();
+    results = results.concat(foldActivity(fr.results))
+      .sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
+  }
   const names = await env.DB.prepare("SELECT slug, name FROM users").all();
   const by = {};
   for (const u of names.results) by[u.slug] = u.name;
@@ -4339,7 +4392,7 @@ export default {
       // Public read: the feed says what changed, never who is allowed to change it.
       if (request.method === "GET" && path === "/api/activity") {
         const n = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 500);
-        return json(await getActivity(env, n, url.searchParams.get("riders") === "1"));
+        return json(await getActivity(env, n, url.searchParams.get("riders") === "1", url.searchParams.get("fold") === "1"));
       }
       const um = path.match(/^\/api\/user\/([a-z0-9-]+)$/i);
       if (request.method === "GET" && um) {

@@ -4158,7 +4158,11 @@
       var at = "Rode it at " + parkName(away.park) + (away.name !== c.name ? " (as " + away.name + ")" : "");
       return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + ' got else" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
         + '<span class="tick else" title="' + E(at) + '">*</span>'
-        + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + (opts.ctx ? (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') + ' \u00b7 ' : '') + '<i class="else">*' + E(at.charAt(0).toLowerCase() + at.slice(1)) + '</i>' + (opts.beside ? ' ' + opts.beside : '') + '</span></span>'
+        // "Rode it at ..." waits until the row is opened, on a line of its own
+        // under the name (Carter, 2026-12-14: on a phone it cut off "so quick").
+        + '<span class="two"><span class="cn">' + E(c.name) + '</span>'
+        + (opts.ctx || opts.beside ? '<span class="pk">' + (opts.ctx ? (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') : '') + (opts.beside ? ' ' + opts.beside : '') + '</span>' : '')
+        + '<span class="elsel">*' + E(at) + '</span></span>'
         + '<span class="end">' + (opts.end != null ? opts.end : lifeTag(c, opts.val)) + '</span></a>';
     }
     // opts.add (the database pages, 2026-10-02: "every coaster row let you
@@ -4890,6 +4894,15 @@
   function searchFor(items, q, max) {
     var nq = norm(q), cq = nq.replace(/ /g, "");
     if (!nq) return [];
+    // "boomerang model" (Carter, 2026-12-14: "there are a thousand coasters
+    // called boomerang"): the word "model" asks for model pages, so they go
+    // first, then whatever the rest of the query finds on its own.
+    var bare = (" " + nq + " ").replace(/ models? /g, " ").trim();
+    if (bare && bare !== nq) {
+      var both = searchFor(items.filter(function (it) { return it.k === "model"; }), bare, max)
+        .concat(searchFor(items, bare, max)), once = {};
+      return both.filter(function (it) { if (once[it.h]) return false; once[it.h] = 1; return true; }).slice(0, max || 40);
+    }
     var toks = nq.split(" ");
     var hits = [], seenH = {};
     items.forEach(function (it) {
