@@ -38,9 +38,17 @@ def clean(v):
     v = re.sub(r"'{2,}", '', v)
     return re.sub(r'\s+', ' ', v).strip()
 
+# Rides Coaster Hub counts as coasters that Coasterpedia files under its general
+# "Infobox ride" (Carter, 2026-12-14: Intamin's freefalls were never pulled). A
+# page with that infobox is kept only when its product links to one of these.
+RIDE_PRODUCTS = ['Free Fall (Intamin product)']
+
 def infobox(text):
     m = re.search(r'\{\{\s*Infobox roller coaster', text, re.I)
-    if not m: return None
+    if not m:
+        m = re.search(r'\{\{\s*Infobox ride\b', text, re.I)
+        if not m or not any(re.search(r'\|\s*product\s*=\s*\[\[\s*' + re.escape(t).replace('\\ ', '[ _]'), text, re.I) for t in RIDE_PRODUCTS):
+            return None
     # The infobox runs to its matching }}; templates nest inside it.
     i, depth = m.start(), 0
     j = i
@@ -80,6 +88,16 @@ while True:
     if 'continue' not in j: break
     cont = {'eicontinue': j['continue']['eicontinue']}
     time.sleep(1)
+# Pages linking to a RIDE_PRODUCTS page (infobox() keeps only the ones whose
+# product is it).
+for prod in RIDE_PRODUCTS:
+    cont = {}
+    while True:
+        j = get(dict(action='query', list='backlinks', bltitle=prod, blnamespace=0, bllimit='max', **cont))
+        titles += [p['title'] for p in j['query']['backlinks'] if p['title'] not in titles]
+        if 'continue' not in j: break
+        cont = {'blcontinue': j['continue']['blcontinue']}
+        time.sleep(1)
 print(len(titles), 'pages', file=sys.stderr)
 
 import os; os.makedirs(os.path.dirname(OUT), exist_ok=True)

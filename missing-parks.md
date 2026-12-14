@@ -359,6 +359,7 @@ Coaster (if it is our UK Adventure Island).
   Beach and Dixie Landin').
 - Floraland (Wenjiang, Chengdu): pin estimated beside Floraland Continent Park.
 - Woodlands Park (Maidenhead) (Ridge Rider's park, pinned at the village) — 485.
+- Sea Train Land (Minato-ku, Nagoya; pinned at Nagoya Port's Garden Pier) — 490.
 - 485 moved 12 estimated pins to Wikidata's (Trans Studio Bali/Cibubur, Wonderland Sydney, Zygo Park, Rocky Glen, Kid Parc, Fun-Plex, Escape, Parque Diversiones, Fun City (Halland), Halmstad Äventyrsland, Dream World Water Park); strike them from the lists above when next tidying.
 - Qingdao International Beer City is not in the DB: Floraland Continent Park's Whirly
   Roller Coaster ran there first as Boomerang (dates unknown).
