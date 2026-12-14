@@ -52,3 +52,7 @@ SELECT (SELECT MAX(id) FROM coasters) + ROW_NUMBER() OVER (), v.* FROM (VALUES
 ) v WHERE NOT EXISTS (SELECT 1 FROM coasters c WHERE c.name = v.column1 AND c.park = v.column2);
 INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_added', c.name, NULL, json_object('id', c.id, 'park', c.park, 'via', 'sql') FROM coasters c WHERE c.park IN ('Floraland Continent Park', 'Floraland') AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'coaster_added' AND json_extract(a.detail, '$.id') = c.id);
 -- Then re-run 216 (Baby Roller Coaster joins Zamperla Family Gravity Coasters).
+-- Veteor Roller Coaster's page (sent after): Wuhan Fute Small Vertical Ring Roller
+-- Coaster, 1,082.7 ft, 39.4 ft, 31.1 mph, 1 inversion, 2:00. RCDB keeps the park
+-- map's spelling "Veteor" (the Chinese says Meteor), so the name stays.
+UPDATE coasters SET manu = 'Wuhan Fute Amusement Rides', l = 1082.7, h = 39.4, s = 31.1, inv = 1, dur = 120 WHERE park = 'Floraland Continent Park' AND name = 'Veteor Roller Coaster' AND manu IS NULL;
