@@ -14,7 +14,8 @@ Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
   Estimated: Salam Mall, Dareen Mall, Alnoor Mall, Mazyad Mall, Al Hokair Time (Mecca city centre);
   still the old city centre or 468 point: Hayat Mall (old Riyadh point), Aziz Mall, Mall of Dhahran,
   Al Rashid Mega Mall, Lulu Mall Fujairah, Almaken, Al Rashid Mall Jizan, Aseer Mall, Al Ahsa Mall,
-  Almakan Mall, RAK Mall, Al Ghurair Centre. Funtura at Lulu Mall Kochi.
+  Almakan Mall, RAK Mall, Al Ghurair Centre. Funtura (Kochi) at Lulu Mall Kochi; Funtura
+  Thiruvananthapuram, Bangalore, Al Khobar and Lucknow (473) are city centres.
 
 - Storyland (Las Piñas) (from SM Southmall's position) and Storyland (Quezon City) (city centre only) — 466, 2026-12-14
 - VinWonders Cửa Hội (Cửa Lò, Nghệ An; from the beach's position) and VinWonders Wave Park (Hưng Yên; from its Plus Code XX2M+HHX) — 464, 2026-12-14
