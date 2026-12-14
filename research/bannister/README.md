@@ -1,0 +1,794 @@
+# Rick Bannister's credits vs CoasterHub
+
+Source: bannister.org/coasters/order.htm, fetched 2026-12-14. `steel-wood.json` (3,304) and
+`powered.json` (243) hold every credit with `st`: have / missing (park is on the site, ride
+not found) / missing_park (park not found). Matching is by name, so some "missing" rides are
+on the site under another name, and some "missing_park" parks are under another name.
+
+## Steel / wood: have 2415, missing 365, park missing 524
+
+### Park on the site, ride missing
+
+- **Adventure City Dead Sea**: Brucomela
+- **Adventure Coast Southport**: Indiana's Lost World (closed)
+- **Adventure Island Delhi**: Air Pogo (closed)
+- **Adventurers Family Entertainment Center**: TL*3 Coaster
+- **Akiyoshidai Safari Land**: Super Coaster
+- **Almaty Central Park**: Caterpillar
+- **Alpen Park**: Alpen Blizzard
+- **Alton Towers**: Thirteen, Octonauts Adventure
+- **American Fairs – Amusements of America**: Magic Dragon (closed), Wacky Worm
+- **American Fairs – Deggeller Attractions**: Orient Express, Wacky Worm, Mine Bender
+- **American Fairs – Reithoffer Shows**: Iron Dragon, Western Mouse, Orient Express
+- **American Fairs – Strates Shows**: Wacky Worm
+- **Amigoland**: La Pomme
+- **Ankara Luna Park**: Galaxi
+- **Astana Central Park**: Joker Coaster, Wacky Worm
+- **Atlantic Beach Park**: Dragon Coaster (closed)
+- **Australian Fairs – Joylands**: Jurassic Rollercoaster
+- **Bagatelle**: Ragondingue (closed)
+- **Beijing World Park**: Canyon Adventure (closed)
+- **Big Center Park**: Brucomela (closed)
+- **Billing Aquadrome**: Big Apple (closed)
+- **Binjiang Forest Park**: Pine Forest Flying Mouse
+- **Boomers Long Island**: Roller Coaster (closed)
+- **Borjomi Central Park**: Typhoon (closed)
+- **Bosque Magico**: Tornado (closed)
+- **Bostanci Luna Park**: Twister Coaster
+- **Brazilian Fairs – Ita Center Park**: Brucomela
+- **Brean Theme Park**: Crazy Loop (closed)
+- **Canpol Wonderland**: Spinning Coaster, Sky Train
+- **Carnival Kingdom**: Speed Track
+- **Carousel Park Adventure Island**: Crazy Mouse (closed)
+- **Century Amusement Park**: Old Gold Mine Coaster (closed), SLC Over Water (closed), Spinning Coaster (closed)
+- **Chelyuskintsev Park**: Flitzer
+- **Chernivtsi Central Park**: Hoverla
+- **City Park Almetyevsk**: Formula Viatti
+- **City Park Gelendzhik**: Dalmatian Coaster, Formula 1, Caterpillar (closed)
+- **Crab Island Resort**: Hanging Roller Coaster (closed)
+- **Crystal World**: Aqua Dive
+- **Czech Fairs – Lunapark Jan Novy**: Horská Draha
+- **De Valkenier**: Vliegende Schatkist (closed)
+- **Dino World**: Roller Coaster
+- **Discovery World**: Mine Express, Gravity Max
+- **Discoveryland**: Dizzy Love & Passion
+- **Disneyland Paris Studios**: Avengers Assemble, Crush's Coaster, RC Racer
+- **Drayton Manor**: Klondike Gold Mine (closed), Super Dragon (closed)
+- **Dream World Water Park**: Dream Splash
+- **Dreamland**: Wild Mouse (closed), Blue Coaster (closed), Looping Star (closed), Scenic Railway (closed), Beehive Coaster, Pinball X (closed)
+- **Dreamland Amusement & Water Park**: Roller Coaster
+- **Dutch Fairs – Buwalda, Colin**: Big Roller Coaster (closed)
+- **E-World**: Camel Back, Hurricane
+- **Eifelpark**: Familien-Achterbahn (closed)
+- **Electric Amusement Park**: Tornado, Caterpillar
+- **English Fairs – Woodward, John**: Mine Train
+- **Erlebnispark Steinau**: Pendelbahn
+- **Erse Park Uetze**: Butterfly (closed), Butterfly
+- **EsselWorld**: Zipper Dipper (closed), Aqua Dive (closed), Big Apple (closed)
+- **Fabrikus World**: Pomme (closed), Wilde Maus (closed), Bad Trip (closed)
+- **Family Luna Parkı**: Galaksi (closed), Elma Kurdu (closed)
+- **Family Park Almaty**: Cyclone (closed), Roller Coaster
+- **Family Park Skazka**: Shrek (closed)
+- **Fantasiana**: Fridolin's Zauberexpress
+- **Fantasiland**: Bassotto, Roller Coaster (closed)
+- **Fantasy World**: Anaconda
+- **Fantawild Adventure Zhengzhou**: Mount Tanggula
+- **Fantawild Dreamland Wuhu**: Golden Whirlwind
+- **Farglory Ocean Park**: Wally Whales Adventure
+- **Festival des Enfants**: Brucomela
+- **Festivalgate**: Delphis (closed)
+- **Floraland**: Revolving Pulley (closed), Dragon Rider (closed)
+- **Floraland Continent Park**: Cyclone Roller Coaster, Extreme Motorbike Coaster, Overwater Roller Coaster, Garden Roller Coaster, Cobra Roller Coaster
+- **Florya Lunapark**: Dragon
+- **Formosan Aboriginal Culture Village**: Mayan Adventure
+- **Fort Jefferson Fun Park**: Gold Rush Express (closed)
+- **French Fairs – Guevar**: La Pomme
+- **French Fairs – Vancraeyenest, Tony**: La Pomme
+- **Fuji-Q Highland**: Rock'n Roll Duncan (closed)
+- **Fun City**: Flying Bus (closed), Aqua Shoot
+- **Fun City Bawadi**: Spinning Coaster (closed)
+- **Fun City Marina**: Shark Coaster (closed)
+- **Fun Haven**: Crazy 8
+- **Fun Land**: Grand Prix (closed)
+- **Fun Land of Fredericksburg**: Jett Star (closed)
+- **Fun Land Towyn**: Z40 Roller Coaster (closed), Crazy Caterpillar (closed), Runaway Train
+- **Fun Park at Mall of Africa**: Spinning Coaster
+- **Fun Stop**: Dragon Wagon (closed)
+- **Fun Town at Micke Grove**: Roller Coaster (closed)
+- **Fun Valley**: Water Shoot
+- **Fun World Bangalore**: Space Vehicles (closed), Loop Roller Coaster
+- **Fun World Batam**: Jungle Coaster (closed)
+- **Funcenter**: Montanha Russa (closed)
+- **Funland**: Buzz Coaster, Dino Tracker
+- **Funland at the Tropicana**: Wild Mouse (closed), Wacky Worm (closed)
+- **Funny Land**: Grand Huit
+- **Funny-World**: Goldminen Express (closed), Adlerflug
+- **Funtasia**: Rollercoaster (closed)
+- **Furuvik**: Lilla Bergbanan (closed)
+- **Future Kid Salmiya**: Family Coaster
+- **Gagarin Park Chelyabinsk**: Wild Train (closed)
+- **Galaxy**: Spinning Coaster
+- **Genting SkyWorlds**: Flying Coaster (closed), Rolling Thunder Mine Train (closed)
+- **German Fairs – FTE Ahrend**: Drifting Coaster (closed)
+- **German Fairs – Kaiser, Edmund**: Wilder Clown
+- **German Fairs – Schneider, August**: Berg & Tal (closed)
+- **Global Village**: Mumbai Xpress
+- **Gongqing Forest Park**: Inertia Roller Coaster (closed), Roller Coaster (closed), Golden Dragon Coaster (closed), Inertia Roller Coaster, Golden Dragon Coaster
+- **Gunma Safari Park**: Jet Coaster (closed)
+- **Gyeongju World**: Space Tour (closed)
+- **Güven Lunapark**: Crocodile (closed)
+- **Hangzhou Paradise**: Double Loop Coaster (closed)
+- **Hannibal Park**: Grand Huit
+- **Happy Land Dah Dah**: Speedy
+- **Happy Valley Beijing**: Jungle Racing (closed), Crystal Wing, Golden Wings in Snowfield, Extreme Rusher (closed), Harvest Time (closed)
+- **Happy Valley Chengdu**: Fly Over Mediteranean, Dragon in Clouds, Dragon in Snowfield, Magic Carpet
+- **Happy Valley Shanghai**: Blue Moon Speed
+- **Happylon Adventure Park**: Cosmic
+- **Hefei Happy Island**: Shuttle Loop Coaster (closed)
+- **Holly Park**: Alpina Bobs (closed), Family Coaster (closed)
+- **Holnemvolt Park**: Spinning Coaster (closed)
+- **Honey Lake Entertainment City**: Double Loop Coaster (closed)
+- **Hong Kong Disneyland**: RC
+- **In The Game Funtrackers**: Storm Chaser
+- **Jacquou Parc**: Speedy Gonzales
+- **Jardin d'Acclimatation**: Fils du Dragon (closed)
+- **Jawa Timur Park 2**: Shark Coaster
+- **Joyland Amusement Park**: Dipsy Doodle (closed)
+- **Jubilee Park**: Puss in Boots
+- **Just Kidding Family Fun Fair**: Family Coaster (closed)
+- **Kamine Park**: Dream Coaster
+- **Karaganda Central Park**: Caterpillar
+- **Kariya-shi Kotsu Jido Yuen**: Kids Coaster
+- **Karolinelund**: Looping (closed)
+- **Kid Parc**: Pomme
+- **Koaland**: Chenille
+- **Koriyama Dreamland**: Jet Coaster
+- **Kurashiki Tivoli Park**: Odin Express (closed)
+- **La Récré des 3 Curés**: Grand Huit
+- **Land of Make Believe**: Twisted Timbers
+- **Le Pal**: Azteca
+- **Legendia**: Cyklon (closed), Kosmos Coaster (closed)
+- **Legoland Florida**: Fiesta Express (closed)
+- **Liberty City Fun**: Shark Trip
+- **Lina World**: Super Coaster (closed), Scramble Coaster (closed), Jetcoaster Discovery
+- **Loro Parque**: Orca
+- **Luna Lunapark A.Ş. Çekmeköy**: Formula 1
+- **Luna Park 'Carousel' on Poklonnaya Hill**: Victory Transport (closed), Armored Train (closed)
+- **Luna Park Carousel**: Caterpillar
+- **Luna Park Cocco**: Brucomela
+- **Luna Park Happyland**: Gusenitsa (closed)
+- **Luna Park Maltepe**: Brokomela
+- **Luna Park Neptun**: Brucomela
+- **Luna Park NYC**: Big Apple (closed)
+- **Luna Park Saturn**: Love Train
+- **Luna Park Vityazevo**: Roller Coaster (closed)
+- **Luna Park Yerevan**: American Mountain (closed), Boat
+- **Lunapark**: Jurassic Park (closed), Horská Draha (closed)
+- **Lunapark Argeles sur Mer**: Le Cobra, Roller Coaster
+- **Lunapark Cannes**: Jungle Road
+- **Lunapark Cap d'Agde**: Roller-Coaster (closed), Speedy (closed)
+- **Lunapark Carnon**: Toboggan (closed)
+- **Lunapark de Barcarès**: Roller Coaster (closed), King Dragon (closed)
+- **Lunapark Fréjus**: Grand Huit (closed)
+- **Lunapark La Palmyre**: Mouse Coaster
+- **Lunapark Palavas-les-flots**: Magic Pomme
+- **Lunapark Sowiński**: Tajfun
+- **Lusail Winter Wonderland**: Snow Dash, Sky Coaster, Qitar Al Rayan, Ooredoo 5G
+- **Magic Park**: Montania (closed), Bruco Mela (closed)
+- **Magic Park Verden**: Die Eiserne Schlange
+- **Magic Planet Mirdif South**: Cosmic Spin (closed)
+- **Mangyongdae Funfair**: Kwansong Tancha
+- **Marina Circus**: Pierrot Coaster (closed)
+- **Marine World**: Magic Space (closed)
+- **Mexican Fairs – Grupo Garcia**: Cyclone (closed), Oruga, Gus, Wacky Worm (2003), Wacky Worm (1998)
+- **MGM Dizzee World**: Reindeer Coaster, Water Coaster
+- **Miroku no Sato**: Imomushi-Kun
+- **MOI Park**: Pir Döndü
+- **Movie Park Germany**: MP-Xpress
+- **Mundo Divertido**: Montaña Rusa (closed)
+- **Nanhu Dream Land**: Worm Coaster, Pine Forest Flying Mouse (closed), Dream Explorer (closed)
+- **Nascar Speed Park**: Speedway Draft
+- **Neo Geo Family**: Montanha Russa
+- **Nigloland**: Bat Coaster (closed)
+- **O-World**: Baby Airplane, Wild Storm
+- **O. D. Pavilion**: Zyklon Roller Coaster (closed)
+- **Ocean Beach Amusement Park**: Log Ride (closed)
+- **Ocean Beach Park**: Roadrunner Roller Coaster
+- **Oriental Heritage Wuhu**: Land of Lost Souls
+- **Parc d'Attractions Marseillan-Plage**: Roller Coaster (closed), Pomme Enchantée
+- **Park Aquarium**: Brucomela (closed)
+- **Park Rozrywki**: Kolejka Górska
+- **Parko Paliatso Luna Park**: Brucomela
+- **Parque de la Selva**: Spinning Coaster, Oruga
+- **Parque Quiqueland**: Gusanito
+- **Peppa Pig Park Germany**: Papa Wutz Achterbahn
+- **Polish Fairs – Europark Krasnal**: Dragon
+- **Polish Fairs – Lunapark Alfa-Star**: Smok
+- **Polish Fairs – Lunapark Henry**: Kolejka Górska
+- **Polish Fairs – Lunapark Hynek Fiala**: Ice Ride
+- **Polish Fairs – Lunapark Josef Pech**: GT Coaster
+- **Polish Fairs – Lunapark Komar**: Avengers, Dirt Rally
+- **Polish Fairs – Lunapark Luna**: Jaguar Racing
+- **Polish Fairs – Lunapark Maja**: Dragon
+- **Polish Fairs – Lunapark Mirolandia**: Dragon
+- **Polish Fairs – Lunapark Robland**: Euromir
+- **Pomerania Fun Park**: Dragon
+- **Porto Europa**: Round and Round (closed)
+- **Rabkoland**: Lux Torpeda (closed), Wiking Coaster
+- **Revolution Park**: Typhoon, Caterpillar
+- **Rincón de los Niños**: Gusanito Manzana
+- **Riverview Park and Waterworld**: Orient Express (closed), Galaxi (closed), Mouse Coaster (closed)
+- **Russian Fairs – Antonio Luna-Park**: DTM Racing
+- **Safari Park**: Bruco Verde
+- **Schwaben Park**: Caterpillar Express
+- **Sendai Highland**: Loop the Loop (closed)
+- **Shanghai Wild Animal Park**: Family Roller Coaster
+- **Shining Waters Family Fun Park**: Swing's Safari Express
+- **Sincan Luna Park**: Elma Kurdu (closed)
+- **Sindbad Amusement Park**: Big Apple (closed)
+- **Space City**: Satellite Coaster (closed)
+- **Spanish Fairs – Atracciones V. Bañuls S.L.**: Super Ratón (Purple), Super Ratón (Pink), Megabross (Red/Blue)
+- **Sparky's Mazyad**: Speedy Coaster (closed)
+- **Sparky's Mushrif**: Crazy Twister (closed)
+- **Sparky's Panorama**: Formula Fun
+- **Sparky's RAK**: Speedy Coaster
+- **Sparky's Salam**: Dragon Coaster
+- **Star City**: Blizzard (closed), Dragon Express (closed)
+- **Star Park**: Shark Coaster
+- **Storyland Southmall**: Silver Streak (closed)
+- **Sun Park**: Jungle Mouse (closed), Spinning Coaster (closed), Mine Coaster (closed), Rainbow Children Coaster, Space Travel (closed), Crazy Skateboard (closed)
+- **Super Park**: Speedy
+- **Suzhou Amusement Land**: Suspended Looping Coaster (closed), Jungle Flying (closed), Small Whirlwind Coaster (closed)
+- **Ta Aidonakia Luna Park**: Alexandros (closed)
+- **Tashkent Central Park**: Cyclon Coaster
+- **Tianhe Park**: Fruit Worm Coaster (closed), Spinning Coaster (closed)
+- **Tianjin Shuishang Park**: Spinning Coaster (closed)
+- **Tier- und Freizeitpark Gut Eversum**: Butterfly
+- **Tojoko Toy Kingdom**: Hill Billy Texas Bronco
+- **Toy Kingdom**: Tivoli Coaster (closed)
+- **Treasure Island Amusement Park**: Super Dragon
+- **Tula Central Park**: Caterpillar, Cyclone
+- **TusenFryd**: Den Aller Minste (closed)
+- **UAE Fairs – Freij Entertainment**: Brucomela, Wild Mouse, Crazy Caterpillar
+- **Universal Studios Islands of Adventure**: Hagrid's Motorbike Adventure
+- **Upper Clements Parks**: Roller Coaster (closed)
+- **Victory Kingdom**: Suspended Looping Coaster (closed), Spinning Coaster (closed), Across Amazon (closed)
+- **VinWonders Nha Trang**: Roller Coaster (closed)
+- **VinWonders Phú Quốc**: Flying Dolphin (closed)
+- **VulQano Park**: Magma
+- **VVC Wheel Park**: Formula (closed)
+- **Walygator Sud-Ouest**: Scratch
+- **Washington State Fair**: Monster Mouse (closed)
+- **Wesole Miasteczko Family Park**: Roller Coaster F1
+- **Wild Adventures**: Fiesta Express (closed)
+- **Window of the World**: Underground Exploration (closed)
+- **Wonderla Bangalore**: Termite Coaster, Wonder Splash
+- **Wonderla Kochi**: Spinning Coaster (closed), Caterpillar Coaster
+- **Wonderland**: Spinning Coaster (closed)
+- **Wonderland Fun Park**: Wacky Worm Coaster (closed)
+- **Wonju American Dream Land**: Top Coaster (closed)
+- **Wooland Fun Park**: Roller Coaster (closed), Montaña Rusa
+- **Xiaoyaojin Park**: Spinning Coaster
+- **Yerevan Park**: Happy Coaster
+- **Đầm Sen Park**: Children's Spiral Coaster
+
+### Park not on the site
+
+- **1st of May Park**: Super Extreme (closed)
+- **Aile Parkı**: Dragon
+- **Aitek Park**: Roller Coaster
+- **Ajman Market**: Dragon (closed)
+- **Akashi Park**: Kid's Coaster Kujira Ku-Chan
+- **Aktur Park**: Twister Coaster, Elma Kurdu, Shark Trip
+- **Al Nasr Leisureland**: Blizzard (closed)
+- **Al Rigga Carnival**: Dragon (closed)
+- **Albatross**: Caterpillar
+- **American Fairs – Brass Ring Amusements**: Wacky Worm
+- **American Fairs – Butler Amusement**: Orient Express, Wacky Worm, Zillerator
+- **American Fairs – Carnival Americana**: Orient Express
+- **American Fairs – Prime Pacific Entertainment**: Puppy Express, Dragon Wagon
+- **American Fairs – Skinners Amusements**: Orient Express
+- **American Fairs – Wood Entertainment**: Crazy Mouse
+- **AniPa**: Giraffe Forest
+- **Anniversary Park**: Shrek, Roller Coaster, Caterpillar (closed)
+- **Aqua Stadium**: Galaxy Express 999 (closed)
+- **Arakawa Park**: Family Coaster
+- **Arcolandia Pacifico**: Brucomela
+- **Arda Al Farah Entrainment City**: Roller Coaster
+- **Ashgabat Recreation Park**: Tomzak Otly
+- **Ashxobod Sayilgohi**: Quvnoq Tepalik, G’aroyib Sayohat
+- **Astoria Village**: Brucomela
+- **Atayal Resort**: Rapidly Train (closed)
+- **Attraktsiony Dlya Detey**: Dragon (closed)
+- **Australian Fairs – Max Laurie/Peter Short**: Taipan
+- **Australian Fairs – OCS Fun**: Wacky Worm
+- **Australian Fairs – TPA Shows**: CrazyCoaster
+- **Austrian Fairs – Keinrath, Doris & Sven**: Wiener Schlittenfahrt (closed)
+- **Aventura Center Alto Las Condes**: Montaña Rusa (closed)
+- **Aydos Ormanı**: Brokomela
+- **Azur Park**: Pomme, Crazy Mouse
+- **Babushkin Park**: Russian Coaster, Caterpillar Grisha
+- **Baja Amusements**: Wacky Worm (closed)
+- **Barilandia**: Montanha Russa
+- **Bayi Park**: Jungle Control (closed)
+- **Beijiao Park**: Jungle Flying Squirrel (closed)
+- **Bjørneparken Wildlife Zoo**: Gyldenklo
+- **Brazilian Fairs – Moreno's Park**: Montanha Russa, Happy Mountain
+- **Brazilian Fairs – Park Tupa**: Roller Coaster
+- **Bugok Hawaii**: Grand Canyon (closed)
+- **Böhmischer Prater**: Shark Trip
+- **Cakky Balaco**: Montanha Russa (closed)
+- **Cambrian Kiddies Fun Fair**: Caterpillar Coaster
+- **Captain Kid Amusement Park**: Roller Coaster
+- **Carnival Kidz**: Mini Coaster
+- **Cartoon Network World**: Ben 10
+- **Center for Cultural District 12**: Roller Coaster
+- **Century Park Shanghai**: Rotating Pulley (closed), Flying Car
+- **Chang Feng Park**: Sliding Dragon (closed)
+- **Chariots Entertainment World**: Roller Coaster (closed)
+- **Charles Knie's Circus-Land**: Family-Coaster
+- **ChayLend Park**: Egypt Coaster
+- **Children's Cultural Houses**: Roller Coaster
+- **Chittagong Shishu Park**: Roller Coaster
+- **Chudo Yudo Grad**: Nessi
+- **Cidade da Criança**: Brucomela (closed)
+- **Cosmic**: Steel Turns (closed)
+- **Costa Rican Fairs – Stop**: Montaña Rusa
+- **Cowboyland**: Gold Mine Train
+- **Crazy Park**: Chenille, Montagne Russe (closed)
+- **Crystal Mountain**: Gonzales
+- **Crystal Palace Amusement Park**: Crystal Bullet (closed)
+- **Cujin Park**: Outer Space Flying Car
+- **Czech Fairs – Dykovský, Karel**: Jungle
+- **Czech Fairs – Kolotoce Helfer**: Horská Draha
+- **Czech Fairs – Spielka**: Amazing Drive
+- **Czech Fairs – Unknown**: Explosion Speed (closed)
+- **Công Viên Biên Hùng**: Roller Coaster (closed)
+- **Damanskiy Island Amusement Park**: Crazy Train, Caterpillar
+- **Danga Bay Theme Park**: Family Coaster (closed)
+- **Dazaifu Yuenchi**: Train Coaster
+- **Digital City**: Roller Coaster
+- **Don Moseley Playground**: Monorail
+- **Dream Holiday**: Roller Coaster
+- **Dusit Zoo**: Running Rat (closed)
+- **Dutch Fairs – de Voer, Hans**: Super Mouse
+- **Dutch Fairs – Hendriks, Martin**: Bugs & Bees, Crash Test (closed)
+- **Dutch Fairs – J.F.A. van Dam**: Fun4All (closed)
+- **Dutch Fairs – Moonen, Niek**: Dragon (closed)
+- **Dutch Fairs – Ordelman, Ad**: Big Apple (closed)
+- **East Lake Park**: Spinning Coaster (closed)
+- **Edaville USA**: Spinning Lady Bug (closed), Matterhorn Company (closed)
+- **English Fairs – Bishton, Ronald**: Santa's Sleigh Ride
+- **English Fairs – Eddy, Curtis**: Big Apple (closed)
+- **English Fairs – GEA Global Events and Attractions**: Tsunami (closed)
+- **English Fairs – Irvin Leisure**: Crazy Caterpillar
+- **English Fairs – Mellors, James**: Magic Mouse (closed)
+- **English Fairs – Miller, Stewart**: Toboggan (closed)
+- **Estonian Fairs – Kočka, Jakub**: Shrek
+- **FameCity**: Gold Mine Coaster
+- **Familienpark Herne**: Butterfly (closed)
+- **Fantasy Shore**: Verrazano Viper (closed)
+- **Farah Park**: Rolly Farm (closed)
+- **Farma Iluzji**: Kolejka Dragon
+- **Feshane Dünyasi Çocuk Eğlence Parkı**: Bruco
+- **Finnish Fairs – Suomi Tivoli**: Crazy Worm, Roller Coaster
+- **Fisherman Warf**: Outer Space Flying Car (closed), Pine Forest Flying Mouse (closed)
+- **Foy's Lake Amusement World**: Family Roller Coaster
+- **France Miniature**: Pile Ou Face
+- **Freizeitpark Stubenberg See**: Banane
+- **French Fairs – Bonnet, R.**: La Pomme
+- **French Fairs – Debarre, Gerald**: Le Monde de Nemo
+- **French Fairs – Dieudonné**: Jamming (closed)
+- **French Fairs – Jaucy**: Speedy Gonzales (closed)
+- **French Fairs – Kopp, Sacha**: 1000 Pattes
+- **French Fairs – Lapère, Xavier**: Jet (closed)
+- **French Fairs – Lapère/Roopers**: Infernal Toboggan
+- **French Fairs – Lespinasse**: Indiana Jones Maudit (closed)
+- **French Fairs – Naisse**: Big Apple (closed)
+- **French Fairs – Paillet, Gino**: Super Railway
+- **French Fairs – Pouget Groupe**: La Pomme (Tyres) (closed), La Pomme (Chain)
+- **French Fairs – Sagnier, Marc**: Olaf / Reine Des Neiges
+- **Friendship Park**: Boomerang
+- **Fun Street**: Jungle Flying Squirrel
+- **Funky Town**: Baby Plane
+- **Galerias Primma**: Voltron (closed)
+- **German Fairs – Agtsch, Angelo**: Cobra: Lost Kingdom (closed)
+- **German Fairs – Balshüsemann, Simon**: Anthony's Abenteuer
+- **German Fairs – Barth, Otto**: Wilde Maus
+- **German Fairs – Barth, Rudolf**: Olympia Looping
+- **German Fairs – Belli, Sascha**: Kuddel der Hai (closed)
+- **German Fairs – Bruch, Familie**: Alpina Bahn, Euro-Star (closed), Spinning Racer (closed)
+- **German Fairs – Bügler, Johann**: Silber Mine (closed)
+- **German Fairs – Gebrüder Boos**: Spinning Mouse
+- **German Fairs – Hartmann, Theodora**: Racing Coaster, Crazy Coaster (closed)
+- **German Fairs – Karpinski**: Karibik-Coaster
+- **German Fairs – Kinzler**: Wilde Maus (Right Lift) (closed), Wilde Maus (Left Lift) (closed)
+- **German Fairs – Kinzler, Willy**: Pirateninsel
+- **German Fairs – Klünder, Karl-Heinz**: X-Racer
+- **German Fairs – Lange, W. jun**: Z Coaster
+- **German Fairs – Münch, Renate und Peter**: Wilde Maus (Right Lift), Wilde Maus (Left Lift)
+- **German Fairs – Renoldi, Klaus**: Star World (closed)
+- **German Fairs – Roos, Frank**: Willy der Wurm (closed)
+- **German Fairs – Schaffeld, Berni**: Crazy Worm
+- **German Fairs – Schierenbeck, Heiko**: Black Hole (closed)
+- **German Fairs – Weber, Nicky**: Family Coaster
+- **German Fairs – Welte, Mandy**: Speedy
+- **German Fairs – Zinnecker, Michael**: Doggy Dog (closed)
+- **Giant Wheel Park of Suzhou**: Stingray (closed)
+- **Gomel Amusement Park**: Speedy Coaster
+- **Gomma Park**: Bruco Sprint
+- **Gondolania Theme Park**: F1 Coaster
+- **Gorky Park Krasnodar**: Tsar Hill
+- **Gorky Park Minsk**: Wild Train
+- **Gorky Park Syzran**: Asteroid
+- **Goseokjeong Land**: Jungle Mouse (closed)
+- **Green Valley Farm**: Roller Coaster
+- **Grinnlandiya Belgorod**: Dragon
+- **Grinnlandiya Kursk**: Grand Prix Galaxy (closed)
+- **Grinnlandiya Oryol**: Steam Locomotive
+- **Grinyland**: Family Roller Coaster (closed)
+- **Guangzhou Zoological Garden**: Little Worm Train (closed), Forest Flying Mouse (closed)
+- **Gucun Park**: Roller Coaster
+- **Gwangju Family Land**: Atomic Mouse, Dragon Chase
+- **Gəncland Park**: Amerikan Təpəcikləri
+- **Hachinohe Park**: Jet Coaster
+- **Haghtanak Park**: Cobra
+- **Hefei Wildlife Park**: Outer Space Flying Car
+- **Heping Park**: Outer Space Flying Car (closed), Fruit Buggy Coaster (closed)
+- **Himeji Tegarayama Amusement Park**: Slope Car (closed), Mad Mouse (closed), Jet Coaster (closed)
+- **Hiruzen Kogen Center**: Hiruzen Coaster
+- **Hoge Boekel Speelpark**: Butterfly
+- **Holleshof**: Loren-Express (closed)
+- **Hot Go Sea**: Adventure Greenland, Shipwreck Relic, Shark Attack
+- **HoTay Theme Park**: Hanoi Steel Dragon (closed)
+- **Huangxing Park**: Dragons
+- **Hunderfossen Familiepark**: Il Tempo Extra Gigante
+- **Innovative Film City**: Innovative Roller Coaster (closed)
+- **Irish Fairs – Bird, William**: Wild Mouse (closed), Speed Loop (closed), Shockwave (closed)
+- **Irish Fairs – Curry, Mark**: Family Coaster, Runaway Train
+- **Irish Fairs – Curry, Paul**: Curry's Wacky Worm, Santa Express
+- **Irish Fairs – Fox, Lewis**: Runaway Train
+- **Irish Fairs – Gillane Amusements**: Gold Mine Express (closed)
+- **Irish Fairs – McFadden's Funfair**: Runaway Train
+- **Irish Fairs – McFadden, Harry**: Crazy Mouse (closed)
+- **Irish Fairs – Perks, Family**: Wild Mouse (closed), Fun Mouse
+- **Irish Fairs – Smith, Glen**: Worm
+- **Isfanbul**: Nefeskesen, Küçük Madenciler
+- **Island of Legends**: Worm Train (closed), Baz Coaster Ride
+- **Istiqlol Bolalar Bog’i**: Happy Hills
+- **Italian Fairs – Collins, Casadio**: Brucomela
+- **Italian Fairs – Manfredini**: Wipeout (closed)
+- **Italian Fairs – Pelucchi, Bruno**: Brucomela
+- **Italian Fairs – Rasoira**: Brucomela
+- **iTZ Albuquerque**: Miner Mike (closed)
+- **iTZ Houston**: iT'Z Express (closed)
+- **Iwayama Park Land**: Pop Spin Coaster
+- **Japan Cycle Sports Center**: Cycle Coaster
+- **Jardin des Bêtes**: Izio Express, Spinning Abeille
+- **Jin Ying Amusement Park**: Speed Slide
+- **Jingo's Jungle**: Bug Coaster
+- **John Ivers**: Blue Too (closed), Blue Flash (closed)
+- **Jurajski Park Dinozaurów**: Dino Park
+- **JuraPark Krasiejow**: Family Coaster
+- **Just Kidding Theme Park**: Locust Roller Coaster (closed)
+- **Kaeson Funfair**: Inertia Airplane Car
+- **Karls PopUp Festival Wernigerode**: Erdbeer Raupenbahn
+- **Karnaphuly Shishu Park**: Roler Coaster
+- **Karting Cross**: Montaña Rusa (closed)
+- **Kashiikaen Yuenchi**: Pegasus (closed)
+- **Katkout**: Pomme
+- **Kezouji Park**: Cosmic Express
+- **Khu du lịch Long Điễn Sơn**: Roller Coaster
+- **Kiddieville**: Roller Coaster (closed)
+- **Kids Area 1**: Squirrel Coaster (closed), Speeding Car (closed)
+- **Kidz Island**: Happy Caterpillar
+- **Kim Dong Flower Garden**: Speed Cars (closed)
+- **Kisarapia**: Tomorrow Coaster
+- **Kitami Family Land**: Crazy Mouse
+- **Koki Park**: Wacky Worm (closed)
+- **Kolomenskoye**: Dragon Roller Coaster (closed)
+- **Kuzminki Park**: Sputnik (closed)
+- **Kōno Park**: Mini Jet Coaster
+- **Laodong Park**: Loop and Spiral Coaster (closed), Jungle Mouse (closed)
+- **Little Playground**: Shark Coaster
+- **Lokomotiv Park**: Spinning Coaster, Gusenitsa
+- **Lütge Land**: Schmetterling (closed)
+- **M'nar Park**: Montaña Rusa
+- **Majaland Praha**: Vikova Horská Dráha
+- **Malmö Folkets Park**: Batman (closed), Kålmasken (closed)
+- **Mankakan Erkatughi**: Family Coaster (closed)
+- **MASS MoCA**: Brava! (closed)
+- **Mazaka Land**: Cheetah Hunt, Spin Coaster
+- **Merlin's Kinderwelt**: Butterfly, Space Roller Coaster
+- **Mexican Fairs – Attraciones Carlón**: Crazy Mouse, Dragon Wagon, Wacky Worm, Gusy, Tren del Chavo
+- **Minidorf**: Butterfly
+- **Mirage Park**: Montanha Russa (closed)
+- **Mis'kyi Park**: Hoverla
+- **Miyazaki City Phoenix Zoo**: Mad Mouse
+- **Mogan Lake Park**: Tirtil
+- **Moiland**: Mexican Coaster
+- **Mosaic Garden**: Super Express (closed)
+- **Mother Farm**: Family Coaster
+- **Mount Olympus Theme Park**: Dive to Atlantis (closed), Cyclops, Zeus, Hades, Pegasus, Opa (closed)
+- **Mundo Aventura**: Quantum
+- **Musashi-No Mura**: Cycle Coaster
+- **Mushtaidi Park**: Brokomela
+- **Märchenwald Saalburg**: Butterfly
+- **Nadikvari Park**: Brucomela
+- **Nandan Park**: Moon Raker
+- **Narimanov Park**: Children Roller Coaster (closed)
+- **Navruzgoh**: Crazy Mouse
+- **New Brighton Funfair**: Wallis's Wonderful Worm (closed)
+- **New Jesolandia**: Brucomela, Roller Coaster
+- **Nguyen Van Tri Park**: Roller Coaster (closed)
+- **Nicco Park**: Water Chute, Cyclone, Moon Raker
+- **North Georgia State Fair**: Runaway Train, Wildcat
+- **Northern Irish Fairs – De Vey, Colin**: Wild Mouse
+- **Northern Irish Fairs – Gamble, Ervin**: Big Apple (closed)
+- **Northern Irish Fairs – GEA Global Events and Attractions**: Wacky Worm, Mad Mouse
+- **Nova Nicolândia**: Happy Mountain (closed), Colossu's Loop
+- **Oklahoma's Incredible Food and Fun**: Spinning Coaster
+- **On Wheelz Amusement Park**: Zyclone
+- **Oriental Pearl Tower**: VR Rollercoaster
+- **Orășelul Copiilor**: Tornado, Mine Train Coaster
+- **Osteria Ai Pioppi**: Carrello della Gobba, Pendolo
+- **Palooza Land**: Coco Piloto
+- **Parc Aladin Bizerte**: Turbo
+- **Parc Bellevue**: Apple
+- **Parc de Distractii Costinesti**: American Express
+- **Parc Magique**: Montanha Russa (closed)
+- **Parco Morelli**: Le Tour de Paris
+- **Parcul Lacul Tei**: Balaurul 7 Capete
+- **Pareo Park**: Crazy Mouse (closed)
+- **Park Attraktsionov Golubitskaya**: Shrek
+- **Park Attraktsionov Voronezh**: Wild Mouse, Caterpillar
+- **Park do Gorilao**: Tuli Tula
+- **Park Khayyam**: Roller Coaster
+- **Park Kolejowy**: Dragon
+- **Park Lenina**: Caterpillar (closed)
+- **Park Lunasan**: Twister Coaster, Spinning Coaster
+- **Park Miniatur Świat Marzeń**: Egypt Spinning Coaster
+- **Park Planet Leta**: Caterpillar, Roller Coaster (closed)
+- **Park Severnoye Tushino**: Loch Ness Monster
+- **Parque Francisco Villa**: Crazy Worm
+- **Parque Infantil Miguel Hidalgo**: Montaña Rusa
+- **Parque Luján**: Montaña Rusa
+- **Parquinho da Redençao**: Mini Montanha
+- **Pearl Land**: Loop & Screw (closed), Jungle Mouse (closed), Children's Coaster (closed), Jet Coaster (closed)
+- **Peko's Multiparque**: Montaña Rusa
+- **People's Park Chengdu**: Space Car
+- **People's Park Nanchang**: Children Coaster
+- **People's Park Shanghai**: Family Roller Coaster
+- **People's Park Zhengzhou**: Roller Coaster (closed), Spinning Coaster
+- **Perimágico**: Huracan, Oruga Feliz (closed)
+- **Perovskiy Park**: Caterpillar
+- **Piratland**: Train de la Mine
+- **Planet Quba**: Doggy Dog
+- **Play Kid**: Montanha Russa (closed)
+- **Play Ventura**: Roller Coaster
+- **Play Village**: Family Coaster
+- **Pleasure Garden**: Wood Land Jet Coaster, Banana Coaster
+- **Poddubnogo**: Rodeo
+- **Polish Fairs – Fink, Frantisek**: Time Machine
+- **Polish Fairs – Gebrüder Boos**: Racing Coaster
+- **Polish Fairs – Janecek**: Kolejka Dragon
+- **Polish Fairs – Koczka, Ferry**: Bugatti
+- **Polish Fairs – Kočka, Rajmund**: City Express
+- **Polish Fairs – Lagron**: Ice Ride
+- **Polish Fairs – Lagron, Marek**: Wild Ride
+- **Polish Fairs – Smokoland**: Smok
+- **Portuguese Fairs – Diversões Gaspar**: Super Nessi
+- **PowerLand**: Cobra, Joyride, Mine Train, Thunderbird, Neo's Twister, Junker
+- **Puriland**: Ghoster Coaster (closed)
+- **Pushkin Park**: Caterpillar
+- **Pyeonghwa Land**: Lighting Train
+- **Qəbələnd Əyləncə Mərkəzi**: Amerikan Təpəcikləri, Yellənçək Kəpənək
+- **Riviera Park**: Roller Coaster
+- **Rozrywki Zaginiony Świat**: Roller Coaster, Smok
+- **Rustavi Youth Park**: Dragon Coaster
+- **Rømø Lege & Hesteland**: Himmelexpress (Left) (closed), Himmelexpress (Right) (closed)
+- **Rügen Park**: Butterfly, Familienachterbahn
+- **Saffori Land Khurais**: Crazy Coaster
+- **Saffori Land Rabwah**: Spinning Coaster
+- **Samonids Recreation Park**: Amerikanskaya Gorka
+- **Saqr Public Park**: Worm Train
+- **Scene75 Chicago**: Tsunami
+- **Schloß Thurn**: Dinolino’s VR-Ride, Butterfly
+- **Scoobyland**: Western Train (closed)
+- **Sea Alley**: Shrek (closed)
+- **Sea Park Sarbsk**: Family Coaster, Shark Coaster
+- **Sfax Land**: Grand Huit (closed)
+- **Shadhinota Park**: Wacky Worm
+- **Shan GriLa Paradise**: Blizzard (closed)
+- **Shanghai Zoological Park**: Sliding Dragon (closed)
+- **Shenyang Botanical Garden**: Flying Rabbit Block (closed), Crazy Roller Coaster (closed), Crazy Mouse (closed), Family Roller Coaster (closed)
+- **Shirakaba Resort Family Land**: Bobster (closed)
+- **Shumbaland**: Doggy Dog
+- **Siam Amazing Park**: Boomerang (closed), Vortex (closed)
+- **Silver Storm Water Theme Park**: Loop Roller Coaster (closed)
+- **Sinbad Happy Castle**: Star Express, Jungle Explorer
+- **Sindbad's Amusement Centre**: Nessi (closed)
+- **Singaporean Fairs – Leisure Events**: Sharky & the Pirates (closed)
+- **Singaporean Fairs – Stokes, Fred**: €uro Coaster (closed)
+- **Skazka Vityazevo**: Typhoon (closed), Nessi (closed)
+- **Sobri Jóska Élménypark**: Hullámvasút
+- **Sommerland Syd**: Kaemperutschebanen (closed), Tornado (closed), Family Star (closed), Himalaya (closed)
+- **Sonnenlandpark**: Butterfly
+- **Sonny Acres Farm**: Wacky Worm
+- **Soukra Parc**: Pepeto (closed), Take Off
+- **Spanish Fairs – Atracciones Davitor**: Dinosaurioo
+- **Spanish Fairs – Atracciones Yaki.M**: Transit Convoy
+- **Spanish Fairs – Bañuls Attraciones**: Ala Delta, Raton Vacilon, Selva Encantada, Raton Vacilon con Gato, Jet Star
+- **Spazio Arcobaleno**: Montanha Russa (closed)
+- **Speelparadijs Pannenkoekenhuis Voorst**: Panky's Adventure (closed)
+- **Sport+Freizeitzentrum Hohenbogen**: Butterfly
+- **Stargate**: Roller Coaster (closed)
+- **Sunny Island Anapa**: Caterpillar
+- **Sunny Island Gelendzhik**: Family Coaster Breeze
+- **Suntopia World**: Dinosaur Coaster
+- **Suvorov Park**: Mini Mouse
+- **Suôí Tiên Park**: Mini Roller Coaster (closed), High Speed Roller Coaster, Mini Roller Coaster
+- **Swiss Fairs – Bauer Mobile Entertainment**: Crazy Clown
+- **Swiss Fairs – Starck, Noah**: Speedy Maouse
+- **Sybrandy's Speelpark**: Vlinderbaan (closed)
+- **Taman Remaja**: Typhoon, Mini Coaster
+- **Technik Museum Sinsheim**: Butterfly
+- **Technik Museum Speyer**: Butterfly
+- **Tedori Fish Land**: Super Camel Coaster
+- **Three Bears**: Caterpillar
+- **Thrill-Ville USA**: Little Ripper (closed), Ripper (closed)
+- **Thung Lũng Tình Yêu**: Take Off
+- **Thỏ Trắng**: Roller Coaster
+- **Ti & Ni Amusement Park**: Dragon Flight Roller Coaster
+- **Tierpark Nadermann**: Butterfly
+- **Tierpark und Freizeitpark Germendorf**: Butterfly
+- **Tikuji-ni-Wadi**: Spinning Coaster, Worm Coaster
+- **Time Zone**: Light Catcher
+- **Tokushima Familyland**: Junior Roller Coaster, Mad Mouse
+- **Toy Town Atyaf**: F1 Roller Coaster
+- **Tuắn Châu Amusement Park**: Roller Coaster
+- **Twinpigs**: Family Coaster
+- **UAE Fairs – Crow, Alex**: Chenille (closed), Bruco Mela (closed)
+- **UAE Fairs – Happy Fun**: Burucomela
+- **Uminonakamichi Seaside Park**: Jet Coaster Super Dolphin (closed)
+- **VAP Amusement Park**: Underwater World
+- **VGP Universal Kingdom**: Roller Coaster, Water Chute
+- **Viaport Marina Tema Park**: Red Fire (closed), Spinning Coaster, Family Coaster
+- **Vizantiapark**: Alpine Coaster
+- **Vostok Amusement Park**: Caterpillar (closed)
+- **Wanquan Park**: Roller Coaster (closed), Crazy Mouse, Fruit Worm Pulley
+- **Wesołe Miasteckzo Sielpia Wielka**: Speedy Gonzales
+- **Wet'n'Wild Water World**: Surfrider (closed)
+- **Wildpark Schwarze Berge**: Butterfly
+- **Wisata Bahari Lamongan**: Crazy Car Coaster
+- **Wolmi Theme Park**: Spin Coaster
+- **Wonder Island**: Afterburner (closed), Big Roller Coaster, Whirl Wind Looping Coaster, Velskiy Myasokombinat, Velskiy Myasokombinat-2
+- **World of Fun Manila**: Twist'n'Shout
+- **Wuhan Peace Park**: Jungle Flying Squirrel
+- **Xiaofantian Paradise**: Jungle Mouse (closed)
+- **Xinghai Square**: Spinning Coaster
+- **Xinghua Park**: Crazy Mouse (closed)
+- **Xinhua Park**: Outer Space Flying Car (closed)
+- **Yexian Park**: Roller Coaster (closed), Spinning Coaster (closed)
+- **Youth Paradise**: Crazy Flying Mouse (closed)
+- **Yoyo Land**: Roller Coaster
+- **Zhengzhou Zoo**: Fruit Worm Coaster, Jungle Flying Squirrel
+- **Zhongshan Park Shanghai**: Big Worm Inertia Train (closed), Inertia Train (closed)
+- **Zhongshan Park Shenzhen**: Spinning Coaster (closed)
+- **Zobori Élménypark**: Balatoni Hullámvasút (closed)
+- **Zones Ideapark**: Lohikäärme-rata (closed)
+- **Zorky's Planet**: Roller Coaster (closed)
+- **Zuma Knoxville**: Minor Mike (closed)
+- **Đại Nam Văn Hiến**: Spinning Coaster, Roller Coaster, Worm Coaster
+
+## Powered: have 124, missing 48, park missing 71
+
+### Park on the site, ride missing
+
+- **American Adventure**: Buffalo Stampede (closed)
+- **Crab Island Children's Theme Park**: Fruit Worm Coaster (closed)
+- **Dinopark**: Dragon Coaster
+- **Dutch Fairs**: Grand Canyon, Jungle Express
+- **E-World**: Magic Castle
+- **Fami Parc**: Chenille (closed)
+- **Florida Parc**: Grand 8 TGV (closed)
+- **Fun Park at Mall of Africa**: Dragon Coaster
+- **Fun Valley**: Dragon Coaster
+- **Funny Park**: Indianapolis
+- **Galactica Lunapark and Bowling**: Minibruco (closed)
+- **German Fairs**: Feuer & Eis (closed), Tornado
+- **Greenland**: Ladybug Coaster
+- **International Luna Park**: Dragon Super Carousel (closed)
+- **Liberty City Fun**: Drago (closed)
+- **Luna Park Sunny Beach**: Dragon Coaster
+- **Luna Park Wasfi Al Tal**: Take Off (closed)
+- **Lunapark Bellaria**: Caterpillar Coaster
+- **Lunapark Igea Marina**: Niagara (Spada)
+- **MGM Dizzee World**: Tornado
+- **Misaki Park**: Dragon Coaster (closed)
+- **Movieland Park**: Bront'O'Ring (closed)
+- **Nanhu Amusement Park**: Fire Dragon (closed)
+- **Neverland Park Abasto**: Montaña Rusa
+- **Neverland Zaragoza**: Roller Coaster (closed)
+- **Parks and Games**: Dragon (closed)
+- **Parque Shanghai**: Dragão
+- **Pink Pearl The Fun City**: Thunder Coaster
+- **Sendai Highland**: Dragon (closed)
+- **Seoul Land**: Tobot Train
+- **Sincan Luna Park**: Dragon
+- **Skytropolis Funland**: Euro Express (closed), Flying Dragon (closed)
+- **Spanish Fairs**: Dragon, Dragon, Super Dragon
+- **Storyland Fairview**: Silver Streak (closed)
+- **Sun Park**: Sliding Dragon (closed), Space Scooter (closed)
+- **Tianhe Park**: Gliding Dragon (closed)
+- **Tivoli World**: Super Train Tokaido (closed)
+- **Walter World**: Dragão
+- **Water Garden Salmaniya**: Super Train (closed)
+- **Wonderla Bangalore**: Termite Train
+- **Wonderla Kochi**: Caterpillar Train (closed)
+- **Đầm Sen Park**: Flying Dragon
+
+### Park not on the site
+
+- **Al Shaab Village**: Family Ride
+- **Appu Ghar Pune**: Roller Coster
+- **Atayal Resort**: Dragon Roller Coaster (closed)
+- **Australian Fairs**: Gold Mine Coaster
+- **Baby Park**: Minibruco
+- **Bada Forest Paradise**: Meow Meow Coaster (closed)
+- **Bandung Carnival Land**: Ulat Gila (closed)
+- **Belgian Fairs**: Dragon
+- **Celebration Station Baton Rouge**: Minor Mike
+- **Chilean Fairs**: Zum Zum
+- **Damanskiy Island Amusement Park**: Children's Family Hill
+- **Danga Bay Theme Park**: Black Hole Odyssey (closed)
+- **East Lake Park**: Golden Dragon Pulley (closed)
+- **English Fairs**: Go Gator, Snowman Ride
+- **Family Ailand You**: Dragon
+- **Finnish Fairs**: Family Ride
+- **Fisherman Warf**: Gliding Dragon (closed)
+- **French Fairs**: Dragon, Tokito
+- **Fränkisches Wunderland**: Kansas City-Express (closed)
+- **Geumgang Park**: Dragon (closed)
+- **Göksu Park**: Sevimli Dragon
+- **G’afur G’ulom Nomidagi Madaniyat Va Istirohat Bog’i**: O’rmon Sarguzashtlari (closed), Olma Qurti (closed)
+- **Hasunuma Kaihin Park**: Beluga (closed)
+- **Irish Fairs**: Drachen (closed), Dragon, Polar Express (closed)
+- **Istiqlol Bolalar Bog’i**: Dragon Train (closed)
+- **Iwayama Park Land**: Dragon
+- **Kashiikaen Yuenchi**: Bunbun Coaster (closed)
+- **Kids Area 1**: Dragon Coaster (closed)
+- **Kishkinta Theme Park**: Dragon Coaster (closed)
+- **Kitami Family Land**: Dragon Coaster
+- **Knightly's Funfair**: Twin Spiral Dragon Coaster (closed)
+- **Lost World of Tambun**: Lupe's Adventure
+- **Magic Galaxy**: Comet Coaster
+- **Magic Games**: Magic Tornado
+- **Merlin's Kinderwelt**: Sliding Caterpillar
+- **Mexican Fairs**: Caterpillar Coaster, Dragon
+- **Mori no Yuenchi**: Dragon
+- **Myster Park**: Dragon
+- **Namwonland**: Deer Train (closed)
+- **Navoiy Park**: Dragon
+- **New Brighton Funfair**: Dragon Coaster (closed)
+- **Oasi del Bimbo**: Gold Mine (closed)
+- **Parc Fenestre**: Cacahuète Express, Chenille Fantastique (closed)
+- **Park Attraktsionov Voronezh**: Formula 1
+- **Parque Guaiba**: Tornado (closed)
+- **People's Park Shanghai**: Gliding Dragon (closed)
+- **Saqr Public Park**: Dragon Coster
+- **Shenyang Botanical Garden**: Fruit Worm Coaster (closed)
+- **Siam Amazing Park**: Grand Canyon Express (closed)
+- **Suntopia World**: Wild Jet
+- **Suôí Tiên Park**: Secret of Sorcerer Forest
+- **Tedori Fish Land**: Dragon Coaster
+- **UAE Fairs**: Aviator (closed), Go-Gator (closed), Runaway Train (closed)
+- **Unified Park**: High Speed Dragon
+- **Via/Crazy Park**: Dragon
+- **Wisata Bahari Lamongan**: Jet Coaster
+- **Wuhan Peace Park**: Gliding Dragon
+- **Xinghua Park**: Green Worm Coaster (closed)
+- **Yoshlik Istirohat Bog'i**: Drakon
+- **Youth Paradise**: Gliding Dragon (closed)
+- **Zhongshan Park Shenzhen**: Golden Dragon Coaster (closed)
+- **Zomin Istiroxat Bog'i**: Drakon

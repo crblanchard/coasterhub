@@ -1,0 +1,1946 @@
+[
+{
+"n": null,
+"name": "Achterbahn",
+"park": "Kernie's Familienpark",
+"gone": false,
+"st": "have",
+"ours": "Achterbahn @ Kernie's Familienpark"
+},
+{
+"n": null,
+"name": "Aircraft",
+"park": "Le Fleury",
+"gone": false,
+"st": "have",
+"ours": "Aircraft @ Le Fleury"
+},
+{
+"n": null,
+"name": "Alpen Express",
+"park": "Hòn Dáu Resort",
+"gone": false,
+"st": "have",
+"ours": "Alpen Express @ Hòn Dáu Resort"
+},
+{
+"n": null,
+"name": "Alpenblitz",
+"park": "Queens Land",
+"gone": false,
+"st": "have",
+"ours": "Alpen Blitz @ Queens Land"
+},
+{
+"n": null,
+"name": "Alpenexpress Enzian",
+"park": "Europa Park",
+"gone": true,
+"st": "have",
+"ours": "Alpenexpress Enzian @ Europa Park"
+},
+{
+"n": null,
+"name": "Alpenexpress Enzian",
+"park": "Europa Park",
+"gone": false,
+"st": "have",
+"ours": "Alpenexpress Enzian @ Europa Park"
+},
+{
+"n": null,
+"name": "Arctic Blast",
+"park": "Ocean Park",
+"gone": false,
+"st": "have",
+"ours": "Arctic Blast @ Ocean Park"
+},
+{
+"n": null,
+"name": "Arthur",
+"park": "Europa Park",
+"gone": false,
+"st": "have",
+"ours": "Arthur @ Europa Park"
+},
+{
+"n": null,
+"name": "Avalanche Snow Coaster",
+"park": "Rowdy Bear's Smoky Mountain Snowpark",
+"gone": false,
+"st": "have",
+"ours": "Rowdy's Hot Rod Racers @ Rowdy Bear's Funpark"
+},
+{
+"n": null,
+"name": "Aviator",
+"park": "UAE Fairs",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Back at the Barnyard Hayride",
+"park": "Nickelodeon Universe MN",
+"gone": false,
+"st": "have",
+"ours": "Back at the Barnyard Hayride @ Nickelodeon Universe"
+},
+{
+"n": null,
+"name": "Bear Coaster",
+"park": "Nagoya Higashiyama Zoo",
+"gone": false,
+"st": "have",
+"ours": "Bear Coaster @ Nagoya Higashiyama Zoo"
+},
+{
+"n": null,
+"name": "Beluga",
+"park": "Hasunuma Kaihin Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Big Red Boat",
+"park": "Dreamworld",
+"gone": false,
+"st": "have",
+"ours": "Big Red Boat Coaster @ Dreamworld"
+},
+{
+"n": null,
+"name": "Black Hole Odyssey",
+"park": "Danga Bay Theme Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Blauer Enzian",
+"park": "Toshimaen",
+"gone": true,
+"st": "have",
+"ours": "Blauer Enzian @ Toshimaen"
+},
+{
+"n": null,
+"name": "Bob Express",
+"park": "Bobbejaanland",
+"gone": false,
+"st": "have",
+"ours": "Bob Express @ Bobbejaanland"
+},
+{
+"n": null,
+"name": "Bront'O'Ring",
+"park": "Movieland Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Buffalo Bill Coaster",
+"park": "Sunway Lagoon",
+"gone": true,
+"st": "have",
+"ours": "Buffalo Bill Coaster @ Sunway Lagoon"
+},
+{
+"n": null,
+"name": "Buffalo Coaster",
+"park": "Zoomarine Portugal",
+"gone": true,
+"st": "have",
+"ours": "Buffalo Coaster @ Zoomarine"
+},
+{
+"n": null,
+"name": "Buffalo Stampede",
+"park": "American Adventure",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Buffalo Stampede",
+"park": "Twinlakes Park",
+"gone": false,
+"st": "have",
+"ours": "Buffalo Stampede @ Twinlakes Park"
+},
+{
+"n": null,
+"name": "Bunbun Coaster",
+"park": "Kashiikaen Yuenchi",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Cacahuète Express",
+"park": "Parc Fenestre",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Carrara",
+"park": "Mandoria",
+"gone": false,
+"st": "have",
+"ours": "Carrara @ Mandoria"
+},
+{
+"n": null,
+"name": "Cars",
+"park": "Pirat Parc",
+"gone": false,
+"st": "have",
+"ours": "Cars @ Pirat' Parc"
+},
+{
+"n": null,
+"name": "Casey Jr Petit Train",
+"park": "Disneyland Paris",
+"gone": false,
+"st": "have",
+"ours": "Casey Jr., Le Petit Train du Cirque @ Disneyland Park (Paris)"
+},
+{
+"n": null,
+"name": "Caterpillar Coaster",
+"park": "Mexican Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Caterpillar Coaster",
+"park": "Fantasy Island Bangladesh",
+"gone": false,
+"st": "have",
+"ours": "Caterpillar Coaster @ Fantasy Island (Dhaka)"
+},
+{
+"n": null,
+"name": "Caterpillar Coaster",
+"park": "Lunapark Bellaria",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Caterpillar Train",
+"park": "Wonderla Kochi",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Chenille Fantastique",
+"park": "Parc Fenestre",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Chenille",
+"park": "Fami Parc",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Children's Family Hill",
+"park": "Damanskiy Island Amusement Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Circus Coaster",
+"park": "Energylandia",
+"gone": false,
+"st": "have",
+"ours": "Circus Coaster @ Energylandia"
+},
+{
+"n": null,
+"name": "Comet Coaster",
+"park": "Magic Galaxy",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Crocodile Coaster",
+"park": "Oakwood Theme Park",
+"gone": true,
+"st": "have",
+"ours": "Crocodile Coaster @ Oakwood"
+},
+{
+"n": null,
+"name": "Deer Train",
+"park": "Namwonland",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Diggy & Daggy's Tram",
+"park": "Tobu Zoo Park",
+"gone": false,
+"st": "have",
+"ours": "Diggy & Daggy's Tram Coaster @ Tobu Zoo"
+},
+{
+"n": null,
+"name": "Disco Twister",
+"park": "Mega Speelstad",
+"gone": false,
+"st": "have",
+"ours": "Disco Twister @ Mega Speelstad"
+},
+{
+"n": null,
+"name": "Draak",
+"park": "Plopsaland Belgium",
+"gone": false,
+"st": "have",
+"ours": "Draconis @ Plopsaland Belgium"
+},
+{
+"n": null,
+"name": "Drachen",
+"park": "Irish Fairs",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragão",
+"park": "Mirabilandia Brazil",
+"gone": true,
+"st": "have",
+"ours": "Dragão @ Mirabilandia (Olinda)"
+},
+{
+"n": null,
+"name": "Dragão",
+"park": "Parque Shanghai",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragão",
+"park": "Walter World",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragón",
+"park": "Neverland Park Haedo",
+"gone": false,
+"st": "have",
+"ours": "Dragon Coaster @ Everland"
+},
+{
+"n": null,
+"name": "Dragen",
+"park": "Legoland Billund",
+"gone": false,
+"st": "have",
+"ours": "Dragen @ Legoland Billund"
+},
+{
+"n": null,
+"name": "Drago",
+"park": "Liberty City Fun",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon 2 Loop Coaster",
+"park": "Gyeongju World",
+"gone": true,
+"st": "have",
+"ours": "Dragon 2 Loop Coaster @ Gyeongju World"
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Dinopark",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Dorney Park",
+"gone": true,
+"st": "have",
+"ours": "Dragon Coaster @ Dorney Park"
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Everland",
+"gone": false,
+"st": "have",
+"ours": "Dragon Coaster @ Everland"
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Fun Park at Mall of Africa",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Fun Valley",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Kids Area 1",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Kishkinta Theme Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Luna Park Sunny Beach",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Misaki Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "New Brighton Funfair",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Tedori Fish Land",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Kitami Family Land",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Coaster",
+"park": "Maruyama KidLand",
+"gone": true,
+"st": "have",
+"ours": "Dragon Coaster @ Maruyama KidLand"
+},
+{
+"n": null,
+"name": "Dragon Coster",
+"park": "Saqr Public Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Flyer",
+"park": "Camelot Theme Park",
+"gone": true,
+"st": "have",
+"ours": "Dragon Flyer @ Camelot Theme Park"
+},
+{
+"n": null,
+"name": "Dragon Gliders",
+"park": "Motiongate",
+"gone": false,
+"st": "have",
+"ours": "Dragon Gliders @ Motiongate"
+},
+{
+"n": null,
+"name": "Dragon Roller Coaster",
+"park": "Atayal Resort",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Super Carousel",
+"park": "International Luna Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon Train",
+"park": "Istiqlol Bolalar Bog’i",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Spanish Fairs",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Spanish Fairs",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Mexican Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Irish Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "French Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Belgian Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Jeonju Dreamland",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Dreamland"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Kijima Kogen",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Kijima Kogen"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Mori no Yuenchi",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Butlins Minehead Resort",
+"gone": true,
+"st": "have",
+"ours": "Dragon @ Butlin's Minehead"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Canobie Lake Park",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Canobie Lake Park"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Family Ailand You",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Geroland",
+"gone": true,
+"st": "have",
+"ours": "Dragon @ Gero Land"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Geumgang Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Iwayama Park Land",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Lagolandia",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Lagolandia"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Lakeside Amusement Park",
+"gone": true,
+"st": "have",
+"ours": "Dragon @ Lakeside Amusement Park"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Mundo Petapa",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Mundo Petapa"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Myster Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Nasu Highland",
+"gone": true,
+"st": "have",
+"ours": "Dragon @ Nasu Highland Park"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Navoiy Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Paperopolis",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Paperopolis"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Parks and Games",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Playcenter Family",
+"gone": true,
+"st": "have",
+"ours": "Dragon @ Playcenter São Paulo"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Playland Osasco",
+"gone": false,
+"st": "have",
+"ours": "Dragon @ Playland Osasco"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Sendai Highland",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Sincan Luna Park",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "TusenFryd",
+"gone": true,
+"st": "have",
+"ours": "Storm - The Dragon Legend @ Tusenfryd"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Uncle Bernie's Theme Park",
+"gone": true,
+"st": "have",
+"ours": "Dragon @ Uncle Bernie's Amusement Park"
+},
+{
+"n": null,
+"name": "Dragon",
+"park": "Via/Crazy Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Drakon",
+"park": "Yoshlik Istirohat Bog'i",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Drakon",
+"park": "Zomin Istiroxat Bog'i",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Dynamite Express",
+"park": "Drievliet",
+"gone": false,
+"st": "have",
+"ours": "Dynamite Express @ Drievliet"
+},
+{
+"n": null,
+"name": "Euro Express",
+"park": "Skytropolis Funland",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Eurospeed",
+"park": "Fabrikus World",
+"gone": false,
+"st": "have",
+"ours": "Eurospeed @ Fabrikus World"
+},
+{
+"n": null,
+"name": "Expreso Minero",
+"park": "Parque Fiesta Aventuras",
+"gone": true,
+"st": "have",
+"ours": "Expreso Minero @ Parque Fiesta Aventuras"
+},
+{
+"n": null,
+"name": "Família Expressz",
+"park": "Holnemvolt Park",
+"gone": true,
+"st": "have",
+"ours": "Família Expressz @ Vidámpark"
+},
+{
+"n": null,
+"name": "Family Ride",
+"park": "Finnish Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Family Ride",
+"park": "Al Shaab Village",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Family Ride",
+"park": "Loos Parc",
+"gone": true,
+"st": "have",
+"ours": "Family Ride @ Loos Parc"
+},
+{
+"n": null,
+"name": "Feuer & Eis",
+"park": "German Fairs",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Fire Dragon",
+"park": "Nanhu Amusement Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Flying Dragon",
+"park": "Đầm Sen Park",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Flying Dragon",
+"park": "Skytropolis Funland",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Flying Fish",
+"park": "Thorpe Park",
+"gone": false,
+"st": "have",
+"ours": "Flying Fish @ Thorpe Park"
+},
+{
+"n": null,
+"name": "Forest Train",
+"park": "Adventureland Sharjah",
+"gone": false,
+"st": "have",
+"ours": "Forest Train @ Adventureland (Sahara Center)"
+},
+{
+"n": null,
+"name": "Formula 1",
+"park": "Park Attraktsionov Voronezh",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Fruit Worm Coaster",
+"park": "Crab Island Children's Theme Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Fruit Worm Coaster",
+"park": "Shenyang Botanical Garden",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Gletscherblitz",
+"park": "Steinwasen Park",
+"gone": false,
+"st": "have",
+"ours": "Gletscherblitz @ Steinwasen Park"
+},
+{
+"n": null,
+"name": "Gliding Dragon",
+"park": "People's Park Shanghai",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Gliding Dragon",
+"park": "Fisherman Warf",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Gliding Dragon",
+"park": "Lu Xun Park",
+"gone": false,
+"st": "have",
+"ours": "Gliding Dragon @ Lu Xun Park"
+},
+{
+"n": null,
+"name": "Gliding Dragon",
+"park": "Tianhe Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Gliding Dragon",
+"park": "Wuhan Peace Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Gliding Dragon",
+"park": "Youth Paradise",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Go Gator",
+"park": "English Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Go-Gator",
+"park": "UAE Fairs",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Gobbi Express",
+"park": "Taunus Wunderland",
+"gone": false,
+"st": "have",
+"ours": "Gobbi Express @ Taunus Wunderland"
+},
+{
+"n": null,
+"name": "Gold Mine Coaster",
+"park": "Australian Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Gold Mine Train",
+"park": "Nigloland",
+"gone": false,
+"st": "have",
+"ours": "Gold Mine Train @ Nigloland"
+},
+{
+"n": null,
+"name": "Gold Mine",
+"park": "Oasi del Bimbo",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Golden Dragon Coaster",
+"park": "Zhongshan Park Shenzhen",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Golden Dragon Pulley",
+"park": "East Lake Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Grand 8 TGV",
+"park": "Florida Parc",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Grand Canyon Express",
+"park": "Siam Amazing Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Grand Canyon",
+"park": "Dutch Fairs",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Grand Canyon",
+"park": "Adventure Coast Southport",
+"gone": true,
+"st": "have",
+"ours": "Grand Canyon @ Adventure Coast Southport"
+},
+{
+"n": null,
+"name": "Green Worm Coaster",
+"park": "Xinghua Park",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Grottenblitz",
+"park": "Heide Park",
+"gone": false,
+"st": "have",
+"ours": "Grottenblitz @ Heide Park Resort"
+},
+{
+"n": null,
+"name": "Gruvbanan",
+"park": "Skara Sommarland",
+"gone": false,
+"st": "have",
+"ours": "Gruvbanan @ Skara Sommarland"
+},
+{
+"n": null,
+"name": "Hello Kitty Angel Coaster",
+"park": "Harmonyland",
+"gone": false,
+"st": "have",
+"ours": "Hello Kitty Angel Coaster @ Harmonyland"
+},
+{
+"n": null,
+"name": "High Speed Dragon",
+"park": "Unified Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Hummel Brummel",
+"park": "Schwaben Park",
+"gone": false,
+"st": "have",
+"ours": "Hummel Brummel @ Schwaben Park"
+},
+{
+"n": null,
+"name": "Idän Pikajuna",
+"park": "Tykkimaki",
+"gone": true,
+"st": "have",
+"ours": "Idän Pikajuna @ Tykkimäki"
+},
+{
+"n": null,
+"name": "Indianapolis",
+"park": "Funny Park",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Jet Coaster",
+"park": "Wisata Bahari Lamongan",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Jormungandr",
+"park": "Drayton Manor",
+"gone": false,
+"st": "have",
+"ours": "Jormungandr @ Drayton Manor"
+},
+{
+"n": null,
+"name": "Jungle Express",
+"park": "Dutch Fairs",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Junior Dragon Coaster",
+"park": "Camelot Theme Park",
+"gone": true,
+"st": "have",
+"ours": "Junior Dragon Coaster @ Camelot Theme Park"
+},
+{
+"n": null,
+"name": "Kansas City-Express",
+"park": "Fränkisches Wunderland",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Karst Cave Coaster",
+"park": "Jin Jiang Action Park",
+"gone": true,
+"st": "have",
+"ours": "Karst Cave Coaster @ Jin Jiang Action Park"
+},
+{
+"n": null,
+"name": "KuKu Coaster",
+"park": "Janfusun Fancyworld",
+"gone": false,
+"st": "have",
+"ours": "KuKu Coaster @ Janfusun Fancyworld"
+},
+{
+"n": null,
+"name": "Kukulcan",
+"park": "Adventureland Sharjah",
+"gone": false,
+"st": "have",
+"ours": "Kukulcan @ Adventureland (Sahara Center)"
+},
+{
+"n": null,
+"name": "Ladybug Coaster",
+"park": "Greenland",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Little Adventure",
+"park": "Adventure World",
+"gone": false,
+"st": "have",
+"ours": "Little Adventure @ Wakayama Adventure World"
+},
+{
+"n": null,
+"name": "Lost World",
+"park": "Tier- und Freizeitpark Thüle",
+"gone": false,
+"st": "have",
+"ours": "Lost World @ Tier- und Freizeitpark Thüle"
+},
+{
+"n": null,
+"name": "Lupe's Adventure",
+"park": "Lost World of Tambun",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Machine à Vapeur",
+"park": "Jardin d'Acclimatation",
+"gone": true,
+"st": "have",
+"ours": "Machine à Vapeur @ Jardin d'Acclimatation"
+},
+{
+"n": null,
+"name": "Mælkevejen",
+"park": "Tivoli Gardens",
+"gone": false,
+"st": "have",
+"ours": "Mælkevejen @ Tivoli Gardens"
+},
+{
+"n": null,
+"name": "Magic Castle",
+"park": "E-World",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Magic Mountain",
+"park": "Fiabilandia",
+"gone": true,
+"st": "have",
+"ours": "Magic Mountain @ Fiabilandia"
+},
+{
+"n": null,
+"name": "Magic Tornado",
+"park": "Magic Games",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Max + Moritz",
+"park": "Efteling",
+"gone": false,
+"st": "have",
+"ours": "Max + Moritz (Moritz) @ Efteling"
+},
+{
+"n": null,
+"name": "Meow Meow Coaster",
+"park": "Bada Forest Paradise",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Mine Train",
+"park": "Leolandia",
+"gone": false,
+"st": "have",
+"ours": "Mine Train @ Leolandia"
+},
+{
+"n": null,
+"name": "Miner Mike",
+"park": "Heritage Amusement Park",
+"gone": true,
+"st": "have",
+"ours": "Miner Mike @ Heritage Amusement Park"
+},
+{
+"n": null,
+"name": "Mini-Lynet",
+"park": "Fårup Sommerland",
+"gone": true,
+"st": "have",
+"ours": "Lynet @ Fårup Sommerland"
+},
+{
+"n": null,
+"name": "Minibruco",
+"park": "Baby Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Minibruco",
+"park": "Galactica Lunapark and Bowling",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Miniwah",
+"park": "Freizeitpark Plohn",
+"gone": false,
+"st": "have",
+"ours": "Miniwah @ Freizeitpark Plohn"
+},
+{
+"n": null,
+"name": "Minor Mike",
+"park": "Celebration Station Baton Rouge",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Monkey Coaster",
+"park": "Japan Monkey Park",
+"gone": false,
+"st": "have",
+"ours": "Monkey Coaster @ Japan Monkey Park"
+},
+{
+"n": null,
+"name": "Montaña Dragón",
+"park": "Fantasilandia",
+"gone": false,
+"st": "have",
+"ours": "Montaña Dragón @ Fantasilandia"
+},
+{
+"n": null,
+"name": "Montaña Rusa",
+"park": "Neverland Park Abasto",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Morgawr",
+"park": "Camel Creek Adventure Park",
+"gone": false,
+"st": "have",
+"ours": "Morgawr @ Camel Creek Adventure Park"
+},
+{
+"n": null,
+"name": "Niagara (Spada)",
+"park": "Lunapark Igea Marina",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "O’rmon Sarguzashtlari",
+"park": "G’afur G’ulom Nomidagi Madaniyat Va Istirohat Bog’i",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Odinexpressen",
+"park": "Tivoli Gardens",
+"gone": true,
+"st": "have",
+"ours": "Odinexpressen @ Tivoli Gardens"
+},
+{
+"n": null,
+"name": "Olma Qurti",
+"park": "G’afur G’ulom Nomidagi Madaniyat Va Istirohat Bog’i",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Peter Rabbit Coaster",
+"park": "Nagashima Spa Land",
+"gone": false,
+"st": "have",
+"ours": "Peter Rabbit Coaster @ Nagashima Spaland"
+},
+{
+"n": null,
+"name": "Pikajuna",
+"park": "Linnanmäki",
+"gone": false,
+"st": "have",
+"ours": "Pikajuna @ Linnanmäki"
+},
+{
+"n": null,
+"name": "Polar Express",
+"park": "Irish Fairs",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Rexplorer",
+"park": "Mirabilandia",
+"gone": false,
+"st": "have",
+"ours": "Rexplorer @ Mirabilandia"
+},
+{
+"n": null,
+"name": "Rhombus Rocket",
+"park": "Fantasy Island",
+"gone": false,
+"st": "have",
+"ours": "Rhombus Express @ Fantasy Island (Ingoldmells)"
+},
+{
+"n": null,
+"name": "Rodeo Ride",
+"park": "Taunus Wunderland",
+"gone": true,
+"st": "have",
+"ours": "Rodeo Ride @ Taunus Wunderland"
+},
+{
+"n": null,
+"name": "Roller Coaster",
+"park": "Neverland Zaragoza",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Roller Coster",
+"park": "Appu Ghar Pune",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Rudicoaster",
+"park": "Santa's Land",
+"gone": false,
+"st": "have",
+"ours": "Rudicoaster @ Santa's Land"
+},
+{
+"n": null,
+"name": "Run A Way Mine Train",
+"park": "Gold Reef City",
+"gone": false,
+"st": "have",
+"ours": "Runaway Mine Train @ Gold Reef City"
+},
+{
+"n": null,
+"name": "Runaway Mine Train",
+"park": "Alton Towers",
+"gone": false,
+"st": "have",
+"ours": "Runaway Mine Train @ Alton Towers"
+},
+{
+"n": null,
+"name": "Runaway Train",
+"park": "UAE Fairs",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Runaway Train",
+"park": "American Adventure",
+"gone": true,
+"st": "have",
+"ours": "Runaway Train @ American Adventure Theme Park"
+},
+{
+"n": null,
+"name": "Runaway Train",
+"park": "Dunes Leisure",
+"gone": true,
+"st": "have",
+"ours": "Runaway Train @ Dunes Leisure Family Fun Fair"
+},
+{
+"n": null,
+"name": "Runaway Train",
+"park": "Dunes Leisure",
+"gone": false,
+"st": "have",
+"ours": "Runaway Train @ Dunes Leisure Family Fun Fair"
+},
+{
+"n": null,
+"name": "Safari Coaster",
+"park": "All Star Adventures",
+"gone": true,
+"st": "have",
+"ours": "Safari Coaster @ All Star Adventures"
+},
+{
+"n": null,
+"name": "Scorpion Express",
+"park": "Chessington World of Adventures",
+"gone": true,
+"st": "have",
+"ours": "Scorpion Express @ Chessington World of Adventures"
+},
+{
+"n": null,
+"name": "Sea Dragon Coaster",
+"park": "Minami Chita Beach Land",
+"gone": true,
+"st": "have",
+"ours": "Sea Dragon Coaster @ Minamichita Beach Land & Minamichita Toy Kingdom"
+},
+{
+"n": null,
+"name": "Sea Stallion",
+"park": "Six Flags Qiddiya City",
+"gone": false,
+"st": "have",
+"ours": "Sea Stallion @ Six Flags Qiddiya City"
+},
+{
+"n": null,
+"name": "Secret of Sorcerer Forest",
+"park": "Suôí Tiên Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Sevimli Dragon",
+"park": "Göksu Park",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Silly Serpent",
+"park": "Luna Park Melbourne",
+"gone": true,
+"st": "have",
+"ours": "Silly Serpent @ Luna Park (Melbourne)"
+},
+{
+"n": null,
+"name": "Silver Streak",
+"park": "Storyland Fairview",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Silverpony Express",
+"park": "Freizeit-Land Geiselwind",
+"gone": false,
+"st": "have",
+"ours": "Silberpony Express @ Freizeit-Land Geiselwind"
+},
+{
+"n": null,
+"name": "Sky Dragster",
+"park": "Skyline Park",
+"gone": false,
+"st": "have",
+"ours": "Sky Dragster @ Skyline Park"
+},
+{
+"n": null,
+"name": "Sliding Caterpillar",
+"park": "Merlin's Kinderwelt",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Sliding Dragon",
+"park": "Chuanlord Holiday Manor",
+"gone": true,
+"st": "have",
+"ours": "Sliding Dragon @ Chuanlord Holiday Manor"
+},
+{
+"n": null,
+"name": "Sliding Dragon",
+"park": "Sun Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Snails",
+"park": "Joyland Children's Fun Park",
+"gone": false,
+"st": "have",
+"ours": "Snails @ Joyland Children's Fun Park"
+},
+{
+"n": null,
+"name": "Snowman Ride",
+"park": "English Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Space Scooter",
+"park": "Sun Park",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Speed Chenille",
+"park": "Kingoland",
+"gone": false,
+"st": "have",
+"ours": "Speed Chenille @ Kingoland"
+},
+{
+"n": null,
+"name": "Speedi '64",
+"park": "Hopi Hari",
+"gone": false,
+"st": "have",
+"ours": "Speedi '64 @ Hopi Hari"
+},
+{
+"n": null,
+"name": "Super Dragon",
+"park": "Spanish Fairs",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Super Train Tokaido",
+"park": "Tivoli World",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Super Train",
+"park": "Water Garden Salmaniya",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "T-Rex Family Coaster",
+"park": "Djurs Sommerland",
+"gone": false,
+"st": "have",
+"ours": "T-Rex Family Coaster @ Djurs Sommerland"
+},
+{
+"n": null,
+"name": "Take Off",
+"park": "Luna Park Wasfi Al Tal",
+"gone": true,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Taxi",
+"park": "Zahroor Park",
+"gone": false,
+"st": "have",
+"ours": "Taxi @ Zahroor Park"
+},
+{
+"n": null,
+"name": "Termite Train",
+"park": "Wonderla Bangalore",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Thunder Coaster",
+"park": "Pink Pearl The Fun City",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Thunder Run",
+"park": "Canada's Wonderland",
+"gone": false,
+"st": "have",
+"ours": "Thunder Run @ Canada's Wonderland"
+},
+{
+"n": null,
+"name": "Tibidabo Express",
+"park": "Tibidabo",
+"gone": false,
+"st": "have",
+"ours": "Tibidabo Express @ Tibidabo"
+},
+{
+"n": null,
+"name": "Tiny Toot",
+"park": "Silverwood Theme Park",
+"gone": false,
+"st": "have",
+"ours": "Tiny Toot @ Silverwood Theme Park"
+},
+{
+"n": null,
+"name": "Tobot Train",
+"park": "Seoul Land",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Tokaido Express",
+"park": "Lunapark Fréjus",
+"gone": false,
+"st": "have",
+"ours": "Tokaido Express @ Lunapark Fréjus"
+},
+{
+"n": null,
+"name": "Tokito",
+"park": "French Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Tornado",
+"park": "German Fairs",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Tornado",
+"park": "Dennlys Parc",
+"gone": true,
+"st": "have",
+"ours": "Tornado @ Dennlys Parc"
+},
+{
+"n": null,
+"name": "Tornado",
+"park": "Jenkinson's Boardwalk",
+"gone": true,
+"st": "have",
+"ours": "Tornado @ Jenkinson's Boardwalk"
+},
+{
+"n": null,
+"name": "Tornado",
+"park": "MGM Dizzee World",
+"gone": false,
+"st": "missing",
+"ours": null
+},
+{
+"n": null,
+"name": "Tornado",
+"park": "Parque Guaiba",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Tornado",
+"park": "Speelstad Oranje",
+"gone": true,
+"st": "have",
+"ours": "Tornado @ Speelstad Oranje"
+},
+{
+"n": null,
+"name": "Tren Bravo",
+"park": "Terra Mítica",
+"gone": true,
+"st": "have",
+"ours": "Tren Bravo @ Terra Mítica"
+},
+{
+"n": null,
+"name": "Truck Race",
+"park": "VulQano Park",
+"gone": false,
+"st": "have",
+"ours": "Truck Race @ VulQano Park"
+},
+{
+"n": null,
+"name": "Turbo-Drachen",
+"park": "Potts Park",
+"gone": false,
+"st": "have",
+"ours": "Turbo-Drachen @ Potts Park"
+},
+{
+"n": null,
+"name": "Twin Spiral Dragon Coaster",
+"park": "Knightly's Funfair",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Ulat Gila",
+"park": "Bandung Carnival Land",
+"gone": true,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "Ultra Seven Coaster Mach 7",
+"park": "GrinPa",
+"gone": true,
+"st": "have",
+"ours": "Ultra Seven Coaster Mach 7 @ GrinPa"
+},
+{
+"n": null,
+"name": "Wie-Flyer",
+"park": "Inselsberg Funpark",
+"gone": false,
+"st": "have",
+"ours": "Wie-Flyer @ Inselsberg Funpark"
+},
+{
+"n": null,
+"name": "Wild Jet",
+"park": "Suntopia World",
+"gone": false,
+"st": "missing_park",
+"ours": null
+},
+{
+"n": null,
+"name": "X-Speed",
+"park": "Movieland Park",
+"gone": true,
+"st": "have",
+"ours": "X Speed @ Movieland Park"
+},
+{
+"n": null,
+"name": "Ziggy's Blast Quest",
+"park": "Milky Way Adventure Park",
+"gone": false,
+"st": "have",
+"ours": "Ziggy's Blast Quest @ Milky Way Adventure Park"
+},
+{
+"n": null,
+"name": "Zug des Manitu",
+"park": "Wiener Prater",
+"gone": false,
+"st": "have",
+"ours": "Zug des Manitu @ Wiener Prater"
+},
+{
+"n": null,
+"name": "Zum Zum",
+"park": "Chilean Fairs",
+"gone": false,
+"st": "missing_park",
+"ours": null
+}
+]
