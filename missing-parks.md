@@ -357,8 +357,9 @@ Coaster (if it is our UK Adventure Island).
   (Jiayuguan city centre).
 - Relocation stop not in the DB: Fun Fair Park (Gilbeau's Galaxi, between Pontchartrain
   Beach and Dixie Landin').
-- Suzhou Amusement Land is its own RCDB park, separate from Forest World: needs its
-  coaster pages.
+- Floraland (Wenjiang, Chengdu): pin estimated beside Floraland Continent Park.
+- Qingdao International Beer City is not in the DB: Floraland Continent Park's Whirly
+  Roller Coaster ran there first as Boomerang (dates unknown).
 
 ## Boomerang parks (Carter's RCDB model list, 2026-11-06)
 
@@ -367,8 +368,7 @@ order. Page 1 is done (162-166). Next sweeps Carter wants: SLCs, then maybe
 Zierer Tivolis ("that will have a ton"), and TOGO Ultra Twisters (Carter, 2026-11-06).
 
 Page 2: done (migrations 170-174, 2026-11-06).
-Page 3: done (World Expo Park, Silk Road Dreamland 2026-12-14) except Floraland
-Continent Park (Qingdao's Boomerang went there as Whirly Roller Coaster; needs its page).
+Page 3: done (World Expo Park, Silk Road Dreamland, Floraland 2026-12-14).
 Page 4: done.
 
 ## Added from page 2, still to link (2026-11-06)
