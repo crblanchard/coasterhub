@@ -414,7 +414,9 @@ function rows() {
     // Pinned parks first, always (Carter, 2026-11-24); the rest wait below a break.
     .map((x, i) => [x, i]).sort((a, b) => ((a[0].lat == null) - (b[0].lat == null)) || a[1] - b[1]).map(a => a[0]);
   if (tab === 'models') return (D.models || []).filter(x => !q || ((x.name || '') + ' ' + (x.park || '') + ' ' + (x.manu || '') + ' ' + (x.suggest || '')).toLowerCase().includes(q))
-    .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'mine' ? x.mine : f === 'fix' ? !!x.now : f === 'open' ? !x.closed : true);
+    .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'mine' ? x.mine : f === 'fix' ? !!x.now : f === 'open' ? !x.closed : true)
+    // Suggestions that match a model already on the site first, new ones below (Carter, 2026-12-14).
+    .map((x, i) => [x, i]).sort((a, b) => (!a[0].existing - !b[0].existing) || a[1] - b[1]).map(a => a[0]);
   if (tab === 'riderAdds') return (D.riderAdds || []).filter(has).filter(x => f !== 'bare' || (!x.manu && !x.opened && x.h == null));
   return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }
