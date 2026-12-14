@@ -4089,17 +4089,20 @@ export default {
             // The id as TEXT bound from JS ("463"), never CAST(?1 AS TEXT): a
             // number can bind as a REAL and cast to "463.0" (2026-12-02).
             "AND (coaster_id = ?" + (POV_CHANNELS.length + 2) + " OR coaster_id IN (SELECT CAST(b.coaster AS TEXT) FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) " +
-            "ORDER BY (coaster_id = ?" + (POV_CHANNELS.length + 2) + ") DESC, published DESC LIMIT 1"
+            // A "warped" (360, little-planet) POV only when there is no other
+            // (Carter, 2026-12-14, of Boulder Dash's).
+            "ORDER BY (coaster_id = ?" + (POV_CHANNELS.length + 2) + ") DESC, (IFNULL(title, '') LIKE '%warped%') ASC, published DESC LIMIT 1"
           ).bind(id, ...POV_CHANNELS, String(id)).first();
         } catch (e) { pov = null; }
-        if (!pov) try {
-          pov = await env.DB.prepare(
+        if (!pov || /warped/i.test(pov.title || "")) try {
+          const alt = await env.DB.prepare(
             "SELECT p.video, p.title, p.channel, p.channel_url FROM open_povs p JOIN open_links l ON l.source = p.source AND l.ref = p.ref " +
             // No horizon-levelled videos (2026-12-04), as yt-pov-pull.py skips them.
             "WHERE p.channel IN (" + POV_CHANNELS.map((_, i) => "?" + (i + 2)).join(",") + ") AND IFNULL(p.title, '') NOT LIKE '%horizon%' AND (l.coaster_id = ?1 OR l.coaster_id IN " +
-            "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC, (p.channel = ?2) DESC LIMIT 1"
+            "(SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY (l.coaster_id = ?1) DESC, (IFNULL(p.title, '') LIKE '%warped%') ASC, (p.channel = ?2) DESC LIMIT 1"
           ).bind(id, ...POV_CHANNELS).first();
-        } catch (e) { pov = null; }
+          if (alt && (!pov || !/warped/i.test(alt.title || ""))) pov = alt;
+        } catch (e) { /* keep what the channel list gave */ }
         // A found POV may be kept an hour; "none" is not kept, so a POV loaded
         // later shows on the next visit (2026-12-02: Untamed stayed blank).
         return json({ pov }, 200, pov ? { "cache-control": "public, max-age=3600" } : {});
