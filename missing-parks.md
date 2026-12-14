@@ -9,9 +9,12 @@ Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
 
 - Rick's new parks (469, 2026-12-14): all 105 non-travelling parks in 469 are town/city-level
   Wikidata estimates (several share a city centre: the Almaty, Astana and Moscow parks).
-- Sparky's (468, 2026-12-14): city centres for Abu Dhabi, Jeddah, Dammam, Fujairah, Howtat Bani Tamim,
-  Medina, Jizan, Dawadmi, Ras al-Khaimah, Dubai, Abha; Funtura at Lulu Mall Kochi. Riyadh, Ta'if and
-  Al Mubarraz are OSM points. Riyadh's seven rides share one park (malls unknown).
+- Sparky's (468/471, 2026-12-14): split by mall in 471. Wikidata pins: Kingdom Centre, Riyadh
+  Gallery, Panorama, Al Nakheel (Riyadh), Red Sea, Alandalus (Jeddah), Khalidiyah, Mushrif (Abu Dhabi).
+  Estimated: Salam Mall, Dareen Mall, Alnoor Mall, Mazyad Mall, Al Hokair Time (Mecca city centre);
+  still the old city centre or 468 point: Hayat Mall (old Riyadh point), Aziz Mall, Mall of Dhahran,
+  Al Rashid Mega Mall, Lulu Mall Fujairah, Almaken, Al Rashid Mall Jizan, Aseer Mall, Al Ahsa Mall,
+  Almakan Mall, RAK Mall, Al Ghurair Centre. Funtura at Lulu Mall Kochi.
 
 - Storyland (Las Piñas) (from SM Southmall's position) and Storyland (Quezon City) (city centre only) — 466, 2026-12-14
 - VinWonders Cửa Hội (Cửa Lò, Nghệ An; from the beach's position) and VinWonders Wave Park (Hưng Yên; from its Plus Code XX2M+HHX) — 464, 2026-12-14
