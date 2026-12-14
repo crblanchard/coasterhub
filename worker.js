@@ -4114,10 +4114,14 @@ export default {
         // and its "no photo".
         const many = url.searchParams.get("many") === "1";
         const photos = await coasterPhotos(env, id, all, false, many ? 24 : 0);
+        // picked: the first photo is Carter's own pick (Home's featured card
+        // keeps it even when it is tall; otherwise it takes the first wide one).
+        let picked = 0;
+        try { const pk = await env.DB.prepare("SELECT url FROM coaster_photo_pick WHERE coaster_id = ?").bind(id).first(); picked = pk && pk.url !== "none" && photos[0] && photos[0].url === pk.url ? 1 : 0; } catch (e) { picked = 0; }
         // No browser copy (no-store, the default): a 5-minute one made a
         // Change photo look unsaved on refresh (Carter, 2026-11-25). Pages warm
         // and keep the list themselves, so speed comes from that instead.
-        return json({ photo: photos[0] || null, photos });
+        return json({ photo: photos[0] || null, photos, picked });
       }
       // A trip's link (see /trip/<code> above): {url, name?} -> {code, short}.
       // Only a trip planner address on this site, so it can't dress up a link

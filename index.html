@@ -935,8 +935,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
   (function tryAt(n){
     if(n>=Math.min(30, top.length)){ document.getElementById('featwrap').hidden=true; return; }   // none with a photo: the placeholder goes
     var x=top[n], c=byId[x.id];
-    fetch('/api/coaster-photo?id='+x.id).then(function(res){ return res.ok?res.json():null; }).then(function(j){
-      var p=j&&j.photos&&j.photos[0]; if(!p) return tryAt(n+1);
+    // The coaster page's own list (many=1), so both start from the same photo
+    // (Carter, 2026-12-14: Boulder Dash's card was not its page's photo; the
+    // short list sorted differently). The card is wide: Carter's pick leads
+    // whatever its shape, else the first wide photo, else the first.
+    fetch('/api/coaster-photo?many=1&id='+x.id).then(function(res){ return res.ok?res.json():null; }).then(function(j){
+      var ps=(j&&j.photos)||[], p=(j&&j.picked&&ps[0]) || ps.filter(function(q){ return q.width && q.height && q.width>=q.height; })[0] || ps[0]; if(!p) return tryAt(n+1);
       // Sizes to fall back through (Carter, 2026-12-09: "Sometimes photos don't
       // load on the homepage"): Commons refuses a 1280px copy of a smaller
       // photo, so 960, then the stored thumb, then the file itself, as the
