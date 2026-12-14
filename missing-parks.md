@@ -7,6 +7,10 @@ give you real coords for all of them eventually." Colorado and Hong Kong got
 Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
 (143), and Carter sent Keansburg and Old Town. Still guessed:
 
+- Sparky's (468, 2026-12-14): city centres for Abu Dhabi, Jeddah, Dammam, Fujairah, Howtat Bani Tamim,
+  Medina, Jizan, Dawadmi, Ras al-Khaimah, Dubai, Abha; Funtura at Lulu Mall Kochi. Riyadh, Ta'if and
+  Al Mubarraz are OSM points. Riyadh's seven rides share one park (malls unknown).
+
 - Storyland (Las Piñas) (from SM Southmall's position) and Storyland (Quezon City) (city centre only) — 466, 2026-12-14
 - VinWonders Cửa Hội (Cửa Lò, Nghệ An; from the beach's position) and VinWonders Wave Park (Hưng Yên; from its Plus Code XX2M+HHX) — 464, 2026-12-14
 - Antic's Land (Sharjah Mega Mall), Fun Works (Yas Mall, Abu Dhabi), Lioran (Le Lioran resort), Magic Planet Sharjah (taken as City Centre Sharjah; could be the Al Zahia branch) — 438, from the malls' positions, 2026-12-13
@@ -284,6 +288,7 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 
 ## Former homes of relocated coasters (not in the database yet)
 
+- Farah Park (Amman, Jordan): Rolly Farm, likely the Roller now at Sparky's (Abha) — 468, 2026-12-14
 - Sky Ranch Pampanga (Philippines): Field Runner, formerly Silver Streak at Storyland (Las Piñas) — 466, 2026-12-14
 
 **Updated 2026-12-10 (migration 408).** Added and linked: Wet'n'Wild Gold Coast (Surfrider = Flash:
