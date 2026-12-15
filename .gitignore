@@ -30,3 +30,6 @@ staging-seed.sql
 app/node_modules/
 node_modules/
 __pycache__/
+
+# Screenshots (tools/shot.mjs)
+.shots/

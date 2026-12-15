@@ -1,0 +1,67 @@
+# Screenshots of the LIVE site after each deploy, phone + desktop, light + dark.
+#
+# Claude sessions cannot reach coasterhub.org (the sandbox's network refuses it),
+# so this is how a session sees what actually shipped: it reads the "live-shots"
+# artifact of the latest run with
+#   gh api repos/crblanchard/coasterhub/actions/artifacts --jq '.artifacts[0]'
+# and downloads its archive_download_url.
+#
+# Signed out (no account is used here), so signed-in pages show their
+# signed-out state. tools/shot.mjs does the shooting, same as locally.
+name: Live screenshots
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "**.css", "**.js", "_redirects", "_headers"]
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Paths to shoot, space-separated (blank = the key pages)"
+        required: false
+        default: ""
+
+concurrency:
+  group: live-shots
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright + Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      # Cloudflare deploys the push on its own; wait until the live home page
+      # links the same app.js version this commit does (up to ~8 minutes).
+      - name: Wait for the deploy
+        run: |
+          want=$(grep -o 'app\.js?v=[^"]*' index.html | head -1)
+          for i in $(seq 1 32); do
+            got=$(curl -fsSL "https://coasterhub.org/?shots=$(date +%s)" | grep -o 'app\.js?v=[^"]*' | head -1 || true)
+            if [ "$got" = "$want" ]; then echo "live has $got"; break; fi
+            echo "waiting ($got != $want)"; sleep 15
+          done
+
+      - name: Shoot
+        env:
+          PAGES: ${{ github.event.inputs.pages }}
+        run: node tools/shot.mjs --url https://coasterhub.org $PAGES
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-shots
+          path: .shots/now/
+          retention-days: 14

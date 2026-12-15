@@ -6775,3 +6775,13 @@ staging-seed ever needs it, add the column and trigger there too.
   take filler words (park, family, resort, travelling, the town in a qualifier) or a
   two-letter typo. The rows stay in park_aliases: search and list imports match on
   them. Paramount's Kings Island-style names (real words added) still show.
+
+## 2026-12-15: UI tooling
+
+Carter asked how to make sessions better at UI work. Built: `tools/shot.mjs`
+(screenshots via dev-server, phone/desktop x light/dark, `--compare <ref>` diffs
+a git worktree of the ref against the working tree), dev-server flags `--as`,
+`--db`, `--no-skin`, `coasterhubofficial.json` seeded as a local test rider
+(Carter offered the real password; not needed and not to be taken), the
+`live-shots.yml` action (shoots coasterhub.org after each deploy, artifact
+`live-shots`), and the `coasterhub-ui` skill holding the UI rules + pre-push list.

@@ -4,6 +4,7 @@
  *   node tools/dev-server.mjs           →  http://127.0.0.1:8099
  *   node tools/dev-server.mjs --fresh   →  ...starting from an empty database
  *   PORT=9000 node tools/dev-server.mjs
+ *   node tools/dev-server.mjs --as coasterhubofficial   →  signed in as the test account
  *
  * This replaced a stub of the same name that faked the API off the JSON files.
  * Everything it did, this does; what it could not do was auth, D1, /edit's
@@ -42,7 +43,14 @@ const PORT = Number(process.env.PORT
   || (argv[argv.indexOf("--port") + 1] || "").match(/^\d+$/)?.[0]
   || 8099);
 const FRESH = argv.includes("--fresh");
-const DB_FILE = join(ROOT, ".dev.db");
+// --db lets a tool (tools/shot.mjs) keep its own database beside yours.
+const DB_FILE = argv.includes("--db") ? argv[argv.indexOf("--db") + 1] : join(ROOT, ".dev.db");
+// --as <slug> picks who you are signed in as (default carter). coasterhubofficial
+// is the test account, seeded from coasterhubofficial.json: a local copy, never
+// the real account, so no password is involved.
+// --no-skin leaves off the DEV header, so a screenshot looks like the live site.
+const SKIN = !argv.includes("--no-skin");
+const AS = (argv.includes("--as") ? argv[argv.indexOf("--as") + 1] : process.env.DEV_AS) || "carter";
 const PW = "letmein";                       // the admin password locally; never production's
 
 // ---- D1, faked over node:sqlite --------------------------------------------
@@ -143,7 +151,8 @@ function seed() {
   // except Carter's, which is still under the name the site launched with.
   const RIDERS = [["crblanchard.json", "carter", "Carter"], ["colegarff.json", "cole", "Cole"],
                   ["flyingdino.json", "max", "Max"], ["seanpcoakley.json", "sean", "Sean"],
-                  ["bugmonster1.json", "keltan", "Keltan"]];
+                  ["bugmonster1.json", "keltan", "Keltan"],
+                  ["coasterhubofficial.json", "coasterhubofficial", "Test Account"]];
   // The files are the riders' CURRENT slugs (they renamed when they claimed:
   // colegarff, flyingdino, seanpcoakley, bugmonster1); the local slugs stay
   // short so the tests and the docs keep working. The old cole/max/sean/keltan
@@ -229,7 +238,7 @@ const R2 = {
 // rider, as an admin, and staples the plain black/white header onto every page.
 // Same variable the hosted scratch copy sets, so local and staging behave and
 // LOOK the same — which is the point of having both.
-const env = { DB: new FakeD1(db), ADMIN_PASSWORD: PW, AVATARS: R2, DEV_AS: "carter" };
+const env = { DB: new FakeD1(db), ADMIN_PASSWORD: PW, AVATARS: R2, DEV_AS: AS };
 const ctx = { waitUntil() {} };
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
@@ -301,7 +310,7 @@ createServer(async (req, res) => {
   res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream",
                        "cache-control": "no-store" });
   let out = readFileSync(file);
-  if (extname(p) === ".html" && env.DEV_AS) {
+  if (extname(p) === ".html" && env.DEV_AS && SKIN) {
     const html = String(out);
     if (html.includes("</head>")) out = Buffer.from(html.replace("</head>", DEV_SKIN + "</head>"));
   }
