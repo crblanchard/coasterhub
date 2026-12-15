@@ -265,7 +265,7 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
   `.claude/skills/coasterhub-ui/`, which is the UI checklist). It shoots phone +
   desktop, light + dark, signed in as a local copy of the test account;
   `--compare` diffs HEAD against your edits. After a deploy the **Live
-  screenshots** action shoots coasterhub.org into a `live-shots` artifact.
+  screenshots** action shoots coasterhub.org onto the `live-shots` branch.
   Underneath it is the real-worker harness (serve the repo's files,
   route `/api/*` and `/avatars/*` through `worker.js`, fake D1 with `node:sqlite`)
   and drive it with `playwright-core` + `/opt/pw-browsers/chromium`. Look at the

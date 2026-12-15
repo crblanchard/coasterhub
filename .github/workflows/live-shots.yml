@@ -1,10 +1,11 @@
 # Screenshots of the LIVE site after each deploy, phone + desktop, light + dark.
 #
 # Claude sessions cannot reach coasterhub.org (the sandbox's network refuses it),
-# so this is how a session sees what actually shipped: it reads the "live-shots"
-# artifact of the latest run with
-#   gh api repos/crblanchard/coasterhub/actions/artifacts --jq '.artifacts[0]'
-# and downloads its archive_download_url.
+# so this is how a session sees what actually shipped. The shots go to the
+# orphan branch `live-shots` (one commit, force-pushed each run), because the
+# sandbox can't download artifacts either (they live on an Azure blob host):
+#   git fetch -q origin live-shots && git worktree add /tmp/live FETCH_HEAD
+# The artifact is kept too, for downloading in a browser.
 #
 # Signed out (no account is used here), so signed-in pages show their
 # signed-out state. tools/shot.mjs does the shooting, same as locally.
@@ -26,7 +27,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write   # to force-push the shots to the live-shots branch
 
 jobs:
   shoot:
@@ -65,3 +66,13 @@ jobs:
           name: live-shots
           path: .shots/now/
           retention-days: 14
+
+      - name: Push to the live-shots branch
+        run: |
+          cd .shots/now
+          git init -q -b live-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Live screenshots of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live-shots

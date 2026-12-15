@@ -67,8 +67,9 @@ them, as a checklist. When a new trap costs a deploy, add it to CLAUDE.md's
 5. `site-updates.json`: fold into the newest entry if within 2h, else a new one;
    two sentences max, ~200 chars, rider-visible changes only.
 6. Push to `main` (it deploys). After deploy, the **Live screenshots** action
-   shoots coasterhub.org; read its `live-shots` artifact to confirm what shipped:
-   `gh api repos/crblanchard/coasterhub/actions/artifacts --jq '.artifacts[0]'`.
+   shoots coasterhub.org (~5 min) and force-pushes the PNGs to the `live-shots`
+   branch; read them to confirm what shipped:
+   `git fetch -q origin live-shots && git worktree add -f /tmp/live FETCH_HEAD`.
 7. Reply to Carter in a few lines: what changed, no test narration.
 
 ## The screenshot tool
