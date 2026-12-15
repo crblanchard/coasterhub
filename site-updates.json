@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-15T00:52:28Z",
+   "text": "Model pages' \"Years built\" counts a relocated ride once, by its first opening. Also: warped POVs only show when a ride has no other."
+  },
+  {
    "at": "2026-12-14T18:20:01Z",
    "text": "Park pages no longer list near-copies of the current name as former names. Also: Home's featured coaster uses the ride's own photo, rejected Coasterpedia additions stay rejected."
   },

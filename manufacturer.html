@@ -348,7 +348,13 @@ function modelsOf(c){
   return out;
 }
 function years(cs){
-  var y=cs.map(function(c){ return c.opened?Number(String(c.opened).slice(0,4)):(c.yr?Number(c.yr):null); }).filter(Boolean);
+  // A relocated ride was built once: only its first stop's year counts (Carter,
+  // 2026-12-15: Arnolds Park's 2019 Mad Mouse made Allan Herschell Wild Mice
+  // "1959–2019"; it is the 1959 Bell's ride moved).
+  var first={};
+  cs.forEach(function(c){ var v=c.opened?Number(String(c.opened).slice(0,4)):(c.yr?Number(c.yr):null); if(!v) return;
+    var k=c.same||c.id; if(first[k]==null || v<first[k]) first[k]=v; });
+  var y=Object.keys(first).map(function(k){ return first[k]; });
   if(!y.length) return '';
   var lo=Math.min.apply(null,y), hi=Math.max.apply(null,y);
   // Built within the last three years (or due to open): still in production,
