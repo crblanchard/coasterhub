@@ -867,6 +867,10 @@ function mountFollows(host, slug){
   var btn=document.getElementById('hero_follow');
   var line=document.createElement('p'); line.className='followline'; line.hidden=true;
   var list=document.createElement('div'); list.className='followlist'; list.hidden=true;
+  // A long list shows 16 and a "See all N" button (Carter, 2026-12-16: "show
+  // 20 so it's one full screen then after that show 16 and a button").
+  var more=document.createElement('button'); more.type='button'; more.className='btn ghost fmore'; more.style.display='none';
+  more.style.margin='0 0 16px';
   // Right after the bio, which is the sentence this line continues. Falls back
   // to the end of the card if the bio is ever not drawn.
   var bio=host.querySelector('[data-el="bio"]');
@@ -874,8 +878,10 @@ function mountFollows(host, slug){
     bio.parentNode.insertBefore(line, bio.nextSibling);
     line.parentNode.insertBefore(list, line.nextSibling);
   } else { host.appendChild(line); host.appendChild(list); }
+  list.parentNode.insertBefore(more, list.nextSibling);
 
-  var D=null, OPEN=null, busy=false;
+  var D=null, OPEN=null, busy=false, ALL={};
+  more.onclick=function(){ ALL[OPEN]=1; drawList(); };
 
   var esc=function(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
@@ -894,18 +900,22 @@ function mountFollows(host, slug){
   }
 
   function drawList(){
-    if(!OPEN){ list.hidden=true; list.innerHTML=''; return; }
+    if(!OPEN){ list.hidden=true; list.innerHTML=''; more.style.display='none'; return; }
     list.hidden=false;
+    var rows=OPEN==='followers'?D.followers:D.following, total=rows.length;
+    // Up to 20 all show; past that, 16 until "See all".
+    if(total>20 && !ALL[OPEN]) rows=rows.slice(0,16);
+    // style.display, not hidden: .btn's display:inline-block beats [hidden].
+    more.style.display = rows.length===total ? 'none' : '';
+    more.textContent='See all '+total;
     // Columns on a desktop once the list is long (Carter, 2026-12-01): 9–16
     // people in two, 17 or more in three.
-    var n=(OPEN==='followers'?D.followers:D.following).length;
+    var n=rows.length;
     list.classList.toggle('cols2', n>=9 && n<17); list.classList.toggle('cols3', n>=17);
     list.style.setProperty('--r2', Math.ceil(n/2)); list.style.setProperty('--r3', Math.ceil(n/3));
     // Two columns on a phone too, the @name under the name (Carter, 2026-12-09: "condense it").
     list.classList.toggle('pcols', n>=6); list.style.setProperty('--rp', Math.ceil(n/2));
-    list.innerHTML = OPEN==='followers'
-      ? people(D.followers, 'Nobody yet.')
-      : people(D.following, 'Not following anyone yet.');
+    list.innerHTML = people(rows, OPEN==='followers' ? 'Nobody yet.' : 'Not following anyone yet.');
   }
 
   function count(n, word){
