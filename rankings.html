@@ -1405,7 +1405,9 @@ function wire(){
     };
     $(f.id+'_clear').onclick=function(){ f.sel={}; renderAdd(); };
   });
-  $('gather').onclick=function(){ gather(); };
+  // Outside Edit there is no Save button, so a gather saves itself (Carter,
+  // 2026-12-16: "when you do just that there's no save button?").
+  $('gather').onclick=function(){ gather(); if($('mine').classList.contains('readonly')) save(); };
   buildAddParks();
   // Save is also how you leave edit mode (Carter, 2026-09-25: "I can't click
   // save to exit update mode, it says saved already"). Nothing to save: just
