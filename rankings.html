@@ -338,6 +338,9 @@
         background:var(--panel);border:1px solid var(--line);border-radius:12px;
         color:var(--muted);font-size:.86rem}
   .gbar span{flex:1;min-width:0}
+  .gbar span b{color:var(--fg)}
+  @keyframes gathered{0%,60%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:0 0 0 2px transparent}}
+  .rrow.gathered{animation:gathered 2.6s ease-out}
 
   /* add panel */
   /* Two lines, tight. The name gets the full width — running under the
@@ -909,7 +912,7 @@
       <!-- Only shown when a clone family is split across the list — an existing
            ranking is never rearranged on load. -->
       <div class="gbar" id="gatherbar" style="display:none">
-        <span>Some rides that are the same appear in more than one place.</span>
+        <span id="gathertext">Some rides that are the same appear in more than one place.</span>
         <button class="ghost" type="button" id="gather">Gather them</button>
       </div>
       <div class="findbar" id="findbar" hidden><input type="search" id="fq" placeholder="Find in this list&hellip;" autocomplete="off" aria-label="Find in this list"></div>
@@ -2194,14 +2197,26 @@ function askGather(){
 }
 
 // Is any family split across the list? Only then is Gather worth offering.
+// The bar names each split family and where its pieces sit (Carter,
+// 2026-12-16: "I just got a 'gather them' for a new category but couldn't
+// tell what moved").
 function scattered(){
-  var seen={}, split=false;
+  var at={}, gs={}, order=[];
   blocks().forEach(function(b){
     var g=b.g||CLONE[b.ids[0]];
     if(!g) return;
-    if(seen[g.id]) split=true; else seen[g.id]=1;
+    if(!at[g.id]){ at[g.id]=[]; gs[g.id]=g; order.push(g.id); }
+    at[g.id].push('#'+PF(b.from));
   });
-  return split;
+  var split=order.filter(function(k){ return at[k].length>1; });
+  var t=$('gathertext');
+  if(t && split.length){
+    var say=function(k){ var a=at[k]; return a.length>2 ? a.slice(0,-1).join(', ')+' and '+a[a.length-1] : a.join(' and '); };
+    t.innerHTML = split.length===1
+      ? 'Your <b>'+esc(gs[split[0]].name)+'</b> are split up: '+say(split[0])+'.'
+      : 'Split up on your list: '+split.map(function(k){ return '<b>'+esc(gs[k].name)+'</b> ('+say(k)+')'; }).join(', ')+'.';
+  }
+  return split.length>0;
 }
 
 // Pull every family together at its best-placed member, keeping the order the
@@ -2221,7 +2236,19 @@ function gather(only){
     used[g.id]=1;
     ORDER.forEach(function(x){ if(CLONE[x]===g) out.push(x); });
   });
+  var moved={}, seen={};             // the families that were in pieces
+  blocks().forEach(function(b){ var g=b.g||CLONE[b.ids[0]]; if(!g || (only && g!==only)) return;
+    if(seen[g.id]) moved[g.id]=g; else seen[g.id]=1; });
   ORDER=out; markDirty(); renderRank();
+  // Show where they ended up: scroll to the first gathered family and flash it.
+  var first=null;
+  blocks().forEach(function(b){
+    var g=b.g||CLONE[b.ids[0]]; if(!g || !moved[g.id]) return;
+    var r=document.querySelector('#ranklist [data-rid="'+b.ids[0]+'"]'); if(!r) return;
+    if(!first) first=r;
+    r.classList.add('gathered'); setTimeout(function(){ r.classList.remove('gathered'); }, 2600);
+  });
+  if(first) first.scrollIntoView({behavior:'instant', block:'center'});
 }
 
 // Where a row sits on screen right now, found by a coaster it contains — an id
