@@ -1405,9 +1405,13 @@ function wire(){
     };
     $(f.id+'_clear').onclick=function(){ f.sel={}; renderAdd(); };
   });
-  // Outside Edit there is no Save button, so a gather saves itself (Carter,
-  // 2026-12-16: "when you do just that there's no save button?").
-  $('gather').onclick=function(){ gather(); if($('mine').classList.contains('readonly')) save(); };
+  // Outside Edit there is no Save button, so a gather opens Edit first and the
+  // usual Save/Cancel dock comes up (Carter, 2026-12-16: "there's no save
+  // button?", then "make the thing at the bottom pop up like normal").
+  $('gather').onclick=function(){
+    if($('mine').classList.contains('readonly') && $('edit').onclick) $('edit').onclick();
+    gather();
+  };
   buildAddParks();
   // Save is also how you leave edit mode (Carter, 2026-09-25: "I can't click
   // save to exit update mode, it says saved already"). Nothing to save: just

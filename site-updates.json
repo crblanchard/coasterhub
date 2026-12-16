@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-16T03:46:39Z",
-   "text": "Rankings' Gather bar now names the split-up category and where its pieces are, then saves and highlights it once gathered."
+   "at": "2026-12-16T03:47:22Z",
+   "text": "Rankings' Gather bar now names the split-up category and where its pieces are, then highlights it with the usual Save bar."
   },
   {
    "at": "2026-12-15T00:52:28Z",
