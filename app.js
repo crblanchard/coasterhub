@@ -3504,6 +3504,69 @@
     };
     probe.src = src;
   }
+  // Suggest a fix (Carter, 2026-12-17): a rider flags wrong data on a coaster
+  // or park page. opts: {name, coaster_id} or {name, park}. It goes to
+  // /api/fix and on to the Fixes tab of /sources/review; nothing changes on the
+  // page. Styles: .fixkinds and friends in style.css.
+  var FIX_KINDS = [["name", "Name"], ["dates", "Dates"], ["stats", "Stats"], ["maker", "Maker/model"],
+    ["park", "Wrong park"], ["duplicate", "Duplicate"], ["other", "Other"]];
+  function suggestFix(opts) {
+    var w = document.createElement("div");
+    w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+    w.innerHTML = '<div class="chdlg-box fixbox">'
+      + '<b style="display:block;font-size:1.05rem">Suggest a fix for ' + escAttr(opts.name) + '</b>'
+      + '<p class="upnote" style="margin-bottom:10px">What\u2019s wrong?</p>'
+      + '<div class="fixkinds">' + FIX_KINDS.filter(function (k) { return opts.coaster_id != null || (k[0] !== "maker" && k[0] !== "stats" && k[0] !== "park"); })
+          .map(function (k) { return '<button type="button" data-k="' + k[0] + '">' + k[1] + '</button>'; }).join("") + '</div>'
+      + '<label class="fixlbl" for="fix_note">What should it be?</label>'
+      + '<textarea id="fix_note" rows="3" maxlength="1000" placeholder="e.g. Opened May 2019, not 2018"></textarea>'
+      + '<label class="fixlbl" for="fix_src">Source <span>(optional)</span></label>'
+      + '<input id="fix_src" type="url" inputmode="url" placeholder="https://" maxlength="500">'
+      + '<p id="fix_msg" class="upmsg"></p>'
+      + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="fix_no">Cancel</button><button type="button" class="cpbtn upgo" id="fix_go" disabled>Send</button></div></div>';
+    document.body.appendChild(w);
+    var q = function (id) { return w.querySelector("#" + id); }, kind = null;
+    var close = function () { w.remove(); };
+    w.addEventListener("click", function (e) { if (e.target === w) close(); });
+    q("fix_no").onclick = close;
+    var ready = function () { q("fix_go").disabled = !(kind && q("fix_note").value.trim().length >= 3); };
+    w.querySelectorAll(".fixkinds button").forEach(function (b) {
+      b.onclick = function () {
+        kind = b.getAttribute("data-k");
+        w.querySelectorAll(".fixkinds button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        ready();
+      };
+    });
+    q("fix_note").oninput = ready;
+    q("fix_go").onclick = function () {
+      q("fix_go").disabled = true; q("fix_msg").textContent = "";
+      var body = { kind: kind, note: q("fix_note").value.trim(), source: q("fix_src").value.trim() };
+      if (opts.coaster_id != null) body.coaster_id = opts.coaster_id; else body.park = opts.park;
+      fetch("/api/fix", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
+        .then(function () {
+          w.querySelector(".fixbox").innerHTML = '<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">We\u2019ll take a look. You\u2019ll get a notification when your fix goes in.</p>'
+            + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="fix_done">Done</button></div>';
+          q("fix_done").onclick = close;
+        })
+        .catch(function (e) { q("fix_msg").textContent = "Could not send it: " + e.message; ready(); });
+    };
+    setTimeout(function () { var b = w.querySelector(".fixkinds button"); if (b) b.focus(); }, 0);
+  }
+  // "Something wrong? Suggest a fix" at the foot of a coaster or park page,
+  // for signed-in riders only (as Report is: no spam from nobody).
+  function fixLine(el, opts) {
+    if (!el) return;
+    me().then(function (a) {
+      if (!a || !a.slug) return;
+      return fetch("/api/fix", { credentials: "same-origin" }).then(function (r) { return r.json(); });
+    }).then(function (j) {
+      if (!j || !j.ready) return;
+      el.hidden = false;
+      el.innerHTML = 'Something wrong here? <button type="button" class="fixlink">Suggest a fix</button>';
+      el.querySelector("button").onclick = function () { suggestFix(opts); };
+    }).catch(function () {});
+  }
   // Upload photo (Carter, 2026-12-09; parks too from 2026-12-13): your own
   // photo, shrunk to 2000px on the long side here, sent to /api/photo-upload
   // and held for review on /photo-review. Nothing shows until an admin
@@ -5194,7 +5257,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;

@@ -6785,3 +6785,12 @@ a git worktree of the ref against the working tree), dev-server flags `--as`,
 (Carter offered the real password; not needed and not to be taken), the
 `live-shots.yml` action (shoots coasterhub.org after each deploy, artifact
 `live-shots`), and the `coasterhub-ui` skill holding the UI rules + pre-push list.
+
+## 2026-12-17: Suggest a fix
+
+"Something wrong here? Suggest a fix" at the foot of coaster and park pages,
+signed-in riders only (app.js suggestFix/fixLine). POST /api/fix stores it in
+`fix_suggestions` (migration 494; 20 a day per rider) and pushes Carter; the
+Fixes tab of /sources/review (GET /api/fixes, admin) shows them with Done /
+Dismiss (POST /api/fixes/<id>). Done pushes "Your fix went in" to the rider.
+The link stays hidden until the table exists (GET /api/fix -> {ready}).

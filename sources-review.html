@@ -10,7 +10,7 @@
 <base href="/">
 <title>Weekly review — Coaster Hub</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/style.css?v=20261214a">
+<link rel="stylesheet" href="/style.css?v=20261217a">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -225,7 +225,7 @@
   </div>
 </div></section>
 
-<script src="/app.js?v=20261214c"></script>
+<script src="/app.js?v=20261217a"></script>
 <script>
 CoasterHub.initNav('sources');
 const NAMES = { manu: 'Manufacturer', model: 'Model', type: 'Steel / wood', h: 'Height', s: 'Speed', l: 'Length',
@@ -242,6 +242,11 @@ const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coaster
 };
 ['fr', 'nl', 'pl', 'it', 'es', 'sv', 'fi', 'pt', 'ja', 'ko', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')); });
 const TABS = {
+  // Suggest a fix (Carter, 2026-12-17): what riders flagged on a coaster or park
+  // page. Done tells the rider "Your fix went in"; Dismiss just closes it.
+  fixes: { t: 'Fixes', h: 'Fixes riders suggested',
+    p: 'Wrong data riders flagged with Suggest a fix on a coaster or park page, newest first. Make the change on its page (Edit) or send Claude a screenshot, then press Done: the rider gets a &ldquo;Your fix went in&rdquo; notification. Dismiss closes it without one.',
+    f: [['', 'All'], ['name', 'Name'], ['dates', 'Dates'], ['stats', 'Stats'], ['maker', 'Maker/model'], ['park', 'Wrong park'], ['duplicate', 'Duplicate'], ['other', 'Other']] },
   gaps: { t: 'Fill gaps', h: 'Stats the sources now have',
     p: 'A stat that is blank on the site, which an open source has. Use it, or skip it (a skipped value comes back only if the source changes it).',
     f: [['', 'All fields'], ['h', 'Height'], ['s', 'Speed'], ['l', 'Length'], ['inv', 'Inversions'], ['dur', 'Duration'], ['manu', 'Manufacturer'], ['opened', 'Opened']] },
@@ -361,7 +366,12 @@ document.addEventListener('click', e => {
   showHave(card);
 });
 document.addEventListener('input', e => { if (e.target.classList.contains('np-target')) { const card = e.target.closest('.np'); INTO[card.dataset.k] = e.target.value; showHave(card); } });
-function load() { return fetch('/api/cutover/review', { cache: 'no-store' }).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.error || r.status))); }
+function load() {
+  // Fixes come from their own admin-only endpoint and ride along on D.
+  const fixes = fetch('/api/fixes', { cache: 'no-store', credentials: 'same-origin' }).then(r => r.ok ? r.json() : { fixes: [] }).catch(() => ({ fixes: [] }));
+  return Promise.all([fetch('/api/cutover/review', { cache: 'no-store' }).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.error || r.status))), fixes])
+    .then(([d, fx]) => { d.fixes = fx.fixes || []; d.counts = Object.assign({}, d.counts, { fixes: d.fixes.length }); return d; });
+}
 load().then(d => {
   D = d; $('loading').hidden = true; $('ui').hidden = false;
   const h = location.hash.slice(1);
@@ -417,6 +427,7 @@ function rows() {
     .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'mine' ? x.mine : f === 'fix' ? !!x.now : f === 'open' ? !x.closed : true)
     // Suggestions that match a model already on the site first, new ones below (Carter, 2026-12-14).
     .map((x, i) => [x, i]).sort((a, b) => (!a[0].existing - !b[0].existing) || a[1] - b[1]).map(a => a[0]);
+  if (tab === 'fixes') return (D.fixes || []).filter(x => (!f || x.kind === f) && (!q || ((x.coaster || '') + ' ' + (x.park || '') + ' ' + x.note + ' ' + (x.byName || x.reporter)).toLowerCase().includes(q)));
   if (tab === 'riderAdds') return (D.riderAdds || []).filter(has).filter(x => f !== 'bare' || (!x.manu && !x.opened && x.h == null));
   return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }
@@ -435,7 +446,7 @@ function render() {
   $('copy').hidden = tab !== 'nosource';
   const pinned = tab === 'newParks' ? LIST.filter(p => p.lat != null).length : 0;
   $('count').innerHTML = tab === 'newParks' ? '<b>' + fmt(pinned) + '</b> park' + (pinned === 1 ? '' : 's') + ' with a pin' + (LIST.length > pinned ? ' &middot; ' + fmt(LIST.length - pinned) + ' without, below' : '')
-    : '<b>' + fmt(LIST.length) + '</b> ' + (tab === 'gaps' || tab === 'changed' ? 'values' : 'coasters');
+    : '<b>' + fmt(LIST.length) + '</b> ' + (tab === 'gaps' || tab === 'changed' ? 'values' : tab === 'fixes' ? (LIST.length === 1 ? 'suggestion' : 'suggestions') : 'coasters');
   $('list').innerHTML = LIST.length ? VIEW[tab](LIST.slice(0, LIMIT), f) : '<p class="muted">Nothing here right now.</p>';
   if (tab === 'newParks') document.querySelectorAll('.np').forEach(card => showHave(card));
   $('more').hidden = LIST.length <= LIMIT;
@@ -550,6 +561,14 @@ const VIEW = {
       + nearParks(p).map(n => '<button class="small near" data-pick="' + esc(n.name) + '">' + esc(n.name) + ' <small>' + (n.km < 1 ? '&lt;1' : Math.round(n.km)) + ' km</small></button>').join('')
       + '<div class="np-have"></div></div></div>';
   }).join('') + '</div>',
+  fixes: list => '<div class="cards">' + list.map(x => '<div class="card fx"><div class="one">'
+    + (x.coaster ? '<a href="' + esc(CoasterHub.coasterHref(x.coaster, x.park)) + '" target="_blank"><b>' + esc(x.coaster) + '</b></a> <small>' + esc(x.park) + '</small>'
+      : '<a href="' + esc(CoasterHub.parkHref(x.park)) + '" target="_blank"><b>' + esc(x.park) + '</b></a> <small>park</small>')
+    + ' <span class="chip">' + esc(x.kindLabel) + '</span></div>'
+    + '<p style="margin:6px 0;white-space:pre-wrap">' + esc(x.note) + '</p>'
+    + (x.source ? '<small class="mdfrom">Source: <a href="' + esc(x.source) + '" target="_blank" rel="noopener nofollow">' + esc(x.source) + '</a></small><br>' : '')
+    + '<small class="mdfrom">From <a href="/user/' + esc(x.reporter) + '" target="_blank">' + esc(x.byName || x.reporter) + '</a> ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small>'
+    + '<div class="mdrow"><button type="button" class="btn sm" data-fx="done" data-id="' + x.id + '">Done</button><button type="button" class="ghost sm" data-fx="dismissed" data-id="' + x.id + '">Dismiss</button></div></div>').join('') + '</div>',
   riderAdds: list => '<div class="cards">' + list.map(x => '<div class="card ra" data-id="' + x.id + '"><div class="one">'
     + '<a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '" target="_blank"><b>' + esc(x.name) + '</b></a> <small>' + esc(x.park)
     + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
@@ -577,6 +596,10 @@ function payload(b) {
   if (b.dataset.refs) x.refs = JSON.parse(b.dataset.refs);
   return x;
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest('#list button[data-fx]'); if (!b) return;
+  after(post('/api/fixes/' + b.dataset.id, { decision: b.dataset.fx }), b);
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('#list button'); if (!b) return;
   if (b.dataset.np) {

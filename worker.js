@@ -1278,6 +1278,7 @@ const ADMIN_WORDS = {
   import: (n) => "imported " + (n || "") + " rides",
   user_renamed: (n, s) => "renamed to " + (s || "something new"),
   report: (n, s) => "reported " + (s || "a rider"),
+  fix: (n, s) => "suggested a fix" + (s ? ": " + s : ""),
   followed: (n, s) => "followed " + (s || "someone"),
   came_on: () => "is on Coaster Hub",
   signed_in: () => "signed in",
@@ -1307,7 +1308,20 @@ async function pushAdmins(env, kind, actor, subject, n, skip) {
   let who = actor || "Someone";
   if (actor) { try { const u = await env.DB.prepare("SELECT name FROM users WHERE slug = ?").bind(actor).first(); if (u && u.name) who = u.name; } catch (e) {} }
   const words = ADMIN_WORDS[kind] ? ADMIN_WORDS[kind](n, subject) : kind.replace(/_/g, " ") + (subject ? ": " + subject : "");
-  await sendPush(env, admins, { title: who + " " + words, body: "Coaster Hub activity", url: actor ? "/user/" + actor : "/updates" });
+  await sendPush(env, admins, { title: who + " " + words, body: "Coaster Hub activity", url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
+}
+// Where a tapped admin push opens, when it is not the rider's profile.
+const ADMIN_URLS = { fix: "/sources/review#fixes" };
+
+// ---- Suggest a fix (494; Carter, 2026-12-17) --------------------------------
+// A rider flags wrong data on a coaster or park page; it lands on the Fixes tab
+// of /sources/review. Riders never edit the data themselves. Marking one Done
+// tells the rider "Your fix went in".
+const FIX_KINDS = { name: "Name", dates: "Dates", stats: "Stats", maker: "Maker or model",
+  park: "Wrong park", duplicate: "Duplicate", other: "Something else" };
+async function haveFixes(env) {
+  try { await env.DB.prepare("SELECT 1 FROM fix_suggestions LIMIT 1").first(); return true; }
+  catch (e) { return false; }
 }
 
 // ---- Keeping names and bios clean (2026-10-30) ----------------------------
@@ -4696,6 +4710,66 @@ export default {
         }
         if (!rows.length) out.fix = "No phone registered for your account: allow notifications in the app.";
         return json(out);
+      }
+
+      // ---- suggest a fix (494) ----
+      // Whether the form can be offered at all: the link stays hidden until
+      // the migration has run, rather than showing a form that can only fail.
+      if (request.method === "GET" && path === "/api/fix") return json({ ready: await haveFixes(env) });
+      if (request.method === "POST" && path === "/api/fix") {
+        if (!(acct && acct.slug)) return err(401, "sign in to suggest a fix");
+        if (!await haveFixes(env)) return err(503, "run migrations/494-fix-suggestions.sql first");
+        const b = await request.json().catch(() => ({}));
+        const kind = String(b && b.kind || "");
+        if (!FIX_KINDS[kind]) return err(400, "pick what is wrong");
+        const note = String(b && b.note || "").trim().slice(0, 1000);
+        if (note.length < 3) return err(400, "say what it should be");
+        let source = String(b && b.source || "").trim().slice(0, 500) || null;
+        if (source && !/^https?:\/\/\S+$/i.test(source)) return err(400, "the source should be a link (https://...)");
+        let cid = null, park = null, label = null;
+        if (b && b.coaster_id != null) {
+          const c = await env.DB.prepare("SELECT id, name, park FROM coasters WHERE id = ?").bind(+b.coaster_id).first();
+          if (!c) return err(404, "no such coaster");
+          cid = c.id; park = c.park; label = c.name + " (" + c.park + ")";
+        } else {
+          const p = await env.DB.prepare("SELECT name FROM parks WHERE name = ?").bind(String(b && b.park || "")).first();
+          if (!p) return err(404, "no such park");
+          park = p.name; label = p.name;
+        }
+        const recent = await env.DB.prepare("SELECT COUNT(*) n FROM fix_suggestions WHERE reporter = ? AND at > ?")
+          .bind(acct.slug, new Date(Date.now() - 86400e3).toISOString()).first();
+        if (recent && recent.n >= 20) return err(429, "that's a lot of fixes for one day, thank you! Try again tomorrow");
+        await env.DB.prepare("INSERT INTO fix_suggestions (at, reporter, coaster_id, park, kind, note, source) VALUES (?,?,?,?,?,?,?)")
+          .bind(new Date().toISOString(), acct.slug, cid, park, kind, note, source).run();
+        ctx.waitUntil(pushAdmins(env, "fix", acct.slug, label, null).catch(() => {}));
+        return json({ ok: true });
+      }
+      if (request.method === "GET" && path === "/api/fixes") {
+        if (!adminOk(request, env, acct)) return err(401, "admins only");
+        if (!await haveFixes(env)) return json({ fixes: [], missing: "494-fix-suggestions.sql" });
+        const { results } = await env.DB.prepare(
+          "SELECT f.id, f.at, f.reporter, f.coaster_id, f.park, f.kind, f.note, f.source, c.name AS coaster, u.name AS byName"
+          + " FROM fix_suggestions f LEFT JOIN coasters c ON c.id = f.coaster_id LEFT JOIN users u ON u.slug = f.reporter"
+          + " WHERE f.status = 'open' ORDER BY f.at DESC LIMIT 500").all();
+        return json({ fixes: results.map(r => ({ ...r, kindLabel: FIX_KINDS[r.kind] || r.kind })) });
+      }
+      const fxm = path.match(/^\/api\/fixes\/(\d+)$/);
+      if (request.method === "POST" && fxm) {
+        if (!adminOk(request, env, acct)) return err(401, "admins only");
+        if (!await haveFixes(env)) return err(503, "run migrations/494-fix-suggestions.sql first");
+        const b = await request.json().catch(() => ({}));
+        const decision = String(b && b.decision || "");
+        if (decision !== "done" && decision !== "dismissed") return err(400, "done or dismissed");
+        const f = await env.DB.prepare("SELECT f.*, c.name AS coaster FROM fix_suggestions f LEFT JOIN coasters c ON c.id = f.coaster_id WHERE f.id = ?").bind(+fxm[1]).first();
+        if (!f) return err(404, "no such fix");
+        await env.DB.prepare("UPDATE fix_suggestions SET status = ?, decided_at = ?, decided_by = ? WHERE id = ?")
+          .bind(decision, new Date().toISOString(), (acct && acct.slug) || "admin", f.id).run();
+        if (decision === "done" && f.status === "open") {
+          const what = f.coaster || f.park;
+          const url = f.coaster ? "/park/" + pageSlug(f.park) + "/" + pageSlug(f.coaster) : "/park/" + pageSlug(f.park);
+          ctx.waitUntil(sendPush(env, [f.reporter], { title: "Your fix went in", body: "Thanks! " + what + " is updated.", url }).catch(() => {}));
+        }
+        return json({ ok: true });
       }
 
       // ---- report and block (084; both app stores require them) ----
