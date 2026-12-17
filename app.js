@@ -3563,7 +3563,9 @@
     }).then(function (j) {
       if (!j || !j.ready) return;
       el.hidden = false;
-      el.innerHTML = 'Something wrong here? <button type="button" class="fixlink">Suggest a fix</button>';
+      // Carter, 2026-12-17: "Make it say Incorrect stats? Suggest a fix"; a park
+      // has no stats, so its page says info.
+      el.innerHTML = (opts.coaster_id != null ? 'Incorrect stats?' : 'Incorrect info?') + ' <button type="button" class="fixlink">Suggest a fix</button>';
       el.querySelector("button").onclick = function () { suggestFix(opts); };
     }).catch(function () {});
   }
