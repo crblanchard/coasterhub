@@ -25,9 +25,9 @@
   .controls input,.controls select{background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:10px 12px;border-radius:10px;font-size:.9rem}
   .controls input{min-width:220px;flex:1}
   .controls select{cursor:pointer;max-width:210px}
-  /* On a phone, the dropdowns two to a row under a full-width search, as on
-     /coasters and /parks (Carter, 2026-11-21: one design language). */
-  @media (max-width:680px){ .controls{gap:8px} .controls input[type=search]{flex:1 1 100%;min-width:0} .controls select{flex:1 1 40%;max-width:none;min-width:0} }
+  /* On a phone, the dropdowns share one row under a full-width search (Carter,
+     2026-12-17; they were two to a row, as on /coasters and /parks). */
+  @media (max-width:680px){ .controls{gap:8px} .controls input[type=search]{flex:1 1 100%;min-width:0} .controls select{flex:1 1 0;max-width:none;min-width:0;padding-left:10px;padding-right:6px} }
   .controls button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:.9rem}
   .controls button:hover{color:var(--fg)}
   /* Cuts the park list down to the ones you have actually been to — 247 to
