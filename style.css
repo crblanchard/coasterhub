@@ -1002,7 +1002,7 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .fixbox textarea{resize:vertical;min-height:72px}
 .fixline{color:var(--muted);font-size:.88rem;margin:28px 0 8px}
 .fixline[hidden]{display:none}
-.fixlink{font:inherit;font-weight:600;color:var(--accent2);background-color:transparent;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fixlink{font:inherit;font-weight:600;color:var(--accent2);background-color:transparent;border:0;padding:0;cursor:pointer;text-decoration:none}
 .srchbrowse{display:flex;flex-wrap:wrap;gap:8px;padding:4px 12px 12px}
 .srchbrowse a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background-color:var(--soft);color:var(--fg);font-size:.9rem;font-weight:600;text-decoration:none}
 .srchbrowse a:hover{border-color:var(--accent2)}

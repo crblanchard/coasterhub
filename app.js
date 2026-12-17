@@ -4193,7 +4193,8 @@
   }
   function countsTag(open, gone) {
     // Stacked on a phone (vct), so the name keeps the width.
-    return '<span class="ct vct">' + (open + gone ? '<span>' + open + ' operating</span>' + (gone ? '<i> \u00b7 </i><span>' + gone + ' defunct</span>' : '') : '<span>No coasters</span>') + '</span>';
+    // No "0 operating" above an all-defunct count (design check, 2026-12-17).
+    return '<span class="ct vct">' + (open + gone ? (open ? '<span>' + open + ' operating</span>' : '') + (open && gone ? '<i> \u00b7 </i>' : '') + (gone ? '<span>' + gone + ' defunct</span>' : '') : '<span>No coasters</span>') + '</span>';
   }
   // The one coaster row (lists.css a.crow.std): opts.mine (id -> truthy, or
   // null signed out) gives the tick slot; opts.ctx is the grey detail beside

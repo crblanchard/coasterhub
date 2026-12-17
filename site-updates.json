@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-17T05:28:44Z",
-   "text": "Incorrect info on a coaster or park page? Signed-in riders can now Suggest a fix at the bottom, and get a notification when it goes in."
+   "at": "2026-12-17T05:44:54Z",
+   "text": "Incorrect info on a coaster or park page? Signed-in riders can Suggest a fix at the bottom and hear when it goes in. Also: all-defunct models skip \"0 operating\"."
   },
   {
    "at": "2026-12-16T22:00:12Z",
