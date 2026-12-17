@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-17T20:50:16Z",
+   "text": "Riders shows ten at a time with a Show 20 more button."
+  },
+  {
    "at": "2026-12-17T06:00:32Z",
    "text": "Incorrect info on a coaster or park page? Signed-in riders can Suggest a fix at the bottom and hear when it goes in. Also: tidier On this day, Credits filters on one row."
   },
