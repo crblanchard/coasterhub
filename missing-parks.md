@@ -294,6 +294,7 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 
 ## Former homes of relocated coasters (not in the database yet)
 
+- Venice Park (Houston, Texas): Giant Skyrocket ran there 1924 to c.1932, before Playland Park (Houston) — 495, 2026-12-19
 - Farah Park (Amman, Jordan): Rolly Farm, likely the Roller now at Sparky's (Abha) — 468, 2026-12-14
 - Sky Ranch Pampanga (Philippines): Field Runner, formerly Silver Streak at Storyland (Las Piñas) — 466, 2026-12-14
 
@@ -361,6 +362,7 @@ Coaster (if it is our UK Adventure Island).
 - Woodlands Park (Maidenhead) (Ridge Rider's park, pinned at the village) — 485.
 - Sea Train Land (Minato-ku, Nagoya; pinned at Nagoya Port's Garden Pier) — 490.
 - 485 moved 12 estimated pins to Wikidata's (Trans Studio Bali/Cibubur, Wonderland Sydney, Zygo Park, Rocky Glen, Kid Parc, Fun-Plex, Escape, Parque Diversiones, Fun City (Halland), Halmstad Äventyrsland, Dream World Water Park); strike them from the lists above when next tidying.
+- Playland Park (Houston): pinned at 2525 Murworth Drive (estimated) — 495, 2026-12-19.
 - Qingdao International Beer City is not in the DB: Floraland Continent Park's Whirly
   Roller Coaster ran there first as Boomerang (dates unknown).
 
