@@ -263,6 +263,9 @@
   .tln small{color:var(--muted);margin-left:8px;font-size:.8rem}
   .tlwho{color:var(--muted);font-size:.8rem}
   .tlflags{display:inline-flex;flex-wrap:wrap;gap:4px}
+  .tltick{flex:none;width:14px;margin-left:-24px;text-align:center;color:var(--accent2);font-size:.82rem}
+  .tlr.had .tln a{color:var(--muted);font-weight:500}
+  .tlhad{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px 2px 46px}
   .tlr.soon .tln a,.tlr.soon .tln small{color:var(--muted)}
   .tlr.soon .tln a{font-weight:500}
   .tlsoon{color:var(--muted);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
@@ -845,16 +848,21 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     if(!STOPS.length){ el.innerHTML=''; return; }
     var seen={}, cnt=RIDERS.map(function(R){ return R.n; }), total=0;
     var mile=function(n){ return n<100 ? n%25===0 : n%100===0; };
+    // Every operating coaster shows (Carter, 2026-12-19: "want to see all the
+    // coasters not just new ones"). Just you: the new ones, then the ones you
+    // have, greyed under "Ridden". With friends: one A-Z list, a tick where
+    // everyone has it, as on the map's park card.
+    var anyNewC=function(c){ return !RIDERS.length || RIDERS.some(function(R){ return isNew(R,c); }); };
     var h=STOPS.map(function(n,si){
-      var rows=P[n].open.filter(function(c){
-        var k=CoasterHub.rideKey(c); if(seen[k]) return false;
-        return !RIDERS.length || RIDERS.some(function(R){ return isNew(R,c); });
-      }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+      var all=P[n].open.filter(function(c){ return !seen[CoasterHub.rideKey(c)]; }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+      all.forEach(function(c){ seen[CoasterHub.rideKey(c)]=1; });
+      var rows=all.filter(anyNewC), had=all.filter(function(c){ return !anyNewC(c); });
       var soon=soonRows(P[n]);
-      if(!rows.length && !soon) return '';
-      return '<div class="tlpark"><div class="tlph"><span class="dot">'+(si+1)+'</span><a href="'+esc(CoasterHub.parkHref(n))+'">'+esc(n)+'</a><small>'+rows.length+'</small></div>'
-        +rows.map(function(c){
-          seen[CoasterHub.rideKey(c)]=1; total++;
+      if(!all.length && !soon) return '';
+      var hadRow=function(c){ var mdl=CoasterHub.maker(c);
+        return '<div class="tlr had" data-cid="'+c.id+'">'+(RIDERS.length>1?'<span class="tltick">✓</span>':'')+'<span class="tln"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(mdl?'<small>'+esc(mdl)+'</small>':'')+'</span></div>'; };
+      var newRow=function(c){
+          total++;
           var flags=[], who=[];
           RIDERS.forEach(function(R,i){ if(isNew(R,c)){ cnt[i]++; who.push(R); if(mile(cnt[i])) flags.push('<span class="tlms" title="'+esc((R.you?'Your':R.name+'\u2019s')+' '+ordinal(cnt[i])+' credit')+'">'+FLAG+esc(R.you?'Your':R.name+'\u2019s')+' '+ordinal(cnt[i])+'</span>'); } });
           // Only when it's new to some of you: new to everyone needs no label.
@@ -863,7 +871,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
           return '<div class="tlr" data-cid="'+c.id+'"><span class="tln"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(mdl?'<small>'+esc(mdl)+'</small>':'')+'</span>'
             +(flags.length?'<span class="tlflags">'+flags.join('')+'</span>':'')
             +(whoTxt?'<span class="tlwho">'+whoTxt+'</span>':'')+'</div>';
-        }).join('')+soon+'</div>';
+      };
+      var body = RIDERS.length>1
+        ? all.map(function(c){ return anyNewC(c) ? newRow(c) : hadRow(c); }).join('')
+        : rows.map(newRow).join('')+(had.length?'<div class="tlhad">Ridden</div>'+had.map(hadRow).join(''):'');
+      return '<div class="tlpark"><div class="tlph"><span class="dot">'+(si+1)+'</span><a href="'+esc(CoasterHub.parkHref(n))+'">'+esc(n)+'</a><small>'+(RIDERS.length ? rows.length+' new' : rows.length)+'</small></div>'
+        +body+soon+'</div>';
     }).join('');
     el.innerHTML = h ? '<div class="sect">Credit list <span class="tlc">'+total+'</span></div><div class="tlist">'+h+'</div>' : '';
   }

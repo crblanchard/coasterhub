@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-19T01:40:58Z",
-   "text": "The trip planner has a Full map: tap parks to add them, drag stops to reorder, and hover for each park's credits. Rename, save, share and add friends right from it."
+   "at": "2026-12-19T01:59:47Z",
+   "text": "The trip planner has a Full map: tap parks to add them, drag stops to reorder, and hover for each park's credits. The credit list now shows every coaster, with the ones you've ridden greyed."
   },
   {
    "at": "2026-12-17T20:50:16Z",
