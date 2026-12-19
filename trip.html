@@ -62,6 +62,34 @@
   /* The map. */
   #tmap{height:340px;border-radius:14px;border:1px solid var(--line);overflow:hidden;z-index:1;background-color:var(--panel)}
   @media (max-width:640px){ #tmap{height:280px} }
+  /* Full map: the map fills the window, the stops float over it. */
+  .mapwrap{position:relative}
+  .bigopen{position:absolute;top:10px;right:10px;z-index:500;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;
+    border:1px solid var(--line);background-color:var(--panel);color:var(--fg);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .bigopen:hover{border-color:var(--accent2)}
+  body.tbig{overflow:hidden}
+  body.tbig #tmap{position:fixed !important;top:0;left:0;right:0;bottom:0;height:auto;z-index:3000;border-radius:0;border-width:0}
+  body.tbig .bigopen{display:none}
+  body.tbig .leaflet-top{top:env(safe-area-inset-top)}
+  /* Leaflet writes position:relative onto the map itself, hence the !important. */
+  .bigpanel{position:fixed;z-index:3001;top:12px;right:12px;width:330px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;
+    background-color:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+  .bigpanel[hidden]{display:none}
+  .bph{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--soft)}
+  .bph b{flex:1;min-width:0;font-size:.9rem}
+  .bph .tbtn,.bph .btn{padding:7px 12px;font-size:.84rem}
+  .bpl{list-style:none;margin:0;padding:4px 0;overflow-y:auto}
+  .bpl:empty{display:none}
+  .bpl li{display:flex;align-items:center;gap:10px;padding:5px 8px 5px 14px}
+  .bpl li .n{flex:none;width:22px;height:22px;border-radius:50%;background-color:var(--accent2);color:var(--bg);font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center}
+  .bpl li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:.9rem}
+  .bpl li .mi{color:var(--muted);font-size:.76rem;white-space:nowrap}
+  .bpl li button{flex:none;background-color:transparent;border:0;color:var(--muted);width:30px;height:30px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .bpl li button:hover{background-color:var(--soft);color:var(--fg)}
+  @media (max-width:640px){
+    .bigpanel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:42vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+    .bph b{font-size:.84rem}
+  }
   .maphint{color:var(--muted);font-size:.8rem;margin:6px 0 0}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
   .leaflet-popup-content{margin:11px 13px;line-height:1.4;min-width:170px}
@@ -236,7 +264,17 @@
       <div class="hits" id="hits" hidden></div>
     </div>
     <div class="riders" id="riders" hidden></div>
-    <div id="tmap" role="application" aria-label="Map of the trip"></div>
+    <div class="mapwrap"><div id="tmap" role="application" aria-label="Map of the trip"></div>
+      <button type="button" class="bigopen" id="b_big" hidden><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Full map</button></div>
+    <!-- Full map (Carter, 2026-12-19: "a full screen mode where you can click on
+         parks and it auto adds to list ... and a button on that screen to auto
+         reorder"): one tap on a dot adds the park, the stops sit in this panel. -->
+    <div class="bigpanel" id="bigpanel" hidden>
+      <div class="bph"><b id="bp_n">Tap parks to add them</b>
+        <button type="button" class="tbtn" id="bp_order">Shortest order</button>
+        <button type="button" class="btn" id="bp_done">Done</button></div>
+      <ol class="bpl" id="bp_list"></ol>
+    </div>
     <p class="maphint" id="maphint">Tap a park on the map to add it. Yellow parks have new credits.</p>
     <!-- The trip's buttons and Save under the map, not at the foot of the stops
          where they went unseen (Carter, 2026-11-26: "can't find the button to save"). -->
@@ -567,8 +605,11 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     ALL.forEach(function(p){
       if(p.lat==null || inTrip[p.name]) return;
       var on=anyNew(p);
-      L.circleMarker([p.lat,p.lon],{ radius:on?5:3.5, color:ink, weight:1, fillColor:on?yes:no, fillOpacity:on?.95:.55 })
-        .bindPopup(function(){ return popup(p); }).addTo(dots);
+      // On the full map one tap adds the park; otherwise its card opens.
+      L.circleMarker([p.lat,p.lon],{ radius:BIG?(on?7:5):(on?5:3.5), color:ink, weight:1, fillColor:on?yes:no, fillOpacity:on?.95:.55 })
+        .on('click', function(e){ L.DomEvent.stop(e); if(BIG) addPark(p.name, true);
+          else L.popup({ offset:[0,-2] }).setLatLng([p.lat,p.lon]).setContent(popup(p)).openOn(map); })
+        .addTo(dots);
     });
     var pts=[];
     STOPS.forEach(function(n,i){
@@ -626,7 +667,33 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     }).join('');
     el.innerHTML = h ? '<div class="sect">Credit list <span class="tlc">'+total+'</span></div><div class="tlist">'+h+'</div>' : '';
   }
-  function draw(){ drawAfter(); drawStops(); drawList(); drawNear(); drawMap(); save(); }
+  function draw(){ drawAfter(); drawStops(); drawList(); drawNear(); drawMap(); drawBig(); save(); }
+
+  // ---- full map ------------------------------------------------------------------
+  var BIG=false;
+  function drawBig(){
+    if(!BIG) return;
+    $('bp_n').textContent = STOPS.length ? STOPS.length+(STOPS.length===1?' stop':' stops') : 'Tap parks to add them';
+    $('bp_order').disabled = STOPS.length<3;
+    $('bp_list').innerHTML = STOPS.map(function(n,i){
+      var p=P[n], nx=P[STOPS[i+1]];
+      var leg = nx && p.lat!=null && nx.lat!=null ? '<span class="mi">'+mi(miles(p,nx))+' mi</span>' : '';
+      return '<li><span class="n">'+(i+1)+'</span><span class="nm">'+esc(n)+'</span>'+leg
+        +'<button type="button" data-bprm="'+i+'" aria-label="Remove '+esc(n)+'">&times;</button></li>'; }).join('');
+  }
+  function setBig(on){
+    if(!map) return;
+    BIG=on; document.body.classList.toggle('tbig', on); $('bigpanel').hidden=!on;
+    if(on) map.scrollWheelZoom.enable(); else map.scrollWheelZoom.disable();
+    map.closePopup(); map.invalidateSize(); drawMap(); drawBig();
+    if(on && STOPS.length) fitTrip();
+  }
+  $('b_big').onclick=function(){ setBig(true); };
+  $('bp_done').onclick=function(){ setBig(false); };
+  $('bp_order').onclick=function(){ $('b_order').onclick(); };
+  $('bp_list').onclick=function(e){ var b=e.target.closest('[data-bprm]'); if(!b) return;
+    STOPS.splice(+b.getAttribute('data-bprm'),1); draw(); };
+  document.addEventListener('keydown', function(e){ if(BIG && e.key==='Escape') setBig(false); });
 
   function addPark(n, fromMap){
     if(!n || STOPS.indexOf(n)>=0) return;
@@ -820,7 +887,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     if(!me && !TRIPNAME && !window.TRIP_CODE) $('hero_p').textContent='Pick parks and see what each one has. Sign in to see which coasters are new to you.';
     $('loading').style.display='none'; $('ui').hidden=false;
     drawRiders();
-    setupMap();
+    setupMap(); $('b_big').hidden=false;
     draw();
   });
 }).catch(function(e){ console.error(e); $('loading').style.display='none'; $('err').style.display='block'; });

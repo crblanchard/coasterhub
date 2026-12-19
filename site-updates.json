@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-19T01:18:28Z",
+   "text": "The trip planner has a Full map: tap parks to add them, see your stops beside the map, and put them in the shortest order without leaving it."
+  },
+  {
    "at": "2026-12-17T20:50:16Z",
    "text": "Riders shows ten at a time with a Show 20 more button."
   },
