@@ -80,6 +80,14 @@
   .bph{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--soft)}
   .bph b{flex:1;min-width:0;font-size:.9rem}
   .bph .tbtn{padding:6px 11px;font-size:.82rem}
+  .bph b{cursor:pointer}
+  .bpmin{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background-color:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .bpmin:hover{color:var(--fg)}
+  .bpmin svg{transition:transform .15s}
+  /* Folded: just the header, so the map shows whole (Carter, 2026-12-19). */
+  .bigpanel.min .bpmin svg{transform:rotate(180deg)}
+  .bigpanel.min .bph{border-bottom-width:0}
+  .bigpanel.min .bpe,.bigpanel.min .bpl{display:none}
   .bpe{margin:0;padding:10px 14px 12px;color:var(--muted);font-size:.84rem}
   .bpl{list-style:none;margin:0;padding:4px 0;overflow-y:auto;overscroll-behavior:contain}
   .bpl:empty{display:none}
@@ -387,8 +395,9 @@
       <p class="bhmsg" id="bh_msg" hidden></p>
     </div>
     <div class="bigpanel" id="bigpanel" hidden>
-      <div class="bph"><b id="bp_n">Stops</b>
-        <button type="button" class="tbtn" id="bp_order">Shortest order</button></div>
+      <div class="bph"><b id="bp_n" role="button" tabindex="0">Stops</b>
+        <button type="button" class="tbtn" id="bp_order">Shortest order</button>
+        <button type="button" class="bpmin" id="bp_min" aria-label="Hide the stops" aria-expanded="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
       <p class="bpe" id="bp_empty">Tap a park to see it and add it. The number is its new credits.</p>
       <ol class="bpl" id="bp_list"></ol>
     </div>
@@ -1035,7 +1044,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     act.hidden=!STOPS.length;
     act.textContent = !window.TRIP_CODE ? 'Save trip' : changed ? (CANSAVE!==false ? 'Save changes' : 'Share') : 'Share';
     act.setAttribute('data-do', !window.TRIP_CODE ? 'name' : changed && CANSAVE!==false ? 'save' : 'share');
-    $('bp_n').textContent = STOPS.length ? STOPS.length+(STOPS.length===1?' stop':' stops') : 'Stops';
+    // "7 parks · 12 credits" (Carter, 2026-12-19): credits new to anyone on the
+    // trip, a ride on it twice counted once; signed out, every coaster.
+    var seenK={}, cr=0;
+    STOPS.forEach(function(n){ P[n].open.forEach(function(c){ var k=CoasterHub.rideKey(c); if(seenK[k]) return; seenK[k]=1;
+      if(!RIDERS.length || RIDERS.some(function(R){ return isNew(R,c); })) cr++; }); });
+    $('bp_n').textContent = STOPS.length ? STOPS.length+(STOPS.length===1?' park':' parks')+' \u00b7 '+cr+(cr===1?' credit':' credits') : 'Stops';
     $('bp_order').disabled = STOPS.length<3;
     $('bp_empty').hidden = !!STOPS.length;
     var word = RIDERS.length ? ' new' : '';
@@ -1117,6 +1131,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   $('b_big').onclick=function(){ setBig(true); };
   $('bp_done').onclick=function(){ setBig(false); };
   $('bp_order').onclick=function(){ $('b_order').onclick(); };
+  // Fold the stops down to their header to see the map, and back.
+  var bpFold=function(){ var p=$('bigpanel'), on=!p.classList.contains('min'); p.classList.toggle('min', on); $('bp_min').setAttribute('aria-expanded', String(!on)); $('bp_min').setAttribute('aria-label', on ? 'Show the stops' : 'Hide the stops'); };
+  $('bp_min').onclick=bpFold; $('bp_n').onclick=bpFold;
   // Tap a stop's name to open its coasters under it; tap again to close
   // (Carter, 2026-12-19: "Any easy way to see coaster info in mobile").
   $('bp_list').onclick=function(e){
