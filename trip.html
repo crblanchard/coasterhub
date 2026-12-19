@@ -90,6 +90,9 @@
     .bigpanel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:42vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
     .bph b{font-size:.84rem}
   }
+  .leaflet-tooltip.tname{background-color:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.8rem;font-weight:700;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .leaflet-tooltip-top.tname::before{border-top-color:var(--line)}
+  @media (hover:none){ .leaflet-tooltip.tname{display:none} }
   .maphint{color:var(--muted);font-size:.8rem;margin:6px 0 0}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
   .leaflet-popup-content{margin:11px 13px;line-height:1.4;min-width:170px}
@@ -609,13 +612,17 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       L.circleMarker([p.lat,p.lon],{ radius:BIG?(on?7:5):(on?5:3.5), color:ink, weight:1, fillColor:on?yes:no, fillOpacity:on?.95:.55 })
         .on('click', function(e){ L.DomEvent.stop(e); if(BIG) addPark(p.name, true);
           else L.popup({ offset:[0,-2] }).setLatLng([p.lat,p.lon]).setContent(popup(p)).openOn(map); })
+        // Hover shows the name (Carter, 2026-12-19). Mouse only: on a phone a
+        // tap is the add, and a label would just stick.
+        .bindTooltip(esc(p.name), { direction:'top', offset:[0,-4], className:'tname', interactive:false, opacity:1 })
         .addTo(dots);
     });
     var pts=[];
     STOPS.forEach(function(n,i){
       var p=P[n]; if(p.lat==null) return; pts.push([p.lat,p.lon]);
       L.marker([p.lat,p.lon],{ icon:L.divIcon({ className:'snum', html:'<span>'+(i+1)+'</span>', iconSize:null, popupAnchor:[0,-12] }), zIndexOffset:1000 })
-        .bindPopup(function(){ return popup(p); }).addTo(stopsL);
+        .bindPopup(function(){ return popup(p); })
+        .bindTooltip(esc(p.name), { direction:'top', offset:[0,-12], className:'tname', opacity:1 }).addTo(stopsL);
     });
     if(line) map.removeLayer(line);
     line = pts.length>1 ? L.polyline(pts,{ color:blue, weight:3, opacity:.8, dashArray:'6 6' }).addTo(map) : null;
