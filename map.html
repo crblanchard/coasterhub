@@ -623,6 +623,24 @@ Promise.all([
   fetch('/map-cities.json').then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){ CITIES=j; drawCities(); }).catch(function(){ /* no names: still a map */ });
   map.attributionControl.addAttribution('Cities: <a href="https://www.geonames.org/">GeoNames</a>');
+  // State and country borders, drawn over the tiles: the canvas basemap's own
+  // are almost invisible in dark mode (Carter, 2026-12-19: "state borders are
+  // soooo faint"). map-borders.json is us-atlas + world-atlas (Census, Natural
+  // Earth), thinned; below the parks and city names, takes no clicks.
+  map.createPane('borders'); map.getPane('borders').style.zIndex=350; map.getPane('borders').style.pointerEvents='none';
+  var bordersL=null;
+  fetch('/map-borders.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if(!j) return;
+    var paint=function(){
+      if(bordersL) map.removeLayer(bordersL);
+      var ink=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#8a94a6', rd=L.canvas({ pane:'borders' });
+      bordersL=L.layerGroup([
+        L.polyline(j.countries,{ pane:'borders', renderer:rd, color:ink, weight:1.3, opacity:.6, interactive:false }),
+        L.polyline(j.states,{ pane:'borders', renderer:rd, color:ink, weight:1, opacity:.5, interactive:false })
+      ]).addTo(map);
+    };
+    paint(); document.documentElement.addEventListener('ch:themechange', paint);
+  }).catch(function(){});
 
   refresh();
 
