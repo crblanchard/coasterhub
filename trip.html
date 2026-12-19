@@ -717,6 +717,26 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     // are almost invisible in dark mode (Carter, 2026-12-19: "state borders are
     // soooo faint"). map-borders.json is us-atlas + world-atlas (Census, Natural
     // Earth), thinned; below the parks and city names, takes no clicks.
+    // Main roads, drawn over the plain basemap once you are zoomed in to about
+    // a state (Carter, 2026-12-19: "want to see roads at this point right?").
+    // Natural Earth 1:10m roads, simplified: highways from zoom 5, secondary
+    // roads from 9, each file fetched the first time it is needed. Under the
+    // borders, in the page's own ink so they follow light/dark.
+    map.createPane('roads'); map.getPane('roads').style.zIndex=340; map.getPane('roads').style.pointerEvents='none';
+    (function(){
+      var tiers=[{ f:'/map-roads-major.json', k:'major', z:5, w:1.6, o:.34 }, { f:'/map-roads-minor.json', k:'minor', z:9, w:.8, o:.16 }], rd=null;
+      var ink=function(){ return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim()||'#e8ecf4'; };
+      function sync(){
+        var z=map.getZoom();
+        tiers.forEach(function(t){
+          if(z<t.z){ if(t.layer){ map.removeLayer(t.layer); t.layer=null; } return; }
+          if(!t.data){ if(!t.busy){ t.busy=1; fetch(t.f).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ t.data=j && j[t.k]; if(t.data) sync(); }).catch(function(){}); } return; }
+          if(!t.layer){ rd=rd||L.canvas({ pane:'roads' }); t.layer=L.polyline(t.data,{ pane:'roads', renderer:rd, color:ink(), weight:t.w, opacity:t.o, interactive:false, smoothFactor:1.5 }).addTo(map); }
+        });
+      }
+      map.on('zoomend', sync); sync();
+      document.documentElement.addEventListener('ch:themechange', function(){ tiers.forEach(function(t){ if(t.layer) t.layer.setStyle({ color:ink() }); }); });
+    })();
     map.createPane('borders'); map.getPane('borders').style.zIndex=350; map.getPane('borders').style.pointerEvents='none';
     var bordersL=null;
     fetch('/map-borders.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
