@@ -140,6 +140,7 @@
   /* The hover card: /map's park popup, same classes and sizes. */
   .hovcard .leaflet-popup-content{margin:12px 14px;line-height:1.45;width:260px;max-height:min(420px, 60vh);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
   .hovcard .leaflet-popup-content-wrapper{box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .hovcard.below .leaflet-popup-tip-container{display:none}
   .pp h3{font-size:1rem;margin:0 0 1px;font-weight:800}
   .pp h3 a{color:var(--fg);text-decoration:none}.pp h3 a:hover{color:var(--accent2);text-decoration:underline}
   .pp small{color:var(--muted)}
@@ -778,6 +779,10 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       .setLatLng([p.lat,p.lon]).setContent(hoverCard(p));
     map.addLayer(HC);
     var el=HC.getElement();
+    // No room above (a park near the top edge cut the card's head off,
+    // 2026-12-19): open it below the park instead, without its tip.
+    var r=el.getBoundingClientRect(), mr=map.getContainer().getBoundingClientRect();
+    if(r.top < mr.top+8){ el.classList.add('below'); el.style.marginBottom=(20-(r.height+28+2*Math.abs(dy)))+'px'; }
     el.addEventListener('mouseenter', function(){ clearTimeout(hcT); });
     el.addEventListener('mouseleave', function(){ hcHide(); });
     el.addEventListener('click', function(e){ var b=e.target.closest('[data-hcadd]'); if(b && HCP){ e.preventDefault(); var n=HCP.name; hcHide(true); addPark(n, true); } });
