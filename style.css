@@ -7,6 +7,11 @@
    overlays — those read as "slightly lighter than the page", which on a light
    background has to become "slightly darker". A theme cannot be a palette swap
    while that relationship is hardcoded. */
+/* Native controls follow the theme: a <select>'s open list, scrollbars, date
+   pickers (Carter, 2026-12-19: the trip planner's friend list opened white in
+   dark mode on Windows). */
+:root{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 :root{
   /* Launch Yellow (Carter, 2026-09-24, picked from a preview of six
      palettes): graphite, a warm yellow and sky blue. It replaced "Midnight"
