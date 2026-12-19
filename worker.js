@@ -4179,7 +4179,10 @@ export default {
           // that migration has run, the save still goes through without it.
           await env.DB.prepare("UPDATE trip_links SET url = ?, updated = ? WHERE code = ?").bind(u, now, edit).run()
             .catch(() => env.DB.prepare("UPDATE trip_links SET url = ? WHERE code = ?").bind(u, edit).run());
-          return json({ code: edit, short: url.origin + "/trip/" + edit, saved: true });
+          // A new name from the full map's rename (Carter, 2026-12-19): the
+          // link keeps its address, the trip takes the name.
+          if (name) await env.DB.prepare("UPDATE trip_links SET name = ? WHERE code = ?").bind(name, edit).run();
+          return json({ code: edit, short: url.origin + "/trip/" + edit, saved: true, name: name || undefined });
         }
         if (name) {
           const code = name.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);

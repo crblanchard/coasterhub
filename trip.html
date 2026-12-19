@@ -94,18 +94,35 @@
   .bpl li .x:hover{background-color:var(--soft);color:var(--fg)}
   /* The trip's own bar across the top: name, parks and miles, who is going and
      what each of them gains. */
-  .bighead{position:fixed;z-index:3001;top:12px;left:12px;right:364px;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;
-    background-color:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
-  .bhn{flex:1;min-width:0;display:flex;flex-direction:column}
-  .bhn b{font-family:var(--display);font-weight:800;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bhn small{color:var(--muted);font-size:.8rem}
-  .bhr{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-  .bhr span{display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border-radius:999px;background-color:var(--soft);font-size:.8rem;font-weight:600;white-space:nowrap}
-  .bhr span b{color:var(--accent2);font-weight:800}
+  .bighead{position:fixed;z-index:3001;top:12px;left:12px;width:min(520px, calc(100% - 388px));display:flex;flex-direction:column;gap:10px;padding:14px 14px 14px 18px;
+    background-color:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.28);box-sizing:border-box}
+  .bhtop,.bhbot{display:flex;align-items:center;gap:10px}
+  .bhn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .bhname{display:flex;align-items:center;gap:6px;min-width:0}
+  .bhname b{font-family:var(--display);font-weight:800;font-size:1.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bhedit{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background-color:transparent;border:0;color:var(--muted);cursor:pointer}
+  .bhedit:hover{background-color:var(--soft);color:var(--accent2)}
+  .bhform{display:flex;gap:8px}
+  .bhform[hidden],.bhmsg[hidden],.bhname[hidden],.bhact[hidden]{display:none}
+  .bhform input{flex:1;min-width:0;font:inherit;font-size:1rem;font-weight:700;padding:7px 10px;border-radius:10px;border:1px solid var(--accent2);background-color:var(--bg);color:var(--fg)}
+  .bhform .btn{padding:7px 14px;font-size:.86rem}
+  .bhn small{color:var(--muted);font-size:.84rem}
+  .bhr{flex:1;min-width:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .bhr .rc{display:inline-flex;align-items:center;gap:5px;padding:5px 6px 5px 11px;border-radius:999px;background-color:var(--soft);font-size:.82rem;font-weight:600;white-space:nowrap}
+  .bhr .rc.me{padding-right:11px}
+  .bhr .rc b{color:var(--accent2);font-weight:800}
+  .bhr .rc button{width:20px;height:20px;border-radius:50%;border:0;background-color:transparent;color:var(--muted);cursor:pointer;font-size:.9rem;line-height:1;padding:0}
+  .bhr .rc button:hover{color:var(--fg);background-color:var(--line)}
+  /* The + is a select dressed as a button: the native list does the picking. */
+  .bhadd{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:1px dashed var(--accent2);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;cursor:pointer}
+  .bhadd:hover{background-color:var(--soft)}
+  .bhadd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .bhact{flex:none;padding:8px 16px;font-size:.88rem}
+  .bhmsg{margin:0;color:var(--muted);font-size:.8rem}
   .bclose{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
     background-color:var(--soft);color:var(--fg);border:1px solid var(--line)}
   .bclose:hover{border-color:var(--accent2);color:var(--accent2)}
-  body.tbig .leaflet-top.leaflet-left{top:76px}
+  body.tbig .leaflet-top.leaflet-left{top:150px}
   /* /map's park discs, in the planner's colours: yellow with a count of new
      credits, a muted ring where there is nothing new. */
   .leaflet-div-icon.pk{background:none;border:0}
@@ -114,9 +131,8 @@
     font-weight:800;font-size:.68rem;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
   .pk.none span{background-color:var(--panel);color:var(--muted);border-color:var(--muted);font-weight:700;min-width:12px;height:12px;padding:0;font-size:0}
   @media (max-width:640px){
-    .bighead{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));gap:10px;padding:8px 8px 8px 12px;flex-wrap:wrap}
-    .bhn b{font-size:1rem}
-    .bhr{justify-content:flex-start}
+    .bighead{left:8px;right:8px;width:auto;top:calc(8px + env(safe-area-inset-top));gap:8px;padding:10px 10px 10px 14px}
+    .bhname b{font-size:1.1rem}
     body.tbig .leaflet-top.leaflet-left{display:none}
     .bigpanel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:40vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   }
@@ -318,9 +334,20 @@
          parks and it auto adds to list ... and a button on that screen to auto
          reorder"): one tap on a dot adds the park, the stops sit in this panel. -->
     <div class="bighead" id="bighead" hidden>
-      <div class="bhn"><b id="bh_name">New trip</b><small id="bh_sub"></small></div>
-      <div class="bhr" id="bh_riders"></div>
-      <button type="button" class="bclose" id="bp_done" aria-label="Close full map" title="Close (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="bhtop">
+        <div class="bhn">
+          <div class="bhname"><b id="bh_name">New trip</b>
+            <button type="button" class="bhedit" id="bh_edit" aria-label="Rename trip" title="Rename trip"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+          <form class="bhform" id="bh_form" hidden><input id="bh_input" type="text" maxlength="60" placeholder="Name this trip" autocomplete="off" aria-label="Trip name"><button type="submit" class="btn">Save</button></form>
+          <small id="bh_sub"></small>
+        </div>
+        <button type="button" class="bclose" id="bp_done" aria-label="Close full map" title="Close (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="bhbot">
+        <div class="bhr" id="bh_riders"></div>
+        <button type="button" class="btn bhact" id="bh_act">Save trip</button>
+      </div>
+      <p class="bhmsg" id="bh_msg" hidden></p>
     </div>
     <div class="bigpanel" id="bigpanel" hidden>
       <div class="bph"><b id="bp_n">Stops</b>
@@ -799,7 +826,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     $('bh_sub').textContent = STOPS.length
       ? STOPS.length+(STOPS.length===1?' park':' parks')+(STOPS.length>1?' · '+mi(dist)+' mi':'')+(RIDERS.length>1?' · '+RIDERS.length+' people':'')
       : 'Tap parks on the map to add them';
-    $('bh_riders').innerHTML = RIDERS.map(function(R,j){ return '<span>'+esc(R.you?'You':R.name)+' <b>+'+add[j]+'</b></span>'; }).join('');
+    var aw=$('addwith');
+    $('bh_riders').innerHTML = RIDERS.map(function(R,j){ return '<span class="rc'+(R.you?' me':'')+'">'+esc(R.you?'You':R.name)+' <b>+'+add[j]+'</b>'
+        +(R.you?'':'<button type="button" data-unwith="'+esc(R.slug)+'" aria-label="Remove '+esc(R.name)+'">&times;</button>')+'</span>'; }).join('')
+      +(aw ? '<label class="bhadd" title="Add a friend">+<select id="bh_add" aria-label="Add a friend">'+aw.innerHTML+'</select></label>' : '');
+    var ba=$('bh_add'); if(ba){ ba.value=''; ba.onchange=function(){ if(this.value) addRider(this.value).then(function(){ drawRiders(); draw(); }); }; }
+    // One button for what the trip needs next: name it, save the edits, share it.
+    var act=$('bh_act'), changed=window.TRIP_CODE && !$('tsave').hidden;
+    act.hidden=!STOPS.length;
+    act.textContent = !window.TRIP_CODE ? 'Save trip' : changed ? (CANSAVE!==false ? 'Save changes' : 'Share') : 'Share';
+    act.setAttribute('data-do', !window.TRIP_CODE ? 'name' : changed && CANSAVE!==false ? 'save' : 'share');
     $('bp_n').textContent = STOPS.length ? STOPS.length+(STOPS.length===1?' stop':' stops') : 'Stops';
     $('bp_order').disabled = STOPS.length<3;
     $('bp_empty').hidden = !!STOPS.length;
@@ -830,6 +866,40 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   }, { passive:false });
   var bpEnd=function(){ if(!BPD) return; BPD=null; draw(); };
   document.addEventListener('pointerup', bpEnd); document.addEventListener('pointercancel', bpEnd);
+  function bhMsg(t){ var m=$('bh_msg'); m.textContent=t||''; m.hidden=!t; }
+  function bhEdit(on){
+    $('bh_form').hidden=!on; document.querySelector('.bhname').hidden=on;
+    if(on){ var i=$('bh_input'); i.value=TRIPNAME||''; i.focus(); i.select(); } else bhMsg('');
+  }
+  $('bh_edit').onclick=function(){ bhEdit(true); };
+  $('bh_input').onkeydown=function(e){ if(e.key==='Escape'){ e.stopPropagation(); bhEdit(false); } };
+  // Renaming: a new trip is saved under the name (its link is the name) and
+  // reopens here; a saved trip keeps its link and takes the new name; anyone
+  // not on the trip just renames their own copy.
+  $('bh_form').onsubmit=function(e){
+    e.preventDefault();
+    var name=$('bh_input').value.replace(/\s+/g,' ').trim(); if(!name){ bhEdit(false); return; }
+    var body = window.TRIP_CODE ? (CANSAVE ? { url:'/trip'+(TRIPQS?'?'+TRIPQS:''), code:window.TRIP_CODE, name:name } : null)
+                                : (STOPS.length ? { url:'/trip'+(TRIPQS?'?'+TRIPQS:''), name:name } : null);
+    if(!body){ TRIPNAME=name; showName(); save(); bhEdit(false); drawBig(); return; }
+    bhMsg('Saving…');
+    fetch('/api/trip-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Could not save'); return j; }); })
+      .then(function(j){
+        if(!window.TRIP_CODE){ try{ localStorage.removeItem(STORE); sessionStorage.setItem('ch_tbig','1'); }catch(x){} location.href='/trip/'+encodeURIComponent(j.code); return; }
+        TRIPNAME=name; showName(); TRIPBASE=STOPS.map(function(n){ return CoasterHub.slugify(n); }).join(','); save(); bhEdit(false); drawBig();
+      })
+      .catch(function(err){ bhMsg(err.message); });
+  };
+  $('bh_act').onclick=function(){
+    var d=this.getAttribute('data-do');
+    if(d==='name'){ bhEdit(true); bhMsg('Name the trip to save it. Its name becomes its link.'); return; }
+    if(d==='save'){ $('b_save').click(); setTimeout(drawBig, 1200); return; }
+    var url=location.origin+location.pathname;
+    if(navigator.share && /iPhone|iPad|Android/i.test(navigator.userAgent)) navigator.share({ title:TRIPNAME||'Coaster trip', url:url }).catch(function(){});
+    else if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ bhMsg('Link copied: '+url.replace(/^https?:\/\//,'')); setTimeout(function(){ bhMsg(''); },3000); }).catch(function(){ bhMsg(url); });
+    else bhMsg(url);
+  };
   function setBig(on){
     if(!map) return;
     BIG=on; document.body.classList.toggle('tbig', on); $('bigpanel').hidden=!on; $('bighead').hidden=!on;
@@ -842,7 +912,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   $('bp_order').onclick=function(){ $('b_order').onclick(); };
   $('bp_list').onclick=function(e){ var b=e.target.closest('[data-bprm]'); if(!b) return;
     STOPS.splice(+b.getAttribute('data-bprm'),1); draw(); };
-  document.addEventListener('keydown', function(e){ if(BIG && e.key==='Escape') setBig(false); });
+  document.addEventListener('keydown', function(e){ if(BIG && e.key==='Escape' && $('bh_form').hidden) setBig(false); });
 
   function addPark(n, fromMap){
     if(!n || STOPS.indexOf(n)>=0) return;
@@ -935,7 +1005,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     var b=this; b.disabled=true;
     fetch('/api/trip-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:'/trip'+(TRIPQS?'?'+TRIPQS:''), code:window.TRIP_CODE})})
       .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Could not save'); return j; }); })
-      .then(function(){ TRIPBASE=STOPS.map(function(n){ return CoasterHub.slugify(n); }).join(','); $('tsave').hidden=true;
+      .then(function(){ TRIPBASE=STOPS.map(function(n){ return CoasterHub.slugify(n); }).join(','); $('tsave').hidden=true; drawBig();
         $('toast').textContent='Saved to '+location.host+location.pathname; setTimeout(function(){ $('toast').textContent=''; },3000); })
       .catch(function(e){ alert(e.message); })
       .then(function(){ b.disabled=false; });
@@ -1038,6 +1108,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     drawRiders();
     setupMap(); $('b_big').hidden=false;
     draw();
+    try{ if(sessionStorage.getItem('ch_tbig')){ sessionStorage.removeItem('ch_tbig'); setBig(true); } }catch(x){}
   });
 }).catch(function(e){ console.error(e); $('loading').style.display='none'; $('err').style.display='block'; });
 </script>
