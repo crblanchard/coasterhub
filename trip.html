@@ -125,6 +125,8 @@
   .tname .hcl{list-style:none;margin:5px 0 1px;padding:4px 0 0;border-top:1px solid var(--soft);white-space:normal;width:250px}
   .tname .hcl li{display:flex;flex-direction:column;padding:2px 0;font-weight:700;font-size:.8rem;line-height:1.25}
   .tname .hcl li small{color:var(--muted);font-weight:500;font-size:.72rem}
+  .tname .hcl li.got{color:var(--muted);font-weight:600}
+  .tname .hcl li.got + li:not(.got),.tname .hcl li:not(.got) + li.got{margin-top:4px;padding-top:6px;border-top:1px dashed var(--soft)}
   .tname .hcl li.hcm{color:var(--muted);font-weight:600}
   .leaflet-tooltip-top.tname::before{border-top-color:var(--line)}
   @media (hover:none){ .leaflet-tooltip.tname{display:none} }
@@ -644,13 +646,18 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   // (Carter, 2026-12-19: "hover ... see credit list? And models/years").
   // Signed in, the new ones; signed out, everything operating. Twelve at most.
   function hoverCard(p){
-    var rows=p.open.filter(function(c){ return !RIDERS.length || RIDERS.some(function(R){ return isNew(R,c); }); })
-      .slice().sort(function(a,b){ return (b.h||0)-(a.h||0) || a.name.localeCompare(b.name); });
-    var head='<b class="hcn">'+esc(p.name)+'</b><small class="hcs">'+(RIDERS.length ? rows.length+' new'+(p.open.length>rows.length?' of '+p.open.length:'') : rows.length+' operating')+'</small>';
+    // Every operating coaster: new ones first, then the ones you have, greyed
+    // with a tick (Carter, 2026-12-19: "Still show existing coasters ... make
+    // clear credits I have vs don't have").
+    var isN=function(c){ return !RIDERS.length || RIDERS.some(function(R){ return isNew(R,c); }); };
+    var by=function(a,b){ return (b.h||0)-(a.h||0) || a.name.localeCompare(b.name); };
+    var fresh=p.open.filter(isN).sort(by), have=p.open.filter(function(c){ return !isN(c); }).sort(by);
+    var head='<b class="hcn">'+esc(p.name)+'</b><small class="hcs">'+(RIDERS.length ? fresh.length+' new of '+p.open.length : p.open.length+' operating')+'</small>';
+    var rows=fresh.concat(have);
     if(!rows.length) return head;
-    return head+'<ul class="hcl">'+rows.slice(0,12).map(function(c){ var m=CoasterHub.maker(c);
-      return '<li><span>'+esc(c.name)+'</span><small>'+esc([m,c.yr].filter(Boolean).join(' · '))+'</small></li>'; }).join('')
-      +(rows.length>12?'<li class="hcm">+'+(rows.length-12)+' more</li>':'')+'</ul>';
+    return head+'<ul class="hcl">'+rows.slice(0,14).map(function(c,i){ var m=CoasterHub.maker(c), got=i>=fresh.length;
+      return '<li'+(got?' class="got"':'')+'><span>'+(got?'&#10003; ':'')+esc(c.name)+'</span><small>'+esc([m,c.yr].filter(Boolean).join(' · '))+'</small></li>'; }).join('')
+      +(rows.length>14?'<li class="hcm">+'+(rows.length-14)+' more</li>':'')+'</ul>';
   }
   function drawMap(){
     if(!map) return;
