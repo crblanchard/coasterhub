@@ -92,6 +92,18 @@
   .bpl li .k.z{color:var(--muted);font-weight:600}
   .bpl li .x{flex:none;background-color:transparent;border:0;color:var(--muted);width:30px;height:30px;border-radius:8px;font-size:1rem;cursor:pointer}
   .bpl li .x:hover{background-color:var(--soft);color:var(--fg)}
+  .bpl li{flex-wrap:wrap}
+  .bpl li .nm{cursor:pointer}
+  .bpl li .k{cursor:pointer}
+  .bpl li .nm b .cv{margin-left:4px;vertical-align:-1px;color:var(--muted);transition:transform .15s}
+  .bpl li.open .nm b .cv{transform:rotate(180deg)}
+  .bpc{flex:0 0 100%;padding:2px 10px 8px 70px;font-size:.84rem}
+  .bpc .r{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--soft)}
+  .bpc .r a{color:var(--fg);text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bpc .r a:hover{color:var(--accent2)}
+  .bpc .tick{flex:none;width:1.05em;text-align:center;color:var(--accent2);font-size:.78rem}
+  .bpc .yrs{margin-left:auto;flex:none;color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums;padding-left:8px}
+  @media (max-width:640px){ .bpc{padding-left:40px} }
   /* The trip's own bar across the top: name, parks and miles, who is going and
      what each of them gains. */
   .bighead{position:fixed;z-index:3001;top:12px;left:12px;width:min(520px, calc(100% - 388px));display:flex;flex-direction:column;gap:10px;padding:14px 14px 14px 18px;
@@ -693,6 +705,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     // Buttons in a popup: Leaflet stops clicks inside it from reaching the
     // page, so they are wired as each one opens.
     map.on('popupopen', function(e){
+      var ha=e.popup.getElement().querySelector('[data-hcadd]');
+      if(ha) ha.onclick=function(){ var n=ha.getAttribute('data-hcadd'); map.closePopup(); addPark(n, true); };
+      L.DomEvent.disableScrollPropagation(e.popup.getElement());
       Array.prototype.forEach.call(e.popup.getElement().querySelectorAll('button[data-act]'), function(b){
         b.onclick=function(){ var n=b.getAttribute('data-park'), act=b.getAttribute('data-act'), i=STOPS.indexOf(n);
           map.closePopup();
@@ -752,20 +767,26 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     // ridden", then every coaster A-Z with a tick where you have it and its
     // opening year on the right. Links open in a new tab so the trip stays put.
     var go=' target="_blank" rel="noopener"';
-    var had=function(c){ return RIDERS.length && !RIDERS.some(function(R){ return isNew(R,c); }); };
     var you=RIDERS.filter(function(R){ return R.you; })[0];
     var mine=function(c){ return you && !isNew(you,c); };
     var ridden=p.open.filter(mine).length, inTrip=STOPS.indexOf(p.name)>=0;
     var h='<div class="pp"><h3><a href="'+esc(CoasterHub.parkHref(p.name))+'"'+go+'>'+esc(p.name)+' →</a></h3>'
       +'<small>'+esc(p.region||'')+'</small>'
-      +(p.open.length ? (inTrip ? ' <span class="tripadd on">On this trip</span>' : ' <button type="button" class="tripadd" data-hcadd="1">+ Add to trip</button>') : '')
+      +(p.open.length ? (inTrip ? ' <span class="tripadd on">On this trip</span>' : ' <button type="button" class="tripadd" data-hcadd="'+esc(p.name)+'">+ Add to trip</button>') : '')
       +'<div class="n">'+(p.open.length ? p.open.length+' operating' : 'No operating coasters')
       +(you ? ' · '+ridden+' ridden' : '')+(RIDERS.length>1 ? ' · '+newHere(p)+' new to someone' : '')+'</div>';
-    if(p.open.length) h+='<ul>'+p.open.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(c){
-      var got=RIDERS.length>1 ? had(c) : mine(c), op=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
-      return '<li>'+(RIDERS.length ? '<span class="tick">'+(got?'✓':'')+'</span>' : '')
-        +'<a href="'+esc(CoasterHub.coasterHref(c))+'"'+go+'>'+esc(c.name)+'</a>'+(op?'<span class="yrs">'+esc(op)+'</span>':'')+'</li>'; }).join('')+'</ul>';
+    if(p.open.length) h+='<ul>'+cardRows(p,'li')+'</ul>';
     return h+'</div>';
+  }
+  // A park's coasters A-Z, a tick where you have it (with friends: everyone
+  // has it), opening year on the right. The hover card's list and the full
+  // map's expanded stops (tag 'div', class r) share it.
+  function cardRows(p, tag){
+    var go=' target="_blank" rel="noopener"', you=RIDERS.filter(function(R){ return R.you; })[0];
+    return p.open.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(c){
+      var got=RIDERS.length>1 ? !RIDERS.some(function(R){ return isNew(R,c); }) : (you && !isNew(you,c)), op=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
+      return '<'+tag+(tag==='div'?' class="r"':'')+'>'+(RIDERS.length ? '<span class="tick">'+(got?'✓':'')+'</span>' : '')
+        +'<a href="'+esc(CoasterHub.coasterHref(c))+'"'+go+'>'+esc(c.name)+'</a>'+(op?'<span class="yrs">'+esc(op)+'</span>':'')+'</'+tag+'>'; }).join('');
   }
   // The hover card is a popup of its own, kept open while the mouse is on the
   // park or on the card, so you can move into it and click a coaster, a model
@@ -787,7 +808,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     if(r.top < mr.top+8){ el.classList.add('below'); el.style.marginBottom=(20-(r.height+28+2*Math.abs(dy)))+'px'; }
     el.addEventListener('mouseenter', function(){ clearTimeout(hcT); });
     el.addEventListener('mouseleave', function(){ hcHide(); });
-    el.addEventListener('click', function(e){ var b=e.target.closest('[data-hcadd]'); if(b && HCP){ e.preventDefault(); var n=HCP.name; hcHide(true); addPark(n, true); } });
+    el.addEventListener('click', function(e){ var b=e.target.closest('[data-hcadd]'); if(b){ e.preventDefault(); var n=b.getAttribute('data-hcadd'); hcHide(true); addPark(n, true); } });
     L.DomEvent.disableScrollPropagation(el);
   }
   function hcHide(now){
@@ -818,7 +839,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       // (Carter, 2026-12-19); a park with nothing operating stays a small ring.
       (BIG ? L.marker([p.lat,p.lon],{ icon:L.divIcon({ className:'pk'+(nk?'':p.open.length?' none':' none empty'), html:'<span>'+(nk||p.open.length||'')+'</span>', iconSize:null }), zIndexOffset:nk?100:0 })
            : L.circleMarker([p.lat,p.lon],{ radius:on?5:3.5, color:ink, weight:1, fillColor:on?yes:no, fillOpacity:on?.95:.55 }))
-        .on('click', function(e){ L.DomEvent.stop(e); hcHide(true); if(BIG) addPark(p.name, true);
+        // Full map: a mouse click adds it (the hover card already showed it);
+        // a tap on a phone opens its card, with + Add to trip, so you can see
+        // its coasters first (Carter, 2026-12-19).
+        .on('click', function(e){ L.DomEvent.stop(e); hcHide(true);
+          if(BIG && HOVER) addPark(p.name, true);
+          else if(BIG) L.popup({ className:'hovcard', offset:[0,-8], maxWidth:300, autoPanPaddingTopLeft:[10,130], autoPanPaddingBottomRight:[10,60] }).setLatLng([p.lat,p.lon]).setContent(hoverCard(p)).openOn(map);
           else L.popup({ offset:[0,-2] }).setLatLng([p.lat,p.lon]).setContent(popup(p)).openOn(map); })
         // Hover opens the park's card (see hcShow). Mouse only: on a phone a
         // tap is the add, and a card would just stick.
@@ -934,14 +960,15 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     $('bp_list').innerHTML = STOPS.map(function(n,i){
       var p=P[n], nx=P[STOPS[i+1]], k=newHere(p);
       var leg = nx && p.lat!=null && nx.lat!=null ? mi(miles(p,nx))+' mi to next' : esc(p.region||'');
-      return '<li data-i="'+i+'"'+(BPD&&BPD.at===i?' class="drag"':'')+'><span class="g" data-bpgrip="'+i+'" title="Drag to reorder" aria-label="Drag to reorder">&#8942;&#8942;</span>'
-        +'<span class="n">'+(i+1)+'</span><span class="nm"><b>'+esc(n)+'</b><small>'+leg+'</small></span>'
-        +'<span class="k'+(k?'':' z')+'">'+k+word+'</span>'
-        +'<button type="button" class="x" data-bprm="'+i+'" aria-label="Remove '+esc(n)+'">&times;</button></li>'; }).join('');
+      return '<li data-i="'+i+'" class="'+(BPD&&BPD.at===i?'drag':'')+(BPOPEN===n?' open':'')+'"><span class="g" data-bpgrip="'+i+'" title="Drag to reorder" aria-label="Drag to reorder">&#8942;&#8942;</span>'
+        +'<span class="n">'+(i+1)+'</span><span class="nm" data-bpopen="'+esc(n)+'" role="button" tabindex="0"><b>'+esc(n)+'<svg class="cv" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></b><small>'+leg+'</small></span>'
+        +'<span class="k'+(k?'':' z')+'" data-bpopen="'+esc(n)+'">'+k+word+'</span>'
+        +'<button type="button" class="x" data-bprm="'+i+'" aria-label="Remove '+esc(n)+'">&times;</button>'
+        +(BPOPEN===n && p.open.length ? '<div class="bpc">'+cardRows(p,'div')+'</div>' : '')+'</li>'; }).join('');
   }
   // Drag a stop by its grip; the list reorders as you pass each row, the map
   // catches up when you let go.
-  var BPD=null;
+  var BPD=null, BPOPEN=null;
   $('bp_list').addEventListener('pointerdown', function(e){
     var g=e.target.closest('[data-bpgrip]'); if(!g) return;
     e.preventDefault(); BPD={ at:+g.getAttribute('data-bpgrip') }; drawBig();
@@ -1002,7 +1029,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   $('b_big').onclick=function(){ setBig(true); };
   $('bp_done').onclick=function(){ setBig(false); };
   $('bp_order').onclick=function(){ $('b_order').onclick(); };
-  $('bp_list').onclick=function(e){ var b=e.target.closest('[data-bprm]'); if(!b) return;
+  // Tap a stop's name to open its coasters under it; tap again to close
+  // (Carter, 2026-12-19: "Any easy way to see coaster info in mobile").
+  $('bp_list').onclick=function(e){
+    var o=e.target.closest('[data-bpopen]');
+    if(o){ var n=o.getAttribute('data-bpopen'); BPOPEN = BPOPEN===n ? null : n; drawBig(); return; }
+    var b=e.target.closest('[data-bprm]'); if(!b) return;
     STOPS.splice(+b.getAttribute('data-bprm'),1); draw(); };
   document.addEventListener('keydown', function(e){ if(BIG && e.key==='Escape' && $('bh_form').hidden) setBig(false); });
 
