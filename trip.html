@@ -646,7 +646,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   // ---- the map -----------------------------------------------------------------
   var map=null, dots=L.layerGroup(), stopsL=L.layerGroup(), line=null, fitted=false;
   function setupMap(){
-    map=L.map('tmap',{ scrollWheelZoom:false, worldCopyJump:true, minZoom:2 }).setView([39,-96], window.innerWidth<=640?3:4);
+    map=L.map('tmap',{ preferCanvas:true, scrollWheelZoom:false, worldCopyJump:true, minZoom:2 }).setView([39,-96], window.innerWidth<=640?3:4);
     var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
     var TILES={ dark:{url:ESRI+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', attribution:'Tiles &copy; Esri'},
                 light:{url:ESRI+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attribution:'Tiles &copy; Esri'} };
@@ -666,6 +666,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     // each only where it covers no park or other name (Carter, 2026-12-19).
     map.createPane('cities'); map.getPane('cities').style.zIndex=450; map.getPane('cities').style.pointerEvents='none';
     cityLayer.addTo(map);
+    // Full map: draw the parks again once the view leaves the area drawn.
+    map.on('moveend', function(){ if(BIG && (!DRAWN || !DRAWN.contains(map.getBounds()))) drawDots(); });
     map.on('zoomend moveend', drawCities);
     fetch('/map-cities.json').then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){ CITIES=j; drawCities(); }).catch(function(){});
@@ -793,13 +795,20 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     var go=function(){ if(HC && map) map.removeLayer(HC); HC=null; HCP=null; };
     if(now) go(); else hcT=setTimeout(go, 280);
   }
-  function drawMap(){
+  // The other parks. On the full map they are divIcon discs (page elements),
+  // and all ~1,300 at once took seconds to draw on a phone (Carter, 2026-12-19:
+  // "loads really slow on mobile"), so only those in view (plus a margin) are
+  // drawn, again after each pan or zoom. The small map's dots are on a canvas.
+  var DRAWN=null;
+  function drawDots(){
     if(!map) return;
-    var yes=css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000', blue=css('--accent2')||'#4cc3ff';
+    var yes=css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000';
     var inTrip={}; STOPS.forEach(function(n){ inTrip[n]=1; });
-    dots.clearLayers(); stopsL.clearLayers(); hcHide(true);
+    var view=BIG ? map.getBounds().pad(0.4) : null;
+    DRAWN=view; dots.clearLayers();
     ALL.forEach(function(p){
       if(p.lat==null || inTrip[p.name]) return;
+      if(view && !view.contains([p.lat,p.lon]) && !view.contains([p.lat,p.lon+360]) && !view.contains([p.lat,p.lon-360])) return;
       var on=anyNew(p);
       // On the full map each park is a /map-style disc with its count: new
       // credits when signed in, else operating coasters (Carter, 2026-12-19:
@@ -816,6 +825,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
         .on('mouseover', function(){ hcShow(p, BIG?-8:-3); }).on('mouseout', function(){ hcHide(); })
         .addTo(dots);
     });
+  }
+  function drawMap(){
+    if(!map) return;
+    var yes=css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000', blue=css('--accent2')||'#4cc3ff';
+    stopsL.clearLayers(); hcHide(true);
+    drawDots();
     var pts=[];
     STOPS.forEach(function(n,i){
       var p=P[n]; if(p.lat==null) return; pts.push([p.lat,p.lon]);
@@ -980,8 +995,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     if(!map) return;
     BIG=on; document.body.classList.toggle('tbig', on); $('bigpanel').hidden=!on; $('bighead').hidden=!on;
     if(on) map.scrollWheelZoom.enable(); else map.scrollWheelZoom.disable();
-    map.closePopup(); map.invalidateSize(); drawMap(); drawBig();
+    map.closePopup(); map.invalidateSize();
     if(on && STOPS.length) fitTrip();
+    drawMap(); drawBig();
   }
   $('b_big').onclick=function(){ setBig(true); };
   $('bp_done').onclick=function(){ setBig(false); };
