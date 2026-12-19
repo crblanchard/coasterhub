@@ -130,6 +130,14 @@
   .tname .hcl li.hcm{color:var(--muted);font-weight:600}
   .leaflet-tooltip-top.tname::before{border-top-color:var(--line)}
   @media (hover:none){ .leaflet-tooltip.tname{display:none} }
+  .leaflet-div-icon.city{background:none;border:0}
+  .city i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background-color:var(--muted);opacity:.85}
+  .city span{position:absolute;left:5px;top:-8px;line-height:16px;white-space:nowrap;font-family:system-ui,sans-serif;font-weight:500;font-size:11px;color:var(--muted);
+    text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
+  .city.big span{font-weight:600;color:var(--fg);opacity:.85}
+  .city.l span{left:auto;right:5px}
+  .city.t span,.city.b span{left:0;transform:translateX(-50%)}
+  .city.t span{top:-21px} .city.b span{top:3px}
   .maphint{color:var(--muted);font-size:.8rem;margin:6px 0 0}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
   .leaflet-popup-content{margin:11px 13px;line-height:1.4;min-width:170px}
@@ -617,6 +625,14 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     setBase(TILES[theme()]);
     document.documentElement.addEventListener('ch:themechange',function(){ if(!fellBack) setBase(TILES[theme()]); drawMap(); });
     dots.addTo(map); stopsL.addTo(map);
+    // City names, the way /map draws them (map.html drawCities): biggest first,
+    // each only where it covers no park or other name (Carter, 2026-12-19).
+    map.createPane('cities'); map.getPane('cities').style.zIndex=450; map.getPane('cities').style.pointerEvents='none';
+    cityLayer.addTo(map);
+    map.on('zoomend moveend', drawCities);
+    fetch('/map-cities.json').then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ CITIES=j; drawCities(); }).catch(function(){});
+    map.attributionControl.addAttribution('Cities: <a href="https://www.geonames.org/">GeoNames</a>');
     // Buttons in a popup: Leaflet stops clicks inside it from reaching the
     // page, so they are wired as each one opens.
     map.on('popupopen', function(e){
@@ -631,6 +647,34 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
         };
       });
     });
+  }
+  var CITIES=null, cityLayer=L.layerGroup(), measure=document.createElement('canvas').getContext('2d');
+  function minPop(z){ return z<=2 ? 6000 : z<=3 ? 3000 : z<=4 ? 1200 : z<=5 ? 600 : z<=6 ? 300 : z<=7 ? 180 : 100; }
+  function drawCities(){
+    cityLayer.clearLayers();
+    if(!CITIES || !map) return;
+    var z=map.getZoom(), min=minPop(z), size=map.getSize(), taken=[], discs=[], r=BIG?11:6;
+    function over(list,b){ return list.some(function(t){ return b[0]<t[2] && b[2]>t[0] && b[1]<t[3] && b[3]>t[1]; }); }
+    [dots,stopsL].forEach(function(g){ g.eachLayer(function(m){ var q=map.latLngToContainerPoint(m.getLatLng()); discs.push([q.x-r,q.y-r,q.x+r,q.y+r]); }); });
+    var n=0;
+    for(var i=0;i<CITIES.length && n<140;i++){
+      var c=CITIES[i]; if(c[3]<min) break;
+      var q=map.latLngToContainerPoint([c[1],c[2]]);
+      if(q.x<-50 || q.y<-20 || q.x>size.x+50 || q.y>size.y+20) continue;
+      var big=c[3]>=1000, mega=c[3]>=2000;
+      var hit=function(b){ return over(taken,b) || (!mega && over(discs,b)); };
+      measure.font=(big?'600 ':'500 ')+'11px system-ui,sans-serif';
+      var w=measure.measureText(c[0]).width+4;
+      var spots=[['',[q.x+4,q.y-8,q.x+6+w,q.y+8]], [' l',[q.x-6-w,q.y-8,q.x-4,q.y+8]],
+                 [' t',[q.x-w/2,q.y-20,q.x+w/2,q.y-4]], [' b',[q.x-w/2,q.y+4,q.x+w/2,q.y+20]]];
+      var spot=null;
+      for(var k=0;k<spots.length && !spot;k++) if(!hit(spots[k][1])) spot=spots[k];
+      if(!spot) continue;
+      taken.push(spot[1]);
+      L.marker([c[1],c[2]],{pane:'cities', interactive:false, keyboard:false,
+        icon:L.divIcon({className:'city'+(big?' big':'')+spot[0], iconSize:null, html:'<i></i><span>'+esc(c[0])+'</span>'})}).addTo(cityLayer);
+      n++;
+    }
   }
   function popup(p){
     var i=STOPS.indexOf(p.name), k=counts(p);
@@ -690,6 +734,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     if(line) map.removeLayer(line);
     line = pts.length>1 ? L.polyline(pts,{ color:blue, weight:3, opacity:.8, dashArray:'6 6' }).addTo(map) : null;
     if(!fitted && pts.length){ fitted=true; fitTrip(); }
+    drawCities();
   }
   function fitTrip(){
     var pts=STOPS.map(function(n){ return P[n]; }).filter(function(p){ return p.lat!=null; }).map(function(p){ return [p.lat,p.lon]; });
