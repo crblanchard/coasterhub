@@ -161,11 +161,12 @@
   .pp .tripadd.on{color:var(--muted);cursor:default;text-decoration:none}
   .pp .n{color:var(--accent2);font-weight:700;font-size:.82rem;margin:6px 0 4px}
   .pp ul{list-style:none;margin:0;padding:0}
-  /* The card's list scrolls inside it, ten coasters tall at most, so the card
-     keeps its park name and Add in view (Carter, 2026-12-19: "10 coasters high
-     not more"). A row is .9rem at line-height 1.45, 3px padding top and bottom
-     and a 1px rule. */
-  .hovcard .pp ul{max-height:calc(10 * (1.305rem + 7px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  /* Phones: the card's list scrolls inside it, ten and a half coasters tall so
+     the half row says there is more, and the park name and Add stay in view
+     (Carter, 2026-12-19: "10 coasters high", "Maybe 10.5", "Desktop go back to
+     how it was"). A row is .9rem at line-height 1.45, 3px padding top and
+     bottom and a 1px rule. */
+  @media (hover:none){ .hovcard .pp ul{max-height:calc(10.5 * (1.305rem + 7px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin} }
   .pp li{padding:3px 0;border-top:1px solid var(--soft);font-size:.9rem;display:flex;gap:8px;align-items:center}
   .pp li a{color:inherit;text-decoration:none;min-width:0}.pp li a:hover{color:var(--accent2);text-decoration:underline}
   .pp li .tick{flex:none;width:1.05em;text-align:center;color:var(--accent2);font-size:.82rem}
