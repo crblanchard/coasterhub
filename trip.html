@@ -150,7 +150,7 @@
     .bigpanel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:40vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
   }
   /* The hover card: /map's park popup, same classes and sizes. */
-  .hovcard .leaflet-popup-content{margin:12px 14px;line-height:1.45;width:260px;max-height:min(420px, 60vh);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+  .hovcard .leaflet-popup-content{margin:12px 14px;line-height:1.45;width:260px;max-height:var(--cardmax, min(420px, 60vh));overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
   .hovcard .leaflet-popup-content-wrapper{box-shadow:0 4px 16px rgba(0,0,0,.3)}
   .hovcard.below .leaflet-popup-tip-container{display:none}
   .pp h3{font-size:1rem;margin:0 0 1px;font-weight:800}
@@ -378,7 +378,7 @@
     <div class="bigpanel" id="bigpanel" hidden>
       <div class="bph"><b id="bp_n">Stops</b>
         <button type="button" class="tbtn" id="bp_order">Shortest order</button></div>
-      <p class="bpe" id="bp_empty">Tap a park to add it. The number is its new credits.</p>
+      <p class="bpe" id="bp_empty">Tap a park to see it and add it. The number is its new credits.</p>
       <ol class="bpl" id="bp_list"></ol>
     </div>
     <p class="maphint" id="maphint">Tap a park on the map to add it. Yellow parks have new credits.</p>
@@ -867,13 +867,24 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
         // its coasters first (Carter, 2026-12-19).
         .on('click', function(e){ L.DomEvent.stop(e); hcHide(true);
           if(BIG && HOVER) addPark(p.name, true);
-          else if(BIG) L.popup({ className:'hovcard', offset:[0,-8], maxWidth:300, autoPanPaddingTopLeft:[10,130], autoPanPaddingBottomRight:[10,60] }).setLatLng([p.lat,p.lon]).setContent(hoverCard(p)).openOn(map);
+          else if(BIG) tapCard(p);
           else L.popup({ offset:[0,-2] }).setLatLng([p.lat,p.lon]).setContent(popup(p)).openOn(map); })
         // Hover opens the park's card (see hcShow). Mouse only: on a phone a
         // tap is the add, and a card would just stick.
         .on('mouseover', function(){ hcShow(p, BIG?-8:-3); }).on('mouseout', function(){ hcHide(); })
         .addTo(dots);
     });
+  }
+  // A phone's park card: the map pans it clear of the top bar and the stops
+  // sheet, measured each time, and the card's list shrinks to the room left
+  // between them (Carter, 2026-12-19: "it doesn't go far enough it's still hidden").
+  function tapCard(p){
+    var mr=map.getContainer().getBoundingClientRect(), hb=$('bighead').getBoundingClientRect(), bp=$('bigpanel').getBoundingClientRect();
+    var top=Math.max(10, hb.bottom-mr.top+10), bot=Math.max(10, bp.top<mr.bottom ? mr.bottom-bp.top+10 : 10);
+    var room=mr.height-top-bot-30;
+    var pop=L.popup({ className:'hovcard', offset:[0,-8], maxWidth:300, autoPanPaddingTopLeft:[10,top], autoPanPaddingBottomRight:[10,bot] }).setLatLng([p.lat,p.lon]).setContent(hoverCard(p));
+    map.getContainer().style.setProperty('--cardmax', Math.max(120, Math.min(420, room-24))+'px');
+    pop.openOn(map);
   }
   function drawMap(){
     if(!map) return;
@@ -965,7 +976,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
         RIDERS.forEach(function(R,j){ if(isNew(R,c)) add[j]++; }); }); });
     $('bh_sub').textContent = STOPS.length
       ? STOPS.length+(STOPS.length===1?' park':' parks')+(STOPS.length>1?' · '+mi(dist)+' mi':'')+(RIDERS.length>1?' · '+RIDERS.length+' people':'')
-      : 'Tap parks on the map to add them';
+      : (HOVER ? 'Tap parks on the map to add them' : 'Tap a park on the map to see it and add it');
     var aw=$('addwith');
     $('bh_riders').innerHTML = RIDERS.map(function(R,j){ return '<span class="rc'+(R.you?' me':'')+'">'+esc(R.you?'You':R.name)+' <b>+'+add[j]+'</b>'
         +(R.you?'':'<button type="button" data-unwith="'+esc(R.slug)+'" aria-label="Remove '+esc(R.name)+'">&times;</button>')+'</span>'; }).join('')
