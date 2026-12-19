@@ -4147,6 +4147,18 @@ export default {
       // refused rather than taken over; without one, a short code, the same
       // one each time for the same trip. The table makes itself the first time
       // (migrations/241-short-links.sql records it).
+      // Delete a saved trip (Carter, 2026-12-19: "Can you rename/full delete
+      // from here?"): the people on it only, the same ones who may save it.
+      if (request.method === "DELETE" && path === "/api/trip-link") {
+        const code = String(url.searchParams.get("code") || "").toLowerCase();
+        if (!/^[a-z0-9][a-z0-9-]{1,47}$/.test(code)) return err(400, "not a trip link");
+        const row = await env.DB.prepare("SELECT url, owner FROM trip_links WHERE code = ?").bind(code).first().catch(() => null);
+        if (!row) return err(404, "no such trip link");
+        if (!acct || !acct.slug) return err(401, "Sign in to delete this trip");
+        if (!tripEditors(row).includes(acct.slug)) return err(403, "Only people on this trip can delete it");
+        await env.DB.prepare("DELETE FROM trip_links WHERE code = ?").bind(code).run();
+        return json({ deleted: code });
+      }
       if (request.method === "POST" && path === "/api/trip-link") {
         let b; try { b = await request.json(); } catch (e) { return err(400, "bad JSON"); }
         let u = String((b && b.url) || "");
@@ -4177,7 +4189,8 @@ export default {
           if (!tripEditors(row).includes(acct.slug)) return err(403, "Only people on this trip can save changes to it");
           // updated: for Open a trip's last-edited-first order (252); before
           // that migration has run, the save still goes through without it.
-          await env.DB.prepare("UPDATE trip_links SET url = ?, updated = ? WHERE code = ?").bind(u, now, edit).run()
+          // nameOnly: the page's Rename, which leaves the stops alone.
+          if (!(b && b.nameOnly)) await env.DB.prepare("UPDATE trip_links SET url = ?, updated = ? WHERE code = ?").bind(u, now, edit).run()
             .catch(() => env.DB.prepare("UPDATE trip_links SET url = ? WHERE code = ?").bind(u, edit).run());
           // A new name from the full map's rename (Carter, 2026-12-19): the
           // link keeps its address, the trip takes the name.

@@ -253,6 +253,10 @@
   .tbtn[disabled]{opacity:.5;cursor:default}
   #triplist{margin:22px 0 0}
   .tolist{margin:0 0 12px;font-size:.9rem}
+  .tripmng{display:inline-flex;gap:14px;margin-left:14px}
+  .tripmng button{background:none;border:0;padding:0;font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);cursor:pointer}
+  .tripmng button:hover{text-decoration:underline}
+  .tripmng #t_delete{color:var(--muted)}
   .tolist a{color:var(--accent2);font-weight:600;text-decoration:none}
   .tolist a:hover{text-decoration:underline}
   #triplist .tlc{color:var(--muted);font-weight:600;font-size:.8em}
@@ -433,10 +437,29 @@ function mi(n){ return n<10 ? n.toFixed(1) : Math.round(n).toLocaleString(); }
 // window.TRIP_QS and the address stays short (Carter, 2026-11-25).
 var Q=new URLSearchParams(window.TRIP_QS!=null ? window.TRIP_QS : location.search);
 var TRIPQS='', TRIPBASE=null, CANSAVE=null, ME_SLUG=null;
-if(window.TRIP_QS!=null) CoasterHub.me().then(function(a){ ME_SLUG=a&&a.slug||null; CANSAVE=!!(ME_SLUG && (window.TRIP_EDITORS||[]).indexOf(ME_SLUG)>=0); }).catch(function(){ CANSAVE=false; });
+if(window.TRIP_QS!=null) CoasterHub.me().then(function(a){ ME_SLUG=a&&a.slug||null; CANSAVE=!!(ME_SLUG && (window.TRIP_EDITORS||[]).indexOf(ME_SLUG)>=0); showName(); }).catch(function(){ CANSAVE=false; });
 // A named trip (coasterhub.org/trip/<name> lands here with ?name=): its title.
 var TRIPNAME=(Q.get('name')||'').trim().slice(0,60);
-function showName(){ var h=document.querySelector('.hero h1'), hp=document.getElementById('hero_p'); if(h && TRIPNAME){ h.textContent=TRIPNAME; document.title=TRIPNAME+' \u2014 Coaster Hub'; } if(hp && (TRIPNAME || window.TRIP_CODE)) hp.textContent='Edit trip plan below.'; }
+// A saved trip's people can rename or delete it from its hero (Carter,
+// 2026-12-19: "Can you rename/full delete from here?").
+function showName(){ var h=document.querySelector('.hero h1'), hp=document.getElementById('hero_p'); if(h && TRIPNAME){ h.textContent=TRIPNAME; document.title=TRIPNAME+' \u2014 Coaster Hub'; }
+  if(hp && (TRIPNAME || window.TRIP_CODE)) hp.innerHTML='Edit trip plan below.'+(window.TRIP_CODE && CANSAVE ? '<span class="tripmng"><button type="button" id="t_rename">Rename</button><button type="button" id="t_delete">Delete trip</button></span>' : '');
+  var rn=document.getElementById('t_rename'), dl=document.getElementById('t_delete');
+  if(rn) rn.onclick=function(){
+    var name=(prompt('Rename this trip', TRIPNAME||'')||'').replace(/\s+/g,' ').trim(); if(!name || name===TRIPNAME) return;
+    fetch('/api/trip-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ url:'/trip', code:window.TRIP_CODE, name:name, nameOnly:true })})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Could not rename'); return j; }); })
+      .then(function(){ TRIPNAME=name; showName(); })
+      .catch(function(e){ alert(e.message); });
+  };
+  if(dl) dl.onclick=function(){
+    if(!confirm('Delete \u201c'+(TRIPNAME||'this trip')+'\u201d for everyone on it? Its link will stop working.')) return;
+    fetch('/api/trip-link?code='+encodeURIComponent(window.TRIP_CODE),{method:'DELETE'})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Could not delete'); return j; }); })
+      .then(function(){ location.href='/trips'; })
+      .catch(function(e){ alert(e.message); });
+  };
+}
 showName();
 var css=function(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
 
