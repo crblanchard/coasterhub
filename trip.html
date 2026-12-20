@@ -150,8 +150,10 @@
      credits, a muted ring where there is nothing new. */
   .leaflet-div-icon.pk{background:none;border:0}
   .pk span{display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;box-sizing:border-box;
-    transform:translate(-50%,-50%);background-color:var(--accent);color:#1b1b1b;border-width:1.5px;border-style:solid;border-color:rgba(255,255,255,.85);
+    transform:translate(-50%,-50%);background-color:var(--accentfill,var(--accent));color:var(--onaccent,#16181b);border-width:1.5px;border-style:solid;border-color:rgba(255,255,255,.85);
     font-weight:800;font-size:.68rem;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+  /* Bright yellow with dark numbers, like the Log button: light mode's darker
+     marigold made the numbers hard to read (Carter, 2026-12-20). */
   .pk.none span{background-color:var(--panel);color:var(--muted);border-color:var(--muted);font-weight:700}
   .pk.none.empty span{min-width:12px;height:12px;padding:0;font-size:0}
   @media (max-width:640px){
