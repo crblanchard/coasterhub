@@ -73,6 +73,8 @@ jobs:
         run: |
           # osm_only (2026-12-10): the matchers run as usual, on last week's
           # files for every source but OSM.
+          # German Wikipedia's model tables are parsed with wikitextparser (2026-12-20).
+          python3 -m pip install --quiet --break-system-packages wikitextparser==0.56.3 || python3 -m pip install --quiet wikitextparser==0.56.3
           [ "$OSM_ONLY" = true ] || bash tools/open-data/wikidata-pull.sh
           python3 -I tools/open-data/match-wikidata.py
           python3 -I tools/open-data/build-sql.py > migrations/187-open-data-wikidata.sql

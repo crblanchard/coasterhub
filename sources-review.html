@@ -238,7 +238,8 @@ const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coaster
   coasterpedia: r => 'https://coasterpedia.net/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
   osm: r => 'https://www.openstreetmap.org/' + r,
   enwiki: r => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
-  dewiki: r => 'https://de.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
+  // A model-table row's ref is "<article>#<ride>#<park>" (2026-12-20): link the article.
+  dewiki: r => 'https://de.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
 };
 ['fr', 'nl', 'pl', 'it', 'es', 'sv', 'fi', 'pt', 'ja', 'ko', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')); });
 const TABS = {

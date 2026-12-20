@@ -240,6 +240,10 @@ newp = collections.OrderedDict()
 for r in recs:
     if r['source'] == 'wikidata' or not r.get('park') or r['ref'] in linked[r['source']] or (r['source'], r['ref']) in claimed: continue
     if re.search(r'alpine ?slide', r['name'] or '', re.I): continue
+    # German model-table rows (ref "<article>#<ride>#<park>", 2026-12-20) carry a
+    # park's German article name and no coordinates: "Happy Valley (Peking)" is
+    # our Happy Valley (Beijing). They add rides to parks we have, not parks.
+    if r['source'] == 'dewiki' and '#' in r['ref']: continue
     pk = sq(r['park'])
     # Not parks: Coasterpedia's "Standalone" (a coaster at no park) and
     # "Traveling"; and fairs wait for their own pass (Carter: parks first).
