@@ -49,12 +49,14 @@
     // A person with a tick: somebody is now behind a page that was already here.
     claimed:  '<path d="M15 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M8.5 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M16 11l2 2 4-4"/>',
     // Angle brackets: the site itself changed.
-    site:     '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'
+    site:     '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+    // A route between two pins: a trip planned (2026-12-20).
+    trip:     '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>'
   };
   // Which of the two feeds an event belongs to: something a rider did to their own
   // count, or something that changed the shared list everyone draws from.
   var RIDER_KINDS = { rides:1, credits:1, ranking:1, ride_removed:1, user_added:1,
-                      claimed:1, import:1, day_edited:1 };
+                      claimed:1, import:1, day_edited:1, trip_saved:1, trip_renamed:1 };
   
   function icon(kind){
     var k = kind === 'ride_removed' ? 'removed'
@@ -75,6 +77,7 @@
           : kind === 'same_ride_set' ? 'merged'
           : kind === 'same_ride_removed' ? 'edited'
           : kind === 'site_update' ? 'site'
+          : kind === 'trip_saved' || kind === 'trip_renamed' ? 'trip'
           : kind;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
       + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -158,6 +161,11 @@
     // Where the subject of this event IS a coaster, the park it stands at.
     var park = parkName(e);
   
+    // Trips (Carter, 2026-12-20): the name and how many parks, never the link.
+    if (e.kind === 'trip_saved') return (who || 'Someone') + ' planned a trip'
+      + (sub ? ', <b>' + esc(e.subject) + '</b>' : '') + (e.n ? ' &middot; ' + plural(e.n, 'park') : '');
+    if (e.kind === 'trip_renamed') return (who || 'Someone') + ' renamed a trip'
+      + (d.from ? ' from ' + esc(d.from) : '') + (sub ? ' to <b>' + esc(e.subject) + '</b>' : '');
     if (e.kind === 'rides') {
       var s = (who || 'Someone') + ' logged ' + plural(d.rides || e.n || 0, 'ride');
       if (sub) s += ' at ' + parkLink(e.subject, sub);

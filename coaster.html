@@ -712,7 +712,10 @@ function more(S){
     if(S.manu) [S.model].concat(S.xmodels||[]).filter(Boolean).forEach(function(M){
       seen={};
       var mo=pick(function(x){ return x.manu===S.manu && (x.model===M || (x.xmodels||[]).indexOf(M)>=0); });
-      if(mo.length) html+='<div class="sect morehd"><span>More <a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">'+esc(plural(M))+'</a></span><a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">Model page &rarr;</a></div>'
+      // The maker in front unless the model already says it (Carter, 2026-12-20:
+      // "More Kiddie coasters" was only SBF Visa's, so say "SBF Visa").
+      var lbl=(String(M).toLowerCase().indexOf(String(S.manu).toLowerCase())>=0 ? '' : S.manu+' ')+plural(M);
+      if(mo.length) html+='<div class="sect morehd"><span>More <a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">'+esc(lbl)+'</a></span><a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">Model page &rarr;</a></div>'
         +fold(mo, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'place'}); });
     });
     seen={};

@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-20T19:40:10Z",
-   "text": "You can now upload up to 10 photos of a coaster or park at once. Light mode shades toward sky blue down the page, and map highways are thinner and grey."
+   "at": "2026-12-20T20:01:05Z",
+   "text": "You can now upload up to 10 photos at once, and new or renamed trips show on /updates. The trip map has brighter park dots and, on a computer, bigger panels."
   },
   {
    "at": "2026-12-19T02:49:52Z",

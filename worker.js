@@ -3433,7 +3433,14 @@ const FEED_HIDDEN = ["clone_set", "clone_removed",
 // (changes-feed.js has the same list). ?riders=1 returns only these, for the
 // home page's You & friends: a day of adding parks writes thousands of
 // coaster_added rows, which buried every ride in the last 300 rows (2026-11-20).
-const RIDER_FEED_KINDS = ["rides", "credits", "ranking", "ride_removed", "user_added", "claimed", "import", "day_edited"];
+// trip_saved / trip_renamed (Carter, 2026-12-20: "make trip updates show in
+// /updates too"): who, the trip's name and how many parks; never its link.
+const RIDER_FEED_KINDS = ["rides", "credits", "ranking", "ride_removed", "user_added", "claimed", "import", "day_edited", "trip_saved", "trip_renamed"];
+// A trip address's stop count: its p= list ("p=cedar-point,kings-island").
+function tripStops(u) {
+  const m = String(u || "").match(/[?&]p=([^&]*)/);
+  return m && m[1] ? decodeURIComponent(m[1]).split(",").filter(Boolean).length : 0;
+}
 // A batch of database changes reads as one line (changes-feed.js foldAdds has
 // the same rule): coaster rows added, merged, relocated, renamed or removed
 // within two hours of the newest of them, five or more, become one
@@ -4183,7 +4190,7 @@ export default {
           // Only the people on the trip may save it (Carter, 2026-11-26: "make it
           // so anyone added to the trip can edit it"): whoever made the link and
           // every rider on it (its with= list, which always includes its maker).
-          const row = await env.DB.prepare("SELECT url, owner FROM trip_links WHERE code = ?").bind(edit).first().catch(() => null);
+          const row = await env.DB.prepare("SELECT url, owner, name FROM trip_links WHERE code = ?").bind(edit).first().catch(() => null);
           if (!row) return err(404, "no such trip link");
           if (!acct || !acct.slug) return err(401, "Sign in to save changes to this trip");
           if (!tripEditors(row).includes(acct.slug)) return err(403, "Only people on this trip can save changes to it");
@@ -4195,6 +4202,8 @@ export default {
           // A new name from the full map's rename (Carter, 2026-12-19): the
           // link keeps its address, the trip takes the name.
           if (name) await env.DB.prepare("UPDATE trip_links SET name = ? WHERE code = ?").bind(name, edit).run();
+          if (name && name !== (row.name || "")) ctx.waitUntil(recordActivity(env, row.name ? "trip_renamed" : "trip_saved",
+            { actor: acct.slug, subject: name, n: tripStops((b && b.nameOnly) ? row.url : u), detail: row.name ? { from: row.name } : null }).catch(() => {}));
           return json({ code: edit, short: url.origin + "/trip/" + edit, saved: true, name: name || undefined });
         }
         if (name) {
@@ -4203,6 +4212,8 @@ export default {
           const had = await env.DB.prepare("SELECT url FROM trip_links WHERE code = ?").bind(code).first();
           if (had && had.url !== u) return err(409, "coasterhub.org/trip/" + code + " is already another trip. Try another name.");
           if (!had) await env.DB.prepare("INSERT INTO trip_links (code, url, name, created, owner) VALUES (?, ?, ?, ?, ?)").bind(code, u, name, now, (acct && acct.slug) || null).run();
+          // A new named trip from a signed-in rider goes on /updates.
+          if (!had && acct && acct.slug) ctx.waitUntil(recordActivity(env, "trip_saved", { actor: acct.slug, subject: name, n: tripStops(u) }).catch(() => {}));
           else await env.DB.prepare("UPDATE trip_links SET name = ? WHERE code = ?").bind(name, code).run();
           return json({ code, short: url.origin + "/trip/" + code });
         }
