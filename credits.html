@@ -952,9 +952,10 @@ var CreditList=(function(){
     $('c_reset').style.display = FILTS.some(function(id){ return $(id).value; }) || sortKey!=='name' || sortDir!==1 ? '' : 'none';
     var r=rows();
     $('c_count').innerHTML='<span>Showing <b>'+r.length.toLocaleString()+'</b> of '+DATA.length.toLocaleString()+' coasters</span>'
-      // Your own list: Remove × at the top right puts an × on every row
-      // (Carter, 2026-12-09: "so people can more easily remove credits").
-      +(OWNER?'<button type="button" class="rmtog'+(RM?' on':'')+'" id="c_rm">'+(RM?'Done':'Remove \u00d7')+'</button>':'');
+      // Your own list: Remove at the top right puts an × on every row
+      // (Carter, 2026-12-09: "so people can more easily remove credits"; the
+      // button lost its own × on 2026-12-20).
+      +(OWNER?'<button type="button" class="rmtog'+(RM?' on':'')+'" id="c_rm">'+(RM?'Done':'Remove')+'</button>':'');
     if(OWNER) $('c_rm').onclick=function(){ RM=!RM; draw(); };
     // The site's one coaster row (Carter, 2026-09-28: "make everything more
     // consistent" — this was the last table with column headers; the sort is
