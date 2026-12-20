@@ -6809,7 +6809,7 @@ it as 1.0.2, Play gets it with the production release after the closed test.
   `org.coasterhub.app.share`, added with the `xcodeproj` Ruby gem) writes the
   same JPEGs plus a .json (taken, lat, lon) into the App Group
   `group.org.coasterhub.app` folder `ShareIn`, then opens `coasterhub://share`
-  (responder-chain `UIApplication.open`; APPLICATION_EXTENSION_API_ONLY=NO).
+  (responder chain to UIApplication, openURL:options:completionHandler: called through the ObjC runtime, since Xcode requires APPLICATION_EXTENSION_API_ONLY=YES for extensions).
   `App/ShareInPlugin.swift` (registered in ViewController) reads them; it fires
   "shared" on didBecomeActive, and the page also checks on every load, so if
   iOS refuses to open the app the photos wait for the next launch.

@@ -87,16 +87,21 @@ class ShareViewController: UIViewController {
     }
 
     // Extensions are not meant to open apps; walking up to the UIApplication is
-    // how share extensions do it (APPLICATION_EXTENSION_API_ONLY is off for this
-    // target so the call compiles).
+    // how share extensions do it. Xcode requires APPLICATION_EXTENSION_API_ONLY
+    // for an extension, which hides open(_:options:), so it is called through
+    // the Objective-C runtime.
     private func openApp() {
         guard let url = URL(string: "coasterhub://share") else { return finish(nil) }
         var r: UIResponder? = self
         while let x = r {
-            if let app = x as? UIApplication {
-                app.open(url, options: [:]) { ok in
-                    if ok { self.finish(nil) } else { self.finish("Saved. Open Coaster Hub to finish.") }
+            let sel = NSSelectorFromString("openURL:options:completionHandler:")
+            if let app = x as? UIApplication, app.responds(to: sel) {
+                typealias Open = @convention(c) (AnyObject, Selector, NSURL, NSDictionary, (@convention(block) (Bool) -> Void)?) -> Void
+                let open = unsafeBitCast(app.method(for: sel), to: Open.self)
+                let then: @convention(block) (Bool) -> Void = { ok in
+                    DispatchQueue.main.async { self.finish(ok ? nil : "Saved. Open Coaster Hub to finish.") }
                 }
+                open(app, sel, url as NSURL, NSDictionary(), then)
                 return
             }
             r = x.next
