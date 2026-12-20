@@ -74,6 +74,17 @@
 	<string>Choose a photo for your profile picture.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Find the park you're at, so logging a ride opens on it. Your location stays on your phone.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>org.coasterhub.app.share</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>coasterhub</string>
+			</array>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIBackgroundModes</key>

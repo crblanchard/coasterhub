@@ -133,6 +133,7 @@ jobs:
             <key>signingCertificate</key><string>Apple Distribution</string>
             <key>provisioningProfiles</key><dict>
               <key>org.coasterhub.app</key><string>Coaster Hub App Store CI</string>
+              <key>org.coasterhub.app.share</key><string>Coaster Hub Share CI</string>
             </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>

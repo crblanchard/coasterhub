@@ -9,5 +9,9 @@
 		<string>applinks:coasterhub.org</string>
 		<string>webcredentials:coasterhub.org</string>
 	</array>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.org.coasterhub.app</string>
+	</array>
 </dict>
 </plist>

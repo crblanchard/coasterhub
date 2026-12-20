@@ -6794,3 +6794,31 @@ signed-in riders only (app.js suggestFix/fixLine). POST /api/fix stores it in
 Fixes tab of /sources/review (GET /api/fixes, admin) shows them with Done /
 Dismiss (POST /api/fixes/<id>). Done pushes "Your fix went in" to the rider.
 The link stays hidden until the table exists (GET /api/fix -> {ready}).
+
+## 2026-12-20: Share photos to Coaster Hub (app 1.0.2)
+
+Carter: "add a button to upload to coaster hub here [the Photos share sheet]?
+Then when you open the app you select the roller coaster/park" ... "build it
+with the nearest park suggestion". Version 1.0.2 in both apps; App Store ships
+it as 1.0.2, Play gets it with the production release after the closed test.
+
+- **Android:** SEND / SEND_MULTIPLE image/* intent filters on MainActivity;
+  `ShareInPlugin.java` keeps the URIs (max 10) and, per photo on request, reads
+  EXIF date + GPS, then returns an upright JPEG <= 2048px as base64.
+- **iOS:** a Share Extension target (`ios/App/ShareExtension`, bundle
+  `org.coasterhub.app.share`, added with the `xcodeproj` Ruby gem) writes the
+  same JPEGs plus a .json (taken, lat, lon) into the App Group
+  `group.org.coasterhub.app` folder `ShareIn`, then opens `coasterhub://share`
+  (responder-chain `UIApplication.open`; APPLICATION_EXTENSION_API_ONLY=NO).
+  `App/ShareInPlugin.swift` (registered in ViewController) reads them; it fires
+  "shared" on didBecomeActive, and the page also checks on every load, so if
+  iOS refuses to open the app the photos wait for the next launch.
+- **Signing:** `ci/signing.py` makes a second profile, "Coaster Hub Share CI".
+  The ASC API cannot create an App Group or assign it to an ID, so before the
+  first 1.0.2 TestFlight run Carter registers `group.org.coasterhub.app` on
+  developer.apple.com and ticks it on both IDs; the script stops with those
+  steps if a profile comes back without the group.
+- **Page:** app.js `shareWire` (check / read / clear), `sharePick` ("Where are
+  these from?": park within 5 km of the first photo with GPS, its operating
+  coasters + the park itself, plus search), then `uploadPhoto({files})`. Photos
+  carry `_taken` from native, since the JPEG made natively has no EXIF.

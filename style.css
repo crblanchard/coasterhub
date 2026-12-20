@@ -998,6 +998,14 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .upthumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;padding:0;background-color:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:22px;cursor:pointer}
 .upthumb.done img{opacity:.55}
 .upthumb.bad{outline:2px solid var(--bad);outline-offset:-2px}
+/* "Where are these from?" for photos shared to the app (app.js sharePick). */
+.shthumbs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 2px}
+.shthumbs img{flex:none;width:52px;height:52px;border-radius:8px;object-fit:cover;background-color:var(--soft)}
+.shhead{margin:12px 0 2px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.shlist{display:flex;flex-direction:column;max-height:34vh;overflow-y:auto}
+.shrow{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:10px 2px;border-width:0 0 1px;border-style:solid;border-color:var(--line);background-color:transparent;color:var(--fg);font-family:inherit;font-size:1rem;text-align:left;cursor:pointer}
+.shrow small{font-size:.8rem;color:var(--muted)}
+.shq{display:block;width:100%;box-sizing:border-box;margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px}
 .upmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .upok{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:.9rem}
 .upmsg{color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em}

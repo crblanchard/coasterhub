@@ -1549,6 +1549,7 @@
     document.documentElement.classList.add("inapp");
     edgeSwipe();
     pushWire();
+    shareWire();
     // A coasterhub.org link tapped elsewhere (Mail, Messages) opens the app
     // (apple-app-site-association, worker.js): go to the page it names.
     var ap = nativePlugin("App");
@@ -3620,6 +3621,128 @@
       return m ? ok(m[0]) : null;
     }).catch(function () { return null; });
   }
+  // ---- photos shared to Coaster Hub from the share sheet (2026-12-20) -------
+  // Carter: "add a button to upload to coaster hub here? Then when you open the
+  // app you select the roller coaster/park ... build it with the nearest park
+  // suggestion". The app's ShareIn plugin (app/ios ShareInPlugin.swift, app/android
+  // ShareInPlugin.java) holds up to 10 photos, already upright JPEGs, each with
+  // the date and GPS place its EXIF had. Here: ask where they are from, the park
+  // nearest the first photo's place offered first with its coasters, then the
+  // usual upload dialog with the photos in it.
+  function shareWire() {
+    var SI = nativePlugin("ShareIn"); if (!SI) return;
+    var busy = false;
+    var go = function () {
+      if (busy) return; busy = true;
+      var free = function () { busy = false; };
+      SI.check().then(function (r) {
+        var n = Math.min(UP_MAX, (r && r.count) || 0);
+        if (!n) return free();
+        return me().then(function (a) {
+          // Kept until they sign in: the next page load offers them again.
+          if (!a || !a.slug) { toast('Sign in to upload your photos. <a href="/account">Sign in</a>'); return free(); }
+          var reads = [];
+          for (var i = 0; i < n; i++) reads.push(SI.read({ index: i }).catch(function () { return null; }));
+          return Promise.all(reads).then(function (got) {
+            SI.clear().catch(function () {});
+            var items = [];
+            got.forEach(function (x, i) {
+              if (!x || !x.data) return;
+              var bin = atob(x.data), u8 = new Uint8Array(bin.length);
+              for (var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+              var f = new File([u8], "shared-" + (i + 1) + ".jpg", { type: "image/jpeg" });
+              f._taken = /^\d{4}-\d\d-\d\d$/.test(x.taken || "") ? x.taken : null;
+              items.push({ f: f, lat: +x.lat, lon: +x.lon });
+            });
+            if (!items.length) { toast("Could not read those photos."); return free(); }
+            sharePick(items, free);
+          });
+        });
+      }).catch(free);
+    };
+    // An app build without the plugin answers neither; nothing happens.
+    try { go(); var l = SI.addListener("shared", go); if (l && l.catch) l.catch(function () {}); } catch (e) {}
+  }
+  function km(a, b, c, d) {
+    var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));
+  }
+  function sharePick(items, done) {
+    var E = searchEsc, files = items.map(function (it) { return it.f; });
+    var urls = files.map(function (f) { return URL.createObjectURL(f); });
+    var w = document.createElement("div");
+    w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+    w.innerHTML = '<div class="chdlg-box upbox shbox">'
+      + '<b style="display:block;font-size:1.05rem">Where ' + (files.length === 1 ? "is this" : "are these") + ' from?</b>'
+      + '<div class="shthumbs">' + urls.map(function () { return '<img alt="">'; }).join("") + '</div>'
+      + '<div id="sh_near"></div>'
+      + '<input type="search" id="sh_q" class="shq" placeholder="Search coasters and parks" autocomplete="off" enterkeyhint="search">'
+      + '<div id="sh_hits" class="shlist"></div>'
+      + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="sh_no">Cancel</button></div></div>';
+    w.querySelectorAll(".shthumbs img").forEach(function (im, i) { im.src = urls[i]; });
+    document.body.appendChild(w);
+    var q = function (id) { return w.querySelector("#" + id); };
+    var shut = function () {
+      document.removeEventListener("keydown", esc);
+      urls.forEach(function (u) { URL.revokeObjectURL(u); });
+      w.remove(); done();
+    };
+    var esc = function (e) { if (e.key === "Escape") shut(); };
+    document.addEventListener("keydown", esc);
+    q("sh_no").onclick = shut;
+    var pick = function (o) { shut(); uploadPhoto({ name: o.name, query: o.query, files: files }); };
+    var row = function (t, sub, o) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "shrow";
+      b.innerHTML = "<span>" + E(t) + "</span>" + (sub ? "<small>" + E(sub) + "</small>" : "");
+      b.onclick = function () { pick(o); };
+      return b;
+    };
+    var asCoaster = function (c) { return { name: c.name, query: "id=" + encodeURIComponent(c.id) }; };
+    var asPark = function (p) { return { name: p, query: "park=" + encodeURIComponent(p) }; };
+    Promise.all([fetchCoasters().catch(function () { return { coasters: [] }; }), fetchParks().catch(function () { return {}; })]).then(function (r) {
+      var cs = (r[0] && r[0].coasters) || [], parks = r[1] || {};
+      // Nearest park to the first photo that knows where it was taken, within 5 km.
+      var at = items.filter(function (it) { return isFinite(it.lat) && isFinite(it.lon) && (it.lat || it.lon); })[0];
+      var best = null, bd = 5;
+      if (at) Object.keys(parks).forEach(function (p) {
+        var g = parks[p] || {};
+        if (traveling(g) || !isFinite(+g.lat) || !isFinite(+g.lon) || g.lat == null) return;
+        var d = km(at.lat, at.lon, +g.lat, +g.lon);
+        if (d < bd) { bd = d; best = p; }
+      });
+      if (best) {
+        var box = q("sh_near"), list = document.createElement("div");
+        box.innerHTML = '<p class="shhead">Near ' + E(best) + '</p>';
+        list.className = "shlist";
+        var here = cs.filter(function (c) { return c.park === best && !c.closed; })
+          .sort(function (a, b) { return a.name.localeCompare(b.name); });
+        here.forEach(function (c) { list.appendChild(row(c.name, c.model || c.manu || "", asCoaster(c))); });
+        list.appendChild(row(best, "The park itself", asPark(best)));
+        box.appendChild(list);
+      }
+      var byHref = {};
+      cs.forEach(function (c) { var h = coasterHref(c); if (!byHref[h] || c.same === c.id) byHref[h] = c; });
+      var t = 0;
+      q("sh_q").oninput = function () {
+        var v = this.value;
+        clearTimeout(t);
+        t = setTimeout(function () {
+          buildSearchIndex().then(function (idx) {
+            var hits = searchFor(idx.filter(function (it) { return it.k === "coaster" || it.k === "park"; }), v, 12);
+            var out = q("sh_hits"); if (!out) return;
+            out.innerHTML = "";
+            q("sh_near").hidden = !!v.trim();
+            hits.forEach(function (it) {
+              if (it.k === "park") return out.appendChild(row(it.t, it.sub, asPark(it.t)));
+              var c = byHref[it.h]; if (c) out.appendChild(row(c.name, c.park + (c.closed ? " \u00b7 closed" : ""), asCoaster(c)));
+            });
+            if (v.trim() && !hits.length) out.innerHTML = '<p class="shhead">Nothing found.</p>';
+          });
+        }, 120);
+      };
+      if (!best) q("sh_q").focus();
+    });
+  }
   function uploadPhoto(opts) {
     var w = document.createElement("div");
     w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
@@ -3658,7 +3781,7 @@
     q("up_ok").onchange = ready;
     var shrink = function (f) {
       busy++; ready();
-      var img = new Image(), u = URL.createObjectURL(f), taken = photoTaken(f);
+      var img = new Image(), u = URL.createObjectURL(f), taken = "_taken" in f ? Promise.resolve(f._taken || null) : photoTaken(f);
       var done = function () { busy--; draw(); ready(); };
       img.onload = function () {
         // The three-argument draw: the browser has already turned the photo upright.
@@ -3682,6 +3805,8 @@
       if (fs.length > room) q("up_msg").textContent = "Up to " + UP_MAX + " photos at a time; " + (fs.length - Math.max(0, room)) + " left out.";
       fs.slice(0, Math.max(0, room)).forEach(shrink);
     };
+    // Photos that arrive already chosen (the share sheet, shareWire).
+    if (opts.files) opts.files.slice(0, UP_MAX).forEach(shrink);
     q("up_go").onclick = function () {
       var todo = shots.filter(function (s) { return s.state !== "done"; });
       if (!todo.length) return;

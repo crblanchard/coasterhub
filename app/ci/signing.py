@@ -16,7 +16,12 @@ directly, with the same Team key the upload uses:
      looks.
 
 The app target's Release config signs manually with that profile name
-(app/ios/App/App.xcodeproj). Needs: ASC_KEY_ID, ASC_ISSUER_ID, the key at
+(app/ios/App/App.xcodeproj). Since 1.0.2 (2026-12-20) the same goes for the
+share extension (org.coasterhub.app.share, profile SHARE_PROFILE), and both
+IDs carry the App Group group.org.coasterhub.app, through which the extension
+hands photos to the app. The API cannot make an App Group or assign one to an
+ID, so that is done once on developer.apple.com (Identifiers); this script
+stops with the steps if a profile comes back without the group. Needs: ASC_KEY_ID, ASC_ISSUER_ID, the key at
 ASC_KEY_PATH, RUNNER_TEMP. pip: pyjwt cryptography.
 """
 import base64, json, os, subprocess, sys, time, urllib.request, urllib.error
@@ -28,6 +33,9 @@ from cryptography.x509.oid import NameOID
 
 BUNDLE = "org.coasterhub.app"
 PROFILE_NAME = "Coaster Hub App Store CI"
+SHARE_BUNDLE = "org.coasterhub.app.share"
+SHARE_PROFILE = "Coaster Hub Share CI"
+GROUP = "group.org.coasterhub.app"
 CSR_CN = "Coaster Hub CI"
 API = "https://api.appstoreconnect.apple.com/v1"
 TMP = os.environ["RUNNER_TEMP"]
@@ -57,7 +65,7 @@ def run(*cmd):
 
 # 1. Old CI certificates and profiles out of the way.
 for p in call("GET", "/profiles?limit=200")["data"]:
-    if p["attributes"]["name"] == PROFILE_NAME:
+    if p["attributes"]["name"] in (PROFILE_NAME, SHARE_PROFILE):
         call("DELETE", "/profiles/" + p["id"])
 # Apple names a certificate after the team, not the CSR, so the previous run's
 # cannot be told apart from any other: every Distribution certificate goes.
@@ -75,24 +83,37 @@ cert = call("POST", "/certificates", {"data": {"type": "certificates",
     "attributes": {"certificateType": "DISTRIBUTION", "csrContent": csr_b64}}})["data"]
 cert_der = base64.b64decode(cert["attributes"]["certificateContent"])
 
-# 3. The app ID and its capabilities.
-ids = call("GET", "/bundleIds?filter[identifier]=" + BUNDLE)["data"]
-ids = [b for b in ids if b["attributes"]["identifier"] == BUNDLE]
-if not ids:
-    sys.exit("::error::No app ID " + BUNDLE + " on developer.apple.com (Identifiers)")
-bid = ids[0]["id"]
-for cap in ("PUSH_NOTIFICATIONS", "ASSOCIATED_DOMAINS"):
-    call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
-        "attributes": {"capabilityType": cap},
-        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}}}}}, ok_conflict=True)
+# 3 and 4. Each app ID, its capabilities, and its profile.
+GROUP_STEPS = ("On developer.apple.com -> Certificates, Identifiers & Profiles -> Identifiers: "
+    "(1) App Groups, +, register " + GROUP + "; (2) open " + BUNDLE + ", tick App Groups, Configure, pick "
+    + GROUP + ", Save; (3) open " + SHARE_BUNDLE + " (this script registers it), the same. Then run again.")
 
-# 4. Profile.
-prof = call("POST", "/profiles", {"data": {"type": "profiles",
-    "attributes": {"name": PROFILE_NAME, "profileType": "IOS_APP_STORE"},
-    "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}},
-                      "certificates": {"data": [{"type": "certificates", "id": cert["id"]}]}}}})["data"]
-prof_bytes = base64.b64decode(prof["attributes"]["profileContent"])
-uuid = prof["attributes"]["uuid"]
+def profile(bundle, name, caps, label):
+    ids = [b for b in call("GET", "/bundleIds?filter[identifier]=" + bundle)["data"] if b["attributes"]["identifier"] == bundle]
+    if ids:
+        bid = ids[0]["id"]
+    elif bundle == SHARE_BUNDLE:
+        bid = call("POST", "/bundleIds", {"data": {"type": "bundleIds",
+            "attributes": {"identifier": bundle, "name": label, "platform": "IOS"}}})["data"]["id"]
+    else:
+        sys.exit("::error::No app ID " + bundle + " on developer.apple.com (Identifiers)")
+    for cap in caps:
+        call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
+            "attributes": {"capabilityType": cap},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}}}}}, ok_conflict=True)
+    prof = call("POST", "/profiles", {"data": {"type": "profiles",
+        "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
+        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}},
+                          "certificates": {"data": [{"type": "certificates", "id": cert["id"]}]}}}})["data"]
+    raw = base64.b64decode(prof["attributes"]["profileContent"])
+    if GROUP.encode() not in raw:
+        sys.exit("::error::The " + bundle + " profile has no App Group " + GROUP + ". " + GROUP_STEPS)
+    return prof["attributes"]["uuid"], raw
+
+profiles = [
+    profile(BUNDLE, PROFILE_NAME, ("PUSH_NOTIFICATIONS", "ASSOCIATED_DOMAINS", "APP_GROUPS"), "Coaster Hub"),
+    profile(SHARE_BUNDLE, SHARE_PROFILE, ("APP_GROUPS",), "Coaster Hub Share"),
+]
 
 # 5. Keychain and profile on disk.
 kc, pw = os.path.join(TMP, "ci.keychain-db"), "ci"
@@ -110,5 +131,6 @@ run("security", "list-keychains", "-d", "user", "-s", kc, *[l.strip().strip('"')
 os.remove(keyp)
 for d in ("~/Library/MobileDevice/Provisioning Profiles", "~/Library/Developer/Xcode/UserData/Provisioning Profiles"):
     d = os.path.expanduser(d); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, uuid + ".mobileprovision"), "wb").write(prof_bytes)
-print("Signing ready: certificate", cert["id"], "profile", PROFILE_NAME, uuid)
+    for uuid, raw in profiles:
+        open(os.path.join(d, uuid + ".mobileprovision"), "wb").write(raw)
+print("Signing ready: certificate", cert["id"], "profiles", PROFILE_NAME, "and", SHARE_PROFILE)

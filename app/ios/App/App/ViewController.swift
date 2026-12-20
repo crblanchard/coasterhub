@@ -19,6 +19,8 @@ class ViewController: CAPBridgeViewController {
     }
 
     override func capacitorDidLoad() {
+        // Photos shared from the share sheet (ShareInPlugin.swift, 2026-12-20).
+        bridge?.registerPluginInstance(ShareInPlugin())
         webView?.allowsBackForwardNavigationGestures = false
         view.backgroundColor = ViewController.pageBackground
         webView?.isOpaque = false
