@@ -150652,7 +150652,7 @@
 "coaster_id": 3285,
 "field": "inv",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": 0
 },
@@ -150660,15 +150660,15 @@
 "coaster_id": 3285,
 "field": "l",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
-"value": 492.1
+"value": 295.3
 },
 {
 "coaster_id": 3285,
 "field": "manu",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "Edsun"
 },
@@ -150676,7 +150676,7 @@
 "coaster_id": 3285,
 "field": "opened",
 "prec": "year",
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "2011"
 },
@@ -150684,7 +150684,7 @@
 "coaster_id": 3285,
 "field": "type",
 "prec": null,
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -729693,7 +729693,7 @@
 {
 "coaster_id": 3285,
 "method": "name+park",
-"ref": "Piste Luge (long / 2011)",
+"ref": "Piste Luge (short / 2011)",
 "source": "coasterpedia",
 "status": "linked"
 },
