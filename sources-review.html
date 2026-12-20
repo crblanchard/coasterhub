@@ -237,11 +237,11 @@ const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coaster
   // A park-table row's ref is "<park page>#<ride>" (2026-11-30): link the park page.
   coasterpedia: r => 'https://coasterpedia.net/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
   osm: r => 'https://www.openstreetmap.org/' + r,
-  enwiki: r => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')),
+  enwiki: r => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
   // A model-table row's ref is "<article>#<ride>#<park>" (2026-12-20): link the article.
   dewiki: r => 'https://de.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
 };
-['fr', 'nl', 'pl', 'it', 'es', 'sv', 'fi', 'pt', 'ja', 'ko', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.replace(/ /g, '_')); });
+['fr', 'nl', 'pl', 'it', 'es', 'sv', 'fi', 'pt', 'ja', 'ko', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')); });
 const TABS = {
   // Suggest a fix (Carter, 2026-12-17): what riders flagged on a coaster or park
   // page. Done tells the rider "Your fix went in"; Dismiss just closes it.

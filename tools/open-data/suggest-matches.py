@@ -67,7 +67,9 @@ for i in src['items']:
     # The other Wikipedias (French, Dutch, Japanese ...; 2026-12-10) only give
     # stats to rides already linked: their names are in their own language, so
     # they suggest no links, adds or parks.
-    if i['source'].endswith('wiki') and i['source'] not in ('enwiki', 'dewiki'): continue
+    # Their model-table rows (ref "<article>#<ride>#<park>", 2026-12-20) name the
+    # ride as the park does, so those come through like English and German.
+    if i['source'].endswith('wiki') and i['source'] not in ('enwiki', 'dewiki') and '#' not in i['ref']: continue
     raw = i['raw']
     names = [i['name']] + [v for k, v in raw.items() if re.fullmatch(r'name\d|old_name|alt_name|name:en', k)]
     recs.append(dict(source=i['source'], ref=i['ref'], name=i['name'], names=[n for n in names if n], park=i['park'],
@@ -93,7 +95,7 @@ def suggest(s, ref, cid, score, reason):
 # The strict matcher's ambiguous candidates.
 for a in wd['ambiguous']: suggest('wikidata', a['qid'], a['coaster_id'], 0.9, 'one of several candidates')
 for m in src['matches']:
-    if m['status'] == 'ambiguous' and not (m['source'].endswith('wiki') and m['source'] not in ('enwiki', 'dewiki')):
+    if m['status'] == 'ambiguous' and not (m['source'].endswith('wiki') and m['source'] not in ('enwiki', 'dewiki') and '#' not in m['ref']):
         suggest(m['source'], m['ref'], m['coaster_id'], 0.9, 'one of several candidates')
 
 # Same Wikidata item: OSM tags often name the Wikidata item.
@@ -240,10 +242,10 @@ newp = collections.OrderedDict()
 for r in recs:
     if r['source'] == 'wikidata' or not r.get('park') or r['ref'] in linked[r['source']] or (r['source'], r['ref']) in claimed: continue
     if re.search(r'alpine ?slide', r['name'] or '', re.I): continue
-    # German model-table rows (ref "<article>#<ride>#<park>", 2026-12-20) carry a
-    # park's German article name and no coordinates: "Happy Valley (Peking)" is
-    # our Happy Valley (Beijing). They add rides to parks we have, not parks.
-    if r['source'] == 'dewiki' and '#' in r['ref']: continue
+    # Wikipedia model-table rows (ref "<article>#<ride>#<park>", 2026-12-20) carry
+    # a park's article name in that language and no coordinates: "Happy Valley
+    # (Peking)" is our Happy Valley (Beijing). They add rides to parks we have, not parks.
+    if r['source'].endswith('wiki') and '#' in r['ref']: continue
     pk = sq(r['park'])
     # Not parks: Coasterpedia's "Standalone" (a coaster at no park) and
     # "Traveling"; and fairs wait for their own pass (Carter: parks first).

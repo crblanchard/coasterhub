@@ -473,12 +473,44 @@ DE_SKIP = {'Heide Park Resort', 'Movie Park Germany', 'Busch Gardens', 'Plopsala
            'Legoland Deutschland Resort', 'Legoland Windsor Resort', 'Legoland Florida Resort', 'Walt Disney World Resort',
            'Super Nintendo World', 'Tivoli (Kopenhagen)', 'Six Flags AstroWorld', 'Bayreuth', 'Wuppertaler Schwebebahn', 'Duisburg',
            'Nürburgring', 'Lagos', 'Karussell', 'Volksfest', 'Expo 58', 'Achterbahnelemente', 'Freundeskreis Kirmes und Freizeitparks'}
+# French, Dutch and English model tables too (Carter, 2026-12-20: "do french
+# wikipedia and two others whichever you think are best"). Same reader, each
+# language's own column names; English and Dutch were picked for the size of
+# their tables (Vekoma Junior Coaster's 112 rows, Dutch Wikipedia's list of
+# every Vekoma and of every coaster in the Netherlands, by park).
+COUNTRY_MORE = {
+    'etatsunis': 'United States', 'tatsunis': 'United States', 'allemagne': 'Germany', 'royaumeuni': 'United Kingdom', 'chine': 'China',
+    'japon': 'Japan', 'italie': 'Italy', 'espagne': 'Spain', 'belgique': 'Belgium', 'paysbas': 'Netherlands', 'canada': 'Canada',
+    'mexique': 'Mexico', 'bresil': 'Brazil', 'brsil': 'Brazil', 'suede': 'Sweden', 'sude': 'Sweden', 'danemark': 'Denmark',
+    'coreedusud': 'South Korea', 'corredusud': 'South Korea', 'russie': 'Russia', 'turquie': 'Turkey', 'australie': 'Australia',
+    'verenigdestaten': 'United States', 'duitsland': 'Germany', 'verenigdkoninkrijk': 'United Kingdom', 'japan': 'Japan',
+    'itali': 'Italy', 'spanje': 'Spain', 'belgie': 'Belgium', 'belgi': 'Belgium', 'nederland': 'Netherlands', 'frankrijk': 'France',
+    'zweden': 'Sweden', 'denemarken': 'Denmark', 'zuidkorea': 'South Korea', 'rusland': 'Russia', 'turkije': 'Turkey', 'australi': 'Australia',
+    'unitedstates': 'United States', 'us': 'United States', 'germany': 'Germany', 'unitedkingdom': 'United Kingdom', 'france': 'France',
+    'italy': 'Italy', 'spain': 'Spain', 'belgium': 'Belgium', 'netherlands': 'Netherlands', 'mexico': 'Mexico', 'brazil': 'Brazil',
+    'sweden': 'Sweden', 'denmark': 'Denmark', 'southkorea': 'South Korea', 'russia': 'Russia', 'turkey': 'Turkey', 'australia': 'Australia',
+    'can': 'Canada', 'gbr': 'United Kingdom', 'nld': 'Netherlands', 'kor': 'South Korea', 'chn': 'China', 'jpn': 'Japan'}
+TABLE_COLS = {
+    'de': dict(name=r'^(name|achterbahn|bahn)$|^(name|achterbahn)\b', park=r'park|betreiber', park2=r'^ort$',
+               opened=r'eröffn|öffnungsjahr|geöffnet|baujahr|^jahr$|^seit$|betriebsjahre', closed=r'schlie|außer betrieb',
+               country=r'^land$', status=r'^st(at)?us$|noch in betrieb', model=r'^model', maker=r'hersteller'),
+    'en': dict(name=r'^(coaster name|name|coaster|roller coaster|ride)$', park=r'park|operator', park2=r'^location$',
+               opened=r'^(opened|opening|opening date|opened date|year|years|year opened|date opened)$', closed=r'^(closed|closing|closing date|year closed)$',
+               country=r'^country$', status=r'^status$', model=r'^model$', maker=r'^manufacturer$'),
+    'fr': dict(name=r'^(nom|attraction|montagnes russes)$', park=r'parc', park2=r'^(lieu|localisation)$',
+               opened=r'^(ouverture|année|date|date d.ouverture|inauguration|mise en service)$', closed=r'^(fermeture|date de fermeture)$',
+               country=r'^pays$', status=r'^(statut|état|status)$', model=r'^mod[eè]le$', maker=r'^constructeur$'),
+    'nl': dict(name=r'^(naam|achtbaan)$', park=r'^park$|pretpark', park2=r'^locatie$',
+               opened=r'^(geopend|jaar|bouwjaar|openingsdatum|jaar geopend|opening)$', closed=r'^(gesloten|sluitingsjaar|jaar gesloten.*)$',
+               country=r'^land$', status=r'^status$', model=r'^model$', maker=r'^(fabrikant|bouwer)$')}
+COASTER_WORD = {'de': r'achterbahn', 'en': r'roller coaster', 'fr': r'montagnes? russes?', 'nl': r'achtba(a)?n'}
+UNKNOWN_NAME = r'(noch\s+)?unbekannt(er name)?|name unbekannt|unknown|unnamed|untitled|inconnu|sans nom|onbekend|naamloos|-|–|\?'
 def de_table_rows():
     p = 'tools/open-data/wikipedia/model-tables.jsonl'
     if not os.path.exists(p): return
     try: import wikitextparser as wtp
     except ImportError:
-        print('wikitextparser missing: German model tables skipped', file=sys.stderr); return
+        print('wikitextparser missing: Wikipedia model tables skipped', file=sys.stderr); return
     def plain(s):
         t = wtp.parse(s or '').plain_text()
         return re.sub(r'\s+', ' ', re.sub(r"''+", '', t)).strip()
@@ -486,85 +518,115 @@ def de_table_rows():
         cell = re.sub(r'</?small>', '', cell or '', flags=re.I)
         return [x.strip() for x in re.split(r'<br\s*/?>', cell, flags=re.I)]
     def land(cell):
-        m = re.search(r'\{\{\s*([^|}]+?)\s*[|}]', cell or '')
-        return DE_COUNTRY.get(sq(m.group(1) if m else plain(cell)))
-    articles = {i['ref'] for i in items if i['source'] == 'dewiki'}
-    seen, n = set(), 0
+        t = wtp.parse(cell or '').templates
+        if t:
+            nm = t[0].name.strip()
+            # {{flagcountry|USA}}, {{drapeau|France}}, {{vlag|Nederland}}: the country is the first argument.
+            if re.match(r'(flag|drapeau|vlag)', nm, re.I) and t[0].arguments: nm = t[0].arguments[0].value.strip()
+            k = sq(nm)
+        else: k = sq(plain(cell))
+        return DE_COUNTRY.get(k) or COUNTRY_MORE.get(k)
+    def maker_in(title):
+        s = sq(title)
+        return next((m for m in ours if len(sq(m)) >= 4 and sq(m) in s), None)
+    seen, count = set(), collections.Counter()
     for line in open(p):
         r = json.loads(line)
-        if r['lang'] != 'de' or r['title'] in DE_SKIP: continue
-        maker0 = next((m for pat, m in DE_MAKER if re.match(pat, r['title'])), None)
-        model0 = re.sub(r'\s*\((?:Achterbahn|Achterbahnmodell|transportable Achterbahn)\)$', '', r['title'])
-        is_maker = bool(re.match(r'^(Pinfari|Bolliger|Intamin|Gerstlauer|Premier Rides|S&S|Chance Rides)', r['title']))
+        lang = r['lang']
+        if lang not in TABLE_COLS or r['title'] in DE_SKIP: continue
+        # Search found metro and railway lists too: only articles about coasters.
+        if lang != 'de' and len(re.findall(COASTER_WORD[lang], r['text'], re.I)) < 5: continue
+        # Pages that list every attraction, or coasters that are not rides of their own:
+        # French Wikipedia's year pages ("1992 dans les parcs de loisirs"), VR overlays, awards.
+        if re.search(r'dans les parcs de loisirs|in amusement parks|^Virtual reality|American Coaster Enthusiasts|Coaster Landmark', r['title']): continue
+        src = lang + 'wiki'
+        K = TABLE_COLS[lang]
+        articles = {i['ref'] for i in items if i['source'] == src}
+        if lang == 'de':
+            maker0 = next((m for pat, m in DE_MAKER if re.match(pat, r['title'])), None)
+            model0 = re.sub(r'\s*\((?:Achterbahn|Achterbahnmodell|transportable Achterbahn)\)$', '', r['title'])
+            is_maker = bool(re.match(r'^(Pinfari|Bolliger|Intamin|Gerstlauer|Premier Rides|S&S|Chance Rides)', r['title']))
+        else:
+            # "Vekoma Junior Coaster", "Gerstlauer Euro-Fighter": the maker is in the title.
+            maker0, model0, is_maker = maker_in(r['title']), None, False
         for sec in wtp.parse(r['text']).get_sections(include_subsections=False):
+            # A list by park ("Lijst van achtbanen in Nederland"): the heading is the park.
+            head_links = wtp.parse(sec.title or '').wikilinks
+            # A maker's list of every ride it built ("List of Intamin rides"): only its
+            # coaster sections, not the flumes, drop towers and carousels.
+            if re.search(r'carousel|carrousel|train|car rides|flume|boat|other rides|disney property|drop tower|ferris|free ?fall|observation|gyro|rapids|chute|tower|wheel|grande roue|manège|bateau|bootje|reuzenrad|vrije val|wildwater|andere|weitere attraktionen|sonstige', plain(sec.title or ''), re.I): continue
             for tb in sec.get_tables():
                 try: d = tb.data(span=True)
                 except Exception: continue
                 if len(d) < 2: continue
                 hd = [plain(h).lower() for h in d[0]]
                 def col(pat): return next((i for i, h in enumerate(hd) if re.search(pat, h)), None)
-                ni = col(r'^(name|achterbahn|bahn)$|^(name|achterbahn)\b')
-                pi = col(r'park|betreiber') if col(r'park|betreiber') is not None else col(r'^ort$')
-                if ni is None or pi is None: continue
-                oi, ci = col(r'eröffn|öffnungsjahr|geöffnet|baujahr|^jahr$|^seit$|betriebsjahre'), col(r'schlie|außer betrieb')
-                li, si, mi, hi = col(r'^land$'), col(r'^st(at)?us$|noch in betrieb'), col(r'^model'), col(r'hersteller')
+                ni = col(K['name'])
+                pi = col(K['park']) if col(K['park']) is not None else col(K['park2'])
+                if ni is None or (pi is None and not head_links): continue
+                oi, ci = col(K['opened']), col(K['closed'])
+                li, si, mi, hi = col(K['country']), col(K['status']), col(K['model']), col(K['maker'])
                 for row in d[1:]:
-                    if len(row) <= max(ni, pi): continue
+                    if len(row) <= max(ni, pi if pi is not None else 0): continue
                     cell = lambda i, j: (parts(row[i])[j] if j < len(parts(row[i])) else '') if i is not None and i < len(row) else ''
-                    for j, praw in enumerate(parts(row[pi])):
+                    pcells = parts(row[pi]) if pi is not None else ['[[%s]]' % head_links[0].title]
+                    for j, praw in enumerate(pcells):
                         links = [l for l in wtp.parse(praw).wikilinks]
                         park = plain(praw)
                         if not park: continue
                         # A showman's ride, a fair, a list of towns: only rows naming a park
                         # with an article of its own, so every new park has a page behind it.
-                        if not links or re.search(r'schausteller|kirmes|volksfest|jahrmarkt|messe|reisend|mobil', park + ' ' + links[0].title, re.I): continue
+                        if not links or re.search(r'schausteller|kirmes|kermis|volksfest|jahrmarkt|messe|reisend|mobil|forain|travelling|traveling|fair\b', park + ' ' + links[0].title, re.I): continue
                         nraw = cell(ni, j) or cell(ni, 0)
                         nlinks = wtp.parse(nraw).wikilinks
                         if nlinks and nlinks[0].title.strip() in articles: continue
                         name = plain(nraw)
                         # "Formerly Cyclone" (Pinfari's English-language column), "X vorher Y"
-                        name = re.sub(r'^(formerly|ehemal(ig|s))\s+', '', name, flags=re.I)
-                        name = re.split(r'\s+vorher\s+', name)[0].strip()
-                        name = re.sub(r'\s*\((?:unbestätigter Name|Name unbekannt)\)$', '', name)
+                        name = re.sub(r'^(formerly|ehemal(ig|s)|anciennement|voorheen)\s+', '', name, flags=re.I)
+                        name = re.split(r'\s+(?:vorher|formerly|previously|anciennement|voorheen)\s+', name, flags=re.I)[0].strip()
+                        # A relocated ride's storage stop is left out (Carter, 2026-12-01).
+                        if re.fullmatch(r'(in )?storage|stored|opgeslagen|eingelagert|entreposé', name, re.I): continue
+                        name = re.sub(r'\s*\((?:unbestätigter Name|Name unbekannt|formerly [^)]*|anciennement [^)]*|voorheen [^)]*)\)$', '', name, flags=re.I)
+                        name = re.sub(r'\[\d+\]|\s*[*†‡]+$', '', name).strip()
                         # "war X" / "früher X" is a former name on its own line, not a ride.
                         if re.match(r'^(war|früher|vormals)\b', name, re.I): continue
-                        if not name or re.fullmatch(r'(noch\s+)?unbekannt(er name)?|name unbekannt|-|–|\?', name, re.I): name = 'Unknown'
+                        if not name or re.fullmatch(UNKNOWN_NAME, name, re.I): name = 'Unknown'
                         opened, closed = plain(cell(oi, j)), plain(cell(ci, j))
                         st = plain(cell(si, j)).lower() if si is not None else ''
-                        if re.search(r'nie eröffnet|never opened|abgesagt|storniert|cancel', opened + ' ' + closed + ' ' + st, re.I): continue
+                        if re.search(r'nie eröffnet|never opened|abgesagt|storniert|cancel|annul|geannuleerd|nooit geopend|jamais ouvert', opened + ' ' + closed + ' ' + st, re.I): continue
                         f = {}
-                        od = date(re.sub(r'\b(oder|bis|zw\.|zwischen|vermutlich|ca\.)\b.*$', '', opened)) if opened else None
+                        od = date(re.sub(r'\b(oder|bis|zw\.|zwischen|vermutlich|ca\.|to|or|ou|à|tot|of)\b.*$|\s*[–-]\s*(\d{4}|present|heden|aujourd).*$', '', opened)) if opened else None
                         if od: f['opened'] = od
-                        # "1974 bis 1987" in one column (Pinfari): both ends.
-                        m2 = re.search(r'\b(?:bis|to|–|-)\s*((?:18|19|20)\d\d)\b', opened)
-                        cd = date(re.sub(r'\b(oder|zw\.|zwischen|vermutlich|ca\.)\b.*$', '', closed)) if closed else (( m2.group(1), 'year') if m2 else None)
+                        # "1974 bis 1987" / "1990–2011" in one column: both ends.
+                        m2 = re.search(r'(?:\bbis\b|\bto\b|\btot\b|–|-)\s*((?:18|19|20)\d\d)\b', opened)
+                        cd = date(re.sub(r'\b(oder|zw\.|zwischen|vermutlich|ca\.|or|ou|of)\b.*$', '', closed)) if closed else ((m2.group(1), 'year') if m2 else None)
                         if cd and re.match(r'^(18|19|20)\d\d', cd[0]): f['closed'] = cd
                         yr = int(od[0][:4]) if od else None
-                        if f.get('closed') or re.search(r'nein|geschlossen|closed|removed|abgebaut|entfernt', st): status = 'Closed'
-                        elif closed and re.search(r'unbekannt|unknown|\d', closed, re.I): status = 'Closed'
-                        elif yr and yr > 2026: status = 'Under construction'
-                        elif re.search(r'^ja$|in betrieb|operating|geöffnet', st) or (yr and not closed and ci is not None): status = 'Operating'
+                        if f.get('closed') or re.search(r'nein|geschlossen|closed|removed|demolish|relocat|defunct|abgebaut|entfernt|fermé|démonté|détruit|déplacé|gesloten|verwijderd|verhuisd|afgebroken|sbno|standing but not operating', st): status = 'Closed'
+                        elif closed and re.search(r'unbekannt|unknown|inconnu|onbekend|\d', closed, re.I): status = 'Closed'
+                        elif re.search(r'under construction|construction|in aanbouw|im bau|planned|prévu|gepland', st) or (yr and yr > 2026): status = 'Under construction'
+                        elif re.search(r'^ja$|in betrieb|operating|operational|open|geöffnet|en fonctionnement|en service|en activité|in gebruik|geopend|actief', st) or (yr and not closed and ci is not None): status = 'Operating'
                         else: status = None
                         mk = plain(cell(hi, j)) if hi is not None else ''
                         mk = maker(mk or maker0) if (mk or maker0) else None
                         if mk: f['manu'] = mk
-                        model = plain(cell(mi, j)) if mi is not None else ('' if is_maker else model0)
+                        model = plain(cell(mi, j)) if mi is not None else ('' if is_maker or not model0 else model0)
                         if model: f['model'] = model
-                        key = (sq(park), sq(name), f.get('opened', ('',))[0][:4])
+                        key = (src, sq(park), sq(name), f.get('opened', ('',))[0][:4])
                         if key in seen: continue
                         seen.add(key)
                         ref = '%s#%s#%s' % (r['title'], name, park)
                         raw = dict(park=park, park_page=links[0].title.strip(), status=status, source_table=r['title'],
-                                   section=(sec.title or '').strip(), opened=opened, closed=closed)
+                                   section=plain(sec.title or ''), opened=opened, closed=closed)
                         c = land(cell(li, j) or cell(li, 0)) if li is not None else None
                         if c: raw['country'] = c
-                        if model: raw['modell'] = model
+                        if model: raw['modell' if lang == 'de' else 'model'] = model
                         raw = {k: v for k, v in raw.items() if v}
                         pnames = {sq(park), sq(links[0].title), sq(re.sub(r'\s*\([^)]*\)$', '', links[0].title))} - {''}
-                        items.append(dict(source='dewiki', ref=ref, name=name, park=park, names={sq(name)} - {''} or {'unknown'},
+                        items.append(dict(source=src, ref=ref, name=name, park=park, names={sq(name)} - {''} or {'unknown'},
                                           parks=pnames, lat=None, lon=None, raw=raw, facts=f))
-                        n += 1
-    print('German model-table rows:', n, file=sys.stderr)
+                        count[src] += 1
+    print('Wikipedia model-table rows:', dict(count), file=sys.stderr)
 
 cp_items(); cp_park_rows(); osm_items(); wiki_items(); wiki_more_items(); de_table_rows()
 MORE_SRCS = {l + 'wiki' for l in WIKI_MORE}
