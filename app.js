@@ -3577,6 +3577,49 @@
   // in one batch. maybe up to 10"): each is shrunk here and sent on its own, one
   // after another, so the endpoint and the review are unchanged.
   var UP_MAX = 10;
+  // When a photo was taken, from its own EXIF (Carter, 2026-12-20: "put years on
+  // peoples' photos ... auto please"), as "YYYY-MM-DD", or null. It has to be
+  // read from the file as chosen: the canvas copy that is uploaded carries no
+  // EXIF. DateTimeOriginal first, then DateTimeDigitized, then DateTime. A file
+  // that is not a plain JPEG (a HEIC the browser passed through) is searched
+  // for the EXIF date's own "YYYY:MM:DD HH:MM:SS" shape instead.
+  function photoTaken(f) {
+    var ok = function (s) {
+      var m = /^((?:19[5-9]|20\d)\d):(\d\d):(\d\d)/.exec(s || "");
+      return m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 && new Date(m[1] + "-" + m[2] + "-" + m[3]) <= new Date() ? m[1] + "-" + m[2] + "-" + m[3] : null;
+    };
+    return f.slice(0, 262144).arrayBuffer().then(function (buf) {
+      var v = new DataView(buf), n = v.byteLength;
+      var str = function (at, len) { var s = ""; for (var i = 0; i < len && at + i < n; i++) { var c = v.getUint8(at + i); if (!c) break; s += String.fromCharCode(c); } return s; };
+      if (n > 4 && v.getUint16(0) === 0xFFD8) {
+        for (var p = 2; p + 4 < n;) {
+          if (v.getUint8(p) !== 0xFF) break;
+          var mk = v.getUint8(p + 1), len = v.getUint16(p + 2);
+          if (mk === 0xE1 && str(p + 4, 4) === "Exif") {
+            var t = p + 10, le = v.getUint16(t) === 0x4949;
+            var u16 = function (a) { return v.getUint16(a, le); }, u32 = function (a) { return v.getUint32(a, le); };
+            var tags = function (ifd) {
+              var out = {}; if (t + ifd + 2 > n) return out;
+              for (var k = 0, c = u16(t + ifd); k < c; k++) {
+                var e = t + ifd + 2 + k * 12; if (e + 12 > n) break;
+                out[u16(e)] = { cnt: u32(e + 4), off: u32(e + 8) };
+              }
+              return out;
+            };
+            var i0 = tags(u32(t + 4)), ex = i0[0x8769] ? tags(i0[0x8769].off) : {};
+            var pick = ex[0x9003] || ex[0x9004] || i0[0x0132];
+            if (pick) return ok(str(t + pick.off, pick.cnt));
+            break;
+          }
+          if (mk === 0xDA) break;
+          p += 2 + len;
+        }
+      }
+      var all = ""; for (var b = 0; b < n; b++) { var ch = v.getUint8(b); all += ch >= 32 && ch < 127 ? String.fromCharCode(ch) : "\n"; }
+      var m = /(?:19[5-9]|20\d)\d:\d\d:\d\d \d\d:\d\d:\d\d/.exec(all);
+      return m ? ok(m[0]) : null;
+    }).catch(function () { return null; });
+  }
   function uploadPhoto(opts) {
     var w = document.createElement("div");
     w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
@@ -3615,7 +3658,7 @@
     q("up_ok").onchange = ready;
     var shrink = function (f) {
       busy++; ready();
-      var img = new Image(), u = URL.createObjectURL(f);
+      var img = new Image(), u = URL.createObjectURL(f), taken = photoTaken(f);
       var done = function () { busy--; draw(); ready(); };
       img.onload = function () {
         // The three-argument draw: the browser has already turned the photo upright.
@@ -3625,7 +3668,7 @@
         URL.revokeObjectURL(u);
         cv.toBlob(function (b) {
           if (!b) q("up_msg").textContent = "Could not read " + f.name + ".";
-          else if (shots.length < UP_MAX) shots.push({ blob: b, dims: [cv.width, cv.height], url: URL.createObjectURL(b), state: "" });
+          else if (shots.length < UP_MAX) { var s = { blob: b, dims: [cv.width, cv.height], url: URL.createObjectURL(b), state: "", taken: null }; shots.push(s); return taken.then(function (d) { s.taken = d; done(); }); }
           done();
         }, "image/jpeg", 0.86);
       };
@@ -3656,7 +3699,7 @@
         }
         var s = todo[i];
         q("up_msg").textContent = todo.length > 1 ? "Uploading " + (i + 1) + " of " + todo.length + "…" : "Uploading…";
-        fetch("/api/photo-upload?" + opts.query + "&w=" + s.dims[0] + "&h=" + s.dims[1], { method: "POST", credentials: "same-origin", headers: { "content-type": "image/jpeg" }, body: s.blob })
+        fetch("/api/photo-upload?" + opts.query + "&w=" + s.dims[0] + "&h=" + s.dims[1] + (s.taken ? "&taken=" + s.taken : ""), { method: "POST", credentials: "same-origin", headers: { "content-type": "image/jpeg" }, body: s.blob })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
           .then(function () { s.state = "done"; sent++; i++; draw(); next(); })
           .catch(function (e) {

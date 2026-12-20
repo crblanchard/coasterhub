@@ -2630,10 +2630,13 @@ async function coasterPhotos(env, id, all, skipPick, max) {
   // Riders' own photos, approved on /photo-review (Carter, 2026-12-09), lead:
   // they are of this ride as it stands, by someone who rode it. Newest first.
   try {
-    const ups = (await env.DB.prepare("SELECT p.key, p.width, p.height, p.slug, p.at FROM photo_uploads p WHERE p.status = 'approved' AND (p.coaster_id = ?1 OR p.coaster_id IN (SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY p.reviewed_at DESC, p.id DESC LIMIT 24").bind(id).all()).results || [];
+    // taken (migration 499): asked for, and asked again without it before 499.
+    const upq = cols => env.DB.prepare("SELECT p.key, p.width, p.height, p.slug, p.at" + cols + " FROM photo_uploads p WHERE p.status = 'approved' AND (p.coaster_id = ?1 OR p.coaster_id IN (SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = ?1)) ORDER BY p.reviewed_at DESC, p.id DESC LIMIT 24").bind(id).all();
+    let upr; try { upr = await upq(", p.taken"); } catch (e) { if (!/no such column/i.test(String(e && e.message || e))) throw e; upr = await upq(""); }
+    const ups = upr.results || [];
     for (const u of ups.reverse()) {
       list.unshift({ url: "/photos/" + u.key, thumb: "/photos/" + u.key, width: u.width || null, height: u.height || null,
-        author: "@" + u.slug, license: "", license_url: null, page: "/user/" + encodeURIComponent(u.slug), source: "upload", taken: null });
+        author: "@" + u.slug, license: "", license_url: null, page: "/user/" + encodeURIComponent(u.slug), source: "upload", taken: u.taken || null });
     }
   } catch (e) { /* no table yet: no uploads */ }
   if (pick) {
@@ -4316,9 +4319,11 @@ export default {
           // 2026-12-13), lead as they do on a coaster's page; the pick still
           // goes first.
           try {
-            const ups = (await env.DB.prepare("SELECT key, width, height, slug FROM photo_uploads WHERE status = 'approved' AND coaster_id = 0 AND (park = ?1 OR park IN (SELECT former_name FROM park_aliases WHERE park = ?1)) ORDER BY reviewed_at DESC, id DESC LIMIT 24").bind(park).all()).results || [];
+            const upq = cols => env.DB.prepare("SELECT key, width, height, slug" + cols + " FROM photo_uploads WHERE status = 'approved' AND coaster_id = 0 AND (park = ?1 OR park IN (SELECT former_name FROM park_aliases WHERE park = ?1)) ORDER BY reviewed_at DESC, id DESC LIMIT 24").bind(park).all();
+            let upr; try { upr = await upq(", taken"); } catch (e) { if (!/no such column/i.test(String(e && e.message || e))) throw e; upr = await upq(""); }
+            const ups = upr.results || [];
             const mine = ups.map(u => ({ url: "/photos/" + u.key, thumb: "/photos/" + u.key, width: u.width || null, height: u.height || null,
-              author: "@" + u.slug, license: "", license_url: null, page: "/user/" + encodeURIComponent(u.slug), source: "upload", taken: null,
+              author: "@" + u.slug, license: "", license_url: null, page: "/user/" + encodeURIComponent(u.slug), source: "upload", taken: u.taken || null,
               picked: pick && pick.url === "/photos/" + u.key ? 1 : 0 }));
             const lead = rows.length && rows[0].picked ? [rows.shift()] : [];
             const pickedUp = mine.filter(p => p.picked);
@@ -4410,7 +4415,7 @@ export default {
         const bytes = await request.arrayBuffer();
         if (!bytes.byteLength) return err(400, "that image is empty");
         if (bytes.byteLength > 6 * 1024 * 1024) return err(413, "that image is too big");
-        await env.DB.prepare("CREATE TABLE IF NOT EXISTS photo_uploads (id INTEGER PRIMARY KEY AUTOINCREMENT, coaster_id INTEGER NOT NULL, slug TEXT NOT NULL, key TEXT NOT NULL, width INTEGER, height INTEGER, status TEXT NOT NULL DEFAULT 'pending', at TEXT NOT NULL, reviewed_by TEXT, reviewed_at TEXT, park TEXT)").run();
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS photo_uploads (id INTEGER PRIMARY KEY AUTOINCREMENT, coaster_id INTEGER NOT NULL, slug TEXT NOT NULL, key TEXT NOT NULL, width INTEGER, height INTEGER, status TEXT NOT NULL DEFAULT 'pending', at TEXT NOT NULL, reviewed_by TEXT, reviewed_at TEXT, park TEXT, taken TEXT)").run();
         // 200 waiting at once (Carter, 2026-12-20: "20 isn't much"; it was 20).
         const waiting = await env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE slug = ? AND status = 'pending'").bind(acct.slug).first();
         if (waiting && waiting.n >= 200) return err(429, "you have 200 photos waiting for review already");
@@ -4429,6 +4434,13 @@ export default {
           await env.DB.prepare("INSERT INTO photo_uploads (coaster_id, slug, key, width, height, status, at, park) VALUES (0, ?, ?, ?, ?, 'pending', ?, ?)")
             .bind(acct.slug, key, w, h, new Date().toISOString(), parkName).run();
         }
+        // When it was taken (Carter, 2026-12-20: "put years on peoples' photos ...
+        // auto please"): the page reads the photo's own date (EXIF) before it
+        // shrinks it and sends ?taken=YYYY-MM-DD. Before migration 499 there is
+        // no column; the photo still goes in, undated.
+        const takenQ = url.searchParams.get("taken") || "";
+        const taken = /^(19[5-9]\d|20\d\d)(-\d\d(-\d\d)?)?$/.test(takenQ) ? takenQ : null;
+        if (taken) { try { await env.DB.prepare("UPDATE photo_uploads SET taken = ? WHERE key = ?").bind(taken, key).run(); } catch (e) { /* no column yet */ } }
         return json({ ok: true });
       }
       // The review queue (admins): ?status=pending (default), approved or rejected.
