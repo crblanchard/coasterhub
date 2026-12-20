@@ -29,6 +29,8 @@ http://www.wikidata.org/entity/Q100324831,P625,Point(-81.471999 28.47127),,,,,ht
 http://www.wikidata.org/entity/Q100324831,P625,Point(-81.471999 28.47127),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q100324831,P6839,Ride/VelociCoaster,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q100324831,P6839,Ride/VelociCoaster,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q100324831,P8345,http://www.wikidata.org/entity/Q2336369,Jurassic Park,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q100324831,P8345,http://www.wikidata.org/entity/Q2336369,Jurassic Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q100324831,P856,https://www.universalorlando.com/web/en/us/things-to-do/rides-attractions/jurassic-world-velocicoaster,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q100324831,P856,https://www.universalorlando.com/web/en/us/things-to-do/rides-attractions/jurassic-world-velocicoaster,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1004335,P131,http://www.wikidata.org/entity/Q280506,Malton,,,,http://wikiba.se/ontology#NormalRank,false
@@ -459,7 +461,7 @@ http://www.wikidata.org/entity/Q106696200,P973,https://www.fraispertuis-city.fr/
 http://www.wikidata.org/entity/Q106696200,P973,https://www.fraispfan.fr/presentation/attractions/grand-canyon/,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696201,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696201,P625,Point(129.2831 35.838),,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q106696202,P17,http://www.wikidata.org/entity/Q27,Ireland,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q106696202,P17,http://www.wikidata.org/entity/Q27,Republic of Ireland,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696202,P276,http://www.wikidata.org/entity/Q20971849,Emerald Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696202,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q106696203,P131,http://www.wikidata.org/entity/Q1748755,San Martín Zapotitlán,,,,http://wikiba.se/ontology#NormalRank,false
@@ -741,6 +743,7 @@ http://www.wikidata.org/entity/Q1108603,P527,http://www.wikidata.org/entity/Q140
 http://www.wikidata.org/entity/Q1108603,P571,2010-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1108603,P625,Point(2.777428 48.86735),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1108603,P646,/m/0ddhknb,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q1108603,P8345,http://www.wikidata.org/entity/Q2316015,Toy Story,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q111768243,P131,http://www.wikidata.org/entity/Q1281557,Zator,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q111768243,P17,http://www.wikidata.org/entity/Q36,Poland,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q111768243,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2007,7 +2010,7 @@ http://www.wikidata.org/entity/Q123746027,P31,http://www.wikidata.org/entity/Q23
 http://www.wikidata.org/entity/Q123746027,P571,2013-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q123746027,P571,2013-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q123746028,P17,http://www.wikidata.org/entity/Q31,Belgium,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q123746028,P176,http://www.wikidata.org/entity/Q3129355,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q123746028,P176,http://www.wikidata.org/entity/Q3129355,Sunkid Heege,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q123746028,P2043,21.0,,21.0,http://www.wikidata.org/entity/Q11573,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q123746028,P2048,6.1,,6.1,http://www.wikidata.org/entity/Q11573,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q123746028,P276,http://www.wikidata.org/entity/Q3304238,Mega Speelstad,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2053,7 +2056,7 @@ http://www.wikidata.org/entity/Q1242578,P373,The Bat (Kings Island; opened 1993)
 http://www.wikidata.org/entity/Q1242578,P580,1993-04-09T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1242578,P625,Point(-84.2652 39.3476),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1242578,P646,/m/0fs24v,,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q124288848,P176,http://www.wikidata.org/entity/Q3129355,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q124288848,P176,http://www.wikidata.org/entity/Q3129355,Sunkid Heege,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q124288848,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Julianatoren%20vlinder%20%283831046194%29.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q124288848,P276,http://www.wikidata.org/entity/Q18770717,Koningin Juliana Toren,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q124288848,P31,http://www.wikidata.org/entity/Q358738,shuttle roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
@@ -2209,7 +2212,7 @@ http://www.wikidata.org/entity/Q1265024,P2671,/g/120kmwtj,,,,,http://wikiba.se/o
 http://www.wikidata.org/entity/Q1265024,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1265024,P373,Gravity Max,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1265024,P625,Point(120.694713 24.323899),,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q126688554,P17,http://www.wikidata.org/entity/Q27,Ireland,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q126688554,P17,http://www.wikidata.org/entity/Q27,Republic of Ireland,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q126688554,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q126688554,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q126688554,P361,http://www.wikidata.org/entity/Q20971849,Emerald Park,,,,http://wikiba.se/ontology#NormalRank,false
@@ -3700,6 +3703,7 @@ http://www.wikidata.org/entity/Q142446304,P17,http://www.wikidata.org/entity/Q30
 http://www.wikidata.org/entity/Q142446304,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,true
 http://www.wikidata.org/entity/Q142446304,P276,http://www.wikidata.org/entity/Q369789,Kentucky Kingdom,,,,http://wikiba.se/ontology#NormalRank,true
 http://www.wikidata.org/entity/Q142446304,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q142446304,P625,Point(-85.743972 38.196861),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1425281,P131,http://www.wikidata.org/entity/Q1439,Texas,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1425281,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1425281,P18,http://commons.wikimedia.org/wiki/Special:FilePath/TexasCycloneHeaven.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -4626,6 +4630,7 @@ http://www.wikidata.org/entity/Q15207176,P31,http://www.wikidata.org/entity/Q238
 http://www.wikidata.org/entity/Q15207176,P580,2010-03-18T00:00:00Z,,,,11,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15207176,P625,Point(103.824002 1.253439),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15207176,P646,/m/0b__mn6,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q15207176,P8345,http://www.wikidata.org/entity/Q2336369,Jurassic Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15216634,P17,http://www.wikidata.org/entity/Q334,Singapore,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15216634,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15216634,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Enchanted%20Airways%20overview%20at%20Universal%20Studios%20Singapore.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -8261,6 +8266,7 @@ http://www.wikidata.org/entity/Q25110043,P2671,/g/11cjj0rrpv,,,,,http://wikiba.s
 http://www.wikidata.org/entity/Q25110043,P31,http://www.wikidata.org/entity/Q2389789,steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25110043,P373,The Flying Dinosaur,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25110043,P625,Point(135.4305 34.6634),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q25110043,P8345,http://www.wikidata.org/entity/Q2336369,Jurassic Park,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2513388,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2513388,P2671,/g/121vffjs,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2513388,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
@@ -8483,7 +8489,7 @@ http://www.wikidata.org/entity/Q25392606,P361,http://www.wikidata.org/entity/Q24
 http://www.wikidata.org/entity/Q25392606,P373,Acrobat (roller coaster),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25392606,P625,Point(136.7298843 35.0322312),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25392666,P144,http://www.wikidata.org/entity/Q211955,Cú Chulainn,,,,http://wikiba.se/ontology#NormalRank,false
-http://www.wikidata.org/entity/Q25392666,P17,http://www.wikidata.org/entity/Q27,Ireland,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q25392666,P17,http://www.wikidata.org/entity/Q27,Republic of Ireland,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25392666,P176,http://www.wikidata.org/entity/Q3521118,The Gravity Group,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25392666,P18,http://commons.wikimedia.org/wiki/Special:FilePath/C%C3%BA%20Chulainn%20Coaster%20Arial%20View.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q25392666,P276,http://www.wikidata.org/entity/Q20971849,Emerald Park,,,,http://wikiba.se/ontology#NormalRank,false
@@ -10612,6 +10618,7 @@ http://www.wikidata.org/entity/Q35006966,P361,http://www.wikidata.org/entity/Q71
 http://www.wikidata.org/entity/Q35006966,P373,Slinky Dog Dash,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q35006966,P6181,slinky-dog-dash,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q35006966,P625,Point(-81.563116 28.356388),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q35006966,P8345,http://www.wikidata.org/entity/Q2316015,Toy Story,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q35006966,P856,https://disneyworld.disney.go.com/attractions/hollywood-studios/slinky-dog-dash/,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q3521876,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q3521876,P176,http://www.wikidata.org/entity/Q546697,Vekoma Rides Manufacturing B.V.,,,,http://wikiba.se/ontology#NormalRank,false

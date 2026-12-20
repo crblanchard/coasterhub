@@ -33850,8 +33850,8 @@
 },
 {
 "id": 1313085169,
-"lat": 20.7239296,
-"lon": -103.3123353,
+"lat": 20.7239417,
+"lon": -103.3123197,
 "tags": {
 "attraction": "roller_coaster",
 "name": "Tornado"
@@ -36876,6 +36876,16 @@
 "lon": 76.0675296,
 "tags": {
 "attraction": "roller_coaster"
+},
+"type": "way"
+},
+{
+"id": 1595722058,
+"lat": 9.9527465,
+"lon": 104.0171234,
+"tags": {
+"attraction": "roller_coaster",
+"roller_coaster": "track"
 },
 "type": "way"
 }

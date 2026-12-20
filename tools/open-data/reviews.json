@@ -8200,6 +8200,13 @@
 "coaster_id": 0,
 "decision": "reject",
 "kind": "add",
+"ref": "Myrtle Waves Water Park#Ride Name Here",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "reject",
+"kind": "add",
 "ref": "Myrtle Waves Water Park#Ride Name Here#",
 "source": "coasterpedia"
 },
@@ -16030,6 +16037,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 5603,
+"decision": "reject",
+"kind": "match",
+"ref": "Bridlington Fun Park#Runaway Train#",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 2629,
 "decision": "approve",
 "kind": "match",
@@ -16062,6 +16076,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Cat-O-Pillar",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 823,
+"decision": "approve",
+"kind": "match",
+"ref": "Catapult Falls",
 "source": "coasterpedia"
 },
 {
@@ -16331,6 +16352,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 87,
+"decision": "approve",
+"kind": "match",
+"ref": "Demon Drop",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 4410,
 "decision": "reject",
 "kind": "match",
@@ -16464,6 +16492,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 6651,
+"decision": "approve",
+"kind": "match",
+"ref": "Drayton Manor Resort#Jumbo Jet",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 2340,
 "decision": "approve",
 "kind": "match",
@@ -16482,6 +16517,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "El Vig\u00eda",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7021,
+"decision": "approve",
+"kind": "match",
+"ref": "Elevador",
 "source": "coasterpedia"
 },
 {
@@ -16527,6 +16569,34 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 5806,
+"decision": "approve",
+"kind": "match",
+"ref": "Fabrikus World#Pomme",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6668,
+"decision": "reject",
+"kind": "match",
+"ref": "Fabrikus World#Pomme",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5807,
+"decision": "approve",
+"kind": "match",
+"ref": "Fabrikus World#Wilde Maus",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6669,
+"decision": "approve",
+"kind": "match",
+"ref": "Fabrikus World#Wilde Maus",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1366,
 "decision": "approve",
 "kind": "match",
@@ -16538,6 +16608,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Family Roller Coaster (Fun Land)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 271,
+"decision": "approve",
+"kind": "match",
+"ref": "Fire In The Hole (1972)",
 "source": "coasterpedia"
 },
 {
@@ -16559,6 +16636,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Flip Flap Railway",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4577,
+"decision": "approve",
+"kind": "match",
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6981,
+"decision": "approve",
+"kind": "match",
+"ref": "Flying Dragon (First World Indoor Theme Park)",
 "source": "coasterpedia"
 },
 {
@@ -16587,6 +16678,41 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Frankie's Mine Train (Great Escape)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 537,
+"decision": "approve",
+"kind": "match",
+"ref": "Free Fall (Nagashima Spa Land)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7023,
+"decision": "approve",
+"kind": "match",
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7024,
+"decision": "approve",
+"kind": "match",
+"ref": "Free Fall (Space World)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7025,
+"decision": "approve",
+"kind": "match",
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7026,
+"decision": "approve",
+"kind": "match",
+"ref": "Freefall (Six Flags Magic Mountain)",
 "source": "coasterpedia"
 },
 {
@@ -16643,6 +16769,20 @@
 "decision": "reject",
 "kind": "match",
 "ref": "Galaxi (Palace Playland)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4370,
+"decision": "approve",
+"kind": "match",
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6804,
+"decision": "approve",
+"kind": "match",
+"ref": "Galaxi (Riverview Park & Waterworld)",
 "source": "coasterpedia"
 },
 {
@@ -16748,6 +16888,27 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Heidi The Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5764,
+"decision": "approve",
+"kind": "match",
+"ref": "Hollywood Tower",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2947,
+"decision": "approve",
+"kind": "match",
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6890,
+"decision": "approve",
+"kind": "match",
+"ref": "Hoverla (Oktyabrskiy Park)",
 "source": "coasterpedia"
 },
 {
@@ -17213,6 +17374,34 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 4390,
+"decision": "approve",
+"kind": "match",
+"ref": "Kosmos Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6707,
+"decision": "approve",
+"kind": "match",
+"ref": "Kosmos Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5226,
+"decision": "approve",
+"kind": "match",
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6705,
+"decision": "approve",
+"kind": "match",
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 6031,
 "decision": "approve",
 "kind": "match",
@@ -17238,6 +17427,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Le Boomerang (La Ronde)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 5508,
+"decision": "approve",
+"kind": "match",
+"ref": "Legoland Florida#Fiesta Express",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6708,
+"decision": "approve",
+"kind": "match",
+"ref": "Legoland Florida#Fiesta Express",
 "source": "coasterpedia"
 },
 {
@@ -17360,6 +17563,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 7028,
+"decision": "approve",
+"kind": "match",
+"ref": "Mr. Hyde's Nasty Fall",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 2725,
 "decision": "approve",
 "kind": "match",
@@ -17441,6 +17651,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Outlaw (Adventureland)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 3114,
+"decision": "approve",
+"kind": "match",
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6964,
+"decision": "approve",
+"kind": "match",
+"ref": "Papa Wutz' Achterbahn",
 "source": "coasterpedia"
 },
 {
@@ -17633,10 +17857,38 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 3884,
+"decision": "approve",
+"kind": "match",
+"ref": "Roller Coaster (Sparky\u2019s Hayat)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6779,
+"decision": "reject",
+"kind": "match",
+"ref": "Roller Coaster (Sparky\u2019s Hayat)",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1726,
 "decision": "approve",
 "kind": "match",
 "ref": "Roller Coaster (Troisne)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4578,
+"decision": "approve",
+"kind": "match",
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6689,
+"decision": "approve",
+"kind": "match",
+"ref": "Rolling Thunder Mine Train",
 "source": "coasterpedia"
 },
 {
@@ -17801,6 +18053,20 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 7031,
+"decision": "approve",
+"kind": "match",
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4577,
+"decision": "approve",
+"kind": "match",
+"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 367,
 "decision": "approve",
 "kind": "match",
@@ -17910,6 +18176,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Stress Express (Oriental Heritage Zhejiang)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7032,
+"decision": "approve",
+"kind": "match",
+"ref": "Stuntman's Freefall",
 "source": "coasterpedia"
 },
 {
@@ -18095,6 +18368,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 1040,
+"decision": "approve",
+"kind": "match",
+"ref": "The Devil's Den",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 2043,
 "decision": "approve",
 "kind": "match",
@@ -18218,6 +18498,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Toboggans",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2419,
+"decision": "approve",
+"kind": "match",
+"ref": "Tobot Train",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6738,
+"decision": "approve",
+"kind": "match",
+"ref": "Tobot Train",
 "source": "coasterpedia"
 },
 {
@@ -18456,6 +18750,27 @@
 "decision": "reject",
 "kind": "match",
 "ref": "WildCat (Cedar Point)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7033,
+"decision": "approve",
+"kind": "match",
+"ref": "Wildcatter",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4856,
+"decision": "reject",
+"kind": "match",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 6857,
+"decision": "approve",
+"kind": "match",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
 "source": "coasterpedia"
 },
 {
@@ -19520,6 +19835,20 @@
 "decision": "approve",
 "kind": "match",
 "ref": "The Oath of K\u00e4rnan",
+"source": "enwiki"
+},
+{
+"coaster_id": 3881,
+"decision": "approve",
+"kind": "match",
+"ref": "Titan (Space World)",
+"source": "enwiki"
+},
+{
+"coaster_id": 3882,
+"decision": "reject",
+"kind": "match",
+"ref": "Titan (Space World)",
 "source": "enwiki"
 },
 {
@@ -21788,6 +22117,13 @@
 "decision": "approve",
 "kind": "match",
 "ref": "Q1710760",
+"source": "wikidata"
+},
+{
+"coaster_id": 6653,
+"decision": "approve",
+"kind": "match",
+"ref": "Q1774843",
 "source": "wikidata"
 },
 {

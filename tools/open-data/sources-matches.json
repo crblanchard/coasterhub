@@ -5329,6 +5329,38 @@
 "value": "Steel"
 },
 {
+"coaster_id": 87,
+"field": "h",
+"prec": null,
+"ref": "Demon Drop",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 87,
+"field": "manu",
+"prec": null,
+"ref": "Demon Drop",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 87,
+"field": "model",
+"prec": null,
+"ref": "Demon Drop",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 87,
+"field": "opened",
+"prec": "day",
+"ref": "Demon Drop",
+"source": "coasterpedia",
+"value": "2010-07-02"
+},
+{
 "coaster_id": 88,
 "field": "dur",
 "prec": null,
@@ -16381,6 +16413,38 @@
 "field": "type",
 "prec": null,
 "ref": "Wildfire (Silver Dollar City)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 271,
+"field": "closed",
+"prec": "day",
+"ref": "Fire In The Hole (1972)",
+"source": "coasterpedia",
+"value": "2023-12-30"
+},
+{
+"coaster_id": 271,
+"field": "inv",
+"prec": null,
+"ref": "Fire In The Hole (1972)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 271,
+"field": "opened",
+"prec": "day",
+"ref": "Fire In The Hole (1972)",
+"source": "coasterpedia",
+"value": "1972-04-29"
+},
+{
+"coaster_id": 271,
+"field": "type",
+"prec": null,
+"ref": "Fire In The Hole (1972)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -32225,6 +32289,30 @@
 "value": "Steel"
 },
 {
+"coaster_id": 537,
+"field": "manu",
+"prec": null,
+"ref": "Free Fall (Nagashima Spa Land)",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 537,
+"field": "model",
+"prec": null,
+"ref": "Free Fall (Nagashima Spa Land)",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 537,
+"field": "opened",
+"prec": "year",
+"ref": "Free Fall (Nagashima Spa Land)",
+"source": "coasterpedia",
+"value": "1995"
+},
+{
 "coaster_id": 538,
 "field": "dur",
 "prec": null,
@@ -46118,7 +46206,7 @@
 "prec": null,
 "ref": "Azteka",
 "source": "coasterpedia",
-"value": "Soquet"
+"value": "OCEM Structural Steelwork"
 },
 {
 "coaster_id": 859,
@@ -52854,7 +52942,7 @@
 "prec": null,
 "ref": "Lisebergbanan",
 "source": "coasterpedia",
-"value": "Speed Racer Custom"
+"value": "Custom"
 },
 {
 "coaster_id": 970,
@@ -59593,38 +59681,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 1177,
-"field": "closed",
-"prec": "day",
-"ref": "Fire In The Hole (1972)",
-"source": "coasterpedia",
-"value": "2023-12-30"
-},
-{
-"coaster_id": 1177,
-"field": "inv",
-"prec": null,
-"ref": "Fire In The Hole (1972)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 1177,
-"field": "opened",
-"prec": "day",
-"ref": "Fire In The Hole (1972)",
-"source": "coasterpedia",
-"value": "1972-04-29"
-},
-{
-"coaster_id": 1177,
-"field": "type",
-"prec": null,
-"ref": "Fire In The Hole (1972)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 1178,
 "field": "dur",
 "prec": null,
@@ -65670,7 +65726,7 @@
 "prec": null,
 "ref": "Zooom!",
 "source": "coasterpedia",
-"value": "Custom Air Force"
+"value": "Air Force Custom"
 },
 {
 "coaster_id": 1350,
@@ -105262,7 +105318,7 @@
 "prec": null,
 "ref": "Legend of the Peaks",
 "source": "coasterpedia",
-"value": "Vertical LSM Coaster 1058"
+"value": "Vertical Launch Coaster 1058"
 },
 {
 "coaster_id": 2295,
@@ -124802,75 +124858,19 @@
 },
 {
 "coaster_id": 2694,
-"field": "dur",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": 55
-},
-{
-"coaster_id": 2694,
-"field": "h",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": 36.1
-},
-{
-"coaster_id": 2694,
-"field": "inv",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 2694,
-"field": "l",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": 1066.3
-},
-{
-"coaster_id": 2694,
 "field": "manu",
 "prec": null,
-"ref": "Strom",
+"ref": "Magic Park Land#Storm",
 "source": "coasterpedia",
 "value": "Pinfari"
 },
 {
 "coaster_id": 2694,
-"field": "model",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": "RC 40"
-},
-{
-"coaster_id": 2694,
 "field": "opened",
 "prec": "day",
-"ref": "Strom",
+"ref": "Magic Park Land#Storm",
 "source": "coasterpedia",
 "value": "2015-04-25"
-},
-{
-"coaster_id": 2694,
-"field": "s",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": 28.0
-},
-{
-"coaster_id": 2694,
-"field": "type",
-"prec": null,
-"ref": "Strom",
-"source": "coasterpedia",
-"value": "Steel"
 },
 {
 "coaster_id": 2695,
@@ -131437,70 +131437,6 @@
 "field": "type",
 "prec": null,
 "ref": "Crazy Worm (Flamingo World)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
-"coaster_id": 2845,
-"field": "h",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": 116.5
-},
-{
-"coaster_id": 2845,
-"field": "inv",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": 3
-},
-{
-"coaster_id": 2845,
-"field": "l",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": 935.0
-},
-{
-"coaster_id": 2845,
-"field": "manu",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": "Vekoma"
-},
-{
-"coaster_id": 2845,
-"field": "model",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": "Boomerang"
-},
-{
-"coaster_id": 2845,
-"field": "opened",
-"prec": "day",
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": "2015-10-01"
-},
-{
-"coaster_id": 2845,
-"field": "s",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia",
-"value": 47.0
-},
-{
-"coaster_id": 2845,
-"field": "type",
-"prec": null,
-"ref": "Boomerang (Floraland Continent Park)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -140031,6 +139967,14 @@
 "ref": "Family Roller Coaster (Wildlife World)",
 "source": "coasterpedia",
 "value": "Chance Rides"
+},
+{
+"coaster_id": 3046,
+"field": "model",
+"prec": null,
+"ref": "Family Roller Coaster (Wildlife World)",
+"source": "coasterpedia",
+"value": "Big Dipper Custom"
 },
 {
 "coaster_id": 3046,
@@ -153326,7 +153270,7 @@
 "prec": null,
 "ref": "Storm (Dubai Hills Mall)",
 "source": "coasterpedia",
-"value": "LSM Launch Coaster - Vertical LSM Coaster Custom"
+"value": "LSM Launch Coaster - Vertical Launch Coaster Custom"
 },
 {
 "coaster_id": 3345,
@@ -166820,49 +166764,25 @@
 "coaster_id": 3653,
 "field": "closed",
 "prec": "year",
-"ref": "Caterpillar (Hemsby Fun Park)",
+"ref": "Hemsby Fun Park#Caterpillar",
 "source": "coasterpedia",
 "value": "2022"
 },
 {
 "coaster_id": 3653,
-"field": "inv",
-"prec": null,
-"ref": "Caterpillar (Hemsby Fun Park)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 3653,
 "field": "manu",
 "prec": null,
-"ref": "Caterpillar (Hemsby Fun Park)",
+"ref": "Hemsby Fun Park#Caterpillar",
 "source": "coasterpedia",
 "value": "SBF Visa"
 },
 {
 "coaster_id": 3653,
-"field": "model",
-"prec": null,
-"ref": "Caterpillar (Hemsby Fun Park)",
-"source": "coasterpedia",
-"value": "Caterpillar Coaster"
-},
-{
-"coaster_id": 3653,
 "field": "opened",
 "prec": "year",
-"ref": "Caterpillar (Hemsby Fun Park)",
+"ref": "Hemsby Fun Park#Caterpillar",
 "source": "coasterpedia",
 "value": "2003"
-},
-{
-"coaster_id": 3653,
-"field": "type",
-"prec": null,
-"ref": "Caterpillar (Hemsby Fun Park)",
-"source": "coasterpedia",
-"value": "Steel"
 },
 {
 "coaster_id": 3655,
@@ -176391,6 +176311,54 @@
 "ref": "Figure Eight (Spanish City Amusement Park)",
 "source": "coasterpedia",
 "value": "Wood"
+},
+{
+"coaster_id": 3884,
+"field": "closed",
+"prec": "month",
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "2021-11"
+},
+{
+"coaster_id": 3884,
+"field": "inv",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 3884,
+"field": "manu",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "SBF Visa"
+},
+{
+"coaster_id": 3884,
+"field": "model",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "Dangle Coaster"
+},
+{
+"coaster_id": 3884,
+"field": "opened",
+"prec": "year",
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "2006"
+},
+{
+"coaster_id": 3884,
+"field": "type",
+"prec": null,
+"ref": "Roller Coaster (Sparky’s Hayat)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 3885,
@@ -187681,22 +187649,6 @@
 "value": "Steel"
 },
 {
-"coaster_id": 4182,
-"field": "inv",
-"prec": null,
-"ref": "Tornado (Blackgang Chine)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 4182,
-"field": "type",
-"prec": null,
-"ref": "Tornado (Blackgang Chine)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
 "coaster_id": 4183,
 "field": "closed",
 "prec": "day",
@@ -188327,6 +188279,14 @@
 "ref": "Time Machine the Coaster",
 "source": "coasterpedia",
 "value": "Reverchon"
+},
+{
+"coaster_id": 4196,
+"field": "model",
+"prec": null,
+"ref": "Time Machine the Coaster",
+"source": "coasterpedia",
+"value": "Spinning Coaster Second generation"
 },
 {
 "coaster_id": 4196,
@@ -190111,6 +190071,14 @@
 "ref": "Jack Rabbit (Clementon Park)",
 "source": "coasterpedia",
 "value": "1919"
+},
+{
+"coaster_id": 4232,
+"field": "s",
+"prec": null,
+"ref": "Jack Rabbit (Clementon Park)",
+"source": "coasterpedia",
+"value": 35.0
 },
 {
 "coaster_id": 4232,
@@ -193479,6 +193447,14 @@
 "ref": "Space 2000",
 "source": "coasterpedia",
 "value": "2015"
+},
+{
+"coaster_id": 4309,
+"field": "inv",
+"prec": null,
+"ref": "Space 2000",
+"source": "coasterpedia",
+"value": 2
 },
 {
 "coaster_id": 4309,
@@ -204049,6 +204025,30 @@
 "value": "Steel"
 },
 {
+"coaster_id": 4577,
+"field": "closed",
+"prec": "day",
+"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
+"source": "coasterpedia",
+"value": "2013-08-31"
+},
+{
+"coaster_id": 4577,
+"field": "manu",
+"prec": null,
+"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 4577,
+"field": "opened",
+"prec": "year",
+"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
+"source": "coasterpedia",
+"value": "1998"
+},
+{
 "coaster_id": 4579,
 "field": "closed",
 "prec": "year",
@@ -209873,22 +209873,6 @@
 "value": "Wood"
 },
 {
-"coaster_id": 4732,
-"field": "manu",
-"prec": null,
-"ref": "Adventureland (USA-New York)#Little Dipper",
-"source": "coasterpedia",
-"value": "Allan Herschell"
-},
-{
-"coaster_id": 4732,
-"field": "opened",
-"prec": "year",
-"ref": "Adventureland (USA-New York)#Little Dipper",
-"source": "coasterpedia",
-"value": "1962"
-},
-{
 "coaster_id": 4733,
 "field": "closed",
 "prec": "year",
@@ -211674,19 +211658,43 @@
 },
 {
 "coaster_id": 4814,
+"field": "inv",
+"prec": null,
+"ref": "Car City (Fantasilandia)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 4814,
 "field": "manu",
 "prec": null,
-"ref": "Fantasilandia#Car City",
+"ref": "Car City (Fantasilandia)",
 "source": "coasterpedia",
 "value": "SBF Visa"
 },
 {
 "coaster_id": 4814,
+"field": "model",
+"prec": null,
+"ref": "Car City (Fantasilandia)",
+"source": "coasterpedia",
+"value": "Double Mine Train Extended"
+},
+{
+"coaster_id": 4814,
 "field": "opened",
 "prec": "day",
-"ref": "Fantasilandia#Car City",
+"ref": "Car City (Fantasilandia)",
 "source": "coasterpedia",
 "value": "2024-12-19"
+},
+{
+"coaster_id": 4814,
+"field": "type",
+"prec": null,
+"ref": "Car City (Fantasilandia)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 4815,
@@ -211714,19 +211722,43 @@
 },
 {
 "coaster_id": 4816,
+"field": "inv",
+"prec": null,
+"ref": "Montaña Dragón (Fantasilandia)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 4816,
 "field": "manu",
 "prec": null,
-"ref": "Fantasilandia#Montaña Dragón",
+"ref": "Montaña Dragón (Fantasilandia)",
 "source": "coasterpedia",
 "value": "Zamperla"
 },
 {
 "coaster_id": 4816,
+"field": "model",
+"prec": null,
+"ref": "Montaña Dragón (Fantasilandia)",
+"source": "coasterpedia",
+"value": "Powered Coaster"
+},
+{
+"coaster_id": 4816,
 "field": "opened",
 "prec": "year",
-"ref": "Fantasilandia#Montaña Dragón",
+"ref": "Montaña Dragón (Fantasilandia)",
 "source": "coasterpedia",
-"value": "2002"
+"value": "2004"
+},
+{
+"coaster_id": 4816,
+"field": "type",
+"prec": null,
+"ref": "Montaña Dragón (Fantasilandia)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 4817,
@@ -215481,22 +215513,6 @@
 "value": "Wood"
 },
 {
-"coaster_id": 5020,
-"field": "manu",
-"prec": null,
-"ref": "Sun World Hon Thom Nature Park#Unknown",
-"source": "coasterpedia",
-"value": "Zierer"
-},
-{
-"coaster_id": 5020,
-"field": "opened",
-"prec": "year",
-"ref": "Sun World Hon Thom Nature Park#Unknown",
-"source": "coasterpedia",
-"value": "2026"
-},
-{
 "coaster_id": 5021,
 "field": "closed",
 "prec": "year",
@@ -216762,35 +216778,83 @@
 },
 {
 "coaster_id": 5098,
+"field": "inv",
+"prec": null,
+"ref": "Rail Blazer (Bahria Adventure Land)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 5098,
 "field": "manu",
 "prec": null,
-"ref": "Bahria Adventure Land#Rail Blazer",
+"ref": "Rail Blazer (Bahria Adventure Land)",
 "source": "coasterpedia",
 "value": "Preston & Barbieri"
 },
 {
 "coaster_id": 5098,
+"field": "model",
+"prec": null,
+"ref": "Rail Blazer (Bahria Adventure Land)",
+"source": "coasterpedia",
+"value": "Anaconda 58m x 26m Extended"
+},
+{
+"coaster_id": 5098,
 "field": "opened",
 "prec": "day",
-"ref": "Bahria Adventure Land#Rail Blazer",
+"ref": "Rail Blazer (Bahria Adventure Land)",
 "source": "coasterpedia",
 "value": "2019-11-01"
+},
+{
+"coaster_id": 5098,
+"field": "type",
+"prec": null,
+"ref": "Rail Blazer (Bahria Adventure Land)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 5099,
+"field": "inv",
+"prec": null,
+"ref": "Worm Coaster (Bahria Adventure Land)",
+"source": "coasterpedia",
+"value": 0
 },
 {
 "coaster_id": 5099,
 "field": "manu",
 "prec": null,
-"ref": "Bahria Adventure Land#Worm Coaster",
+"ref": "Worm Coaster (Bahria Adventure Land)",
 "source": "coasterpedia",
-"value": "Golden Horse"
+"value": "Jinma Rides"
+},
+{
+"coaster_id": 5099,
+"field": "model",
+"prec": null,
+"ref": "Worm Coaster (Bahria Adventure Land)",
+"source": "coasterpedia",
+"value": "Fruit Worm Coaster RHC-6B"
 },
 {
 "coaster_id": 5099,
 "field": "opened",
 "prec": "day",
-"ref": "Bahria Adventure Land#Worm Coaster",
+"ref": "Worm Coaster (Bahria Adventure Land)",
 "source": "coasterpedia",
 "value": "2019-11-01"
+},
+{
+"coaster_id": 5099,
+"field": "type",
+"prec": null,
+"ref": "Worm Coaster (Bahria Adventure Land)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 5100,
@@ -220596,7 +220660,7 @@
 "coaster_id": 5290,
 "field": "closed",
 "prec": "year",
-"ref": "Dragon Roller Coaster",
+"ref": "Dragon Roller Coaster (Tangxia Guanguang Park)",
 "source": "coasterpedia",
 "value": "2015"
 },
@@ -220604,7 +220668,7 @@
 "coaster_id": 5290,
 "field": "opened",
 "prec": "year",
-"ref": "Dragon Roller Coaster",
+"ref": "Dragon Roller Coaster (Tangxia Guanguang Park)",
 "source": "coasterpedia",
 "value": "2003"
 },
@@ -220612,7 +220676,7 @@
 "coaster_id": 5290,
 "field": "type",
 "prec": null,
-"ref": "Dragon Roller Coaster",
+"ref": "Dragon Roller Coaster (Tangxia Guanguang Park)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -231097,20 +231161,76 @@
 "value": "2003"
 },
 {
+"coaster_id": 5764,
+"field": "manu",
+"prec": null,
+"ref": "Hollywood Tower",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 5764,
+"field": "model",
+"prec": null,
+"ref": "Hollywood Tower",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 5764,
+"field": "opened",
+"prec": "month",
+"ref": "Hollywood Tower",
+"source": "coasterpedia",
+"value": "2006-10"
+},
+{
+"coaster_id": 5765,
+"field": "inv",
+"prec": null,
+"ref": "Black Hole Coaster (Dream World)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 5765,
+"field": "l",
+"prec": null,
+"ref": "Black Hole Coaster (Dream World)",
+"source": "coasterpedia",
+"value": 2034.1
+},
+{
 "coaster_id": 5765,
 "field": "manu",
 "prec": null,
-"ref": "Dream World (Thailand)#Black Hole Coaster",
+"ref": "Black Hole Coaster (Dream World)",
 "source": "coasterpedia",
 "value": "Vekoma"
 },
 {
 "coaster_id": 5765,
-"field": "opened",
-"prec": "year",
-"ref": "Dream World (Thailand)#Black Hole Coaster",
+"field": "model",
+"prec": null,
+"ref": "Black Hole Coaster (Dream World)",
 "source": "coasterpedia",
-"value": "1994"
+"value": "Custom MK-900"
+},
+{
+"coaster_id": 5765,
+"field": "opened",
+"prec": "day",
+"ref": "Black Hole Coaster (Dream World)",
+"source": "coasterpedia",
+"value": "1994-02-05"
+},
+{
+"coaster_id": 5765,
+"field": "type",
+"prec": null,
+"ref": "Black Hole Coaster (Dream World)",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 5766,
@@ -231743,6 +231863,14 @@
 "ref": "Celoron Park#Loop-the-Loop",
 "source": "coasterpedia",
 "value": "1904"
+},
+{
+"coaster_id": 5806,
+"field": "opened",
+"prec": "year",
+"ref": "Fabrikus World#Pomme",
+"source": "coasterpedia",
+"value": "2005"
 },
 {
 "coaster_id": 5808,
@@ -232804,57 +232932,185 @@
 "coaster_id": 5861,
 "field": "closed",
 "prec": "year",
-"ref": "Chuanlord Holiday Manor#Jungle Mouse",
+"ref": "Jungle Mouse (Chuanlord Holiday Manor)",
 "source": "coasterpedia",
-"value": "2017"
+"value": "2015"
+},
+{
+"coaster_id": 5861,
+"field": "inv",
+"prec": null,
+"ref": "Jungle Mouse (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": 0
 },
 {
 "coaster_id": 5861,
 "field": "opened",
 "prec": "year",
-"ref": "Chuanlord Holiday Manor#Jungle Mouse",
+"ref": "Jungle Mouse (Chuanlord Holiday Manor)",
 "source": "coasterpedia",
 "value": "2007"
+},
+{
+"coaster_id": 5861,
+"field": "type",
+"prec": null,
+"ref": "Jungle Mouse (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 5862,
+"field": "closed",
+"prec": "year",
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": "2024"
+},
+{
+"coaster_id": 5862,
+"field": "inv",
+"prec": null,
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 5862,
+"field": "manu",
+"prec": null,
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": "Zhongshan Jinbo Recreation Equipment"
+},
+{
+"coaster_id": 5862,
+"field": "model",
+"prec": null,
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": "ZXC-8A"
 },
 {
 "coaster_id": 5862,
 "field": "opened",
 "prec": "year",
-"ref": "Chuanlord Holiday Manor#Jungle Pulley",
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
 "source": "coasterpedia",
 "value": "2016"
+},
+{
+"coaster_id": 5862,
+"field": "type",
+"prec": null,
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 5863,
+"field": "h",
+"prec": null,
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia",
+"value": 151.6
+},
+{
+"coaster_id": 5863,
+"field": "inv",
+"prec": null,
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia",
+"value": 2
+},
+{
+"coaster_id": 5863,
+"field": "l",
+"prec": null,
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia",
+"value": 590.6
 },
 {
 "coaster_id": 5863,
 "field": "manu",
 "prec": null,
-"ref": "Chuanlord Holiday Manor#Magic Ring Vertical Coaster",
+"ref": "Magic Ring Vertical Coaster",
 "source": "coasterpedia",
 "value": "Beijing Shibaolai Amusement Equipment"
 },
 {
 "coaster_id": 5863,
+"field": "model",
+"prec": null,
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia",
+"value": "Magic Roller Coaster"
+},
+{
+"coaster_id": 5863,
 "field": "opened",
 "prec": "day",
-"ref": "Chuanlord Holiday Manor#Magic Ring Vertical Coaster",
+"ref": "Magic Ring Vertical Coaster",
 "source": "coasterpedia",
 "value": "2013-10-31"
+},
+{
+"coaster_id": 5863,
+"field": "s",
+"prec": null,
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia",
+"value": 65.2
+},
+{
+"coaster_id": 5863,
+"field": "type",
+"prec": null,
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 5864,
+"field": "inv",
+"prec": null,
+"ref": "Shenzhou Surfing",
+"source": "coasterpedia",
+"value": 0
 },
 {
 "coaster_id": 5864,
 "field": "manu",
 "prec": null,
-"ref": "Chuanlord Holiday Manor#Shenzhou Surfing",
+"ref": "Shenzhou Surfing",
 "source": "coasterpedia",
 "value": "Chengdu Xindu Xin'an Playingment"
 },
 {
 "coaster_id": 5864,
+"field": "model",
+"prec": null,
+"ref": "Shenzhou Surfing",
+"source": "coasterpedia",
+"value": "Wave Shuttle"
+},
+{
+"coaster_id": 5864,
 "field": "opened",
 "prec": "year",
-"ref": "Chuanlord Holiday Manor#Shenzhou Surfing",
+"ref": "Shenzhou Surfing",
 "source": "coasterpedia",
-"value": "2007"
+"value": "2017"
+},
+{
+"coaster_id": 5864,
+"field": "type",
+"prec": null,
+"ref": "Shenzhou Surfing",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 5865,
@@ -235735,14 +235991,6 @@
 "ref": "Landmark Forest Adventure Park#Runaway Timber Train",
 "source": "coasterpedia",
 "value": "2010"
-},
-{
-"coaster_id": 6040,
-"field": "manu",
-"prec": null,
-"ref": "Le Fleury#Imoogi",
-"source": "coasterpedia",
-"value": "Pinfari"
 },
 {
 "coaster_id": 6040,
@@ -243046,7 +243294,7 @@
 "prec": null,
 "ref": "Jet Star (Lunapark Robland)",
 "source": "coasterpedia",
-"value": "Jet Star III"
+"value": "Jet Star II"
 },
 {
 "coaster_id": 6336,
@@ -248161,6 +248409,134 @@
 "value": "Steel"
 },
 {
+"coaster_id": 6521,
+"field": "inv",
+"prec": null,
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6521,
+"field": "l",
+"prec": null,
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": 357.6
+},
+{
+"coaster_id": 6521,
+"field": "manu",
+"prec": null,
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 6521,
+"field": "model",
+"prec": null,
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": "Air Force 5"
+},
+{
+"coaster_id": 6521,
+"field": "opened",
+"prec": "year",
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": "2015"
+},
+{
+"coaster_id": 6521,
+"field": "s",
+"prec": null,
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": 9.2
+},
+{
+"coaster_id": 6521,
+"field": "type",
+"prec": null,
+"ref": "Aero 5",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6522,
+"field": "inv",
+"prec": null,
+"ref": "Mini Cyclone",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6522,
+"field": "manu",
+"prec": null,
+"ref": "Mini Cyclone",
+"source": "coasterpedia",
+"value": "Midgety Engineering"
+},
+{
+"coaster_id": 6522,
+"field": "opened",
+"prec": "day",
+"ref": "Mini Cyclone",
+"source": "coasterpedia",
+"value": "2023-03-18"
+},
+{
+"coaster_id": 6522,
+"field": "type",
+"prec": null,
+"ref": "Mini Cyclone",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6523,
+"field": "closed",
+"prec": "day",
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia",
+"value": "2022-11-07"
+},
+{
+"coaster_id": 6523,
+"field": "dur",
+"prec": null,
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia",
+"value": 85
+},
+{
+"coaster_id": 6523,
+"field": "inv",
+"prec": null,
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6523,
+"field": "opened",
+"prec": "day",
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia",
+"value": "1968-04-14"
+},
+{
+"coaster_id": 6523,
+"field": "type",
+"prec": null,
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
 "coaster_id": 6532,
 "field": "manu",
 "prec": null,
@@ -248729,6 +249105,30 @@
 "value": "2001-04-07"
 },
 {
+"coaster_id": 6651,
+"field": "closed",
+"prec": "year",
+"ref": "Drayton Manor Resort#Jumbo Jet",
+"source": "coasterpedia",
+"value": "1983"
+},
+{
+"coaster_id": 6651,
+"field": "manu",
+"prec": null,
+"ref": "Drayton Manor Resort#Jumbo Jet",
+"source": "coasterpedia",
+"value": "Schwarzkopf"
+},
+{
+"coaster_id": 6651,
+"field": "opened",
+"prec": "year",
+"ref": "Drayton Manor Resort#Jumbo Jet",
+"source": "coasterpedia",
+"value": "1981"
+},
+{
 "coaster_id": 6653,
 "field": "closed",
 "prec": "year",
@@ -248777,12 +249177,236 @@
 "value": "1984"
 },
 {
+"coaster_id": 6669,
+"field": "manu",
+"prec": null,
+"ref": "Fabrikus World#Wilde Maus",
+"source": "coasterpedia",
+"value": "Maurer Rides"
+},
+{
+"coaster_id": 6684,
+"field": "inv",
+"prec": null,
+"ref": "Dino Tracker",
+"source": "coasterpedia",
+"value": 0
+},
+{
 "coaster_id": 6684,
 "field": "opened",
 "prec": "year",
-"ref": "Funland (Indonesia)#Dino Tracker",
+"ref": "Dino Tracker",
 "source": "coasterpedia",
 "value": "2008"
+},
+{
+"coaster_id": 6684,
+"field": "type",
+"prec": null,
+"ref": "Dino Tracker",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6689,
+"field": "closed",
+"prec": "day",
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": "2013-08-31"
+},
+{
+"coaster_id": 6689,
+"field": "dur",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": 90
+},
+{
+"coaster_id": 6689,
+"field": "inv",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6689,
+"field": "l",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": 1967.8
+},
+{
+"coaster_id": 6689,
+"field": "manu",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": "Soquet"
+},
+{
+"coaster_id": 6689,
+"field": "model",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": "Train de la Mine"
+},
+{
+"coaster_id": 6689,
+"field": "opened",
+"prec": "year",
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": "1994"
+},
+{
+"coaster_id": 6689,
+"field": "s",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": 26.8
+},
+{
+"coaster_id": 6689,
+"field": "type",
+"prec": null,
+"ref": "Rolling Thunder Mine Train",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6705,
+"field": "closed",
+"prec": "day",
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"source": "coasterpedia",
+"value": "2008-12-31"
+},
+{
+"coaster_id": 6705,
+"field": "manu",
+"prec": null,
+"ref": "Kurashiki Tivoli Park#Bullet Train",
+"source": "coasterpedia",
+"value": "Sansei Technologies"
+},
+{
+"coaster_id": 6707,
+"field": "closed",
+"prec": "year",
+"ref": "Kosmos Coaster",
+"source": "coasterpedia",
+"value": "2013"
+},
+{
+"coaster_id": 6707,
+"field": "inv",
+"prec": null,
+"ref": "Kosmos Coaster",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6707,
+"field": "opened",
+"prec": "year",
+"ref": "Kosmos Coaster",
+"source": "coasterpedia",
+"value": "2003"
+},
+{
+"coaster_id": 6707,
+"field": "type",
+"prec": null,
+"ref": "Kosmos Coaster",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6708,
+"field": "closed",
+"prec": "day",
+"ref": "Legoland Florida#Fiesta Express",
+"source": "coasterpedia",
+"value": "2008-11-16"
+},
+{
+"coaster_id": 6708,
+"field": "manu",
+"prec": null,
+"ref": "Legoland Florida#Fiesta Express",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 6708,
+"field": "opened",
+"prec": "day",
+"ref": "Legoland Florida#Fiesta Express",
+"source": "coasterpedia",
+"value": "2004-11-26"
+},
+{
+"coaster_id": 6738,
+"field": "dur",
+"prec": null,
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": 56
+},
+{
+"coaster_id": 6738,
+"field": "inv",
+"prec": null,
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6738,
+"field": "l",
+"prec": null,
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": 390.4
+},
+{
+"coaster_id": 6738,
+"field": "manu",
+"prec": null,
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 6738,
+"field": "model",
+"prec": null,
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": "Powered Coaster Twin Helix"
+},
+{
+"coaster_id": 6738,
+"field": "opened",
+"prec": "day",
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": "1990-09-21"
+},
+{
+"coaster_id": 6738,
+"field": "type",
+"prec": null,
+"ref": "Tobot Train",
+"source": "coasterpedia",
+"value": "Steel"
 },
 {
 "coaster_id": 6755,
@@ -248833,90 +249457,226 @@
 "value": "Steel"
 },
 {
-"coaster_id": 6779,
+"coaster_id": 6804,
 "field": "closed",
-"prec": "month",
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "2021-11"
-},
-{
-"coaster_id": 6779,
-"field": "inv",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 6779,
-"field": "manu",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "SBF Visa"
-},
-{
-"coaster_id": 6779,
-"field": "model",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "Dangle Coaster"
-},
-{
-"coaster_id": 6779,
-"field": "opened",
 "prec": "year",
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "2006"
-},
-{
-"coaster_id": 6779,
-"field": "type",
-"prec": null,
-"ref": "Roller Coaster (Sparky’s Hayat)",
-"source": "coasterpedia",
-"value": "Steel"
-},
-{
-"coaster_id": 6837,
-"field": "inv",
-"prec": null,
-"ref": "TL*3 Coaster",
-"source": "coasterpedia",
-"value": 0
-},
-{
-"coaster_id": 6837,
-"field": "manu",
-"prec": null,
-"ref": "TL*3 Coaster",
-"source": "coasterpedia",
-"value": "D.P.V. Rides"
-},
-{
-"coaster_id": 6837,
-"field": "model",
-"prec": null,
-"ref": "TL*3 Coaster",
-"source": "coasterpedia",
-"value": "Brucomela"
-},
-{
-"coaster_id": 6837,
-"field": "opened",
-"prec": "year",
-"ref": "TL*3 Coaster",
+"ref": "Galaxi (Riverview Park & Waterworld)",
 "source": "coasterpedia",
 "value": "2007"
 },
 {
-"coaster_id": 6837,
+"coaster_id": 6804,
+"field": "inv",
+"prec": null,
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6804,
+"field": "manu",
+"prec": null,
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia",
+"value": "SDC"
+},
+{
+"coaster_id": 6804,
+"field": "model",
+"prec": null,
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia",
+"value": "Galaxi"
+},
+{
+"coaster_id": 6804,
+"field": "opened",
+"prec": "year",
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia",
+"value": "2003"
+},
+{
+"coaster_id": 6804,
 "field": "type",
 "prec": null,
-"ref": "TL*3 Coaster",
+"ref": "Galaxi (Riverview Park & Waterworld)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6857,
+"field": "closed",
+"prec": "year",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"source": "coasterpedia",
+"value": "2017"
+},
+{
+"coaster_id": 6857,
+"field": "manu",
+"prec": null,
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"source": "coasterpedia",
+"value": "Beijing Shibaolai Amusement Equipment"
+},
+{
+"coaster_id": 6857,
+"field": "opened",
+"prec": "year",
+"ref": "Window of the World (Guangdong)#Underground Exploration",
+"source": "coasterpedia",
+"value": "2010"
+},
+{
+"coaster_id": 6890,
+"field": "inv",
+"prec": null,
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia",
+"value": 1
+},
+{
+"coaster_id": 6890,
+"field": "manu",
+"prec": null,
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia",
+"value": "Analog"
+},
+{
+"coaster_id": 6890,
+"field": "model",
+"prec": null,
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia",
+"value": "Hoverla"
+},
+{
+"coaster_id": 6890,
+"field": "opened",
+"prec": "year",
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia",
+"value": "2009"
+},
+{
+"coaster_id": 6890,
+"field": "type",
+"prec": null,
+"ref": "Hoverla (Oktyabrskiy Park)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6964,
+"field": "inv",
+"prec": null,
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6964,
+"field": "manu",
+"prec": null,
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 6964,
+"field": "model",
+"prec": null,
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia",
+"value": "Family Coaster 155m"
+},
+{
+"coaster_id": 6964,
+"field": "opened",
+"prec": "day",
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia",
+"value": "2024-05-19"
+},
+{
+"coaster_id": 6964,
+"field": "type",
+"prec": null,
+"ref": "Papa Wutz' Achterbahn",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 6981,
+"field": "closed",
+"prec": "day",
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": "2013-08-31"
+},
+{
+"coaster_id": 6981,
+"field": "dur",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": 90
+},
+{
+"coaster_id": 6981,
+"field": "inv",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": 0
+},
+{
+"coaster_id": 6981,
+"field": "l",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": 1607.6
+},
+{
+"coaster_id": 6981,
+"field": "manu",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": "Zamperla"
+},
+{
+"coaster_id": 6981,
+"field": "model",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": "Powered Coaster Custom"
+},
+{
+"coaster_id": 6981,
+"field": "opened",
+"prec": "year",
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": "1998"
+},
+{
+"coaster_id": 6981,
+"field": "s",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
+"source": "coasterpedia",
+"value": 21.7
+},
+{
+"coaster_id": 6981,
+"field": "type",
+"prec": null,
+"ref": "Flying Dragon (First World Indoor Theme Park)",
 "source": "coasterpedia",
 "value": "Steel"
 },
@@ -248943,6 +249703,422 @@
 "ref": "Bridlington Fun Park#Runaway Train",
 "source": "coasterpedia",
 "value": "1989"
+},
+{
+"coaster_id": 7010,
+"field": "closed",
+"prec": "day",
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": "2017-10-31"
+},
+{
+"coaster_id": 7010,
+"field": "dur",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": 110
+},
+{
+"coaster_id": 7010,
+"field": "h",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": 101.7
+},
+{
+"coaster_id": 7010,
+"field": "inv",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": 5
+},
+{
+"coaster_id": 7010,
+"field": "l",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": 2582.0
+},
+{
+"coaster_id": 7010,
+"field": "manu",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": "Vekoma"
+},
+{
+"coaster_id": 7010,
+"field": "model",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": "Suspended Looping Coaster 787m Extended"
+},
+{
+"coaster_id": 7010,
+"field": "opened",
+"prec": "year",
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": "2003"
+},
+{
+"coaster_id": 7010,
+"field": "s",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": 16.8
+},
+{
+"coaster_id": 7010,
+"field": "type",
+"prec": null,
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"value": "Steel"
+},
+{
+"coaster_id": 7021,
+"field": "closed",
+"prec": "year",
+"ref": "Elevador",
+"source": "coasterpedia",
+"value": "2017"
+},
+{
+"coaster_id": 7021,
+"field": "h",
+"prec": null,
+"ref": "Elevador",
+"source": "coasterpedia",
+"value": 429.8
+},
+{
+"coaster_id": 7021,
+"field": "manu",
+"prec": null,
+"ref": "Elevador",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7021,
+"field": "model",
+"prec": null,
+"ref": "Elevador",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7021,
+"field": "opened",
+"prec": "year",
+"ref": "Elevador",
+"source": "coasterpedia",
+"value": "1997"
+},
+{
+"coaster_id": 7023,
+"field": "closed",
+"prec": "year",
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia",
+"value": "2006"
+},
+{
+"coaster_id": 7023,
+"field": "h",
+"prec": null,
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 7023,
+"field": "manu",
+"prec": null,
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7023,
+"field": "model",
+"prec": null,
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7023,
+"field": "opened",
+"prec": "year",
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia",
+"value": "1983"
+},
+{
+"coaster_id": 7024,
+"field": "manu",
+"prec": null,
+"ref": "Free Fall (Space World)",
+"source": "coasterpedia",
+"value": "Giovanola"
+},
+{
+"coaster_id": 7024,
+"field": "model",
+"prec": null,
+"ref": "Free Fall (Space World)",
+"source": "coasterpedia",
+"value": "Free Fall"
+},
+{
+"coaster_id": 7024,
+"field": "opened",
+"prec": "year",
+"ref": "Free Fall (Space World)",
+"source": "coasterpedia",
+"value": "1992"
+},
+{
+"coaster_id": 7025,
+"field": "h",
+"prec": null,
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia",
+"value": 131.2
+},
+{
+"coaster_id": 7025,
+"field": "manu",
+"prec": null,
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7025,
+"field": "model",
+"prec": null,
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia",
+"value": "Free Fall"
+},
+{
+"coaster_id": 7025,
+"field": "opened",
+"prec": "year",
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia",
+"value": "1987"
+},
+{
+"coaster_id": 7026,
+"field": "closed",
+"prec": "year",
+"ref": "Freefall (Six Flags Magic Mountain)",
+"source": "coasterpedia",
+"value": "2007"
+},
+{
+"coaster_id": 7026,
+"field": "h",
+"prec": null,
+"ref": "Freefall (Six Flags Magic Mountain)",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 7026,
+"field": "manu",
+"prec": null,
+"ref": "Freefall (Six Flags Magic Mountain)",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7026,
+"field": "model",
+"prec": null,
+"ref": "Freefall (Six Flags Magic Mountain)",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7026,
+"field": "opened",
+"prec": "month",
+"ref": "Freefall (Six Flags Magic Mountain)",
+"source": "coasterpedia",
+"value": "1982-06"
+},
+{
+"coaster_id": 7028,
+"field": "closed",
+"prec": "day",
+"ref": "Mr. Hyde's Nasty Fall",
+"source": "coasterpedia",
+"value": "2005-10-30"
+},
+{
+"coaster_id": 7028,
+"field": "h",
+"prec": null,
+"ref": "Mr. Hyde's Nasty Fall",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 7028,
+"field": "manu",
+"prec": null,
+"ref": "Mr. Hyde's Nasty Fall",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7028,
+"field": "model",
+"prec": null,
+"ref": "Mr. Hyde's Nasty Fall",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7028,
+"field": "opened",
+"prec": "day",
+"ref": "Mr. Hyde's Nasty Fall",
+"source": "coasterpedia",
+"value": "1997-05-10"
+},
+{
+"coaster_id": 7031,
+"field": "closed",
+"prec": "year",
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia",
+"value": "1997"
+},
+{
+"coaster_id": 7031,
+"field": "h",
+"prec": null,
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 7031,
+"field": "manu",
+"prec": null,
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7031,
+"field": "model",
+"prec": null,
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7031,
+"field": "opened",
+"prec": "year",
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia",
+"value": "1983"
+},
+{
+"coaster_id": 7032,
+"field": "closed",
+"prec": "year",
+"ref": "Stuntman's Freefall",
+"source": "coasterpedia",
+"value": "2006"
+},
+{
+"coaster_id": 7032,
+"field": "h",
+"prec": null,
+"ref": "Stuntman's Freefall",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 7032,
+"field": "manu",
+"prec": null,
+"ref": "Stuntman's Freefall",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7032,
+"field": "model",
+"prec": null,
+"ref": "Stuntman's Freefall",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7032,
+"field": "opened",
+"prec": "day",
+"ref": "Stuntman's Freefall",
+"source": "coasterpedia",
+"value": "1983-03-31"
+},
+{
+"coaster_id": 7033,
+"field": "closed",
+"prec": "year",
+"ref": "Wildcatter",
+"source": "coasterpedia",
+"value": "2007"
+},
+{
+"coaster_id": 7033,
+"field": "h",
+"prec": null,
+"ref": "Wildcatter",
+"source": "coasterpedia",
+"value": 131.0
+},
+{
+"coaster_id": 7033,
+"field": "manu",
+"prec": null,
+"ref": "Wildcatter",
+"source": "coasterpedia",
+"value": "Intamin"
+},
+{
+"coaster_id": 7033,
+"field": "model",
+"prec": null,
+"ref": "Wildcatter",
+"source": "coasterpedia",
+"value": "Freefall"
+},
+{
+"coaster_id": 7033,
+"field": "opened",
+"prec": "year",
+"ref": "Wildcatter",
+"source": "coasterpedia",
+"value": "1982"
 },
 {
 "coaster_id": 9,
@@ -275244,7 +276420,7 @@
 "coaster_id": 977,
 "field": "closed",
 "prec": "day",
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": "2022-11-07"
 },
@@ -275252,7 +276428,7 @@
 "coaster_id": 977,
 "field": "dur",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": 80
 },
@@ -275260,7 +276436,7 @@
 "coaster_id": 977,
 "field": "h",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": 42.7
 },
@@ -275268,7 +276444,7 @@
 "coaster_id": 977,
 "field": "inv",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": 4
 },
@@ -275276,7 +276452,7 @@
 "coaster_id": 977,
 "field": "l",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": 2349.1
 },
@@ -275284,7 +276460,7 @@
 "coaster_id": 977,
 "field": "manu",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": "Bolliger & Mabillard"
 },
@@ -275292,7 +276468,7 @@
 "coaster_id": 977,
 "field": "model",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": "Inverted Coaster"
 },
@@ -275300,7 +276476,7 @@
 "coaster_id": 977,
 "field": "opened",
 "prec": "day",
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": "1994-03-19"
 },
@@ -275308,7 +276484,7 @@
 "coaster_id": 977,
 "field": "s",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": 50.0
 },
@@ -275316,7 +276492,7 @@
 "coaster_id": 977,
 "field": "type",
 "prec": null,
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "value": "Steel"
 },
@@ -282735,6 +283911,14 @@
 "ref": "Nessie (Hansa-Park)",
 "source": "dewiki",
 "value": "Schwarzkopf"
+},
+{
+"coaster_id": 1612,
+"field": "model",
+"prec": null,
+"ref": "Nessie (Hansa-Park)",
+"source": "dewiki",
+"value": "Looping Racer"
 },
 {
 "coaster_id": 1612,
@@ -346865,7 +348049,7 @@
 "value": "Wood"
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "closed",
 "prec": "day",
 "ref": "Titan (Space World)",
@@ -346873,7 +348057,7 @@
 "value": "2017-12-31"
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "dur",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346881,7 +348065,7 @@
 "value": 145
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "h",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346889,7 +348073,7 @@
 "value": 166.0
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "inv",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346897,7 +348081,7 @@
 "value": 0
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "l",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346905,7 +348089,7 @@
 "value": 5019.0
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "manu",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346913,7 +348097,7 @@
 "value": "Arrow Dynamics"
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "model",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346921,7 +348105,7 @@
 "value": "Hypercoaster"
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "opened",
 "prec": "day",
 "ref": "Titan (Space World)",
@@ -346929,7 +348113,7 @@
 "value": "1994-03-05"
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "s",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -346937,7 +348121,7 @@
 "value": 71.5
 },
 {
-"coaster_id": 3882,
+"coaster_id": 3881,
 "field": "type",
 "prec": null,
 "ref": "Titan (Space World)",
@@ -408822,7 +410006,7 @@
 "prec": null,
 "ref": "Mayan",
 "source": "plwiki",
-"value": 36
+"value": 96
 },
 {
 "coaster_id": 926,
@@ -409742,7 +410926,7 @@
 "prec": null,
 "ref": "Zadra (kolejka górska)",
 "source": "plwiki",
-"value": 50
+"value": 110
 },
 {
 "coaster_id": 1593,
@@ -413321,28 +414505,6 @@
 {
 "lat": 40.7520355579,
 "lon": -73.418024049,
-"name": "Little Dipper",
-"park": "Adventureland",
-"raw": {
-"class": "Roller",
-"country": "USA",
-"location": "Farmingdale",
-"manufacturer": "Allan Herschell Company",
-"name": "Little Dipper",
-"opened": "1962",
-"park": "Adventureland",
-"section": "Defunct › Coasters",
-"source_table": "Adventureland (USA-New York)",
-"state": "New York",
-"status": "Closed",
-"type": "Kiddie"
-},
-"ref": "Adventureland (USA-New York)#Little Dipper",
-"source": "coasterpedia"
-},
-{
-"lat": 40.7520355579,
-"lon": -73.418024049,
 "name": "Toboggan",
 "park": "Adventureland",
 "raw": {
@@ -413410,6 +414572,33 @@
 "units": "imperial"
 },
 "ref": "Aerial Subway",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Aero 5",
+"park": "Benyland",
+"raw": {
+"country": "Japan",
+"inversions": "0",
+"length": "109",
+"lift/launch": "Tire propelled lift hill",
+"location": "Sendai, Miyagi",
+"manufacturer": "Zamperla",
+"name": "Aero 5",
+"opened": "2015",
+"park": "Benyland",
+"product": "Air Force",
+"product_variant": "5",
+"riders/train": "20",
+"speed": "14.8",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "0mQgjBDUrmQ"
+},
+"ref": "Aero 5",
 "source": "coasterpedia"
 },
 {
@@ -418339,11 +419528,13 @@
 "source": "coasterpedia"
 },
 {
-"lat": null,
-"lon": null,
+"lat": 48.214905,
+"lon": 16.402789,
 "name": "Auto BergBahn",
 "park": "Prater",
 "raw": {
+"coord_lat": "48.214905",
+"coord_long": "16.402789",
 "country": "Austria",
 "inversions": "0",
 "lift/launch": "Chain lift hill",
@@ -418669,7 +419860,7 @@
 "coord_long": "3.625806",
 "country": "France",
 "inversions": "0",
-"manufacturer": "Soquet",
+"manufacturer": "OCEM Structural Steelwork",
 "name": "Azteka",
 "opened": "9 June 2021",
 "park": "Le Pal",
@@ -418995,48 +420186,6 @@
 "type": "Sit-Down"
 },
 "ref": "Bagatelle#Grand Huit",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Rail Blazer",
-"park": "Bahria Adventure Land",
-"raw": {
-"country": "Pakistan",
-"location": "Karachi, Sindh",
-"manufacturer": "Preston & Barbieri",
-"name": "Rail Blazer",
-"opened": "2019-11-01",
-"park": "Bahria Adventure Land",
-"section": "Present roller coasters",
-"source_table": "Bahria Adventure Land",
-"state": null,
-"status": "Operating",
-"type": "Sit-Down"
-},
-"ref": "Bahria Adventure Land#Rail Blazer",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Worm Coaster",
-"park": "Bahria Adventure Land",
-"raw": {
-"country": "Pakistan",
-"location": "Karachi, Sindh",
-"manufacturer": "Golden Horse",
-"name": "Worm Coaster",
-"opened": "2019-11-01",
-"park": "Bahria Adventure Land",
-"section": "Present roller coasters",
-"source_table": "Bahria Adventure Land",
-"state": null,
-"status": "Operating",
-"type": "Kiddie"
-},
-"ref": "Bahria Adventure Land#Worm Coaster",
 "source": "coasterpedia"
 },
 {
@@ -420242,6 +421391,7 @@
 "name": "Batflyer",
 "park": "Duinrell",
 "product": "Batflyer",
+"restraints1": "Lap-bars",
 "riders/train": "2",
 "status": "defunct",
 "track_material": "Steel",
@@ -424284,6 +425434,37 @@
 "video": "SrZvl8QXYhA"
 },
 "ref": "Black Hole 2000",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Space Mountain",
+"park": "Dream World",
+"raw": {
+"category1": "Enclosed",
+"country": "Thailand",
+"designer": "Peter Clerx, Ing.-Büro Stengel",
+"inversions": "0",
+"length": "620",
+"lift/launch": "Chain lift hill",
+"location": "Thanyaburi, Pathum Thani",
+"manufacturer": "Vekoma",
+"name": "Space Mountain",
+"name1from": "1994",
+"name1to": "1 January 2015 or earlier",
+"name2": "Black Hole Coaster",
+"name2from": "unknown",
+"name2to": "present",
+"opened": "5 February 1994",
+"park": "Dream World",
+"product": "Custom MK-900",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "MBHk1DGSxe4"
+},
+"ref": "Black Hole Coaster (Dream World)",
 "source": "coasterpedia"
 },
 {
@@ -432046,6 +433227,31 @@
 "source": "coasterpedia"
 },
 {
+"lat": null,
+"lon": null,
+"name": "Car City",
+"park": "Fantasilandia",
+"raw": {
+"category1": "Double Mine Train Extended",
+"country": "Chile",
+"inversions": "0",
+"lift/launch": "Tire propelled lift hill",
+"location": "Santiago, Santiago",
+"manufacturer": "SBF Visa Group",
+"name": "Car City",
+"opened": "19 December 2024",
+"park": "Fantasilandia",
+"product": "Double Mine Train Extended",
+"riders/train": "20",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "BRq1ebyrwQU"
+},
+"ref": "Car City (Fantasilandia)",
+"source": "coasterpedia"
+},
+{
 "lat": 35.10425,
 "lon": -80.943607,
 "name": "Carolina Cyclone",
@@ -432763,36 +433969,6 @@
 "units": "metric"
 },
 "ref": "Caterpillar (Family Park Skazka)",
-"source": "coasterpedia"
-},
-{
-"lat": 52.6961317,
-"lon": 1.7065025,
-"name": "Caterpillar",
-"park": "Hemsby Fun Park",
-"raw": {
-"category1": "Kiddie",
-"class": "powered",
-"closed": "2022",
-"coord_lat": "52.6961317",
-"coord_long": "1.7065025",
-"country": "UK",
-"image": "Caterpillar (Hemsby Fun Park) 2014 01.jpg",
-"inversions": "0",
-"layout": "Oval",
-"location": "Hemsby, Norfolk, England",
-"manufacturer": "SBF Visa Group",
-"name": "Caterpillar",
-"opened": "2003",
-"park": "Hemsby Fun Park",
-"product": "Caterpillar Coaster",
-"riders/train": "20",
-"status": "defunct",
-"track_material": "Steel",
-"units": "metric",
-"video": "pebsu3Pkg-8"
-},
-"ref": "Caterpillar (Hemsby Fun Park)",
 "source": "coasterpedia"
 },
 {
@@ -434844,94 +436020,6 @@
 "type": "Wild Mouse"
 },
 "ref": "Chuangyi Future City Amusement Park#Jungle Mouse",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Jungle Mouse",
-"park": "Chuanlord Holiday Manor",
-"raw": {
-"class": "Roller",
-"closed": "2017 or earlier",
-"country": "China",
-"fate": "Scrapped",
-"location": "Shunde, Foshan, Guangdong",
-"name": "Jungle Mouse",
-"opened": "2007 or later",
-"park": "Chuanlord Holiday Manor",
-"section": "Roller coasters › Past",
-"source_table": "Chuanlord Holiday Manor",
-"state": null,
-"status": "Closed",
-"type": "Wild Mouse"
-},
-"ref": "Chuanlord Holiday Manor#Jungle Mouse",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Jungle Pulley",
-"park": "Chuanlord Holiday Manor",
-"raw": {
-"class": "Roller",
-"country": "China",
-"location": "Shunde, Foshan, Guangdong",
-"name": "Jungle Pulley",
-"opened": "2016",
-"park": "Chuanlord Holiday Manor",
-"section": "Roller coasters › Present",
-"source_table": "Chuanlord Holiday Manor",
-"state": null,
-"status": "Operating",
-"type": "Spinning ; Kiddie"
-},
-"ref": "Chuanlord Holiday Manor#Jungle Pulley",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Magic Ring Vertical Coaster",
-"park": "Chuanlord Holiday Manor",
-"raw": {
-"class": "Roller",
-"country": "China",
-"location": "Shunde, Foshan, Guangdong",
-"manufacturer": "Beijing Shibaolai Amusement Equipment",
-"name": "Magic Ring Vertical Coaster",
-"opened": "2013-10-31",
-"park": "Chuanlord Holiday Manor",
-"section": "Roller coasters › Present",
-"source_table": "Chuanlord Holiday Manor",
-"state": null,
-"status": "Operating",
-"type": "Sit-Down"
-},
-"ref": "Chuanlord Holiday Manor#Magic Ring Vertical Coaster",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Shenzhou Surfing",
-"park": "Chuanlord Holiday Manor",
-"raw": {
-"class": "Roller",
-"country": "China",
-"location": "Shunde, Foshan, Guangdong",
-"manufacturer": "Chengdu Xindu Xin'an Playingment",
-"name": "Shenzhou Surfing",
-"opened": "2007 or later",
-"park": "Chuanlord Holiday Manor",
-"section": "Roller coasters › Present",
-"source_table": "Chuanlord Holiday Manor",
-"state": null,
-"status": "Operating",
-"type": "Kiddie ; Shuttle ; Quadruplets"
-},
-"ref": "Chuanlord Holiday Manor#Shenzhou Surfing",
 "source": "coasterpedia"
 },
 {
@@ -443579,6 +444667,7 @@
 "name": "Cyclone",
 "opened": "June 26, 1927",
 "park": "Luna Park",
+"restraints1": "Shared lap-bars",
 "riders/train": "24",
 "speed": "60",
 "state": "New York",
@@ -443586,7 +444675,7 @@
 "support_material": "Steel",
 "track_material": "Wooden",
 "units": "imperial",
-"video": "o2-RXqU4Lg8"
+"video": "7Zy4vCxwF4s"
 },
 "ref": "Cyclone (Luna Park)",
 "source": "coasterpedia"
@@ -445324,6 +446413,32 @@
 "source": "coasterpedia"
 },
 {
+"lat": 40.5806417775,
+"lon": -75.5340409498,
+"name": "Demon Drop",
+"park": "Dorney Park & Wildwater Kingdom",
+"raw": {
+"category1": "Drop Tower",
+"coord_lat": "40.5806417775",
+"coord_long": "-75.5340409498",
+"country": "USA",
+"height": "131",
+"image": "Demon Drop (Dorney Park) 2012 01.jpg",
+"location": "Allentown",
+"manufacturer": "Intamin",
+"name": "Demon Drop",
+"opened": "July 2, 2010",
+"park": "Dorney Park & Wildwater Kingdom",
+"product": "Freefall",
+"state": "Pennsylvania",
+"status": "operating",
+"units": "imperial",
+"video": "md8knQshf-c"
+},
+"ref": "Demon Drop",
+"source": "coasterpedia"
+},
+{
 "lat": null,
 "lon": null,
 "name": "Tornado",
@@ -446313,6 +447428,27 @@
 "video": "COWDbLAojFo"
 },
 "ref": "Dino Rong",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Dino Tracker",
+"park": "Funland",
+"raw": {
+"country": "Indonesia",
+"inversions": "0",
+"location": "Berastagi, North Sumatra",
+"name": "Dino Tracker",
+"opened": "2008",
+"park": "Funland",
+"riders/train": "12",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "C_r5K7Sudw8"
+},
+"ref": "Dino Tracker",
 "source": "coasterpedia"
 },
 {
@@ -450897,27 +452033,6 @@
 "source": "coasterpedia"
 },
 {
-"lat": null,
-"lon": null,
-"name": "Dragon Roller Coaster",
-"park": "Tangxia Guanguang Park",
-"raw": {
-"class": "powered",
-"closed": "2015-2016",
-"country": "China",
-"location": "Tangxia, Dongguan, Guangdong",
-"name": "Dragon Roller Coaster",
-"opened": "2003 or earlier",
-"park": "Tangxia Guanguang Park",
-"status": "defunct",
-"support_material": "Steel",
-"track_material": "Steel",
-"units": "metric"
-},
-"ref": "Dragon Roller Coaster",
-"source": "coasterpedia"
-},
-{
 "lat": 49.9999748,
 "lon": 19.4064035,
 "name": "Dragon Roller Coaster",
@@ -450979,6 +452094,27 @@
 "video": "dgqm0_OgNG8"
 },
 "ref": "Dragon Roller Coaster (Pixieland Amusement Park)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Dragon Roller Coaster",
+"park": "Tangxia Guanguang Park",
+"raw": {
+"class": "powered",
+"closed": "2015-2016",
+"country": "China",
+"location": "Tangxia, Dongguan, Guangdong",
+"name": "Dragon Roller Coaster",
+"opened": "2003 or earlier",
+"park": "Tangxia Guanguang Park",
+"status": "defunct",
+"support_material": "Steel",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Dragon Roller Coaster (Tangxia Guanguang Park)",
 "source": "coasterpedia"
 },
 {
@@ -452046,8 +453182,10 @@
 "park": "Furuvik",
 "product": "Force",
 "product_variant": "One",
+"replaced": "Lilla Bergbanan",
 "riders/hour": "650",
 "riders/train": "12",
+"section": "Pandaland",
 "speed": "30",
 "status": "operating",
 "track_material": "Steel",
@@ -452544,27 +453682,6 @@
 "video": "vsTkZuhSlE4"
 },
 "ref": "Dream Hunters Society",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Black Hole Coaster",
-"park": "Dream World",
-"raw": {
-"country": "Thailand",
-"location": "Thanyaburi, Pathum Thani",
-"manufacturer": "Vekoma",
-"name": "Black Hole Coaster",
-"opened": "1994",
-"park": "Dream World",
-"section": "Roller Coasters › Operating",
-"source_table": "Dream World (Thailand)",
-"state": null,
-"status": "Operating",
-"type": "Enclosed"
-},
-"ref": "Dream World (Thailand)#Black Hole Coaster",
 "source": "coasterpedia"
 },
 {
@@ -454714,6 +455831,31 @@
 "type": "Wooden"
 },
 "ref": "Electric Park (USA-Michigan)#Trip Thru the Clouds",
+"source": "coasterpedia"
+},
+{
+"lat": -26.800731,
+"lon": -48.617489,
+"name": "Elevador",
+"park": "Beto Carrero World",
+"raw": {
+"caption": "Elevador in 2015",
+"category1": "Drop Tower",
+"closed": "2017",
+"coord_lat": "-26.800731",
+"coord_long": "-48.617489",
+"country": "Brazil",
+"height": "131",
+"image": "Elevador (Beto Carrero World) 2015 01.jpg",
+"location": "Penha, Santa Catarina",
+"manufacturer": "Intamin",
+"name": "Elevador",
+"opened": "1997",
+"park": "Beto Carrero World",
+"product": "Freefall",
+"status": "unknown"
+},
+"ref": "Elevador",
 "source": "coasterpedia"
 },
 {
@@ -458153,6 +459295,38 @@
 "source": "coasterpedia"
 },
 {
+"lat": 33.4469482,
+"lon": 44.3428063,
+"name": "Family Roller Coaster",
+"park": "Baghdad Island",
+"raw": {
+"category1": "Kiddie",
+"coord_lat": "33.4469482",
+"coord_long": "44.3428063",
+"country": "Iraq",
+"duration": "0:55",
+"height": "3.8",
+"inversions": "0",
+"layout": "Wacky Worm",
+"length": "138",
+"lift/launch": "Chain lift hill",
+"location": "Alfahamat, Baghdad",
+"manufacturer": "SBF Visa Group",
+"name": "Family Roller Coaster",
+"opened": "2017",
+"park": "Baghdad Island",
+"product": "Family Coaster",
+"product_variant": "MX48",
+"riders/hour": "720",
+"riders/train": "24",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Family Roller Coaster (Baghdad Island)",
+"source": "coasterpedia"
+},
+{
 "lat": null,
 "lon": null,
 "name": "Family Roller Coaster",
@@ -458413,6 +459587,8 @@
 "name": "Family Roller Coaster",
 "opened": "February 1, 2016",
 "park": "Wildlife World",
+"product": "Big Dipper",
+"product_variant": "Custom",
 "state": "Arizona",
 "status": "operating",
 "track_material": "Steel",
@@ -458734,27 +459910,6 @@
 {
 "lat": null,
 "lon": null,
-"name": "Car City",
-"park": "Fantasilandia",
-"raw": {
-"country": "Chile",
-"location": "Santiago",
-"manufacturer": "SBF Visa Group",
-"name": "Car City",
-"opened": "2024-12-19",
-"park": "Fantasilandia",
-"section": "Present › Roller coasters",
-"source_table": "Fantasilandia",
-"state": null,
-"status": "Operating",
-"type": "Double Mine Train Extended"
-},
-"ref": "Fantasilandia#Car City",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
 "name": "Cyclon",
 "park": "Fantasilandia",
 "raw": {
@@ -458773,27 +459928,6 @@
 "type": "Sit-Down"
 },
 "ref": "Fantasilandia#Cyclon",
-"source": "coasterpedia"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Montaña Dragón",
-"park": "Fantasilandia",
-"raw": {
-"country": "Chile",
-"location": "Santiago",
-"manufacturer": "Zamperla",
-"name": "Montaña Dragón",
-"opened": "2002",
-"park": "Fantasilandia",
-"section": "Present › Roller coasters",
-"source_table": "Fantasilandia",
-"state": null,
-"status": "Operating",
-"type": "Powered"
-},
-"ref": "Fantasilandia#Montaña Dragón",
 "source": "coasterpedia"
 },
 {
@@ -460740,6 +461874,7 @@
 "park": "Furuvik",
 "product": "Family Boomerang",
 "product_variant": "208",
+"replaced": "Lilla Fritt Fall",
 "riders/hour": "750",
 "speed": "60",
 "status": "operating",
@@ -464387,6 +465522,79 @@
 "source": "coasterpedia"
 },
 {
+"lat": 35.0311390345,
+"lon": 136.7327943213,
+"name": "Free Fall",
+"park": "Nagashima Spa Land",
+"raw": {
+"category1": "Drop Tower",
+"coord_lat": "35.0311390345",
+"coord_long": "136.7327943213",
+"country": "Japan",
+"image": "Free Fall (Nagashima Spa Land) 2013 01.jpg",
+"location": "Nagashima, Kuwana, Mie",
+"manufacturer": "Intamin",
+"name": "Free Fall",
+"opened": "1995",
+"park": "Nagashima Spa Land",
+"product": "Freefall",
+"status": "operating",
+"video": "3ExiSfcrBvo"
+},
+"ref": "Free Fall (Nagashima Spa Land)",
+"source": "coasterpedia"
+},
+{
+"lat": 33.77045,
+"lon": -84.54834,
+"name": "Free Fall",
+"park": "Six Flags Over Georgia",
+"raw": {
+"category1": "Drop Tower",
+"closed": "2006",
+"coord_lat": "33.770450",
+"coord_long": "-84.548340",
+"country": "USA",
+"height": "131",
+"image": "Free Fall (Six Flags Over Georgia) 2006 01.jpg",
+"location": "Austell",
+"manufacturer": "Intamin",
+"name": "Free Fall",
+"opened": "1983",
+"park": "Six Flags Over Georgia",
+"product": "Freefall",
+"replaced": "Astrolift",
+"state": "Georgia",
+"status": "defunct",
+"units": "imperial",
+"video": "3hYz5rIZuoQ"
+},
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Free Fall",
+"park": "Space World",
+"raw": {
+"category1": "Drop Tower",
+"closed": "?",
+"country": "Japan",
+"designer": "Intamin",
+"location": "Yahata Higashi, Kitakyushu, Fukuoka",
+"manufacturer": "Giovanola",
+"name": "Free Fall",
+"opened": "1992",
+"park": "Space World",
+"product": "Free Fall",
+"status": "defunct",
+"units": "metric"
+},
+"ref": "Free Fall (Space World)",
+"source": "coasterpedia"
+},
+{
 "lat": 28.46616045848,
 "lon": -81.4559757085,
 "name": "Freedom Flyer",
@@ -464485,6 +465693,61 @@
 "video": "BJpVcQrsV8Y"
 },
 "ref": "Freedom Rider",
+"source": "coasterpedia"
+},
+{
+"lat": 42.7492394392,
+"lon": 140.8967402143,
+"name": "Freefall",
+"park": "Rusutsu Resort",
+"raw": {
+"capacity": "4 per car",
+"category1": "Drop Tower",
+"coord_lat": "42.7492394392",
+"coord_long": "140.8967402143",
+"country": "Japan",
+"height": "40",
+"image": "Freefall (Rusutsu Resort) 2013 02.jpg",
+"location": "Rusutsu, Abuta, Shiribeshi, Hokkaido",
+"manufacturer": "Intamin",
+"min_height": "110",
+"name": "Freefall",
+"opened": "1987",
+"park": "Rusutsu Resort",
+"product": "Free Fall",
+"status": "operating",
+"units": "metric",
+"video": "b-Xw4jVY6dA"
+},
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia"
+},
+{
+"lat": 34.424411,
+"lon": -118.600203,
+"name": "Freefall",
+"park": "Six Flags Magic Mountain",
+"raw": {
+"caqtion": "Freefall in 2003.",
+"category1": "Drop Tower",
+"closed": "2007",
+"coord_lat": "34.424411",
+"coord_long": "-118.600203",
+"country": "USA",
+"height": "131",
+"image": "Freefall (Six Flags Magic Mountain) 2003 01.jpg",
+"location": "Valencia",
+"manufacturer": "Intamin",
+"name": "Freefall",
+"opened": "June 1982",
+"park": "Six Flags Magic Mountain",
+"product": "Freefall",
+"state": "California",
+"status": "defunct",
+"units": "imperial",
+"video": "Y4Ct8vMPvL4"
+},
+"ref": "Freefall (Six Flags Magic Mountain)",
 "source": "coasterpedia"
 },
 {
@@ -466334,26 +467597,6 @@
 "source": "coasterpedia"
 },
 {
-"lat": 3.202763956099,
-"lon": 98.5249165101,
-"name": "Dino Tracker",
-"park": "Funland",
-"raw": {
-"country": "Indonesia",
-"location": "Berastagi, North Sumatra",
-"name": "Dino Tracker",
-"opened": "2008",
-"park": "Funland",
-"section": "Present › Coasters",
-"source_table": "Funland (Indonesia)",
-"state": null,
-"status": "Operating",
-"type": "Sit-Down"
-},
-"ref": "Funland (Indonesia)#Dino Tracker",
-"source": "coasterpedia"
-},
-{
 "lat": 50.78480728040439,
 "lon": -0.9880375263095178,
 "name": "Funlandasaurus",
@@ -467125,8 +468368,8 @@
 "source": "coasterpedia"
 },
 {
-"lat": 60.64950405713611,
-"lon": 17.345953849200797,
+"lat": 60.653446,
+"lon": 17.339564,
 "name": "Batman",
 "park": "Furuvik",
 "raw": {
@@ -467139,7 +468382,7 @@
 "page": "Batman",
 "park": "Furuvik",
 "relocated": "Relocated to Malmö Folkets Park",
-"section": "Roller coasters › Past",
+"section": "Past › Roller coasters",
 "source_table": "Furuvik",
 "state": null,
 "status": "Closed",
@@ -467149,8 +468392,8 @@
 "source": "coasterpedia"
 },
 {
-"lat": 60.64950405713611,
-"lon": 17.345953849200797,
+"lat": 60.653446,
+"lon": 17.339564,
 "name": "Berg-Dalbana",
 "park": "Furuvik",
 "raw": {
@@ -467160,7 +468403,7 @@
 "manufacturer": "Pinfari",
 "name": "Berg-Dalbana",
 "park": "Furuvik",
-"section": "Roller coasters › Past",
+"section": "Past › Roller coasters",
 "source_table": "Furuvik",
 "state": null,
 "status": "Closed",
@@ -467170,8 +468413,8 @@
 "source": "coasterpedia"
 },
 {
-"lat": 60.64950405713611,
-"lon": 17.345953849200797,
+"lat": 60.653446,
+"lon": 17.339564,
 "name": "Superloopen",
 "park": "Furuvik",
 "raw": {
@@ -467184,7 +468427,7 @@
 "page": "Shymkent Gorki",
 "park": "Furuvik",
 "relocated": "Exported to Russia",
-"section": "Roller coasters › Past",
+"section": "Past › Roller coasters",
 "source_table": "Furuvik",
 "state": null,
 "status": "Closed",
@@ -472760,7 +474003,7 @@
 "riders/train": "36",
 "speed": "70",
 "state": "Georgia",
-"status": "standing but not operating",
+"status": "under refurbishment",
 "track_material": "Steel",
 "units": "imperial",
 "video": "IN7LENxl59M",
@@ -472970,6 +474213,7 @@
 "manufacturer": "Schwarzkopf",
 "name": "Jet Star 2",
 "opened": "1971",
+"page": "Jet Star 2 (Vaikų Pasaulis)",
 "park": "Gorky Park",
 "section": "Coasters › Defunct",
 "source_table": "Gorky Park (Moscow)",
@@ -475743,181 +476987,6 @@
 {
 "lat": 53.405689,
 "lon": -2.617837,
-"name": "Adventure Canyon",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Adventure Canyon",
-"opened": "2000",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Boat Ride"
-},
-"ref": "Gulliver's World#Adventure Canyon",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Aladdin's Circus Ride",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2011",
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Sartori",
-"name": "Aladdin's Circus Ride",
-"opened": "2002",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Junior Railway"
-},
-"ref": "Gulliver's World#Aladdin's Circus Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Alpine Log Flume",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Big Country Motioneering",
-"name": "Alpine Log Flume",
-"opened": "1989",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Log Flume"
-},
-"ref": "Gulliver's World#Alpine Log Flume",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Apache Falls",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Apache Falls",
-"opened": "2016",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "River Rapids"
-},
-"ref": "Gulliver's World#Apache Falls",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Balloon Ride",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2016",
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Balloon Ride",
-"opened": "1996",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Ferris Wheel"
-},
-"ref": "Gulliver's World#Balloon Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Barrel Ride",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2017",
-"country": "UK",
-"fate": "Relocated to Gulliver's Valley Resort",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Barrel Ride",
-"opened": "1992",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Junior Teacups"
-},
-"ref": "Gulliver's World#Barrel Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Billy Bob's Bi Planes",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2024",
-"country": "UK",
-"fate": "Relocated to Gulliver's Valley Resort",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Billy Bob's Bi Planes",
-"opened": "2001",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Jets"
-},
-"ref": "Gulliver's World#Billy Bob's Bi Planes",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Chair-O-Plane",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"fate": "Travelling UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Chair-O-Plane",
-"opened": "1995",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Chair-O-Plane"
-},
-"ref": "Gulliver's World#Chair-O-Plane",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
 "name": "Crazy Train",
 "park": "Gulliver's World",
 "raw": {
@@ -475929,487 +476998,13 @@
 "name": "Crazy Train",
 "opened": "2015",
 "park": "Gulliver's World",
-"section": "Roller coasters › Closed",
+"section": "Defunct coasters",
 "source_table": "Gulliver's World",
 "state": null,
 "status": "Closed",
 "type": "Sit-Down"
 },
 "ref": "Gulliver's World#Crazy Train",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Cycle Monorail",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2009",
-"country": "UK",
-"fate": "Scrapped",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Sharand Engineering",
-"name": "Cycle Monorail",
-"opened": "1994 or earlier",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Cycle Monorail"
-},
-"ref": "Gulliver's World#Cycle Monorail",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Desperado Drop",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Desperado Drop",
-"opened": "2019-04-18",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Junior Drop Tower"
-},
-"ref": "Gulliver's World#Desperado Drop",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Dino Safari Tours",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Zamperla",
-"name": "Dino Safari Tours",
-"opened": "2003",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Track Ride"
-},
-"ref": "Gulliver's World#Dino Safari Tours",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Dodgems",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Soli",
-"name": "Dodgems",
-"opened": "1989",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Dodgems"
-},
-"ref": "Gulliver's World#Dodgems",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Fire Brigade",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2014",
-"country": "UK",
-"fate": "Relocated to Gulliver's Valley Resort",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Zamperla",
-"name": "Fire Brigade",
-"opened": "2007",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Fire Brigade"
-},
-"ref": "Gulliver's World#Fire Brigade",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Flight of the Pteranodon",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Zamperla",
-"name": "Flight of the Pteranodon",
-"opened": "2003",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Kite Flyer"
-},
-"ref": "Gulliver's World#Flight of the Pteranodon",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Flying Elephants",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2013",
-"country": "UK",
-"fate": "Relocated to Gulliver's Valley Resort",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "I.E. Park",
-"name": "Flying Elephants",
-"opened": "2002 or earlier",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Junior Jets"
-},
-"ref": "Gulliver's World#Flying Elephants",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Galleons",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Modern Products",
-"name": "Galleons",
-"opened": "1989",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Roundabout"
-},
-"ref": "Gulliver's World#Galleons",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Giant Slide",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2006",
-"country": "UK",
-"fate": "Scrapped",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Harry Steer Engineering",
-"name": "Giant Slide",
-"opened": "1990-91",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Giant Slide"
-},
-"ref": "Gulliver's World#Giant Slide",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Gilly's Princess Ride",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Gilly's Princess Ride",
-"opened": "2014",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Tracked Dark Ride"
-},
-"ref": "Gulliver's World#Gilly's Princess Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Gulliver's Railroad",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Big Country Motioneering",
-"name": "Gulliver's Railroad",
-"opened": "1989",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Miniature Railway"
-},
-"ref": "Gulliver's World#Gulliver's Railroad",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Gully's Grand Prix",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Gully's Grand Prix",
-"opened": "2013",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Track Ride"
-},
-"ref": "Gulliver's World#Gully's Grand Prix",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Hatchery",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Moser's Rides",
-"name": "Hatchery",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Crazy Daisy"
-},
-"ref": "Gulliver's World#Hatchery",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Joker",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2021",
-"country": "UK",
-"fate": "Relocated to Blackgang Chine",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Moser's Rides",
-"name": "Joker",
-"opened": "2007",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Junior Drop Tower"
-},
-"ref": "Gulliver's World#Joker",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Ladybird Ride",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Modern Products",
-"name": "Ladybird Ride",
-"opened": "1990s",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Roundabout"
-},
-"ref": "Gulliver's World#Ladybird Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Leonard's Flying Raft",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2019",
-"country": "UK",
-"fate": "Relocated to Gulliver's Valley Resort",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Zamperla",
-"name": "Leonard's Flying Raft",
-"opened": "2003",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Junior Miami"
-},
-"ref": "Gulliver's World#Leonard's Flying Raft",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Mad Hatter's Tea Party",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "I.E. Park",
-"name": "Mad Hatter's Tea Party",
-"opened": "1993",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Teacups"
-},
-"ref": "Gulliver's World#Mad Hatter's Tea Party",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Munchkin Motors",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group / Supercar Leisure",
-"name": "Munchkin Motors",
-"opened": "1989",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Track Ride"
-},
-"ref": "Gulliver's World#Munchkin Motors",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Music Express",
-"park": "Gulliver's World",
-"raw": {
-"closed": "2013",
-"country": "UK",
-"fate": "Relocated to Gulliver's Valley Resort",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Music Express",
-"park": "Gulliver's World",
-"section": "Roller coasters › Closed",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Closed",
-"type": "Roundabout"
-},
-"ref": "Gulliver's World#Music Express",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Overdrive",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Overdrive",
-"opened": "2023",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Frisbee"
-},
-"ref": "Gulliver's World#Overdrive",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Pirate Ship",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Zamperla",
-"name": "Pirate Ship",
-"opened": "1995",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Pirate Ship"
-},
-"ref": "Gulliver's World#Pirate Ship",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Pirate's Cove",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Zamperla",
-"name": "Pirate's Cove",
-"opened": "2011",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Disk'O"
-},
-"ref": "Gulliver's World#Pirate's Cove",
 "source": "coasterpedia"
 },
 {
@@ -476427,7 +477022,7 @@
 "opened": "2006-05-13",
 "page": "Rocky Ridge Railway",
 "park": "Gulliver's World",
-"section": "Roller coasters › Closed",
+"section": "Defunct coasters",
 "source_table": "Gulliver's World",
 "state": null,
 "status": "Closed",
@@ -476451,7 +477046,7 @@
 "opened": "2004",
 "page": "Runaway Mine Train (Flamingo Land)",
 "park": "Gulliver's World",
-"section": "Roller coasters › Closed",
+"section": "Defunct coasters",
 "source_table": "Gulliver's World",
 "state": null,
 "status": "Closed",
@@ -476475,159 +477070,13 @@
 "opened": "1989",
 "page": "Runaway Train (Billing Aquadrome)",
 "park": "Gulliver's World",
-"section": "Roller coasters › Closed",
+"section": "Defunct coasters",
 "source_table": "Gulliver's World",
 "state": null,
 "status": "Closed",
 "type": "Kiddie"
 },
 "ref": "Gulliver's World#Runaway Train",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Safari Jeeps",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Safari Jeeps",
-"opened": "2000s",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Track Ride"
-},
-"ref": "Gulliver's World#Safari Jeeps",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Safari Swings",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Safari Swings",
-"opened": "2000",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Chair-O-Plane"
-},
-"ref": "Gulliver's World#Safari Swings",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Smuggler's Boating School",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"name": "Smuggler's Boating School",
-"opened": "2019 or 2020",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Boat Ride"
-},
-"ref": "Gulliver's World#Smuggler's Boating School",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Temple Raider",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "I.E. Park",
-"name": "Temple Raider",
-"opened": "2000",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Tracked Dark Ride"
-},
-"ref": "Gulliver's World#Temple Raider",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Togo Tower",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Togo Tower",
-"opened": "2017",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Dinghy Waterslides"
-},
-"ref": "Gulliver's World#Togo Tower",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Toy-town Ride",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "Gulliver's",
-"name": "Toy-town Ride",
-"opened": "1993",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Roundabout"
-},
-"ref": "Gulliver's World#Toy-town Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Tractor Ride",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Tractor Ride",
-"opened": "2007",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Track Ride"
-},
-"ref": "Gulliver's World#Tractor Ride",
 "source": "coasterpedia"
 },
 {
@@ -476645,34 +477094,13 @@
 "opened": "1999",
 "page": "Runaway Mine Train (Funland Hayling Island)",
 "park": "Gulliver's World",
-"section": "Roller coasters › Closed",
+"section": "Defunct coasters",
 "source_table": "Gulliver's World",
 "state": null,
 "status": "Closed",
 "type": "Wild Mouse"
 },
 "ref": "Gulliver's World#Wild Mine Ride",
-"source": "coasterpedia"
-},
-{
-"lat": 53.405689,
-"lon": -2.617837,
-"name": "Winged Monkeys",
-"park": "Gulliver's World",
-"raw": {
-"country": "UK",
-"location": "Warrington, Cheshire, England",
-"manufacturer": "SBF Visa Group",
-"name": "Winged Monkeys",
-"opened": "2025",
-"park": "Gulliver's World",
-"section": "Roller coasters › Operating",
-"source_table": "Gulliver's World",
-"state": null,
-"status": "Operating",
-"type": "Jets"
-},
-"ref": "Gulliver's World#Winged Monkeys",
 "source": "coasterpedia"
 },
 {
@@ -477695,6 +478123,33 @@
 {
 "lat": null,
 "lon": null,
+"name": "Happy Caterpillar",
+"park": "Warren Taylor",
+"raw": {
+"category1": "Kiddie",
+"class": "powered",
+"country": "UK",
+"image": "Caterpillar (Hemsby Fun Park) 2014 01.jpg",
+"inversions": "0",
+"layout": "Oval",
+"location": "Travelling",
+"manufacturer": "SBF Visa Group",
+"name": "Happy Caterpillar",
+"opened": "2025",
+"park": "Warren Taylor",
+"product": "Caterpillar Coaster",
+"riders/train": "20",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "pebsu3Pkg-8"
+},
+"ref": "Happy Caterpillar (Warren Taylor)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
 "name": "Happy Caterpiller",
 "park": "Paul Hart",
 "raw": {
@@ -477739,6 +478194,28 @@
 "units": "metric"
 },
 "ref": "Happy Chew Chew Train",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Happy Family Roller Coaster",
+"park": "Chuanlord Holiday Manor",
+"raw": {
+"class": "powered",
+"country": "China",
+"inversions": "0",
+"layout": "Double Helix",
+"location": "Shunde, Foshan, Guangdong",
+"name": "Happy Family Roller Coaster",
+"opened": "2024 or earlier",
+"park": "Chuanlord Holiday Manor",
+"riders/train": "20",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Happy Family Roller Coaster",
 "source": "coasterpedia"
 },
 {
@@ -478727,6 +479204,8 @@
 "name": "Heidi - The Coaster",
 "opened": "21 September 2019",
 "park": "Schneider & Co. oHG",
+"product": "Spinning Coaster",
+"product_variant": "Second generation",
 "restraints": "Lap-bars",
 "speed": "57",
 "status": "operating",
@@ -478735,6 +479214,36 @@
 "video": "QClzYDw8a6Y"
 },
 "ref": "Heidi - The Coaster",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Heidi Coaster",
+"park": "Ray Cammack Shows",
+"raw": {
+"category1": "Spinning",
+"category2": "Wild Mouse",
+"class": "roller",
+"country": "USA",
+"height": "43",
+"inversions": "0",
+"length": "1377",
+"lift/launch": "Chain lift hill",
+"location": "Travelling",
+"manufacturer": "Reverchon",
+"name": "Heidi Coaster",
+"opened": "2024",
+"park": "Ray Cammack Shows",
+"product": "Spinning Coaster",
+"product_variant": "Second generation",
+"riders/train": "4",
+"speed": "29.2",
+"status": "operating",
+"track_material": "Steel",
+"units": "imperial"
+},
+"ref": "Heidi Coaster",
 "source": "coasterpedia"
 },
 {
@@ -479085,6 +479594,30 @@
 "type": "Kiddie"
 },
 "ref": "Helter Skelter Fun Park#L'ilot Pirate",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Caterpillar",
+"park": "Hemsby Fun Park",
+"raw": {
+"class": "Powered",
+"closed": "2022",
+"country": "UK",
+"fate": "Travelling UK",
+"location": "Hemsby, Norfolk, England",
+"manufacturer": "SBF Visa Group",
+"name": "Caterpillar",
+"opened": "2003",
+"park": "Hemsby Fun Park",
+"section": "Defunct › Coasters",
+"source_table": "Hemsby Fun Park",
+"state": null,
+"status": "Closed",
+"type": "Kiddie"
+},
+"ref": "Hemsby Fun Park#Caterpillar",
 "source": "coasterpedia"
 },
 {
@@ -480501,6 +481034,30 @@
 "video": "ZqcKbNRIt_c"
 },
 "ref": "Hollywood Rip Ride Rockit",
+"source": "coasterpedia"
+},
+{
+"lat": 45.4766892962,
+"lon": 10.72434175666,
+"name": "Hollywood Tower",
+"park": "Movieland Park",
+"raw": {
+"caption": "Hollywood Tower in 2011",
+"category1": "Drop Tower",
+"coord_lat": "45.4766892962",
+"coord_long": "10.72434175666",
+"country": "Italy",
+"image": "Hollywood Tower (Movieland Park) 2011 01.jpg",
+"location": "Lago di Garda, Veneto",
+"manufacturer": "Intamin",
+"name": "Hollywood Tower",
+"opened": "October 2006",
+"park": "Movieland Park",
+"product": "Freefall",
+"status": "operating",
+"video": "QunEPgHPRgQ"
+},
+"ref": "Hollywood Tower",
 "source": "coasterpedia"
 },
 {
@@ -484137,17 +484694,20 @@
 "source": "coasterpedia"
 },
 {
-"lat": null,
-"lon": null,
+"lat": 39.80383,
+"lon": -74.984933,
 "name": "Jack Rabbit",
 "park": "Clementon Park",
 "raw": {
 "closed": "2002",
+"coord_lat": "39.803830",
+"coord_long": "-74.984933",
 "country": "USA",
 "designer": "John A. Miller",
 "height": "50",
 "image": "Jack Rabbit (Clementon Park) 2004 01.jpg",
 "inversions": "0",
+"layout": "Figure Eight",
 "length": "1380",
 "lift/launch": "Chain lift hill",
 "location": "Clementon",
@@ -484156,11 +484716,16 @@
 "opened": "1919",
 "park": "Clementon Park",
 "product": "Wooden Coaster",
+"restraints1": "Lap-bars",
+"riders/train": "18",
 "serialnumber": "28",
+"speed": "35",
 "state": "New Jersey",
 "status": "defunct",
 "track_material": "Wooden",
-"units": "imperial"
+"train_manufacturer": "PTC (1999 - 2002) ; Andrew Vettel (1919 - 1998)",
+"units": "imperial",
+"video": "TwT1Mgn3kco"
 },
 "ref": "Jack Rabbit (Clementon Park)",
 "source": "coasterpedia"
@@ -485233,6 +485798,28 @@
 "lat": null,
 "lon": null,
 "name": "Jet Coaster",
+"park": "Benyland",
+"raw": {
+"closed": "7 November 2022",
+"country": "Japan",
+"duration": "1:25",
+"inversions": "0",
+"location": "Sendai, Miyagi",
+"name": "Jet Coaster",
+"opened": "14 April 1968",
+"park": "Benyland",
+"status": "defunct",
+"track_material": "Steel",
+"units": "metric",
+"video": "NbR8WoUOdiM"
+},
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jet Coaster",
 "park": "Biwako Tower",
 "raw": {
 "closed": "2001 or later",
@@ -485734,7 +486321,7 @@
 "name1": "Jet Star",
 "opened": "2009",
 "park": "Lunapark Robland",
-"product": "Jet Star III",
+"product": "Jet Star II",
 "riders/hour": "900",
 "riders/train": "6",
 "status": "operating",
@@ -486464,6 +487051,32 @@
 "video": "K9kFkOM-zAA"
 },
 "ref": "Joker's Jinx",
+"source": "coasterpedia"
+},
+{
+"lat": 55.69603,
+"lon": 37.669311,
+"name": "Jokeride",
+"park": "Dream Island",
+"raw": {
+"category1": "Spinning",
+"class": "roller",
+"coord_lat": "55.69603",
+"coord_long": "37.669311",
+"country": "Russia",
+"inversions": "0",
+"length": "392",
+"location": "Moscow",
+"manufacturer": "Intamin",
+"name": "Jokeride",
+"opened": "2027",
+"park": "Dream Island",
+"speed": "60",
+"status": "Under construction",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Jokeride",
 "source": "coasterpedia"
 },
 {
@@ -487704,6 +488317,28 @@
 "source": "coasterpedia"
 },
 {
+"lat": null,
+"lon": null,
+"name": "Jungle Mouse",
+"park": "Chuanlord Holiday Manor",
+"raw": {
+"closed": "2015-2017",
+"country": "China",
+"inversions": "0",
+"lift/launch": "Chain lift hill",
+"location": "Shunde, Foshan, Guangdong",
+"name": "Jungle Mouse",
+"opened": "2007-2009",
+"park": "Chuanlord Holiday Manor",
+"status": "defunct",
+"track_material": "Steel",
+"units": "metric",
+"video": "pOq10AJghEk"
+},
+"ref": "Jungle Mouse (Chuanlord Holiday Manor)",
+"source": "coasterpedia"
+},
+{
 "lat": 37.29245,
 "lon": 127.198808,
 "name": "Jungle Mouse",
@@ -487783,6 +488418,30 @@
 "units": "metric"
 },
 "ref": "Jungle Mouse (Tianjin Amusement Park)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jungle Pulley",
+"park": "Chuanlord Holiday Manor",
+"raw": {
+"category1": "Spinning",
+"closed": "2024 or earlier",
+"country": "China",
+"inversions": "0",
+"location": "Shunde, Foshan, Guangdong",
+"manufacturer": "Zhongshan Jinbo Recreation Equipment",
+"name": "Jungle Pulley",
+"opened": "2016",
+"park": "Chuanlord Holiday Manor",
+"product": "ZXC-8A",
+"riders/train": "8",
+"status": "defunct",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
 "source": "coasterpedia"
 },
 {
@@ -488434,6 +489093,33 @@
 "video": "tzsX8pRmB7c"
 },
 "ref": "Jurassic River",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Jurassic Roller Coaster",
+"park": "Chuanlord Holiday Manor",
+"raw": {
+"category1": "Spinning",
+"country": "China",
+"height": "3.8",
+"inversions": "0",
+"length": "110",
+"lift/launch": "Tire propelled lift hill",
+"location": "Shunde, Foshan, Guangdong",
+"manufacturer": "Beijing Shibaolai Amusement Equipment",
+"name": "Jurassic Roller Coaster",
+"opened": "2024",
+"park": "Chuanlord Holiday Manor",
+"product": "Spin Roller Coaster",
+"riders/train": "16",
+"speed": "25",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Jurassic Roller Coaster",
 "source": "coasterpedia"
 },
 {
@@ -494410,6 +495096,28 @@
 {
 "lat": null,
 "lon": null,
+"name": "Caterpiller",
+"park": "Las Vegas Amusements",
+"raw": {
+"country": "UK",
+"location": "Barmouth, Gwynedd, Wales",
+"manufacturer": "DAL Amusement Ride Company",
+"name": "Caterpiller",
+"opened": "2006",
+"page": "Caterpiller (Barmouth Amusement Park)",
+"park": "Las Vegas Amusements",
+"section": "Roller coasters › Operating",
+"source_table": "Las Vegas Amusements",
+"state": null,
+"status": "Operating",
+"type": "Kiddie"
+},
+"ref": "Las Vegas Amusements#Caterpiller",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
 "name": "Laser Blaster",
 "park": "Window on China Theme Park",
 "raw": {
@@ -494685,7 +495393,6 @@
 "class": "Roller",
 "country": "France",
 "location": "Wavrechain-sous-Faulx, Hauts-de-France",
-"manufacturer": "Pinfari",
 "name": "Imoogi",
 "opened": "2016",
 "page": "Roller Coaster (Prishtina Park)",
@@ -495004,7 +495711,7 @@
 "name": "Legend of the Peaks",
 "opening": "2026",
 "park": "Dream Island",
-"product": "Vertical LSM Coaster",
+"product": "Vertical Launch Coaster",
 "product_variant": "1058",
 "section": "Explorers' Valley",
 "speed": "110",
@@ -496497,8 +497204,7 @@
 "name": "Lisebergbanan",
 "opened": "18 April 1987",
 "park": "Liseberg",
-"product": "Speed Racer",
-"product_variant": "Custom",
+"product": "Custom",
 "riders/hour": "2000",
 "riders/train": "22",
 "speed": "80",
@@ -500782,7 +501488,7 @@
 "country": "Sweden",
 "g-force": "2.5",
 "height": "33.5",
-"image": "File:Luna (Liseberg) 2021 01.jpg",
+"image": "Luna (Liseberg) 2026 01.jpeg",
 "inversions": "0",
 "length": "242",
 "location": "Gothenburg, Västra Götaland",
@@ -503180,6 +503886,35 @@
 "source": "coasterpedia"
 },
 {
+"lat": 22.88196,
+"lon": 113.285171,
+"name": "Magic Ring Vertical Coaster",
+"park": "Chuanlord Holiday Manor",
+"raw": {
+"coord_lat": "22.88196",
+"coord_long": "113.285171",
+"country": "China",
+"height": "46.2",
+"inversions": "2",
+"length": "180",
+"lift/launch": "Vertical Chain Lift Hill",
+"location": "Shunde, Foshan, Guangdong",
+"manufacturer": "Beijing Shibaolai Amusement Equipment",
+"name": "Magic Ring Vertical Coaster",
+"opened": "31 October 2013",
+"park": "Chuanlord Holiday Manor",
+"product": "Magic Roller Coaster",
+"riders/train": "12",
+"speed": "105",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "5X7QbgdwyW8"
+},
+"ref": "Magic Ring Vertical Coaster",
+"source": "coasterpedia"
+},
+{
 "lat": null,
 "lon": null,
 "name": "Roaring Tornado",
@@ -504992,6 +505727,25 @@
 "video2": "tz9zO6CEDsE"
 },
 "ref": "Mato Mainio",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Barbie Surf Ride",
+"park": "Mattel City",
+"raw": {
+"country": "USA",
+"location": "Glendale",
+"name": "Barbie Surf Ride",
+"park": "Mattel City",
+"section": "Under Construction › Roller Coasters",
+"source_table": "Mattel City",
+"state": "Arizona",
+"status": "Under construction",
+"type": "Spinning"
+},
+"ref": "Mattel City#Barbie Surf Ride",
 "source": "coasterpedia"
 },
 {
@@ -507767,7 +508521,7 @@
 {
 "lat": 44.187617,
 "lon": 0.575081,
-"name": "Mine de Thor",
+"name": "Zig Zag",
 "park": "Walygator Sud-Ouest",
 "raw": {
 "category1": "Wild Mouse",
@@ -507778,7 +508532,15 @@
 "lift/launch": "Chain lift hill",
 "location": "Roquefort, Nouvelle-Aquitaine",
 "manufacturer": "Zamperla",
-"name": "Mine de Thor",
+"name": "Zig Zag",
+"name1from": "2002",
+"name1to": "2011 or earlier",
+"name2": "Scratch",
+"name2from": "2011 or earlier",
+"name2to": "2020",
+"name3": "Mine de Thor",
+"name3from": "2021",
+"name3to": "present",
 "opened": "2002",
 "park": "Walygator Sud-Ouest",
 "product": "Zig Zag Coaster",
@@ -508276,6 +509038,29 @@
 "track_material": "Steel"
 },
 "ref": "Mini Costor",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Mini Cyclone",
+"park": "Benyland",
+"raw": {
+"country": "Japan",
+"inversions": "0",
+"lift/launch": "Chain lift hill",
+"location": "Sendai, Miyagi",
+"manufacturer": "Midgety Engineering",
+"name": "Mini Cyclone",
+"opened": "18 March 2023",
+"park": "Benyland",
+"riders/train": "16",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "2rpStOABL2U"
+},
+"ref": "Mini Cyclone",
 "source": "coasterpedia"
 },
 {
@@ -510339,6 +511124,30 @@
 {
 "lat": null,
 "lon": null,
+"name": "Montaña Dragón",
+"park": "Fantasilandia",
+"raw": {
+"class": "powered",
+"country": "Chile",
+"inversions": "0",
+"location": "Santiago, Santiago",
+"manufacturer": "Zamperla",
+"name": "Montaña Dragón",
+"opened": "2004 or earlier",
+"park": "Fantasilandia",
+"product": "Powered Coaster",
+"riders/train": "20",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "HEGIbK9wa10"
+},
+"ref": "Montaña Dragón (Fantasilandia)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
 "name": "Montaña Rusa",
 "park": "Babylon Park",
 "raw": {
@@ -511421,6 +512230,27 @@
 {
 "lat": null,
 "lon": null,
+"name": "Mountain Caterpillar Railway",
+"park": "Pleasureland Southport",
+"raw": {
+"category1": "Kiddie",
+"closed": "1938",
+"country": "UK",
+"inversions": "0",
+"location": "Southport, Merseyside, England",
+"name": "Mountain Caterpillar Railway",
+"opened": "1925",
+"park": "Pleasureland Southport",
+"status": "defunct",
+"track_material": "Wooden",
+"units": "metric"
+},
+"ref": "Mountain Caterpillar Railway",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
 "name": "Mountain Coaster",
 "park": "Cranmore Mountain Adventure Park",
 "raw": {
@@ -512046,6 +512876,34 @@
 "video2": "JC5STz3bIW4"
 },
 "ref": "Mr. Freeze: Reverse Blast (Mid America Adventure)",
+"source": "coasterpedia"
+},
+{
+"lat": 41.350472,
+"lon": -81.378703,
+"name": "Mr. Hyde's Nasty Fall",
+"park": "Geauga Lake & Wildwater Kingdom",
+"raw": {
+"caption": "Mr. Hyde's Nasty Fall in 2005",
+"category1": "Drop Tower",
+"closed": "October 30, 2005",
+"coord_lat": "41.350472",
+"coord_long": "-81.378703",
+"country": "USA",
+"height": "131",
+"image": "Mr. Hyde's Nasty Fall (Geauga Lake) 2005 01.jpg",
+"location": "Aurora",
+"manufacturer": "Intamin",
+"name": "Mr. Hyde's Nasty Fall",
+"opened": "May 10, 1997",
+"park": "Geauga Lake & Wildwater Kingdom",
+"product": "Freefall",
+"replaced": "Musik Express, Tilt-A-Whirl, Yukon Yahoo",
+"state": "Ohio",
+"status": "defunct",
+"units": "imperial"
+},
+"ref": "Mr. Hyde's Nasty Fall",
 "source": "coasterpedia"
 },
 {
@@ -514393,6 +515251,8 @@
 "name": "Nickelodeon Slime Streak",
 "opened": "October 25, 2019",
 "park": "Nickelodeon Universe American Dream",
+"product": "Big Dipper",
+"product_variant": "Custom",
 "riders/hour": "900",
 "riders/train": "20",
 "serialnumber": "442-00119",
@@ -524068,17 +524928,19 @@
 "park": "Prater",
 "raw": {
 "class": "Roller",
+"closed": "2025",
 "country": "Austria",
+"fate": "Travelling Germany",
 "location": "Vienna, Vienna",
 "manufacturer": "BHS",
 "name": "Olympia Looping",
-"opened": "2023 ; 12 March 2022 ; 28 March 2018 ; 25 March 2016",
+"opened": "2016",
 "page": "Olympia Looping",
 "park": "Prater",
-"section": "Roller coasters",
+"section": "Roller coasters › Closed",
 "source_table": "Prater",
 "state": null,
-"status": "Operating",
+"status": "Closed",
 "type": "Sit-Down"
 },
 "ref": "Prater#Olympia Looping",
@@ -524336,7 +525198,7 @@
 "name": "Crazy Caterpillar",
 "opened": "2008",
 "park": "Primrose Valley Holiday Park",
-"section": "Past attractions › Roller coasters",
+"section": "Defunct coasters",
 "source_table": "Primrose Valley Holiday Park",
 "state": null,
 "status": "Closed",
@@ -524359,7 +525221,7 @@
 "name": "Crazy Caterpillar",
 "opened": "2012",
 "park": "Primrose Valley Holiday Park",
-"section": "Past attractions › Roller coasters",
+"section": "Defunct coasters",
 "source_table": "Primrose Valley Holiday Park",
 "state": null,
 "status": "Closed",
@@ -524383,7 +525245,7 @@
 "opened": "2017",
 "page": "Wacky Worm (Reece Phillips)",
 "park": "Primrose Valley Holiday Park",
-"section": "Past attractions › Roller coasters",
+"section": "Defunct coasters",
 "source_table": "Primrose Valley Holiday Park",
 "state": null,
 "status": "Closed",
@@ -524406,7 +525268,7 @@
 "name": "Wild West Mine Train",
 "opened": "2004",
 "park": "Primrose Valley Holiday Park",
-"section": "Past attractions › Roller coasters",
+"section": "Defunct coasters",
 "source_table": "Primrose Valley Holiday Park",
 "state": null,
 "status": "Closed",
@@ -526764,6 +527626,32 @@
 "video": "p7qJBrgyIks"
 },
 "ref": "Raik",
+"source": "coasterpedia"
+},
+{
+"lat": 25.0224794,
+"lon": 67.3115005,
+"name": "Rail Blazer",
+"park": "Bahria Adventure Land",
+"raw": {
+"coord_lat": "25.0224794",
+"coord_long": "67.3115005",
+"country": "Pakistan",
+"inversions": "0",
+"lift/launch": "Chain lift hill",
+"location": "Karachi, Sindh",
+"manufacturer": "Preston & Barbieri",
+"name": "Rail Blazer",
+"opened": "1 November 2019",
+"park": "Bahria Adventure Land",
+"product": "Anaconda",
+"product_variant": "58m x 26m Extended",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric",
+"video": "nyeF7vYQk7Q"
+},
+"ref": "Rail Blazer (Bahria Adventure Land)",
 "source": "coasterpedia"
 },
 {
@@ -531105,6 +531993,7 @@
 "manufacturer": "Bolliger & Mabillard",
 "min_height": "140",
 "name": "Rokan",
+"opening": "2027",
 "park": "Energylandia",
 "product": "Wing Coaster",
 "product_variant": "Custom",
@@ -531175,6 +532064,31 @@
 "units": "metric"
 },
 "ref": "Roller Castor",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Roller Coaster",
+"park": "Adventureland",
+"raw": {
+"category1": "Kiddie",
+"closed": "1980 or earlier",
+"country": "USA",
+"inversions": "0",
+"layout": "Oval",
+"location": "Farmingdale",
+"manufacturer": "Allan Herschell Company",
+"name": "Roller Coaster",
+"opened": "1962-1964",
+"park": "Adventureland",
+"product": "Little Dipper",
+"state": "New York",
+"status": "defunct",
+"track_material": "Steel",
+"units": "imperial"
+},
+"ref": "Roller Coaster (Adventureland)",
 "source": "coasterpedia"
 },
 {
@@ -536843,8 +537757,8 @@
 "name": "Sandy's Blasting Bronco",
 "opened": "October 1, 2020",
 "park": "Nickelodeon Universe American Dream",
-"product": "LSM Launch Coaster",
-"product_variant": "Custom",
+"product": "Vertical LSM Coaster",
+"product_variant": "28m",
 "rider_inversions": "8",
 "riders/train": "12",
 "serialnumber": "5134",
@@ -537924,6 +538838,26 @@
 "units": "imperial"
 },
 "ref": "Scenic Railway (Luna Park, Ohio)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Scenic Railway",
+"park": "Pleasureland Southport",
+"raw": {
+"closed": "1938",
+"country": "UK",
+"inversions": "0",
+"location": "Southport, Merseyside, England",
+"name": "Scenic Railway",
+"opened": "1922",
+"park": "Pleasureland Southport",
+"status": "defunct",
+"track_material": "Wooden",
+"units": "metric"
+},
+"ref": "Scenic Railway (Pleasureland Southport)",
 "source": "coasterpedia"
 },
 {
@@ -540822,6 +541756,32 @@
 "units": "metric"
 },
 "ref": "Shenzhou Coaster",
+"source": "coasterpedia"
+},
+{
+"lat": 22.880602,
+"lon": 113.284075,
+"name": "Shenzhou Surfing",
+"park": "Chuanlord Holiday Manor",
+"raw": {
+"category1": "Shuttle",
+"category2": "Kiddie",
+"coord_lat": "22.880602",
+"coord_long": "113.284075",
+"country": "China",
+"inversions": "0",
+"location": "Shunde, Foshan, Guangdong",
+"manufacturer": "Chengdu Xindu Xin'an Playingment",
+"name": "Shenzhou Surfing",
+"opened": "2017-2018",
+"park": "Chuanlord Holiday Manor",
+"product": "Wave Shuttle",
+"status": "operating",
+"track_material": "Steel",
+"tracks": "4",
+"units": "metric"
+},
+"ref": "Shenzhou Surfing",
 "source": "coasterpedia"
 },
 {
@@ -543839,6 +544799,33 @@
 "source": "coasterpedia"
 },
 {
+"lat": 29.675131,
+"lon": -95.40685,
+"name": "SkyScreamer",
+"park": "Six Flags AstroWorld",
+"raw": {
+"category1": "Drop Tower",
+"closed": "1997",
+"coord_lat": "29.675131",
+"coord_long": "-95.406850",
+"country": "USA",
+"height": "131",
+"location": "Houston",
+"manufacturer": "Intamin",
+"name": "SkyScreamer",
+"opened": "1983",
+"park": "Six Flags AstroWorld",
+"product": "Freefall",
+"replacement": "Taz's Texas Tornado",
+"section": "Mexicana",
+"state": "Texas",
+"status": "defunct",
+"units": "imperial"
+},
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia"
+},
+{
 "lat": 22.073835,
 "lon": 113.110577,
 "name": "Skycar",
@@ -546048,6 +547035,7 @@
 "class": "roller",
 "closed": "2015",
 "country": "South Korea",
+"inversions": "2",
 "location": "Gyeongju, Gyeongsangbuk-do",
 "manufacturer": "Senyo Kogyo",
 "name": "Space 2000",
@@ -548537,6 +549525,31 @@
 "track_material": "Steel"
 },
 "ref": "Spinning Coaster (Curry's Fun Park Portrush)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Spinning Coaster",
+"park": "Dai Nam Wonderland",
+"raw": {
+"category1": "Spinning",
+"country": "Vietnam",
+"inversions": "0",
+"lift/launch": "Chain lift hill",
+"location": "Thủ Dầu Một, Bình Dương",
+"manufacturer": "Jinma Rides",
+"name": "Spinning Coaster",
+"opened": "11 September 2008",
+"park": "Dai Nam Wonderland",
+"product": "Spinning Coaster",
+"product_variant": "ZXC-24A",
+"riders/train": "4",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Spinning Coaster (Dai Nam Wonderland)",
 "source": "coasterpedia"
 },
 {
@@ -551988,7 +553001,7 @@
 "name": "Storm",
 "opened": "17 February 2022",
 "park": "Dubai Hills Mall",
-"product": "LSM Launch Coaster - Vertical LSM Coaster",
+"product": "LSM Launch Coaster - Vertical Launch Coaster",
 "product_variant": "Custom",
 "speed": "77",
 "status": "operating",
@@ -552562,6 +553575,33 @@
 "source": "coasterpedia"
 },
 {
+"lat": 40.137256,
+"lon": -74.443144,
+"name": "Stuntman's Freefall",
+"park": "Six Flags Great Adventure",
+"raw": {
+"category1": "Drop Tower",
+"closed": "2006",
+"coord_lat": "40.137256",
+"coord_long": "-74.443144",
+"country": "USA",
+"height": "131",
+"image": "Stuntman's Freefall (Six Flags Great Adventure) 2005 01.jpg",
+"location": "Jackson",
+"manufacturer": "Intamin",
+"name": "Stuntman's Freefall",
+"opened": "March 31, 1983",
+"park": "Six Flags Great Adventure",
+"product": "Freefall",
+"state": "New Jersey",
+"status": "defunct",
+"units": "imperial",
+"video": "2XmiIc2ZzSM"
+},
+"ref": "Stuntman's Freefall",
+"source": "coasterpedia"
+},
+{
 "lat": 43.099432,
 "lon": 141.204734,
 "name": "Summer Coaster",
@@ -552637,22 +553677,22 @@
 {
 "lat": 9.9518578828,
 "lon": 104.0165573992,
-"name": "Unknown",
+"name": "Sau Sieu Toc Zoompillar",
 "park": "Sun World Hon Thom Nature Park",
 "raw": {
 "country": "Vietnam",
 "location": "Phú Quốc, Kiên Giang",
 "manufacturer": "Zierer",
-"name": "Unknown",
+"name": "Sau Sieu Toc Zoompillar",
 "opening": "2026 or later",
 "park": "Sun World Hon Thom Nature Park",
 "section": "Upcoming › Coasters",
 "source_table": "Sun World Hon Thom Nature Park",
 "state": null,
 "status": "Under construction",
-"type": "Sit Down"
+"type": "Kiddie"
 },
-"ref": "Sun World Hon Thom Nature Park#Unknown",
+"ref": "Sun World Hon Thom Nature Park#Sau Sieu Toc Zoompillar",
 "source": "coasterpedia"
 },
 {
@@ -554951,6 +555991,25 @@
 "lat": null,
 "lon": null,
 "name": "Switchback Railway",
+"park": "Pleasureland Southport",
+"raw": {
+"country": "UK",
+"inversions": "0",
+"location": "Southport, Merseyside, England",
+"name": "Switchback Railway",
+"opened": "1895",
+"park": "Pleasureland Southport",
+"status": "defunct",
+"track_material": "Wooden",
+"units": "metric"
+},
+"ref": "Switchback Railway (Pleasureland Southport)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Switchback Railway",
 "park": "Wonderland City",
 "raw": {
 "closed": "1911",
@@ -555127,7 +556186,7 @@
 "lat": 40.5907053,
 "lon": -73.9947435,
 "name": "TL*3 Coaster",
-"park": "Adventurers Family Entertainment Center",
+"park": "Adventurers Park",
 "raw": {
 "category1": "Kiddie",
 "coord_lat": "40.5907053",
@@ -555140,7 +556199,7 @@
 "manufacturer": "D.P.V. Rides",
 "name": "TL*3 Coaster",
 "opened": "2007",
-"park": "Adventurers Family Entertainment Center",
+"park": "Adventurers Park",
 "product": "Brucomela",
 "riders/train": "24",
 "state": "New York",
@@ -560726,18 +561785,22 @@
 "lift/launch": "Chain lift hill",
 "location": "Branson",
 "manufacturer": "Arrow Dynamics",
+"min_height": "42",
+"min_height_unaccompanied": "48",
 "name": "Thunderation",
 "opened": "April 10, 1993",
 "park": "Silver Dollar City",
 "product": "Runaway Train",
+"restraints1": "Lap-bars",
 "riders/train": "36",
+"section": "Valley Road",
 "speed": "48",
 "state": "Missouri",
 "status": "operating",
 "support_material": "Wooden",
 "track_material": "Steel",
 "units": "imperial",
-"video": "Yz72Bjc0_oU"
+"video": "mfimf6-2HbE"
 },
 "ref": "Thunderation",
 "source": "coasterpedia"
@@ -562447,6 +563510,8 @@
 "name": "Time Machine the Coaster",
 "opened": "2 July 2021",
 "park": "Buwalda",
+"product": "Spinning Coaster",
+"product_variant": "Second generation",
 "restraints": "Shared lap-bars",
 "speed": "47",
 "status": "operating",
@@ -565929,7 +566994,7 @@
 {
 "lat": 48.002178,
 "lon": 0.254614,
-"name": "Train de la Mine",
+"name": "Papéa Express",
 "park": "Papéa Parc",
 "raw": {
 "coord_lat": "48.002178",
@@ -565939,7 +567004,12 @@
 "lift/launch": "Chain lift hill",
 "location": "Yvré-l'Evêque, Pays de la Loire",
 "manufacturer": "Soquet",
-"name": "Train de la Mine",
+"name": "Papéa Express",
+"name1from": "1995",
+"name1to": "2010-2011",
+"name2": "Train de la Mine",
+"name2from": "2010-2011",
+"name2to": "present",
 "opened": "1995",
 "park": "Papéa Parc",
 "status": "operating",
@@ -566358,6 +567428,30 @@
 "type": "Powered"
 },
 "ref": "Transworld#Dragon",
+"source": "coasterpedia"
+},
+{
+"lat": 55.696465,
+"lon": 37.673172,
+"name": "Treasure Mine",
+"park": "Dream Island",
+"raw": {
+"category1": "Kiddie",
+"coord_lat": "55.696465",
+"coord_long": "37.673172",
+"country": "Russia",
+"inversions": "0",
+"layout": "Wacky Worm",
+"lift/launch": "Chain lift hill",
+"location": "Moscow City",
+"name": "Treasure Mine",
+"opened": "1 August 2026",
+"park": "Dream Island",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Treasure Mine",
 "source": "coasterpedia"
 },
 {
@@ -567624,7 +568718,7 @@
 "park": "Brighton Palace Pier",
 "product": "ZL42",
 "riders/train": "12",
-"status": "standing but not operating",
+"status": "under refurbishment",
 "track_material": "Steel",
 "units": "metric",
 "video": "jQ_22ENfZqo"
@@ -572334,7 +573428,8 @@
 "section": "Present coasters",
 "source_table": "VinWonders (Hội An)",
 "state": null,
-"status": "Operating"
+"status": "Operating",
+"type": "Sit Down"
 },
 "ref": "VinWonders (Hội An)#Lost Valley",
 "source": "coasterpedia"
@@ -576130,6 +577225,33 @@
 "units": "imperial"
 },
 "ref": "Whirlwind Racer (Riverside Park)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Whirlwind in the Jungle",
+"park": "Dream Island",
+"raw": {
+"category1": "Spinning",
+"category2": "Indoor",
+"country": "Russia",
+"inversions": "0",
+"layout": "Figure Eight",
+"lift/launch": "Tire propelled lift hill",
+"location": "Moscow City",
+"manufacturer": "SBF Visa Group",
+"name": "Whirlwind in the Jungle",
+"opened": "2024",
+"park": "Dream Island",
+"product": "Spinning Coasters",
+"product_variant": "MX608 Park Model B",
+"riders/train": "16",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Whirlwind in the Jungle",
 "source": "coasterpedia"
 },
 {
@@ -580453,6 +581575,34 @@
 "source": "coasterpedia"
 },
 {
+"lat": 32.757219,
+"lon": -97.068333,
+"name": "Wildcatter",
+"park": "Six Flags Over Texas",
+"raw": {
+"category1": "Drop Tower",
+"closed": "2007",
+"coord_lat": "32.757219",
+"coord_long": "-97.068333",
+"country": "USA",
+"height": "131",
+"image": "Wildcatter (Six Flags Over Texas) 2006 01.jpg",
+"location": "Arlington",
+"manufacturer": "Intamin",
+"name": "Wildcatter",
+"opened": "1982",
+"park": "Six Flags Over Texas",
+"product": "Freefall",
+"replacement": "Pandemonium",
+"state": "Texas",
+"status": "defunct",
+"units": "imperial",
+"video": "1JXoWhKmo9w"
+},
+"ref": "Wildcatter",
+"source": "coasterpedia"
+},
+{
 "lat": 43.844142,
 "lon": -79.543143,
 "name": "Wilde Beast",
@@ -581712,13 +582862,13 @@
 "lat": 10.0264067622,
 "lon": 76.3930466052,
 "name": "Termite Coaster",
-"park": "Wonderla Amusement Park Kochi",
+"park": "Veega Land",
 "raw": {
 "country": "India",
 "location": "Kochi, Kerala",
 "name": "Termite Coaster",
 "opened": "2000-04-04",
-"park": "Wonderla Amusement Park Kochi",
+"park": "Veega Land",
 "section": "Operating › Coasters",
 "source_table": "Wonderla Amusement Park Kochi",
 "state": null,
@@ -581732,13 +582882,13 @@
 "lat": 10.0264067622,
 "lon": 76.3930466052,
 "name": "VR Coaster",
-"park": "Wonderla Amusement Park Kochi",
+"park": "Veega Land",
 "raw": {
 "country": "India",
 "location": "Kochi, Kerala",
 "name": "VR Coaster",
 "opened": "2026 or earlier",
-"park": "Wonderla Amusement Park Kochi",
+"park": "Veega Land",
 "section": "Operating › Coasters",
 "source_table": "Wonderla Amusement Park Kochi",
 "state": null,
@@ -581752,13 +582902,13 @@
 "lat": 10.0264067622,
 "lon": 76.3930466052,
 "name": "Wonder Splash",
-"park": "Wonderla Amusement Park Kochi",
+"park": "Veega Land",
 "raw": {
 "country": "India",
 "location": "Kochi, Kerala",
 "name": "Wonder Splash",
 "opened": "2008 or earlier",
-"park": "Wonderla Amusement Park Kochi",
+"park": "Veega Land",
 "section": "Operating › Coasters",
 "source_table": "Wonderla Amusement Park Kochi",
 "state": null,
@@ -582736,6 +583886,30 @@
 "track_material": "Steel"
 },
 "ref": "Worm Around (Fantawild Dreamland Xiamen)",
+"source": "coasterpedia"
+},
+{
+"lat": null,
+"lon": null,
+"name": "Worm Coaster",
+"park": "Bahria Adventure Land",
+"raw": {
+"country": "Pakistan",
+"inversions": "0",
+"layout": "Oval",
+"location": "Karachi, Sindh",
+"manufacturer": "Jinma Rides",
+"name": "Worm Coaster",
+"opened": "1 November 2019",
+"park": "Bahria Adventure Land",
+"product": "Fruit Worm Coaster",
+"product_variant": "RHC-6B",
+"riders/train": "6",
+"status": "operating",
+"track_material": "Steel",
+"units": "metric"
+},
+"ref": "Worm Coaster (Bahria Adventure Land)",
 "source": "coasterpedia"
 },
 {
@@ -584783,7 +585957,8 @@
 "name": "Zooom!",
 "opened": "2 July 2011",
 "park": "Flamingo Land",
-"product": "Custom Air Force",
+"product": "Air Force",
+"product_variant": "Custom",
 "restraints": "Lap-bars",
 "riders/train": "24",
 "section": "Swoosh!",
@@ -598736,6 +599911,38 @@
 {
 "lat": null,
 "lon": null,
+"name": "Nemesis Inferno",
+"park": "Thorpe Park",
+"raw": {
+"antriebsart": "Kettenlifthill",
+"bild": "Nemesis Inferno.jpg",
+"designer": "Ingenieurbüro Stengel GmbH",
+"elemente": "Tunnel,; Looping,; Zero-g-Roll,; Interlocking Corkscrews",
+"eröffnung": "5. April 2003",
+"fahrzeit": "1:43",
+"freizeitpark": "Thorpe Park",
+"g-kraft": "4,5",
+"geschwindigkeit": "77",
+"hersteller": "Bolliger & Mabillard",
+"höhe": "29",
+"inversionen": "4",
+"länge": "750",
+"modell": "Inverted Coaster",
+"name": "Nemesis Inferno",
+"ort": "Chertsey, Surrey, UK",
+"sitzplätze": "4",
+"sitzreihen": "1",
+"themenbereich": "Calypso Quay",
+"typ": "Stahl – inverted",
+"wagen": "7",
+"züge": "2"
+},
+"ref": "Nemesis Inferno",
+"source": "dewiki"
+},
+{
+"lat": null,
+"lon": null,
 "name": "Nemesis Reborn",
 "park": "Alton Towers",
 "raw": {
@@ -598769,39 +599976,7 @@
 "wagen": "8",
 "züge": "2"
 },
-"ref": "Nemesis (Alton Towers)",
-"source": "dewiki"
-},
-{
-"lat": null,
-"lon": null,
-"name": "Nemesis Inferno",
-"park": "Thorpe Park",
-"raw": {
-"antriebsart": "Kettenlifthill",
-"bild": "Nemesis Inferno.jpg",
-"designer": "Ingenieurbüro Stengel GmbH",
-"elemente": "Tunnel,; Looping,; Zero-g-Roll,; Interlocking Corkscrews",
-"eröffnung": "5. April 2003",
-"fahrzeit": "1:43",
-"freizeitpark": "Thorpe Park",
-"g-kraft": "4,5",
-"geschwindigkeit": "77",
-"hersteller": "Bolliger & Mabillard",
-"höhe": "29",
-"inversionen": "4",
-"länge": "750",
-"modell": "Inverted Coaster",
-"name": "Nemesis Inferno",
-"ort": "Chertsey, Surrey, UK",
-"sitzplätze": "4",
-"sitzreihen": "1",
-"themenbereich": "Calypso Quay",
-"typ": "Stahl – inverted",
-"wagen": "7",
-"züge": "2"
-},
-"ref": "Nemesis Inferno",
+"ref": "Nemesis Reborn",
 "source": "dewiki"
 },
 {
@@ -598824,6 +599999,7 @@
 "kapazität": "1700",
 "kosten": "5 Mio. DM",
 "länge": "741",
+"modell": "Looping Racer",
 "name": "Nessie",
 "ort": "Sierksdorf, Schleswig-Holstein, Deutschland",
 "sitzplätze": "2",
@@ -598832,7 +600008,7 @@
 "themenbereich": "Bezauberndes Britannien",
 "typ": "Stahl – sitzend",
 "wagen": "7",
-"züge": "3"
+"züge": "2 (vor Umgestaltung 2019 3 Züge)"
 },
 "ref": "Nessie (Hansa-Park)",
 "source": "dewiki"
@@ -610503,6 +611679,7 @@
 "park": "Fun Spot Amusement Park & Zoo",
 "raw": {
 "caption": "Afterburner",
+"carspertrain": "4",
 "closed": "2008",
 "designer": "Arrow Development",
 "drop_ft": "47",
@@ -610519,9 +611696,12 @@
 "name": "Afterburner",
 "opened": "1991",
 "restriction_in": "48",
+"ridersperrow": "2",
+"rowspercar": "2",
 "speed_mph": "45",
 "status": "Removed",
 "track": "Launched Loop",
+"trains": "1",
 "type": "Steel",
 "type2": "Launched",
 "type3": "Shuttle"
@@ -611744,12 +612924,12 @@
 "park": "Six Flags Great Adventure",
 "raw": {
 "capacity": "900",
-"caption": "Barrels O' Fun in 2014, when it was Ragin' Cajun at Six Flags America.",
+"caption": "Barrels O' Fun in July 2026",
 "carspertrain": "1",
 "duration": "1:30",
 "gforce": "2.5",
 "height_ft": "42.7",
-"image": "Ragin' Cajun (Six Flags America) 1.jpg",
+"image": "Barrels O Fun at Great Adventure.png",
 "imagedimensions": "250px",
 "inversions": "0",
 "length_ft": "1377.9",
@@ -614125,6 +615305,7 @@
 "name": "Comet",
 "park": "Waldameer & Water World",
 "raw": {
+"caption": "The ride's first drop in 2008",
 "carspertrain": "4",
 "designer": "Herbert Paul Schmeck",
 "drop_ft": "25",
@@ -615045,7 +616226,7 @@
 "model": "SLC (689m Standard)",
 "name": "DareDeviler",
 "opened": "1995",
-"previousnames": "Top Gun (1995–2007); Flight Deck (2008-2025)",
+"previousnames": "Top Gun (1995–2007); Flight Deck (2008–2025)",
 "restriction_cm": "132-198",
 "ridersperrow": "2",
 "rowspercar": "1",
@@ -621040,7 +622221,7 @@
 "park": "Thorpe Park",
 "raw": {
 "accessible": "available",
-"angle": "92.5",
+"angle": "91",
 "capacity": "1000",
 "caption": "Hyperia (May 2024)",
 "carspertrain": "5",
@@ -621718,6 +622899,7 @@
 "manufacturer": "Harry C. Baker",
 "name": "Jack Rabbit",
 "opened": "June 18, 1920",
+"restraint": "Seat belt",
 "restriction_in": "42",
 "ridersperrow": "2",
 "rowspercar": "3",
@@ -621749,12 +622931,13 @@
 "manufacturer": "Harry C. Baker",
 "name": "Jack Rabbit",
 "opened": "1920",
+"restraint": "Lap bar",
 "restriction_in": "48",
 "ridersperrow": "2",
 "rowspercar": "2",
 "speed_mph": "42",
 "status": "Operating",
-"track": "Terrain, Out and Back",
+"track": "Terrain, out-and-back",
 "trains": "1",
 "type": "Wood"
 },
@@ -625243,17 +626426,18 @@
 "acceleration_in": "4.5",
 "acceleration_mph": "55",
 "capacity": "1344",
-"caption": "MonteZOOMa on the tower right after the loop",
+"caption": "A train on the second spike of Montezooma: The Forbidden Fortress",
 "carspertrain": "12",
 "closed": "February 8, 2022 (original)",
 "designer": "Werner Stengel",
 "duration": "0:36 (original), 0:54 (post-refurbishment, classic cycle)",
 "height_ft": "148",
-"image": "Montezoomas_Revenge_(Knotts_Berry_Farm).jpg",
+"image": "Montezooma - The Forbidden Fortress backwards spike.jpg",
 "inversions": "1",
 "length_ft": "800",
 "lift": "Flywheel launch (original) LSM (revival)",
 "location": "Knott's Berry Farm",
+"logo": "Montezooma - The Forbidden Fortress logo.jpg",
 "manufacturer": "Anton Schwarzkopf",
 "model": "Shuttle Loop - Flywheel",
 "name": "MonteZOOMa: The Forbidden Fortress",
@@ -625766,7 +626950,7 @@
 "restriction_cm": "140",
 "ridersperrow": "4",
 "rowspercar": "1",
-"section": "The Jungle",
+"section": "Calypso Quay",
 "speed_mph": "50",
 "status": "Operating",
 "trains": "2",
@@ -629812,7 +630996,7 @@
 "caption": "The Scenic Railway in 2016",
 "closed": "2024-08-11",
 "custom_label_1": "Trains",
-"custom_value_1": "2 trains with 3 cars; riders are arranged 2 across in 5 rows, except for the second car with the brakeman's seat in 4 rows, for a total of 28 riders per train.",
+"custom_value_1": "2 trains with 3 cars; riders were arranged 2 across in 5 rows, except for the second car with the brakeman's seat in 4 rows, for a total of 28 riders per train.",
 "drop_ft": "40",
 "duration": "4 minutes",
 "height_ft": "40",
@@ -632025,7 +633209,7 @@
 "single_rider": "available",
 "speed_mph": "44",
 "status": "Operating",
-"trains": "4",
+"trains": "5 ( max 4 train operation )",
 "transfer_accessible": "yes",
 "type": "Steel",
 "type2": "Launched",
@@ -639909,7 +641093,7 @@
 "manufacturer": "Taft Broadcasting Company",
 "name": "Wilde Beast",
 "opened": "1981",
-"previousnames": "Wilde Beast (1981-1996), then Wild Beast (1997-2018)",
+"previousnames": "Wilde Beast (1981–1996), then Wild Beast (1997–2018)",
 "restriction_cm": "122",
 "ridersperrow": "2",
 "rowspercar": "2",
@@ -689282,8 +690466,8 @@
 "source": "osm"
 },
 {
-"lat": 20.7239296,
-"lon": -103.3123353,
+"lat": 20.7239417,
+"lon": -103.3123197,
 "name": "Tornado",
 "park": null,
 "raw": {
@@ -701151,7 +702335,7 @@
 "układ pociągu": "8 × 2 os. w rzędzie",
 "www": "https://energylandia.pl/atrakcje/strefa-ekstremalna/rollercoaster-formula/",
 "wysokość": "24,8 m",
-"zdjęcie": "Energylandia_-_Formu%C5%82a,_Dragon_2018.jpg"
+"zdjęcie": "Energylandia - Formuła, Dragon 2018.jpg"
 },
 "ref": "Formuła (kolejka górska)",
 "source": "plwiki"
@@ -701699,7 +702883,7 @@
 "name": "Mayan",
 "park": "Energylandia",
 "raw": {
-"czas przejazdu": "1m 36s",
+"czas przejazdu": "1 min 36 s",
 "data otwarcia": "12 września 2015",
 "długość": "689 m",
 "inwersje": "roll-over (2 inw.), sidewinder, 2 × inline twist",
@@ -701713,7 +702897,7 @@
 "nazwa parku": "Energylandia",
 "producent": "Vekoma",
 "projektant": "Peter Clerx",
-"przepustowość": "1040 pas./h",
+"przepustowość": "1040 os./h",
 "prędkość": "80 km/h",
 "status": "działa",
 "typ": "stalowa odwrócona",
@@ -702576,7 +703760,7 @@
 "name": "Zadra",
 "park": "Energylandia",
 "raw": {
-"czas przejazdu": "1 m 50 s",
+"czas przejazdu": "1 min 50 s",
 "data otwarcia": "22 sierpnia 2019",
 "długość": "1 316 m",
 "inwersje": "zero-g-stall, step-up under flip, zero-g-roll",
@@ -702592,7 +703776,7 @@
 "nazwa parku": "Energylandia",
 "producent": "Rocky Mountain Construction",
 "projektant": "Alan Schilke",
-"przepustowość": "1 050 pas./h",
+"przepustowość": "1 050 os./h",
 "prędkość": "121 km/h",
 "status": "działa",
 "typ": "hybrydowy hyper coaster",
@@ -703608,13 +704792,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 4732,
-"method": "approved",
-"ref": "Adventureland (USA-New York)#Little Dipper",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 5318,
 "method": "approved",
 "ref": "Adventureland (USA-New York)#Toboggan",
@@ -703632,6 +704809,13 @@
 "coaster_id": 3837,
 "method": "name+park",
 "ref": "Aerial Subway",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6521,
+"method": "name+park",
+"ref": "Aero 5",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -704773,20 +705957,6 @@
 "coaster_id": 4741,
 "method": "name+park",
 "ref": "Bagatelle#Grand Huit",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5098,
-"method": "name+park",
-"ref": "Bahria Adventure Land#Rail Blazer",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5099,
-"method": "name+park",
-"ref": "Bahria Adventure Land#Worm Coaster",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -706016,6 +707186,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5765,
+"method": "name+park",
+"ref": "Black Hole Coaster (Dream World)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3697,
 "method": "name+park",
 "ref": "Black Hole Express",
@@ -706565,13 +707742,6 @@
 "coaster_id": 2087,
 "method": "name+park",
 "ref": "Boomerang (Fantasilandia)",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 2845,
-"method": "name+park",
-"ref": "Boomerang (Floraland Continent Park)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -707794,6 +708964,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 4814,
+"method": "name+park",
+"ref": "Car City (Fantasilandia)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 593,
 "method": "name+park",
 "ref": "Carolina Cyclone",
@@ -707958,13 +709135,6 @@
 "coaster_id": 2477,
 "method": "name+park",
 "ref": "Caterpillar (Family Park Skazka)",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 3653,
-"method": "name+park",
-"ref": "Caterpillar (Hemsby Fun Park)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -708497,34 +709667,6 @@
 "coaster_id": 5163,
 "method": "name+park",
 "ref": "Chuangyi Future City Amusement Park#Jungle Mouse",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5861,
-"method": "name+park",
-"ref": "Chuanlord Holiday Manor#Jungle Mouse",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5862,
-"method": "name+park",
-"ref": "Chuanlord Holiday Manor#Jungle Pulley",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5863,
-"method": "name+park",
-"ref": "Chuanlord Holiday Manor#Magic Ring Vertical Coaster",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5864,
-"method": "name+park",
-"ref": "Chuanlord Holiday Manor#Shenzhou Surfing",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -710881,6 +712023,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 87,
+"method": "approved",
+"ref": "Demon Drop",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 5375,
 "method": "name+park",
 "ref": "Dennlys Parc#Tornado",
@@ -711087,6 +712236,13 @@
 "coaster_id": 2671,
 "method": "name+park",
 "ref": "Dino Rong",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 6684,
+"method": "name+park",
+"ref": "Dino Tracker",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -712197,13 +713353,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 5290,
-"method": "name+park",
-"ref": "Dragon Roller Coaster",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 919,
 "method": "name+park",
 "ref": "Dragon Roller Coaster (Energylandia)",
@@ -712214,6 +713363,13 @@
 "coaster_id": 1,
 "method": "approved",
 "ref": "Dragon Roller Coaster (Pixieland Amusement Park)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5290,
+"method": "name+park",
+"ref": "Dragon Roller Coaster (Tangxia Guanguang Park)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -712512,6 +713668,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6651,
+"method": "approved",
+"ref": "Drayton Manor Resort#Jumbo Jet",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 6653,
 "method": "name+park",
 "ref": "Drayton Manor Resort#Klondike Gold Mine",
@@ -712550,13 +713713,6 @@
 "coaster_id": 930,
 "method": "name+park",
 "ref": "Dream Hunters Society",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5765,
-"method": "name+park",
-"ref": "Dream World (Thailand)#Black Hole Coaster",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -713079,6 +714235,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 7021,
+"method": "approved",
+"ref": "Elevador",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 2300,
 "method": "name+park",
 "ref": "Elf",
@@ -713535,31 +714698,17 @@
 },
 {
 "coaster_id": 5806,
-"method": "name+park",
+"method": "approved",
 "ref": "Fabrikus World#Pomme",
 "source": "coasterpedia",
-"status": "ambiguous"
-},
-{
-"coaster_id": 6668,
-"method": "name+park",
-"ref": "Fabrikus World#Pomme",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
-"coaster_id": 5807,
-"method": "name+park",
-"ref": "Fabrikus World#Wilde Maus",
-"source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 6669,
-"method": "name+park",
+"method": "approved",
 "ref": "Fabrikus World#Wilde Maus",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 3412,
@@ -714052,23 +715201,9 @@
 "status": "linked"
 },
 {
-"coaster_id": 4814,
-"method": "name+park",
-"ref": "Fantasilandia#Car City",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 4815,
 "method": "name+park",
 "ref": "Fantasilandia#Cyclon",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 4816,
-"method": "name+park",
-"ref": "Fantasilandia#Montaña Dragón",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -714507,8 +715642,8 @@
 "status": "linked"
 },
 {
-"coaster_id": 1177,
-"method": "name+park",
+"coaster_id": 271,
+"method": "approved",
 "ref": "Fire In The Hole (1972)",
 "source": "coasterpedia",
 "status": "linked"
@@ -714990,18 +716125,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 4577,
-"method": "name+coords",
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6981,
-"method": "name+coords",
+"method": "approved",
 "ref": "Flying Dragon (First World Indoor Theme Park)",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 171,
@@ -715333,6 +716461,27 @@
 "status": "linked"
 },
 {
+"coaster_id": 537,
+"method": "approved",
+"ref": "Free Fall (Nagashima Spa Land)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 7023,
+"method": "approved",
+"ref": "Free Fall (Six Flags Over Georgia)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 7024,
+"method": "approved",
+"ref": "Free Fall (Space World)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 624,
 "method": "name+park",
 "ref": "Freedom Flyer (Fun Spot America)",
@@ -715350,6 +716499,20 @@
 "coaster_id": 3477,
 "method": "name+park",
 "ref": "Freedom Rider",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 7025,
+"method": "approved",
+"ref": "Freefall (Rusutsu Resort)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 7026,
+"method": "approved",
+"ref": "Freefall (Six Flags Magic Mountain)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -715795,13 +716958,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 6684,
-"method": "name+park",
-"ref": "Funland (Indonesia)#Dino Tracker",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 5930,
 "method": "name+park",
 "ref": "Funland Hayling Island#Funlandasaurus",
@@ -716236,18 +717392,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 4370,
-"method": "name+coords",
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6804,
-"method": "name+park",
+"method": "approved",
 "ref": "Galaxi (Riverview Park & Waterworld)",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 3846,
@@ -718637,6 +719786,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 3653,
+"method": "name+park",
+"ref": "Hemsby Fun Park#Caterpillar",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 4244,
 "method": "name+park",
 "ref": "Hercules",
@@ -718973,6 +720129,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5764,
+"method": "approved",
+"ref": "Hollywood Tower",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 2331,
 "method": "name+park",
 "ref": "Holta Di Polta",
@@ -719078,18 +720241,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 2947,
-"method": "name+park",
-"ref": "Hoverla (Oktyabrskiy Park)",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6890,
-"method": "name+coords",
+"method": "approved",
 "ref": "Hoverla (Oktyabrskiy Park)",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 4134,
@@ -720023,6 +721179,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6523,
+"method": "name+park",
+"ref": "Jet Coaster (Benyland)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3513,
 "method": "name+park",
 "ref": "Jet Coaster (Biwako Tower)",
@@ -720611,6 +721774,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5861,
+"method": "name+park",
+"ref": "Jungle Mouse (Chuanlord Holiday Manor)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 4272,
 "method": "name+park",
 "ref": "Jungle Mouse (Everland)",
@@ -720628,6 +721798,13 @@
 "coaster_id": 3910,
 "method": "name+park",
 "ref": "Jungle Mouse (Tianjin Amusement Park)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5862,
+"method": "name+park",
+"ref": "Jungle Pulley (Chuanlord Holiday Manor)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -721619,18 +722796,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 4390,
-"method": "name+park",
-"ref": "Kosmos Coaster",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6707,
-"method": "name+park",
+"method": "approved",
 "ref": "Kosmos Coaster",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 193,
@@ -721773,18 +722943,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 5226,
-"method": "name+park",
-"ref": "Kurashiki Tivoli Park#Bullet Train",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6705,
-"method": "name+park",
+"method": "approved",
 "ref": "Kurashiki Tivoli Park#Bullet Train",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 6030,
@@ -722354,18 +723517,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 5508,
-"method": "name+coords",
-"ref": "Legoland Florida#Fiesta Express",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6708,
-"method": "name+park",
+"method": "approved",
 "ref": "Legoland Florida#Fiesta Express",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 1279,
@@ -724237,9 +725393,23 @@
 "status": "linked"
 },
 {
+"coaster_id": 2694,
+"method": "name+park",
+"ref": "Magic Park Land#Storm",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 6083,
 "method": "name+park",
 "ref": "Magic Park Verden#Die! Wilde Maus",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5863,
+"method": "name+park",
+"ref": "Magic Ring Vertical Coaster",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -725371,6 +726541,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 6522,
+"method": "name+park",
+"ref": "Mini Cyclone",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3921,
 "method": "name+park",
 "ref": "Mini Cyclone (Toshimaen)",
@@ -725882,6 +727059,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 4816,
+"method": "name+park",
+"ref": "Montaña Dragón (Fantasilandia)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3312,
 "method": "name+park",
 "ref": "Montaña Rusa (Babylon Park Spain)",
@@ -726263,6 +727447,13 @@
 "coaster_id": 261,
 "method": "name+park",
 "ref": "Mr. Freeze: Reverse Blast (Mid America Adventure)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 7028,
+"method": "approved",
+"ref": "Mr. Hyde's Nasty Fall",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -727786,18 +728977,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 3114,
-"method": "name+coords",
-"ref": "Papa Wutz' Achterbahn",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6964,
-"method": "name+coords",
+"method": "approved",
 "ref": "Papa Wutz' Achterbahn",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 234,
@@ -729676,6 +730860,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5098,
+"method": "name+park",
+"ref": "Rail Blazer (Bahria Adventure Land)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 3679,
 "method": "name+park",
 "ref": "Rail Chase: The Ride (Joypolis H. Factory)",
@@ -731062,8 +732253,8 @@
 "status": "linked"
 },
 {
-"coaster_id": 6779,
-"method": "name+park",
+"coaster_id": 3884,
+"method": "approved",
 "ref": "Roller Coaster (Sparky’s Hayat)",
 "source": "coasterpedia",
 "status": "linked"
@@ -731216,18 +732407,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 4578,
-"method": "name+coords",
-"ref": "Rolling Thunder Mine Train",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6689,
-"method": "name+coords",
+"method": "approved",
 "ref": "Rolling Thunder Mine Train",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 1943,
@@ -732791,6 +733975,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 5864,
+"method": "name+park",
+"ref": "Shenzhou Surfing",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 2247,
 "method": "name+park",
 "ref": "Shinpi",
@@ -733428,6 +734619,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 7031,
+"method": "approved",
+"ref": "SkyScreamer (Six Flags AstroWorld)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 2935,
 "method": "name+park",
 "ref": "Skycar",
@@ -733529,6 +734727,13 @@
 "coaster_id": 3642,
 "method": "name+park",
 "ref": "Skytrak (Granada Studios)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 4577,
+"method": "approved",
+"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -735360,13 +736565,6 @@
 "status": "linked"
 },
 {
-"coaster_id": 2694,
-"method": "name+park",
-"ref": "Strom",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
 "coaster_id": 947,
 "method": "name+park",
 "ref": "Stunt Fall",
@@ -735377,6 +736575,13 @@
 "coaster_id": 656,
 "method": "name+park",
 "ref": "Stunt Pilot",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 7032,
+"method": "approved",
+"ref": "Stuntman's Freefall",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -735398,13 +736603,6 @@
 "coaster_id": 5842,
 "method": "name+park",
 "ref": "Sun Fun Park#These United States",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 5020,
-"method": "name+park",
-"ref": "Sun World Hon Thom Nature Park#Unknown",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -735801,6 +736999,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 7010,
+"method": "name+park",
+"ref": "Suspended Looping Coaster (Suzhou Amusement Land)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 5575,
 "method": "name+park",
 "ref": "Suzuka Circuit#Blackout",
@@ -735951,13 +737156,6 @@
 "coaster_id": 1401,
 "method": "name+park",
 "ref": "T-Rex Family Coaster",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 6837,
-"method": "name+park",
-"ref": "TL*3 Coaster",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -737677,18 +738875,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 2419,
-"method": "name+park",
-"ref": "Tobot Train",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6738,
-"method": "name+park",
+"method": "approved",
 "ref": "Tobot Train",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 2939,
@@ -737876,13 +739067,6 @@
 "coaster_id": 1391,
 "method": "name+park",
 "ref": "Tornado (Bakken)",
-"source": "coasterpedia",
-"status": "linked"
-},
-{
-"coaster_id": 4182,
-"method": "name+park",
-"ref": "Tornado (Blackgang Chine)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -741422,6 +742606,13 @@
 "status": "linked"
 },
 {
+"coaster_id": 7033,
+"method": "approved",
+"ref": "Wildcatter",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
 "coaster_id": 402,
 "method": "name+park",
 "ref": "Wilde Beast",
@@ -741583,18 +742774,11 @@
 "status": "linked"
 },
 {
-"coaster_id": 4856,
-"method": "name+coords",
-"ref": "Window of the World (Guangdong)#Underground Exploration",
-"source": "coasterpedia",
-"status": "ambiguous"
-},
-{
 "coaster_id": 6857,
-"method": "name+park",
+"method": "approved",
 "ref": "Window of the World (Guangdong)#Underground Exploration",
 "source": "coasterpedia",
-"status": "ambiguous"
+"status": "linked"
 },
 {
 "coaster_id": 2355,
@@ -741936,6 +743120,13 @@
 "coaster_id": 3132,
 "method": "name+coords",
 "ref": "Worm Around (Fantawild Dreamland Xiamen)",
+"source": "coasterpedia",
+"status": "linked"
+},
+{
+"coaster_id": 5099,
+"method": "name+park",
+"ref": "Worm Coaster (Bahria Adventure Land)",
 "source": "coasterpedia",
 "status": "linked"
 },
@@ -745160,16 +746351,16 @@
 "status": "linked"
 },
 {
-"coaster_id": 977,
+"coaster_id": 55,
 "method": "name+park",
-"ref": "Nemesis (Alton Towers)",
+"ref": "Nemesis Inferno",
 "source": "dewiki",
 "status": "linked"
 },
 {
-"coaster_id": 55,
+"coaster_id": 977,
 "method": "name+park",
-"ref": "Nemesis Inferno",
+"ref": "Nemesis Reborn",
 "source": "dewiki",
 "status": "linked"
 },
@@ -752440,8 +753631,8 @@
 "status": "linked"
 },
 {
-"coaster_id": 3882,
-"method": "name+park",
+"coaster_id": 3881,
+"method": "approved",
 "ref": "Titan (Space World)",
 "source": "enwiki",
 "status": "linked"
@@ -766881,7 +768072,7 @@
 "status": "linked"
 },
 {
-"coaster_id": 4629,
+"coaster_id": 3468,
 "method": "name+coords",
 "ref": "way/1558347878",
 "source": "osm",
@@ -772244,16 +773435,6 @@ null
 "year"
 ]
 },
-"coasterpedia|Adventureland (USA-New York)#Little Dipper": {
-"manu": [
-"Allan Herschell",
-null
-],
-"opened": [
-"1962",
-"year"
-]
-},
 "coasterpedia|Adventureland (USA-New York)#Toboggan": {
 "closed": [
 "1979",
@@ -772297,6 +773478,36 @@ null
 ],
 "type": [
 "Wood",
+null
+]
+},
+"coasterpedia|Aero 5": {
+"inv": [
+0,
+null
+],
+"l": [
+357.6,
+null
+],
+"manu": [
+"Zamperla",
+null
+],
+"model": [
+"Air Force 5",
+null
+],
+"opened": [
+"2015",
+"year"
+],
+"s": [
+9.2,
+null
+],
+"type": [
+"Steel",
 null
 ]
 },
@@ -776598,7 +777809,7 @@ null
 null
 ],
 "manu": [
-"Soquet",
+"OCEM Structural Steelwork",
 null
 ],
 "opened": [
@@ -776910,26 +778121,6 @@ null
 "opened": [
 "1969",
 "year"
-]
-},
-"coasterpedia|Bahria Adventure Land#Rail Blazer": {
-"manu": [
-"Preston & Barbieri",
-null
-],
-"opened": [
-"2019-11-01",
-"day"
-]
-},
-"coasterpedia|Bahria Adventure Land#Worm Coaster": {
-"manu": [
-"Golden Horse",
-null
-],
-"opened": [
-"2019-11-01",
-"day"
 ]
 },
 "coasterpedia|Bakken#Flying Turns": {
@@ -781338,6 +782529,32 @@ null
 "s": [
 52.8,
 null
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Black Hole Coaster (Dream World)": {
+"inv": [
+0,
+null
+],
+"l": [
+2034.1,
+null
+],
+"manu": [
+"Vekoma",
+null
+],
+"model": [
+"Custom MK-900",
+null
+],
+"opened": [
+"1994-02-05",
+"day"
 ],
 "type": [
 "Steel",
@@ -787751,6 +788968,28 @@ null
 null
 ]
 },
+"coasterpedia|Car City (Fantasilandia)": {
+"inv": [
+0,
+null
+],
+"manu": [
+"SBF Visa",
+null
+],
+"model": [
+"Double Mine Train Extended",
+null
+],
+"opened": [
+"2024-12-19",
+"day"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Carolina Cyclone": {
 "dur": [
 90,
@@ -788302,32 +789541,6 @@ null
 ],
 "opened": [
 "2020",
-"year"
-],
-"type": [
-"Steel",
-null
-]
-},
-"coasterpedia|Caterpillar (Hemsby Fun Park)": {
-"closed": [
-"2022",
-"year"
-],
-"inv": [
-0,
-null
-],
-"manu": [
-"SBF Visa",
-null
-],
-"model": [
-"Caterpillar Coaster",
-null
-],
-"opened": [
-"2003",
 "year"
 ],
 "type": [
@@ -789941,42 +791154,6 @@ null
 "opened": [
 "2013-03-22",
 "day"
-]
-},
-"coasterpedia|Chuanlord Holiday Manor#Jungle Mouse": {
-"closed": [
-"2017",
-"year"
-],
-"opened": [
-"2007",
-"year"
-]
-},
-"coasterpedia|Chuanlord Holiday Manor#Jungle Pulley": {
-"opened": [
-"2016",
-"year"
-]
-},
-"coasterpedia|Chuanlord Holiday Manor#Magic Ring Vertical Coaster": {
-"manu": [
-"Beijing Shibaolai Amusement Equipment",
-null
-],
-"opened": [
-"2013-10-31",
-"day"
-]
-},
-"coasterpedia|Chuanlord Holiday Manor#Shenzhou Surfing": {
-"manu": [
-"Chengdu Xindu Xin'an Playingment",
-null
-],
-"opened": [
-"2007",
-"year"
 ]
 },
 "coasterpedia|Chuanlord Holiday Manor#Sliding Dragon": {
@@ -798931,6 +800108,24 @@ null
 null
 ]
 },
+"coasterpedia|Demon Drop": {
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"2010-07-02",
+"day"
+]
+},
 "coasterpedia|Dennlys Parc#Tornado": {
 "closed": [
 "2008",
@@ -799780,6 +800975,20 @@ null
 ],
 "opened": [
 "2024",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Dino Tracker": {
+"inv": [
+0,
+null
+],
+"opened": [
+"2008",
 "year"
 ],
 "type": [
@@ -803762,20 +804971,6 @@ null
 null
 ]
 },
-"coasterpedia|Dragon Roller Coaster": {
-"closed": [
-"2015",
-"year"
-],
-"opened": [
-"2003",
-"year"
-],
-"type": [
-"Steel",
-null
-]
-},
 "coasterpedia|Dragon Roller Coaster (Energylandia)": {
 "h": [
 63.3,
@@ -803825,6 +805020,20 @@ null
 ],
 "opened": [
 "1995",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Dragon Roller Coaster (Tangxia Guanguang Park)": {
+"closed": [
+"2015",
+"year"
+],
+"opened": [
+"2003",
 "year"
 ],
 "type": [
@@ -805188,16 +806397,6 @@ null
 "type": [
 "Steel",
 null
-]
-},
-"coasterpedia|Dream World (Thailand)#Black Hole Coaster": {
-"manu": [
-"Vekoma",
-null
-],
-"opened": [
-"1994",
-"year"
 ]
 },
 "coasterpedia|Dream World (Thailand)#Sky Coaster": {
@@ -806915,6 +808114,28 @@ null
 "type": [
 "Wood",
 null
+]
+},
+"coasterpedia|Elevador": {
+"closed": [
+"2017",
+"year"
+],
+"h": [
+429.8,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1997",
+"year"
 ]
 },
 "coasterpedia|Elf": {
@@ -809797,6 +811018,40 @@ null
 null
 ]
 },
+"coasterpedia|Family Roller Coaster (Baghdad Island)": {
+"dur": [
+55,
+null
+],
+"h": [
+12.5,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+452.8,
+null
+],
+"manu": [
+"SBF Visa",
+null
+],
+"model": [
+"Family Coaster MX48",
+null
+],
+"opened": [
+"2017",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Family Roller Coaster (Beijing Shijingshan Amusement Park)": {
 "closed": [
 "2026",
@@ -810022,6 +811277,10 @@ null
 ],
 "manu": [
 "Chance Rides",
+null
+],
+"model": [
+"Big Dipper Custom",
 null
 ],
 "opened": [
@@ -810279,16 +811538,6 @@ null
 null
 ]
 },
-"coasterpedia|Fantasilandia#Car City": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2024-12-19",
-"day"
-]
-},
 "coasterpedia|Fantasilandia#Cyclon": {
 "closed": [
 "2004-12",
@@ -810300,16 +811549,6 @@ null
 ],
 "opened": [
 "1994",
-"year"
-]
-},
-"coasterpedia|Fantasilandia#Montaña Dragón": {
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"2002",
 "year"
 ]
 },
@@ -814915,6 +816154,56 @@ null
 null
 ]
 },
+"coasterpedia|Free Fall (Nagashima Spa Land)": {
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1995",
+"year"
+]
+},
+"coasterpedia|Free Fall (Six Flags Over Georgia)": {
+"closed": [
+"2006",
+"year"
+],
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1983",
+"year"
+]
+},
+"coasterpedia|Free Fall (Space World)": {
+"manu": [
+"Giovanola",
+null
+],
+"model": [
+"Free Fall",
+null
+],
+"opened": [
+"1992",
+"year"
+]
+},
 "coasterpedia|Freedom Flyer (Fun Spot America)": {
 "h": [
 64.3,
@@ -814991,6 +816280,46 @@ null
 "type": [
 "Steel",
 null
+]
+},
+"coasterpedia|Freefall (Rusutsu Resort)": {
+"h": [
+131.2,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Free Fall",
+null
+],
+"opened": [
+"1987",
+"year"
+]
+},
+"coasterpedia|Freefall (Six Flags Magic Mountain)": {
+"closed": [
+"2007",
+"year"
+],
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1982-06",
+"month"
 ]
 },
 "coasterpedia|Freestyle (Cavallino Matto)": {
@@ -816339,12 +817668,6 @@ null
 ],
 "opened": [
 "2015",
-"year"
-]
-},
-"coasterpedia|Funland (Indonesia)#Dino Tracker": {
-"opened": [
-"2008",
 "year"
 ]
 },
@@ -823880,102 +825203,6 @@ null
 "year"
 ]
 },
-"coasterpedia|Gulliver's World#Adventure Canyon": {
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"2000",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Aladdin's Circus Ride": {
-"closed": [
-"2011",
-"year"
-],
-"manu": [
-"Sartori Rides",
-null
-],
-"opened": [
-"2002",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Alpine Log Flume": {
-"manu": [
-"Big Country Motioneering",
-null
-],
-"opened": [
-"1989",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Apache Falls": {
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"2016",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Balloon Ride": {
-"closed": [
-"2016",
-"year"
-],
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"1996",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Barrel Ride": {
-"closed": [
-"2017",
-"year"
-],
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"1992",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Billy Bob's Bi Planes": {
-"closed": [
-"2024",
-"year"
-],
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2001",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Chair-O-Plane": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"1995",
-"year"
-]
-},
 "coasterpedia|Gulliver's World#Crazy Train": {
 "closed": [
 "2018-09-15",
@@ -823987,242 +825214,6 @@ null
 ],
 "opened": [
 "2015",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Cycle Monorail": {
-"closed": [
-"2009",
-"year"
-],
-"manu": [
-"Sharand Engineering",
-null
-],
-"opened": [
-"1994",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Desperado Drop": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2019-04-18",
-"day"
-]
-},
-"coasterpedia|Gulliver's World#Dino Safari Tours": {
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"2003",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Dodgems": {
-"manu": [
-"Soli",
-null
-],
-"opened": [
-"1989",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Fire Brigade": {
-"closed": [
-"2014",
-"year"
-],
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"2007",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Flight of the Pteranodon": {
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"2003",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Flying Elephants": {
-"closed": [
-"2013",
-"year"
-],
-"manu": [
-"I.E. Park",
-null
-],
-"opened": [
-"2002",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Galleons": {
-"manu": [
-"Modern Products",
-null
-],
-"opened": [
-"1989",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Giant Slide": {
-"closed": [
-"2006",
-"year"
-],
-"manu": [
-"Harry Steer Engineering",
-null
-],
-"opened": [
-"1990",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Gilly's Princess Ride": {
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"2014",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Gulliver's Railroad": {
-"manu": [
-"Big Country Motioneering",
-null
-],
-"opened": [
-"1989",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Gully's Grand Prix": {
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"2013",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Hatchery": {
-"manu": [
-"Moser's Rides",
-null
-]
-},
-"coasterpedia|Gulliver's World#Joker": {
-"closed": [
-"2021",
-"year"
-],
-"manu": [
-"Moser's Rides",
-null
-],
-"opened": [
-"2007",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Ladybird Ride": {
-"manu": [
-"Modern Products",
-null
-]
-},
-"coasterpedia|Gulliver's World#Leonard's Flying Raft": {
-"closed": [
-"2019",
-"year"
-],
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"2003",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Mad Hatter's Tea Party": {
-"manu": [
-"I.E. Park",
-null
-],
-"opened": [
-"1993",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Munchkin Motors": {
-"manu": [
-"Supercar",
-null
-],
-"opened": [
-"1989",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Music Express": {
-"closed": [
-"2013",
-"year"
-],
-"manu": [
-"SBF Visa",
-null
-]
-},
-"coasterpedia|Gulliver's World#Overdrive": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2023",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Pirate Ship": {
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"1995",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Pirate's Cove": {
-"manu": [
-"Zamperla",
-null
-],
-"opened": [
-"2011",
 "year"
 ]
 },
@@ -824268,68 +825259,6 @@ null
 "year"
 ]
 },
-"coasterpedia|Gulliver's World#Safari Jeeps": {
-"manu": [
-"SBF Visa",
-null
-]
-},
-"coasterpedia|Gulliver's World#Safari Swings": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2000",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Smuggler's Boating School": {
-"opened": [
-"2019",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Temple Raider": {
-"manu": [
-"I.E. Park",
-null
-],
-"opened": [
-"2000",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Togo Tower": {
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"2017",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Toy-town Ride": {
-"manu": [
-"Gullivers",
-null
-],
-"opened": [
-"1993",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Tractor Ride": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2007",
-"year"
-]
-},
 "coasterpedia|Gulliver's World#Wild Mine Ride": {
 "closed": [
 "2015",
@@ -824341,16 +825270,6 @@ null
 ],
 "opened": [
 "1999",
-"year"
-]
-},
-"coasterpedia|Gulliver's World#Winged Monkeys": {
-"manu": [
-"SBF Visa",
-null
-],
-"opened": [
-"2025",
 "year"
 ]
 },
@@ -825166,6 +826085,28 @@ null
 null
 ]
 },
+"coasterpedia|Happy Caterpillar (Warren Taylor)": {
+"inv": [
+0,
+null
+],
+"manu": [
+"SBF Visa",
+null
+],
+"model": [
+"Caterpillar Coaster",
+null
+],
+"opened": [
+"2025",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Happy Caterpiller": {
 "inv": [
 0,
@@ -825200,6 +826141,20 @@ null
 "opened": [
 "2015-06-30",
 "day"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Happy Family Roller Coaster": {
+"inv": [
+0,
+null
+],
+"opened": [
+"2024",
+"year"
 ],
 "type": [
 "Steel",
@@ -825906,12 +826861,50 @@ null
 "Reverchon",
 null
 ],
+"model": [
+"Spinning Coaster Second generation",
+null
+],
 "opened": [
 "2019-09-21",
 "day"
 ],
 "s": [
 35.4,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Heidi Coaster": {
+"h": [
+43.0,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+1377.0,
+null
+],
+"manu": [
+"Reverchon",
+null
+],
+"model": [
+"Spinning Coaster Second generation",
+null
+],
+"opened": [
+"2024",
+"year"
+],
+"s": [
+29.2,
 null
 ],
 "type": [
@@ -826230,6 +827223,20 @@ null
 ],
 "opened": [
 "2023",
+"year"
+]
+},
+"coasterpedia|Hemsby Fun Park#Caterpillar": {
+"closed": [
+"2022",
+"year"
+],
+"manu": [
+"SBF Visa",
+null
+],
+"opened": [
+"2003",
 "year"
 ]
 },
@@ -827415,6 +828422,20 @@ null
 "type": [
 "Steel",
 null
+]
+},
+"coasterpedia|Hollywood Tower": {
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"2006-10",
+"month"
 ]
 },
 "coasterpedia|Holta Di Polta": {
@@ -830752,6 +831773,10 @@ null
 "1919",
 "year"
 ],
+"s": [
+35.0,
+null
+],
 "type": [
 "Wood",
 null
@@ -831545,6 +832570,28 @@ null
 null
 ]
 },
+"coasterpedia|Jet Coaster (Benyland)": {
+"closed": [
+"2022-11-07",
+"day"
+],
+"dur": [
+85,
+null
+],
+"inv": [
+0,
+null
+],
+"opened": [
+"1968-04-14",
+"day"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Jet Coaster (Biwako Tower)": {
 "closed": [
 "2001",
@@ -832027,7 +833074,7 @@ null
 null
 ],
 "model": [
-"Jet Star III",
+"Jet Star II",
 null
 ],
 "opened": [
@@ -832658,6 +833705,32 @@ null
 ],
 "s": [
 60.0,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Jokeride": {
+"inv": [
+0,
+null
+],
+"l": [
+1286.1,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"opened": [
+"2027",
+"year"
+],
+"s": [
+37.3,
 null
 ],
 "type": [
@@ -833592,6 +834665,24 @@ null
 null
 ]
 },
+"coasterpedia|Jungle Mouse (Chuanlord Holiday Manor)": {
+"closed": [
+"2015",
+"year"
+],
+"inv": [
+0,
+null
+],
+"opened": [
+"2007",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Jungle Mouse (Everland)": {
 "closed": [
 "1988",
@@ -833655,6 +834746,32 @@ null
 ],
 "opened": [
 "1996",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Jungle Pulley (Chuanlord Holiday Manor)": {
+"closed": [
+"2024",
+"year"
+],
+"inv": [
+0,
+null
+],
+"manu": [
+"Zhongshan Jinbo Recreation Equipment",
+null
+],
+"model": [
+"ZXC-8A",
+null
+],
+"opened": [
+"2016",
 "year"
 ],
 "type": [
@@ -834292,6 +835409,40 @@ null
 "opened": [
 "2018-09-15",
 "day"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Jurassic Roller Coaster": {
+"h": [
+12.5,
+null
+],
+"inv": [
+0,
+null
+],
+"l": [
+360.9,
+null
+],
+"manu": [
+"Beijing Shibaolai Amusement Equipment",
+null
+],
+"model": [
+"Spin Roller Coaster",
+null
+],
+"opened": [
+"2024",
+"year"
+],
+"s": [
+15.5,
+null
 ],
 "type": [
 "Steel",
@@ -839071,6 +840222,16 @@ null
 null
 ]
 },
+"coasterpedia|Las Vegas Amusements#Caterpiller": {
+"manu": [
+"DAL Amusement Ride Company",
+null
+],
+"opened": [
+"2006",
+"year"
+]
+},
 "coasterpedia|Laser Blaster": {
 "inv": [
 0,
@@ -839354,10 +840515,6 @@ null
 ]
 },
 "coasterpedia|Le Fleury#Imoogi": {
-"manu": [
-"Pinfari",
-null
-],
 "opened": [
 "2016",
 "year"
@@ -839583,7 +840740,7 @@ null
 null
 ],
 "model": [
-"Vertical LSM Coaster 1058",
+"Vertical Launch Coaster 1058",
 null
 ],
 "s": [
@@ -840745,7 +841902,7 @@ null
 null
 ],
 "model": [
-"Speed Racer Custom",
+"Custom",
 null
 ],
 "opened": [
@@ -846191,6 +847348,40 @@ null
 null
 ]
 },
+"coasterpedia|Magic Ring Vertical Coaster": {
+"h": [
+151.6,
+null
+],
+"inv": [
+2,
+null
+],
+"l": [
+590.6,
+null
+],
+"manu": [
+"Beijing Shibaolai Amusement Equipment",
+null
+],
+"model": [
+"Magic Roller Coaster",
+null
+],
+"opened": [
+"2013-10-31",
+"day"
+],
+"s": [
+65.2,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Magic Springs#Roaring Tornado": {
 "closed": [
 "1989",
@@ -847588,6 +848779,7 @@ null
 null
 ]
 },
+"coasterpedia|Mattel City#Barbie Surf Ride": {},
 "coasterpedia|Mattel City#Masters of the Universe: Intense Thrill Coaster": {},
 "coasterpedia|Mattel City#Monster High: Thrill Rollercoaster": {},
 "coasterpedia|Matterhorn Blitz": {
@@ -850496,6 +851688,24 @@ null
 null
 ]
 },
+"coasterpedia|Mini Cyclone": {
+"inv": [
+0,
+null
+],
+"manu": [
+"Midgety Engineering",
+null
+],
+"opened": [
+"2023-03-18",
+"day"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Mini Cyclone (Toshimaen)": {
 "closed": [
 "2020-08-31",
@@ -852190,6 +853400,28 @@ null
 null
 ]
 },
+"coasterpedia|Montaña Dragón (Fantasilandia)": {
+"inv": [
+0,
+null
+],
+"manu": [
+"Zamperla",
+null
+],
+"model": [
+"Powered Coaster",
+null
+],
+"opened": [
+"2004",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Montaña Rusa (Babylon Park Spain)": {
 "inv": [
 0,
@@ -853108,6 +854340,24 @@ null
 null
 ]
 },
+"coasterpedia|Mountain Caterpillar Railway": {
+"closed": [
+"1938",
+"year"
+],
+"inv": [
+0,
+null
+],
+"opened": [
+"1925",
+"year"
+],
+"type": [
+"Wood",
+null
+]
+},
 "coasterpedia|Mountain Coaster (Cranmore Mountain Adventure Park)": {
 "l": [
 2395.0,
@@ -853620,6 +854870,28 @@ null
 "type": [
 "Steel",
 null
+]
+},
+"coasterpedia|Mr. Hyde's Nasty Fall": {
+"closed": [
+"2005-10-30",
+"day"
+],
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1997-05-10",
+"day"
 ]
 },
 "coasterpedia|Mr. Twister": {
@@ -855314,6 +856586,10 @@ null
 ],
 "manu": [
 "Chance Rides",
+null
+],
+"model": [
+"Big Dipper Custom",
 null
 ],
 "opened": [
@@ -862659,13 +863935,17 @@ null
 ]
 },
 "coasterpedia|Prater#Olympia Looping": {
+"closed": [
+"2025",
+"year"
+],
 "manu": [
 "BHS",
 null
 ],
 "opened": [
-"2023-03-12",
-"day"
+"2016",
+"year"
 ]
 },
 "coasterpedia|Prater#Rodelbahn": {
@@ -864938,6 +866218,28 @@ null
 "s": [
 38.5,
 null
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Rail Blazer (Bahria Adventure Land)": {
+"inv": [
+0,
+null
+],
+"manu": [
+"Preston & Barbieri",
+null
+],
+"model": [
+"Anaconda 58m x 26m Extended",
+null
+],
+"opened": [
+"2019-11-01",
+"day"
 ],
 "type": [
 "Steel",
@@ -868828,6 +870130,32 @@ null
 "opened": [
 "2022-03-26",
 "day"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Roller Coaster (Adventureland)": {
+"closed": [
+"1980",
+"year"
+],
+"inv": [
+0,
+null
+],
+"manu": [
+"Allan Herschell",
+null
+],
+"model": [
+"Little Dipper",
+null
+],
+"opened": [
+"1962",
+"year"
 ],
 "type": [
 "Steel",
@@ -873880,7 +875208,7 @@ null
 null
 ],
 "model": [
-"LSM Launch Coaster Custom",
+"Vertical LSM Coaster 28m",
 null
 ],
 "opened": [
@@ -874625,6 +875953,24 @@ null
 ],
 "opened": [
 "1906",
+"year"
+],
+"type": [
+"Wood",
+null
+]
+},
+"coasterpedia|Scenic Railway (Pleasureland Southport)": {
+"closed": [
+"1938",
+"year"
+],
+"inv": [
+0,
+null
+],
+"opened": [
+"1922",
 "year"
 ],
 "type": [
@@ -877136,6 +878482,28 @@ null
 null
 ]
 },
+"coasterpedia|Shenzhou Surfing": {
+"inv": [
+0,
+null
+],
+"manu": [
+"Chengdu Xindu Xin'an Playingment",
+null
+],
+"model": [
+"Wave Shuttle",
+null
+],
+"opened": [
+"2017",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Shinpi": {
 "inv": [
 0,
@@ -879523,6 +880891,28 @@ null
 null
 ]
 },
+"coasterpedia|SkyScreamer (Six Flags AstroWorld)": {
+"closed": [
+"1997",
+"year"
+],
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1983",
+"year"
+]
+},
 "coasterpedia|Skycar": {
 "dur": [
 85,
@@ -881274,6 +882664,10 @@ null
 "closed": [
 "2015",
 "year"
+],
+"inv": [
+2,
+null
 ],
 "manu": [
 "Senyo Kogyo",
@@ -883465,6 +884859,28 @@ null
 ],
 "opened": [
 "2026-05-09",
+"day"
+],
+"type": [
+"Steel",
+null
+]
+},
+"coasterpedia|Spinning Coaster (Dai Nam Wonderland)": {
+"inv": [
+0,
+null
+],
+"manu": [
+"Jinma Rides",
+null
+],
+"model": [
+"Spinning Coaster ZXC-24A",
+null
+],
+"opened": [
+"2008-09-11",
 "day"
 ],
 "type": [
@@ -886396,7 +887812,7 @@ null
 null
 ],
 "model": [
-"LSM Launch Coaster - Vertical LSM Coaster Custom",
+"LSM Launch Coaster - Vertical Launch Coaster Custom",
 null
 ],
 "opened": [
@@ -887000,6 +888416,28 @@ null
 null
 ]
 },
+"coasterpedia|Stuntman's Freefall": {
+"closed": [
+"2006",
+"year"
+],
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1983-03-31",
+"day"
+]
+},
 "coasterpedia|Summer Coaster": {
 "closed": [
 "2010",
@@ -887058,7 +888496,7 @@ null
 null
 ]
 },
-"coasterpedia|Sun World Hon Thom Nature Park#Unknown": {
+"coasterpedia|Sun World Hon Thom Nature Park#Sau Sieu Toc Zoompillar": {
 "manu": [
 "Zierer",
 null
@@ -889168,6 +890606,20 @@ null
 "opened": [
 "1888-06-23",
 "day"
+],
+"type": [
+"Wood",
+null
+]
+},
+"coasterpedia|Switchback Railway (Pleasureland Southport)": {
+"inv": [
+0,
+null
+],
+"opened": [
+"1895",
+"year"
 ],
 "type": [
 "Wood",
@@ -895651,6 +897103,10 @@ null
 "Reverchon",
 null
 ],
+"model": [
+"Spinning Coaster Second generation",
+null
+],
 "opened": [
 "2021-07-02",
 "day"
@@ -898999,6 +900455,20 @@ null
 "opened": [
 "1986",
 "year"
+]
+},
+"coasterpedia|Treasure Mine": {
+"inv": [
+0,
+null
+],
+"opened": [
+"2026-08-01",
+"day"
+],
+"type": [
+"Steel",
+null
 ]
 },
 "coasterpedia|Tree Top Racers": {
@@ -907242,6 +908712,28 @@ null
 null
 ]
 },
+"coasterpedia|Whirlwind in the Jungle": {
+"inv": [
+0,
+null
+],
+"manu": [
+"SBF Visa",
+null
+],
+"model": [
+"Spinning Coasters MX608 Park Model B",
+null
+],
+"opened": [
+"2024",
+"year"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Whistle Punk Chaser": {
 "h": [
 13.0,
@@ -911136,6 +912628,28 @@ null
 null
 ]
 },
+"coasterpedia|Wildcatter": {
+"closed": [
+"2007",
+"year"
+],
+"h": [
+131.0,
+null
+],
+"manu": [
+"Intamin",
+null
+],
+"model": [
+"Freefall",
+null
+],
+"opened": [
+"1982",
+"year"
+]
+},
 "coasterpedia|Wilde Beast": {
 "dur": [
 122,
@@ -912894,6 +914408,28 @@ null
 null
 ]
 },
+"coasterpedia|Worm Coaster (Bahria Adventure Land)": {
+"inv": [
+0,
+null
+],
+"manu": [
+"Jinma Rides",
+null
+],
+"model": [
+"Fruit Worm Coaster RHC-6B",
+null
+],
+"opened": [
+"2019-11-01",
+"day"
+],
+"type": [
+"Steel",
+null
+]
+},
 "coasterpedia|Worm Coaster (Beijing Shijingshan Amusement Park)": {
 "closed": [
 "2012",
@@ -914576,7 +916112,7 @@ null
 null
 ],
 "model": [
-"Custom Air Force",
+"Air Force Custom",
 null
 ],
 "opened": [
@@ -930312,7 +931848,45 @@ null
 null
 ]
 },
-"dewiki|Nemesis (Alton Towers)": {
+"dewiki|Nemesis Inferno": {
+"dur": [
+103,
+null
+],
+"h": [
+95.1,
+null
+],
+"inv": [
+4,
+null
+],
+"l": [
+2460.6,
+null
+],
+"manu": [
+"Bolliger & Mabillard",
+null
+],
+"model": [
+"Inverted Coaster",
+null
+],
+"opened": [
+"2003-04-05",
+"day"
+],
+"s": [
+47.8,
+null
+],
+"type": [
+"Steel",
+null
+]
+},
+"dewiki|Nemesis Reborn": {
 "closed": [
 "2022-11-07",
 "day"
@@ -930354,44 +931928,6 @@ null
 null
 ]
 },
-"dewiki|Nemesis Inferno": {
-"dur": [
-103,
-null
-],
-"h": [
-95.1,
-null
-],
-"inv": [
-4,
-null
-],
-"l": [
-2460.6,
-null
-],
-"manu": [
-"Bolliger & Mabillard",
-null
-],
-"model": [
-"Inverted Coaster",
-null
-],
-"opened": [
-"2003-04-05",
-"day"
-],
-"s": [
-47.8,
-null
-],
-"type": [
-"Steel",
-null
-]
-},
 "dewiki|Nessie (Hansa-Park)": {
 "dur": [
 130,
@@ -930411,6 +931947,10 @@ null
 ],
 "manu": [
 "Schwarzkopf",
+null
+],
+"model": [
+"Looping Racer",
 null
 ],
 "opened": [
@@ -1009318,7 +1010858,7 @@ null
 },
 "plwiki|Mayan": {
 "dur": [
-36,
+96,
 null
 ],
 "h": [
@@ -1010198,7 +1011738,7 @@ null
 },
 "plwiki|Zadra (kolejka górska)": {
 "dur": [
-50,
+110,
 null
 ],
 "h": [
@@ -1010773,5 +1012313,5 @@ null
 ]
 }
 },
-"retrieved": "2026-12-14"
+"retrieved": "2026-12-20"
 }

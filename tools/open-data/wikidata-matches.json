@@ -44,11 +44,6 @@
 "coaster_id": 6598,
 "method": "name+coords",
 "qid": "Q7646145"
-},
-{
-"coaster_id": 6653,
-"method": "name+park",
-"qid": "Q1774843"
 }
 ],
 "matches": {
@@ -1447,7 +1442,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Morgan"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -22265,6 +22260,14 @@
 "osm": null,
 "qid": "Q122460555"
 },
+"3468": {
+"captainCoaster": null,
+"facts": {},
+"label": "Cyklon",
+"method": "name+park",
+"osm": null,
+"qid": "Q54150043"
+},
 "3504": {
 "captainCoaster": null,
 "facts": {
@@ -24789,14 +24792,6 @@
 "osm": null,
 "qid": "Q6850884"
 },
-"4629": {
-"captainCoaster": null,
-"facts": {},
-"label": "Cyklon",
-"method": "name+park",
-"osm": null,
-"qid": "Q54150043"
-},
 "4630": {
 "captainCoaster": null,
 "facts": {
@@ -25281,6 +25276,25 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q1418585"
+},
+"6653": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Pinfari"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Klondike Gold Mine",
+"method": "approved",
+"osm": null,
+"qid": "Q1774843"
 }
 },
 "records": {
@@ -27520,6 +27534,11 @@
 "prec": null,
 "v": 68.9
 },
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Sunkid"
+},
 "opened": {
 "cites_rcdb": false,
 "prec": "year",
@@ -27587,7 +27606,13 @@
 "v": "Steel"
 }
 },
-"Q124288848": {},
+"Q124288848": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Sunkid"
+}
+},
 "Q124288852": {
 "manu": {
 "cites_rcdb": false,
@@ -39932,7 +39957,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Morgan"
+"v": "Arrow Dynamics"
 },
 "type": {
 "cites_rcdb": false,
@@ -43644,5 +43669,5 @@
 }
 }
 },
-"retrieved": "2026-12-14"
+"retrieved": "2026-12-20"
 }

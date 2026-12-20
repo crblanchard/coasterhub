@@ -1,6 +1,39 @@
 {
 "adds": [
 {
+"name": "Mountain Caterpillar Railway",
+"park": "Adventure Coast Southport",
+"refs": [
+{
+"ref": "Mountain Caterpillar Railway",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Scenic Railway",
+"park": "Adventure Coast Southport",
+"refs": [
+{
+"ref": "Scenic Railway (Pleasureland Southport)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Switchback Railway",
+"park": "Adventure Coast Southport",
+"refs": [
+{
+"ref": "Switchback Railway (Pleasureland Southport)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
 "name": "Adventure Falls",
 "park": "Adventureland (New York)",
 "refs": [
@@ -122,6 +155,28 @@
 "status": null
 },
 {
+"name": "Happy Family Roller Coaster",
+"park": "Chuanlord Holiday Manor",
+"refs": [
+{
+"ref": "Happy Family Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+},
+{
+"name": "Jurassic Roller Coaster",
+"park": "Chuanlord Holiday Manor",
+"refs": [
+{
+"ref": "Jurassic Roller Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+},
+{
 "name": "Wildwasserbahn",
 "park": "Conny-Land",
 "refs": [
@@ -142,6 +197,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Spinning Coaster",
+"park": "Dai Nam Wonderland",
+"refs": [
+{
+"ref": "Spinning Coaster (Dai Nam Wonderland)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
 },
 {
 "name": "Flintstone Ride",
@@ -175,6 +241,39 @@
 }
 ],
 "status": null
+},
+{
+"name": "Jokeride",
+"park": "Dream Island",
+"refs": [
+{
+"ref": "Jokeride",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
+"name": "Treasure Mine",
+"park": "Dream Island",
+"refs": [
+{
+"ref": "Treasure Mine",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+},
+{
+"name": "Whirlwind in the Jungle",
+"park": "Dream Island",
+"refs": [
+{
+"ref": "Whirlwind in the Jungle",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
 },
 {
 "name": "Al's Big Rig Trucking",
@@ -397,6 +496,17 @@
 "status": null
 },
 {
+"name": "Boomerang",
+"park": "Floraland Continent Park",
+"refs": [
+{
+"ref": "Boomerang (Floraland Continent Park)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+},
+{
 "name": "Dactari Adventure",
 "park": "Freizeit-Land Geiselwind",
 "refs": [
@@ -483,6 +593,28 @@
 }
 ],
 "status": null
+},
+{
+"name": "Crazy Coaster",
+"park": "Halmstad Äventyrsland",
+"refs": [
+{
+"ref": "Halmstad Äventyrsland#Crazy Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild West Mine Train",
+"park": "Halmstad Äventyrsland",
+"refs": [
+{
+"ref": "Halmstad Äventyrsland#Wild West Mine Train",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Danny the Dragon",
@@ -837,6 +969,17 @@
 "status": null
 },
 {
+"name": "Barbie Surf Ride",
+"park": "Mattel City",
+"refs": [
+{
+"ref": "Mattel City#Barbie Surf Ride",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
+},
+{
 "name": "Ghostbusters: Battle For New York",
 "park": "Motiongate",
 "refs": [
@@ -947,17 +1090,6 @@
 "status": null
 },
 {
-"name": "Ride Name Here",
-"park": "Pavilion Park",
-"refs": [
-{
-"ref": "Myrtle Waves Water Park#Ride Name Here",
-"source": "coasterpedia"
-}
-],
-"status": "Operating"
-},
-{
 "name": "103: Safari Tour",
 "park": "Peppa Pig Park Germany",
 "refs": [
@@ -1055,6 +1187,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Heidi Coaster",
+"park": "Ray Cammack Shows",
+"refs": [
+{
+"ref": "Heidi Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
 },
 {
 "name": "Taxi No. 1",
@@ -1209,6 +1352,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Sau Sieu Toc Zoompillar",
+"park": "Sun World Hon Thom Nature Park",
+"refs": [
+{
+"ref": "Sun World Hon Thom Nature Park#Sau Sieu Toc Zoompillar",
+"source": "coasterpedia"
+}
+],
+"status": "Under construction"
 },
 {
 "name": "Roller Coaster",
@@ -1752,6 +1906,28 @@
 "closed_only": false,
 "coasters": [
 {
+"name": "Caterpiller",
+"refs": [
+{
+"ref": "Las Vegas Amusements#Caterpiller",
+"source": "coasterpedia"
+}
+],
+"status": "Operating"
+}
+],
+"country": "UK",
+"lat": 52.72166,
+"location": "Barmouth, Gwynedd, Wales",
+"lon": -4.05721,
+"park": "Las Vegas Amusements",
+"pin": "osm",
+"region": "United Kingdom"
+},
+{
+"closed_only": false,
+"coasters": [
+{
 "name": "The Dragon",
 "refs": [
 {
@@ -1835,188 +2011,6 @@
 "park": "Plymouth Snowsports Centre",
 "pin": null,
 "region": "United Kingdom"
-},
-{
-"closed_only": false,
-"coasters": [
-{
-"name": "Olympia Looping",
-"refs": [
-{
-"ref": "Prater#Olympia Looping",
-"source": "coasterpedia"
-}
-],
-"status": "Operating"
-},
-{
-"name": "Achterbahn 1920 (Wiener Prater)",
-"refs": [
-{
-"ref": "Achterbahn (Prater)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Clown",
-"refs": [
-{
-"ref": "The Clown",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Cortina Bob",
-"refs": [
-{
-"ref": "Prater#Cortina Bob",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Düsenspirale",
-"refs": [
-{
-"ref": "Prater#Düsenspirale",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Einschienenbahn",
-"refs": [
-{
-"ref": "Einschienenbahn (Prater)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Euro Coaster",
-"refs": [
-{
-"ref": "Prater#Euro Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Flugbahn",
-"refs": [
-{
-"ref": "Flugbahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Galaxia",
-"refs": [
-{
-"ref": "Prater#Galaxia",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Hochbahn",
-"refs": [
-{
-"ref": "Hochbahn (Prater; opened 1979)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Jet-Star II",
-"refs": [
-{
-"ref": "Jet Star II (Prater)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Loopingbahn",
-"refs": [
-{
-"ref": "Loopingbahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Niagara-Wasserbahn",
-"refs": [
-{
-"ref": "Niagara-Wasserbahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Rodelbahn",
-"refs": [
-{
-"ref": "Prater#Rodelbahn",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Speeedy Gonzales",
-"refs": [
-{
-"ref": "Prater#Speeedy Gonzales",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Vierer-Bob",
-"refs": [
-{
-"ref": "Vierer Bob (Prater)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Wasserrutschbahn",
-"refs": [
-{
-"ref": "Wasserrutschbahn",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-}
-],
-"country": "Austria",
-"lat": 48.21611,
-"location": "Vienna, Vienna",
-"lon": 16.39556,
-"park": "Prater",
-"pin": "wikidata Q264752",
-"region": "Austria"
 },
 {
 "closed_only": false,
@@ -3197,6 +3191,188 @@
 "closed_only": true,
 "coasters": [
 {
+"name": "Achterbahn 1920 (Wiener Prater)",
+"refs": [
+{
+"ref": "Achterbahn (Prater)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Clown",
+"refs": [
+{
+"ref": "The Clown",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Cortina Bob",
+"refs": [
+{
+"ref": "Prater#Cortina Bob",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Düsenspirale",
+"refs": [
+{
+"ref": "Prater#Düsenspirale",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Einschienenbahn",
+"refs": [
+{
+"ref": "Einschienenbahn (Prater)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Euro Coaster",
+"refs": [
+{
+"ref": "Prater#Euro Coaster",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flugbahn",
+"refs": [
+{
+"ref": "Flugbahn",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Galaxia",
+"refs": [
+{
+"ref": "Prater#Galaxia",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Hochbahn",
+"refs": [
+{
+"ref": "Hochbahn (Prater; opened 1979)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Jet-Star II",
+"refs": [
+{
+"ref": "Jet Star II (Prater)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Loopingbahn",
+"refs": [
+{
+"ref": "Loopingbahn",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Niagara-Wasserbahn",
+"refs": [
+{
+"ref": "Niagara-Wasserbahn",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Olympia Looping",
+"refs": [
+{
+"ref": "Prater#Olympia Looping",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Rodelbahn",
+"refs": [
+{
+"ref": "Prater#Rodelbahn",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Speeedy Gonzales",
+"refs": [
+{
+"ref": "Prater#Speeedy Gonzales",
+"source": "coasterpedia"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Vierer-Bob",
+"refs": [
+{
+"ref": "Vierer Bob (Prater)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+},
+{
+"name": "Wasserrutschbahn",
+"refs": [
+{
+"ref": "Wasserrutschbahn",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
+}
+],
+"country": "Austria",
+"lat": 48.21611,
+"location": "Vienna, Vienna",
+"lon": 16.39556,
+"park": "Prater",
+"pin": "wikidata Q264752",
+"region": "Austria"
+},
+{
+"closed_only": true,
+"coasters": [
+{
 "name": "Devil's Backbone",
 "refs": [
 {
@@ -4176,7 +4352,7 @@
 "lat": 51.646722,
 "lon": 5.051608,
 "name": "Joris en de Draak",
-"park": "Efteling | Kaatsheuvel | Efteling",
+"park": "Efteling | Efteling | Kaatsheuvel",
 "ref": "Q1130871"
 },
 {
@@ -4246,14 +4422,14 @@
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Elitch Gardens Theme Park | Särkänniemi",
+"park": "Särkänniemi | Elitch Gardens Theme Park",
 "ref": "Q1135493"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Elitch Gardens Theme Park | Särkänniemi",
+"park": "Särkänniemi | Elitch Gardens Theme Park",
 "ref": "Q1135493"
 },
 {
@@ -6021,8 +6197,8 @@
 "ref": "Q1423040"
 },
 {
-"lat": null,
-"lon": null,
+"lat": 38.196861,
+"lon": -85.743972,
 "name": "Flying Fox (roller coaster)",
 "park": "Kentucky Kingdom",
 "ref": "Q142446304"
@@ -6045,7 +6221,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Magic Mountain | Six Flags Great America | Six Flags Over Georgia",
+"park": "Six Flags Great America | Six Flags Magic Mountain | Six Flags Over Georgia",
 "ref": "Q1427260"
 },
 {
@@ -6339,14 +6515,14 @@
 "lat": 28.359417,
 "lon": -81.560694,
 "name": "Rock 'n' Roller Coaster Starring Aerosmith",
-"park": "Disney Adventure World | Disney's Hollywood Studios",
+"park": "Disney's Hollywood Studios | Disney Adventure World",
 "ref": "Q1502476"
 },
 {
 "lat": 28.359417,
 "lon": -81.560694,
 "name": "Rock 'n' Roller Coaster Starring Aerosmith",
-"park": "Disney Adventure World | Disney's Hollywood Studios",
+"park": "Disney's Hollywood Studios | Disney Adventure World",
 "ref": "Q1502476"
 },
 {
@@ -6633,7 +6809,7 @@
 "lat": null,
 "lon": null,
 "name": "Teststrecke",
-"park": "Dorney Park & Wildwater Kingdom | Playcenter",
+"park": "Playcenter | Dorney Park & Wildwater Kingdom",
 "ref": "Q1529557"
 },
 {
@@ -7123,7 +7299,7 @@
 "lat": 51.202178,
 "lon": 4.910138,
 "name": "Oki Doki",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q1777551"
 },
 {
@@ -7578,14 +7754,14 @@
 "lat": null,
 "lon": null,
 "name": "Q19765421",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q19765421"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Q19765769",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q19765769"
 },
 {
@@ -9678,7 +9854,7 @@
 "lat": 33.8153,
 "lon": -117.919,
 "name": "Gadget's Go Coaster",
-"park": "Disneyland | Tokyo Disneyland",
+"park": "Tokyo Disneyland | Disneyland",
 "ref": "Q3094227"
 },
 {
@@ -11162,7 +11338,7 @@
 "lat": 51.648055555,
 "lon": 5.047222222,
 "name": "Max & Moritz",
-"park": "Efteling | Kaatsheuvel | Efteling",
+"park": "Efteling | Efteling | Kaatsheuvel",
 "ref": "Q59799476"
 },
 {
@@ -11281,7 +11457,7 @@
 "lat": 34.4211,
 "lon": -118.6,
 "name": "Apocalypse",
-"park": "Terminator | Six Flags Magic Mountain",
+"park": "Six Flags Magic Mountain | Terminator",
 "ref": "Q618766"
 },
 {
@@ -12226,7 +12402,7 @@
 "lat": 43.182194,
 "lon": 10.545028,
 "name": "Freestyle",
-"park": "Canada's Wonderland | Cavallino Matto",
+"park": "Cavallino Matto | Canada's Wonderland",
 "ref": "Q7537977"
 },
 {
@@ -12926,7 +13102,7 @@
 "lat": 28.4205,
 "lon": -81.5848,
 "name": "Big Thunder Mountain Railroad",
-"park": "Big Thunder Mountain Railroad | Frontierland at Magic Kingdom",
+"park": "Frontierland at Magic Kingdom | Big Thunder Mountain Railroad",
 "ref": "Q85474505"
 },
 {
@@ -13490,202 +13666,5 @@
 "ref": "Q997720"
 }
 ],
-"suggestions": [
-{
-"coaster_id": 2419,
-"reason": "similar name, at the park",
-"ref": "Tobot Train",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 2947,
-"reason": "similar name, at the park",
-"ref": "Hoverla (Oktyabrskiy Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3114,
-"reason": "similar name, within 5 km",
-"ref": "Papa Wutz' Achterbahn",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4370,
-"reason": "similar name, within 5 km",
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4390,
-"reason": "similar name, at the park",
-"ref": "Kosmos Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4577,
-"reason": "similar name, within 5 km",
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4577,
-"reason": "similar name, at the park",
-"ref": "Skytropolis Indoor Theme Park#Flying Dragon",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4578,
-"reason": "similar name, within 5 km",
-"ref": "Rolling Thunder Mine Train",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4856,
-"reason": "similar name, within 5 km",
-"ref": "Window of the World (Guangdong)#Underground Exploration",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5226,
-"reason": "similar name, at the park",
-"ref": "Kurashiki Tivoli Park#Bullet Train",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5508,
-"reason": "similar name, within 5 km",
-"ref": "Legoland Florida#Fiesta Express",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5603,
-"reason": "similar name, at the park",
-"ref": "Bridlington Fun Park#Runaway Train#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5806,
-"reason": "similar name, at the park",
-"ref": "Fabrikus World#Pomme",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5807,
-"reason": "similar name, at the park",
-"ref": "Fabrikus World#Wilde Maus",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6689,
-"reason": "similar name, within 5 km",
-"ref": "Rolling Thunder Mine Train",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6707,
-"reason": "similar name, at the park",
-"ref": "Kosmos Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6708,
-"reason": "similar name, at the park",
-"ref": "Legoland Florida#Fiesta Express",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6738,
-"reason": "similar name, at the park",
-"ref": "Tobot Train",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6804,
-"reason": "similar name, at the park",
-"ref": "Galaxi (Riverview Park & Waterworld)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6857,
-"reason": "similar name, at the park",
-"ref": "Window of the World (Guangdong)#Underground Exploration",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6890,
-"reason": "similar name, within 5 km",
-"ref": "Hoverla (Oktyabrskiy Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6964,
-"reason": "similar name, within 5 km",
-"ref": "Papa Wutz' Achterbahn",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6981,
-"reason": "similar name, within 5 km",
-"ref": "Flying Dragon (First World Indoor Theme Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6653,
-"reason": "one of several candidates",
-"ref": "Q1774843",
-"score": 0.9,
-"source": "wikidata"
-},
-{
-"coaster_id": 6668,
-"reason": "one of several candidates",
-"ref": "Fabrikus World#Pomme",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6669,
-"reason": "one of several candidates",
-"ref": "Fabrikus World#Wilde Maus",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6705,
-"reason": "one of several candidates",
-"ref": "Kurashiki Tivoli Park#Bullet Train",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 6651,
-"reason": "similar name, at the park",
-"ref": "Drayton Manor Resort#Jumbo Jet",
-"score": 0.85,
-"source": "coasterpedia"
-}
-]
+"suggestions": []
 }
