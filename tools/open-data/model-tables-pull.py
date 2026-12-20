@@ -61,10 +61,18 @@ SEARCH = {
     'de': ['intitle:Liste intitle:Achterbahnen', 'Achterbahnmodell insource:wikitable', 'Achterbahn Modell Standorte insource:wikitable'],
     'fr': ['intitle:Liste intitle:"montagnes russes"', '"modèle de montagnes russes" insource:wikitable'],
     'nl': ['intitle:Lijst intitle:achtbanen', 'achtbaanmodel insource:wikitable'],
-    'es': ['intitle:"montañas rusas" intitle:Anexo', '"modelo de montaña rusa" insource:wikitable'],
-    'it': ['intitle:"montagne russe" intitle:Lista', '"modello di montagne russe" insource:wikitable'],
+    # Spanish, Italian and Polish searched wider (Carter, 2026-12-20: "line up
+    # three more"): their first queries found one article each.
+    'es': ['intitle:"montañas rusas" intitle:Anexo', '"modelo de montaña rusa" insource:wikitable',
+           '"montaña rusa" insource:wikitable parque apertura', 'intitle:"montaña rusa" insource:wikitable',
+           'Vekoma "montaña rusa" insource:wikitable', 'intitle:"parque de atracciones" "montaña rusa" insource:wikitable'],
+    'it': ['intitle:"montagne russe" intitle:Lista', '"modello di montagne russe" insource:wikitable',
+           '"montagne russe" insource:wikitable parco apertura', 'intitle:"montagne russe" insource:wikitable',
+           'Vekoma "montagne russe" insource:wikitable', 'intitle:"parco divertimenti" "montagne russe" insource:wikitable'],
     'pt': ['intitle:"montanhas-russas" intitle:Lista'],
-    'pl': ['intitle:"kolejek górskich" intitle:Lista'],
+    'pl': ['intitle:"kolejek górskich" intitle:Lista', '"kolejka górska" insource:wikitable park otwarcie',
+           'intitle:"kolejka górska" insource:wikitable', 'Vekoma "kolejka górska" insource:wikitable',
+           'intitle:"park rozrywki" "kolejka górska" insource:wikitable', 'rollercoaster insource:wikitable park'],
     'sv': ['intitle:Lista intitle:berg-och-dalbanor'],
 }
 

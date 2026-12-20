@@ -489,7 +489,14 @@ COUNTRY_MORE = {
     'unitedstates': 'United States', 'us': 'United States', 'germany': 'Germany', 'unitedkingdom': 'United Kingdom', 'france': 'France',
     'italy': 'Italy', 'spain': 'Spain', 'belgium': 'Belgium', 'netherlands': 'Netherlands', 'mexico': 'Mexico', 'brazil': 'Brazil',
     'sweden': 'Sweden', 'denmark': 'Denmark', 'southkorea': 'South Korea', 'russia': 'Russia', 'turkey': 'Turkey', 'australia': 'Australia',
-    'can': 'Canada', 'gbr': 'United Kingdom', 'nld': 'Netherlands', 'kor': 'South Korea', 'chn': 'China', 'jpn': 'Japan'}
+    'can': 'Canada', 'gbr': 'United Kingdom', 'nld': 'Netherlands', 'kor': 'South Korea', 'chn': 'China', 'jpn': 'Japan',
+    'estadosunidos': 'United States', 'alemania': 'Germany', 'reinounido': 'United Kingdom', 'francia': 'France', 'italia': 'Italy',
+    'espana': 'Spain', 'espaa': 'Spain', 'belgica': 'Belgium', 'blgica': 'Belgium', 'paisesbajos': 'Netherlands', 'pasesbajos': 'Netherlands',
+    'mexico': 'Mexico', 'mxico': 'Mexico', 'brasil': 'Brazil', 'japon': 'Japan', 'japn': 'Japan', 'corea': 'South Korea',
+    'statiuniti': 'United States', 'germania': 'Germany', 'regnounito': 'United Kingdom', 'spagna': 'Spain', 'giappone': 'Japan',
+    'paesibassi': 'Netherlands', 'belgio': 'Belgium', 'cina': 'China', 'stanyzjednoczone': 'United States', 'niemcy': 'Germany',
+    'wielkabrytania': 'United Kingdom', 'francja': 'France', 'wochy': 'Italy', 'hiszpania': 'Spain', 'holandia': 'Netherlands',
+    'belgia': 'Belgium', 'chiny': 'China', 'japonia': 'Japan', 'polska': 'Poland', 'czechy': 'Czechia', 'szwecja': 'Sweden'}
 TABLE_COLS = {
     'de': dict(name=r'^(name|achterbahn|bahn)$|^(name|achterbahn)\b', park=r'park|betreiber', park2=r'^ort$',
                opened=r'eröffn|öffnungsjahr|geöffnet|baujahr|^jahr$|^seit$|betriebsjahre', closed=r'schlie|außer betrieb',
@@ -502,9 +509,20 @@ TABLE_COLS = {
                country=r'^pays$', status=r'^(statut|état|status)$', model=r'^mod[eè]le$', maker=r'^constructeur$'),
     'nl': dict(name=r'^(naam|achtbaan)$', park=r'^park$|pretpark', park2=r'^locatie$',
                opened=r'^(geopend|jaar|bouwjaar|openingsdatum|jaar geopend|opening)$', closed=r'^(gesloten|sluitingsjaar|jaar gesloten.*)$',
-               country=r'^land$', status=r'^status$', model=r'^model$', maker=r'^(fabrikant|bouwer)$')}
-COASTER_WORD = {'de': r'achterbahn', 'en': r'roller coaster', 'fr': r'montagnes? russes?', 'nl': r'achtba(a)?n'}
-UNKNOWN_NAME = r'(noch\s+)?unbekannt(er name)?|name unbekannt|unknown|unnamed|untitled|inconnu|sans nom|onbekend|naamloos|-|–|\?'
+               country=r'^land$', status=r'^status$', model=r'^model$', maker=r'^(fabrikant|bouwer)$'),
+    'es': dict(name=r'^(nombre|montaña rusa|atracción)$', park=r'parque', park2=r'^(ubicación|lugar|localización)$',
+               opened=r'^(apertura|inauguración|año|fecha de apertura|abierta|año de apertura)$', closed=r'^(cierre|clausura|fecha de cierre|año de cierre)$',
+               country=r'^país$', status=r'^(estado|estatus)$', model=r'^modelo$', maker=r'^(fabricante|constructor)$'),
+    'it': dict(name=r'^(nome|montagne russe|attrazione)$', park=r'parco', park2=r'^(luogo|località|ubicazione)$',
+               opened=r'^(apertura|anno|inaugurazione|anno di apertura|data di apertura)$', closed=r'^(chiusura|anno di chiusura|data di chiusura)$',
+               country=r'^(paese|nazione|stato)$', status=r'^(stato|status)$', model=r'^modello$', maker=r'^(costruttore|produttore)$'),
+    'pl': dict(name=r'^(nazwa|kolejka|nazwa kolejki)$', park=r'park', park2=r'^(lokalizacja|miejsce|miejscowość)$',
+               opened=r'^(otwarcie|rok|rok otwarcia|data otwarcia|otwarta)$', closed=r'^(zamknięcie|rok zamknięcia|data zamknięcia)$',
+               country=r'^(kraj|państwo)$', status=r'^status$', model=r'^model$', maker=r'^producent$')}
+COASTER_WORD = {'de': r'achterbahn', 'en': r'roller coaster', 'fr': r'montagnes? russes?', 'nl': r'achtba(a)?n',
+                'es': r'montañas? rusas?', 'it': r'montagne russe|ottovolante', 'pl': r'kolej\w* górsk|rollercoaster'}
+UNKNOWN_NAME = (r'(noch\s+)?unbekannt(er name)?|name unbekannt|unknown|unnamed|untitled|inconnu|sans nom|onbekend|naamloos'
+                r'|desconocid[oa]|sin nombre|sconosciut[oa]|senza nome|nieznana|bez nazwy|-|–|\?')
 def de_table_rows():
     p = 'tools/open-data/wikipedia/model-tables.jsonl'
     if not os.path.exists(p): return
@@ -554,7 +572,7 @@ def de_table_rows():
             head_links = wtp.parse(sec.title or '').wikilinks
             # A maker's list of every ride it built ("List of Intamin rides"): only its
             # coaster sections, not the flumes, drop towers and carousels.
-            if re.search(r'carousel|carrousel|train|car rides|flume|boat|other rides|disney property|drop tower|ferris|free ?fall|observation|gyro|rapids|chute|tower|wheel|grande roue|manège|bateau|bootje|reuzenrad|vrije val|wildwater|andere|weitere attraktionen|sonstige', plain(sec.title or ''), re.I): continue
+            if re.search(r'carousel|carrousel|train|car rides|flume|boat|other rides|disney property|drop tower|ferris|free ?fall|observation|gyro|rapids|chute|tower|wheel|grande roue|manège|bateau|bootje|reuzenrad|vrije val|wildwater|andere|weitere attraktionen|sonstige|torre|wieża|noria|ruota|karuzel|tiovivo|giostr|altre attrazioni|otras atracciones|inne atrakcje', plain(sec.title or ''), re.I): continue
             for tb in sec.get_tables():
                 try: d = tb.data(span=True)
                 except Exception: continue
@@ -582,10 +600,10 @@ def de_table_rows():
                         if nlinks and nlinks[0].title.strip() in articles: continue
                         name = plain(nraw)
                         # "Formerly Cyclone" (Pinfari's English-language column), "X vorher Y"
-                        name = re.sub(r'^(formerly|ehemal(ig|s)|anciennement|voorheen)\s+', '', name, flags=re.I)
-                        name = re.split(r'\s+(?:vorher|formerly|previously|anciennement|voorheen)\s+', name, flags=re.I)[0].strip()
+                        name = re.sub(r'^(formerly|ehemal(ig|s)|anciennement|voorheen|anteriormente|antes|precedentemente|gi[àa]|dawniej|wcześniej)\s+', '', name, flags=re.I)
+                        name = re.split(r'\s+(?:vorher|formerly|previously|anciennement|voorheen|anteriormente|precedentemente|dawniej)\s+', name, flags=re.I)[0].strip()
                         # A relocated ride's storage stop is left out (Carter, 2026-12-01).
-                        if re.fullmatch(r'(in )?storage|stored|opgeslagen|eingelagert|entreposé', name, re.I): continue
+                        if re.fullmatch(r'(in )?storage|stored|opgeslagen|eingelagert|entreposé|almacenad[ao]|in deposito|w magazynie', name, re.I): continue
                         name = re.sub(r'\s*\((?:unbestätigter Name|Name unbekannt|formerly [^)]*|anciennement [^)]*|voorheen [^)]*)\)$', '', name, flags=re.I)
                         name = re.sub(r'\[\d+\]|\s*[*†‡]+$', '', name).strip()
                         # "war X" / "früher X" is a former name on its own line, not a ride.
@@ -593,7 +611,7 @@ def de_table_rows():
                         if not name or re.fullmatch(UNKNOWN_NAME, name, re.I): name = 'Unknown'
                         opened, closed = plain(cell(oi, j)), plain(cell(ci, j))
                         st = plain(cell(si, j)).lower() if si is not None else ''
-                        if re.search(r'nie eröffnet|never opened|abgesagt|storniert|cancel|annul|geannuleerd|nooit geopend|jamais ouvert', opened + ' ' + closed + ' ' + st, re.I): continue
+                        if re.search(r'nie eröffnet|never opened|abgesagt|storniert|cancel|annul|geannuleerd|nooit geopend|jamais ouvert|nunca (?:abrió|inaugurada)|mai aperta|nigdy nie otwart', opened + ' ' + closed + ' ' + st, re.I): continue
                         f = {}
                         od = date(re.sub(r'\b(oder|bis|zw\.|zwischen|vermutlich|ca\.|to|or|ou|à|tot|of)\b.*$|\s*[–-]\s*(\d{4}|present|heden|aujourd).*$', '', opened)) if opened else None
                         if od: f['opened'] = od
@@ -602,10 +620,10 @@ def de_table_rows():
                         cd = date(re.sub(r'\b(oder|zw\.|zwischen|vermutlich|ca\.|or|ou|of)\b.*$', '', closed)) if closed else ((m2.group(1), 'year') if m2 else None)
                         if cd and re.match(r'^(18|19|20)\d\d', cd[0]): f['closed'] = cd
                         yr = int(od[0][:4]) if od else None
-                        if f.get('closed') or re.search(r'nein|geschlossen|closed|removed|demolish|relocat|defunct|abgebaut|entfernt|fermé|démonté|détruit|déplacé|gesloten|verwijderd|verhuisd|afgebroken|sbno|standing but not operating', st): status = 'Closed'
+                        if f.get('closed') or re.search(r'nein|geschlossen|closed|removed|demolish|relocat|defunct|abgebaut|entfernt|fermé|démonté|détruit|déplacé|gesloten|verwijderd|verhuisd|afgebroken|sbno|standing but not operating|cerrad|desmantelad|retirad|trasladad|chius|smantellat|rimoss|trasferit|zamknięt|rozebran|przeniesion', st): status = 'Closed'
                         elif closed and re.search(r'unbekannt|unknown|inconnu|onbekend|\d', closed, re.I): status = 'Closed'
-                        elif re.search(r'under construction|construction|in aanbouw|im bau|planned|prévu|gepland', st) or (yr and yr > 2026): status = 'Under construction'
-                        elif re.search(r'^ja$|in betrieb|operating|operational|open|geöffnet|en fonctionnement|en service|en activité|in gebruik|geopend|actief', st) or (yr and not closed and ci is not None): status = 'Operating'
+                        elif re.search(r'under construction|construction|in aanbouw|im bau|planned|prévu|gepland|construcción|in costruzione|w budowie', st) or (yr and yr > 2026): status = 'Under construction'
+                        elif re.search(r'^ja$|in betrieb|operating|operational|open|geöffnet|en fonctionnement|en service|en activité|in gebruik|geopend|actief|operativ|en funcionamiento|operando|abierta|in funzione|aperta|działa|czynna|otwarta', st) or (yr and not closed and ci is not None): status = 'Operating'
                         else: status = None
                         mk = plain(cell(hi, j)) if hi is not None else ''
                         mk = maker(mk or maker0) if (mk or maker0) else None
