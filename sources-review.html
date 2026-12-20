@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coaster Hub">
 <base href="/">
-<title>Weekly review — Coaster Hub</title>
+<title>Sources review — Coaster Hub</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/style.css?v=20261220b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
@@ -138,6 +138,30 @@
   .act .yes{background:var(--accent2);border-color:var(--accent2);color:#fff}
   .act button:disabled{opacity:.5}
   @media (max-width:560px){ .pair{grid-template-columns:1fr} .pair .arrow{display:none} }
+  /* Phones and the app (Carter, 2026-12-20: "Sources review isn't formatted for
+     the app at all"). A grid item's min-width is its content's, so one nowrap
+     stats table or a long select pushed every card past the screen's edge
+     (matches 557px wide, models 431px, on a 390px phone): cards may shrink now,
+     the little table wraps, and the forms take whole rows. */
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card,.card>*{min-width:0}
+  @media (max-width:560px){
+    .card{padding:12px}
+    table.mini{width:100%;table-layout:fixed}
+    table.mini th,table.mini td{white-space:normal;overflow-wrap:anywhere;padding-right:8px}
+    .mdc .md-sel{flex-basis:100%}
+    .npf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+    .npf label{display:contents}
+    .npf input:not([type=checkbox]){margin-left:0;width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+    .npf .np-name{min-width:0}
+    .npf .np-tick,.npf .np-fairl,.npf .go,.npf .chip{grid-column:1 / -1}
+    .npf .np-fairl{display:flex;gap:6px;align-items:center}
+    .np-into .np-target{min-width:0;flex:1 1 100%;font-size:16px}
+    .controls input[type=search]{min-width:0;flex:1 1 100%;font-size:16px}
+    .add-rename{margin:6px 0 0;width:100%;box-sizing:border-box;font-size:16px}
+    .act{display:flex;flex-wrap:wrap;gap:8px}
+    .act button{margin:0}
+  }
   .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
   .controls input[type=search],.controls select{background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:9px 12px;border-radius:10px;font-size:.9rem}
   .controls input[type=search]{min-width:220px;flex:1}
@@ -198,7 +222,7 @@
 </div></header>
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
-  <h1 class="wide">Weekly review</h1>
+  <h1 class="wide">Sources review</h1>
   <p>What the open sources have that the site doesn&rsquo;t yet. Refreshed every Monday. <a href="/sources" style="color:var(--accent2)">Sources and counts</a></p>
 </div></section>
 

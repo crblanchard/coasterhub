@@ -197,6 +197,12 @@
   .cpthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .cpthumb{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background-color:var(--soft);cursor:pointer;aspect-ratio:4/3}
   .cpthumb img{display:block;width:100%;height:100%;object-fit:cover}
+  /* A rider's own upload (Carter, 2026-12-20: "put a border or something around
+     ones uploaded by users"): an accent ring and their name, before .on so the
+     picked one still shows as picked. */
+  .cpthumb{position:relative}
+  .cpthumb.up{border-color:var(--accent)}
+  .cpthumb .cptag{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 7px;border-radius:999px;font-size:.72rem;font-weight:600;background-color:var(--accentfill,var(--accent));color:var(--onaccent,#16181b)}
   .cpthumb.on{border-color:var(--steel)}
   .cpthumb.bad{position:relative}
   .cpthumb.bad::after{content:'Photo would not load';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem}
@@ -914,8 +920,8 @@ function photoAdmin(c){
         g.innerHTML='<div class="cpacts"><button type="button" class="cpbtn" data-pick="auto">Automatic</button><button type="button" class="cpbtn" data-pick="none">No photo</button>'
           +'<span class="cpnote">'+ps.length+' photo'+(ps.length===1?'':'s')+' &middot; click one to use it</span></div>'
           +'<div class="cpthumbs">'+ps.map(function(p,i){
-            return '<button type="button" class="cpthumb'+(p.picked?' on':'')+'" data-i="'+i+'" title="'+esc((p.author||'')+' \u00b7 '+(p.license||''))+'">'
-              +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc([p.thumb,p.url].filter(Boolean).join(' '))+'" onerror="CPIMG(this)"></button>';
+            return '<button type="button" class="cpthumb'+(p.source==='upload'?' up':'')+(p.picked?' on':'')+'" data-i="'+i+'" title="'+esc((p.author||'')+' \u00b7 '+(p.license||''))+'">'
+              +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc([p.thumb,p.url].filter(Boolean).join(' '))+'" onerror="CPIMG(this)">'+(p.source==='upload'?'<span class="cptag">'+esc(p.author||'Rider')+'</span>':'')+'</button>';
           }).join('')+'</div>';
         var save=function(url){
           fetch('/api/coaster-photo-pick',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:c.id,url:url})})

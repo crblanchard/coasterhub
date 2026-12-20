@@ -426,11 +426,8 @@
       ad.type = "button"; ad.className = "ghost"; ad.setAttribute("data-el", "admin"); ad.textContent = "Admin";
       ad.onclick = function () { location.href = "/admin"; };
       el.signout.parentNode.insertBefore(ad, el.signout);
-      // And the sources review beside it (Carter, 2026-12-06).
-      var sr = document.createElement("button");
-      sr.type = "button"; sr.className = "ghost"; sr.setAttribute("data-el", "srcreview"); sr.textContent = "Sources review";
-      sr.onclick = function () { location.href = "/sources/review"; };
-      el.signout.parentNode.insertBefore(sr, el.signout);
+      // Sources review is reached from /admin (Carter, 2026-12-20: "it's easy
+      // enough to get to through admin"); it was here beside Admin from 2026-12-06.
     }).catch(function () {});
     el.signout.addEventListener("click", function () {
       el.signout.disabled = true;

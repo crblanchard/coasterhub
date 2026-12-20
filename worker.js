@@ -2644,6 +2644,37 @@ async function coasterPhotos(env, id, all, skipPick, max) {
   }
   return all ? list : list.slice(0, max || 6);
 }
+// A rider's photo, just approved, becomes the featured one (Carter, 2026-12-20:
+// "when people upload photos pick a landscape one as new featured photo using
+// the same system you normally do"). The same rule the automatic choice uses:
+// only a wide photo, and of several the widest-shaped then the biggest. From one
+// batch (same rider, within two hours) the best one stays, whichever is approved
+// last; a later upload takes over. "No photo" (pick 'none') is left alone.
+async function featureUpload(env, row, acct) {
+  const w = +row.width || 0, h = +row.height || 0;
+  if (!w || !h || w <= h) return false;
+  const score = (a, b) => (a / b >= 1.25 ? 1e9 : 0) + a * b;
+  const isPark = !row.coaster_id;
+  if (isPark && !row.park) return false;
+  if (isPark) await env.DB.prepare("CREATE TABLE IF NOT EXISTS park_photo_pick (park TEXT PRIMARY KEY, url TEXT NOT NULL, by TEXT, at TEXT)").run();
+  const cur = isPark
+    ? await env.DB.prepare("SELECT url FROM park_photo_pick WHERE park = ?").bind(row.park).first()
+    : await env.DB.prepare("SELECT url FROM coaster_photo_pick WHERE coaster_id = ?").bind(row.coaster_id).first();
+  if (cur && cur.url === "none") return false;
+  if (cur && /^\/photos\//.test(cur.url)) {
+    const was = await env.DB.prepare("SELECT slug, at, width, height FROM photo_uploads WHERE key = ?").bind(cur.url.slice(8)).first();
+    if (was && was.slug === row.slug && Math.abs(Date.parse(was.at) - Date.parse(row.at)) < 7200000
+        && score(+was.width || 0, +was.height || 1) >= score(w, h)) return false;
+  }
+  const url = "/photos/" + row.key, by = (acct && acct.slug) || null, at = new Date().toISOString();
+  if (isPark) {
+    await env.DB.prepare("INSERT OR REPLACE INTO park_photo_pick (park, url, by, at) VALUES (?, ?, ?, ?)").bind(row.park, url, by, at).run();
+  } else {
+    await env.DB.prepare("INSERT OR REPLACE INTO coaster_photo_pick (coaster_id, url, thumb, width, height, author, license, license_url, page, source, by, at) VALUES (?, ?, ?, ?, ?, ?, '', NULL, ?, 'upload', ?, ?)")
+      .bind(row.coaster_id, url, url, w, h, "@" + row.slug, "/user/" + encodeURIComponent(row.slug), by, at).run();
+  }
+  return true;
+}
 // A source that says the ride is gone (defunct, removed, standing but not
 // operating, in storage) but gives no closing date: such a ride is not added
 // at all (Carter, 2026-11-24: "no need to show on site at all without
@@ -4430,7 +4461,9 @@ export default {
         await env.DB.prepare("UPDATE photo_uploads SET status = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ?")
           .bind(act === "approve" ? "approved" : "rejected", (acct && acct.slug) || null, new Date().toISOString(), id).run();
         if (act === "reject" && env.AVATARS) { try { await env.AVATARS.delete("photos/" + row.key); } catch (e) {} }
-        return json({ ok: true });
+        let featured = false;
+        if (act === "approve") { try { featured = await featureUpload(env, row, acct); } catch (e) { featured = false; } }
+        return json({ ok: true, featured });
       }
       if (request.method === "GET" && path === "/api/park-riders") {
         const park = url.searchParams.get("park") || "";
