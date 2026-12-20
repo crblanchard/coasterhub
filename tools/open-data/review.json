@@ -1,39 +1,6 @@
 {
 "adds": [
 {
-"name": "Mountain Caterpillar Railway",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Mountain Caterpillar Railway",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Scenic Railway",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Scenic Railway (Pleasureland Southport)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
-"name": "Switchback Railway",
-"park": "Adventure Coast Southport",
-"refs": [
-{
-"ref": "Switchback Railway (Pleasureland Southport)",
-"source": "coasterpedia"
-}
-],
-"status": "defunct"
-},
-{
 "name": "Adventure Falls",
 "park": "Adventureland (New York)",
 "refs": [
@@ -78,6 +45,76 @@
 "status": null
 },
 {
+"name": "Mini Canyon",
+"park": "Al Qasba",
+"refs": [
+{
+"ref": "Double Coaster MX605#Mini Canyon#Al Qasba",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Alabama Adventure",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Alabama Splash Adventure",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Bat Coaster",
+"park": "Antibes Land",
+"refs": [
+{
+"ref": "Xpress (Achterbahnmodell)#Bat Coaster#Antibes Land",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Surfrider",
+"park": "Atallah Happy Land Park",
+"refs": [
+{
+"ref": "Halfpipe (Achterbahn)#Surfrider#Atallah Happy Land Park",
+"source": "dewiki"
+},
+{
+"ref": "List of Intamin rides#Surfrider#Atallah Happy Land Park",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Himalaya",
+"park": "Atlantika",
+"refs": [
+{
+"ref": "Z47#Himalaya#Atlantika",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Attrapark",
+"refs": [
+{
+"ref": "Junior Coaster#Unknown#Attrapark",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Drakennest",
 "park": "Avonturenpark Hellendoorn",
 "refs": [
@@ -89,6 +126,54 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Azadi Park",
+"refs": [
+{
+"ref": "ZL42#Unknown#Azadi Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Serpentikha",
+"park": "Aztlán Parque Urbano",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Serpentikha#Aztlán Parque Urbano",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Speed of Light",
+"park": "BON Luxury Theme Park",
+"refs": [
+{
+"ref": "Suspended Family Coaster#Speed of Light#BON Luxury Theme Park",
+"source": "dewiki"
+},
+{
+"ref": "List of Vekoma roller coasters#Speed of Light#BON Luxury Theme Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Bagatelle",
+"refs": [
+{
+"ref": "Z47#Unknown#Bagatelle",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Svæveflyveren",
 "park": "Bakken",
 "refs": [
@@ -98,6 +183,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Bakken",
+"refs": [
+{
+"ref": "Bobbahn (Achterbahn)#Unknown#Bakken",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Amazonia",
@@ -122,12 +218,93 @@
 "status": null
 },
 {
+"name": "Crazy Loop",
+"park": "Brean Theme Park",
+"refs": [
+{
+"ref": "Pinfari#Crazy Loop#Brean Theme Park",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Busch Gardens Tampa Bay",
+"refs": [
+{
+"ref": "Rocky Mountain Construction#Unknown#Busch Gardens Tampa",
+"source": "itwiki"
+}
+],
+"status": null
+},
+{
+"name": "BORG Assimilator",
+"park": "California's Great America",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#BORG Assimilator#California's Great America",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#BORG Assimilator#California's Great America",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Tidal Wave",
+"park": "California's Great America",
+"refs": [
+{
+"ref": "Shuttle Loop#Tidal Wave#California's Great America",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "The Bat",
+"park": "Canada's Wonderland",
+"refs": [
+{
+"ref": "Boomerang (roller coaster)#The Bat#Canada's Wonderland",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
 "name": "Treetop Adventure",
 "park": "Canada's Wonderland",
 "refs": [
 {
 "ref": "way/902152755",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Jumbo Jet",
+"park": "Canadian National Exhibition",
+"refs": [
+{
+"ref": "Jet Star III#Jumbo Jet#Canadian National Exhibition",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wild Mouse",
+"park": "Canadian National Exhibition",
+"refs": [
+{
+"ref": "Wild mouse#Wild Mouse#Canadian National Exhibition",
+"source": "enwiki"
 }
 ],
 "status": null
@@ -144,6 +321,50 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Canpol Wonderland",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#Unknown#Canpol Wonderland",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Wormster",
+"park": "Canpol Wonderland",
+"refs": [
+{
+"ref": "Kolejka górska#Wormster#Canpol Wonderland",
+"source": "plwiki"
+}
+],
+"status": null
+},
+{
+"name": "Carolina Cobra",
+"park": "Carowinds",
+"refs": [
+{
+"ref": "Boomerang (Vekoma)#Carolina Cobra#Carowinds",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Toboggan",
+"park": "Casino Pier",
+"refs": [
+{
+"ref": "Toboggan (Achterbahn)#Toboggan#Casino Pier",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Pipe Scream",
 "park": "Cedar Point",
 "refs": [
@@ -155,26 +376,52 @@
 "status": null
 },
 {
-"name": "Happy Family Roller Coaster",
-"park": "Chuanlord Holiday Manor",
+"name": "Thunderail",
+"park": "Celebration City",
 "refs": [
 {
-"ref": "Happy Family Roller Coaster",
-"source": "coasterpedia"
+"ref": "Pinfari#Thunderail#Celebration City",
+"source": "dewiki"
 }
 ],
-"status": "operating"
+"status": "Closed"
 },
 {
-"name": "Jurassic Roller Coaster",
-"park": "Chuanlord Holiday Manor",
+"name": "Zyklon",
+"park": "Celebration City",
 "refs": [
 {
-"ref": "Jurassic Roller Coaster",
-"source": "coasterpedia"
+"ref": "Z64#Zyklon#Celebration City",
+"source": "dewiki"
 }
 ],
-"status": "operating"
+"status": "Closed"
+},
+{
+"name": "Crazy Cab Coaster",
+"park": "Chiba Zoological Park",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Crazy Cab Coaster#Chiba Zoological Park",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Crazy Cab Coaster#Chiba Zoological Park",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Darkmare",
+"park": "Cinecittà World",
+"refs": [
+{
+"ref": "Intamin#Darkmare#Cinecittà World",
+"source": "dewiki"
+}
+],
+"status": null
 },
 {
 "name": "Wildwasserbahn",
@@ -199,15 +446,26 @@
 "status": null
 },
 {
-"name": "Spinning Coaster",
-"park": "Dai Nam Wonderland",
+"name": "Wild Mouse",
+"park": "DandiLion Park",
 "refs": [
 {
-"ref": "Spinning Coaster (Dai Nam Wonderland)",
-"source": "coasterpedia"
+"ref": "Wild mouse#Wild Mouse#DandiLion Park",
+"source": "enwiki"
 }
 ],
-"status": "operating"
+"status": null
+},
+{
+"name": "Revolution",
+"park": "DelGrosso's Amusement Park",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Revolution#DelGrosso's Amusement Park",
+"source": "enwiki"
+}
+],
+"status": null
 },
 {
 "name": "Flintstone Ride",
@@ -216,6 +474,17 @@
 {
 "ref": "node/6772962268",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Dollywood",
+"refs": [
+{
+"ref": "Wild mouse#Unknown#Dollywood",
+"source": "enwiki"
 }
 ],
 "status": null
@@ -243,37 +512,59 @@
 "status": null
 },
 {
-"name": "Jokeride",
-"park": "Dream Island",
+"name": "Main Train Coaster",
+"park": "Dragon Park",
 "refs": [
 {
-"ref": "Jokeride",
-"source": "coasterpedia"
+"ref": "Vekoma Junior Coaster#Main Train Coaster#Dragon Park",
+"source": "enwiki"
 }
 ],
-"status": "Under construction"
+"status": "Operating"
 },
 {
-"name": "Treasure Mine",
+"name": "Unknown",
 "park": "Dream Island",
 "refs": [
 {
-"ref": "Treasure Mine",
-"source": "coasterpedia"
+"ref": "List of Intamin rides#Unknown#Dream Island",
+"source": "enwiki"
 }
 ],
-"status": "operating"
+"status": null
 },
 {
-"name": "Whirlwind in the Jungle",
-"park": "Dream Island",
+"name": "Atomic Coaster",
+"park": "Dreamland",
 "refs": [
 {
-"ref": "Whirlwind in the Jungle",
-"source": "coasterpedia"
+"ref": "Atomic Coaster#Atomic Coaster#Dreamland",
+"source": "dewiki"
 }
 ],
-"status": "operating"
+"status": "Closed"
+},
+{
+"name": "Sky Coaster",
+"park": "Dreamworld",
+"refs": [
+{
+"ref": "Suspended roller coaster#Sky Coaster#Dream World",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Familien-Achterbahn",
+"park": "Eifelpark",
+"refs": [
+{
+"ref": "Force (Achterbahnmodell)#Familien-Achterbahn#Eifelpark",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Al's Big Rig Trucking",
@@ -307,6 +598,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Roaring Tornado",
+"park": "Elitch Gardens",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Roaring Tornado#Elitch Gardens",
+"source": "enwiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Burning Engine",
@@ -364,6 +666,17 @@
 "status": null
 },
 {
+"name": "Loping Coster",
+"park": "Erbil Family Fun",
+"refs": [
+{
+"ref": "Wild Wind#Loping Coster#Erbil Family Fun",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Roller Coaster Ride",
 "park": "EsselWorld",
 "refs": [
@@ -373,6 +686,28 @@
 }
 ],
 "status": null
+},
+{
+"name": "EuroLoop",
+"park": "Euro Park",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#EuroLoop#Europark",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Eurospeed",
+"park": "Euro Park",
+"refs": [
+{
+"ref": "Blauer Enzian (Achterbahn)#Eurospeed#Europark",
+"source": "dewiki"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Alpenexpress Coastiality",
@@ -463,6 +798,28 @@
 "status": null
 },
 {
+"name": "Toboggan",
+"park": "Family Kingdom Amusement Park",
+"refs": [
+{
+"ref": "Toboggan (Achterbahn)#Toboggan#Family Kingdom Amusement Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Bloody Dragon",
+"park": "Familypark",
+"refs": [
+{
+"ref": "Kolejka górska#Bloody Dragon#Family Park",
+"source": "plwiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "31. Анаконда",
 "park": "Fantasy World",
 "refs": [
@@ -496,15 +853,104 @@
 "status": null
 },
 {
-"name": "Boomerang",
-"park": "Floraland Continent Park",
+"name": "Flying Turns",
+"park": "Forest Park",
 "refs": [
 {
-"ref": "Boomerang (Floraland Continent Park)",
-"source": "coasterpedia"
+"ref": "Bobsled roller coaster#Flying Turns#Forest Park",
+"source": "enwiki"
 }
 ],
-"status": "operating"
+"status": "Closed"
+},
+{
+"name": "Flying Turns",
+"park": "Forest Park Highlands Amusement Park",
+"refs": [
+{
+"ref": "Bobbahn (Achterbahn)#Flying Turns#Forest Park Highlands Amusement Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Formosa Fun Coast",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#Unknown#Formosa Fun Coast",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Maya Adventure",
+"park": "Formosan Aboriginal Culture Village",
+"refs": [
+{
+"ref": "Suspended Looping Coaster#Maya Adventure#Formosan Aboriginal Culture Village",
+"source": "dewiki"
+},
+{
+"ref": "Suspended Looping Coaster#Maya Adventure#Formosan Aboriginal Culture Village",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Mayan Adventure",
+"park": "Formosan Aboriginal Culture Village",
+"refs": [
+{
+"ref": "SLC (689 m Standard)#Mayan Adventure#Formosan Aboriginal Culture Village",
+"source": "dewiki"
+},
+{
+"ref": "List of Vekoma roller coasters#Mayan Adventure#Formosan Aboriginal Culture Village",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Mayan Adventure#Formosan Aboriginal Culture Village",
+"source": "nlwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Eagles Life in the Fast Lane",
+"park": "Freestyle Music Park",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Eagles Life in the Fast Lane#Hard Rock Park",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Shake, Rattle & Rollercoaster",
+"park": "Freestyle Music Park",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Shake, Rattle & Rollercoaster#Hard Rock Park",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Slippery When Wet",
+"park": "Freestyle Music Park",
+"refs": [
+{
+"ref": "Suspended roller coaster#Slippery When Wet#Hard Rock Park",
+"source": "enwiki"
+}
+],
+"status": null
 },
 {
 "name": "Dactari Adventure",
@@ -540,6 +986,17 @@
 "status": null
 },
 {
+"name": "Excalibur",
+"park": "Frontier City",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Excalibur#Frontier City",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
 "name": "Tentekomai",
 "park": "Fuji-Q Highland",
 "refs": [
@@ -549,6 +1006,28 @@
 }
 ],
 "status": null
+},
+{
+"name": "Whale Breaking the Sky Roller Coaster",
+"park": "Fuli Ocean Happy World",
+"refs": [
+{
+"ref": "List of Intamin rides#Whale Breaking the Sky Roller Coaster#Fuli Ocean Happy World",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Blue Diamond Streak",
+"park": "Fun-Plex",
+"refs": [
+{
+"ref": "Z64#Blue Diamond Streak#Fun Plex",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Crazy Mouse",
@@ -562,6 +1041,106 @@
 "status": null
 },
 {
+"name": "Wild Mouse",
+"park": "Funland Park",
+"refs": [
+{
+"ref": "Wild mouse#Wild Mouse#Funland Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Future World",
+"refs": [
+{
+"ref": "Flitzer (Achterbahnmodell)#Unknown#Future World",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Batman: Knight Flight",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "List of Bolliger & Mabillard rides#Batman: Knight Flight#Geauga Lake",
+"source": "enwiki"
+},
+{
+"ref": "Bolliger & Mabillard#Batman: Knight Flight#Geauga Lake",
+"source": "ptwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Carolina Cobra",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "Boomerang (roller coaster)#Carolina Cobra#Geauga Lake",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Carolina Cobra#Geauga Lake",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Carolina Cobra",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Carolina Cobra#Geauga Lake",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Firecracker",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "Pinfari#Firecracker#Geauga Lake",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Serial Thriller",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Serial Thriller#Geauga Lake",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Serial Thriller#Geauga Lake",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Voodoo",
+"park": "Geauga Lake",
+"refs": [
+{
+"ref": "List of Intamin rides#Voodoo#Geauga Lake",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Eagle Mountain",
 "park": "Genting SkyWorlds",
 "refs": [
@@ -573,12 +1152,34 @@
 "status": null
 },
 {
+"name": "City Jet",
+"park": "Gillian's Wonderland Pier",
+"refs": [
+{
+"ref": "City Jet#City Jet#Gillian’s Wonderland Pier",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Lucky 7 Mine",
 "park": "Goldrush Junction",
 "refs": [
 {
 "ref": "way/1001087372",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "TNT",
+"park": "Gumbuya World",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#TNT#Gumbuya World",
+"source": "enwiki"
 }
 ],
 "status": null
@@ -595,23 +1196,12 @@
 "status": null
 },
 {
-"name": "Crazy Coaster",
-"park": "Halmstad Äventyrsland",
+"name": "Seeschlange",
+"park": "Hansa-Park",
 "refs": [
 {
-"ref": "Halmstad Äventyrsland#Crazy Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Wild West Mine Train",
-"park": "Halmstad Äventyrsland",
-"refs": [
-{
-"ref": "Halmstad Äventyrsland#Wild West Mine Train",
-"source": "coasterpedia"
+"ref": "Tivoli (Achterbahnmodell)#Seeschlange#Hansa-Park",
+"source": "dewiki"
 }
 ],
 "status": "Closed"
@@ -628,12 +1218,49 @@
 "status": null
 },
 {
+"name": "Golden Wings over the Snowfield",
+"park": "Happy Valley (Beijing)",
+"refs": [
+{
+"ref": "Suspended Looping Coaster#Golden Wings over the Snowfield#Happy Valley Beijing",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Suspended Family Coaster",
+"park": "Happy Valley (Nanjing)",
+"refs": [
+{
+"ref": "Suspended Family Coaster#Suspended Family Coaster#Happy Valley Nanjing",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Suspended Family Coaster#Happy Valley Nanjing",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
 "name": "Tyrolienne",
 "park": "Happylon Adventure Park",
 "refs": [
 {
 "ref": "node/11104886255",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Nicky’s Circus",
+"park": "Harbour Park",
+"refs": [
+{
+"ref": "Pinfari#Nicky’s Circus#Harbour Park",
+"source": "dewiki"
 }
 ],
 "status": null
@@ -650,12 +1277,89 @@
 "status": null
 },
 {
+"name": "Cyclone",
+"park": "Holiday World & Splashin' Safari",
+"refs": [
+{
+"ref": "Pinfari#Cyclone#Holiday World",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Holiday World & Splashin' Safari",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Holiday World",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Holiday World & Splashin' Safari",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Holiday World",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
 "name": "Grizzly Gulch",
 "park": "Hong Kong Disneyland",
 "refs": [
 {
 "ref": "node/1842182078",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Hopi Hari",
+"refs": [
+{
+"ref": "Intamin#Unknown#Hopi Hari",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Swiss Toboggan",
+"park": "In The Game Funtrackers",
+"refs": [
+{
+"ref": "Toboggan (Achterbahn)#Swiss Toboggan#In The Game Funtrackers",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "{{N/A|Unknown",
+"park": "Indiana Beach",
+"refs": [
+{
+"ref": "Shuttle Loop#{{N/A|Unknown#Indiana Beach",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Indiana Beach",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Indiana Beach",
+"source": "frwiki"
 }
 ],
 "status": null
@@ -705,6 +1409,54 @@
 "status": null
 },
 {
+"name": "Superman Coaster",
+"park": "Jawa Timur Park 1",
+"refs": [
+{
+"ref": "ZL42#Superman Coaster#Jawa Timur Park 1",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Toboggan",
+"park": "Jenkinson's Boardwalk",
+"refs": [
+{
+"ref": "Toboggan (Achterbahn)#Toboggan#Jenkinson’s Boardwalk",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Boomerang",
+"park": "Jerudong Park Playground",
+"refs": [
+{
+"ref": "Boomerang (Achterbahn)#Boomerang#Jerudong Park Playground",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Pusing Lagi",
+"park": "Jerudong Park Playground",
+"refs": [
+{
+"ref": "SLC (787 m Extended)#Pusing Lagi#Jerudong Park Playground",
+"source": "dewiki"
+},
+{
+"ref": "Suspended Looping Coaster#Pusing Lagi#Jerudong Park Playground",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "巅峰1号",
 "park": "Jin Jiang Action Park",
 "refs": [
@@ -716,6 +1468,28 @@
 "status": null
 },
 {
+"name": "Mountain Peak",
+"park": "Jin Jiang Action Park",
+"refs": [
+{
+"ref": "Giant Inverted Boomerang#Mountain Peak#Jinjiang Action Park",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Mountain Peak",
+"park": "Jin Jiang Action Park",
+"refs": [
+{
+"ref": "Inverted roller coaster#Mountain Peak#Jinjiang Action Park",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Flying Dutchman",
 "park": "Jolly Roger Amusement Park",
 "refs": [
@@ -725,6 +1499,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Tornado",
+"park": "Julinek Park",
+"refs": [
+{
+"ref": "Kolejka górska#Tornado#Julinek Park",
+"source": "plwiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Inertia Flight Vehicle",
@@ -826,6 +1611,17 @@
 "status": null
 },
 {
+"name": "Cascabel",
+"park": "Kennywood",
+"refs": [
+{
+"ref": "Shuttle Loop#Cascabel#Kennywood",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Flying Dutchman",
 "park": "Kentucky Kingdom",
 "refs": [
@@ -843,6 +1639,28 @@
 {
 "ref": "way/878824546",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "African Thunder Coaster",
+"park": "Kerry Leisureland",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#African Thunder Coaster#Kerry Leisureland",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Half Pipe",
+"park": "Kings Dominion",
+"refs": [
+{
+"ref": "Intamin#Half Pipe#Kings Dominion",
+"source": "dewiki"
 }
 ],
 "status": null
@@ -868,6 +1686,94 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Knoebels",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Knoebels",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Crazy Taxi Coaster",
+"park": "Kumdori Land",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Crazy Taxi Coaster#Kumdori Land",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Kure Portopialand",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#Unknown#Kure Portopialand",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Vipère",
+"park": "La Ronde",
+"refs": [
+{
+"ref": "List of Intamin rides#Vipère#La Ronde",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Lakeside Amusement Park",
+"refs": [
+{
+"ref": "Pinfari#Unknown#Lakeside Amusement Park",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Lakeside Amusement Park",
+"refs": [
+{
+"ref": "Z64#Unknown#Lakeside Amusement Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Race Coaster",
+"park": "Land of Legends Theme Park",
+"refs": [
+{
+"ref": "Race Coaster#Race Coaster#Land of Legends Theme Park",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Super Italian Bobs",
+"park": "Legend City",
+"refs": [
+{
+"ref": "Pinfari#Super Italian Bobs#Legend City",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Monorail",
@@ -903,6 +1809,28 @@
 "status": null
 },
 {
+"name": "Thriller",
+"park": "Leolandia",
+"refs": [
+{
+"ref": "RC50#Thriller#Leolandia",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Katapultti",
+"park": "Linnanmäki",
+"refs": [
+{
+"ref": "Katapult (Achterbahn)#Katapultti#Linnanmäki",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Pilotti",
 "park": "Linnanmäki",
 "refs": [
@@ -912,6 +1840,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Triops",
+"park": "Liseberg",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Triops#Liseberg",
+"source": "enwiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Toboggan Rollercoaster",
@@ -936,6 +1875,25 @@
 "status": null
 },
 {
+"name": "Nopuko Air Coaster",
+"park": "Lost Island Theme Park",
+"refs": [
+{
+"ref": "SLC (765 m Extended with Helix)#Nopuko Air Coaster#Lost Island Theme Park",
+"source": "dewiki"
+},
+{
+"ref": "List of Vekoma roller coasters#Nopuko Air Coaster#Lost Island Theme Park",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Nopuko Air Coaster#Lost Island Theme Park",
+"source": "nlwiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Roller Coaster",
 "park": "Luna Park Tel Aviv",
 "refs": [
@@ -945,6 +1903,61 @@
 }
 ],
 "status": null
+},
+{
+"name": "Formula 1",
+"park": "Lunapark Sowiński",
+"refs": [
+{
+"ref": "Kolejka górska#Formula 1#Lunapark Sowiński",
+"source": "plwiki"
+}
+],
+"status": null
+},
+{
+"name": "Katapult",
+"park": "Luneur Park",
+"refs": [
+{
+"ref": "Katapult (Achterbahn)#Katapult#Luneur Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Looping Star",
+"park": "Luneur Park",
+"refs": [
+{
+"ref": "Looping Star#Looping Star#Luneur Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Snow Slope",
+"park": "Lusail Winter Wonderland",
+"refs": [
+{
+"ref": "Boomerang (roller coaster)#Snow Slope#Lusail Winter Wonderland",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Montaña Rusa",
+"park": "Magic Harbor",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Montaña Rusa#Magic Harbor",
+"source": "enwiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Le Shark Coaster",
@@ -958,6 +1971,50 @@
 "status": null
 },
 {
+"name": "Die eiserne Schlange",
+"park": "Magic Park Verden",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#Die eiserne Schlange#Magic Park Verden",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Roaring Tornado",
+"park": "Magic Springs Theme and Water Park",
+"refs": [
+{
+"ref": "Launched Loop#Roaring Tornado#Magic Springs & Crystal Falls",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Zyklon",
+"park": "Magic Springs Theme and Water Park",
+"refs": [
+{
+"ref": "Pinfari#Zyklon#Magic Springs & Crystal Falls",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Smerfowy Rollercoaster",
+"park": "Majaland Gdańsk",
+"refs": [
+{
+"ref": "Force (Achterbahnmodell)#Smerfowy Rollercoaster#Majaland Gdańsk",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "2중회전관성렬차",
 "park": "Mangyongdae Funfair",
 "refs": [
@@ -969,15 +2026,74 @@
 "status": null
 },
 {
-"name": "Barbie Surf Ride",
-"park": "Mattel City",
+"name": "Big Dipper",
+"park": "Marvels Amusement Park",
 "refs": [
 {
-"ref": "Mattel City#Barbie Surf Ride",
-"source": "coasterpedia"
+"ref": "Z40#Big Dipper#Marvel’s Amusement Park",
+"source": "dewiki"
 }
 ],
-"status": "Under construction"
+"status": "Closed"
+},
+{
+"name": "Big Bend",
+"park": "Mid America Adventure",
+"refs": [
+{
+"ref": "Anton Schwarzkopf#Big Bend#Six Flags St. Louis",
+"source": "svwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Mid America Adventure",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Six Flags St. Louis",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Sky Mountain",
+"park": "Mirabilandia",
+"refs": [
+{
+"ref": "Inverted roller coaster#Sky Mountain#Mirabilandia",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Western-Expressen",
+"park": "Mirabilandia",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Western-Expressen#Mirabilandia",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Western-Expressen#Mirabilandia",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "City Jet",
+"park": "Morey's Piers",
+"refs": [
+{
+"ref": "City Jet#City Jet#Morey’s Piers",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Ghostbusters: Battle For New York",
@@ -991,6 +2107,91 @@
 "status": null
 },
 {
+"name": "MP Xpress",
+"park": "Movie Park Germany",
+"refs": [
+{
+"ref": "Inverted roller coaster#MP Xpress#Movie Park Germany",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#MP-Xpress#Movie Park Germany",
+"source": "nlwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Super Spirale",
+"park": "Movie Park Germany",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Super Spirale#Movie Park Germany",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Super Spirale#Movie Park Germany",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Speedway Draft",
+"park": "NASCAR SpeedPark",
+"refs": [
+{
+"ref": "Force (Achterbahnmodell)#Speedway Draft#NASCAR SpeedPark",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Boomerang",
+"park": "Nanhu Amusement Park",
+"refs": [
+{
+"ref": "Boomerang (Achterbahn)#Boomerang#Nanhu Amusement Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Nanhu Amusement Park",
+"refs": [
+{
+"ref": "Astral Coaster#Unknown#Nanhu Amusement Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "King",
+"park": "Nashville Valley Amusement Park",
+"refs": [
+{
+"ref": "Z40#King#Nashville Valley Amusement Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Nasu Highland Park",
+"refs": [
+{
+"ref": "Loop the Loop#Unknown#Nasu Highland Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Sky Bicycle",
 "park": "New Reoma World",
 "refs": [
@@ -1000,6 +2201,161 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Niagara Amusement Park & Splash World",
+"refs": [
+{
+"ref": "Shuttle Loop#Unknown#Niagara Amusement Park & Splash World",
+"source": "dewiki"
+},
+{
+"ref": "Shuttle Loop#Unknown#Niagara Amusement Park & Splash World",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Black Anaconda",
+"park": "Noah's Ark Water Park",
+"refs": [
+{
+"ref": "Water coaster (roller coaster)#Black Anaconda#Noah’s Ark Water Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Oasis at Lakeport",
+"refs": [
+{
+"ref": "Suspended Family Coaster#Unknown#Oasis at Lakeport",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Sky Hurricane",
+"park": "Odakyu Mukogaoka Yuen",
+"refs": [
+{
+"ref": "Atomic Coaster#Sky Hurricane#Odakyu Mukogaoka Yuen",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Magic City Express",
+"park": "Old Chicago",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Magic City Express#Old Chicago",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Black Widow",
+"park": "Old Indiana Fun-n-Water Park",
+"refs": [
+{
+"ref": "Launched Loop#Black Widow#Old Indiana Fun-n-Water Park",
+"source": "dewiki"
+},
+{
+"ref": "List of Arrow Dynamics rides#Black Widow#Old Indiana Fun-n-Water Park",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Chaos",
+"park": "Old Indiana Fun-n-Water Park",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Chaos#Old Indiana Fun-n-Water Park",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Chaos#Old Indiana Fun-n-Water Park",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Rock n' Roller Coaster",
+"park": "Old Indiana Fun-n-Water Park",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Rock n' Roller Coaster#Old Indiana Fun-n-Water Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Screamin' Delta Demon",
+"park": "Old Indiana Fun-n-Water Park",
+"refs": [
+{
+"ref": "List of Intamin rides#Screamin' Delta Demon#Old Indiana Fun-n-Water Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Timber Topper",
+"park": "Opryland USA",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Timber Topper#Opryland USA",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Shuttle Loop",
+"park": "Oyama Yuenchi",
+"refs": [
+{
+"ref": "Shuttle Loop#Shuttle Loop#Oyama Yuenchi",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "PPS Park Platja d'Aro",
+"refs": [
+{
+"ref": "Muntanyes russes de Catalunya#Unknown#Pp's Park, Platja d'Aro",
+"source": "cawiki"
+}
+],
+"status": null
+},
+{
+"name": "Jumbo Jet",
+"park": "Palace Playland",
+"refs": [
+{
+"ref": "Jet Star III#Jumbo Jet#Palace Playland",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Discobélix (36)",
@@ -1013,15 +2369,41 @@
 "status": null
 },
 {
-"name": "Rollercoaster",
+"name": "SOS Numérobis",
+"park": "Parc Astérix",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#SOS Numérobis#Parc Astérix",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Star Wars",
+"park": "Parc Avenue",
+"refs": [
+{
+"ref": "Toboggan (Achterbahn)#Star Wars#Parc Avenue",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Roller Coaster",
 "park": "Park Rozrywki",
 "refs": [
+{
+"ref": "Double Coaster MX605#Roller Coaster#Park Rozrywki",
+"source": "dewiki"
+},
 {
 "ref": "node/11420289335",
 "source": "osm"
 }
 ],
-"status": null
+"status": "Operating"
 },
 {
 "name": "Conchas locas",
@@ -1033,6 +2415,39 @@
 }
 ],
 "status": null
+},
+{
+"name": "Montanha Russa",
+"park": "Parque Shanghai",
+"refs": [
+{
+"ref": "Bobbahn (Achterbahn)#Montanha Russa#Parque Shanghai",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Montanha Russa",
+"park": "Parque Trombini",
+"refs": [
+{
+"ref": "ZL42#Montanha Russa#Parque Trombini",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Batman: Arkham Asylum",
+"park": "Parque Warner Madrid",
+"refs": [
+{
+"ref": "Inverted roller coaster#Batman: Arkham Asylum#Parque Warner Madrid",
+"source": "enwiki"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Batman Gotham City Scape",
@@ -1066,6 +2481,39 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Parque Warner Madrid",
+"refs": [
+{
+"ref": "List of Intamin rides#Unknown#Parque Warner Madrid",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Looping Star",
+"park": "Parque de Atracciones de Madrid",
+"refs": [
+{
+"ref": "Looping Star#Looping Star#Parque de Atracciones de Madrid",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Infinity Inverted Coaster",
+"park": "Parque del Café",
+"refs": [
+{
+"ref": "Inverted roller coaster#Infinity Inverted Coaster#Parque del Café",
+"source": "enwiki"
+}
+],
+"status": "Under construction"
 },
 {
 "name": "Montaña Acuática",
@@ -1110,6 +2558,76 @@
 }
 ],
 "status": null
+},
+{
+"name": "Ciclone",
+"park": "Playcenter São Paulo",
+"refs": [
+{
+"ref": "Wildcat (Achterbahn)#Ciclone#Playcenter São Paulo",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Bocaraca",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Bocaraca#Playland Park",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Bocaraca#Playland Park",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flitzer",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "Flitzer (Achterbahnmodell)#Flitzer#Playland Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Toboggan",
+"park": "Playland Park",
+"refs": [
+{
+"ref": "Toboggan (Achterbahn)#Toboggan#Playland Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Cyclone",
+"park": "Pleasure Beach Resort",
+"refs": [
+{
+"ref": "Pinfari#Cyclone#Blackpool Pleasure Beach",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Shock Wave",
+"park": "Pleasure Island Family Theme Park",
+"refs": [
+{
+"ref": "Pinfari#Shock Wave#Pleasure Island Family Theme Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Halvar",
@@ -1189,15 +2707,48 @@
 "status": null
 },
 {
-"name": "Heidi Coaster",
-"park": "Ray Cammack Shows",
+"name": "Alpine Roadway",
+"park": "Rabkoland",
 "refs": [
 {
-"ref": "Heidi Coaster",
-"source": "coasterpedia"
+"ref": "Kolejka górska#Alpine Roadway#Rabkoland",
+"source": "plwiki"
 }
 ],
-"status": "operating"
+"status": "Closed"
+},
+{
+"name": "Speedy Gonsales",
+"park": "Rabkoland",
+"refs": [
+{
+"ref": "Kolejka górska#Speedy Gonsales#Rabkoland",
+"source": "plwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Thunderbolt",
+"park": "Rabkoland",
+"refs": [
+{
+"ref": "Kolejka górska#Thunderbolt#Rabkoland",
+"source": "plwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Escorpión",
+"park": "Rafaela Padilla",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Escorpión#Rafaela Padilla",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Taxi No. 1",
@@ -1211,12 +2762,34 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Real Madrid World",
+"refs": [
+{
+"ref": "PowerSplash#Unknown#Real Madrid World",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
 "name": "Wooden Roller Coaster (Coming Soon)",
 "park": "Real Madrid World",
 "refs": [
 {
 "ref": "node/9432209174",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Wild Mouse",
+"park": "Revere Beach",
+"refs": [
+{
+"ref": "Wild mouse#Wild Mouse#Revere Beach",
+"source": "enwiki"
 }
 ],
 "status": null
@@ -1244,6 +2817,102 @@
 "status": null
 },
 {
+"name": "Space Coaster",
+"park": "Saltair",
+"refs": [
+{
+"ref": "Bobbahn (Achterbahn)#Space Coaster#Saltair",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Looping Star",
+"park": "Sauble Beach Fun World",
+"refs": [
+{
+"ref": "ZL42#Looping Star#Sauble Beach Fun World",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Buccaneer Bay Bullet",
+"park": "Shining Waters Family Fun Park",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#Buccaneer Bay Bullet#Shining Waters Family Fun Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Eagle Hunt",
+"park": "Silverwood Theme Park",
+"refs": [
+{
+"ref": "Water coaster (roller coaster)#Eagle Hunt#Silverwood Theme Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Silverwood Theme Park",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Silverwood Theme Park",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Six Flags America",
+"refs": [
+{
+"ref": "Pipeline Coaster#Unknown#Six Flags America",
+"source": "dewiki"
+},
+{
+"ref": "Pipeline roller coaster#Unknown#Six Flags America",
+"source": "enwiki"
+},
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Six Flags America",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Dexter Frebish's Electric Roller Ride",
+"park": "Six Flags AstroWorld",
+"refs": [
+{
+"ref": "List of Arrow Dynamics rides#Dexter Frebish's Electric Roller Ride#Six Flags AstroWorld",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Batman: The Escape",
+"park": "Six Flags Darien Lake",
+"refs": [
+{
+"ref": "Liste des montagnes russes d'Intamin#Batman: The Escape#Six Flags Darien Lake",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
 "name": "Motor Coaster",
 "park": "Six Flags Darien Lake",
 "refs": [
@@ -1264,6 +2933,83 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Six Flags Darien Lake",
+"refs": [
+{
+"ref": "List of Intamin rides#Unknown#Six Flags Darien Lake",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Greased Lightnin'",
+"park": "Six Flags Discovery Kingdom",
+"refs": [
+{
+"ref": "Shuttle Loop#Greased Lightnin'#Six Flags Discovery Kingdom",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Kiddiee Koaster",
+"park": "Six Flags Fiesta Texas",
+"refs": [
+{
+"ref": "Junior Coaster#Kiddiee Koaster#Six Flags Fiesta Texas",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Streamliner Coaster",
+"park": "Six Flags Fiesta Texas",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Streamliner Coaster#Six Flags Fiesta Texas",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Apocalypse",
+"park": "Six Flags Great America",
+"refs": [
+{
+"ref": "List of Bolliger & Mabillard rides#Apocalypse#Six Flags Great America",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Flashback",
+"park": "Six Flags Great America",
+"refs": [
+{
+"ref": "Intamin#Flashback#Six Flags Great America",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Avalanche",
+"park": "Six Flags Magic Mountain",
+"refs": [
+{
+"ref": "List of Intamin rides#Avalanche#Six Flags Magic Mountain",
+"source": "enwiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Whistlestop Park",
@@ -1310,6 +3056,61 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Six Flags Mexico",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Unknown#Six Flags Mexico",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Mind Eraser",
+"park": "Six Flags New England",
+"refs": [
+{
+"ref": "SLC (689 m Standard)#Mind Eraser#Six Flags New England",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Goliath",
+"park": "Six Flags New Orleans",
+"refs": [
+{
+"ref": "List of Bolliger & Mabillard rides#Goliath#Six Flags New Orleans",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Georgia Surfer",
+"park": "Six Flags Over Georgia",
+"refs": [
+{
+"ref": "Intamin#Georgia Surfer#Six Flags Over Georgia",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Six Flags Over Georgia",
+"refs": [
+{
+"ref": "Liste des montagnes russes en bois#Unknown#Six Flags Over Georgia",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
 "name": "Treno",
 "park": "SnowWorld Landgraaf",
 "refs": [
@@ -1330,6 +3131,76 @@
 }
 ],
 "status": null
+},
+{
+"name": "Magic Mouse",
+"park": "South Sabahiya Park",
+"refs": [
+{
+"ref": "SC2000#Magic Mouse#South Sabahiya Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Tsunami Coaster",
+"park": "South Sabahiya Park",
+"refs": [
+{
+"ref": "Whirlwind (Achterbahn)#Tsunami Coaster#South Sabahiya Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Mega Looping Bahn",
+"park": "Spreepark",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Mega Looping Bahn#Spreepark",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Zyklon Loop",
+"park": "Star City",
+"refs": [
+{
+"ref": "Pinfari#Zyklon Loop#Star City",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Shark Trip",
+"park": "Star Park",
+"refs": [
+{
+"ref": "Double Coaster MX605#Shark Trip#Star Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Unknown",
+"park": "Steel Pier",
+"refs": [
+{
+"ref": "Sky Rocket II#Unknown#Steel Pier",
+"source": "dewiki"
+},
+{
+"ref": "Sky Rocket II#Unknown#Steel Pier",
+"source": "enwiki"
+}
+],
+"status": "Operating"
 },
 {
 "name": "Kiddie Roller Coaster",
@@ -1354,15 +3225,15 @@
 "status": null
 },
 {
-"name": "Sau Sieu Toc Zoompillar",
-"park": "Sun World Hon Thom Nature Park",
+"name": "Looping Star",
+"park": "Super Park",
 "refs": [
 {
-"ref": "Sun World Hon Thom Nature Park#Sau Sieu Toc Zoompillar",
-"source": "coasterpedia"
+"ref": "ZL42#Looping Star#Super Park",
+"source": "dewiki"
 }
 ],
-"status": "Under construction"
+"status": "Operating"
 },
 {
 "name": "Roller Coaster",
@@ -1396,6 +3267,83 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Tivoli Friheden",
+"refs": [
+{
+"ref": "Bobbahn (Achterbahn)#Unknown#Tivoli Friheden",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Blauer Enzian",
+"park": "Tivoli Karolinelund",
+"refs": [
+{
+"ref": "Blauer Enzian (Achterbahn)#Blauer Enzian#Tivoli Karolinelund",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Missão: Z47",
+"park": "Tivoli Park",
+"refs": [
+{
+"ref": "Z47#Missão: Z47#Tivoli Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Montanha Espacial",
+"park": "Tivoli Park",
+"refs": [
+{
+"ref": "Whirlwind (Achterbahn)#Montanha Espacial#Tivoli Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Super Tornado",
+"park": "Tivoli Park",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Super Tornado#Tivoli Park",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Tivoli Park",
+"refs": [
+{
+"ref": "Z40#Unknown#Tivoli Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Zyklon",
+"park": "Tivoli Park",
+"refs": [
+{
+"ref": "Z47#Zyklon#Tivoli Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Journey to the Center of the Earth",
@@ -1464,6 +3412,21 @@
 "status": null
 },
 {
+"name": "Steampunk Hunters",
+"park": "Tusenfryd",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Steampunk Hunters#TusenFryd",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Steampunk Hunters#TusenFryd",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
 "name": "Montanha Russa Ulengo",
 "park": "Ulengo Center Glakeni",
 "refs": [
@@ -1484,6 +3447,28 @@
 }
 ],
 "status": null
+},
+{
+"name": "Unknown",
+"park": "Universal Studios Japan",
+"refs": [
+{
+"ref": "Montagnes russes volantes#Unknown#Universal Studios Japan",
+"source": "frwiki"
+}
+],
+"status": null
+},
+{
+"name": "Ciklon",
+"park": "Vidámpark",
+"refs": [
+{
+"ref": "Z64#Ciklon#Holnemvolt Park",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Alpine coaster",
@@ -1508,6 +3493,17 @@
 "status": null
 },
 {
+"name": "Marvelous Adventure",
+"park": "VinWonders Grand Park",
+"refs": [
+{
+"ref": "Family Boomerang#Marvelous Adventure#VinWonders Grand Park",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Cơn lốc phép thuật",
 "park": "VinWonders Vũ Yên",
 "refs": [
@@ -1530,6 +3526,32 @@
 "status": null
 },
 {
+"name": "Light Speed",
+"park": "Visionland",
+"refs": [
+{
+"ref": "Ultra Coaster#Light Speed#Visionland",
+"source": "dewiki"
+},
+{
+"ref": "List of Intamin rides#Light Speed#Visionland",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Visionland",
+"refs": [
+{
+"ref": "SkyLoop XT 150#Unknown#Visionland",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Ravine Flyer 2",
 "park": "Waldameer",
 "refs": [
@@ -1539,6 +3561,179 @@
 }
 ],
 "status": null
+},
+{
+"name": "Vertigo",
+"park": "Walibi Belgium",
+"refs": [
+{
+"ref": "Suspended roller coaster#Vertigo#Walibi Belgium",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Walygator Grand Est",
+"refs": [
+{
+"ref": "Tivoli (Achterbahnmodell)#Unknown#Walygator Grand Est",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Unknown",
+"park": "Walygator Sud-Ouest",
+"refs": [
+{
+"ref": "Euro-Fighter#Unknown#Walygator Sud-Ouest",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
+"name": "Unknown",
+"park": "Warner Bros. Movie World",
+"refs": [
+{
+"ref": "Boomerang (roller coaster)#Unknown#Warner Bros. Movie World",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Wild Mouse",
+"park": "Wedgewood Village",
+"refs": [
+{
+"ref": "Wild mouse#Wild Mouse#Wedgewood Village",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Cobra",
+"park": "West Midland Safari Park",
+"refs": [
+{
+"ref": "Boomerang (Achterbahn)#Cobra#West Midland Safari Park",
+"source": "dewiki"
+},
+{
+"ref": "List of Vekoma roller coasters#Cobra#West Midland Safari Park",
+"source": "enwiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Cobra#West Midland Safari Park",
+"source": "nlwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Wall's Twister Ride",
+"park": "West Midland Safari Park",
+"refs": [
+{
+"ref": "Wild mouse#Wall's Twister Ride#West Midland Safari Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Wicksteed Park",
+"refs": [
+{
+"ref": "Pinfari#Unknown#Wicksteed Park",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Cortina Bob",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "Jet Star I#Cortina Bob#Wiener Prater",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Hochbahn",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "Pinfari#Hochbahn#Wiener Prater",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Hochbahn",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "Pinfari#Hochbahn#Wiener Prater",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Jet Star II",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "Jet Star II#Jet Star II#Wiener Prater",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Looping Bahn",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "Pinfari#Looping Bahn#Wiener Prater",
+"source": "dewiki"
+}
+],
+"status": null
+},
+{
+"name": "Speeedy Gonzales",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Speeedy Gonzales#Wiener Prater",
+"source": "enwiki"
+}
+],
+"status": "Closed"
+},
+{
+"name": "Vierer-Bob",
+"park": "Wiener Prater",
+"refs": [
+{
+"ref": "Four Man Bob#Vierer-Bob#Wiener Prater",
+"source": "dewiki"
+}
+],
+"status": "Closed"
 },
 {
 "name": "Island Falls",
@@ -1563,6 +3758,17 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Wild West World",
+"refs": [
+{
+"ref": "Z64#Unknown#Wild West World",
+"source": "dewiki"
+}
+],
+"status": "Closed"
+},
+{
 "name": "Le Big Apple",
 "park": "Winnoland",
 "refs": [
@@ -1574,12 +3780,56 @@
 "status": null
 },
 {
+"name": "Crazy Cab Coaster",
+"park": "Wonder Land",
+"refs": [
+{
+"ref": "Lijst van Vekoma-achtbanen#Crazy Cab Coaster#Wonderland",
+"source": "nlwiki"
+}
+],
+"status": null
+},
+{
+"name": "Unknown",
+"park": "Wonderla Amusement Park Chennai",
+"refs": [
+{
+"ref": "Batman: The Ride#Unknown#Wonderla Amusement Park Chennai",
+"source": "dewiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Caterpillar Coaster",
 "park": "Wonderla Amusement Park Kochi",
 "refs": [
 {
 "ref": "node/11941427601",
 "source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "Hanging Coaster",
+"park": "World Expo Park",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Hanging Coaster#World Expo Park",
+"source": "enwiki"
+}
+],
+"status": null
+},
+{
+"name": "Space Mountain",
+"park": "World Expo Park",
+"refs": [
+{
+"ref": "List of Vekoma roller coasters#Space Mountain#World Expo Park",
+"source": "enwiki"
 }
 ],
 "status": null
@@ -1596,6 +3846,17 @@
 "status": null
 },
 {
+"name": "Unknown",
+"park": "Yerevan Park",
+"refs": [
+{
+"ref": "Vekoma Junior Coaster#Unknown#Yerevan Park",
+"source": "enwiki"
+}
+],
+"status": "Operating"
+},
+{
 "name": "Wandetto",
 "park": "Yomiuriland",
 "refs": [
@@ -1605,6 +3866,21 @@
 }
 ],
 "status": null
+},
+{
+"name": "Turbo Dino",
+"park": "Zigong Fantawild Dinosaur Kingdom",
+"refs": [
+{
+"ref": "Family Boomerang#Turbo Dino#Zigong Fantawild Dinosaur Kingdom",
+"source": "dewiki"
+},
+{
+"ref": "Lijst van Vekoma-achtbanen#Turbo Dino / 角龙战车#Zigong Fantawild Dinosaur Kingdom",
+"source": "nlwiki"
+}
+],
+"status": "Operating"
 }
 ],
 "new_parks": [
@@ -1901,28 +4177,6 @@
 "park": "Lac de Caniel",
 "pin": null,
 "region": "France"
-},
-{
-"closed_only": false,
-"coasters": [
-{
-"name": "Caterpiller",
-"refs": [
-{
-"ref": "Las Vegas Amusements#Caterpiller",
-"source": "coasterpedia"
-}
-],
-"status": "Operating"
-}
-],
-"country": "UK",
-"lat": 52.72166,
-"location": "Barmouth, Gwynedd, Wales",
-"lon": -4.05721,
-"park": "Las Vegas Amusements",
-"pin": "osm",
-"region": "United Kingdom"
 },
 {
 "closed_only": false,
@@ -4464,7 +6718,7 @@
 "lat": null,
 "lon": null,
 "name": "Q114093353",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q114093353"
 },
 {
@@ -4709,7 +6963,7 @@
 "lat": 52.957282,
 "lon": 6.33441746,
 "name": "Q122460534",
-"park": "Duinen Zathe Amusement Park | Appelscha | Duinen Zathe Amusement Park",
+"park": "Appelscha | Duinen Zathe Amusement Park | Duinen Zathe Amusement Park",
 "ref": "Q122460534"
 },
 {
@@ -4772,7 +7026,7 @@
 "lat": 52.956915,
 "lon": 6.33473665,
 "name": "Q122460758",
-"park": "Duinen Zathe Amusement Park | Appelscha | Duinen Zathe Amusement Park",
+"park": "Duinen Zathe Amusement Park | Duinen Zathe Amusement Park | Appelscha",
 "ref": "Q122460758"
 },
 {
@@ -6025,7 +8279,7 @@
 "lat": 48.8668,
 "lon": 2.77642,
 "name": "RC Racer",
-"park": "Toy Story Playland (Disney Adventure World) | RC Racer | Disney Adventure World",
+"park": "RC Racer | Toy Story Playland (Disney Adventure World) | Disney Adventure World",
 "ref": "Q140363359"
 },
 {
@@ -6221,7 +8475,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Great America | Six Flags Over Georgia | Six Flags Magic Mountain",
+"park": "Six Flags Great America | Six Flags Magic Mountain | Six Flags Over Georgia",
 "ref": "Q1427260"
 },
 {
@@ -6900,7 +9154,7 @@
 "lat": 51.646944,
 "lon": 5.053611,
 "name": "Python",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q15727"
 },
 {
@@ -7292,14 +9546,14 @@
 "lat": 50.78444444,
 "lon": -0.9875,
 "name": "Klondike Gold Mine",
-"park": "Funland | Drayton Manor Theme Park",
+"park": "Drayton Manor Theme Park | Funland",
 "ref": "Q1774843"
 },
 {
 "lat": 51.202178,
 "lon": 4.910138,
 "name": "Oki Doki",
-"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
+"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
 "ref": "Q1777551"
 },
 {
@@ -7754,14 +10008,14 @@
 "lat": null,
 "lon": null,
 "name": "Q19765421",
-"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
+"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
 "ref": "Q19765421"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Q19765769",
-"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
+"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
 "ref": "Q19765769"
 },
 {
@@ -9539,14 +11793,14 @@
 "lat": 20.954139,
 "lon": 107.047806,
 "name": "Dragon's Run",
-"park": "Freestyle Music Park | Ocean Park Ha Long",
+"park": "Ocean Park Ha Long | Freestyle Music Park",
 "ref": "Q28563538"
 },
 {
 "lat": 20.954139,
 "lon": 107.047806,
 "name": "Dragon's Run",
-"park": "Freestyle Music Park | Ocean Park Ha Long",
+"park": "Ocean Park Ha Long | Freestyle Music Park",
 "ref": "Q28563538"
 },
 {
@@ -9854,7 +12108,7 @@
 "lat": 33.8153,
 "lon": -117.919,
 "name": "Gadget's Go Coaster",
-"park": "Tokyo Disneyland | Disneyland",
+"park": "Disneyland | Tokyo Disneyland",
 "ref": "Q3094227"
 },
 {
@@ -12402,7 +14656,7 @@
 "lat": 43.182194,
 "lon": 10.545028,
 "name": "Freestyle",
-"park": "Cavallino Matto | Canada's Wonderland",
+"park": "Canada's Wonderland | Cavallino Matto",
 "ref": "Q7537977"
 },
 {
@@ -13666,5 +15920,1826 @@
 "ref": "Q997720"
 }
 ],
-"suggestions": []
+"suggestions": [
+{
+"coaster_id": 46,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Ghost Rider#Knott's Berry Farm",
+"score": 0.99,
+"source": "frwiki"
+},
+{
+"coaster_id": 90,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Bushkill Park Dorney Park",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 90,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Dorney Park",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 105,
+"reason": "similar name, at the park",
+"ref": "List of Intamin rides#Top Thrill Dragster#Cedar Point",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 167,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Superman Kripton Coaster#Six Flags Mexico",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 225,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Wildcat#Hersheypark",
+"score": 0.99,
+"source": "frwiki"
+},
+{
+"coaster_id": 272,
+"reason": "similar name, at the park",
+"ref": "S&S - Sansei Technologies#Powder Keg: A Blast in the Wilderness#Silver Dollar City",
+"score": 0.99,
+"source": "frwiki"
+},
+{
+"coaster_id": 525,
+"reason": "similar name, at the park",
+"ref": "Gerstlauer Amusement Rides#Panic Coaster - Back Daan#Tokyo Dome City",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 611,
+"reason": "similar name, at the park",
+"ref": "Rocky Mountain Construction#Lightning Rod#Dollywood",
+"score": 0.99,
+"source": "itwiki"
+},
+{
+"coaster_id": 635,
+"reason": "similar name, at the park",
+"ref": "List of Bolliger & Mabillard rides#Incredible Hulk#Universal Islands of Adventure",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 646,
+"reason": "similar name, at the park",
+"ref": "Gerstlauer Amusement Rides#Coastersaurus#Legoland California",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 647,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 774,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Coaster#Playland",
+"score": 0.99,
+"source": "frwiki"
+},
+{
+"coaster_id": 828,
+"reason": "similar name, at the park",
+"ref": "Bolliger & Mabillard#Family Inverted Coaster#Happy Valley (Shanghai)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 834,
+"reason": "similar name, at the park",
+"ref": "Classifiche di montagne russe#Coaster Trough The Clouds#Nanchang Sunac Land",
+"score": 0.99,
+"source": "itwiki"
+},
+{
+"coaster_id": 834,
+"reason": "similar name, at the park",
+"ref": "Mega Coaster (Intamin AG)#Coaster Trough the Clouds#Nanchang Sunac Land",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 951,
+"reason": "similar name, at the park",
+"ref": "Intamin AG#Furious Baco#PortAventura, Španělsko",
+"score": 0.99,
+"source": "cswiki"
+},
+{
+"coaster_id": 954,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Tami-Tami#PortAventura Park",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 1275,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Dragon#Legoland Florida",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 1361,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Millennium#Fantasy Island",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 1403,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Jungle Ralley#Djurs Sommerland",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 1636,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#The Backyardigans: Mission to Mars#Movie Park Germany",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 1781,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland New York",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 1804,
+"reason": "similar name, at the park",
+"ref": "Anton Schwarzkopf#Greezed Lightnin’#Six Flags Kentucky Kingdom",
+"score": 0.99,
+"source": "svwiki"
+},
+{
+"coaster_id": 1823,
+"reason": "similar name, at the park",
+"ref": "Rocky Mountain Construction#Lightning Rod#Dollywood",
+"score": 0.99,
+"source": "itwiki"
+},
+{
+"coaster_id": 1836,
+"reason": "similar name, at the park",
+"ref": "Anton Schwarzkopf#Greezed Lightnin'#Six Flags Astroworld",
+"score": 0.99,
+"source": "svwiki"
+},
+{
+"coaster_id": 1875,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Sierra Tornante#Mirabilandia",
+"score": 0.99,
+"source": "frwiki"
+},
+{
+"coaster_id": 2139,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Boomerang#E-World",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2216,
+"reason": "similar name, at the park",
+"ref": "Intamin#Big Dipper#Luna Park",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2323,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Stress Express#Oriental Heritage (Ningbo)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2482,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Stress Express#Fantawild Asian Legend",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2498,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Fighter Jet / 鹰击长空#Fanta Park Glorious Orient Ganzhou",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2498,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Fighter Jet / 鹰击长空#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2499,
+"reason": "similar name, at the park",
+"ref": "Family Boomerang#Frontline Charge#Fanta Park Glorious Orient (Ganzhou)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2499,
+"reason": "similar name, at the park",
+"ref": "Family Boomerang#Frontline Charge#Fanta Park Glorious Orient (Ningbo)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2499,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Frontline Charge (火线 追击)#Fanta Park Glorious Orient Ganzhou",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2499,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Frontline Charge (火线 追击)#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2499,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Frontline Charge / 火线 追击#Fanta Park Glorious Orient Ganzhou",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2499,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Frontline Charge / 火线 追击#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2522,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland Malaysia",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2637,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Fighter Jet / 鹰击长空#Fanta Park Glorious Orient Ganzhou",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2637,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Fighter Jet / 鹰击长空#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2638,
+"reason": "similar name, at the park",
+"ref": "Family Boomerang#Frontline Charge#Fanta Park Glorious Orient (Ganzhou)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2638,
+"reason": "similar name, at the park",
+"ref": "Family Boomerang#Frontline Charge#Fanta Park Glorious Orient (Ningbo)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2638,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Frontline Charge (火线 追击)#Fanta Park Glorious Orient Ganzhou",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2638,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Frontline Charge (火线 追击)#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2638,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Frontline Charge / 火线 追击#Fanta Park Glorious Orient Ganzhou",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2638,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Frontline Charge / 火线 追击#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2685,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland Korea",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 2792,
+"reason": "similar name, at the park",
+"ref": "Caterpiller (Barmouth Amusement Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2842,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Stress Express#Fantawild Adventure",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 2880,
+"reason": "similar name, at the park",
+"ref": "Pinfari#Looping Star#Jolly Roger at the Pier",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 3062,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Stress Express#Oriental Heritage (Jinan)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 3065,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Stress Express#Oriental Heritage (Wuhu)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 3131,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Fighter Jet / 鹰击长空#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 3223,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland Shanghai",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 3248,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Stress Express#Fantawild Dreamland (Xiamen)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 3348,
+"reason": "similar name, at the park",
+"ref": "Gerstlauer#Unknown#Episodia Gliwice",
+"score": 0.99,
+"source": "plwiki"
+},
+{
+"coaster_id": 3526,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3527,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3528,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3529,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3815,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Riverview Park",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3816,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Riverview Park",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 3981,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Stress Express#Fantawild Dreamland (Zhuzhou)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 4028,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4049,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4529,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes d'Intamin#Half Pipe#Särkänniemi",
+"score": 0.99,
+"source": "frwiki"
+},
+{
+"coaster_id": 4590,
+"reason": "similar name, at the park",
+"ref": "Intamin#Highway Boats#Sun World Danang Wonders",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 4659,
+"reason": "similar name, at the park",
+"ref": "List of Bolliger & Mabillard rides#Unknown#Hot Go Dreamworld",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4660,
+"reason": "similar name, at the park",
+"ref": "List of Bolliger & Mabillard rides#Unknown#Hot Go Dreamworld",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4661,
+"reason": "similar name, at the park",
+"ref": "List of Bolliger & Mabillard rides#Unknown#Hot Go Dreamworld",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4762,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Bushkill Park Dorney Park",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 4819,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Pine Tree Rocket (飞跃狗熊岭)#Fantawild Land",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 5080,
+"reason": "similar name, at the park",
+"ref": "PowerSplash#Unknown#Sunac Cultural Tourism City",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5081,
+"reason": "similar name, at the park",
+"ref": "PowerSplash#Unknown#Sunac Cultural Tourism City",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5082,
+"reason": "similar name, at the park",
+"ref": "PowerSplash#Unknown#Sunac Cultural Tourism City",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5083,
+"reason": "similar name, at the park",
+"ref": "PowerSplash#Unknown#Sunac Cultural Tourism City",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5234,
+"reason": "similar name, at the park",
+"ref": "Jet Star I#Jet Star#Lunapark",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5530,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Bushwhacker#Ratanga Junction",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5530,
+"reason": "similar name, at the park",
+"ref": "List of Vekoma roller coasters#Bushwhacker#Ratanga Junction",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 5552,
+"reason": "similar name, at the park",
+"ref": "Bobsled roller coaster#Sarajevo Bobsled#Six Flags Magic Mountain",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 5598,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 5874,
+"reason": "similar name, at the park",
+"ref": "Chance Rides Manufacturing#Toboggan#John Wesseldine Stewart Miller Clacton Pier Great Yarmouth Pleasure Beach",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5874,
+"reason": "similar name, at the park",
+"ref": "Toboggan (Achterbahn)#Toboggan#Clacton Pier",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5878,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 5902,
+"reason": "similar name, at the park",
+"ref": "Gerstlauer#Unknown#Episodia Gliwice",
+"score": 0.99,
+"source": "plwiki"
+},
+{
+"coaster_id": 5946,
+"reason": "similar name, at the park",
+"ref": "Chance Rides Manufacturing#Toboggan#John Wesseldine Stewart Miller Clacton Pier Great Yarmouth Pleasure Beach",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5946,
+"reason": "similar name, at the park",
+"ref": "Toboggan (Achterbahn)#Toboggan#Great Yarmouth Pleasure Beach",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 5998,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse#Butlins",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 6018,
+"reason": "similar name, at the park",
+"ref": "Looping Star#Looping Star#Jolly Roger Amusement Park",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6236,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Crazy Cab Coaster#Trans Studio Mini (Balikpapan)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6237,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Crazy Cab Coaster#Trans Studio Mini (Mataram)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6238,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Crazy Cab Coaster#Trans Studio Mini (Palembang)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6336,
+"reason": "similar name, at the park",
+"ref": "Jet Star I#Jet Star#Lunapark",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6531,
+"reason": "similar name, at the park",
+"ref": "Family Boomerang#Frontline Charge#Fanta Park Glorious Orient (Ningbo)",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6531,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Frontline Charge (火线 追击)#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 6531,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Frontline Charge / 火线 追击#Fanta Park Glorious Orient Ningbo",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 6581,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Yan Coaster / Յան Քոսթեր#Yerevan Park",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6581,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Yan Coaster / Յան Քոսթեր#Yerevan Park",
+"score": 0.99,
+"source": "nlwiki"
+},
+{
+"coaster_id": 6596,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland Dubai",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6599,
+"reason": "similar name, at the park",
+"ref": "Intamin#Big Dipper#Luna Park",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6600,
+"reason": "similar name, at the park",
+"ref": "Intamin#Big Dipper#Luna Park",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6600,
+"reason": "similar name, at the park",
+"ref": "List of Intamin rides#Big Dipper#Luna Park Sydney",
+"score": 0.99,
+"source": "enwiki"
+},
+{
+"coaster_id": 6777,
+"reason": "similar name, at the park",
+"ref": "Tivoli (Achterbahnmodell)#Silver Streak#Storyland",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 6778,
+"reason": "similar name, at the park",
+"ref": "Tivoli (Achterbahnmodell)#Silver Streak#Storyland",
+"score": 0.99,
+"source": "dewiki"
+},
+{
+"coaster_id": 7048,
+"reason": "similar name, within 5 km",
+"ref": "Caterpiller (Barmouth Amusement Park)",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 7048,
+"reason": "similar name, at the park",
+"ref": "Las Vegas Amusements#Caterpiller",
+"score": 0.99,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 2491,
+"reason": "similar name, at the park",
+"ref": "List of Vekoma roller coasters#Space Mountain#Formosan Aboriginal Culture Village",
+"score": 0.98,
+"source": "enwiki"
+},
+{
+"coaster_id": 2491,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Space Mountain#Formosan Aboriginal Culture Village",
+"score": 0.98,
+"source": "nlwiki"
+},
+{
+"coaster_id": 6336,
+"reason": "similar name, at the park",
+"ref": "Jet Star II#Jet Star 3#Lunapark Robland",
+"score": 0.98,
+"source": "dewiki"
+},
+{
+"coaster_id": 6336,
+"reason": "similar name, at the park",
+"ref": "Kolejka górska#Jet Star 3#Lunapark Robland",
+"score": 0.98,
+"source": "plwiki"
+},
+{
+"coaster_id": 2920,
+"reason": "similar name, at the park",
+"ref": "Cyclon#Cyclone#SkyPark",
+"score": 0.97,
+"source": "dewiki"
+},
+{
+"coaster_id": 3710,
+"reason": "similar name, at the park",
+"ref": "Silberpfeil (Achterbahn)#Twist and Shout#Loudoun Castle",
+"score": 0.97,
+"source": "dewiki"
+},
+{
+"coaster_id": 4644,
+"reason": "similar name, at the park",
+"ref": "SkyLoop XT 150#Öksökö Öfkesi#Wonderland Eurasia",
+"score": 0.97,
+"source": "dewiki"
+},
+{
+"coaster_id": 1321,
+"reason": "similar name, at the park",
+"ref": "Suspended Family Coaster#Serpentikha#Aztlán Parque Urbano",
+"score": 0.96,
+"source": "dewiki"
+},
+{
+"coaster_id": 1948,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#French Revolution2 VR#Lotte World",
+"score": 0.96,
+"source": "nlwiki"
+},
+{
+"coaster_id": 3151,
+"reason": "similar name, at the park",
+"ref": "Tivoli (Achterbahnmodell)#Hoot N Hooler#Six Flags Darien Lake",
+"score": 0.96,
+"source": "dewiki"
+},
+{
+"coaster_id": 5530,
+"reason": "similar name, at the park",
+"ref": "Vekoma Junior Coaster#Bushwacker#Ratanga Junction",
+"score": 0.96,
+"source": "enwiki"
+},
+{
+"coaster_id": 6521,
+"reason": "similar name, at the park",
+"ref": "Air Force (Achterbahnmodell)#Aero 5 / エアロ５#BenyLand",
+"score": 0.96,
+"source": "dewiki"
+},
+{
+"coaster_id": 50,
+"reason": "carries a former name, at the park",
+"ref": "Boomerang (Achterbahn)#Boomerang#Six Flags Discovery Kingdom",
+"score": 0.95,
+"source": "dewiki"
+},
+{
+"coaster_id": 564,
+"reason": "similar name, at the park",
+"ref": "Shuttle Loop#Cascable 2.0#La Feria Chapultepec Magico",
+"score": 0.95,
+"source": "dewiki"
+},
+{
+"coaster_id": 1020,
+"reason": "carries a former name, at the park",
+"ref": "Boomerang (roller coaster)#Batgirl#Six Flags Mexico",
+"score": 0.95,
+"source": "enwiki"
+},
+{
+"coaster_id": 1402,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Vilde Hønsejagt#Djurs Sommerland",
+"score": 0.95,
+"source": "dewiki"
+},
+{
+"coaster_id": 4224,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Whirling Dinosaurs#China Dinosaurs Park",
+"score": 0.94,
+"source": "enwiki"
+},
+{
+"coaster_id": 1751,
+"reason": "similar name, at the park",
+"ref": "List of roller coaster rankings#Le Monstre#La Ronde",
+"score": 0.93,
+"source": "enwiki"
+},
+{
+"coaster_id": 1751,
+"reason": "similar name, at the park",
+"ref": "Classifiche di montagne russe#Le Monstre#La Ronde",
+"score": 0.93,
+"source": "itwiki"
+},
+{
+"coaster_id": 1752,
+"reason": "similar name, at the park",
+"ref": "List of roller coaster rankings#Le Monstre#La Ronde",
+"score": 0.93,
+"source": "enwiki"
+},
+{
+"coaster_id": 1752,
+"reason": "similar name, at the park",
+"ref": "Classifiche di montagne russe#Le Monstre#La Ronde",
+"score": 0.93,
+"source": "itwiki"
+},
+{
+"coaster_id": 4259,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Twister#Elitch Gardens",
+"score": 0.93,
+"source": "frwiki"
+},
+{
+"coaster_id": 1153,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Tron Lightcycle Power Run#Magic Kingdom",
+"score": 0.92,
+"source": "nlwiki"
+},
+{
+"coaster_id": 1259,
+"reason": "similar name, at the park",
+"ref": "Shuttle Loop#Greezed Lightnin'#Paramount’s Great America",
+"score": 0.92,
+"source": "dewiki"
+},
+{
+"coaster_id": 1804,
+"reason": "similar name, at the park",
+"ref": "Shuttle Loop#Greased Lightnin’#Kentucky Kingdom",
+"score": 0.92,
+"source": "dewiki"
+},
+{
+"coaster_id": 4390,
+"reason": "similar name, at the park",
+"ref": "Kolejka górska#Roller Coaster#Legendia",
+"score": 0.92,
+"source": "plwiki"
+},
+{
+"coaster_id": 106,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes d'Intamin#Jr. Gemini#Cedar Point",
+"score": 0.91,
+"source": "frwiki"
+},
+{
+"coaster_id": 369,
+"reason": "similar name, at the park",
+"ref": "Suspended Family Coaster#Pheonix#Deno's Wonder Wheel Amusement Park",
+"score": 0.91,
+"source": "dewiki"
+},
+{
+"coaster_id": 558,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Regina#Tobu Zoo Park",
+"score": 0.91,
+"source": "frwiki"
+},
+{
+"coaster_id": 2438,
+"reason": "similar name, at the park",
+"ref": "Lijst van achtbanen in België#Angry Octo#Boudewijn Seapark",
+"score": 0.91,
+"source": "nlwiki"
+},
+{
+"coaster_id": 5410,
+"reason": "similar name, at the park",
+"ref": "Z47#Cyclone#Geauga Lake",
+"score": 0.91,
+"source": "dewiki"
+},
+{
+"coaster_id": 5580,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Insider Spinning Coaster Maihime#Wiener PraterTokyo Dome City",
+"score": 0.91,
+"source": "enwiki"
+},
+{
+"coaster_id": 50,
+"reason": "one of several candidates",
+"ref": "Boomerang (Achterbahn)#Boomerang#E-World",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 1275,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 1276,
+"reason": "one of several candidates",
+"ref": "Gerstlauer Amusement Rides#Coastersaurus#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 1352,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 1781,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 1836,
+"reason": "one of several candidates",
+"ref": "Anton Schwarzkopf#Greezed Lightnin’#Six Flags Kentucky Kingdom",
+"score": 0.9,
+"source": "svwiki"
+},
+{
+"coaster_id": 2428,
+"reason": "one of several candidates",
+"ref": "Lijst van Vekoma-achtbanen#Recoil#Wonderla Bangalore",
+"score": 0.9,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2482,
+"reason": "one of several candidates",
+"ref": "Boomerang (roller coaster)#Stress Express#Fantawild Dreamland, Fujian",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 2519,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 2522,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 2642,
+"reason": "one of several candidates",
+"ref": "Boomerang (roller coaster)#Pine Tree Rocket (飞跃狗熊岭)#Oriental Heritage, Shanxi",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 2685,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 2764,
+"reason": "one of several candidates",
+"ref": "Lijst van Vekoma-achtbanen#Recoil#Wonderla Bangalore",
+"score": 0.9,
+"source": "nlwiki"
+},
+{
+"coaster_id": 2842,
+"reason": "one of several candidates",
+"ref": "Boomerang (roller coaster)#Stress Express#Fantawild Dreamland, Fujian",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 3048,
+"reason": "one of several candidates",
+"ref": "Lijst van Vekoma-achtbanen#Recoil#Wonderla Bangalore",
+"score": 0.9,
+"source": "nlwiki"
+},
+{
+"coaster_id": 3062,
+"reason": "one of several candidates",
+"ref": "Boomerang (Achterbahn)#Stress Express#Oriental Heritage (Ningbo)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 3065,
+"reason": "one of several candidates",
+"ref": "Boomerang (Achterbahn)#Stress Express#Oriental Heritage (Ningbo)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 3185,
+"reason": "one of several candidates",
+"ref": "Bolliger & Mabillard#Family Inverted Coaster#Happy Valley (Shanghai)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 3223,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 3247,
+"reason": "one of several candidates",
+"ref": "Lijst van Vekoma-achtbanen#Millennium#Fantasy Island",
+"score": 0.9,
+"source": "nlwiki"
+},
+{
+"coaster_id": 3248,
+"reason": "one of several candidates",
+"ref": "Boomerang (roller coaster)#Stress Express#Fantawild Dreamland, Fujian",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 3981,
+"reason": "one of several candidates",
+"ref": "Boomerang (Achterbahn)#Stress Express#Fantawild Dreamland (Xiamen)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 3981,
+"reason": "one of several candidates",
+"ref": "Boomerang (roller coaster)#Stress Express#Fantawild Dreamland, Fujian",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 4030,
+"reason": "one of several candidates",
+"ref": "Wildcat (Achterbahn)#Roller Coaster#Central Park",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 4689,
+"reason": "one of several candidates",
+"ref": "Wildcat (Achterbahn)#Roller Coaster#Central Park",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 4819,
+"reason": "one of several candidates",
+"ref": "Boomerang (roller coaster)#Pine Tree Rocket (飞跃狗熊岭)#Oriental Heritage, Shanxi",
+"score": 0.9,
+"source": "enwiki"
+},
+{
+"coaster_id": 5212,
+"reason": "one of several candidates",
+"ref": "Liste des montagnes russes en bois#Coaster#Playland",
+"score": 0.9,
+"source": "frwiki"
+},
+{
+"coaster_id": 6018,
+"reason": "one of several candidates",
+"ref": "Pinfari#Looping Star#Jolly Roger at the Pier",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 6237,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Crazy Cab Coaster#Trans Studio Mini (Balikpapan)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 6238,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Crazy Cab Coaster#Trans Studio Mini (Balikpapan)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 6239,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Crazy Cab Coaster#Trans Studio Mini (Balikpapan)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 6531,
+"reason": "one of several candidates",
+"ref": "Family Boomerang#Frontline Charge#Fanta Park Glorious Orient (Ganzhou)",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 6596,
+"reason": "one of several candidates",
+"ref": "Junior Coaster#Dragon#Legoland California",
+"score": 0.9,
+"source": "dewiki"
+},
+{
+"coaster_id": 17,
+"reason": "similar name, at the park",
+"ref": "Disneyland Paris#Hyperspace Mountain#Disneyland Park, Discoveryland",
+"score": 0.89,
+"source": "idwiki"
+},
+{
+"coaster_id": 6236,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Crazy Taxi Coaster#Trans Studio Mini",
+"score": 0.89,
+"source": "dewiki"
+},
+{
+"coaster_id": 6237,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Crazy Taxi Coaster#Trans Studio Mini",
+"score": 0.89,
+"source": "dewiki"
+},
+{
+"coaster_id": 6238,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Crazy Taxi Coaster#Trans Studio Mini",
+"score": 0.89,
+"source": "dewiki"
+},
+{
+"coaster_id": 6239,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Crazy Taxi Coaster#Trans Studio Mini",
+"score": 0.89,
+"source": "dewiki"
+},
+{
+"coaster_id": 6239,
+"reason": "similar name, at the park",
+"ref": "Junior Coaster#Crazy Taxi Coaster#Trans Studio Mini (Semarang)",
+"score": 0.89,
+"source": "dewiki"
+},
+{
+"coaster_id": 496,
+"reason": "similar name, at the park",
+"ref": "Lijst van achtbanen in België#Speedy Bob (rechts)#Bobbejaanland",
+"score": 0.88,
+"source": "nlwiki"
+},
+{
+"coaster_id": 1493,
+"reason": "similar name, at the park",
+"ref": "Tivoli (Achterbahnmodell)#Treetops Rollercoaster#Oakwood Theme Park",
+"score": 0.88,
+"source": "dewiki"
+},
+{
+"coaster_id": 4598,
+"reason": "similar name, at the park",
+"ref": "List of Vekoma roller coasters#Muntanya Russa#Tibidabo",
+"score": 0.88,
+"source": "enwiki"
+},
+{
+"coaster_id": 5526,
+"reason": "similar name, at the park",
+"ref": "Jumbo V#Jumbo 5#Meli Park",
+"score": 0.88,
+"source": "dewiki"
+},
+{
+"coaster_id": 44,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Ghost Rider#Knott's Berry Farm",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 73,
+"reason": "similar name, at the park",
+"ref": "Montanha-russa Wild Mouse#The Dark Knight Coaster#Six Flags Great Adventure",
+"score": 0.85,
+"source": "ptwiki"
+},
+{
+"coaster_id": 152,
+"reason": "similar name, at the park",
+"ref": "Speed Racer (Achterbahnmodell)#WhizzerSPEEDRACER – Willard’s Whizzer – Marriott’s Great America, USA (Gurnee). schwarzkopf-coaster.net.#Six Flags Great America",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 164,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Medusa#Six Flags México",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 182,
+"reason": "similar name, at the park",
+"ref": "Bolliger & Mabillard#Depois Apocalypse e Firebird#Six Flags America",
+"score": 0.85,
+"source": "ptwiki"
+},
+{
+"coaster_id": 413,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Achterbahn)#Boomerang Coast to Coaster#Six Flags Darien Lake",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 413,
+"reason": "similar name, at the park",
+"ref": "Boomerang (Vekoma)#Boomerang Coast to Coaster#Darien Lake",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 413,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Boomerang Coast to Coaster#Six Flags Darien Lake",
+"score": 0.85,
+"source": "nlwiki"
+},
+{
+"coaster_id": 620,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Twist 'n' Shout Twist 'n' Shout Wild Wonder#Family Kingdom Amusement Park Magic Springs Theme and Water Park Gillian's Wonderland Pier",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 635,
+"reason": "similar name, at the park",
+"ref": "Bolliger & Mabillard#Incredible Hulk Coaster#Islands of Adventure",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 671,
+"reason": "similar name, at the park",
+"ref": "Fourth-dimension roller coaster#Wonder Woman Coaster#Six Flags México",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 675,
+"reason": "similar name, at the park",
+"ref": "Anton Schwarzkopf#Mind Bender#Six Flags Over Georgia",
+"score": 0.85,
+"source": "svwiki"
+},
+{
+"coaster_id": 703,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Twist 'n' Shout Twist 'n' Shout Wild Wonder#Family Kingdom Amusement Park Magic Springs Theme and Water Park Gillian's Wonderland Pier",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 744,
+"reason": "similar name, at the park",
+"ref": "Liste des montagnes russes en bois#Twister#Elitch Gardens",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 922,
+"reason": "similar name, at the park",
+"ref": "Kolejka górska#Frutti Loop#Energylandia",
+"score": 0.85,
+"source": "plwiki"
+},
+{
+"coaster_id": 928,
+"reason": "similar name, at the park",
+"ref": "Kolejka górska#Viking#Energylandia",
+"score": 0.85,
+"source": "plwiki"
+},
+{
+"coaster_id": 933,
+"reason": "similar name, at the park",
+"ref": "Classifiche di montagne russe#Red Force#Ferrari Land",
+"score": 0.85,
+"source": "itwiki"
+},
+{
+"coaster_id": 941,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Vértigo Speedy Bob#Parque de Atracciones de Madrid Bobbejaanland",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 950,
+"reason": "similar name, at the park",
+"ref": "List of Arrow Dynamics rides#Diablo#PortAventura Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 1051,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Funtown Splashtown USA Jolly Roger Amusement Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 1450,
+"reason": "similar name, at the park",
+"ref": "Tivoli (Achterbahnmodell)#Raupenachterbahn#Bayern-Park",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 1547,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Twister Rollercoaster#Crealy Adventure Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 1635,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Ghost Chasers Mad Manor Tom and Jerry's Mouse in the House#Movie Park Germany",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 1673,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Insider Spinning Coaster Maihime#Wiener PraterTokyo Dome City",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 1782,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland New York",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 1785,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Mad Mouse Mad Mouse#Arnolds Park Joyland Amusement Park Bell's Amusement Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 1796,
+"reason": "similar name, at the park",
+"ref": "Speed Racer (Achterbahnmodell)#WhizzerSPEEDRACER – Willard’s Whizzer – Marriott’s Great America, USA (Santa Clara). schwarzkopf-coaster.net.#California’s Great America",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 1797,
+"reason": "similar name, at the park",
+"ref": "Montagnes russes volantes#Stealth et Borg Assimilator#Great America",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 1797,
+"reason": "similar name, at the park",
+"ref": "Flying coaster#nota come Stealth#California's Great America",
+"score": 0.85,
+"source": "itwiki"
+},
+{
+"coaster_id": 1900,
+"reason": "similar name, at the park",
+"ref": "Flying coaster#nota come X-Flight#Geauga Lake",
+"score": 0.85,
+"source": "itwiki"
+},
+{
+"coaster_id": 2007,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Funtown Splashtown USA Jolly Roger Amusement Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 2434,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Antibes Land Expoland",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 2463,
+"reason": "similar name, at the park",
+"ref": "Suspended Family Coaster#Little Dragon's Flight / Theo Dấu Chân Rồng#Dragon Park",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 2470,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Käpt’n Jacks Wilde Maus Holly's Wilde Autofahrt RatWild Mouse#Eifelpark Holiday Park Loudoun Castle Dreamland Margate",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 2508,
+"reason": "similar name, at the park",
+"ref": "Gerstlauer Amusement Rides#Honigkiste Seifenkiste (2014 – 2024)#Jaderpark",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 2519,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon Coaster#Legoland Japan",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 2677,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Bukkerittet The Buck Ride#Kongeparken",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 2683,
+"reason": "similar name, at the park",
+"ref": "Tivoli (Achterbahnmodell)#Bayou Express Karavanen#Le Fleury Tivoli Gardens",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 2805,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Lady Bug#Carousel Gardens",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 3008,
+"reason": "similar name, at the park",
+"ref": "Water coaster (roller coaster)#Wild Chase Coaster (Changed name to Wild Chase Water Coaster)#Sunway Lagoon",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 3224,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland Shanghai",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 3345,
+"reason": "similar name, at the park",
+"ref": "List of Intamin rides#Storm Coaster#Dubai Hills Mall",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 3413,
+"reason": "similar name, at the park",
+"ref": "Invertigo#Diabolik Invertigo#Movieland Studios",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 3713,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Käpt’n Jacks Wilde Maus Holly's Wilde Autofahrt RatWild Mouse#Eifelpark Holiday Park Loudoun Castle Dreamland Margate",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 3713,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wilde Maus Wilde Maus#Loudoun Castle Spreepark",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 3785,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Maus#Pontchartrain Beach",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 3968,
+"reason": "similar name, at the park",
+"ref": "Montagnes russes volantes#Volare#Wonderland Eurasia",
+"score": 0.85,
+"source": "frwiki"
+},
+{
+"coaster_id": 3999,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Brean Theme Park Harbour Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 4019,
+"reason": "similar name, at the park",
+"ref": "Pinfari#Barry’s Big Dipper#Barry’s Amusements",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 4019,
+"reason": "similar name, at the park",
+"ref": "Pinfari#Looping Dipper#Barry’s Amusements",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 4049,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Funland Amusement Park Clarence Pier",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 4515,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Käpt’n Jacks Wilde Maus Holly's Wilde Autofahrt RatWild Mouse#Eifelpark Holiday Park Loudoun Castle Dreamland Margate",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 4559,
+"reason": "similar name, at the park",
+"ref": "Launched Loop#Lightnin' Loops (obere Anlage)#Six Flags Great Adventure",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 4559,
+"reason": "similar name, at the park",
+"ref": "Launched Loop#Lightnin' Loops (untere Anlage)#Six Flags Great Adventure",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 4574,
+"reason": "similar name, at the park",
+"ref": "Speed Racer (Achterbahnmodell)#Big BendSPEEDRACER – Big Bend – Six Flags over Texas, USA. schwarzkopf-coaster.net.#Six Flags Over Texas",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 4736,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wilde Maus Wilde Maus#Antibes Land Europark",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 4836,
+"reason": "similar name, at the park",
+"ref": "RC40#Zyklon (unsicher)#Funtown Pier",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 5331,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Mad Mouse Mad Mouse#Arnolds Park Joyland Amusement Park Bell's Amusement Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5390,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Antibes Land Expoland",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5404,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#New Wilder Wild Mouse Wild Mouse Wild Mouse#Lagoon Lagoon Fun Forest Amusement Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5426,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Mad Mouse Mad Mouse#Arnolds Park Joyland Amusement Park Bell's Amusement Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5485,
+"reason": "similar name, at the park",
+"ref": "Anton Schwarzkopf#La Course de Bobsleigh#Nigloland",
+"score": 0.85,
+"source": "svwiki"
+},
+{
+"coaster_id": 5570,
+"reason": "similar name, at the park",
+"ref": "Jet Star I#Jet Starhttps://berliner-spreepark.de/project/bobbahn-jet-star#Spreepark Berlin",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 5572,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wilde Maus Wilde Maus#Loudoun Castle Spreepark",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5581,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wilde Maus Wilde Maus Wilde Maus Zig Zag#Freizeit-Land Geiselwind Sommerland Syd Toverland Walygator Parc",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5589,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wilde Maus Wilde Maus Wilde Maus Zig Zag#Freizeit-Land Geiselwind Sommerland Syd Toverland Walygator Parc",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5748,
+"reason": "similar name, at the park",
+"ref": "Bolliger & Mabillard#Big Bad Wolf: The Wolf’s Revenge#Busch Gardens Williamsburg",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 5807,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wilde Maus Wilde Maus#Antibes Land Europark",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5878,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Funland Amusement Park Clarence Pier",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5896,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Käpt’n Jacks Wilde Maus Holly's Wilde Autofahrt RatWild Mouse#Eifelpark Holiday Park Loudoun Castle Dreamland Margate",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5940,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Twist 'n' Shout Twist 'n' Shout Wild Wonder#Family Kingdom Amusement Park Magic Springs Theme and Water Park Gillian's Wonderland Pier",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 5998,
+"reason": "similar name, at the park",
+"ref": "Wild mouse#Wild Mouse Wild Mouse#Brean Theme Park Harbour Park",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 6163,
+"reason": "similar name, at the park",
+"ref": "Boomerang (roller coaster)#Spartan Race (Chúa tể đấu trường)#VinWonders Phú Quốc",
+"score": 0.85,
+"source": "enwiki"
+},
+{
+"coaster_id": 6597,
+"reason": "similar name, at the park",
+"ref": "Force (Achterbahnmodell)#Dragon#Legoland Dubai",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 6651,
+"reason": "similar name, at the park",
+"ref": "City Jet#Jumbo Jet#Drayton Manor",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 6904,
+"reason": "similar name, at the park",
+"ref": "Wildcat (Achterbahn)#Roller Coaster#Central Park",
+"score": 0.85,
+"source": "dewiki"
+},
+{
+"coaster_id": 7047,
+"reason": "similar name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#Boomerang Coaster#Floraland Continent Park",
+"score": 0.85,
+"source": "nlwiki"
+}
+]
 }

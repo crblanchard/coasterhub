@@ -1312,6 +1312,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Boomerang (Floraland Continent Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Boomerang (RPQ Rides & Amusement)",
 "source": "coasterpedia"
 },
@@ -5463,6 +5470,20 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Halmstad \u00c4ventyrsland#Crazy Coaster",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Halmstad \u00c4ventyrsland#Wild West Mine Train",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Hamanako Pal Pal#Batflyer",
 "source": "coasterpedia"
 },
@@ -5499,6 +5520,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Happy Caterpiller",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Happy Family Roller Coaster",
 "source": "coasterpedia"
 },
 {
@@ -5576,6 +5604,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Hefei Sunac Land#Battle of Jungle King",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Heidi Coaster",
 "source": "coasterpedia"
 },
 {
@@ -6037,6 +6072,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Jokeride",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Jolly Roger Amusement Park#Avalanche",
 "source": "coasterpedia"
 },
@@ -6276,6 +6318,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Jurassic River",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Jurassic Roller Coaster",
 "source": "coasterpedia"
 },
 {
@@ -7815,6 +7864,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Mattel City#Barbie Surf Ride",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Mattel City#Masters of the Universe: Intense Thrill Coaster",
 "source": "coasterpedia"
 },
@@ -8138,6 +8194,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Morey's Piers#Zyclone",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Mountain Caterpillar Railway",
 "source": "coasterpedia"
 },
 {
@@ -10300,6 +10363,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Scenic Railway (Pleasureland Southport)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Schwaben Park#Himalayabahn",
 "source": "coasterpedia"
 },
@@ -11112,6 +11182,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Spinning Coaster (Dai Nam Wonderland)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Spinning Coaster (Jawa Timur Park 1)",
 "source": "coasterpedia"
 },
@@ -11490,6 +11567,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "add",
+"ref": "Sun World Hon Thom Nature Park#Sau Sieu Toc Zoompillar",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
 "ref": "Sun World Hon Thom Nature Park#Unknown",
 "source": "coasterpedia"
 },
@@ -11631,6 +11715,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Switchback Railway (Cedar Point)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Switchback Railway (Pleasureland Southport)",
 "source": "coasterpedia"
 },
 {
@@ -12226,6 +12317,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Trampolino Familien- und Freizeitpark#Family Star",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Treasure Mine",
 "source": "coasterpedia"
 },
 {
@@ -12940,6 +13038,13 @@
 "decision": "approve",
 "kind": "add",
 "ref": "Whirlwind (Jantzen Beach Amusement Park)",
+"source": "coasterpedia"
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "add",
+"ref": "Whirlwind in the Jungle",
 "source": "coasterpedia"
 },
 {
@@ -27877,6 +27982,13 @@
 "coaster_id": 0,
 "decision": "approve",
 "kind": "park",
+"ref": "Las Vegas Amusements|coasterpedia:Las Vegas Amusements#Caterpiller",
+"source": ""
+},
+{
+"coaster_id": 0,
+"decision": "approve",
+"kind": "park",
 "ref": "Laugh Out Loud Stations|coasterpedia:Laugh Out Loud Stations#Haunted Roller Coaster",
 "source": ""
 },
@@ -33425,6 +33537,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 7024,
+"decision": "skip",
+"kind": "value",
+"ref": "manu|Giovanola",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 1579,
 "decision": "skip",
 "kind": "value",
@@ -33740,6 +33859,13 @@
 "source": "coasterpedia"
 },
 {
+"coaster_id": 7010,
+"decision": "skip",
+"kind": "value",
+"ref": "s|16.8",
+"source": "coasterpedia"
+},
+{
 "coaster_id": 884,
 "decision": "skip",
 "kind": "value",
@@ -34024,6 +34150,13 @@
 "decision": "skip",
 "kind": "value",
 "ref": "opened|1925",
+"source": "enwiki"
+},
+{
+"coaster_id": 1177,
+"decision": "skip",
+"kind": "value",
+"ref": "opened|1972",
 "source": "enwiki"
 },
 {
