@@ -536,7 +536,7 @@
 // Your count from last time, drawn at once (2026-10-31, speed): the hero used
 // to show the signed-out slogan until /api/auth/me answered, then jump to your
 // count. The fresh numbers replace these as soon as they arrive.
-window.HERO_V = '2026-11-29b';
+window.HERO_V = '2026-12-20a';
 (function(){ try {
   // ch_hero2 (2026-11-20): the redesigned hero, number and word in their own
   // spans. A copy saved by the old page drew "credits" as big as the number
@@ -711,12 +711,13 @@ CoasterHub.me().then(function(acct){
     (function(){
       var n = me.credits || 0, rk = Math.min(n, me.ranked || 0), left = n - rk, pct = n ? Math.round(rk / n * 100) : 0;
       if (!n) return;
-      $('hy_next').innerHTML = '<span class="mbar"><i style="width:' + pct + '%"></i></span>'
+      // No bar once every credit is ranked: a full bar says nothing (Carter, 2026-12-20).
+      $('hy_next').innerHTML = (left ? '<span class="mbar"><i style="width:' + pct + '%"></i></span>' : '')
         + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> ' + (left === 1 ? 'credit' : 'credits') + ' still to rank &rarr;</a>'
                 : '<span>Every credit ranked.</span>');
       // Nothing left to rank: no Rank more (Carter, 2026-11-26).
       $('hy_rank').hidden = !left;
-      // Every credit ranked keeps its own line under steel/wood, bar and all (Carter, 2026-11-29).
+      // Every credit ranked keeps its own line under steel/wood (Carter, 2026-11-29), without the bar since 2026-12-20.
       $('hy_next').classList.toggle('all', !left);
       $('hy_next').hidden = false;
     })();
