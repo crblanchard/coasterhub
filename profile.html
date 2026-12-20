@@ -906,8 +906,12 @@ function mountFollows(host, slug){
     if(!OPEN){ list.hidden=true; list.innerHTML=''; more.style.display='none'; return; }
     list.hidden=false;
     var rows=OPEN==='followers'?D.followers:D.following, total=rows.length;
-    // Up to 20 all show; past that, 16 until "See all".
-    if(total>20 && !ALL[OPEN]) rows=rows.slice(0,16);
+    // Phone: up to 20 all show; past that, 16 until "See all". Desktop, where
+    // the list runs in three columns: 24 first, eight rows of three (Carter,
+    // 2026-12-20), then "See all".
+    var wide=window.matchMedia('(min-width:700px)').matches;
+    if(wide){ if(total>24 && !ALL[OPEN]) rows=rows.slice(0,24); }
+    else if(total>20 && !ALL[OPEN]) rows=rows.slice(0,16);
     // style.display, not hidden: .btn's display:inline-block beats [hidden].
     more.style.display = rows.length===total ? 'none' : '';
     more.textContent='See all '+total;
