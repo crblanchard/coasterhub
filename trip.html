@@ -341,6 +341,16 @@
   .near .add:hover{background-color:var(--accent2);color:var(--onaccent)}
   .note{color:var(--muted);font-size:.8rem;margin:6px 0 0}
   @media (max-width:520px){ .near .row{gap:9px;padding:9px 10px} .tl li.st{grid-template-columns:50px minmax(0,1fr) auto} .tl li.leg span{width:50px} .tl li.more{padding-left:50px} .tl li.more::before{left:24px} }
+  /* On a computer the two corner boxes are a size up and the park dots a little
+     bigger (Carter, 2026-12-20: he browses at 75-80%; the hover card's size was
+     already right). The bigger bighead leaves room for the bigger panel. */
+  @media (min-width:900px) and (hover:hover){
+    .bighead,.bigpanel{zoom:1.25}
+    .bighead{width:min(520px, calc((100vw - 470px) / 1.25))}
+    .bigpanel{max-height:calc((100vh - 24px) / 1.25)}
+    .pk span,.snum span{zoom:1.15}
+    body.tbig .leaflet-top.leaflet-left{top:190px}
+  }
 </style>
 </head>
 <body>
@@ -903,7 +913,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   var DRAWN=null;
   function drawDots(){
     if(!map) return;
-    var yes=css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000';
+    var yes=css('--accentfill')||css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000';
     var inTrip={}; STOPS.forEach(function(n){ inTrip[n]=1; });
     var view=BIG ? map.getBounds().pad(0.4) : null;
     DRAWN=view; dots.clearLayers();
@@ -948,7 +958,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   }
   function drawMap(){
     if(!map) return;
-    var yes=css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000', blue=css('--accent2')||'#4cc3ff';
+    var yes=css('--accentfill')||css('--accent')||'#ffcc1f', no=css('--muted')||'#888', ink=css('--bg')||'#000', blue=css('--accent2')||'#4cc3ff';
     stopsL.clearLayers(); hcHide(true);
     drawDots();
     var pts=[];
