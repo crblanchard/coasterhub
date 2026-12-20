@@ -16,7 +16,7 @@ import json, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = 'CoasterHubBot/1.0 (https://coasterhub.org)'
 OUT = 'tools/open-data/wikipedia/model-tables.jsonl'
-LANGS = sys.argv[1:] or ['en', 'de', 'fr', 'nl', 'es', 'it', 'pt', 'pl', 'sv']
+LANGS = sys.argv[1:] or ['en', 'de', 'fr', 'nl', 'es', 'it', 'pt', 'pl', 'sv', 'cs', 'da', 'fi', 'no', 'hu', 'tr', 'ca', 'id']
 
 
 def get(lang, params):
@@ -75,6 +75,15 @@ SEARCH = {
            'intitle:"park rozrywki" "kolejka górska" insource:wikitable', 'rollercoaster insource:wikitable park'],
     'sv': ['intitle:Lista intitle:berg-och-dalbanor'],
 }
+# Ten more (Carter, 2026-12-20: "do the next 10 best wikipedias"): the
+# Latin-script ones with the most coaster coverage. Each searched for its word
+# for a coaster in a table, in a title, and beside Vekoma.
+MORE_WORDS = {'sv': 'berg-och-dalbana', 'pt': 'montanha-russa', 'cs': 'horská dráha', 'da': 'rutsjebane', 'fi': 'vuoristorata',
+              'no': 'berg-og-dal-bane', 'hu': 'hullámvasút', 'tr': 'hız treni', 'ca': 'muntanya russa', 'id': 'roller coaster'}
+for _l, _w in MORE_WORDS.items():
+    SEARCH.setdefault(_l, [])
+    SEARCH[_l] += ['intitle:"%s" insource:wikitable' % _w, '"%s" Vekoma insource:wikitable' % _w,
+                   '"%s" insource:wikitable park' % _w, '"%s" insource:wikitable' % _w]
 
 
 def search(lang, q):

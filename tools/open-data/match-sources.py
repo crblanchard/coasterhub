@@ -518,11 +518,46 @@ TABLE_COLS = {
                country=r'^(paese|nazione|stato)$', status=r'^(stato|status)$', model=r'^modello$', maker=r'^(costruttore|produttore)$'),
     'pl': dict(name=r'^(nazwa|kolejka|nazwa kolejki)$', park=r'park', park2=r'^(lokalizacja|miejsce|miejscowość)$',
                opened=r'^(otwarcie|rok|rok otwarcia|data otwarcia|otwarta)$', closed=r'^(zamknięcie|rok zamknięcia|data zamknięcia)$',
-               country=r'^(kraj|państwo)$', status=r'^status$', model=r'^model$', maker=r'^producent$')}
+               country=r'^(kraj|państwo)$', status=r'^status$', model=r'^model$', maker=r'^producent$'),
+    # Ten more (Carter, 2026-12-20: "do the next 10 best wikipedias").
+    'sv': dict(name=r'^(namn|berg-och-dalbana|attraktion)$', park=r'park', park2=r'^(plats|ort)$',
+               opened=r'^(öppnad|öppnade|öppning|år|invigd)$', closed=r'^(stängd|stängdes)$',
+               country=r'^land$', status=r'^status$', model=r'^modell$', maker=r'^tillverkare$'),
+    'cs': dict(name=r'^(název|jméno|dráha)$', park=r'park', park2=r'^(místo|lokalita)$',
+               opened=r'^(otevření|otevřeno|rok|rok otevření)$', closed=r'^(uzavření|uzavřeno|zavřeno)$',
+               country=r'^(země|stát)$', status=r'^stav$', model=r'^model$', maker=r'^výrobce$'),
+    'da': dict(name=r'^(navn|rutsjebane|forlystelse)$', park=r'park', park2=r'^(sted|by)$',
+               opened=r'^(åbnet|åbning|år|åbnede)$', closed=r'^(lukket|lukkede)$',
+               country=r'^land$', status=r'^status$', model=r'^model$', maker=r'^(producent|fabrikant)$'),
+    'fi': dict(name=r'^(nimi|vuoristorata|laite)$', park=r'puisto', park2=r'^(sijainti|paikka)$',
+               opened=r'^(avattu|avautui|vuosi|avausvuosi)$', closed=r'^(suljettu|sulkeutui)$',
+               country=r'^maa$', status=r'^tila$', model=r'^malli$', maker=r'^valmistaja$'),
+    'no': dict(name=r'^(navn|berg-og-dal-bane|attraksjon)$', park=r'park', park2=r'^(sted|by)$',
+               opened=r'^(åpnet|åpning|år|åpnet år)$', closed=r'^(stengt|nedlagt)$',
+               country=r'^land$', status=r'^status$', model=r'^modell$', maker=r'^(produsent|fabrikant)$'),
+    'hu': dict(name=r'^(név|hullámvasút|neve)$', park=r'park', park2=r'^(helyszín|hely|település)$',
+               opened=r'^(megnyitás|nyitás|év|átadás|megnyitva)$', closed=r'^(bezárás|bezárva)$',
+               country=r'^ország$', status=r'^(állapot|státusz)$', model=r'^modell$', maker=r'^gyártó$'),
+    'tr': dict(name=r'^(ad|adı|isim|hız treni)$', park=r'park', park2=r'^(konum|yer|şehir)$',
+               opened=r'^(açılış|açılış yılı|yıl|açılış tarihi)$', closed=r'^(kapanış|kapanış yılı)$',
+               country=r'^ülke$', status=r'^durum$', model=r'^model$', maker=r'^(üretici|imalatçı)$'),
+    'ca': dict(name=r'^(nom|atracció|muntanya russa)$', park=r'parc', park2=r'^(lloc|localització|ubicació)$',
+               opened=r'^(obertura|inauguració|any|any d.obertura)$', closed=r'^(tancament|any de tancament)$',
+               country=r'^país$', status=r'^estat$', model=r'^model$', maker=r'^(fabricant|constructor)$'),
+    'id': dict(name=r'^(nama|wahana)$', park=r'taman|park', park2=r'^(lokasi|tempat)$',
+               opened=r'^(dibuka|tahun|tahun dibuka|pembukaan)$', closed=r'^(ditutup|tahun ditutup)$',
+               country=r'^negara$', status=r'^status$', model=r'^model$', maker=r'^(produsen|pabrikan)$'),
+    'pt': dict(name=r'^(nome|montanha-russa|atração)$', park=r'parque', park2=r'^(local|localização)$',
+               opened=r'^(inauguração|abertura|ano|data de abertura|aberta)$', closed=r'^(encerramento|fechamento|ano de encerramento)$',
+               country=r'^país$', status=r'^(estado|situação|status)$', model=r'^modelo$', maker=r'^fabricante$')}
 COASTER_WORD = {'de': r'achterbahn', 'en': r'roller coaster', 'fr': r'montagnes? russes?', 'nl': r'achtba(a)?n',
-                'es': r'montañas? rusas?', 'it': r'montagne russe|ottovolante', 'pl': r'kolej\w* górsk|rollercoaster'}
+                'es': r'montañas? rusas?', 'it': r'montagne russe|ottovolante', 'pl': r'kolej\w* górsk|rollercoaster',
+                'sv': r'berg-? och dalban', 'pt': r'montanhas?-russas?', 'cs': r'horsk\w* dráh', 'da': r'rutsjeban',
+                'fi': r'vuoristora', 'no': r'berg-? og dal-?ban', 'hu': r'hullámvasút', 'tr': r'hız tren|roller coaster',
+                'ca': r'muntany\w* russ', 'id': r'roller ?coaster|kereta luncur'}
 UNKNOWN_NAME = (r'(noch\s+)?unbekannt(er name)?|name unbekannt|unknown|unnamed|untitled|inconnu|sans nom|onbekend|naamloos'
-                r'|desconocid[oa]|sin nombre|sconosciut[oa]|senza nome|nieznana|bez nazwy|-|–|\?')
+                r'|desconocid[oa]|sin nombre|sconosciut[oa]|senza nome|nieznana|bez nazwy|okänd|ukendt|ukjent|tuntematon'
+                r'|neznám\w*|ismeretlen|bilinmiyor|desconegut|tidak diketahui|desconhecid[oa]|sem nome|-|–|\?')
 def de_table_rows():
     p = 'tools/open-data/wikipedia/model-tables.jsonl'
     if not os.path.exists(p): return
@@ -620,10 +655,10 @@ def de_table_rows():
                         cd = date(re.sub(r'\b(oder|zw\.|zwischen|vermutlich|ca\.|or|ou|of)\b.*$', '', closed)) if closed else ((m2.group(1), 'year') if m2 else None)
                         if cd and re.match(r'^(18|19|20)\d\d', cd[0]): f['closed'] = cd
                         yr = int(od[0][:4]) if od else None
-                        if f.get('closed') or re.search(r'nein|geschlossen|closed|removed|demolish|relocat|defunct|abgebaut|entfernt|fermé|démonté|détruit|déplacé|gesloten|verwijderd|verhuisd|afgebroken|sbno|standing but not operating|cerrad|desmantelad|retirad|trasladad|chius|smantellat|rimoss|trasferit|zamknięt|rozebran|przeniesion', st): status = 'Closed'
+                        if f.get('closed') or re.search(r'nein|geschlossen|closed|removed|demolish|relocat|defunct|abgebaut|entfernt|fermé|démonté|détruit|déplacé|gesloten|verwijderd|verhuisd|afgebroken|sbno|standing but not operating|cerrad|desmantelad|retirad|trasladad|chius|smantellat|rimoss|trasferit|zamknięt|rozebran|przeniesion|stängd|lukket|stengt|nedlagt|suljettu|purettu|uzavřen|zavřen|zbořen|bezár|lebont|kapal|yıkıl|tancad|ditutup|fechad|encerrad|desativad|demolid', st): status = 'Closed'
                         elif closed and re.search(r'unbekannt|unknown|inconnu|onbekend|\d', closed, re.I): status = 'Closed'
                         elif re.search(r'under construction|construction|in aanbouw|im bau|planned|prévu|gepland|construcción|in costruzione|w budowie', st) or (yr and yr > 2026): status = 'Under construction'
-                        elif re.search(r'^ja$|in betrieb|operating|operational|open|geöffnet|en fonctionnement|en service|en activité|in gebruik|geopend|actief|operativ|en funcionamiento|operando|abierta|in funzione|aperta|działa|czynna|otwarta', st) or (yr and not closed and ci is not None): status = 'Operating'
+                        elif re.search(r'^ja$|in betrieb|operating|operational|open|geöffnet|en fonctionnement|en service|en activité|in gebruik|geopend|actief|operativ|en funcionamiento|operando|abierta|in funzione|aperta|działa|czynna|otwarta|i drift|öppen|åben|åpen|i bruk|toiminnassa|avoinna|v provozu|működ|aktif|açık|en funcionament|operacional|em funcionamento|em operação|beroperasi', st) or (yr and not closed and ci is not None): status = 'Operating'
                         else: status = None
                         mk = plain(cell(hi, j)) if hi is not None else ''
                         mk = maker(mk or maker0) if (mk or maker0) else None
