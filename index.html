@@ -725,7 +725,7 @@ CoasterHub.me().then(function(acct){
     if ((me.ranked || 0) < 10) {
       // One line, no "0 of 610" under a proud count, and the hero's "still to
       // rank" line steps aside: they said the same thing (critique, 2026-11-22).
-      $('rankcta').innerHTML = '<span class="rc-t"><b>Start your top ten</b><span>Pick the ten you would ride again.</span></span>'
+      $('rankcta').innerHTML = '<span class="rc-t"><b>Start your top ten</b><span>Rank your top rides.</span></span>'
         + '<a class="btn" href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '">Start ranking &rarr;</a>';
       $('rankcta').hidden = false;
       $('hy_next').hidden = true;
