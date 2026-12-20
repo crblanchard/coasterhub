@@ -991,8 +991,14 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .upnote{color:var(--muted);font-size:.86rem;line-height:1.45;margin:8px 0 14px}
 .uppick{display:block;position:relative;border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;color:var(--accent2);font-weight:600;font-size:.9rem}
 .uppick input{position:absolute;inset:0;opacity:0;cursor:pointer}
-#up_prev{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin:10px 0 0;background-color:var(--soft)}
-#up_prev[hidden]{display:none}
+.upgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin:10px 0 0;max-height:240px;overflow-y:auto}
+.upgrid[hidden]{display:none}
+.upthumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background-color:var(--soft)}
+.upthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.upthumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;padding:0;background-color:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:22px;cursor:pointer}
+.upthumb.done img{opacity:.55}
+.upthumb.bad{outline:2px solid var(--bad);outline-offset:-2px}
+.upmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .upok{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:.9rem}
 .upmsg{color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em}
 .upgo{background-color:var(--accent2);color:#04121c;border-color:var(--accent2)}

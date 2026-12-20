@@ -3573,28 +3573,50 @@
   // and held for review on /photo-review. Nothing shows until an admin
   // approves it. opts: {name, query} where query is "id=<coaster>" or
   // "park=<name>". The styles are .upbox and friends in style.css.
+  // Up to 10 at once (Carter, 2026-12-20: "upload multiple photos of a coaster
+  // in one batch. maybe up to 10"): each is shrunk here and sent on its own, one
+  // after another, so the endpoint and the review are unchanged.
+  var UP_MAX = 10;
   function uploadPhoto(opts) {
     var w = document.createElement("div");
     w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
     w.innerHTML = '<div class="chdlg-box upbox">'
-      + '<b style="display:block;font-size:1.05rem">Upload a photo of ' + escAttr(opts.name) + '</b>'
-      + '<p class="upnote">Photos must be taken by you, for licensing reasons. By uploading, you give Coaster Hub the right to use it. Every photo is reviewed before it goes live.</p>'
-      + '<label class="uppick"><input type="file" id="up_file" accept="image/*"><span id="up_name">Choose a photo</span></label>'
-      + '<img id="up_prev" alt="" hidden>'
-      + '<label class="upok"><input type="checkbox" id="up_ok"> I took this photo myself</label>'
+      + '<b style="display:block;font-size:1.05rem">Upload photos of ' + escAttr(opts.name) + '</b>'
+      + '<p class="upnote">Photos must be taken by you, for licensing reasons. By uploading, you give Coaster Hub the right to use them. Every photo is reviewed before it goes live.</p>'
+      + '<label class="uppick"><input type="file" id="up_file" accept="image/*" multiple><span id="up_name">Choose photos (up to ' + UP_MAX + ')</span></label>'
+      + '<div id="up_grid" class="upgrid" hidden></div>'
+      + '<label class="upok"><input type="checkbox" id="up_ok"> I took these photos myself</label>'
       + '<p id="up_msg" class="upmsg"></p>'
       + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_no">Cancel</button><button type="button" class="cpbtn upgo" id="up_go" disabled>Upload</button></div></div>';
     document.body.appendChild(w);
-    var q = function (id) { return w.querySelector("#" + id); }, blob = null, dims = null;
+    var q = function (id) { return w.querySelector("#" + id); }, shots = [], busy = 0, sending = false;
     var close = function () { w.remove(); };
-    w.addEventListener("click", function (e) { if (e.target === w) close(); });
+    w.addEventListener("click", function (e) { if (e.target === w && !sending) close(); });
     q("up_no").onclick = close;
-    var ready = function () { q("up_go").disabled = !(blob && q("up_ok").checked); };
+    var ready = function () {
+      var n = shots.length;
+      q("up_go").disabled = sending || busy > 0 || !n || !q("up_ok").checked;
+      q("up_go").textContent = n > 1 ? "Upload " + n : "Upload";
+      q("up_name").textContent = n ? n + (n === 1 ? " photo" : " photos") + " chosen. Add more" : "Choose photos (up to " + UP_MAX + ")";
+      q("up_grid").hidden = !n;
+    };
+    var draw = function () {
+      var g = q("up_grid"); g.innerHTML = "";
+      shots.forEach(function (s, i) {
+        var d = document.createElement("div"); d.className = "upthumb" + (s.state ? " " + s.state : "");
+        d.innerHTML = '<img alt="">' + (sending ? "" : '<button type="button" aria-label="Remove this photo">&times;</button>')
+          + (s.state === "done" ? '<span class="upmark">&#10003;</span>' : s.state === "bad" ? '<span class="upmark">!</span>' : "");
+        d.querySelector("img").src = s.url;
+        var x = d.querySelector("button");
+        if (x) x.onclick = function () { URL.revokeObjectURL(s.url); shots.splice(i, 1); draw(); ready(); };
+        g.appendChild(d);
+      });
+    };
     q("up_ok").onchange = ready;
-    q("up_file").onchange = function () {
-      var f = this.files && this.files[0]; blob = null; ready(); if (!f) return;
-      q("up_name").textContent = f.name; q("up_msg").textContent = "";
+    var shrink = function (f) {
+      busy++; ready();
       var img = new Image(), u = URL.createObjectURL(f);
+      var done = function () { busy--; draw(); ready(); };
       img.onload = function () {
         // The three-argument draw: the browser has already turned the photo upright.
         var k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -3602,25 +3624,49 @@
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
         URL.revokeObjectURL(u);
         cv.toBlob(function (b) {
-          if (!b) { q("up_msg").textContent = "Could not read that photo."; return; }
-          blob = b; dims = [cv.width, cv.height];
-          q("up_prev").src = URL.createObjectURL(b); q("up_prev").hidden = false; ready();
+          if (!b) q("up_msg").textContent = "Could not read " + f.name + ".";
+          else if (shots.length < UP_MAX) shots.push({ blob: b, dims: [cv.width, cv.height], url: URL.createObjectURL(b), state: "" });
+          done();
         }, "image/jpeg", 0.86);
       };
-      img.onerror = function () { q("up_msg").textContent = "That file is not a photo this browser can read."; };
+      img.onerror = function () { URL.revokeObjectURL(u); q("up_msg").textContent = f.name + " is not a photo this browser can read."; done(); };
       img.src = u;
     };
+    q("up_file").onchange = function () {
+      var fs = Array.prototype.slice.call(this.files || []); this.value = "";
+      q("up_msg").textContent = "";
+      var room = UP_MAX - shots.length - busy;
+      if (fs.length > room) q("up_msg").textContent = "Up to " + UP_MAX + " photos at a time; " + (fs.length - Math.max(0, room)) + " left out.";
+      fs.slice(0, Math.max(0, room)).forEach(shrink);
+    };
     q("up_go").onclick = function () {
-      if (!blob) return;
-      q("up_go").disabled = true; q("up_msg").textContent = "Uploading…";
-      fetch("/api/photo-upload?" + opts.query + "&w=" + dims[0] + "&h=" + dims[1], { method: "POST", credentials: "same-origin", headers: { "content-type": "image/jpeg" }, body: blob })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
-        .then(function () {
-          w.querySelector(".upbox").innerHTML = '<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">Your photo is waiting for review. It shows on this page once it&rsquo;s approved.</p>'
+      var todo = shots.filter(function (s) { return s.state !== "done"; });
+      if (!todo.length) return;
+      sending = true; ready(); draw();
+      q("up_file").disabled = true;
+      var sent = 0, i = 0;
+      var next = function () {
+        if (i >= todo.length) {
+          var n = shots.filter(function (s) { return s.state === "done"; }).length;
+          w.querySelector(".upbox").innerHTML = '<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">'
+            + (n === 1 ? "Your photo is" : "Your " + n + " photos are") + ' waiting for review. ' + (n === 1 ? "It shows" : "They show") + ' on this page once approved.</p>'
             + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_done">Done</button></div>';
           q("up_done").onclick = close;
-        })
-        .catch(function (e) { q("up_msg").textContent = "Could not upload it: " + e.message; q("up_go").disabled = false; });
+          return;
+        }
+        var s = todo[i];
+        q("up_msg").textContent = todo.length > 1 ? "Uploading " + (i + 1) + " of " + todo.length + "…" : "Uploading…";
+        fetch("/api/photo-upload?" + opts.query + "&w=" + s.dims[0] + "&h=" + s.dims[1], { method: "POST", credentials: "same-origin", headers: { "content-type": "image/jpeg" }, body: s.blob })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
+          .then(function () { s.state = "done"; sent++; i++; draw(); next(); })
+          .catch(function (e) {
+            // Stop at the first refusal (the 20-waiting limit, a dropped connection):
+            // what went is kept and marked; the rest can be tried again.
+            s.state = "bad"; sending = false; q("up_file").disabled = false; draw(); ready();
+            q("up_msg").textContent = (sent ? sent + " uploaded. " : "") + "Could not upload " + (sent ? "the rest" : "it") + ": " + e.message;
+          });
+      };
+      next();
     };
   }
   function photoGallery(list, opts) {
