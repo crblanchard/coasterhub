@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-20T18:51:33Z",
+   "text": "Light mode now shades a little toward sky blue down the page, like dark mode. Map highways are thinner and grey, so state lines stand out."
+  },
+  {
    "at": "2026-12-19T02:49:52Z",
    "text": "The trip planner has a Full map: tap a park to see its coasters and add it, tap a stop to list its rides. Maps now show highways when zoomed in, and saved trips can be renamed or deleted."
   },

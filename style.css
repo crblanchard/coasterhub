@@ -1297,7 +1297,9 @@ body{background-image:none}
    screen: how far down the page you are is how far along the shade is. The top
    stays --bg, so the status bar's theme-color still matches it. */
 :root{--bgend:#111b36}
-:root[data-theme="light"]{--bgend:#fdfdfc}
+/* Light mode shades too, a little, toward a cool sky blue (Carter, 2026-12-20:
+   "make color on light mode change a tiny bit like dark mode does"). */
+:root[data-theme="light"]{--bgend:#e6edf7}
 body{background-image:linear-gradient(180deg,var(--bg) 0%,var(--bgend) 100%);background-repeat:no-repeat}
 /* Every page's band is the sky: night is the park lit up, day is late
    afternoon, blue overhead to peach at the horizon, the rides painted steel

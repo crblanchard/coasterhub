@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=20261219a">
+<link rel="stylesheet" href="/style.css?v=20261220a">
 <!-- The same Leaflet the profile page uses, from the same place. -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -631,11 +631,12 @@ Promise.all([
   // a state (Carter, 2026-12-19: "want to see roads at this point right?").
   // Natural Earth 1:10m roads, simplified: highways from zoom 5, secondary
   // roads from 9, each file fetched the first time it is needed. Under the
-  // borders, in the page's own ink so they follow light/dark.
+  // borders, grey and thinner than the state lines so those read first
+  // (Carter, 2026-12-20: "make highways less prominent than state lines").
   map.createPane('roads'); map.getPane('roads').style.zIndex=340; map.getPane('roads').style.pointerEvents='none';
   (function(){
-    var tiers=[{ f:'/map-roads-major.json', k:'major', z:5, w:1.6, o:.34 }, { f:'/map-roads-minor.json', k:'minor', z:9, w:.8, o:.16 }], rd=null;
-    var ink=function(){ return getComputedStyle(document.documentElement).getPropertyValue('--fg').trim()||'#e8ecf4'; };
+    var tiers=[{ f:'/map-roads-major.json', k:'major', z:5, w:.9, o:.4 }, { f:'/map-roads-minor.json', k:'minor', z:9, w:.6, o:.28 }], rd=null;
+    var ink=function(){ return getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#8a94a6'; };
     function sync(){
       var z=map.getZoom();
       tiers.forEach(function(t){
@@ -655,8 +656,8 @@ Promise.all([
       if(bordersL) map.removeLayer(bordersL);
       var ink=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#8a94a6', rd=L.canvas({ pane:'borders' });
       bordersL=L.layerGroup([
-        L.polyline(j.countries,{ pane:'borders', renderer:rd, color:ink, weight:1.3, opacity:.6, interactive:false }),
-        L.polyline(j.states,{ pane:'borders', renderer:rd, color:ink, weight:1, opacity:.5, interactive:false })
+        L.polyline(j.countries,{ pane:'borders', renderer:rd, color:ink, weight:1.6, opacity:.75, interactive:false }),
+        L.polyline(j.states,{ pane:'borders', renderer:rd, color:ink, weight:1.3, opacity:.65, interactive:false })
       ]).addTo(map);
     };
     paint(); document.documentElement.addEventListener('ch:themechange', paint);
