@@ -1279,6 +1279,7 @@ const ADMIN_WORDS = {
   user_renamed: (n, s) => "renamed to " + (s || "something new"),
   report: (n, s) => "reported " + (s || "a rider"),
   fix: (n, s) => "suggested a fix" + (s ? ": " + s : ""),
+  photo: (n, s) => "uploaded photos" + (s ? " of " + s : ""),
   followed: (n, s) => "followed " + (s || "someone"),
   came_on: () => "is on Coaster Hub",
   signed_in: () => "signed in",
@@ -1311,7 +1312,7 @@ async function pushAdmins(env, kind, actor, subject, n, skip) {
   await sendPush(env, admins, { title: who + " " + words, body: "Coaster Hub activity", url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
 }
 // Where a tapped admin push opens, when it is not the rider's profile.
-const ADMIN_URLS = { fix: "/sources/review#fixes" };
+const ADMIN_URLS = { fix: "/sources/review#fixes", photo: "/photo-review" };
 
 // ---- Suggest a fix (494; Carter, 2026-12-17) --------------------------------
 // A rider flags wrong data on a coaster or park page; it lands on the Fixes tab
@@ -4402,9 +4403,11 @@ export default {
         const id = +url.searchParams.get("id") || 0;
         const parkName = url.searchParams.get("park") || "";
         if (!id && !parkName) return err(400, "id or park required");
+        let subject = parkName;
         if (id) {
-          const c = await env.DB.prepare("SELECT id FROM coasters WHERE id = ?").bind(id).first();
+          const c = await env.DB.prepare("SELECT id, name FROM coasters WHERE id = ?").bind(id).first();
           if (!c) return err(404, "no such coaster");
+          subject = c.name;
         } else {
           const p = await env.DB.prepare("SELECT name FROM parks WHERE name = ?").bind(parkName).first();
           if (!p) return err(404, "no such park");
@@ -4441,6 +4444,24 @@ export default {
         const takenQ = url.searchParams.get("taken") || "";
         const taken = /^(19[5-9]\d|20\d\d)(-\d\d(-\d\d)?)?$/.test(takenQ) ? takenQ : null;
         if (taken) { try { await env.DB.prepare("UPDATE photo_uploads SET taken = ? WHERE key = ?").bind(taken, key).run(); } catch (e) { /* no column yet */ } }
+        // An admin's own photos go straight up (Carter, 2026-12-20: "don't make
+        // me approve my own"), featured the way an approval would.
+        if (acct.admin) {
+          await env.DB.prepare("UPDATE photo_uploads SET status = 'approved', reviewed_by = ?, reviewed_at = ? WHERE key = ?")
+            .bind(acct.slug, new Date().toISOString(), key).run();
+          let featured = false;
+          try { const row = await env.DB.prepare("SELECT * FROM photo_uploads WHERE key = ?").bind(key).first(); featured = await featureUpload(env, row, acct); } catch (e) {}
+          return json({ ok: true, approved: true, featured });
+        }
+        // Everyone else's: a push to the admins (Carter only, ADMIN_PUSH_TO;
+        // Carter, 2026-12-20: "give me photo upload notifications"), once per
+        // batch: not when the same rider sent another in the last five minutes.
+        const ctx = REQ.getStore();
+        if (ctx && env.FCM_SERVICE_ACCOUNT) {
+          const since = new Date(Date.now() - 5 * 60e3).toISOString();
+          const prev = await env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE slug = ? AND at >= ? AND key <> ?").bind(acct.slug, since, key).first();
+          if (!prev || !prev.n) ctx.waitUntil(pushAdmins(env, "photo", acct.slug, subject, null).catch(() => {}));
+        }
         return json({ ok: true });
       }
       // The review queue (admins): ?status=pending (default), approved or rejected.

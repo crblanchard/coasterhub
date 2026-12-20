@@ -3815,9 +3815,11 @@
       var sent = 0, i = 0;
       var next = function () {
         if (i >= todo.length) {
-          var n = shots.filter(function (s) { return s.state === "done"; }).length;
+          var ok = shots.filter(function (s) { return s.state === "done"; }), n = ok.length;
+          var live = n && ok.every(function (s) { return s.live; });
           w.querySelector(".upbox").innerHTML = '<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">'
-            + (n === 1 ? "Your photo is" : "Your " + n + " photos are") + ' waiting for review. ' + (n === 1 ? "It shows" : "They show") + ' on this page once approved.</p>'
+            + (live ? (n === 1 ? "Your photo is up." : "Your " + n + " photos are up.") + " Reload the page to see " + (n === 1 ? "it." : "them.")
+              : (n === 1 ? "Your photo is" : "Your " + n + " photos are") + ' waiting for review. ' + (n === 1 ? "It shows" : "They show") + ' on this page once approved.') + '</p>'
             + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_done">Done</button></div>';
           q("up_done").onclick = close;
           return;
@@ -3825,8 +3827,8 @@
         var s = todo[i];
         q("up_msg").textContent = todo.length > 1 ? "Uploading " + (i + 1) + " of " + todo.length + "…" : "Uploading…";
         fetch("/api/photo-upload?" + opts.query + "&w=" + s.dims[0] + "&h=" + s.dims[1] + (s.taken ? "&taken=" + s.taken : ""), { method: "POST", credentials: "same-origin", headers: { "content-type": "image/jpeg" }, body: s.blob })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
-          .then(function () { s.state = "done"; sent++; i++; draw(); next(); })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); return j; }); })
+          .then(function (j) { s.state = "done"; s.live = !!(j && j.approved); sent++; i++; draw(); next(); })
           .catch(function (e) {
             // Stop at the first refusal (the 200-waiting limit, a dropped connection):
             // what went is kept and marked; the rest can be tried again.
