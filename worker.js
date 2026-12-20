@@ -4369,9 +4369,9 @@ export default {
         if (!bytes.byteLength) return err(400, "that image is empty");
         if (bytes.byteLength > 6 * 1024 * 1024) return err(413, "that image is too big");
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS photo_uploads (id INTEGER PRIMARY KEY AUTOINCREMENT, coaster_id INTEGER NOT NULL, slug TEXT NOT NULL, key TEXT NOT NULL, width INTEGER, height INTEGER, status TEXT NOT NULL DEFAULT 'pending', at TEXT NOT NULL, reviewed_by TEXT, reviewed_at TEXT, park TEXT)").run();
-        // Twenty waiting at once is plenty for anyone; more is a flood.
+        // 200 waiting at once (Carter, 2026-12-20: "20 isn't much"; it was 20).
         const waiting = await env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE slug = ? AND status = 'pending'").bind(acct.slug).first();
-        if (waiting && waiting.n >= 20) return err(429, "you have 20 photos waiting for review already");
+        if (waiting && waiting.n >= 200) return err(429, "you have 200 photos waiting for review already");
         const w = Math.max(0, Math.min(20000, +url.searchParams.get("w") || 0)) || null, h = Math.max(0, Math.min(20000, +url.searchParams.get("h") || 0)) || null;
         const key = (id || "park") + "-" + randomToken().slice(0, 20) + "." + ext;
         if (!id) {

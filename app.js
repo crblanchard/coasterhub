@@ -3660,7 +3660,7 @@
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
           .then(function () { s.state = "done"; sent++; i++; draw(); next(); })
           .catch(function (e) {
-            // Stop at the first refusal (the 20-waiting limit, a dropped connection):
+            // Stop at the first refusal (the 200-waiting limit, a dropped connection):
             // what went is kept and marked; the rest can be tried again.
             s.state = "bad"; sending = false; q("up_file").disabled = false; draw(); ready();
             q("up_msg").textContent = (sent ? sent + " uploaded. " : "") + "Could not upload " + (sent ? "the rest" : "it") + ": " + e.message;
