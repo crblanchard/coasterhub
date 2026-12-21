@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-21T07:46:48Z",
-   "text": "Coaster and park pages list you and the riders you follow first, with everyone else behind a +N more button."
+   "at": "2026-12-21T07:54:03Z",
+   "text": "Opened coasters show Rankings and Ridden, not ranked on every page, with you and the riders you follow first and everyone else behind +N more."
   },
   {
    "at": "2026-12-21T04:52:26Z",

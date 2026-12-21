@@ -4050,6 +4050,9 @@
       var cx = e.target.closest(".cx");
       if (cx) {
         if (a) return;
+        // "+8 others" under Ridden, not ranked: show them, keep the row open.
+        var mb = e.target.closest(".cxwho button.more");
+        if (mb) { mb.previousElementSibling.hidden = false; mb.remove(); return; }
         var prev = cx.previousElementSibling;
         cx.parentNode.removeChild(cx);
         if (prev) prev.classList.remove("open");
@@ -4115,6 +4118,10 @@
         // the global ranking and some don't please add this everywhere"), set
         // apart under the facts as the profile has it. A page that draws its
         // own (.tglob in opts.more) keeps that one.
+        // Who ranked it where and who rode it without ranking it, as the park
+        // page had them, on every page (Carter, 2026-12-21: "make it the same
+        // everywhere"). A page with its own (opts.more) keeps that.
+        if (!opts.more) cxWho(inner, c, cs, y);
         if (!inner.querySelector(".tglob")) {
           var gk = rideKey(c), gl = document.createElement("div");
           gl.className = "tmine cxglob"; gl.innerHTML = '<span class="tglob"></span>';
@@ -4133,6 +4140,57 @@
   // The ride's POV in an opened coaster, on every page (Carter, 2026-12-02,
   // first the trip planner, then "povs on every page"): the video's thumbnail under the facts
   // (Carter, 2026-12-02), the player loaded in place only when tapped. Nothing when there is none.
+  // Rankings and Ridden, not ranked under an opened coaster (cxWho): by ride,
+  // so a relocated coaster ranked at its old park counts too. Every list is
+  // read once a page (fetchAllRankings caches it); riders per ride on demand.
+  var whoPlaces = null;
+  function cxWho(box, c, cs, y) {
+    var d = document.createElement("div"); d.className = "cxmore cxwho";
+    d.innerHTML = '<p class="lbl">Riders</p><p class="nobody">Loading&hellip;</p>';
+    box.appendChild(d);
+    var E = searchEsc, me = y && y.slug, k = rideKey(c);
+    var rows = cs.filter(function (o) { return rideKey(o) === k; }).map(function (o) { return o.id; });
+    if (rows.indexOf(c.id) < 0) rows.push(c.id);
+    if (!whoPlaces) whoPlaces = Promise.all([fetchAllRankings(), loadFriends().catch(function () {})]).then(function (r) {
+      var byId = {}, out = {}; cs.forEach(function (o) { byId[o.id] = o; });
+      (r[0] || []).forEach(function (l) {
+        var seen = {}, n = 0;
+        (l.order || []).forEach(function (id) {
+          var o = byId[id]; if (!o) return;
+          var rk = rideKey(o); if (seen[rk]) return; seen[rk] = 1; n++;
+          (out[rk] = out[rk] || []).push({ slug: l.slug, name: l.user || l.slug, pos: n });
+        });
+      });
+      return out;
+    }).catch(function () { return {}; });
+    var riders = fetch("/api/coaster-riders?ids=" + rows.slice(0, 50).join(","))
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([whoPlaces, riders]).then(function (r) {
+      if (!d.isConnected) return;
+      var ranks = r[0][k] || [], on = {}, who = {}, list = [];
+      ranks.forEach(function (x) { on[x.slug] = 1; });
+      Object.keys((r[1] && r[1].riders) || {}).forEach(function (id) {
+        (r[1].riders[id] || []).forEach(function (w) {
+          if (!who[w.slug]) { who[w.slug] = { slug: w.slug, name: w.name || w.slug, n: 0 }; list.push(who[w.slug]); }
+          who[w.slug].n += w.n || 1;
+        });
+      });
+      var rest = list.filter(function (w) { return !on[w.slug]; });
+      // You, then the riders you follow, then the rest by rides.
+      var rank = function (w) { return w.slug === me ? 0 : FRIEND_SET[w.slug] ? 1 : 2; };
+      rest.sort(function (a, b) { return rank(a) - rank(b) || b.n - a.n || String(a.name).localeCompare(String(b.name)); });
+      var chip = function (w) { return '<a class="' + (w.slug === me ? "me" : "") + '" href="' + E(userPageHref(w.slug, "count")) + '">'
+        + riderFace(w.slug, w.name) + (w.slug === me ? "You" : E(w.name)) + (w.n > 1 ? "<i>" + w.n + " rides</i>" : "") + "</a>"; };
+      var known = rest.filter(function (w) { return rank(w) < 2; }), more = rest.slice(known.length);
+      var gone = c.closed && String(c.closed) <= new Date().toISOString().slice(0, 10);
+      d.innerHTML = (ranks.length ? '<p class="lbl">Rankings</p>' + whoByPlace(ranks, me) : "")
+        + '<p class="lbl">' + (ranks.length ? "Ridden, not ranked" : "Riders") + "</p>"
+        + (rest.length ? '<div class="who">' + known.map(chip).join("")
+            + (more.length ? '<span class="rest" hidden>' + more.map(chip).join("") + '</span><button type="button" class="more">'
+              + (known.length ? "+" + more.length + " other" : more.length + " rider") + (more.length === 1 ? "" : "s") + "</button>" : "") + "</div>"
+          : '<p class="nobody">' + (list.length ? "Everyone who rode it has ranked it." : "Nobody on the site has ridden it" + (gone ? "" : " yet") + ".") + "</p>");
+    });
+  }
   // Wide screens: the photo and its POV stacked together down the right, so the
   // video sits right under the photo rather than below the whole facts column
   // (Carter, 2026-12-21: "shouldn't the video be higher closer to the photo").
