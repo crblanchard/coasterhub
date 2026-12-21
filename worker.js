@@ -2725,7 +2725,17 @@ async function adminOverview(env) {
       follows++;
     }
   } catch (e) { /* before 010-follows */ }
-  return { ok: true, now: new Date().toISOString(),
+  // Riders' uploaded photos, per rider (Carter, 2026-12-21: "num photos
+  // uploaded and by who"). Its own query: no table until the first upload.
+  let photos = [];
+  try {
+    photos = (await env.DB.prepare(
+      "SELECT p.slug AS slug, u.name AS name, COUNT(*) AS total, " +
+      "SUM(p.status = 'approved') AS approved, SUM(p.status = 'pending') AS pending, SUM(p.status = 'rejected') AS rejected, " +
+      "COUNT(DISTINCT p.coaster_id) AS coasters, MAX(p.at) AS last " +
+      "FROM photo_uploads p LEFT JOIN users u ON u.slug = p.slug GROUP BY p.slug ORDER BY total DESC, last DESC").all()).results || [];
+  } catch (e) { /* no uploads yet */ }
+  return { ok: true, now: new Date().toISOString(), photos,
     totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides, follows,
               active: { day: d1, week: d7, month: d30 } },
     riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin,
