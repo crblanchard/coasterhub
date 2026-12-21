@@ -280,7 +280,9 @@ a.crow .tick.else{color:var(--muted);font-size:.62rem}
 /* "*Rode it at ..." shows only on the open row, its own line under the name
    (Carter, 2026-12-14). */
 a.crow .elsel{display:none;color:var(--muted);font-size:.78rem;white-space:normal}
-a.crow.open .elsel{display:block;flex:0 0 100%}
+a.crow.open .elsel{display:block;flex:0 0 100%;line-height:1.3}
+/* Tight to the name (Carter, 2026-12-21): the 9px gap is for side by side. */
+a.crow.std.open .two{flex-wrap:wrap;row-gap:2px}
 a.crow.open .two{flex-wrap:wrap}
 a.crow .tick.add,a.crow .tick.undo{position:relative;cursor:pointer}
 a.crow .tick.add::before,a.crow .tick.undo::before{content:"";position:absolute;inset:-14px -12px}
