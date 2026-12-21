@@ -398,7 +398,7 @@ Page 4: done.
 
 Every other park from the original Asia / Oceania / Middle East / Latin America / Europe
 lists is on the site now. Wunderland Kalkar is on the site as Kernie's Familienpark; Legoland Dubai added 2026-12-10 (408).
-Still missing: Mundo Aventura (Bogotá; sources disagree on which coasters it has).
+Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 
 ## US / Canada (mostly covered)
 
