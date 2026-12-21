@@ -801,12 +801,15 @@ function riders(){
       var r=l.row;
       var chips=(l.notYet?['<span class="chip notyet">You<i>none</i><button type="button" id="addme" title="Add it to your credits">+ add</button></span>']:[])
         .concat(l.out.map(function(p){ return chip(p, l.mine===p, l.row); }));
-      var more=chips.length>CAP ? chips.length-CAP : 0;
+      // You and the riders you follow show; everyone else waits behind "+N more"
+      // (Carter, 2026-12-21). Nobody you know: the six who rode it most.
+      var known=(l.notYet?1:0)+l.out.filter(function(p){ return p===l.mine || CoasterHub.isFriend(p.slug); }).length;
+      var CAP=known || 6, more=chips.length>CAP ? chips.length-CAP : 0;
       return (moved?'<p class="at">At <a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(CoasterHub.parkName(r.park))+'</a>'
           +(r.name!==C.name?' (as '+esc(r.name)+')':'')+'</p>':'')
         +'<div class="chips">'+chips.slice(0,CAP).join('')
         +(more?'<span class="rest" hidden>'+chips.slice(CAP).join('')+'</span>'
-          +'<button type="button" class="chip more">+'+more+' more</button>':'')
+          +'<button type="button" class="chip more">+'+more+' more rider'+(more===1?'':'s')+'</button>':'')
         +'</div>';
     }).join('')+'</div>';
     $('who_wrap').querySelectorAll('button.more').forEach(function(b){

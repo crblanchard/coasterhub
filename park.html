@@ -313,6 +313,13 @@ function showView(slug, name){
   if(n){ n.hidden=!VIEW; if(VIEW) n.innerHTML='<b>'+esc(VIEWNAME)+'</b>\u2019s credits here &middot; <a href="'+esc(CoasterHub.userPageHref(VIEW,'count'))+'">Profile &rarr;</a>'; }
   if(VIEW && $('list').getBoundingClientRect().top < 0) $('list').scrollIntoView({behavior:'instant', block:'start'});
 }
+// "+8 others" in an opened row: shows them, and keeps the row open (the row's
+// own handler closes it on any tap that is not a link).
+document.addEventListener('click', function(e){
+  var b=e.target.closest && e.target.closest('.cx .who button.more'); if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  b.previousElementSibling.hidden=false; b.remove();
+}, true);
 document.addEventListener('click', function(e){
   var a=e.target.closest && e.target.closest('#who a[data-slug]'); if(!a) return;
   if(e.metaKey||e.ctrlKey||e.shiftKey) return;     // a new tab still opens the profile
@@ -348,8 +355,7 @@ function more(c){
     +ranked(c, who)
     +'<p class="lbl">'+(RANKS && RANKS[rkey(c)] && RANKS[rkey(c)].length ? 'Ridden, not ranked' : 'Riders')+'</p>'
     +(who===undefined ? '<p class="nobody">Loading&hellip;</p>'
-      : (who=unranked(c, who)).length ? '<div class="who">'+youFirst(who).map(function(w){
-          return '<a class="'+(w.slug===ME?'me':'')+'" href="'+esc(CoasterHub.userPageHref(w.slug,'count'))+'">'+CoasterHub.riderFace(w.slug,w.name)+(w.slug===ME?'You':esc(w.name))+(w.n>1?'<i>'+w.n+' rides</i>':'')+'</a>'; }).join('')+'</div>'
+      : (who=unranked(c, who)).length ? whoChips(youFirst(who))
       : '<p class="nobody">'+(WHO[c.id] && WHO[c.id].length ? 'Everyone who rode it has ranked it.' : nobodyLine(c))+'</p>')
     + elsewhere(c);
 }
@@ -434,6 +440,15 @@ function elsewhere(c){
 var WHOLIST=null, WHOMAX=0;
 // You, then the riders you follow, then everyone else, each by how many of
 // the park's coasters (Carter, 2026-12-05: "Always show friends first").
+// You and the riders you follow as chips, the rest as "+8 others", which opens
+// them in place (Carter, 2026-12-21: "just show friends in there and say +x others").
+function whoChips(list){
+  var chip=function(w){ return '<a class="'+(w.slug===ME?'me':'')+'" href="'+esc(CoasterHub.userPageHref(w.slug,'count'))+'">'+CoasterHub.riderFace(w.slug,w.name)+(w.slug===ME?'You':esc(w.name))+(w.n>1?'<i>'+w.n+' rides</i>':'')+'</a>'; };
+  var known=list.filter(function(w){ return w.slug===ME || CoasterHub.isFriend(w.slug); }), rest=list.slice(known.length);
+  return '<div class="who">'+known.map(chip).join('')
+    +(rest.length?'<span class="rest" hidden>'+rest.map(chip).join('')+'</span>'
+      +'<button type="button" class="more">'+(known.length?'+':'')+rest.length+' '+(known.length?'other':'rider')+(rest.length===1?'':'s')+'</button>':'')+'</div>';
+}
 function youFirst(list){
   var me=list.filter(function(w){ return w.slug===ME; }),
       fr=list.filter(function(w){ return w.slug!==ME && CoasterHub.isFriend(w.slug); }),
