@@ -1541,6 +1541,22 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .unitsw button:hover:not(.on){color:var(--fg)}
 .unitsw i{font-style:normal;color:var(--muted)}
 .footunits{display:flex;align-items:center;gap:6px;color:var(--muted)}
+/* Store badges (footer, /welcome) and the one-time app popup on phones, 2026-12-21. */
+.storebadges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+footer.site .storebadges{margin-top:0}
+.storebadge{display:inline-flex;line-height:0}
+.storebadge img{height:40px;width:auto}
+.storepop{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:40;
+  display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:14px;
+  background-color:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);
+  animation:sheetup .26s cubic-bezier(.2,.8,.2,1)}
+.storepop-ic{width:44px;height:44px;border-radius:10px;flex:none}
+.storepop-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.storepop-t b{font-size:.95rem}
+.storepop-t span{font-size:.82rem;color:var(--muted)}
+.storepop .storepop-go{padding:8px 18px;font-size:.92rem;font-weight:600;border-radius:999px;flex:none}
+.storepop-x{flex:none;width:32px;height:32px;border:0;background-color:transparent;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;border-radius:50%}
+@media (min-width:641px){ .storepop{left:auto;right:20px;bottom:20px;width:340px} }
 .profedit .acctunits{display:flex;flex:1 1 100%;align-items:center;gap:6px;margin:10px 0 0;color:var(--muted);font-size:.9rem}
 /* A long follow list in columns on a desktop (profile.html drawList). */
 @media (min-width:700px){

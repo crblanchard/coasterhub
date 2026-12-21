@@ -2889,6 +2889,8 @@
     // locations / map"). Add new, Edit and QC are at /add, /edit and /qc.
     // footerContrib();
     footerUnits();
+    footerStores();
+    storePopup(page);
     loadFriends();
   }
 
@@ -5126,6 +5128,66 @@
     var fi = document.querySelector("footer.site .foot-inner");
     if (fi && !fi.querySelector(".unitsw")) fi.insertAdjacentHTML("beforeend", '<div class="footunits">Units ' + unitsSwitch() + '</div>');
   }
+  // ---- The phone apps: store badges and a one-time popup (2026-12-21) -------
+  // Carter: "Store badges in the footer and on /welcome ... and set up app
+  // store/google play popups". The apps are this site in a shell, so none of
+  // this shows inside them. A store with no link yet (null) shows nothing:
+  // Google Play goes public on 2026-12-23, so its badge waits for that day.
+  // iPhone Safari gets Apple's own Smart App Banner (the apple-itunes-app meta
+  // tag in each page's head), so the popup below is for Android and for the
+  // other iPhone browsers, which ignore that tag.
+  var STORE = {
+    ios: null, // "https://apps.apple.com/app/id<ID>" once known
+    android: "https://play.google.com/store/apps/details?id=org.coasterhub.app",
+    androidFrom: Date.UTC(2026, 11, 23)
+  };
+  function storeLinks() {
+    return { ios: STORE.ios, android: Date.now() >= STORE.androidFrom ? STORE.android : null };
+  }
+  function storeBadges() {
+    var l = storeLinks(), h = "";
+    if (l.ios) h += '<a class="storebadge" href="' + l.ios + '" rel="noopener"><img src="/badge-app-store.svg" alt="Download on the App Store" width="120" height="40"></a>';
+    if (l.android) h += '<a class="storebadge" href="' + l.android + '" rel="noopener"><img src="/badge-google-play.svg" alt="Get it on Google Play" width="135" height="40"></a>';
+    return h ? '<div class="storebadges">' + h + '</div>' : "";
+  }
+  function footerStores() {
+    if (inApp()) return;
+    var fi = document.querySelector("footer.site .foot-inner");
+    if (fi && !fi.querySelector(".storebadges")) fi.insertAdjacentHTML("beforeend", storeBadges());
+  }
+  function storePopup(page) {
+    if (inApp() || page === "welcome") return;
+    var ua = navigator.userAgent || "";
+    var android = /Android/i.test(ua);
+    var ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var iosSafari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua) && !navigator.standalone;
+    var url = android ? storeLinks().android : ios && !iosSafari ? storeLinks().ios : null;
+    if (!url) return;
+    // Once: a close or a tap and it is gone for 60 days.
+    try {
+      var t = +localStorage.getItem("ch_storepop") || 0;
+      if (Date.now() - t < 60 * 864e5) return;
+    } catch (e) { return; }
+    function done() {
+      try { localStorage.setItem("ch_storepop", String(Date.now())); } catch (e) {}
+      var el = document.querySelector(".storepop");
+      if (el) el.remove();
+    }
+    setTimeout(function () {
+      if (document.querySelector(".storepop")) return;
+      var d = document.createElement("div");
+      d.className = "storepop";
+      d.setAttribute("role", "dialog");
+      d.setAttribute("aria-label", "Get the Coaster Hub app");
+      d.innerHTML = '<img class="storepop-ic" src="/icon-192.png" alt="" width="44" height="44">'
+        + '<div class="storepop-t"><b>Coaster Hub app</b><span>' + (android ? "Free on Google Play" : "Free on the App Store") + '</span></div>'
+        + '<a class="btn storepop-go" href="' + url + '" rel="noopener">Get</a>'
+        + '<button type="button" class="storepop-x" aria-label="Close">&times;</button>';
+      d.querySelector(".storepop-go").addEventListener("click", done);
+      d.querySelector(".storepop-x").addEventListener("click", done);
+      document.body.appendChild(d);
+    }, 2500);
+  }
   function footerContrib() {
     var el = document.querySelector("footer.site [data-contrib]");
     if (!el) return;
@@ -5544,7 +5606,7 @@
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames, formerNamesDated: formerNamesDated,
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
-              adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner,
+              adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
