@@ -41,5 +41,8 @@ INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, m.group_id 
 WHERE h.name = 'Galaxy 500 Coaster' AND h.park = 'Cedar Valley''s Wild Frontier Fun Park' AND m.coaster = h.id
   AND ((c.name = 'Super Screamer' AND c.park = 'Adventureland (Iowa)') OR (c.name = 'Screaming Mummy' AND c.park = 'Splash Kingdom Waterpark'));
 
--- (A rename of the Hydro Adventures row to "Galaxy 500" was run and reverted the
--- same day: Carter, 2026-12-21, "no it should be galaxy 500 coaster".)
+-- At Hydro Adventures it was "Galaxy 500" (RCDB and Coasterpedia), not "Galaxy
+-- 500 Coaster" (Carter, 2026-12-21, after a brief revert: "you're right it
+-- should not have coaster at hydro").
+UPDATE coasters SET name = 'Galaxy 500' WHERE name = 'Galaxy 500 Coaster' AND park = 'Hydro Adventures';
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_renamed', 'Galaxy 500', NULL, json_object('id', id, 'from', 'Galaxy 500 Coaster', 'park', 'Hydro Adventures', 'via', 'sql') FROM coasters WHERE name = 'Galaxy 500' AND park = 'Hydro Adventures' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'coaster_renamed' AND json_extract(a.detail, '$.id') = coasters.id AND json_extract(a.detail, '$.from') = 'Galaxy 500 Coaster');
