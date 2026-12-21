@@ -480,11 +480,12 @@
     .featc .chips span{flex:none;font-size:.7rem;padding:3px 7px;border-radius:7px;white-space:nowrap}
   }
   .featc .fyou{display:none}
-  .featc .ov{padding-bottom:30px}
-  .featc .fcr{position:absolute;right:12px;bottom:10px;max-width:60%;z-index:1;font-size:.66rem;line-height:1.2;font-weight:600;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  /* Phones: top right, where the card is empty, so it costs no height
-     (Carter, 2026-12-21: "it takes up a lot of space now"). */
-  @media (max-width:640px){ .featc .ov{padding-bottom:14px} .featc .fcr{top:12px;bottom:auto;right:12px;max-width:62%;font-size:.6rem;white-space:normal;text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} }
+  .fbelow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .fbelow .featyou{flex:1 1 auto;min-width:0}
+  .fcred{flex:0 1 auto;min-width:0;margin:4px 4px 0 auto;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fcred a{color:inherit;text-decoration:none}
+  .fcred[hidden]{display:none}
+  @media (max-width:640px){ .fcred{font-size:.56rem;margin-top:3px} }
   .featyou{margin:10px 2px 0;font-size:.92rem;color:var(--muted)}
   .featyou b{color:var(--fg)}
   .featyou a{color:var(--accent2);font-weight:600;text-decoration:none}
@@ -597,7 +598,7 @@ window.HERO_V = '2026-12-20a';
        header ("more prominent ... more personality"): its Global place in big
        steel/wood type, its numbers, and where it stands with you. Later, with
        more riders, the week's biggest riser and by how many points. -->
-  <div class="featwrap" id="featwrap"><a class="featc" id="featc" aria-hidden="true"></a><p class="featyou" id="featyou"></p></div>
+  <div class="featwrap" id="featwrap"><a class="featc" id="featc" aria-hidden="true"></a><div class="fbelow"><p class="featyou" id="featyou"></p><p class="fcred" id="fcred" hidden></p></div></div>
   <div class="daycards">
     <div class="daycard" id="daycard" hidden></div>
     <div class="otdcard" id="otdcard" hidden></div>
@@ -978,10 +979,10 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
         el.innerHTML='<img class="fimg" alt="" decoding="async" referrerpolicy="no-referrer" src="'+E(u)+'">'
           +'<span class="rk '+(c.type==='Wood'?'wd':'st')+'"><i>#</i>'+x.pos+'</span>'
           +'<div class="ov"><b>'+E(c.name)+'</b><span class="pk">'+E(c.park)+'</span>'
-          +(chips.length?'<div class="chips">'+chips.map(function(t){ return '<span>'+E(t)+'</span>'; }).join('')+'</div>':'')+'</div>'
-          // Who took it, small, on the photo's bottom right (Carter, 2026-12-21:
-          // back now that riders upload). Plain text: the card is already a link.
-          +CoasterHub.photoCredit(Object.assign({}, p, {page:''}), 40, 'fcr');
+          +(chips.length?'<div class="chips">'+chips.map(function(t){ return '<span>'+E(t)+'</span>'; }).join('')+'</div>':'')+'</div>';
+        // Who took it, small, just under the photo's bottom right (Carter,
+        // 2026-12-21: back now that riders upload; under it, not on it).
+        var fc=document.getElementById('fcred'); fc.innerHTML=CoasterHub.photoCredit(p, 40); fc.hidden=false;
         // The line under it: its place in words, and you.
         var k=CoasterHub.rideKey(c), mine=Y && (Y.rides[x.id] || Y.rides[k]), myRank=Y && (Y.rank[x.id] || Y.rank[k]);
         // Only you: "#12 on your rankings. 55 rides logged." / "Not on your count yet."
