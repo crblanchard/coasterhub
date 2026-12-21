@@ -5137,7 +5137,7 @@
   // tag in each page's head), so the popup below is for Android and for the
   // other iPhone browsers, which ignore that tag.
   var STORE = {
-    ios: null, // "https://apps.apple.com/app/id<ID>" once known
+    ios: "https://apps.apple.com/app/id6828920930",
     android: "https://play.google.com/store/apps/details?id=org.coasterhub.app",
     androidFrom: Date.UTC(2026, 11, 23)
   };
