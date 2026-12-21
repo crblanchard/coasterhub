@@ -211,9 +211,10 @@ Promise.all([
     h+='<div class="duo">'+face(A,'a')+'<span class="mid">vs</span>'+face(B,'b')+'</div>';
     var tl=function(v,l){ return '<div class="tile"><b>'+v+'</b><span>'+l+'</span></div>'; };
     h+='<div class="tiles">'+tl(both.length.toLocaleString(),'Credits in common')
+      // What you share on top, each rider's own under their side (Carter, 2026-12-21).
+      +tl(parksBoth.toLocaleString(),'Parks in common')
       +tl('<span class="ka">'+onlyA.length.toLocaleString()+'</span>','Only '+esc(A.name))
-      +tl('<span class="kb">'+onlyB.length.toLocaleString()+'</span>','Only '+esc(B.name))
-      +tl(parksBoth.toLocaleString(),'Parks in common')+'</div>';
+      +tl('<span class="kb">'+onlyB.length.toLocaleString()+'</span>','Only '+esc(B.name))+'</div>';
 
     // Who rode it first: shared credits where both logs have a date.
     var fa=0, fb=0;
