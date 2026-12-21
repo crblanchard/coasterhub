@@ -2824,7 +2824,7 @@ async function adminOverview(env) {
   try {
     growth = (await env.DB.prepare(
       "WITH w AS (SELECT date(substr(created,1,10),'-6 days','weekday 1') wk, 'riders' k, 1 v FROM accounts " +
-      "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'rides', COALESCE(n,1) FROM activity WHERE kind IN ('rides','credits') " +
+      "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'rides', COALESCE(json_extract(detail,'$.rides'),n,1) FROM activity WHERE kind IN ('rides','credits','import') " +   // an import's n is its credits
       "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'coasters', 1 FROM activity WHERE kind = 'coaster_added' " +
       "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'photos', 1 FROM photo_uploads) " +
       "SELECT wk, k, SUM(v) AS v FROM w WHERE wk IS NOT NULL GROUP BY wk, k ORDER BY wk").all()).results || [];

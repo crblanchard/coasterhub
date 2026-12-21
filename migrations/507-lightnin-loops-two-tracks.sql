@@ -1,0 +1,16 @@
+-- 507: Lightnin' Loops (Six Flags Great Adventure) was two Arrow shuttle loops
+-- with interlocking loops, so two credits (Carter, 2026-12-21: "there were two
+-- lightnin loops at sfgadv. call them (Upper) and (Lower)").
+-- 4559 becomes (Upper): 1978-05-23 to 1992, which became Python at Six Flags
+-- America (4549). (Lower) is new: same stats, closed 1987 per Coasterpedia
+-- (Wikipedia's box says 1986, its text 1992), and became Diamond Back at
+-- Frontier City (746), still running. Both links are relocations.
+-- Nobody had ridden or ranked 4559, so there is nothing to copy. The model is
+-- the one Diamond Back already has. Matched by name + park; a second run is a no-op.
+INSERT INTO activity (at, kind, subject, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'coaster_renamed', 'Lightnin'' Loops (Upper)', json_object('id', id, 'from', name, 'park', park) FROM coasters WHERE name = 'Lightnin'' Loops' AND park = 'Six Flags Great Adventure';
+UPDATE coasters SET name = 'Lightnin'' Loops (Upper)' WHERE name = 'Lightnin'' Loops' AND park = 'Six Flags Great Adventure';
+INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, yr, opened, openedPrec, closed, closedPrec, laps) SELECT (SELECT MAX(id) + 1 FROM coasters), 'Lightnin'' Loops (Lower)', park, type, manu, 'Arrow Shuttle Loop', h, s, l, inv, dur, yr, opened, openedPrec, '1987', 'year', laps FROM coasters WHERE name = 'Lightnin'' Loops (Upper)' AND park = 'Six Flags Great Adventure' AND NOT EXISTS (SELECT 1 FROM coasters WHERE name = 'Lightnin'' Loops (Lower)' AND park = 'Six Flags Great Adventure');
+UPDATE coasters SET model = 'Arrow Shuttle Loop' WHERE model IS NULL AND ((name = 'Lightnin'' Loops (Upper)' AND park = 'Six Flags Great Adventure') OR (name = 'Python' AND park = 'Six Flags America'));
+INSERT INTO activity (at, kind, subject, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'coaster_added', name, json_object('id', id, 'park', park, 'via', 'sql') FROM coasters c WHERE name = 'Lightnin'' Loops (Lower)' AND park = 'Six Flags Great Adventure' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'coaster_added' AND json_extract(a.detail, '$.id') = c.id);
+INSERT OR IGNORE INTO same_ride (coaster, ride) SELECT c.id, h.id FROM coasters c, coasters h WHERE (h.name = 'Python' AND h.park = 'Six Flags America' AND (c.id = h.id OR (c.name = 'Lightnin'' Loops (Upper)' AND c.park = 'Six Flags Great Adventure'))) OR (h.name = 'Diamond Back' AND h.park = 'Frontier City' AND (c.id = h.id OR (c.name = 'Lightnin'' Loops (Lower)' AND c.park = 'Six Flags Great Adventure')));
+INSERT INTO activity (at, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'same_ride_set', h.name, 2, json_object('ride', h.id, 'at', (SELECT json_group_array(json_object('id', c.id, 'park', c.park, 'name', c.name)) FROM coasters c JOIN same_ride s ON s.coaster = c.id WHERE s.ride = h.id), 'via', '507') FROM coasters h WHERE ((h.name = 'Python' AND h.park = 'Six Flags America') OR (h.name = 'Diamond Back' AND h.park = 'Frontier City')) AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'same_ride_set' AND a.detail LIKE '%"via":"507"%' AND json_extract(a.detail, '$.ride') = h.id);
