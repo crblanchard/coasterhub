@@ -75,6 +75,14 @@
   .adpr a:hover{border-color:var(--accent2)}
   .adpr a b{color:var(--accent2)}
   .adsub{color:var(--muted);font-size:.85rem;margin:-4px 0 12px}
+  /* Page views, from Cloudflare (worker adminTraffic, 2026-12-21). */
+  .adpv{background-color:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:30px}
+  .pvrow{position:relative;display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:.9rem}
+  .pvrow:first-child{border-top:0}
+  .pvrow i{position:absolute;left:0;top:0;bottom:0;background-color:var(--soft);pointer-events:none}
+  .pvrow a{position:relative;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none;font-weight:600}
+  .pvrow b{position:relative;font-variant-numeric:tabular-nums}
+  .pvmsg{padding:14px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -121,6 +129,15 @@
       </div>
     </div>
     <div class="adwho" id="who"></div>
+    <!-- Page views (Carter, 2026-12-21: "can you build cloudflare stats into
+         /admin?"). Cloudflare's own count of page loads; never who. -->
+    <div class="adhead adgh">
+      <h2>Page views</h2>
+      <div class="seg" id="pvrange"><button data-d="1">Day</button><button data-d="7" class="on">Week</button><button data-d="30">Month</button></div>
+    </div>
+    <p class="adsub">From Cloudflare: page loads by browsers, bots that pass as browsers included. Counts only, never who.</p>
+    <div class="adtiles" id="pvtiles"></div>
+    <div class="adpv" id="pvlist"><div class="pvmsg">Loading&hellip;</div></div>
     <!-- Week by week since the start (Carter, 2026-12-21: from a NoLimits
          Central stats chart, "push this to the bottom of /admin"). -->
     <div class="adhead adgh"><h2>Growth</h2></div>
@@ -256,9 +273,31 @@ fetch('/api/admin/overview', { credentials: 'same-origin' })
   .then(function(x){
     if (x.status === 401) { $('gate').innerHTML = 'Admins only. <a href="/account" style="color:var(--accent2)">Sign in</a> with an admin account to see this.'; return; }
     if (!x.d || !x.d.ok) { $('gate').textContent = (x.d && x.d.error) || 'Couldn\u2019t load the dashboard.'; return; }
-    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth();
+    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7);
   })
   .catch(function(){ $('gate').textContent = 'Couldn\u2019t load the dashboard.'; });
+// Page views: Cloudflare's count by page (worker adminTraffic).
+function pageViews(d){
+  [].forEach.call($('pvrange').children, function(b){ b.classList.toggle('on', +b.getAttribute('data-d') === d); });
+  $('pvtiles').innerHTML = '';
+  $('pvlist').innerHTML = '<div class="pvmsg">Loading&hellip;</div>';
+  fetch('/api/admin/traffic?days=' + d, { credentials: 'same-origin' })
+    .then(function(r){ return r.json(); })
+    .then(function(x){
+      if (!x || !x.ok) { $('pvlist').innerHTML = '<div class="pvmsg">' + esc((x && x.error) || 'Couldn\u2019t load page views.') + '</div>'; return; }
+      var n = function(v){ return Number(v || 0).toLocaleString(); };
+      var about = (x.pages.filter(function(p){ return p.path === '/about'; })[0] || {}).views || 0;
+      $('pvtiles').innerHTML = [[n(x.views), 'page views'], [n(x.visits), 'visits'], [x.pages.length >= 60 ? '60+' : n(x.pages.length), 'pages seen'], [n(about), 'About page']]
+        .map(function(t){ return '<div class="adtile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
+      var top = x.pages[0] ? x.pages[0].views : 1;
+      $('pvlist').innerHTML = (x.pages.length ? x.pages.map(function(p){
+        return '<div class="pvrow"><i style="width:' + Math.max(1, Math.round(p.views / top * 100)) + '%"></i><a href="' + esc(p.path) + '">' + esc(p.path) + '</a><b>' + n(p.views) + '</b></div>';
+      }).join('') : '<div class="pvmsg">No page views in that range.</div>')
+        + (x.missing ? '<div class="pvmsg">' + x.missing + ' of the ' + x.days + ' days couldn\u2019t be read' + (x.note ? ' (' + esc(x.note) + ')' : '') + '.</div>' : '');
+    })
+    .catch(function(){ $('pvlist').innerHTML = '<div class="pvmsg">Couldn\u2019t load page views.</div>'; });
+}
+$('pvrange').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) pageViews(+b.getAttribute('data-d')); });
 // Growth: week by week since the start (DATA.growth, worker adminOverview).
 // Riders is a running total; the rest are counts per week.
 var GK = 'riders', GR = 'all';

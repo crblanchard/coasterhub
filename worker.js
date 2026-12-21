@@ -2690,6 +2690,79 @@ async function featureUpload(env, row, acct) {
 // for "the biggest riser this week, by how many points". The first run on or
 // after 10:00 UTC each Monday saves it (the cron fires every 15 minutes); the
 // week's key makes a second run a no-op. The table makes itself.
+
+// ---- /admin "Page views": Cloudflare's own count (Carter, 2026-12-21) ------
+// "can you see who's viewed certain pages?" ... "can you build cloudflare stats
+// into /admin?". Nothing on the site tracks anyone (the Privacy Policy says no
+// analytics), so this asks Cloudflare instead: the zone's HTTP request log,
+// counted by path, through the GraphQL Analytics API. It knows how many, never
+// who. Counted: successful HTML answers to browsers (requestSource "eyeball"),
+// so API calls, images, scripts and Cloudflare's own sub-requests drop out.
+// Bots that look like browsers are still in it.
+//
+// Needs two settings on the Worker (Cloudflare dashboard, Workers, coasterhub,
+// Settings, Variables and secrets):
+//   CF_ZONE_ID         - coasterhub.org's Zone ID (the domain's Overview page)
+//   CF_ANALYTICS_TOKEN - secret: an API token with Zone > Analytics > Read
+// Without them the answer is a 503 that says so, and /admin shows that line.
+//
+// One query per day, all in one request: some plans cap a single adaptive
+// query at one day's range, and a day outside the plan's retention comes back
+// as an error for that day alone, which is reported and skipped.
+async function adminTraffic(env, days) {
+  if (!env.CF_ZONE_ID || !env.CF_ANALYTICS_TOKEN)
+    return err(503, "Page views need CF_ZONE_ID and the CF_ANALYTICS_TOKEN secret on the Worker (see adminTraffic in worker.js).");
+  days = Math.min(Math.max(Math.round(days) || 7, 1), 30);
+  const DAY = 864e5, end = Date.now();
+  const vars = { zone: env.CF_ZONE_ID }, defs = ["$zone: String!"], parts = [];
+  for (let i = 0; i < days; i++) {
+    const b = new Date(end - i * DAY), a = new Date(end - (i + 1) * DAY);
+    vars["a" + i] = a.toISOString().replace(/\.\d+Z$/, "Z");
+    vars["b" + i] = b.toISOString().replace(/\.\d+Z$/, "Z");
+    defs.push("$a" + i + ": Time!", "$b" + i + ": Time!");
+    parts.push("d" + i + ": httpRequestsAdaptiveGroups(limit: 500, orderBy: [count_DESC], filter: {datetime_geq: $a" + i +
+      ", datetime_lt: $b" + i + ", requestSource: \"eyeball\", edgeResponseStatus: 200, edgeResponseContentTypeName: \"html\"})" +
+      " { count sum { visits } dimensions { clientRequestPath } }");
+  }
+  const query = "query (" + defs.join(", ") + ") { viewer { zones(filter: {zoneTag: $zone}) { " + parts.join(" ") + " } } }";
+  let j;
+  try {
+    const r = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+      method: "POST",
+      headers: { "content-type": "application/json", "authorization": "Bearer " + env.CF_ANALYTICS_TOKEN },
+      body: JSON.stringify({ query, variables: vars })
+    });
+    j = await r.json().catch(() => null);
+    if (!r.ok && !(j && j.data)) return err(502, "Cloudflare answered " + r.status + (j && j.errors && j.errors[0] ? ": " + j.errors[0].message : ""));
+  } catch (e) { return err(502, "Couldn't reach Cloudflare's analytics: " + e.message); }
+  const zone = j && j.data && j.data.viewer && j.data.viewer.zones && j.data.viewer.zones[0];
+  if (!zone) return err(502, (j && j.errors && j.errors[0] && j.errors[0].message) || "Cloudflare returned no data for that zone.");
+  // /about, /about.html and /about/ are one page; a profile tab is listed as itself.
+  const norm = (p) => {
+    p = String(p || "/").split("?")[0];
+    if (p.length > 1) p = p.replace(/\/+$/, "");
+    return p.replace(/\.html$/, "").replace(/^\/index$/, "/") || "/";
+  };
+  const pages = new Map(), daily = [];
+  let missing = 0;
+  for (let i = days - 1; i >= 0; i--) {
+    const rows = zone["d" + i];
+    if (!rows) { missing++; continue; }
+    let views = 0, visits = 0;
+    for (const g of rows) {
+      const p = norm(g.dimensions && g.dimensions.clientRequestPath);
+      pages.set(p, (pages.get(p) || 0) + g.count);
+      views += g.count; visits += (g.sum && g.sum.visits) || 0;
+    }
+    daily.push({ day: vars["b" + i].slice(0, 10), views, visits });
+  }
+  const top = [...pages].map(([path, views]) => ({ path, views })).sort((a, b) => b.views - a.views);
+  return json({ ok: true, days, missing,
+    note: missing && j.errors && j.errors[0] ? j.errors[0].message : "",
+    views: top.reduce((n, x) => n + x.views, 0), visits: daily.reduce((n, d) => n + d.visits, 0),
+    daily, pages: top.slice(0, 60) });
+}
+
 // /admin's numbers: totals, and every rider with their counts (Carter,
 // 2026-12-01). Shared by the page and by the daily snapshot below.
 async function adminOverview(env) {
@@ -5629,6 +5702,10 @@ export default {
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");
         return json(await adminOverview(env));
+      }
+      // Page views from Cloudflare's own traffic analytics (adminTraffic).
+      if (request.method === "GET" && path === "/api/admin/traffic") {
+        return adminTraffic(env, Number(url.searchParams.get("days")) || 7);
       }
       // Every day's saved numbers (adminDaily), oldest first, for charts.
       if (request.method === "GET" && path === "/api/admin/history") {

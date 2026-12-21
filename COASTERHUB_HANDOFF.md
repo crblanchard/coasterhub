@@ -6822,3 +6822,6 @@ it as 1.0.2, Play gets it with the production release after the closed test.
   these from?": park within 5 km of the first photo with GPS, its operating
   coasters + the park itself, plus search), then `uploadPhoto({files})`. Photos
   carry `_taken` from native, since the JPEG made natively has no EXIF.
+
+### /admin Page views (2026-12-21)
+Carter: "can you build cloudflare stats into /admin?". Nothing on the site tracks visitors (privacy.html promises no analytics), so /api/admin/traffic (worker adminTraffic) asks Cloudflare's GraphQL Analytics API for the zone's HTML 200 responses to browsers (requestSource eyeball), one aliased query per day, grouped by path. Counts only, never who. Needs CF_ZONE_ID (var) and CF_ANALYTICS_TOKEN (secret, Zone > Analytics > Read) on the Worker; without them it is a 503 that names them. Untested against the live API from here (Cloudflare is unreachable from the sandbox): if a field name is wrong, /admin shows Cloudflare's error text.
