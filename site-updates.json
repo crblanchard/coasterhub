@@ -2,6 +2,10 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
+   "at": "2026-12-21T19:37:43Z",
+   "text": "Log a day has its own date card: Today, another day, or No date for past rides you can't place."
+  },
+  {
    "at": "2026-12-21T17:14:36Z",
    "text": "Get the Coaster Hub app: store badges in the footer and on the welcome page, and phones get a one-time popup. New About page, linked from the footer."
   },
