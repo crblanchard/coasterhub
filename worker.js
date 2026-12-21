@@ -2829,7 +2829,21 @@ async function adminOverview(env) {
       "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'photos', 1 FROM photo_uploads) " +
       "SELECT wk, k, SUM(v) AS v FROM w WHERE wk IS NOT NULL GROUP BY wk, k ORDER BY wk").all()).results || [];
   } catch (e) { /* a table missing: no chart */ }
-  return { ok: true, now: new Date().toISOString(), photos, growth,
+  // The same rides by the day they were RIDDEN (Carter, 2026-12-21: "i like this
+  // figure but want to show dates too"): months for the long view, days for the
+  // last 31, and how many have no date at all. One pass over rides.
+  const ridden = { months: {}, days: {}, undated: 0 };
+  try {
+    const today = new Date().toISOString().slice(0, 10), from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    for (const r of (await env.DB.prepare("SELECT d, COUNT(*) AS n FROM rides GROUP BY d").all()).results || []) {
+      if (!r.d) { ridden.undated += r.n; continue; }
+      if (r.d > today) continue;
+      const m = r.d.slice(0, 7);
+      ridden.months[m] = (ridden.months[m] || 0) + r.n;
+      if (r.d >= from) ridden.days[r.d] = r.n;
+    }
+  } catch (e) { /* no chart */ }
+  return { ok: true, now: new Date().toISOString(), photos, growth, ridden,
     totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides, follows,
               active: { day: d1, week: d7, month: d30 } },
     riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin,

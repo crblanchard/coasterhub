@@ -46,6 +46,10 @@
   .adgh{margin-top:30px}
   .adgrow{background-color:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px;margin-bottom:30px}
   .adgbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+  /* Five choices are wider than a phone: slide them, not the page. */
+  #gtab{max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}
+  #gtab::-webkit-scrollbar{display:none}
+  #gtab > button{flex:none;white-space:nowrap}
   .adgbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:2px 2px 4px}
   .adgbig b{font-family:var(--display);font-weight:850;font-size:1.9rem;letter-spacing:-.02em}
   .adgbig span{color:var(--muted)}
@@ -151,7 +155,7 @@
     <div class="adhead adgh"><h2>Growth</h2></div>
     <div class="adgrow" id="growth">
       <div class="adgbar">
-        <div class="seg" id="gtab"><button data-k="riders" class="on">Riders</button><button data-k="rides">Rides logged</button><button data-k="coasters">Coasters</button><button data-k="photos">Photos</button></div>
+        <div class="seg" id="gtab"><button data-k="riders" class="on">Riders</button><button data-k="rides">Rides logged</button><button data-k="ridden">Rides by date</button><button data-k="coasters">Coasters</button><button data-k="photos">Photos</button></div>
         <div class="seg" id="grange"><button data-r="month">Month</button><button data-r="year">Year</button><button data-r="all" class="on">All time</button></div>
       </div>
       <div class="adgbig" id="gbig"></div>
@@ -358,13 +362,27 @@ function growth(){
   var word = { riders: 'riders', rides: 'rides logged', coasters: 'coasters added', photos: 'photos uploaded' }[GK];
   var weekN = total ? last - (v.length > 1 ? v[v.length - 2] : 0) : last;
   $('gbig').innerHTML = '<b>' + nf(total ? last : all) + '</b><span>' + word + '</span><em>' + (total ? '+' : '') + nf(weekN) + ' this week</em>';
+  var per = 'week';
+  if (GK === 'ridden') {
+    // When they were ridden, not when they were typed in: years for all time,
+    // the last 12 months, or the last 31 days.
+    var R = DATA.ridden || { months: {}, days: {}, undated: 0 }, src = GR === 'month' ? R.days : R.months, t0 = new Date();
+    wks = []; per = GR === 'month' ? 'day' : GR === 'year' ? 'month' : 'year';
+    if (per === 'day') for (var z = 30; z >= 0; z--) wks.push(new Date(now - z * 864e5).toISOString().slice(0, 10));
+    else if (per === 'month') for (z = 11; z >= 0; z--) wks.push(new Date(Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth() - z, 1)).toISOString().slice(0, 7));
+    else for (z = +(Object.keys(R.months).sort()[0] || t0.getUTCFullYear() + '').slice(0, 4); z <= t0.getUTCFullYear(); z++) wks.push(String(z));
+    v = wks.map(function(w){ return per === 'year' ? Object.keys(R.months).reduce(function(a, m){ return a + (m.slice(0, 4) === w ? R.months[m] : 0); }, 0) : src[w] || 0; });
+    word = 'rides ridden';
+    $('gbig').innerHTML = '<b>' + nf(v.reduce(function(a, b){ return a + b; }, 0)) + '</b><span>rides ridden ' + ({ day: 'in the last month', month: 'in the last year', year: 'on a known date' })[per] + '</span>'
+      + (per === 'year' ? '<em>' + nf(R.undated) + ' more have no date</em>' : '');
+  }
   var W = Math.max(300, $('gchart').clientWidth), H = W < 600 ? 220 : 300, L = 46, Rt = 30, T = 10, B = 34;
   var max = Math.max.apply(null, v) || 1, st = Math.pow(10, Math.floor(Math.log10(max)));
   var nice = [1, 2, 2.5, 5, 10].map(function(m){ return m * st; }).filter(function(s){ return max / s <= 5; })[0] || st * 10;
   var top = Math.ceil(max / nice) * nice, n = v.length;
   var x = function(i){ return L + (W - L - Rt) * (n === 1 ? .5 : i / (n - 1)); }, y = function(q){ return T + (H - T - B) * (1 - q / top); };
   var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var lab = function(s){ var q = new Date(s + 'T00:00:00Z'); return M[q.getUTCMonth()] + ' ' + q.getUTCDate(); };
+  var lab = function(s){ if (per === 'year') return s; if (per === 'month') return M[+s.slice(5) - 1] + ' ' + s.slice(2, 4).replace(/^/, '\u2019'); var q = new Date(s + 'T00:00:00Z'); return M[q.getUTCMonth()] + ' ' + q.getUTCDate(); };
   var g = '';
   for (var k = 0; k <= top + 1e-9; k += nice) g += '<line class="gl" x1="' + L + '" x2="' + (W - Rt) + '" y1="' + y(k) + '" y2="' + y(k) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (y(k) + 4) + '" text-anchor="end">' + nf(k) + '</text>';
   var every = Math.ceil(n / Math.max(2, Math.floor((W - L) / 80)));
@@ -376,7 +394,7 @@ function growth(){
   for (i = 0; i < n - 1; i++) { if (!dk[i]) { m[i] = m[i + 1] = 0; continue; } var a = m[i] / dk[i], b = m[i + 1] / dk[i], q = a * a + b * b; if (q > 9) { var tt = 3 / Math.sqrt(q); m[i] = tt * a * dk[i]; m[i + 1] = tt * b * dk[i]; } }
   var path = 'M' + p[0][0] + ',' + p[0][1];
   for (i = 0; i < n - 1; i++) { var h = (p[i + 1][0] - p[i][0]) / 3; path += ' C' + (p[i][0] + h) + ',' + (p[i][1] + m[i] * h) + ' ' + (p[i + 1][0] - h) + ',' + (p[i + 1][1] - m[i + 1] * h) + ' ' + p[i + 1][0] + ',' + p[i + 1][1]; }
-  $('gchart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + word + ' by week"><defs><linearGradient id="gfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>' + g
+  $('gchart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + word + ' by ' + per + '"><defs><linearGradient id="gfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>' + g
     + '<path d="' + path + ' L' + p[n - 1][0] + ',' + y(0) + ' L' + p[0][0] + ',' + y(0) + ' Z" fill="url(#gfill)"/>'
     + '<path d="' + path + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
     + '<circle cx="' + p[n - 1][0] + '" cy="' + p[n - 1][1] + '" r="5" fill="currentColor" stroke="var(--panel)" stroke-width="3"/></svg>';
