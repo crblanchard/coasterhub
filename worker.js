@@ -3321,7 +3321,10 @@ async function addRides(env, b) {
   for (let i = 0; i < batch.length; i += CHUNK) {
     const res = await env.DB.batch(batch.slice(i, i + CHUNK));
     res.forEach((r, j) => {
-      const ch = (r.meta && r.meta.changes) || 0;
+      // One row a statement, however many changes D1 reports: it counts the
+      // rides_added trigger's UPDATE too, which doubled every total from
+      // 2026-12-11 until this was found (2026-12-21).
+      const ch = (r.meta && r.meta.changes) ? 1 : 0;
       inserted += ch;
       if (ch && creditOf[i + j]) newIds.push(creditOf[i + j]);
     });
@@ -3879,7 +3882,7 @@ async function creditRanked(env, slug, order) {
       "(SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ?)"
     ).bind(slug, id, slug, id));
     const res = await env.DB.batch(batch);
-    for (const r of res) added += (r && r.meta && r.meta.changes) || 0;
+    for (const r of res) added += (r && r.meta && r.meta.changes) ? 1 : 0;   // the trigger counts as a change too
   }
   return added;
 }
