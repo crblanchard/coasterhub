@@ -743,11 +743,17 @@
   /* Who ranked a Global ride where (CoasterHub.whoByPlace) — the same rules
      as lists.css, which this page does not load. */
   .wplaces{display:grid;grid-template-columns:minmax(0,1fr);gap:5px 14px;margin:4px 0 12px;font-size:.88rem;line-height:1.4}
-  .wplaces.cols2{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--r2),auto)}
-  .wplaces.cols3{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--r3),auto)}
+  /* Columns that stack on their own, not a grid (Carter, 2026-12-21: "just cause one column
+     takes two lines doesn't mean all columns need to be two lines"): a name that wraps
+     makes only its own column longer. Read down, then across, as before. */
+  .wplaces.cols2,.wplaces.cols3{display:block;column-gap:14px}
+  .wplaces.cols2{columns:2}
+
+  .wplaces.cols3{columns:3}
+  .wplaces.cols2 > .wpl,.wplaces.cols3 > .wpl{break-inside:avoid;margin-bottom:5px}
   /* At most two inside an opened list row (it shares its width with the photo) and on a phone. */
-  .whol .wplaces.cols3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}
-  @media (max-width:420px){.wplaces.cols3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
+  .whol .wplaces.cols3{columns:2}
+  @media (max-width:420px){.wplaces.cols3{columns:2}}
   .wpl{display:flex;gap:10px;align-items:baseline}
   .wpl b{flex:none;min-width:2.4em;color:var(--accent2);font-weight:800;font-variant-numeric:tabular-nums}
   .wpl span{min-width:0;color:var(--muted)}
