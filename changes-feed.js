@@ -129,6 +129,11 @@
     var ch = CH();
     return (slug && ch && ch.userPageHref) ? anchor(ch.userPageHref(slug, 'profile'), html) : html;
   }
+  // Counts of ranked coasters open that rider's list (Carter, 2026-12-21).
+  function ranksLink(slug, html){
+    var ch = CH();
+    return '<span class="sub">' + ((slug && ch && ch.userPageHref) ? anchor(ch.userPageHref(slug, 'rankings'), html) : html) + '</span>';
+  }
   function parkLink(park, html){
     var ch = CH();
     return (park && PARKS[park] && ch && ch.parkHref) ? anchor(ch.parkHref(park), html) : html;
@@ -219,7 +224,9 @@
     }
     if (e.kind === 'ranking') {
       var bits = [];
-      if (d.added) bits.push('ranked ' + plural(d.added, 'new coaster'));
+      // With no total after it, the count itself is the link.
+      var tot = d.total && !(d.added === d.total && !d.removed);
+      if (d.added) bits.push('ranked ' + (tot ? plural(d.added, 'new coaster') : ranksLink(e.actor, plural(d.added, 'new coaster'))));
       // Ranking something you had not logged adds it to your count (see
       // creditRanked in worker.js), and a count moving is worth saying out loud.
       if (d.credited) bits.push('picked up ' + plural(d.credited, 'new credit'));
@@ -229,7 +236,7 @@
         // The running total only when it says something the sentence did not:
         // "ranked 180 new coasters (180 ranked)" repeated itself (home
         // critique, 2026-11-17).
-        + (d.total && !(d.added === d.total && !d.removed) ? ' <span class="sub">(' + d.total + ' ranked)</span>' : '');
+        + (tot ? ' ' + ranksLink(e.actor, '(' + d.total + ' ranked)') : '');
     }
     if (e.kind === 'coaster_bulk')    return bulkLine(e);
     if (e.kind === 'coaster_added')   return (sub ? rideLink(e.subject, park, sub) : 'A coaster')

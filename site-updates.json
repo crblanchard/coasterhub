@@ -2,8 +2,8 @@
  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
  "updates": [
   {
-   "at": "2026-12-21T19:37:43Z",
-   "text": "Log a day has its own date card: Today, another day, or No date for past rides you can't place."
+   "at": "2026-12-21T20:19:25Z",
+   "text": "Log a day has its own date card: Today, another day, or No date for past rides you can't place. Also: ranked counts in Updates open that rider's rankings."
   },
   {
    "at": "2026-12-21T17:14:36Z",
