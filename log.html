@@ -340,7 +340,6 @@
   .totnote{color:var(--muted);font-size:var(--fs-s);margin:0 0 12px}
   /* Nothing staged yet (desktop shows the panel from the start): one line, not
      "0 coasters · 0 rides" over a dead Save button. */
-  .basket.undated .lap,.basket.undated #tot_r,.basket.undated .totnote{display:none}
   .basket.empty .tot,.basket.empty .totnote,.basket.empty .actions{display:none}
   .actions{display:flex;gap:8px}
   .msg{margin-top:12px;font-size:var(--fs)}
@@ -1943,11 +1942,9 @@ function showDay(){
   $('datehint').hidden = !!(d || EDITING);
   if(MODE==='day' && !EDITING){
     $('baskethead').textContent = d ? 'This day' : 'No date';
-    $('save').textContent = d ? 'Save day' : 'Save credits';
+    $('save').textContent = d ? 'Save day' : 'Save rides';
   }
-  // An undated ride is one row a coaster on the server, so laps are not kept.
-  $('basketpanel').classList.toggle('undated', !d && !EDITING);
-  $('datehint').textContent = 'For coasters you rode before. Each joins your credits once.';
+  $('datehint').textContent = 'For past rides when you don\u2019t know the day. Rerides count too.';
 }
 function setDay(d){ $('date').value=d; $('date').dispatchEvent(new Event('change',{bubbles:true})); }
 function placeDay(){
@@ -1963,7 +1960,7 @@ function renderSaveBar(ids,rides){
   document.body.classList.toggle('barred', on);
   if(!on){ openSheet(false); return; }
   var c=ids.length, d=$('date').value;
-  $('sb_main').textContent = MODE==='day' && (d || EDITING)
+  $('sb_main').textContent = MODE==='day'
     ? rides+' ride'+(rides===1?'':'s')+' \u00b7 '+c+' coaster'+(c===1?'':'s')
     : c+' coaster'+(c===1?'':'s');
   $('sb_sub').textContent = EDITING ? 'Changing '+niceDay(EDITING)
@@ -2041,17 +2038,17 @@ function save(){
   // them (2026-09-27), so a new credit does not sit unranked until someone
   // remembers.
   var fresh=MODE==='day' ? ids.filter(function(k){ return !OWNED[k]; }) : [];
+  // With no date the server writes one credit row, and only for a coaster not
+  // ridden yet; rides past that go in `extra` (Carter, 2026-12-21: "i still
+  // wanna do multiple undated rides"), so every + is a ride here too.
+  if(MODE==='day' && !d) entries=entries.map(function(e){ return {c:e.c,n:1,extra:OWNED[e.c]?e.n:e.n-1}; });
   api('POST','/api/rides',{user:rider,d:d,entries:entries})
     .then(function(r){
       ids.forEach(function(k){ OWNED[k]=true; });   // so list mode marks them at once
       basket={}; renderList(); renderBasket();
       $('msg').className='msg ok';
-      $('msg').innerHTML=(MODE==='day' && !d
-          ? ((r.added ? 'Added '+r.added+' coaster'+(r.added===1?'':'s')+' with no date.' : '')
-            +(r.added<ids.length ? (r.added?' ':'')+(r.added ? (ids.length-r.added)+' more ' : ids.length===1 ? 'That coaster ' : 'Those coasters ')
-              +(ids.length-r.added===1?'was':'were')+' already in your credits.' : ''))
-          : MODE==='day'
-          ? ('Saved '+r.added+' ride'+(r.added===1?'':'s')+' across '+r.coasters+' coaster'+(r.coasters===1?'':'s')+'.')
+      $('msg').innerHTML=(MODE==='day'
+          ? ('Saved '+r.added+' ride'+(r.added===1?'':'s')+' across '+r.coasters+' coaster'+(r.coasters===1?'':'s')+(d?'':', with no date')+'.')
           : ('Added '+r.added+' coaster'+(r.added===1?'':'s')+' to your count.'))
         +' Now on <b>'+r.credits.toLocaleString()+'</b> coaster'
         +(r.credits===1?'':'s')+' over '+r.total.toLocaleString()+' ride'+(r.total===1?'':'s')+'. '
@@ -2070,7 +2067,7 @@ function save(){
       // there is a connection (app.js queueRides, 2026-10-30).
       if(CoasterHub.isNetErr(e)){
         CoasterHub.queueRides({user:rider,d:d,entries:entries});
-        var k=entries.reduce(function(m,x){ return m+x.n; },0);
+        var k=ids.reduce(function(m,x){ return m+basket[x]; },0);
         basket={}; renderList(); renderBasket();
         $('msg').className='msg ok';
         $('msg').textContent='No signal. '+k+' ride'+(k===1?' is':'s are')+' saved on this phone and will send when you’re back online.';
