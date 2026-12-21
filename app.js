@@ -4868,10 +4868,10 @@
       // Global first (Carter, 2026-10-01: "is it good?" before "where's mine").
       if (!st.view) st.view = "global";
       if (st.view === "global" && !st.glob) { st.glob = "loading"; globalTally().then(function (t) { st.glob = t; draw(); }); }
-      var sw = '<span class="rsw"><a data-rv="global"' + (st.view === "global" ? ' class="on"' : '') + '>Global</a>'
-        // No Mine signed out: there is no "yours" to switch to (home critique,
-        // 2026-11-17).
-        + (st.me ? '<a data-rv="mine"' + (st.view === "mine" ? ' class="on"' : '') + '>Mine</a>' : '') + '</span>';
+      // No switch at all signed out: no Mine to switch to (home critique,
+      // 2026-11-17), and a lone "Global" pill looked tappable (2026-12-21).
+      var sw = st.me ? '<span class="rsw"><a data-rv="global"' + (st.view === "global" ? ' class="on"' : '') + '>Global</a>'
+        + '<a data-rv="mine"' + (st.view === "mine" ? ' class="on"' : '') + '>Mine</a></span>' : '';
       var body;
       if (st.view === "mine") {
         body = mine.length ? '<div class="panel">' + cut(mine).map(function (c) {
@@ -4922,7 +4922,7 @@
             + (me ? '<span class="gy">your #' + me + '</span>' : (opts.lists === false ? '' : r.n + ' lists'))
             + '</span>'
             + chev + '</a>';
-        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No coaster here is on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists yet.</p>')
+        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No Global places here yet: a coaster needs to be on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists. <a href="/how-rankings-work">How rankings work</a></p>')
           // Rides ranked but short of the bar for a Global place (st.glob.min,
           // 3 at 60+ lists), not "only one list" (Carter, 2026-12-01).
           + (one && !opts.moreHref ? lowList() : '');

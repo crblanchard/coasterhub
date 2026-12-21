@@ -73,6 +73,7 @@ a.crow{align-items:center}
 .rsw a:hover{color:var(--fg)}
 .rsw a.on{background-color:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .rnone{color:var(--muted);font-size:.86rem;margin:4px 2px 0}
+.rnone a{color:var(--accent2);font-weight:600;text-decoration:none}
 /* Global rows: /rankings' master-list look (.srow .meta, .chev, .wrow). */
 .ranksec a.crow.g{align-items:center;padding-top:9px;padding-bottom:9px}
 /* The /rankings row (Carter, 2026-09-28): a bare number, the coaster over
