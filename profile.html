@@ -260,6 +260,18 @@
   #sec_visits{padding-top:22px !important}
   @media (max-width:680px){ #content section.block{padding:24px 0} }
   #morewrap{padding:6px 0 30px}
+  /* Inside More stats (critique, 2026-12-21: one long run with no way around
+     it): a chip per section under the button, and a second Fewer stats at the
+     end so closing it is never 5,000px away. */
+  .morejump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .morejump[hidden],body.moreclosed .morejump{display:none}
+  .morejump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;
+    background-color:var(--panel);color:var(--fg);font-size:.88rem;font-weight:600;text-decoration:none}
+  .morejump a:hover{border-color:var(--accent2);color:var(--accent2)}
+  #sec_activity,#sec_overtime,#sec_breakdown,#sec_lost{scroll-margin-top:72px}
+  #moreend{padding:0 0 30px}
+  body.moreclosed #moreend{display:none}
+  .nochart{color:var(--muted);margin:0}
   body.moreclosed #sec_activity,body.moreclosed #sec_overtime,body.moreclosed #sec_breakdown,body.moreclosed #sec_lost{display:none}
   /* Lost credits (2026-11-17): rides you have done that are gone, closed or
      moved. Two columns of hairline rows on a desktop, one on a phone. */
@@ -305,6 +317,7 @@
     #sec_overtime{order:10}
     #sec_breakdown{order:11}
     #sec_lost{order:12}
+    #moreend{order:13}
     body.moreclosed #sec_activity,
     body.moreclosed #sec_overtime,body.moreclosed #sec_breakdown,body.moreclosed #sec_lost{display:none}
     /* Two up, not "as many as fit": at 320px auto-fit drops to one column and
@@ -612,7 +625,8 @@
      On This Day wait too (the 680px block in this page's <style>); on a desktop
      they stay, and only the calendar and charts fold (since 2026-09-25). -->
 <div id="morewrap"><div class="container">
-  <button type="button" id="morebtn" class="morebtn" aria-expanded="false">More stats</button>
+  <button type="button" id="morebtn" class="morebtn" aria-expanded="false" aria-controls="morejump">More stats</button>
+  <nav class="morejump" id="morejump" aria-label="More stats sections"></nav>
 </div></div>
 
 <section class="block" id="sec_activity"><div class="container">
@@ -651,6 +665,7 @@
   <p class="lead" id="lost_sub"></p>
   <div class="lost" id="lost"></div>
 </div></section>
+<div id="moreend"><div class="container"><button type="button" id="morebtn2" class="morebtn">Fewer stats</button></div></div>
 </main>
 
 <footer class="site"><div class="container foot-inner">
@@ -659,7 +674,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261221a"></script>
+<script src="/app.js?v=20261221b"></script>
 <script src="/profile-edit.js?v=20261220a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -681,12 +696,26 @@ document.body.classList.add('moreclosed');
 (function(){
   var btn=document.getElementById('morebtn');
   if(!btn) return;
-  btn.onclick=function(){
-    var open=document.body.classList.toggle('moreclosed')===false;
+  var JUMP=[['sec_activity','Riding days'],['sec_overtime','Over time'],['sec_breakdown','Breakdown'],['sec_lost','Closed rides']];
+  var set=function(open){
+    document.body.classList.toggle('moreclosed',!open);
     btn.textContent=open?'Fewer stats':'More stats';
     btn.setAttribute('aria-expanded',open?'true':'false');
+    // Chips for the sections this rider actually has (render() hides the rest).
+    var nav=document.getElementById('morejump');
+    if(open && nav) nav.innerHTML=JUMP.filter(function(j){ var el=document.getElementById(j[0]); return el && !el.hidden && el.style.display!=='none'; })
+      .map(function(j){ return '<a href="#'+j[0]+'">'+j[1]+'</a>'; }).join('');
     if(open && MORE_RESIZE) MORE_RESIZE();
   };
+  btn.onclick=function(){ set(document.body.classList.contains('moreclosed')); };
+  // <base href="/"> turns "#sec_x" into "/#sec_x", which leaves the page: scroll here instead.
+  var navj=document.getElementById('morejump');
+  if(navj) navj.onclick=function(e){
+    var a=e.target.closest('a'); if(!a) return; e.preventDefault();
+    var el=document.getElementById(a.getAttribute('href').slice(1)); if(el) el.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  var end=document.getElementById('morebtn2');
+  if(end) end.onclick=function(){ set(false); btn.scrollIntoView({block:'center',behavior:'instant'}); };
 })();
 const nf=n=>(n==null?'—':n.toLocaleString());
 
@@ -1401,9 +1430,12 @@ function render(s){
   const R=s.records;
   const order=[['tallest','Tallest'],['fastest','Fastest'],['longest','Longest'],['oldest','Oldest'],['most_ridden','Most ridden'],['most_visited_park','Most visited']];
   const fmt=v=>typeof v==='number'?(Number.isInteger(v)?v.toLocaleString():v.toLocaleString(undefined,{maximumFractionDigits:1})):v;
-  const recs=order.filter(([key])=>R[key]);
+  // A record of 1 or 2 is not much of one (critique, 2026-12-21: "Most ridden
+  // 2 rides", "1 visits"): Most ridden from 3 rides, Most visited from 2 visits.
+  const recs=order.filter(([key])=>R[key] && !(key==='most_ridden'&&R[key].val<3) && !(key==='most_visited_park'&&R[key].val<2));
+  const one={rides:'ride',visits:'visit'};
   document.getElementById('records').style.setProperty('--rows', Math.ceil(recs.length/2));
-  document.getElementById('records').innerHTML=recs.map(([key,label])=>{const r=R[key];return '<div class="rec"><span class="tag">'+label+'</span><span class="rname">'+esc(r.name)+(r.park?'<span class="rsub"><a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(CoasterHub.parkName(r.park))+'</a></span>':'')+'</span><span class="rval">'+fmt(r.val)+' <span>'+r.unit+'</span></span></div>';}).join('');
+  document.getElementById('records').innerHTML=recs.map(([key,label])=>{const r=R[key];return '<div class="rec"><span class="tag">'+label+'</span><span class="rname">'+esc(r.name)+(r.park?'<span class="rsub"><a href="'+esc(CoasterHub.parkHref(r.park))+'">'+esc(CoasterHub.parkName(r.park))+'</a></span>':'')+'</span><span class="rval">'+fmt(r.val)+' <span>'+(r.val===1&&one[r.unit]?one[r.unit]:r.unit)+'</span></span></div>';}).join('');
 
   // On This Day
   (function(){
@@ -1509,15 +1541,15 @@ function render(s){
     var plink=function(p){ return '<a href="'+esc(CoasterHub.parkHref(p))+'">'+esc(CoasterHub.parkName(p))+'</a>'; };
     // No ride counts kept (every credit once): "credits ridden" would just repeat
     // New credits, so it goes (Carter, 2026-11-25).
-    var figs=[[newCred,'New credits']].concat(has.activity?[[cur.length,'Rides']]:[]).concat([[nDays,'Park days'],[nParks,'Parks']]);
+    var figs=[[newCred,'New credits','New credit']].concat(has.activity?[[cur.length,'Rides','Ride']]:[]).concat([[nDays,'Park days','Park day'],[nParks,'Parks','Park']]);
     var lines=[];
     if(best && days[best].n>1) lines.push('Biggest day: <b>'+fmt(best)+'</b> at '+Object.keys(days[best].parks).map(plink).join(' & ')+' &middot; '+days[best].n+' rides');
-    if(top && Object.keys(parkDays[top]).length>1) lines.push('Most visited: '+plink(top)+' &middot; '+Object.keys(parkDays[top]).length+' days');
+    if(top && Object.keys(parkDays[top]).length>1) lines.push('Most visited in '+Y+': '+plink(top)+' &middot; '+Object.keys(parkDays[top]).length+' days');
     if(newParks) lines.push('<b>'+newParks+'</b> first-time park'+(newParks===1?'':'s'));
     var last=Object.keys(days).sort().pop();
     document.getElementById('season').innerHTML='<div class="shd"><h2>'+(done?Y+' in review':'Your '+Y+' Passport').replace('Your ',mine?'Your ':esc(s.userName||'Their')+'\u2019s ')+'</h2>'
       +(done?'':'<span>Last day '+fmt(last)+'</span>')+'</div>'
-      +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+f[1]+'</span></div>'; }).join('')+'</div>'
+      +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1])+'</span></div>'; }).join('')+'</div>'
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
     document.getElementById('sec_season').hidden=false;
   })();
@@ -1575,7 +1607,7 @@ function render(s){
       var b=document.getElementById('lostmore'); if(b) b.remove();
       if(!all && rows.length>CAP){
         b=document.createElement('button'); b.type='button'; b.id='lostmore'; b.className='lostmore';
-        b.textContent='and '+(rows.length-CAP)+' more'; b.onclick=function(){ draw(true); };
+        b.textContent='Show '+(rows.length-CAP)+' more'; b.onclick=function(){ draw(true); };
         host.parentNode.appendChild(b);
       }
     };
@@ -1803,6 +1835,10 @@ function render(s){
   if(window.Chart){
     drawCharts();
     document.documentElement.addEventListener('ch:themechange',drawCharts);
+  } else {
+    // Said, rather than a row of titled empty cards (critique, 2026-12-21).
+    ['sec_overtime','sec_breakdown'].forEach(function(id){ var g=document.querySelector('#'+id+' .chart-grid');
+      if(g) g.outerHTML='<p class="nochart">The charts didn\u2019t load. Check your connection and reload the page.</p>'; });
   }
 }
 </script>
