@@ -2735,7 +2735,19 @@ async function adminOverview(env) {
       "COUNT(DISTINCT p.coaster_id) AS coasters, MAX(p.at) AS last " +
       "FROM photo_uploads p LEFT JOIN users u ON u.slug = p.slug GROUP BY p.slug ORDER BY total DESC, last DESC").all()).results || [];
   } catch (e) { /* no uploads yet */ }
-  return { ok: true, now: new Date().toISOString(), photos,
+  // Week by week since the start, for /admin's Growth chart (Carter, 2026-12-21).
+  // wk is the Monday the week starts; k riders (accounts made), rides (rides and
+  // credits logged), coasters (added), photos (uploaded).
+  let growth = [];
+  try {
+    growth = (await env.DB.prepare(
+      "WITH w AS (SELECT date(substr(created,1,10),'-6 days','weekday 1') wk, 'riders' k, 1 v FROM accounts " +
+      "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'rides', COALESCE(n,1) FROM activity WHERE kind IN ('rides','credits') " +
+      "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'coasters', 1 FROM activity WHERE kind = 'coaster_added' " +
+      "UNION ALL SELECT date(substr(at,1,10),'-6 days','weekday 1'), 'photos', 1 FROM photo_uploads) " +
+      "SELECT wk, k, SUM(v) AS v FROM w WHERE wk IS NOT NULL GROUP BY wk, k ORDER BY wk").all()).results || [];
+  } catch (e) { /* a table missing: no chart */ }
+  return { ok: true, now: new Date().toISOString(), photos, growth,
     totals: { riders: (riders.results || []).length, accounts, coasters, parks, rides, follows,
               active: { day: d1, week: d7, month: d30 } },
     riders: (riders.results || []).map((r) => ({ ...r, account: !!r.account, admin: !!r.admin,
