@@ -329,8 +329,7 @@ function pageViews(d){
     .then(function(x){
       if (!x || !x.ok) { $('pvlist').innerHTML = '<div class="pvmsg">' + esc((x && x.error) || 'Couldn\u2019t load page views.') + '</div>'; return; }
       var n = function(v){ return Number(v || 0).toLocaleString(); };
-      var about = (x.pages.filter(function(p){ return p.path === '/about'; })[0] || {}).views || 0;
-      $('pvtiles').innerHTML = [[n(x.views), 'page views'], [n(x.visits), 'visits'], [x.pages.length >= 60 ? '60+' : n(x.pages.length), 'pages seen'], [n(about), 'About page']]
+      $('pvtiles').innerHTML = [[n(x.views), 'page views'], [n(x.visits), 'visits'], [x.pages.length >= 60 ? '60+' : n(x.pages.length), 'pages seen']]
         .map(function(t){ return '<div class="adtile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
       var top = x.pages[0] ? x.pages[0].views : 1;
       $('pvlist').innerHTML = (x.pages.length ? x.pages.map(function(p){
