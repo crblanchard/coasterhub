@@ -19,3 +19,7 @@ UPDATE coasters SET h = COALESCE(h, (SELECT h FROM coasters WHERE name = 'Loop C
 
 -- Now a Pinfari Zyklon, so into the Zyklons category with its other rows.
 INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM coasters c, clone_groups g WHERE c.name = 'Python' AND c.park = 'Playland''s Castaway Cove' AND g.name = 'Zyklons';
+
+-- Coasterpedia has it in storage at Swampy Jack's; Carter (2026-12-21): "call it
+-- under construction opening 2027".
+UPDATE coasters SET yr = 2027, opened = '2027', openedPrec = 'year', closed = NULL, closedPrec = NULL WHERE name = 'Loop Coaster' AND park = 'Swampy Jack''s Wongo Adventure';
