@@ -3989,6 +3989,7 @@
         var gal = photoGallery(list, { w: opts.w, cls: "cxgal", onEmpty: function () { el.classList.remove("hasphoto", "morer"); } });
         if (opts.first) el.insertBefore(gal, el.firstChild); else el.appendChild(gal);
         el.classList.add("hasphoto");
+        cxSide(el);
         // Balance the two sides: the facts longer than the photo box send the
         // rest (who ranked it, riders) up under the photo.
         var ff = el.querySelector(":scope > .facts");
@@ -4132,6 +4133,18 @@
   // The ride's POV in an opened coaster, on every page (Carter, 2026-12-02,
   // first the trip planner, then "povs on every page"): the video's thumbnail under the facts
   // (Carter, 2026-12-02), the player loaded in place only when tapped. Nothing when there is none.
+  // Wide screens: the photo and its POV stacked together down the right, so the
+  // video sits right under the photo rather than below the whole facts column
+  // (Carter, 2026-12-21: "shouldn't the video be higher closer to the photo").
+  // Whichever of the two arrives second does the stacking.
+  function cxSide(box) {
+    if (!window.matchMedia || !matchMedia("(min-width:700px)").matches) return;
+    var gal = box.querySelector(":scope > .cxgal, :scope > .cxside > .cxgal"), pov = box.querySelector(":scope > .cxpov");
+    if (!gal || !pov) return;
+    var side = box.querySelector(":scope > .cxside");
+    if (!side) { side = document.createElement("div"); side.className = "cxside"; box.insertBefore(side, gal); side.appendChild(gal); }
+    side.appendChild(pov);
+  }
   function povInto(box, id) {
     fetch("/api/coaster-pov?v=3&id=" + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       var p = j && j.pov; if (!p || !/^[A-Za-z0-9_-]{11}$/.test(p.video || "") || !box.isConnected) return;
@@ -4139,6 +4152,7 @@
       var cap = '<small>' + (p.title ? searchEsc(p.title) + ' &middot; ' : '') + 'by ' + searchEsc(p.channel || "") + '</small>';
       d.innerHTML = '<button type="button" class="cxpovf cxpovt" aria-label="Play the POV video"><img src="https://i.ytimg.com/vi/' + p.video + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pl" aria-hidden="true"></span></button>' + cap;
       box.appendChild(d);
+      cxSide(box);
       d.querySelector(".cxpovt").onclick = function (e) {
         e.preventDefault(); e.stopPropagation();
         d.innerHTML = '<div class="cxpovf"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '?autoplay=1&rel=0" title="POV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + cap;
