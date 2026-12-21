@@ -58,8 +58,6 @@
   .adnt a{color:var(--accent2);text-decoration:none}
   .adnt small{color:var(--muted)}
   .adnn{color:var(--muted)}
-  #photowho{margin-bottom:26px}
-  #photowho .adnn{padding:12px 14px;margin:0}
   /* The two review queues, side by side at the top (Carter, 2026-12-11). */
   .adpr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
   .adpr a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-weight:700;font-size:.92rem;text-decoration:none}
@@ -103,10 +101,6 @@
          account now (no unclaimed imported lists), so it is out of all riders. -->
     <div class="adhead"><h2>How riders use it</h2></div>
     <div class="adtiles" id="use"></div>
-    <!-- Riders' uploaded photos, and by whom (Carter, 2026-12-21). -->
-    <div class="adhead"><h2>Photos</h2></div>
-    <div class="adtiles" id="photos"></div>
-    <div class="adwho" id="photowho"></div>
     <div class="adhead">
       <h2>Riders</h2>
       <div class="seg" id="sort">
@@ -144,20 +138,7 @@ function ago(d){
 function day(s){ var d = when(s); return d ? d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
 
 var DATA = null, SORT = 'seen';
-function photos(){
-  var P = DATA.photos || [], s = function(k){ return P.reduce(function(a, r){ return a + (+r[k] || 0); }, 0); };
-  var tl = function(n, l){ return '<div class="adtile"><b>' + nf(n) + '</b><i>' + l + '</i></div>'; };
-  $('photos').innerHTML = tl(s('total'), 'uploaded') + tl(P.length, P.length === 1 ? 'rider' : 'riders')
-    + tl(s('pending'), 'waiting') + tl(s('rejected'), 'rejected');
-  $('photowho').innerHTML = P.length ? '<table class="adnt"><thead><tr><th>Rider</th><th>Photos</th><th>Coasters</th><th>Last</th></tr></thead><tbody>' + P.map(function(r){
-    var st = [r.pending ? nf(r.pending) + ' waiting' : '', r.rejected ? nf(r.rejected) + ' rejected' : ''].filter(Boolean).join(', ');
-    return '<tr><td><a href="/user/' + encodeURIComponent(r.slug) + '"><b>' + esc(r.name || r.slug) + '</b></a></td>'
-      + '<td><b>' + nf(r.total) + '</b>' + (st ? '<br><small>' + st + '</small>' : '') + '</td>'
-      + '<td>' + nf(r.coasters) + '</td><td><small>' + esc(ago(when(r.last))) + '</small></td></tr>';
-  }).join('') + '</tbody></table>' : '<p class="adnn">No photos uploaded yet.</p>';
-}
 function draw(){
-  photos();
   var t = DATA.totals;
   var R = DATA.riders, N = R.length;
   var cnt = function(f){ return R.filter(f).length; };
@@ -197,7 +178,11 @@ function draw(){
     tile(nf(sum('credits')), withCredits.length ? 'avg ' + nf(Math.round(sum('credits') / withCredits.length)) + ' a rider' : '', 'credits logged', top(function(r){ return r.credits; }, 'credits')),
     tile(nf(R.reduce(function(a, r){ return a + extra(r); }, 0)), nf(cnt(function(r){ return extra(r) > 0; })) + ' riders', 'additional rides logged', top(extra, 'extra')),
     tile(nf(sum('days')), '', 'park days logged', top(function(r){ return r.days; }, 'days')),
-    tile(nf(sum('ranked')), '', 'coasters ranked', top(function(r){ return r.ranked; }, 'ranked'))
+    tile(nf(sum('ranked')), '', 'coasters ranked', top(function(r){ return r.ranked; }, 'ranked')),
+    // Riders' uploaded photos, by whom on hover (Carter, 2026-12-21: "just one card").
+    (function(){ var P = DATA.photos || [], n = P.reduce(function(a, r){ return a + (+r.total || 0); }, 0),
+        w = P.reduce(function(a, r){ return a + (+r.pending || 0); }, 0);
+      return tile(nf(n), w ? nf(w) + ' waiting' : '', 'photos uploaded', P.map(function(r){ return [r, nf(r.total) + ' photos']; })); })()
   ].join('');
   // How riders use it, as shares of all riders.
   var of = function(n){ return 'of ' + nf(N) + ' riders' + (N ? ' &middot; ' + Math.round(n / N * 100) + '%' : ''); };
