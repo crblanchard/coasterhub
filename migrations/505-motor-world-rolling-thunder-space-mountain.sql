@@ -54,3 +54,9 @@ INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%
 -- this one group only).
 INSERT OR REPLACE INTO coaster_sources (coaster_id, field, source, ref) SELECT 6185, f, 'manual', 'relocation (223)' FROM (SELECT 's' f UNION ALL SELECT 'dur') WHERE (SELECT name FROM coasters WHERE id = 6185) = 'Crazy Mouse';
 UPDATE coasters SET s = COALESCE(s, 29.1), dur = COALESCE(dur, 90) WHERE id = 6185 AND name = 'Crazy Mouse' AND park = 'Amusements of America';
+
+-- Carter, after: "add to rankings yeah". Each of the five riders who ranked
+-- Rolling Thunder (Left) gets (Right) in the place just below it; everything
+-- after it moves down one. Guarded so a second run does nothing.
+UPDATE rankings SET pos = pos + 1 WHERE user_slug IN (SELECT user_slug FROM rankings WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Rolling Thunder (Left)' AND park = 'Six Flags Great Adventure')) AND user_slug NOT IN (SELECT user_slug FROM rankings WHERE coaster_id = (SELECT id FROM coasters WHERE name = 'Rolling Thunder (Right)' AND park = 'Six Flags Great Adventure')) AND pos > (SELECT l.pos FROM rankings l WHERE l.user_slug = rankings.user_slug AND l.coaster_id = (SELECT id FROM coasters WHERE name = 'Rolling Thunder (Left)' AND park = 'Six Flags Great Adventure'));
+INSERT INTO rankings (user_slug, coaster_id, pos) SELECT l.user_slug, r.id, l.pos + 1 FROM rankings l, coasters r WHERE l.coaster_id = (SELECT id FROM coasters WHERE name = 'Rolling Thunder (Left)' AND park = 'Six Flags Great Adventure') AND r.name = 'Rolling Thunder (Right)' AND r.park = 'Six Flags Great Adventure' AND NOT EXISTS (SELECT 1 FROM rankings x WHERE x.user_slug = l.user_slug AND x.coaster_id = r.id);
