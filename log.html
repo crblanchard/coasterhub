@@ -78,14 +78,6 @@
   .loglinks #importlink{margin-left:0}
   .modehint{color:var(--muted);font-size:var(--fs-s);margin:0 0 14px;max-width:74ch}
   .modehint:empty{display:none}
-  .pastask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px;padding:12px 14px;border-radius:12px;
-    background-color:var(--panel);border:1px solid var(--line)}
-  .pastask[hidden]{display:none}
-  .pastask b{flex:1 1 220px;font-size:.95rem}
-  .pastask div{display:flex;gap:8px;flex:1 1 100%}
-  /* Side by side, one line each as a rule; with a big system font (Android) a
-     label wraps to two lines inside its button rather than running out of the card */
-  .pastask div button{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;white-space:normal;line-height:1.25}
   /* Whose count, as a sentence. A second pill beside the header's rider picker
      was the thing that made this page confusing; a line of text is not. */
   .riderline{color:var(--muted);font-size:var(--fs-s);margin:0 0 12px}
@@ -469,13 +461,6 @@
     <button type="button" data-mode="list">Add credits</button>
   </div>
   <p class="modehint" id="modehint"></p>
-  <!-- New riders kept entering past coasters here, all saved as rides today
-       (Carter, 2026-12-01). One question, two buttons, once per device, for a
-       count under 50 credits; answering "today" puts it away for good. -->
-  <div class="pastask" id="pastask" hidden>
-    <b>Riding today, or adding coasters you've ridden before?</b>
-    <div><button type="button" class="ghost" id="pa_today">I'm riding today</button><button type="button" class="ghost" id="pa_past">Adding past rides&nbsp;&rarr;</button></div>
-  </div>
   <!-- The "coaster or park not in the database? Add it here" line that used to
        sit here is gone (2026-09-17): the page was reading as a wall of text
        before you got to a control, and the job it pointed at is already on
@@ -837,7 +822,6 @@ function loadOwned(){
       }
     }
     OWNED_READY=true; renderList(); offerDay(); editFromLink(); coasterFromLink();
-    askPast();
   }).catch(function(){ renderList(); });
 }
 // /log?edit=2026-09-12 — the "Edit day" link on a day in your credits. Opens
@@ -975,14 +959,6 @@ function wireMode(){
 // 2026-09-27: "reuse the setup's flow for adding past credits"). The list here
 // stays for an admin adding to somebody else's count, which that flow does not
 // do. An empty count gets the whole setup, ranking included.
-function askPast(){
-  var seen=null; try{ seen=localStorage.getItem('ch_pastask'); }catch(e){}
-  var n=Object.keys(OWNED||{}).length;
-  if(seen || MODE!=='day' || EDITING || EDIT_ASK || C_ASK || n===0 || n>=50) return;
-  $('pastask').hidden=false;
-  $('pa_today').onclick=function(){ try{ localStorage.setItem('ch_pastask','today'); }catch(e){} $('pastask').hidden=true; };
-  $('pa_past').onclick=function(){ toAddCredits(function(){ location.href='/welcome?add=1'; }); };
-}
 function toAddCredits(orElse){
   CoasterHub.you().then(function(y){
     if(y && y.slug && $('rider').value===y.slug){
