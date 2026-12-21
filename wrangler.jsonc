@@ -4,6 +4,9 @@
   "main": "worker.js",
   "compatibility_date": "2026-07-10",
   "compatibility_flags": ["nodejs_compat"],
+  // Keep variables set in the dashboard (CF_ZONE_ID, 2026-12-21): without this
+  // every deploy deletes plain-text vars that are not listed here.
+  "keep_vars": true,
   "observability": { "enabled": true },
   // The morning recap of friends' park days (worker.js dailyRecap): every 15
   // minutes, each rider's sent once between 8 and 9 am Pacific.
