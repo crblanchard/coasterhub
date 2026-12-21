@@ -445,7 +445,7 @@
        add past credits and import buttons in the header below log a day and
        make it bigger so skyline fits in bottom right"). Signed in only. -->
   <p class="loglinks" id="loglinks" hidden>
-    <a href="/welcome?add=1" id="addpast">Add past credits &rarr;</a><a href="/import" id="importlink">Import a list &rarr;</a></p>
+    <a href="/welcome?add=1" id="addpast">Add past credits (no date) &rarr;</a><a href="/import" id="importlink">Import a list &rarr;</a></p>
 </div></section>
 
 <!-- gate -->
@@ -780,7 +780,7 @@ function boot(){
     setTimeout(unstash,0);
   });
 
-  $('save').onclick=save;
+  $('save').onclick=function(){ save(); };
   $('clear').onclick=function(){ if(EDITING){ cancelEdit(); return; } basket={}; renderList(); renderBasket(); $('msg').textContent=''; };
   // The list re-draws too: its "×2 today" tags and the line over it are this date's.
   $('date').addEventListener('change',function(){ renderList(); offerDay(); });
@@ -2001,17 +2001,38 @@ function saveEdit(entries){
       $('msg').className='msg bad'; $('msg').textContent=String(e.message||e); showResult();
     });
 }
-function save(){
+// Did you really ride all these today? (Carter, 2026-12-21: "when lots of
+// people log new rides they have the date as today ... make it more clear you
+// can do undated".) A save dated today with 5+ new credits, or rides at 3+
+// parks, asks first: today, another day, or no date at all. No date saves
+// them like Add past credits does (the server takes a null day).
+function looksPast(ids){
+  var date=$('date').value;
+  if(MODE!=='day' || EDITING || date!==TODAY) return false;
+  var fresh=ids.filter(function(k){ return !OWNED[k]; }).length, parks={};
+  ids.forEach(function(k){ var c=BYID[k]; if(c) parks[c.park]=1; });
+  return fresh>=5 || Object.keys(parks).length>=3;
+}
+function save(how){
   var ids=Object.keys(basket);
   var entries=ids.map(function(k){return {c:+k,n:basket[k]};});
   if(EDITING) return saveEdit(entries);
   if(!entries.length)return;
-  var rider=$('rider').value, date=$('date').value;
+  if(!how && looksPast(ids)){
+    CoasterHub.actionSheet('Did you ride all of these today?', [
+      { label: 'Yes, today', run: function(){ save('today'); } },
+      { label: 'Ridden before \u2014 save with no date', run: function(){ save('undated'); } },
+      { label: 'Pick another day', run: function(){ var i=$('date'); try{ if(i.showPicker) i.showPicker(); else i.focus(); }catch(e){ i.focus(); } } }
+    ]);
+    return;
+  }
+  var rider=$('rider').value, date=how==='undated' ? '' : $('date').value;
   // Undated is a deliberate null, not an omitted field — the server tells the
   // two apart and rejects a malformed date rather than silently blanking it.
-  // Day mode needs one; credits mode takes one if you have it.
+  // Day mode needs one (unless the rider just said "no date"); credits mode
+  // takes one if you have it.
   var d = date || null;
-  if(MODE==='day' && !/^\d{4}-\d{2}-\d{2}$/.test(d||'')){
+  if(MODE==='day' && how!=='undated' && !/^\d{4}-\d{2}-\d{2}$/.test(d||'')){
     $('msg').className='msg bad'; $('msg').textContent='Pick a valid date.'; showResult(); return; }
   if(d && !/^\d{4}-\d{2}-\d{2}$/.test(d)){
     $('msg').className='msg bad'; $('msg').textContent='That date is not valid.'; showResult(); return; }
