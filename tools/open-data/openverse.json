@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-12-11",
+"retrieved": "2026-12-20",
 "searched": {
 "c:60": "2026-12-02",
 "c:81": "2026-12-02",
@@ -2949,7 +2949,17 @@
 "p:Wet'n'Wild Gold Coast": "2026-12-11",
 "p:Wild Willy's Adventure Zone": "2026-12-11",
 "p:Zao Island": "2026-12-11",
-"p:Zemplén Kalandpark": "2026-12-11"
+"p:Zemplén Kalandpark": "2026-12-11",
+"c:3124": "2026-12-20",
+"c:6126": "2026-12-20",
+"c:6623": "2026-12-20",
+"c:6624": "2026-12-20",
+"c:6625": "2026-12-20",
+"c:6626": "2026-12-20",
+"c:6628": "2026-12-20",
+"c:6629": "2026-12-20",
+"c:6630": "2026-12-20",
+"c:6631": "2026-12-20"
 },
 "photos": [
 {
@@ -12976,6 +12986,24 @@
 "page": "https://www.flickr.com/photos/9036889@N06/36129141036",
 "provider": "flickr",
 "title": "Wild Willy's Adventure Zone, Ft. Walton Beach, FL",
+"score": 2
+},
+{
+"kind": "coaster",
+"key": "c:6624",
+"coaster_id": 6624,
+"park": null,
+"file": "openverse:bd768041-97db-4143-bad3-723bccfcb51d",
+"url": "https://live.staticflickr.com/1679/25439260463_6082229bff_b.jpg",
+"thumb": "https://live.staticflickr.com/1679/25439260463_6082229bff_b.jpg",
+"width": 1024,
+"height": 768,
+"author": "milst1",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://www.flickr.com/photos/9036889@N06/25439260463",
+"provider": "flickr",
+"title": "Random Wheels, Thunder Mountain, Antic's Land, Sharjah Mega Mall",
 "score": 2
 }
 ],
