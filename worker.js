@@ -2709,6 +2709,15 @@ async function featureUpload(env, row, acct) {
 // One query per day, all in one request: some plans cap a single adaptive
 // query at one day's range, and a day outside the plan's retention comes back
 // as an error for that day alone, which is reported and skipped.
+// Not people (Carter, 2026-12-21, on the first day's numbers: "this has to be
+// bots"). The top pages were exactly tools/shot.mjs's KEY_PAGES: the Live
+// screenshots action loads each of them four times (phone/desktop x
+// light/dark) after every deploy, as the test account, in headless Chromium,
+// whose user agent says HeadlessChrome. /offline is the service worker caching
+// its fallback page after each deploy, not a visit. Carter then: "filter out
+// your pageviews" only, so other bots stay in. Filtering happens inside
+// Cloudflare's query: no extra work for the Worker.
+const NOT_PEOPLE = "clientRequestPath_neq: \"/offline\", userAgent_notlike: \"%HeadlessChrome%\"";
 async function adminTraffic(env, days) {
   if (!env.CF_ZONE_ID || !env.CF_ANALYTICS_TOKEN)
     return err(503, "Page views need CF_ZONE_ID and the CF_ANALYTICS_TOKEN secret on the Worker (see adminTraffic in worker.js).");
@@ -2721,7 +2730,7 @@ async function adminTraffic(env, days) {
     vars["b" + i] = b.toISOString().replace(/\.\d+Z$/, "Z");
     defs.push("$a" + i + ": Time!", "$b" + i + ": Time!");
     parts.push("d" + i + ": httpRequestsAdaptiveGroups(limit: 500, orderBy: [count_DESC], filter: {datetime_geq: $a" + i +
-      ", datetime_lt: $b" + i + ", requestSource: \"eyeball\", edgeResponseStatus: 200, edgeResponseContentTypeName: \"html\"})" +
+      ", datetime_lt: $b" + i + ", requestSource: \"eyeball\", edgeResponseStatus: 200, edgeResponseContentTypeName: \"html\", " + NOT_PEOPLE + "})" +
       " { count sum { visits } dimensions { clientRequestPath } }");
   }
   const query = "query (" + defs.join(", ") + ") { viewer { zones(filter: {zoneTag: $zone}) { " + parts.join(" ") + " } } }";
