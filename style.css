@@ -1543,7 +1543,8 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .footunits{display:flex;align-items:center;gap:6px;color:var(--muted)}
 /* Store badges (footer, /welcome) and the one-time app popup on phones, 2026-12-21. */
 .storebadges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
-footer.site .storebadges{margin-top:0}
+footer.site .storebadges{margin-top:0;gap:8px}
+footer.site .storebadge img{height:30px}
 .storebadge{display:inline-flex;line-height:0}
 .storebadge img{height:40px;width:auto}
 .storepop{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:40;

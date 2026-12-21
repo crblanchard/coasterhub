@@ -5131,18 +5131,18 @@
   // ---- The phone apps: store badges and a one-time popup (2026-12-21) -------
   // Carter: "Store badges in the footer and on /welcome ... and set up app
   // store/google play popups". The apps are this site in a shell, so none of
-  // this shows inside them. A store with no link yet (null) shows nothing:
-  // Google Play goes public on 2026-12-23, so its badge waits for that day.
+  // this shows inside them. A store with no link (null) shows nothing. Google
+  // Play went on 2026-12-21, while still in testing (Carter: "push google
+  // play button now - should work to beta").
   // iPhone Safari gets Apple's own Smart App Banner (the apple-itunes-app meta
   // tag in each page's head), so the popup below is for Android and for the
   // other iPhone browsers, which ignore that tag.
   var STORE = {
     ios: "https://apps.apple.com/app/id6828920930",
-    android: "https://play.google.com/store/apps/details?id=org.coasterhub.app",
-    androidFrom: Date.UTC(2026, 11, 23)
+    android: "https://play.google.com/store/apps/details?id=org.coasterhub.app"
   };
   function storeLinks() {
-    return { ios: STORE.ios, android: Date.now() >= STORE.androidFrom ? STORE.android : null };
+    return { ios: STORE.ios, android: STORE.android };
   }
   function storeBadges() {
     var l = storeLinks(), h = "";
