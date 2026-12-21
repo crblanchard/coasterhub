@@ -482,7 +482,9 @@
   .featc .fyou{display:none}
   .featc .ov{padding-bottom:30px}
   .featc .fcr{position:absolute;right:12px;bottom:10px;max-width:60%;z-index:1;font-size:.66rem;line-height:1.2;font-weight:600;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media (max-width:640px){ .featc .ov{padding-bottom:24px} .featc .fcr{right:10px;bottom:9px;max-width:calc(100% - 20px);font-size:.6rem} }
+  /* Phones: top right, where the card is empty, so it costs no height
+     (Carter, 2026-12-21: "it takes up a lot of space now"). */
+  @media (max-width:640px){ .featc .ov{padding-bottom:14px} .featc .fcr{top:12px;bottom:auto;right:12px;max-width:62%;font-size:.6rem;white-space:normal;text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} }
   .featyou{margin:10px 2px 0;font-size:.92rem;color:var(--muted)}
   .featyou b{color:var(--fg)}
   .featyou a{color:var(--accent2);font-weight:600;text-decoration:none}
