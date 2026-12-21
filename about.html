@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6828920930">
+<!-- Add to home screen (2026-09-27): opens full-screen with its own icon. See site.webmanifest. -->
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coaster Hub">
+<base href="/">
+<title>About — Coaster Hub</title>
+<meta name="description" content="Coaster Hub is one place to track your roller coaster count, rank your rides and compare with friends. Free on the web, iPhone and Android.">
+<link rel="stylesheet" href="/style.css?v=20261221d">
+<script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
+<link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=20261204a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204a">
+<meta property="og:title" content="About Coaster Hub">
+<meta property="og:description" content="Track your coaster count, rank your rides and compare with friends.">
+<meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
+<style>
+  /* /about (Carter, 2026-12-21: "should we add an about page" ... "Build About
+     page"), for the app launch: what Coaster Hub is, who makes it, the apps.
+     Same prose styles as /how-rankings-work. */
+  .meth{max-width:680px}
+  .meth h2{font-size:1.2rem;margin:34px 0 8px}
+  .meth > h2:first-child{margin-top:0}
+  .meth p,.meth li{font-size:1rem;line-height:1.6;color:var(--fg)}
+  .meth p{margin:0 0 12px}
+  .meth ul{margin:0 0 14px;padding-left:22px}
+  .meth li{margin:0 0 6px}
+  .meth p a,.meth li a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .meth p a:hover,.meth li a:hover{text-decoration:underline}
+  .meth .nums{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+  .meth .nums div{flex:1 1 0;min-width:0;background-color:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .meth .nums b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+  .meth .nums span{color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/">
+    <img src="/ch-mark-dark.png?v=20261204a" alt="" class="brand-mark dk" width="39" height="34"><img src="/ch-mark.png?v=20261204a" alt="" class="brand-mark lt" width="39" height="34">
+    <span class="brand-text"><img src="/logo-word-dark.png?v=20261210a" alt="Coaster Hub" class="brand-word dk" width="144" height="34"><img src="/logo-word.png?v=20261210a" alt="Coaster Hub" class="brand-word lt" width="144" height="34"></span>
+  </a>
+  <nav class="links">
+    <a href="/" data-nav="riders">Home</a>
+    <a href="/explore" data-nav="explore">Explore</a>
+    <a href="/log" data-nav="log" class="navlog">+ Log</a>
+    <a href="/rankings" data-nav="rankings">Rankings</a>
+    <a href="/account" data-nav="profile">Me</a>
+  </nav>
+  <div class="people" id="people"></div>
+</div></header>
+
+<section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
+  <h1 class="wide">About Coaster Hub</h1>
+  <p>Your whole coaster life in one place.</p>
+</div></section>
+
+<section class="block" style="padding-top:22px"><div class="container meth">
+
+<h2>What it is</h2>
+<p>Coaster Hub tracks your roller coaster count: every credit, every park and every reride. Rank your rides, see how your list stacks up against everyone else&rsquo;s, and follow your friends. It&rsquo;s free.</p>
+<div class="nums" id="nums" hidden>
+  <div><b id="n_c"></b><span>coasters</span></div>
+  <div><b id="n_p"></b><span>parks</span></div>
+  <div><b id="n_r"></b><span>riders</span></div>
+</div>
+
+<h2>What you can do</h2>
+<ul>
+<li><b>Log your rides</b> from a park day or one ride at a time, right from your phone.</li>
+<li><b>Rank your credits.</b> Everyone&rsquo;s lists come together into the <a href="/rankings">Global rankings</a> (<a href="/how-rankings-work">how they work</a>).</li>
+<li><b>Compare with friends:</b> counts, maps and rankings side by side.</li>
+<li><b>Help fix the database.</b> Riders add the parks and coasters that are missing and fix what&rsquo;s wrong. See <a href="/sources">where the data comes from</a>.</li>
+</ul>
+
+<h2>Who makes it</h2>
+<p>Coaster Hub is built by Carter (<a href="/user/crblanchard">@crblanchard</a>), a coaster enthusiast who wanted one place to keep a count, rank it and share it with friends.</p>
+
+<div id="apps"></div>
+
+<h2>Get in touch</h2>
+<p>Found a bug, a wrong stat or a missing ride? Email <a href="mailto:coasterhubofficial@gmail.com">coasterhubofficial@gmail.com</a>.</p>
+
+</div></section>
+
+<footer class="site"><div class="container foot-inner">
+  <div>&copy; <span id="y"></span> Coaster Hub &middot; coasterhub.org</div>
+  <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
+</div></footer>
+
+<script src="/app.js?v=20261221g"></script>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+CoasterHub.initNav('about');
+// The store badges, outside the apps only (app.js storeBadges).
+(function(){
+  var b = CoasterHub.inApp() ? '' : CoasterHub.storeBadges();
+  if (b) document.getElementById('apps').innerHTML = '<h2>Get the app</h2><p>Coaster Hub is on iPhone and Android.</p>' + b;
+})();
+// Live counts; the box stays hidden if any of them can't load.
+Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.fetchUsers()]).then(function(r){
+  var c = r[0] && r[0].coasters ? r[0].coasters.length : 0, p = r[1] ? Object.keys(r[1]).length : 0, u = r[2] ? r[2].length : 0;
+  if (!c || !p || !u) return;
+  document.getElementById('n_c').textContent = c.toLocaleString();
+  document.getElementById('n_p').textContent = p.toLocaleString();
+  document.getElementById('n_r').textContent = u.toLocaleString();
+  document.getElementById('nums').hidden = false;
+}).catch(function(){});
+</script>
+</body>
+</html>
