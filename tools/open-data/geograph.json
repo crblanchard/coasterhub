@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-12-11",
+"retrieved": "2026-12-21",
 "rules": "2",
 "fetched": {
 "Aberdeen Beach Amusements": "2026-12-11",
@@ -169,7 +169,10 @@
 "Wonderland": "2026-12-11",
 "World in Miniature": "2026-12-11",
 "Wroxham Barns": "2026-12-11",
-"Zip World": "2026-12-11"
+"Zip World": "2026-12-11",
+"Fun Land Towyn": "2026-12-21",
+"Funland at the Tropicana": "2026-12-21",
+"Woodlands Park (Maidenhead)": "2026-12-21"
 },
 "photos": [
 {
@@ -4761,6 +4764,66 @@
 "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
 "page": "https://www.geograph.org.uk/photo/739111",
 "taken": "2008-03-26"
+},
+{
+"kind": "park",
+"coaster_id": null,
+"park": "Funland at the Tropicana",
+"file": "Geograph 8442150: The merry-go-round has gone away",
+"url": "https://s2.geograph.org.uk/geophotos/08/44/21/8442150_a573691c.jpg",
+"thumb": "https://s2.geograph.org.uk/geophotos/08/44/21/8442150_a573691c.jpg",
+"width": 640,
+"height": 480,
+"author": "Neil Owen",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://www.geograph.org.uk/photo/8442150",
+"taken": "2026-09-09"
+},
+{
+"kind": "park",
+"coaster_id": null,
+"park": "Funland at the Tropicana",
+"file": "Geograph 8438316: Pleasure at the seaside",
+"url": "https://s0.geograph.org.uk/geophotos/08/43/83/8438316_021ae5a8.jpg",
+"thumb": "https://s0.geograph.org.uk/geophotos/08/43/83/8438316_021ae5a8.jpg",
+"width": 640,
+"height": 480,
+"author": "Neil Owen",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://www.geograph.org.uk/photo/8438316",
+"taken": "2026-08-31"
+},
+{
+"kind": "park",
+"coaster_id": null,
+"park": "Funland at the Tropicana",
+"file": "Geograph 8389214: Observation wheel and Premier Inn hotel",
+"url": "https://s2.geograph.org.uk/geophotos/08/38/92/8389214_68796eb9.jpg",
+"thumb": "https://s2.geograph.org.uk/geophotos/08/38/92/8389214_68796eb9.jpg",
+"width": 640,
+"height": 360,
+"author": "David Martin",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://www.geograph.org.uk/photo/8389214",
+"taken": "2026-08-20"
+},
+{
+"kind": "park",
+"coaster_id": null,
+"park": "Funland at the Tropicana",
+"file": "Geograph 8122871: Sandy flowers?",
+"url": "https://s3.geograph.org.uk/geophotos/08/12/28/8122871_8be233c2.jpg",
+"thumb": "https://s3.geograph.org.uk/geophotos/08/12/28/8122871_8be233c2.jpg",
+"width": 640,
+"height": 480,
+"author": "Neil Owen",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+"page": "https://www.geograph.org.uk/photo/8122871",
+"taken": "2025-07-13"
 }
 ]
 }
