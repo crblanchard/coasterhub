@@ -1744,6 +1744,20 @@ async function main() {
     check("...while an admin still can", r.status === 200 && parks["Cedar Point"].region === "Ohio, USA",
       JSON.stringify(parks["Cedar Point"]));
 
+    // City names (migration 515): a label beside the region.
+    r = await call(db, "PUT", "/api/park", { token: PW, body: { name: "Cedar Point", city: "Sandusky" } });
+    check("a city before migration 515 is a 503 naming it, not a 500", r.status === 503 && /515/.test(JSON.stringify(r.data)), JSON.stringify(r.data));
+    check("...and /api/parks-all works without the column", (await call(db, "GET", "/api/parks-all", { token: PW })).status === 200);
+    db.exec("ALTER TABLE parks ADD COLUMN city TEXT");
+    r = await call(db, "PUT", "/api/park", { token: PW, body: { name: "Cedar Point", city: " Sandusky " } });
+    parks = (await call(db, "GET", "/api/parks")).data;
+    check("an admin can set a park's city, and its region stays", parks["Cedar Point"].city === "Sandusky" && parks["Cedar Point"].region === "Ohio, USA", JSON.stringify(parks["Cedar Point"]));
+    check("...it is on the parks editor's list", (await call(db, "GET", "/api/parks-all", { token: PW })).data.parks.some(p => p.name === "Cedar Point" && p.city === "Sandusky"));
+    await callNoPassword(db, "PUT", "/api/park", { cookie: rider, body: { name: "Cedar Point", city: "Nowhere" } });
+    check("...a rider cannot change it", (await call(db, "GET", "/api/parks")).data["Cedar Point"].city === "Sandusky");
+    await call(db, "PUT", "/api/park", { token: PW, body: { name: "Cedar Point", city: "" } });
+    check("...and an admin can blank it", !("city" in (await call(db, "GET", "/api/parks")).data["Cedar Point"]));
+
     r = await callNoPassword(db, "PUT", "/api/coaster/1", { cookie: rider, body: { name: "Renamed" } });
     check("editing an existing coaster is still admin only", r.status === 401, JSON.stringify(r.data));
     r = await callNoPassword(db, "DELETE", "/api/coaster/1", { cookie: rider });

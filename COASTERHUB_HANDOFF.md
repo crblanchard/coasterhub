@@ -6,6 +6,17 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 
 ---
 
+## 2026-12-22: city names on parks, and "Zamperla Kiddie"
+
+- **`parks.city`** (migration 515) is a label only (Carter: "don't want to change how
+  locations are structured tho"). Shown as plain text before the region link on park and
+  coaster pages; region still drives every filter, count, URL and location page. Admins edit
+  it in the parks editor. Offered and not built: search by city. Skipped: lists, city pages.
+- From Coasterpedia/Wikipedia location text checked against the pins; 25 fixed parks were
+  left blank as unconfirmed. China shows the city, not the district; Tokyo's wards are Tokyo.
+- **"Kiddie" in lists has its maker in front** ("Zamperla Kiddie"; `maker()` in app.js). The
+  stored model is still "Kiddie", and each maker already had its own Kiddie model page.
+
 ## 2026-12-22: Wikipedia approvals that overwrote good data (migrations 510-514)
 
 The Dec 20-21 Sources approvals took opening years and makers from Wikipedia's model

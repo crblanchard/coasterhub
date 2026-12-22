@@ -445,7 +445,7 @@ function pageSlug(s) {
 let PARK_ROWS = null, PARK_ROWS_AT = 0;
 async function parkRows(env) {
   if (PARK_ROWS && Date.now() - PARK_ROWS_AT < 600000) return PARK_ROWS;
-  PARK_ROWS = (await env.DB.prepare("SELECT name, lat, lon, region, travel FROM parks").all()).results || [];
+  PARK_ROWS = (await env.DB.prepare("SELECT * FROM parks").all()).results || [];
   PARK_ROWS_AT = Date.now();
   return PARK_ROWS;
 }
@@ -503,6 +503,7 @@ async function pagePreview(path, env) {
   const where = park.travel ? "a travelling showman" + (park.region ? " in " + park.region : "") : (park.region || "");
   const geo = park.lat != null && park.lon != null ? { "@type": "GeoCoordinates", latitude: park.lat, longitude: park.lon } : undefined;
   const addr = regionParts(park.region);
+  if (addr && park.city) addr.addressLocality = park.city;
   const crumbs = [{ "@type": "ListItem", position: 1, name: "Coaster Hub", item: SITE + "/" },
                   { "@type": "ListItem", position: 2, name: park.name, item: parkUrl }];
   if (!cs) {
@@ -923,6 +924,9 @@ async function getParks(env) {
   for (const p of results) {
     out[p.name] = { lat: p.lat, lon: p.lon, region: p.region };
     if (p.travel !== undefined) out[p.name].travel = p.travel ? 1 : 0;
+    // `city` (migration 515): a label for the park and coaster pages only.
+    // Region stays what every filter, count and location page works from.
+    if (p.city) out[p.name].city = p.city;
   }
   // `ph`: the park has photos (open_park_gallery), so its page can hold their
   // place before they load instead of jumping (Carter, 2026-11-26). Only ~200
@@ -6524,6 +6528,9 @@ export default {
             "lon = COALESCE(lon, (SELECT lon FROM parks WHERE name = ?1)), " +
             "region = COALESCE(region, (SELECT region FROM parks WHERE name = ?1)) " +
             "WHERE name = ?2").bind(from, to).run();
+          try {
+            await env.DB.prepare("UPDATE parks SET city = COALESCE(city, (SELECT city FROM parks WHERE name = ?1)) WHERE name = ?2").bind(from, to).run();
+          } catch (e) { /* no city column before migration 515 */ }
           await env.DB.prepare("DELETE FROM parks WHERE name = ?").bind(from).run();
         } else if (row) {
           await env.DB.prepare("UPDATE parks SET name = ? WHERE name = ?").bind(to, from).run();
@@ -6559,11 +6566,13 @@ export default {
       }
 
       if (request.method === "GET" && path === "/api/parks-all") {
-        const { results } = await env.DB.prepare(
-          "SELECT c.park AS name, p.lat AS lat, p.lon AS lon, p.region AS region, COUNT(*) AS coasters " +
+        const list = city => env.DB.prepare(
+          "SELECT c.park AS name, p.lat AS lat, p.lon AS lon, p.region AS region, " + city + "COUNT(*) AS coasters " +
           "FROM coasters c LEFT JOIN parks p ON p.name = c.park " +
           "WHERE c.park IS NOT NULL GROUP BY c.park ORDER BY c.park"
         ).all();
+        // No city column before migration 515.
+        const { results } = await list("p.city AS city, ").catch(() => list(""));
         return json({ parks: results });
       }
       // upsert a park's coordinates / region (used by the parks editor)
@@ -6587,6 +6596,12 @@ export default {
               "lon=COALESCE(excluded.lon,lon), region=COALESCE(excluded.region,region)"
             : "ON CONFLICT(name) DO NOTHING")
         ).bind(b.name, b.lat ?? null, b.lon ?? null, b.region ?? null).run();
+        // The city is only a label, so unlike the rest an admin can blank it.
+        if (mayEditExisting && b.city !== undefined) {
+          try {
+            await env.DB.prepare("UPDATE parks SET city = ? WHERE name = ?").bind(String(b.city || "").trim().slice(0, 80) || null, b.name).run();
+          } catch (e) { return err(503, "City names need migrations/515-park-cities.sql"); }
+        }
         return afterWrite(ctx, env, request, json({ ok: true }));
       }
 

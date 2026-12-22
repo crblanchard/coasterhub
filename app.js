@@ -3102,6 +3102,10 @@
   function maker(c) {
     if (!c) return "";
     var mo = String(c.model || "").trim();
+    // "Kiddie" says nothing on its own, so its maker goes in front (Carter,
+    // 2026-12-22: "kiddie should be broken up so here we can see for example
+    // zamperla kiddie"). The model's name itself stays "Kiddie".
+    if (mo === "Kiddie" && c.manu && !/^in-house$/i.test(c.manu)) return manuLabel(c.manu) + " Kiddie";
     return mo ? modelLabel(mo) : manuLabel(c.manu);
   }
 
@@ -3718,7 +3722,7 @@
         list.className = "shlist";
         var here = cs.filter(function (c) { return c.park === best && !c.closed; })
           .sort(function (a, b) { return a.name.localeCompare(b.name); });
-        here.forEach(function (c) { list.appendChild(row(c.name, c.model || c.manu || "", asCoaster(c))); });
+        here.forEach(function (c) { list.appendChild(row(c.name, maker(c), asCoaster(c))); });
         list.appendChild(row(best, "The park itself", asPark(best)));
         box.appendChild(list);
       }

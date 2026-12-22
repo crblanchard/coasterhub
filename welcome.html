@@ -179,7 +179,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261221g"></script>
+<script src="/app.js?v=20261222a"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 var $=function(id){ return document.getElementById(id); };
@@ -463,7 +463,7 @@ function vCoasters(){
   var open=p.coasters.filter(function(c){ return !c.gone && !c.moved; }), gone=p.coasters.filter(function(c){ return c.gone || c.moved; });
   var row=function(c){ var own=ADD&&OWNED[c.id];
     return '<button type="button" class="item'+(S.ridden[c.id]||own?' on':'')+(own?' owned':'')+(c.gone||c.moved?' gone':'')+'"'+(own?' disabled title="Already in your count"':' data-c="'+c.id+'"')+'><span class="tick"></span>'
-      +'<span class="tx"><b>'+esc(c.name)+'</b><span>'+esc([c.model, c.h?CoasterHub.fmtLen(c.h):'', years(c)].filter(Boolean).join(' · '))+'</span></span>'
+      +'<span class="tx"><b>'+esc(c.name)+'</b><span>'+esc([c.model?CoasterHub.maker(c):'', c.h?CoasterHub.fmtLen(c.h):'', years(c)].filter(Boolean).join(' · '))+'</span></span>'
       +(c.moved?'<span class="tag">Relocated</span>':c.gone?'<span class="tag">Defunct</span>':c.building?'<span class="tag" style="color:var(--accent)">Under construction</span>':c.soon?'<span class="tag" style="color:var(--bad)">Closing soon</span>':'')+'</button>'; };
   var last = S.pi===S.parks.length-1;
   $('view').innerHTML =
@@ -617,7 +617,7 @@ function vRank(){
   if(!S.cmp){ finish(); return; }
   var c=S.cmp, mid=(c.lo+c.hi)>>1, other=S.ranked[mid];
   var card=function(x,side){ return '<button type="button" class="pick" data-side="'+side+'"><b>'+esc(x.name)+'</b><span>'+esc(x.park.name)+(x.h?' · '+CoasterHub.fmtLen(x.h):'')+'</span>'
-    +(x.model?'<span class="mdl">'+esc(x.model)+'</span>':'')+'</button>'; };
+    +(x.model?'<span class="mdl">'+esc(CoasterHub.maker(x))+'</span>':'')+'</button>'; };
   var pct=Math.min(100,Math.round(100*S.cmps/Math.max(1,S.total)));
   $('view').innerHTML =
     '<div class="eyebrow">Rank your top '+(S.ranked.length+S.queue.length+1)+'</div><h1>Which did you like more?</h1>'

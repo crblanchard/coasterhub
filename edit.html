@@ -2172,6 +2172,7 @@
         ' or Google Maps (right-click a spot → the lat,lon shows at the top).</p>'+
       '<div class="grid"><div class="fld"><label>Latitude</label><input id="plat" type="number" step="any" value="'+(p.lat==null?"":p.lat)+'"></div>'+
         '<div class="fld"><label>Longitude</label><input id="plon" type="number" step="any" value="'+(p.lon==null?"":p.lon)+'"></div>'+
+        '<div class="fld full"><label>City (shown before the region, never filtered or counted by)</label><input id="pcity" value="'+esc(p.city==null?"":p.city)+'"></div>'+
         '<div class="fld full"><label>Region (grouping label, e.g. "Ohio, US" or "Japan")</label><input id="preg" value="'+esc(p.region==null?"":p.region)+'"></div></div>'+
       '<div class="actions"><button id="psave">Save park</button><span class="toast" id="ptoast"></span></div>'+
       // Renaming is its own control, deliberately not folded into Save park.
@@ -2197,11 +2198,12 @@
   }
   async function savePark(name){
     var toast=document.getElementById('ptoast'); toast.textContent="Saving…"; toast.className="toast";
-    var lat=document.getElementById('plat').value.trim(), lon=document.getElementById('plon').value.trim(), reg=document.getElementById('preg').value.trim();
+    var lat=document.getElementById('plat').value.trim(), lon=document.getElementById('plon').value.trim(), reg=document.getElementById('preg').value.trim(), city=document.getElementById('pcity').value.trim();
     try {
-      await api("PUT","/api/park",{ name:name, lat:lat===""?null:Number(lat), lon:lon===""?null:Number(lon), region:reg||null });
+      await api("PUT","/api/park",Object.assign({ name:name, lat:lat===""?null:Number(lat), lon:lon===""?null:Number(lon), region:reg||null },
+        city!==((state.parks.filter(function(x){ return x.name===name; })[0]||{}).city||"") ? { city:city } : {}));
       var p = state.parks.filter(function(x){ return x.name===name; })[0];
-      if(p){ p.lat=lat===""?null:Number(lat); p.lon=lon===""?null:Number(lon); p.region=reg||null; }
+      if(p){ p.lat=lat===""?null:Number(lat); p.lon=lon===""?null:Number(lon); p.region=reg||null; p.city=city||null; }
       if(p && p.lat!=null) state.geo[name]=p; else delete state.geo[name];
       toast.textContent="Saved ✓"; toast.className="toast good"; renderParks(); updateGeoSummary();
     } catch(e){ toast.textContent="Error: "+e.message; toast.className="toast bad"; }

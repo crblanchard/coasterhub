@@ -122,6 +122,10 @@ function seed() {
   try { db.exec("ALTER TABLE parks ADD COLUMN travel INTEGER NOT NULL DEFAULT 0"); } catch (e) {}
   const ip = db.prepare("INSERT OR REPLACE INTO parks (name,lat,lon,region,travel) VALUES (?,?,?,?,?)");
   for (const [name, p] of Object.entries(parks)) ip.run(name, p.lat ?? null, p.lon ?? null, p.region ?? null, p.travel ? 1 : 0);
+  // `city` (migration 515), the same way.
+  try { db.exec("ALTER TABLE parks ADD COLUMN city TEXT"); } catch (e) {}
+  const pc = db.prepare("UPDATE parks SET city = ? WHERE name = ?");
+  for (const [name, p] of Object.entries(parks)) if (p.city) pc.run(p.city, name);
 
   const ic = db.prepare(
     "INSERT OR REPLACE INTO coasters (id,name,park,type,manu,model,h,s,l,inv,dur,laps,yr," +

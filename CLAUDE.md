@@ -180,9 +180,11 @@ no longer needed.
 No `site-updates.json` entry for data (see above).
 
 **What each migration does, in order:**
-- **Park:** `INSERT INTO parks (name, lat, lon, region, travel)`. Region is
+- **Park:** `INSERT INTO parks (name, lat, lon, region, travel, city)`. Region is
   `"State, US"` for the US, the country name elsewhere (`"Germany"`, `"Kuwait"`,
   `"United Kingdom"`). `travel` = 1 for a travelling fair/showman, else 0.
+  Also `city` (migration 515): the town as plain English text, NULL for travelling shows
+  or when unsure. It is a label on park and coaster pages; nothing filters or counts by it.
 - **Coasters:** one `INSERT ... SELECT (SELECT MAX(id) FROM coasters) + ROW_NUMBER()
   OVER (), v.* FROM (VALUES ...) v WHERE NOT EXISTS (same name + park)`. Columns:
   name, park, type (Steel/Wood), manu, model, h (ft), s (mph), l (ft), inv, dur
