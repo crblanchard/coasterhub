@@ -131,6 +131,13 @@
   .bhform input{flex:1;min-width:0;font:inherit;font-size:1rem;font-weight:700;padding:7px 10px;border-radius:10px;border:1px solid var(--accent2);background-color:var(--bg);color:var(--fg)}
   .bhform .btn{padding:7px 14px;font-size:.86rem}
   .bhn small{color:var(--muted);font-size:.84rem}
+  /* "5 people" folds the names away, and Share moves up beside the close button
+     so the row goes with them (Carter, 2026-12-22: "so I can minimize people"). */
+  .bhpeep{display:inline-flex;align-items:center;gap:3px;margin:-8px -10px;padding:8px 10px;border:0;background-color:transparent;color:var(--accent2);font-family:inherit;font-size:inherit;font-weight:600;cursor:pointer}
+  .bhpeep svg{transition:transform .15s}
+  .bhpeep[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .bighead.few .bhbot{display:none}
+  .bighead:has(.bhform:not([hidden])) .bhtop .bhact{display:none}
   .bhr{flex:1;min-width:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .bhr .rc{display:inline-flex;align-items:center;gap:5px;padding:5px 6px 5px 11px;border-radius:999px;background-color:var(--soft);font-size:.82rem;font-weight:600;white-space:nowrap}
   .bhr .rc.me{padding-right:11px}
@@ -1037,6 +1044,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   var BIG=false;
   // New credits at a park: new to anyone on the trip; signed out, its coasters.
   function newHere(p){ return !RIDERS.length ? p.open.length : p.open.filter(function(c){ return RIDERS.some(function(R){ return isNew(R,c); }); }).length; }
+  var PEEPSHUT=false; try { PEEPSHUT=localStorage.getItem('ch_trip_people')==='shut'; } catch(e){}
   function drawBig(){
     if(!BIG) return;
     var h1=document.querySelector('.hero h1');
@@ -1046,8 +1054,18 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       P[n].open.forEach(function(c){ var k=CoasterHub.rideKey(c); if(seen[k]) return; seen[k]=1;
         RIDERS.forEach(function(R,j){ if(isNew(R,c)) add[j]++; }); }); });
     $('bh_sub').textContent = STOPS.length
-      ? STOPS.length+(STOPS.length===1?' park':' parks')+(STOPS.length>1?' · '+mi(dist)+' mi':'')+(RIDERS.length>1?' · '+RIDERS.length+' people':'')
+      ? STOPS.length+(STOPS.length===1?' park':' parks')+(STOPS.length>1?' · '+mi(dist)+' mi':'')
       : (HOVER ? 'Tap parks on the map to add them' : 'Tap a park on the map to see it and add it');
+    var few=RIDERS.length>1 && PEEPSHUT;
+    if(RIDERS.length>1){
+      $('bh_sub').appendChild(document.createTextNode(' · '));
+      var pb=document.createElement('button'); pb.type='button'; pb.className='bhpeep'; pb.setAttribute('aria-expanded', String(!few)); pb.setAttribute('aria-controls','bh_riders');
+      pb.innerHTML=RIDERS.length+' people<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      pb.onclick=function(){ PEEPSHUT=!PEEPSHUT; try { localStorage.setItem('ch_trip_people', PEEPSHUT?'shut':'open'); } catch(e){} drawBig(); var n=document.querySelector('.bhpeep'); if(n) n.focus({ preventScroll:true }); };
+      $('bh_sub').appendChild(pb);
+    }
+    var bh=document.querySelector('.bighead'), ab=$('bh_act'); bh.classList.toggle('few', few);
+    if(few) bh.querySelector('.bhtop').insertBefore(ab, bh.querySelector('.bhtop .bclose')); else bh.querySelector('.bhbot').appendChild(ab);
     var aw=$('addwith');
     $('bh_riders').innerHTML = RIDERS.map(function(R,j){ return '<span class="rc'+(R.you?' me':'')+'">'+esc(R.you?'You':R.name)+' <b>+'+add[j]+'</b>'
         +(R.you?'':'<button type="button" data-unwith="'+esc(R.slug)+'" aria-label="Remove '+esc(R.name)+'">&times;</button>')+'</span>'; }).join('')
