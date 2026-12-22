@@ -1,7 +1,7 @@
 // node app/store-screenshots/make-words.mjs — the store pictures: words.html, eight panels.
 // App Store 1320x2868 and 1206x2622 here; Google Play 1206x2412 (2:1 at most) in ../play-assets.
-// screens/ are all 1206x2438, so every phone is the same size: 3, 4, 7 and the photos in 2, 6
-// from Carter's phone; 1, 5, 8 from the dev server.
+// screens/ are all 1206x2438, so every phone is the same size: 3, 4, 6, 7, 8 and 2
+// from Carter's phone; 1 and 5 from the dev server.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const D = new URL(".", import.meta.url).pathname;
