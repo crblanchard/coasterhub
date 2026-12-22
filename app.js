@@ -5372,7 +5372,29 @@
     var c = norm(city), n = norm(q);
     return !!c && n.length >= 3 && (" " + c).indexOf(" " + n) >= 0;
   }
+  // Search, with two slips of the finger tried when it finds little (Carter,
+  // 2026-12-22: "thunderbolt l;una park" found nothing). A key next to the one
+  // meant, landing inside a word, is dropped: "l;una" is luna. Not & or - or a
+  // space, which people do type on purpose. Then, with nothing found at all, a
+  // stray space: each two neighbouring words joined ("l una").
   function searchFor(items, q, max) {
+    var hits = searchOnce(items, q, max), fix;
+    var plus = function (more) {
+      var once = {};
+      hits = more.concat(hits).filter(function (it) { if (once[it.h]) return false; once[it.h] = 1; return true; }).slice(0, max || 40);
+    };
+    if (hits.length < 3) {
+      fix = String(q == null ? "" : q).replace(/([a-z0-9\u00c0-\u024f])[^a-z0-9\u00c0-\u024f\s&\-\u2013\u2014'\u2019]+(?=[a-z0-9\u00c0-\u024f])/gi, "$1");
+      if (norm(fix) !== norm(q)) plus(searchOnce(items, fix, max));
+    }
+    if (!hits.length) {
+      var t = norm(q).split(" ");
+      for (var i = 0; i < t.length - 1 && t.length <= 6 && !hits.length; i++)
+        plus(searchOnce(items, t.slice(0, i).concat(t[i] + t[i + 1], t.slice(i + 2)).join(" "), max));
+    }
+    return hits;
+  }
+  function searchOnce(items, q, max) {
     var nq = norm(q), cq = nq.replace(/ /g, "");
     if (!nq) return [];
     // "boomerang model" (Carter, 2026-12-14: "there are a thousand coasters
@@ -5380,8 +5402,8 @@
     // first, then whatever the rest of the query finds on its own.
     var bare = (" " + nq + " ").replace(/ models? /g, " ").trim();
     if (bare && bare !== nq) {
-      var both = searchFor(items.filter(function (it) { return it.k === "model"; }), bare, max)
-        .concat(searchFor(items, bare, max)), once = {};
+      var both = searchOnce(items.filter(function (it) { return it.k === "model"; }), bare, max)
+        .concat(searchOnce(items, bare, max)), once = {};
       return both.filter(function (it) { if (once[it.h]) return false; once[it.h] = 1; return true; }).slice(0, max || 40);
     }
     var toks = nq.split(" ");
