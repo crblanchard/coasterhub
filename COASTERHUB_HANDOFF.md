@@ -6879,10 +6879,13 @@ track were made the same day and he liked them less. `words.html` +
 `make-words.mjs` in `app/store-screenshots` make the App Store sizes and Play's;
 to refresh one, replace its file in `screens/` (1206x2438, status bar cut off).
 
-The App Store header and Play feature graphic match (`header.html`,
-`make-banners.mjs`): teal, wordmark with "Track, rank, and log every
-coaster." under it and the skyline along the bottom, each line CENTRED (Carter: "make it centered pls", after a left-set version). A phone's App Store shows only a ~1.55:1 centre crop (measured from
-Carter's phone; Apple publishes no number, and takes only 3840x1646 / 5244x2950),
-which jammed the old left-set wordmark on the edge. Carter: "make the spacing not
+The App Store header and Play feature graphic (`header.html`, `make-banners.mjs`)
+keep the first banner's day sky, full-color skyline and Archivo 650 line, in black:
+"Track, rank, and log every coaster." Everything CENTRED. Carter tried teal and five
+other fonts the same day and came back to "this original font". A phone's App Store
+shows a ~1.55:1 centre crop (measured from Carter's phone; Apple publishes no number,
+and takes only 3840x1646 / 5244x2950) with the clock over its top 17% and the back and
+share buttons at 24-41%, so the wordmark starts at 20%. The live left-set one was jammed
+on the edge: "make the spacing not
 messed up like it is on app store currently, remember that". The script refuses
 to write a banner that is off centre or tight in that crop.
