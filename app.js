@@ -4958,13 +4958,30 @@
       if (opts.moreHref) return '<p class="rnone"><a class="rfull" href="' + E(opts.moreHref) + '">Full rankings &rarr;</a></p>';
       return n > FOLD ? '<p class="rnone"><a class="rmore" href="#">' + (st.all ? "Show fewer" : "Show all " + n) + '</a></p>' : '';
     }
+    // "Global #42" over its score, on the right of a Mine row, as /rankings has
+    // it (Carter, 2026-12-22: "should we put global number on the right?").
+    var byKey = {};
+    cs.forEach(function (c) { byKey[c.id] = rideKey(c); });
+    function globPlace(id) {
+      var g = st.glob && st.glob !== "loading" && st.glob[byKey[id]];
+      return g && g.pos ? "<b>Global #" + g.pos + '</b><span class="gy">' + scoreText(g.score) + "</span>" : "";
+    }
     function draw() {
       if (!st.known) return;
       var R = st.rank;
       var mine = R ? cs.filter(function (c) { return R[c.id]; }).sort(function (a, b) { return R[a.id] - R[b.id]; }) : [];
       // Global first (Carter, 2026-10-01: "is it good?" before "where's mine").
       if (!st.view) st.view = "global";
-      if (st.view === "global" && !st.glob) { st.glob = "loading"; globalTally().then(function (t) { st.glob = t; draw(); }); }
+      // Mine shows each ride's Global place too, so either view needs it; Mine's
+      // cells are filled in place, so a row opened meanwhile stays open.
+      if (!st.glob && (st.view === "global" || mine.length)) {
+        st.glob = "loading";
+        globalTally().then(function (t) {
+          st.glob = t;
+          if (st.view === "global") { draw(); return; }
+          el.querySelectorAll(".gmeta[data-g]").forEach(function (x) { x.innerHTML = globPlace(x.getAttribute("data-g")); });
+        });
+      }
       // No switch at all signed out: no Mine to switch to (home critique,
       // 2026-11-17), and a lone "Global" pill looked tappable (2026-12-21).
       var sw = st.me ? '<span class="rsw"><a data-rv="global"' + (st.view === "global" ? ' class="on"' : '') + '>Global</a>'
@@ -4975,7 +4992,8 @@
           return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
             + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The maker when there is no model (Carter, 2026-12-02).
-            + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '') + '</a>';
+            + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
+            + '<span class="gmeta" data-g="' + c.id + '">' + globPlace(c.id) + '</span></a>';
         }).join("") + '</div>' + more(mine.length)
           : '<p class="rnone">' + (R ? "You haven’t ranked any of these yet." : "Sign in to see where these sit in your rankings.") + '</p>';
       } else if (st.glob === "loading") {
