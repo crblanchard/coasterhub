@@ -6949,10 +6949,11 @@ written to `activity`, so a photo taken down leaves the feed and no push goes ou
 line per rider per sitting (2 h chain); several rides open to a list. Past
 uploads are in it too (Carter, same day: "add past ones too").
 
-/updates also has a You tab, last in the row (Carter, 2026-12-22), hidden signed out;
-Everything stays the one it opens on. It is all of a rider's own rows, no week cutoff,
-without coasters they added to the site (`/api/activity?riders=1&actor=`), and lines keep the rider's name
-rather than "You".
+/updates' tabs are You & friends / Database / Everything (Carter, 2026-12-22, after a few
+hours of a You tab beside Users and Site). You & friends is first and what it opens on
+signed in; signed out it is hidden and Everything opens. It is the riders' own rows of you
+and everyone you follow (`/api/activity?riders=1&actor=a,b,c`), no week cutoff, no coasters
+added to the site. `/updates#everything` opens Everything (Home's All updates link).
 
 ## 2026-12-22: an opened ride is two columns on a computer whatever it has
 
@@ -6960,3 +6961,21 @@ Carter: "still getting a lot of one column instances when i open rides". A POV w
 photo sat under the facts with the right side blank; `cxSide` (app.js) now puts it on the
 right by itself, and a photo arriving later joins it. No numbers on file and nothing to
 show beside them: the facts run in two columns (`.facts.nonum`). Phones unchanged.
+
+## 2026-12-22: Latest park days on Home
+
+Carter liked /admin's visit tickets and wanted them public. Home now ends Latest park
+days (five, everyone's: about 11 a week site-wide, too few for friends only) / You & friends / Updates ("maybe we should keep all three"). `parkDays()` in the worker
+(`GET /api/park-days`, five-minute edge cache) picks one day a rider, the best of their last
+week; `dayHeadline()` in app.js words it: Reached N credits (every 50, then every 100), 10+ laps
+on one coaster, first rides / N new credits, 3+ laps, else the ride names, best Global place
+first. A day shows only once it is over everywhere (36 h), so a ticket never says where
+somebody is now. The test account is left out.
+
+## 2026-12-22: the squeezed sky on Credits and Map
+
+"Get this wonky coloring sometimes": on a phone the skyline's own background-size (72px
+light, 52px dark, 12px in from the right) outranked `.hero:has(.rh-count)`, so the sky
+gradient was drawn as a small strip. The size is now set by `:root:root .hero:has(.rh-count)`.
+Profile buttons are solid too, so the skyline does not run through them, and the three
+numbers read credits, ranked, rides.

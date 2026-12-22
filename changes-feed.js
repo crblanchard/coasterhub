@@ -481,11 +481,11 @@
     var noteEl = opts.note || null, filterEl = opts.filter || null;
     var limit = opts.limit || 0;
     var EVENTS = [], FILTER = 'all';
-    // The You filter (Carter, 2026-12-22: "everything you've done"): your own
-    // rows, read on their own the first time it is opened, and all of them
-    // rather than the last `days`. Not coasters added to the site (Carter, same
-    // day). null until they arrive.
-    var MINE = null, ME = null;
+    // The You & friends filter (Carter, 2026-12-22; it was You for a few hours):
+    // what you and the riders you follow did, read on its own, and as far back
+    // as the read goes rather than the last `days`. Not coasters added to the
+    // site (Carter, same day). null until it arrives.
+    var MINE = null, ME = null, WITH = null, NOPE = [];
     var WHO = null, NOT = null;
     // Local midnight at the start of the oldest day still in the window.
     var SINCE = 0;
@@ -507,8 +507,6 @@
         if (NOT && e.actor && NOT[e.actor]) return false;
         if (you) return true;
         if (SINCE && atTime(e.at) < SINCE) return false;
-        if (FILTER === 'riders')   return !!RIDER_KINDS[e.kind];
-        if (FILTER === 'site')     return e.kind === 'site_update';
         if (FILTER === 'database') return !RIDER_KINDS[e.kind] && e.kind !== 'site_update';
         return true;
       }));
@@ -553,22 +551,30 @@
           render();
         });
       });
-      // Signed out there is no You to show.
-      var yb = filterEl.querySelector('[data-f="you"]');
+      // First and the one it opens on when you are signed in; signed out there
+      // is no "you" to show and Everything stays on.
+      var yb = filterEl.querySelector('[data-f="you"]'), touched = location.hash === '#everything';   // Home's All updates
+      filterEl.addEventListener('click', function(){ touched = true; });
       if (yb && global.CoasterHub && global.CoasterHub.me) global.CoasterHub.me().then(function(a){
-        ME = (a && a.slug) || null; yb.hidden = !ME;
+        ME = (a && a.slug) || null; NOPE = (a && a.blocked) || []; yb.hidden = !ME;
+        if (ME && !touched) yb.click();
       }).catch(function(){});
     }
 
     function loadMine(){
       if (!ME) return;
-      fetch('/api/activity?limit=500&riders=1&actor=' + encodeURIComponent(ME))
+      (WITH ? Promise.resolve(WITH) : global.CoasterHub.follows(ME).then(function(f){
+        WITH = [ME].concat(((f && f.following) || []).map(function(x){ return x.slug || x; })
+          .filter(function(s){ return s !== ME && NOPE.indexOf(s) < 0; }));
+        return WITH;
+      }).catch(function(){ return [ME]; }))
+        .then(function(w){ return fetch('/api/activity?limit=500&riders=1&actor=' + w.map(encodeURIComponent).join(',')); })
         .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); })
         .then(function(j){
           MINE = (j.events || []).sort(function(a, b){ return atTime(b.at) - atTime(a.at); });
           if (FILTER === 'you') render();
         })
-        .catch(function(){ if (!MINE && FILTER === 'you') feedEl.innerHTML = '<div class="empty">Couldn&rsquo;t load your changes.</div>'; });
+        .catch(function(){ if (!MINE && FILTER === 'you') feedEl.innerHTML = '<div class="empty">Couldn&rsquo;t load this.</div>'; });
     }
     function load(quiet){
       if (FILTER === 'you') loadMine();

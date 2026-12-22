@@ -89,7 +89,7 @@ const LIST_CACHE = { "cache-control": "public, max-age=300" };
 // and inert on a workers.dev hostname, so every call is guarded: a cache that
 // is not there must cost correctness nothing.
 const EDGE_CACHED = { "/api/coasters": 1, "/api/parks": 1, "/api/clones": 1,
-                      "/api/summary": 1, "/api/rides-all": 1, "/api/rankings-all": 1 };
+                      "/api/summary": 1, "/api/rides-all": 1, "/api/rankings-all": 1, "/api/park-days": 1 };
 // The two summaries change on every ride logged, so they keep a minute, not
 // five. A write purges them with the rest (edgeDrop).
 const SUMMARY_CACHE = { "cache-control": "public, max-age=60" };
@@ -2782,8 +2782,11 @@ async function adminTraffic(env, days) {
 // park visits from everyone"). Up to 50 rider-days; a ride is `fresh` when it is
 // that rider's first on that credit, never when they also have it undated. Ahead
 // by a day is allowed for: it is already tomorrow for some riders.
-async function adminVisits(env) {
-  const to = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+//
+// Home's Latest park days (parkDays, below) is the same rows with an earlier
+// `to`; each day then also says how many credits its rider had by the end of it.
+async function adminVisits(env, to) {
+  to = to || new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   const { results } = await env.DB.prepare(
     "WITH v AS (SELECT user_slug, d, MAX(id) AS last FROM rides WHERE d GLOB '????-??-??' AND d <= ? " +
     "GROUP BY user_slug, d ORDER BY d DESC, last DESC LIMIT 50) " +
@@ -2803,7 +2806,37 @@ async function adminVisits(env) {
     if (!days.has(id)) days.set(id, { slug: r.slug, name: r.name, d: r.d, rides: [] });
     days.get(id).rides.push({ c: r.c, n: r.n, fresh: first[r.slug + "|" + r.k] === r.d });
   }
+  const had = {};
+  for (const k of Object.keys(first)) { const s = k.slice(0, k.indexOf("|")); (had[s] = had[s] || []).push(first[k]); }
+  for (const v of days.values()) v.credits = (had[v.slug] || []).filter((d) => d <= v.d).length;
   return { ok: true, visits: [...days.values()] };
+}
+
+// Home's "Latest park days" (Carter, 2026-12-22): public, so a day waits until
+// it is over everywhere (36 h back covers Hawaii) and never says where somebody
+// is right now. One ticket a rider, their best day of the last week: a round
+// number of credits, a pile of laps on one coaster, new credits, then rides.
+// Newest first; a few spare, because the page drops riders you have blocked.
+const roundCredits = (v) => {
+  const was = v.credits - v.rides.filter((r) => r.fresh).length;
+  const step = v.credits >= 100 ? 100 : 50;
+  const mark = Math.floor(v.credits / step) * step;
+  return mark && was < mark ? mark : 0;
+};
+async function parkDays(env) {
+  const to = new Date(Date.now() - 36 * 36e5).toISOString().slice(0, 10);
+  const all = (await adminVisits(env, to)).visits.map((v) => ({ ...v, mark: roundCredits(v) }));
+  const laps = (v) => Math.max(...v.rides.map((r) => r.n));
+  const score = (v) => (v.mark ? 1e6 + v.mark : 0) + (laps(v) >= 10 ? 1e5 + laps(v) * 100 : 0) +
+    v.rides.filter((r) => r.fresh).length * 1000 + v.rides.reduce((n, r) => n + r.n, 0);
+  const best = new Map();
+  for (const v of all) {
+    if (v.slug === "coasterhubofficial") continue;   // the site's own test account
+    const b = best.get(v.slug);
+    if (!b) best.set(v.slug, { top: v, newest: v.d });
+    else if (Date.parse(b.newest) - Date.parse(v.d) < 7 * 864e5 && score(v) > score(b.top)) b.top = v;
+  }
+  return { days: [...best.values()].map((b) => b.top).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).slice(0, 10) };
 }
 
 // /admin's numbers: totals, and every rider with their counts (Carter,
@@ -3713,9 +3746,10 @@ async function getActivity(env, limit, ridersOnly, fold, actor) {
     "WHERE kind NOT IN (" + FEED_HIDDEN.map(() => "?").join(",") + ") " +
     (ridersOnly ? "AND kind IN (" + RIDER_FEED_KINDS.map(() => "?").join(",") + ") " : "") +
     (fold ? "AND kind NOT IN (" + foldKinds.map(() => "?").join(",") + ") " : "") +
-    (actor ? "AND actor = ? " : "") +
+    // One value however many riders (You & friends): D1 caps bound parameters.
+    (actor ? "AND actor IN (SELECT value FROM json_each(?)) " : "") +
     "ORDER BY at DESC, id DESC LIMIT ?"
-  ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), ...(fold ? foldKinds : []), ...(actor ? [actor] : []), limit).all();
+  ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), ...(fold ? foldKinds : []), ...(actor ? [JSON.stringify(actor)] : []), limit).all();
   if (fold) {
     // Every coaster row back to the oldest of the others (three days of margin:
     // the two `at` formats sort apart, and a chained batch can run long), so a
@@ -3724,12 +3758,12 @@ async function getActivity(env, limit, ridersOnly, fold, actor) {
     const since = isNaN(oldest) ? "" : new Date(oldest - 3 * 86400000).toISOString().slice(0, 10);
     const fr = await env.DB.prepare(
       "SELECT id, at, actor, kind, subject, n, detail FROM activity WHERE kind IN (" +
-      foldKinds.map(() => "?").join(",") + ") AND at >= ? " + (actor ? "AND actor = ? " : "") + "ORDER BY at DESC, id DESC LIMIT 5000"
-    ).bind(...foldKinds, since, ...(actor ? [actor] : [])).all();
+      foldKinds.map(() => "?").join(",") + ") AND at >= ? " + (actor ? "AND actor IN (SELECT value FROM json_each(?)) " : "") + "ORDER BY at DESC, id DESC LIMIT 5000"
+    ).bind(...foldKinds, since, ...(actor ? [JSON.stringify(actor)] : [])).all();
     results = results.concat(foldActivity(fr.results))
       .sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
   }
-  const pics = (await photoEvents(env)).filter(e => !actor || e.actor === actor);
+  const pics = (await photoEvents(env)).filter(e => !actor || actor.includes(e.actor));
   if (pics.length) results = results.concat(pics).sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
   const names = await env.DB.prepare("SELECT slug, name FROM users").all();
   const by = {};
@@ -4276,6 +4310,9 @@ export default {
       // /api/summary: per rider, credits (distinct coasters that still exist),
       // rides (null unless a re-ride is on record — computeStats' rideCounts
       // rule) and ranked.
+      if (request.method === "GET" && path === "/api/park-days") {
+        return edgePut(ctx, request, json(await parkDays(env), 200, LIST_CACHE));
+      }
       if (request.method === "GET" && path === "/api/summary") {
         return edgePut(ctx, request, json({ users: await getSummary(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
       }
@@ -4704,7 +4741,9 @@ export default {
       // Public read: the feed says what changed, never who is allowed to change it.
       if (request.method === "GET" && path === "/api/activity") {
         const n = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 500);
-        return json(await getActivity(env, n, url.searchParams.get("riders") === "1", url.searchParams.get("fold") === "1", (url.searchParams.get("actor") || "").toLowerCase()));
+        // ?actor= one rider, or several with commas (/updates' You & friends).
+        const actors = (url.searchParams.get("actor") || "").toLowerCase().split(",").filter(Boolean).slice(0, 500);
+        return json(await getActivity(env, n, url.searchParams.get("riders") === "1", url.searchParams.get("fold") === "1", actors.length ? actors : null));
       }
       const um = path.match(/^\/api\/user\/([a-z0-9-]+)$/i);
       if (request.method === "GET" && um) {

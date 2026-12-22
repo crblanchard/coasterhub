@@ -12,8 +12,8 @@
 <base href="/">
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
-<link rel="stylesheet" href="/style.css?v=20261222b">
-<link rel="stylesheet" href="/lists.css?v=20261222a">
+<link rel="stylesheet" href="/style.css?v=20261222c">
+<link rel="stylesheet" href="/lists.css?v=20261222b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -676,7 +676,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261222j"></script>
+<script src="/app.js?v=20261222k"></script>
 <script src="/profile-edit.js?v=20261220a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1230,10 +1230,10 @@ function render(s){
   // The href is built here rather than left to initNav's data-nav pass: that
   // runs before render() exists to create these, so a data-nav attribute would
   // never be resolved and the link would point at the bare page.
-  var line=function(t,page){
+  var line=function(t,page,before){
     var d=document.createElement(page?'a':'span');
     if(page) d.href=CoasterHub.userPageHref(CoasterHub.currentUser(),page);
-    d.textContent=t; hh.appendChild(d);
+    d.textContent=t; hh.insertBefore(d,before||null); return d;
   };
   // Rides are shown only for a rider who has claimed their page — see the note
   // on claimedSlugs() in worker.js. Unclaimed, the number is one row per
@@ -1242,9 +1242,10 @@ function render(s){
   // page is claimed.
   var showRides = has.rideCounts && s.claimed;
   line(nf(k.credits)+(k.credits===1?' credit.':' credits.'),'count');
-  if(showRides) line(nf(k.rides)+' rides.','count');
+  // Credits, ranked, rides (Carter, 2026-12-22): ranked is out of the credits.
+  var ridesLine = showRides ? line(nf(k.rides)+' rides.','count') : null;
   // A ranking lives in its own table, so it arrives after the count does and the
-  // third line appears a beat later rather than holding up the first two. A
+  // line appears a beat later rather than holding up the other two. A
   // rider with an empty list still gets "0 ranked." — the riders page says 0
   // beside their name too, and a missing line would read as "unknown".
   fetch('/api/rankings/'+encodeURIComponent(CoasterHub.currentUser()||''))
@@ -1253,7 +1254,7 @@ function render(s){
       // Nobody with an empty list gets a "0 ranked." headline (critique, 2026-11-21).
       // A Möbius coaster counted as two credits is two places (s.doubles).
       var dbl=(s.doubles||[]).filter(function(id){ return (d.order||[]).indexOf(id)>=0; }).length;
-      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked.','rankings');
+      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked.','rankings',ridesLine);
       renderTop(d.order||[]);
     })
     .catch(function(){ /* no ranking to report is better than a wrong one */ });

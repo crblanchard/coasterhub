@@ -365,6 +365,14 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 .mlist details.mdl[open] > summary a.nm{color:var(--accent2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .mlist details.mdl[open] > summary a.nm:hover{text-decoration-color:currentColor}
 .mlist .visit .vloc{display:block;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.35;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Whose day it was, on a list of everyone's (/admin, Home's Latest park days). */
+.mlist .visit .mtwo:has(.vwho){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+.vwho{display:block;max-width:100%;margin-top:3px;line-height:1.35}
+.vwho a{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--fg);font-size:.86rem;font-weight:600;text-decoration:none}
+.vwho a:hover{color:var(--accent2)}
+.vwho .rface{margin-left:0}
+.vwho .vat{color:var(--muted);font-size:.86rem}
+.vwho a,.vwho .vat{vertical-align:middle}
 /* A ticket row with a place under the park stacks the two (Carter, 2026-12-01: "below park names"). */
 .mlist .visit .mtwo:has(.vloc){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
 /* Columns that stack on their own, not a grid (Carter, 2026-12-21: "just cause one column
