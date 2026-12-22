@@ -6889,3 +6889,12 @@ share buttons at 24-41%, so the wordmark starts at 20%. The live left-set one wa
 on the edge: "make the spacing not
 messed up like it is on app store currently, remember that". The script refuses
 to write a banner that is off centre or tight in that crop.
+
+## 2026-12-22: Light and dark iPhone icons (1.0.2)
+
+Carter: "is it possible to make light mode/dark mode app icons", then "Add light
+icon". The iPhone app has both (iOS 18+ switches with the phone; the light one is
+the default, so older iPhones show it). Android has no such switch and keeps the dark
+CH icon: a known exception to "the apps stay identical". Files and how they are made:
+`tools/render-light-icon.py`. `tools/render-app-icons.mjs` still draws the OLD pin
+icon over `AppIcon-512@2x.png`: do not run it.

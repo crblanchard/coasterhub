@@ -49,6 +49,8 @@ same push, with the same version number (iOS MARKETING_VERSION = Android
 versionName). Building iOS (`ios.yml`, TestFlight) and Android (`android.yml`, .aab
 on the `android-test` release, uploaded to Play by hand) both follow. Carter plans one
 Play upload near the end of the 14-day closed test (7 of 12 testers on 2026-12-08).
+The one exception: the iPhone has a light and a dark icon, Android only the dark (it has
+no such switch; Carter knows, 2026-12-22).
 **When 1.0.2 is pushed, remind Carter to upload the new App Store header**
 (`app/store-screenshots/header-3840x1646.png` and `header-5244x2950.png`, redone
 2026-12-22, centred). Drop this sentence once he has. **Store banners stay
