@@ -1,0 +1,8 @@
+-- 518, Carter 2026-12-22: "can you make blue fire clones a category? Call it
+-- 'Blue Fire clones'". The nine rides are from Carter's RCDB screenshot. Hand
+-- picked like the Batman clones (model "MACK Launch" also covers other layouts),
+-- so 216 does not list it. RCDB's "Nesterov Loop" at Wonder Island is our
+-- Velikolukskiy Myasokombinat at Divo Ostrov (same park, both opened 2015-05-15).
+INSERT INTO clone_groups (name, note, created) SELECT 'Blue Fire clones', 'MACK Launch, blue fire layout; hand-picked (2026-12-22)', date('now') WHERE NOT EXISTS (SELECT 1 FROM clone_groups WHERE name = 'Blue Fire clones');
+INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM (VALUES ('Battle of Blue Fire','Quancheng Euro Park'),('blue fire Megacoaster','Europa Park'),('Bravest Warrior Roller Coaster','Xuzhou Paradise'),('Giant Digger','Lotte World Adventure Busan - Magic Forest'),('Launch Coaster','Colourful Yunnan Paradise'),('Velikolukskiy Myasokombinat','Divo Ostrov'),('Serpent Dragon','Sochi Park'),('Steam Racers','Wuxi Sunac Land'),('Velociraptor','IMG Worlds of Adventure')) v JOIN coasters c ON c.name = v.column1 AND c.park = v.column2 JOIN clone_groups g ON g.name = 'Blue Fire clones';
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', 'Blue Fire clones', (SELECT COUNT(*) FROM clone_members m JOIN clone_groups g ON g.id = m.group_id WHERE g.name = 'Blue Fire clones'), json_object('made', 1, 'via', '518') WHERE NOT EXISTS (SELECT 1 FROM activity WHERE kind = 'clone_set' AND detail LIKE '%"via":"518"%');

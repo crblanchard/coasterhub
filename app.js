@@ -5431,7 +5431,7 @@
     // nothing): the query and the name compared with every space taken out,
     // a typo or two allowed against the start of the name. Last resort, so
     // it only fills in when everything above found little.
-    if (hits.length < 3 && cq.length >= 4) {
+    if (hits.length < 3 && cq.length >= 4 && !hits.some(function (h) { return h.it.city === nq; })) {
       var tol = cq.length >= 9 ? 2 : 1;
       items.forEach(function (it) {
         if (seenH[it.h]) return;
