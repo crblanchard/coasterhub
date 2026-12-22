@@ -65,7 +65,7 @@
   <div id="loading">Loading&hellip;</div>
   <div id="ui" style="display:none">
     <div class="filters">
-      <input id="q" type="search" placeholder="Search name or park&hellip;" autocomplete="off">
+      <input id="q" type="search" placeholder="Search name, park or city&hellip;" autocomplete="off">
       <select id="f_status"><option value="">Status</option><option value="open">Operating</option><option value="gone">Defunct</option></select>
       <select id="f_type"><option value="">Type</option><option>Steel</option><option>Wood</option></select>
       <select id="f_manu"><option value="">Manufacturer</option></select>
@@ -84,7 +84,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261222a"></script>
+<script src="/app.js?v=20261222b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coasters');
@@ -115,7 +115,7 @@ function draw(){
   var q=$('q').value.trim().toLowerCase(), st=$('f_status').value, ty=$('f_type').value, mf=$('f_manu').value,
       lc=$('f_loc').value, mn=$('f_mine').value, so=$('f_sort').value;
   var list=ALL.filter(function(c){
-    if(q && (c.name+' '+(c.park||'')).toLowerCase().indexOf(q)<0) return false;
+    if(q && (c.name+' '+(c.park||'')).toLowerCase().indexOf(q)<0 && !CoasterHub.cityHit((PARKS[c.park]||{}).city, q)) return false;
     if(st==='open' && c.closed) return false;
     if(st==='gone' && !c.closed) return false;
     if(ty && c.type!==ty) return false;

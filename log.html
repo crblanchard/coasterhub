@@ -507,7 +507,7 @@
            choosePark(). -->
       <select id="park" style="display:none" aria-hidden="true" tabindex="-1"></select>
       <div class="parkbox">
-        <input id="parkq" type="search" placeholder="Search parks or coasters&hellip;"
+        <input id="parkq" type="search" placeholder="Search parks, cities or coasters&hellip;"
                autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"
                role="combobox" aria-autocomplete="list" aria-controls="parkpop" aria-expanded="false">
         <div class="parkpop" id="parkpop" role="listbox"></div>
@@ -621,7 +621,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261222a"></script>
+<script src="/app.js?v=20261222b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -1348,15 +1348,17 @@ function parkPop(open){
   var t=q.value.trim().toLowerCase(), cur=sel().value;
   if(t===cur.toLowerCase()) t='';   // the chosen name is not a search
   var names=Object.keys(PCOUNT).filter(function(p){ return parkPasses(p,true)||p===cur; });
-  if(t) names=names.filter(function(p){ return p.toLowerCase().indexOf(t)>=0; });
+  // A city finds its parks too (Carter, 2026-12-22).
+  var inCity=function(p){ return t && p.toLowerCase().indexOf(t)<0 && CoasterHub.cityHit((PARKS[p]||{}).city, t); };
+  if(t) names=names.filter(function(p){ return p.toLowerCase().indexOf(t)>=0 || inCity(p); });
   // Names that START with what you typed first: "six" should reach the Six
   // Flags parks before "Mystic Six".
   names.sort(function(a,b){
-    if(t){ var d=(a.toLowerCase().indexOf(t)===0?0:1)-(b.toLowerCase().indexOf(t)===0?0:1); if(d) return d; }
+    if(t){ var d=(a.toLowerCase().indexOf(t)===0?0:1)-(b.toLowerCase().indexOf(t)===0?0:1) || (inCity(a)?1:0)-(inCity(b)?1:0); if(d) return d; }
     return a.localeCompare(b);
   });
   var row=function(p,mi){
-    var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+n+(n===1?' coaster':' coasters');
+    var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+(inCity(p)?esc(PARKS[p].city)+' · ':'')+n+(n===1?' coaster':' coasters');
     return '<button type="button" class="pp'+(p===cur?' on':'')+'" role="option" data-p="'+esc(p)+'">'
       +'<span>'+esc(p)+'</span><span class="m">'+meta+'</span></button>';
   };

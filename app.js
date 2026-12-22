@@ -5242,7 +5242,8 @@
         var n = norm(t);
         out.push({ k: k, t: t, sub: sub, h: href, n: n, ini: initials(n), gone: !!(extra && extra.gone),
                    was: (extra && extra.was) || null, moved: (extra && extra.moved) || null,
-                   w: words(t, extra && extra.ctx) });
+                   w: words(t, extra && extra.ctx).concat(extra && extra.city ? norm(extra.city).split(" ") : []),
+                   city: extra && extra.city ? norm(extra.city) : "" });
       };
       // ...and the place's initials, which is how people write parks: "sfdk".
       function words(t, ctx) {
@@ -5285,7 +5286,7 @@
       (((res[0] && res[0].parkAliases) || [])).forEach(function (a) {
         if (!a || !a.p || !a.n || !parks[a.p] || norm(a.n) === norm(a.p)) return;
         var r = (parks[a.p] && parks[a.p].region) || "";
-        out.push({ k: traveling(parks[a.p] || {}) ? "fair" : "park", t: a.p, sub: r, h: parkHref(a.p), n: norm(a.n),
+        out.push({ k: traveling(parks[a.p] || {}) ? "fair" : "park", t: a.p, sub: placeLine(parks[a.p]), h: parkHref(a.p), n: norm(a.n),
                    ini: initials(norm(a.n)), gone: false, was: parkPastName(a.n, a.p) ? a.n : null, moved: null, w: words(a.n, r) });
       });
       // A fair finds the operators who work it, labelled with the fair (Carter,
@@ -5301,7 +5302,9 @@
         var r = (parks[p] && parks[p].region) || "";
         if (r) locs[r] = (locs[r] || 0) + 1;
         // A travelling show is labelled as one (Carter, 2026-11-30: "fair operator instead of park").
-        add(traveling(parks[p] || {}) ? "fair" : "park", p, r || ((pn[p] || 0) + " coasters"), parkHref(p), { ctx: r });
+        // The city too (Carter, 2026-12-22: "search for cities too"): "Sandusky"
+        // finds Cedar Point, and the row says where it is.
+        add(traveling(parks[p] || {}) ? "fair" : "park", p, (r && placeLine(parks[p])) || ((pn[p] || 0) + " coasters"), parkHref(p), { ctx: r, city: (parks[p] || {}).city });
       });
       Object.keys(makers).forEach(function (m) { add("maker", m, makers[m] + " coaster" + (makers[m] === 1 ? "" : "s"), makerHref(m)); });
       Object.keys(models).forEach(function (k) { var x = models[k]; add("model", x.mo, x.m + " \u00b7 " + x.n, makerHref(x.m, x.mo), { ctx: x.m }); });
@@ -5357,6 +5360,16 @@
     }
     return sum;
   }
+  // "Sandusky, Ohio, US": the city in front of the place, where there is one.
+  function placeLine(p) {
+    p = p || {};
+    return p.city && p.city !== p.region ? p.city + (p.region ? ", " + p.region : "") : p.region || "";
+  }
+  // Whether typed text starts a word of a city, from three letters on.
+  function cityHit(city, q) {
+    var c = norm(city), n = norm(q);
+    return !!c && n.length >= 3 && (" " + c).indexOf(" " + n) >= 0;
+  }
   function searchFor(items, q, max) {
     var nq = norm(q), cq = nq.replace(/ /g, "");
     if (!nq) return [];
@@ -5384,6 +5397,11 @@
       // Words across the name and what places it: "joker six flags". Better
       // when the first word starts the name itself.
       else if (toks.length > 1 && it.w && wordsMiss(toks, it.w, false) === 0) sc = it.n.indexOf(toks[0]) === 0 ? 2.5 : 3.5;
+      // A park by its city: after names that match, ahead of loose word matches.
+      if (it.city && (sc < 0 || sc > 2.2)) {
+        if (it.city === nq) sc = 2.2;
+        else if (cityHit(it.city, nq)) sc = sc < 0 ? 2.8 : Math.min(sc, 2.8);
+      }
       if (sc >= 0) { hits.push({ it: it, sc: sc }); seenH[it.h] = 1; }
     });
     // Typos (Carter: "fuzzy return ... when you make a typo things still come
@@ -5393,11 +5411,20 @@
     // Kings Dominion, then every park in the United KINGdom ahead of Magic
     // Kingdom. And one typed word is a typo of the NAME, not of where the row
     // is — only a several-word query reaches into the park and place words.
-    if (hits.length < 3) {
+    // Nor when the query IS a city ("vienna" is not a typo of Vietnam).
+    if (hits.length < 3 && !hits.some(function (h) { return h.it.city === nq; })) {
       items.forEach(function (it) {
         if (seenH[it.h] || !it.w) return;
         var m = wordsMiss(toks, toks.length > 1 ? it.w : it.n.split(" "), true);
         if (m > 0) { hits.push({ it: it, sc: 5 + m }); seenH[it.h] = 1; }
+      });
+    }
+    // A misspelt city, only when no name came close ("sanduksy").
+    if (!hits.length && toks.length === 1) {
+      items.forEach(function (it) {
+        if (!it.city) return;
+        var m = wordsMiss(toks, it.city.split(" "), true);
+        if (m >= 0) { hits.push({ it: it, sc: 5 + m }); seenH[it.h] = 1; }
       });
     }
     // Spaces in the wrong place (Carter, 2026-12-01: "cedar poi nt" found
@@ -5482,7 +5509,7 @@
         var near = !here ? Promise.resolve([]) : fetchParks().then(function (parks) {
           return Object.keys(parks || {}).map(function (n) {
             var p = parks[n]; if (!p || p.lat == null || p.lon == null) return null;
-            return { t: n, sub: p.region || "", mi: milesBetween(here.lat, here.lon, p.lat, p.lon), h: parkHref(n), k: "park" };
+            return { t: n, sub: placeLine(p), mi: milesBetween(here.lat, here.lon, p.lat, p.lon), h: parkHref(n), k: "park" };
           }).filter(Boolean).sort(function (a, b) { return a.mi - b.mi; }).slice(0, 3).map(function (x) {
             x.sub = (x.sub ? x.sub + " \u00b7 " : "") + (x.mi < 10 ? Math.round(x.mi * 10) / 10 : Math.round(x.mi)) + " mi"; return x;
           });
@@ -5611,7 +5638,7 @@
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
-              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
+              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };

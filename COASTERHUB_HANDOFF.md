@@ -6850,3 +6850,11 @@ Carter: "can you build cloudflare stats into /admin?". Nothing on the site track
 
 ### /log date card (2026-12-21)
 Riders were saving old rides as today. Carter: "move the today button down to 'this day' or above it as a separate card. and make the 'No date' button more clear". The hero chip is now `#daycard`: Today / Another day / No date. `placeDay()` puts it above "This day" on desktop and above the park box on phones (that panel is hidden there until something is staged). No date saves `d:null` in day mode; rerides are kept too (Carter: "i still wanna do multiple undated rides"): the server's undated row is one a coaster, so /log sends the rest as `extra`. A "did you ride all of these today?" prompt was tried first and dropped. The "Riding today, or adding coasters you've ridden before?" card (2026-12-01) went the same day: this card replaces it.
+
+## 2026-12-22: search by city
+
+Carter: "do the thing where you can search for cities too". `parks.city` is now searchable in the
+header search, /search, /parks, /coasters, Log's park box and Welcome's park list (`CoasterHub.cityHit`,
+from three letters, at the start of a word). In the site search only the PARK matches by city, never its
+coasters, and a name match still comes first. No city pages, and region still drives every filter.
+Also: "West View Park (Pennsylvania)" was merged into "West View Park" (517).
