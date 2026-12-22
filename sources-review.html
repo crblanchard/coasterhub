@@ -262,8 +262,9 @@ CoasterHub.initNav('sources');
 const NAMES = { manu: 'Manufacturer', model: 'Model', type: 'Steel / wood', h: 'Height', s: 'Speed', l: 'Length',
   inv: 'Inversions', dur: 'Duration', opened: 'Opened', closed: 'Closed' };
 const UNITS = { h: ' ft', l: ' ft', s: ' mph', dur: ' s' };
-const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coasterpedia: 'Coasterpedia', osm: 'OpenStreetMap', enwiki: 'Wikipedia (EN)', dewiki: 'Wikipedia (DE)',
-  frwiki: 'Wikipedia (FR)', nlwiki: 'Wikipedia (NL)', plwiki: 'Wikipedia (PL)', itwiki: 'Wikipedia (IT)', eswiki: 'Wikipedia (ES)', svwiki: 'Wikipedia (SV)', fiwiki: 'Wikipedia (FI)', ptwiki: 'Wikipedia (PT)', jawiki: 'Wikipedia (JA)', kowiki: 'Wikipedia (KO)', zhwiki: 'Wikipedia (ZH)' };const LINK = {
+const SRCS = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coasterpedia: 'Coasterpedia', osm: 'OpenStreetMap', enwiki: 'Wikipedia (EN)', dewiki: 'Wikipedia (DE)',
+  frwiki: 'Wikipedia (FR)', nlwiki: 'Wikipedia (NL)', plwiki: 'Wikipedia (PL)', itwiki: 'Wikipedia (IT)', eswiki: 'Wikipedia (ES)', svwiki: 'Wikipedia (SV)', fiwiki: 'Wikipedia (FI)', ptwiki: 'Wikipedia (PT)', jawiki: 'Wikipedia (JA)', kowiki: 'Wikipedia (KO)', zhwiki: 'Wikipedia (ZH)' };
+const LINKS = {
   wikidata: r => 'https://www.wikidata.org/wiki/' + r,
   // A park-table row's ref is "<park page>#<ride>" (2026-11-30): link the park page.
   coasterpedia: r => 'https://coasterpedia.net/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
@@ -272,7 +273,11 @@ const SRC = { manual: 'Manual', fair: 'Fair ride', wikidata: 'Wikidata', coaster
   // A model-table row's ref is "<article>#<ride>#<park>" (2026-12-20): link the article.
   dewiki: r => 'https://de.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')),
 };
-['fr', 'nl', 'pl', 'it', 'es', 'sv', 'fi', 'pt', 'ja', 'ko', 'zh'].forEach(l => { LINK[l + 'wiki'] = r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')); });
+// Any other Wikipedia by its code ("cswiki"), so a language added to the refresh
+// needs nothing here: one Czech match left the whole tab blank (2026-12-22).
+const anyWiki = (known, make) => new Proxy(known, { get: (o, k) => k in o ? o[k] : /^[a-z]{2,3}wiki$/.test(String(k)) ? make(String(k).slice(0, -4)) : undefined });
+const LINK = anyWiki(LINKS, l => r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')));
+const SRC = anyWiki(SRCS, l => 'Wikipedia (' + l.toUpperCase() + ')');
 const TABS = {
   // Suggest a fix (Carter, 2026-12-17): what riders flagged on a coaster or park
   // page. Done tells the rider "Your fix went in"; Dismiss just closes it.
@@ -558,7 +563,7 @@ const VIEW = {
         const fs = ['manu', 'h', 's', 'l', 'inv', 'opened', 'closed'].filter(k => c.site[k] != null || c.facts[k] != null);
         return '<div class="card"><div class="pair"><div><span class="lab">On the site</span>' + coaster(c) + '</div><div class="arrow">↔</div>'
           + '<div><span class="lab">' + (SRC[c.source] || c.source) + '</span><b>' + esc(c.recName || c.ref) + '</b><small>' + esc(c.recPark || '') + (c.recPark ? ' · ' : '')
-          + '<a class="go" href="' + LINK[c.source](c.ref) + '" target="_blank" rel="noopener">view on ' + (SRC[c.source] || c.source) + ' ↗</a></small></div></div>'
+          + (LINK[c.source] ? '<a class="go" href="' + LINK[c.source](c.ref) + '" target="_blank" rel="noopener">view on ' + (SRC[c.source] || c.source) + ' ↗</a>' : '') + '</small></div></div>'
           + '<div class="why">' + esc(c.reason) + ' · ' + Math.round(c.score * 100) + '% match</div>'
           + (fs.length ? '<table class="mini"><tr><th></th><th>Site</th><th>' + (SRC[c.source] || c.source) + '</th></tr>' + fs.map(k => '<tr><th>' + NAMES[k] + '</th><td>' + val(k, c.site[k]) + '</td><td>' + val(k, c.facts[k]) + '</td></tr>').join('') + '</table>' : '')
           + '<div class="act">' + btn('Same ride: link', { k: 'match', s: c.source, r: c.ref, c: c.coaster_id, d: 'approve' }, 'yes') + btn('Not the same', { k: 'match', s: c.source, r: c.ref, c: c.coaster_id, d: 'reject' }, 'no') + '</div></div>';
