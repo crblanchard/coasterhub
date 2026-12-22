@@ -2776,6 +2776,34 @@ async function adminTraffic(env, days) {
     daily, pages: top.slice(0, 60) });
 }
 
+// Everyone's latest park days, newest visit first (Carter, 2026-12-22: "latest
+// park visits from everyone"). Up to 50 rider-days; a ride is `fresh` when it is
+// that rider's first on that credit, never when they also have it undated. Ahead
+// by a day is allowed for: it is already tomorrow for some riders.
+async function adminVisits(env) {
+  const to = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const { results } = await env.DB.prepare(
+    "WITH v AS (SELECT user_slug, d, MAX(id) AS last FROM rides WHERE d GLOB '????-??-??' AND d <= ? " +
+    "GROUP BY user_slug, d ORDER BY d DESC, last DESC LIMIT 50) " +
+    "SELECT v.user_slug AS slug, u.name AS name, v.d AS d, r.coaster_id AS c, COUNT(*) AS n, COALESCE(s.ride, r.coaster_id) AS k " +
+    "FROM v JOIN rides r ON r.user_slug = v.user_slug AND r.d = v.d LEFT JOIN users u ON u.slug = v.user_slug " +
+    "LEFT JOIN same_ride s ON s.coaster = r.coaster_id " +
+    "GROUP BY v.user_slug, v.d, r.coaster_id ORDER BY v.d DESC, v.last DESC").bind(to).all();
+  const who = [...new Set(results.map((r) => r.slug))], first = {};
+  if (who.length) for (const f of (await env.DB.prepare(
+    "SELECT r.user_slug AS slug, COALESCE(s.ride, r.coaster_id) AS k, MIN(COALESCE(r.d, '')) AS d " +
+    "FROM rides r LEFT JOIN same_ride s ON s.coaster = r.coaster_id " +
+    "WHERE r.user_slug IN (" + who.map(() => "?").join(",") + ") GROUP BY 1, 2").bind(...who).all()).results || [])
+    first[f.slug + "|" + f.k] = f.d;
+  const days = new Map();
+  for (const r of results) {
+    const id = r.slug + "|" + r.d;
+    if (!days.has(id)) days.set(id, { slug: r.slug, name: r.name, d: r.d, rides: [] });
+    days.get(id).rides.push({ c: r.c, n: r.n, fresh: first[r.slug + "|" + r.k] === r.d });
+  }
+  return { ok: true, visits: [...days.values()] };
+}
+
 // /admin's numbers: totals, and every rider with their counts (Carter,
 // 2026-12-01). Shared by the page and by the daily snapshot below.
 async function adminOverview(env) {
@@ -5732,6 +5760,10 @@ export default {
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");
         return json(await adminOverview(env));
+      }
+      if (request.method === "GET" && path === "/api/admin/visits") {
+        try { return json(await adminVisits(env)); }
+        catch (e) { return err(503, "Couldn't read the latest visits: " + e.message); }
       }
       // Page views from Cloudflare's own traffic analytics (adminTraffic).
       if (request.method === "GET" && path === "/api/admin/traffic") {

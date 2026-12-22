@@ -4679,6 +4679,8 @@
     }
     return '<details class="mdl visit' + (stub ? ' tk' : '') + '"><summary>' + stub
       + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span>'
+      // Whose day it was, when the list is everyone's (/admin, 2026-12-22).
+      + (o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a></span>' : '')
       // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
       + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '') + '</span>'
       // "15 rides · 13 coasters": one line here, stacked on a phone so the park keeps its width.

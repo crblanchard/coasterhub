@@ -1110,6 +1110,19 @@ async function main() {
     check("...with every rider's last-active time", r.data.riders.every(x => "seen" in x && "credits" in x));
     check("...and no email addresses anywhere in it", !JSON.stringify(r.data).includes("@example.com"));
     check("...and the site totals", r.data.totals.accounts === 2 && r.data.totals.active.day === 2, JSON.stringify(r.data.totals));
+
+    // Everyone's latest park days, for the tickets at the bottom of /admin.
+    const [ca, cb] = rows(db, "SELECT id FROM coasters ORDER BY id LIMIT 2").map(x => x.id);
+    db.exec("DELETE FROM rides WHERE user_slug IN ('rider','boss')");
+    for (const [u, c, d] of [["rider", ca, "'2026-05-01'"], ["rider", ca, "'2026-05-02'"], ["rider", ca, "'2026-05-02'"], ["rider", cb, "'2026-05-02'"], ["boss", ca, "NULL"], ["boss", ca, "'2026-06-01'"], ["boss", cb, "'2999-01-01'"]])
+      db.exec("INSERT INTO rides (user_slug, coaster_id, d) VALUES ('" + u + "', " + c + ", " + d + ")");
+    r = await callNoPassword(db, "GET", "/api/admin/visits", { cookie: rider });
+    check("the latest visits are admin only", r.status === 401);
+    r = await callNoPassword(db, "GET", "/api/admin/visits", { cookie: boss });
+    const mine = (r.data.visits || []).filter(v => v.slug === "rider" || v.slug === "boss");
+    check("...newest day first, no future or undated ones", mine.map(v => v.slug + v.d).join() === "boss2026-06-01,rider2026-05-02,rider2026-05-01", JSON.stringify(r.data).slice(0, 400));
+    check("...laps counted, and new only the first time", mine.length === 3 && mine[1].name === "Rider" && mine[1].rides.find(x => x.c === ca).n === 2 && !mine[1].rides.find(x => x.c === ca).fresh
+      && mine[1].rides.find(x => x.c === cb).fresh && mine[2].rides[0].fresh && !mine[0].rides[0].fresh);
   }
 
   console.log("\nAdmin accounts open the shared database, so the password is optional");

@@ -13,6 +13,7 @@
 <title>Admin — Coaster Hub</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/style.css?v=20261221e">
+<link rel="stylesheet" href="/lists.css?v=20261221c">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -103,6 +104,15 @@
   .pvrow i{position:absolute;left:0;top:0;bottom:0;background-color:var(--soft);pointer-events:none}
   .pvrow a{position:relative;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none;font-weight:600}
   .pvrow b{position:relative;font-variant-numeric:tabular-nums}
+  /* The latest park days, everyone's (2026-12-22): the visit ticket with its rider on it. */
+  .advis{margin-bottom:30px}
+  .advis .wmore{border:1px solid var(--line);border-radius:12px;background-color:var(--panel)}
+  .advis .wmore:hover{background-color:var(--soft)}
+  .mlist .visit .mtwo:has(.vwho){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+  .vwho{display:block;max-width:100%;margin-top:3px;line-height:1.35}
+  .vwho a{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--fg);font-size:.86rem;font-weight:600;text-decoration:none}
+  .vwho a:hover{color:var(--accent2)}
+  .vwho .rface{margin-left:0}
   .pvmsg{padding:14px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
@@ -170,6 +180,9 @@
     <p class="adsub">From Cloudflare: page loads, counts only, never who. The site&rsquo;s own screenshot runs are left out.</p>
     <div class="adtiles" id="pvtiles"></div>
     <div class="adpv" id="pvlist"><div class="pvmsg">Loading&hellip;</div></div>
+    <!-- Everyone's latest park days (Carter, 2026-12-22), by the day of the visit. -->
+    <div class="adhead adgh"><h2>Latest park visits</h2></div>
+    <div class="advis" id="visits"><div class="pvmsg">Loading&hellip;</div></div>
   </div>
 </div></section>
 
@@ -178,7 +191,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261222c"></script>
+<script src="/app.js?v=20261222d"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('admin');
@@ -199,9 +212,9 @@ function day(s){ var d = when(s); return d ? d.toLocaleDateString(undefined, { m
 
 var DATA = null, SORT = 'seen';
 // The "+N more" lists, opened in a popup over the page.
-var POPS = [];
+var POPS = [], KEEP = {};   // draw() refills POPS; KEEP holds the lists it doesn't draw, by name
 function openPop(i){
-  var p = POPS[i]; if (!p) return;
+  var p = KEEP[i] || POPS[i]; if (!p) return;
   var d = document.createElement('div');
   d.className = 'adpop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', p.title);
   d.innerHTML = '<div class="adpop-box"><div class="adpop-hd"><h2>' + esc(p.title) + '</h2><button type="button" class="adpop-x" aria-label="Close">&times;</button></div><div class="adpop-body">' + p.html + '</div></div>';
@@ -210,11 +223,12 @@ function openPop(i){
   d.addEventListener('click', function(e){ if (e.target === d || e.target.closest('.adpop-x')) close(); });
   document.addEventListener('keydown', key);
   document.body.appendChild(d);
+  if (p.coasters) CoasterHub.openableCoasters(d.querySelector('.adpop-body'));
   d.querySelector('.adpop-x').focus();
 }
 document.addEventListener('click', function(e){
   var b = e.target.closest('[data-pop]'); if (!b) return;
-  e.stopPropagation(); openPop(+b.getAttribute('data-pop'));
+  e.stopPropagation(); openPop(b.getAttribute('data-pop'));
 }, true);
 function draw(){
   var t = DATA.totals;
@@ -320,7 +334,7 @@ fetch('/api/admin/overview', { credentials: 'same-origin' })
   .then(function(x){
     if (x.status === 401) { $('gate').innerHTML = 'Admins only. <a href="/account" style="color:var(--accent2)">Sign in</a> with an admin account to see this.'; return; }
     if (!x.d || !x.d.ok) { $('gate').textContent = (x.d && x.d.error) || 'Couldn\u2019t load the dashboard.'; return; }
-    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7);
+    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7); visits();
   })
   .catch(function(){ $('gate').textContent = 'Couldn\u2019t load the dashboard.'; });
 // Page views: Cloudflare's count by page (worker adminTraffic).
@@ -336,14 +350,43 @@ function pageViews(d){
       $('pvtiles').innerHTML = [[n(x.views), 'page views'], [n(x.visits), 'visits'], [x.pages.length >= 60 ? '60+' : n(x.pages.length), 'pages seen']]
         .map(function(t){ return '<div class="adtile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
       var top = x.pages[0] ? x.pages[0].views : 1;
-      $('pvlist').innerHTML = (x.pages.length ? x.pages.map(function(p){
+      var rows = x.pages.map(function(p){
         return '<div class="pvrow"><i style="width:' + Math.max(1, Math.round(p.views / top * 100)) + '%"></i><a href="' + esc(p.path) + '">' + esc(p.path) + '</a><b>' + n(p.views) + '</b></div>';
-      }).join('') : '<div class="pvmsg">No page views in that range.</div>')
+      });
+      // The top ten here, the rest in a popup, like Riders (Carter, 2026-12-22).
+      KEEP.views = { title: 'Page views', html: '<div class="adpv" style="margin:0">' + rows.join('') + '</div>' };
+      $('pvlist').innerHTML = (rows.length ? rows.slice(0, 10).join('') + (rows.length > 10 ? '<button type="button" class="wmore" data-pop="views">+' + n(rows.length - 10) + ' more</button>' : '') : '<div class="pvmsg">No page views in that range.</div>')
         + (x.missing ? '<div class="pvmsg">' + x.missing + ' of the ' + x.days + ' days couldn\u2019t be read' + (x.note ? ' (' + esc(x.note) + ')' : '') + '.</div>' : '');
     })
     .catch(function(){ $('pvlist').innerHTML = '<div class="pvmsg">Couldn\u2019t load page views.</div>'; });
 }
 $('pvrange').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) pageViews(+b.getAttribute('data-d')); });
+// Everyone's latest park days as visit tickets (worker adminVisits).
+function visits(){
+  Promise.all([fetch('/api/admin/visits', { credentials: 'same-origin' }).then(function(r){ return r.json(); }),
+    CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.fetchUsers().catch(function(){})]).then(function(a){
+    var V = a[0], by = {}, P = a[2] || {};
+    if (!V || !V.ok) throw new Error((V && V.error) || '');
+    a[1].coasters.forEach(function(c){ by[c.id] = c; });
+    var pl = function(n, w){ return nf(n) + ' ' + w + (n === 1 ? '' : 's'); };
+    var uniq = function(l){ return l.filter(function(x, i){ return x && l.indexOf(x) === i; }); };
+    var T = V.visits.map(function(v){
+      var rows = v.rides.map(function(r){ return { c: by[r.c], n: r.n, fresh: r.fresh }; }).filter(function(r){ return r.c; })
+        .sort(function(x, y){ return String(x.c.name).localeCompare(String(y.c.name)); });
+      if (!rows.length) return '';
+      var pk = uniq(rows.map(function(r){ return r.c.park; }));
+      rows.forEach(function(r){ r.ctx = pk.length > 1 ? 'park' : 'model'; });
+      return CoasterHub.visitRow({ title: pk.join(' & '), parts: pk, iso: v.d, date: day(v.d), who: { slug: v.slug, name: v.name || v.slug },
+        loc: uniq(pk.map(function(p){ return (P[p] || {}).region; })).join(' \u00b7 '),
+        right: pl(rows.reduce(function(n, r){ return n + r.n; }, 0), 'ride') + ' \u00b7 ' + pl(rows.length, 'coaster'), rows: rows });
+    }).filter(Boolean);
+    var box = function(l){ return '<div class="mlist vlist">' + l.join('') + '</div>'; };
+    KEEP.visits = { title: 'Latest park visits', html: box(T), coasters: true };
+    $('visits').innerHTML = T.length ? box(T.slice(0, 10)) + (T.length > 10 ? '<button type="button" class="wmore" data-pop="visits">+' + nf(T.length - 10) + ' more</button>' : '')
+      : '<div class="pvmsg">No dated park days yet.</div>';
+    CoasterHub.openableCoasters($('visits'));
+  }).catch(function(e){ $('visits').innerHTML = '<div class="pvmsg">' + esc((e && e.message) || 'Couldn\u2019t load the latest visits.') + '</div>'; });
+}
 // Growth: week by week since the start (DATA.growth, worker adminOverview).
 // Riders is a running total; the rest are counts per week.
 var GK = 'riders', GR = 'all';
