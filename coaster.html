@@ -333,7 +333,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261222g"></script>
+<script src="/app.js?v=20261222h"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -722,7 +722,12 @@ function more(S){
       var mo=pick(function(x){ return x.manu===S.manu && (x.model===M || (x.xmodels||[]).indexOf(M)>=0); });
       // The maker in front unless the model already says it (Carter, 2026-12-20:
       // "More Kiddie coasters" was only SBF Visa's, so say "SBF Visa").
-      var lbl=(String(M).toLowerCase().indexOf(String(S.manu).toLowerCase())>=0 ? '' : S.manu+' ')+plural(M);
+      // Models shorten the maker, to one of its words or its initials: not
+      // "Wisdom Rides Wisdom Miner Mike", nor "Bolliger & Mabillard B&M Invert"
+      // (2026-12-22).
+      var ks=String(S.manu).toLowerCase().split(' '), m1=String(M).toLowerCase().split(' ')[0];
+      var said=String(M).toLowerCase().indexOf(ks.join(' '))>=0 || ks.indexOf(m1)>=0 || ks.map(function(w){ return w[0]; }).join('')===m1;
+      var lbl=(said ? '' : S.manu+' ')+plural(M);
       if(mo.length) html+='<div class="sect morehd"><span>More <a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">'+esc(lbl)+'</a></span><a href="'+esc(CoasterHub.makerHref(S.manu,M))+'">Model page &rarr;</a></div>'
         +fold(mo, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'place'}); });
     });

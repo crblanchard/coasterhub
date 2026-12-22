@@ -3313,7 +3313,12 @@
         var rode = base.filter(function (c) { return hasAny(y.rides, c); }).length, left = base.length - rode;
         // No word "operating" in it: the Operating tile right beside it says
         // what the number is out of, and with it the line wrapped on a phone.
-        bits.push(!rode ? (cs.some(function (c) { return hasAny(y.rides, c); }) ? "None of the " + base.length + " yet" : none || "Not been yet")
+        // Only defunct ones ridden: say so. "None of the 7 yet" beside a rank
+        // read as a contradiction (Carter, 2026-12-22: "a little vague").
+        var gone = {};
+        if (!rode) cs.forEach(function (c) { if (hasAny(y.rides, c)) gone[rideKey(c)] = 1; });
+        gone = Object.keys(gone).length;
+        bits.push(!rode ? (gone ? "You&rsquo;ve ridden <b>" + gone + "</b> that " + (gone > 1 ? "are" : "is") + " now defunct" : none || "Not been yet")
           : !left ? "You&rsquo;ve ridden all <b>" + base.length + "</b>"
           // No "N to go" (Carter, 2026-10-05: "Remove 6 to go").
           : "You&rsquo;ve ridden <b>" + rode + "</b> of " + base.length);
