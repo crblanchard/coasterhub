@@ -50,9 +50,11 @@ versionName). Building iOS (`ios.yml`, TestFlight) and Android (`android.yml`, .
 on the `android-test` release, uploaded to Play by hand) both follow. Carter plans one
 Play upload near the end of the 14-day closed test (7 of 12 testers on 2026-12-08).
 **When 1.0.2 is pushed, remind Carter to upload the new App Store header**
-(`app/store-screenshots/header-3840x1646.png` and `header-5244x2950.png`, made
-2026-12-08: the wordmark now sits inside the phone's centre crop instead of on
-its left edge). Drop this note once he has.
+(`app/store-screenshots/header-3840x1646.png` and `header-5244x2950.png`, redone
+2026-12-22 in the screenshots' teal). Drop this sentence once he has. **Store banners stay
+centred:** a phone shows only a ~1.55:1 centre crop of the header, and a left-set logo got
+jammed on its edge (Carter, 2026-12-22: "make the spacing not messed up ... remember that").
+`make-banners.mjs` checks it.
 
 ## The impeccable design skill
 

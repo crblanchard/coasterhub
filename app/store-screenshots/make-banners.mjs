@@ -5,9 +5,13 @@ const D = dirname(fileURLToPath(import.meta.url));
 // The skyline goes in inline so its tower, past the viewBox edge, still shows.
 writeFileSync(D + "/.header-built.html", readFileSync(D + "/header.html", "utf8").replace("<!--SKY-->", readFileSync(D + "/skyline-paint-day.svg", "utf8")));
 const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
-for (const [w, h, out, hash] of [[1024, 500, "../play-assets/feature-1024x500.png", ""], [3840, 1646, "header-3840x1646.png", "#safe"], [5244, 2950, "header-5244x2950.png", "#safe"]]) {
+for (const [w, h, out] of [[1024, 500, "../play-assets/feature-1024x500.png"], [3840, 1646, "header-3840x1646.png"], [5244, 2950, "header-5244x2950.png"]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
-  await p.goto("file://" + D + "/.header-built.html" + hash); await p.waitForTimeout(500);
+  await p.goto("file://" + D + "/.header-built.html"); await p.waitForTimeout(500);
+  // Centred, and clear of the edges of the phone's 1.55:1 centre crop?
+  const m = await p.evaluate(() => [...document.querySelectorAll(".c img,.c p")].map((e) => { const r = e.getBoundingClientRect(), c = Math.min(innerWidth, innerHeight * 1.55);
+    return { off: Math.round((r.left + r.right - innerWidth) / 2), edge: +((c - r.width) / 2 / c).toFixed(3) }; }));
+  if (m.some((x) => Math.abs(x.off) > 2 || x.edge < 0.08)) throw new Error(out + " would crop badly on a phone: " + JSON.stringify(m));
   await p.screenshot({ path: D + "/" + out }); await p.close(); console.log("wrote", out);
 }
 await b.close();

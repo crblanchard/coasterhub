@@ -1,23 +1,20 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-/* Store banners (App Store header, Google Play feature graphic), 2026-12-08:
-   the CH wordmark and the site's current skyline, drawn once (Carter: "don't
-   duplicate the skyline"). Rendered at each size by make-banners.mjs. */
+/* Store banners (App Store header, Google Play feature graphic), 2026-12-22:
+   the same teal and lettering as the screenshots (words.html). EVERYTHING IS
+   CENTRED, both ways, and the wordmark and line stay inside the middle 1.55:1:
+   a phone's App Store shows only a centre crop of the header, and a wordmark
+   set to the left sat jammed on its edge (Carter, 2026-12-08 and 2026-12-22:
+   "make the spacing not messed up like it is on app store currently").
+   make-banners.mjs renders each size and checks the crop. */
 @font-face{font-family:Archivo;src:url(../../fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
 html,body{margin:0}
-.b{position:relative;width:100vw;height:100vh;overflow:hidden;
-  background:linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%)}
-.safe{position:absolute;top:0;bottom:0;left:0;right:0}
-/* The App Store shows its header on a phone as a centre crop about 1.55:1
-   (Carter, 2026-12-08: the wordmark sat on the left edge). The Apple sizes
-   (#safe) lay out inside that crop; Play's feature graphic shows whole. */
-.safe.on{left:50%;right:auto;width:min(100vw,155vh);transform:translateX(-50%)}
-.sky{position:absolute;bottom:-.5%;right:4%;height:58%;aspect-ratio:662/200;overflow:visible}
+.b{position:relative;width:100vw;height:100vh;overflow:hidden;background-color:#0f6a7b}
+.sky{position:absolute;bottom:-.5%;left:50%;height:40%;aspect-ratio:662/200;transform:translateX(-71%)/* the drawing sits right of its box */;opacity:.3;filter:brightness(0) invert(1)}
 .sky svg{width:100%;height:100%;overflow:visible}
-.c{position:absolute;left:7%;top:40%;transform:translateY(-50%)}
-.c img{display:block;height:19vh;width:auto}
-p{white-space:nowrap;margin:3.6vh 0 0 1.2vh;font-family:Archivo;font-weight:650;font-stretch:100%;font-size:6.4vh;color:#2a3a46;letter-spacing:-.01em}
+.c{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5.5vh}
+.c img{display:block;height:23vh;width:auto}
+p{white-space:nowrap;margin:0;font-family:Archivo;font-weight:900;font-stretch:88%;font-size:10.4vh;line-height:1;color:#fff;letter-spacing:-.01em}
 </style></head><body><div class="b">
-<div class="safe" id="s"><div class="sky"><!--SKY--></div>
-<div class="c"><img src="wordmark.png" alt="Coaster Hub"><p>Track, rank &amp; log every coaster.</p></div>
-</div></div>
-<script>if(location.hash==='#safe') document.getElementById('s').className='safe on';</script></body></html>
+<div class="sky"><!--SKY--></div>
+<div class="c"><img src="wordmark-dark.png" alt="Coaster Hub"><p>TRACK. RANK. LOG.</p></div>
+</div></body></html>
