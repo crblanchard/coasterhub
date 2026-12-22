@@ -3704,7 +3704,8 @@ async function photoEvents(env) {
   return out.map(g => ({ id: g.id, at: g.at, actor: g.slug, kind: "photos", subject: null, n: g.n,
                          detail: JSON.stringify({ of: [...g.of.values()] }) }));
 }
-async function getActivity(env, limit, ridersOnly, fold) {
+// `actor`: only what that one rider did, the You tab on /updates (2026-12-22).
+async function getActivity(env, limit, ridersOnly, fold, actor) {
   const foldKinds = Object.keys(FOLD_KINDS);
   fold = fold && !ridersOnly;
   let { results } = await env.DB.prepare(
@@ -3712,8 +3713,9 @@ async function getActivity(env, limit, ridersOnly, fold) {
     "WHERE kind NOT IN (" + FEED_HIDDEN.map(() => "?").join(",") + ") " +
     (ridersOnly ? "AND kind IN (" + RIDER_FEED_KINDS.map(() => "?").join(",") + ") " : "") +
     (fold ? "AND kind NOT IN (" + foldKinds.map(() => "?").join(",") + ") " : "") +
+    (actor ? "AND actor = ? " : "") +
     "ORDER BY at DESC, id DESC LIMIT ?"
-  ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), ...(fold ? foldKinds : []), limit).all();
+  ).bind(...FEED_HIDDEN, ...(ridersOnly ? RIDER_FEED_KINDS : []), ...(fold ? foldKinds : []), ...(actor ? [actor] : []), limit).all();
   if (fold) {
     // Every coaster row back to the oldest of the others (three days of margin:
     // the two `at` formats sort apart, and a chained batch can run long), so a
@@ -3722,12 +3724,12 @@ async function getActivity(env, limit, ridersOnly, fold) {
     const since = isNaN(oldest) ? "" : new Date(oldest - 3 * 86400000).toISOString().slice(0, 10);
     const fr = await env.DB.prepare(
       "SELECT id, at, actor, kind, subject, n, detail FROM activity WHERE kind IN (" +
-      foldKinds.map(() => "?").join(",") + ") AND at >= ? ORDER BY at DESC, id DESC LIMIT 5000"
-    ).bind(...foldKinds, since).all();
+      foldKinds.map(() => "?").join(",") + ") AND at >= ? " + (actor ? "AND actor = ? " : "") + "ORDER BY at DESC, id DESC LIMIT 5000"
+    ).bind(...foldKinds, since, ...(actor ? [actor] : [])).all();
     results = results.concat(foldActivity(fr.results))
       .sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
   }
-  const pics = await photoEvents(env);
+  const pics = (await photoEvents(env)).filter(e => !actor || e.actor === actor);
   if (pics.length) results = results.concat(pics).sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
   const names = await env.DB.prepare("SELECT slug, name FROM users").all();
   const by = {};
@@ -4702,7 +4704,7 @@ export default {
       // Public read: the feed says what changed, never who is allowed to change it.
       if (request.method === "GET" && path === "/api/activity") {
         const n = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 500);
-        return json(await getActivity(env, n, url.searchParams.get("riders") === "1", url.searchParams.get("fold") === "1"));
+        return json(await getActivity(env, n, url.searchParams.get("riders") === "1", url.searchParams.get("fold") === "1", (url.searchParams.get("actor") || "").toLowerCase()));
       }
       const um = path.match(/^\/api\/user\/([a-z0-9-]+)$/i);
       if (request.method === "GET" && um) {

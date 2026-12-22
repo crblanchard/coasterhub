@@ -481,6 +481,10 @@
     var noteEl = opts.note || null, filterEl = opts.filter || null;
     var limit = opts.limit || 0;
     var EVENTS = [], FILTER = 'all';
+    // The You filter (Carter, 2026-12-22: "everything you've done"): your own
+    // rows, read on their own the first time it is opened, and all of them
+    // rather than the last `days`. null until they arrive.
+    var MINE = null, ME = null;
     var WHO = null, NOT = null;
     // Local midnight at the start of the oldest day still in the window.
     var SINCE = 0;
@@ -489,8 +493,10 @@
 
     function render(){
       // "joined" and "created an account" for the same rider are one event.
-      var claimed = {}; EVENTS.forEach(function(e){ if (e.kind === 'claimed' && e.actor) claimed[e.actor] = 1; });
-      var list = groupRuns(EVENTS.filter(function(e){
+      var you = FILTER === 'you', ALL = you ? MINE : EVENTS;
+      if (!ALL) { feedEl.innerHTML = '<div class="empty">Loading&hellip;</div>'; return; }
+      var claimed = {}; ALL.forEach(function(e){ if (e.kind === 'claimed' && e.actor) claimed[e.actor] = 1; });
+      var list = groupRuns(ALL.filter(function(e){
         if (e.kind === 'user_added' && e.actor && claimed[e.actor]) return false;
         if (WHO && !(e.actor && WHO[e.actor])) return false;
         // Only what riders did to their own counts: an admin adding coasters
@@ -498,6 +504,7 @@
         // (Carter, 2026-11-20: "the 'you & friends' list shows new coasters").
         if (WHO && !RIDER_KINDS[e.kind]) return false;
         if (NOT && e.actor && NOT[e.actor]) return false;
+        if (you) return true;
         if (SINCE && atTime(e.at) < SINCE) return false;
         if (FILTER === 'riders')   return !!RIDER_KINDS[e.kind];
         if (FILTER === 'site')     return e.kind === 'site_update';
@@ -507,7 +514,7 @@
       list = foldAdds(list);
       if (limit) list = list.slice(0, limit);
       if (!list.length){
-        feedEl.innerHTML = '<div class="empty">' + esc(opts.empty || 'Nothing here yet.') + '</div>';
+        feedEl.innerHTML = '<div class="empty">' + esc(you ? 'Nothing yet. Log a day or rank a few coasters and it shows up here.' : opts.empty || 'Nothing here yet.') + '</div>';
         if (opts.onEmpty) opts.onEmpty();
         return;
       }
@@ -541,12 +548,29 @@
             x.classList.toggle('on', x === b);
           });
           FILTER = b.getAttribute('data-f');
+          if (FILTER === 'you') loadMine();
           render();
         });
       });
+      // Signed out there is no You to show.
+      var yb = filterEl.querySelector('[data-f="you"]');
+      if (yb && global.CoasterHub && global.CoasterHub.me) global.CoasterHub.me().then(function(a){
+        ME = (a && a.slug) || null; yb.hidden = !ME;
+      }).catch(function(){});
     }
 
+    function loadMine(){
+      if (!ME) return;
+      fetch('/api/activity?limit=500&fold=1&actor=' + encodeURIComponent(ME))
+        .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); })
+        .then(function(j){
+          MINE = (j.events || []).sort(function(a, b){ return atTime(b.at) - atTime(a.at); });
+          if (FILTER === 'you') render();
+        })
+        .catch(function(){ if (!MINE && FILTER === 'you') feedEl.innerHTML = '<div class="empty">Couldn&rsquo;t load your changes.</div>'; });
+    }
     function load(quiet){
+      if (FILTER === 'you') loadMine();
       // A short list (the home page) needs only enough rows to fold into its few
       // lines, not the 300 /changes reads: ranking saves and credit bursts fold
       // together, so a few rows per line is plenty.
@@ -622,7 +646,7 @@
           COASTER_PARK[c.name] = Object.prototype.hasOwnProperty.call(COASTER_PARK, c.name)
             ? null : (c.park || null);
         });
-        if (EVENTS.length) render();
+        if (EVENTS.length || MINE) render();
       }).catch(function(){});
     }
 

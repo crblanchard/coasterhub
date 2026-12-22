@@ -22,6 +22,9 @@
 <meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
 <style>
   .seg{margin-bottom:18px}   /* the pill is style.css's one switch (2026-11-21) */
+  /* Five with You: the row is the width of the phone, not wider (2026-12-22). */
+  @media (max-width:480px){ #filter{display:flex} #filter > button{flex:1 1 auto;padding-left:4px;padding-right:4px} }
+  @media (max-width:380px){ #filter > button{font-size:.8rem} }
   /* The feed's own rules live in style.css now, beside changes-feed.js which
      draws them — /riders shows the same rows. What is left here is this page's
      filter bar and the note above it. */
@@ -59,6 +62,7 @@
          behind them are unchanged — `riders` is what changes-feed.js matches
          against RIDER_KINDS, and renaming a label is not a reason to rename a
          thing that works. -->
+    <button data-f="you" hidden>You</button>
     <button data-f="all" class="on">Everything</button>
     <button data-f="riders">Users</button>
     <button data-f="database">Database</button>
@@ -74,7 +78,7 @@
 </div></footer>
 
 <script src="/app.js?v=20261222h"></script>
-<script src="/changes-feed.js?v=20261222a"></script>
+<script src="/changes-feed.js?v=20261222b"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('updates');
