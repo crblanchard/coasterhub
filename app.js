@@ -4731,10 +4731,12 @@
         if (!rows.length) return "";
         var pk = rows.map(function (r) { return r.c.park; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; });
         rows.forEach(function (r) { r.ctx = pk.length > 1 ? "park" : "model"; });
+        var nw = rows.filter(function (r) { return r.fresh; }).length;   // credits new that day (Carter, 2026-12-22)
         return visitRow({ title: pk.join(" & "), parts: pk, iso: v.d, date: v.d,
           who: { slug: v.slug, name: v.name || v.slug },
           loc: pk.map(function (p) { return (P[p] || {}).region; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; }).join(" \u00b7 "),
-          right: pl(rows.reduce(function (n, r) { return n + r.n; }, 0), "ride") + " \u00b7 " + pl(rows.length, "coaster"), rows: rows });
+          right: pl(rows.reduce(function (n, r) { return n + r.n; }, 0), "ride") + " \u00b7 " + pl(rows.length, "coaster")
+            + (nw ? " \u00b7 " + nw + " new" : ""), rows: rows });
       }).filter(Boolean).slice(0, max || 3);
       box.innerHTML = T.join("");
       if (T.length) openableCoasters(box);

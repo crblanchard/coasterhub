@@ -186,7 +186,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261222l"></script>
+<script src="/app.js?v=20261222m"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('admin');
@@ -373,7 +373,8 @@ function visits(){
       rows.forEach(function(r){ r.ctx = pk.length > 1 ? 'park' : 'model'; });
       return CoasterHub.visitRow({ title: pk.join(' & '), parts: pk, iso: v.d, date: day(v.d), who: { slug: v.slug, name: v.name || v.slug },
         loc: uniq(pk.map(function(p){ return (P[p] || {}).region; })).join(' \u00b7 '),
-        right: pl(rows.reduce(function(n, r){ return n + r.n; }, 0), 'ride') + ' \u00b7 ' + pl(rows.length, 'coaster'), rows: rows });
+        right: pl(rows.reduce(function(n, r){ return n + r.n; }, 0), 'ride') + ' \u00b7 ' + pl(rows.length, 'coaster')
+          + (rows.some(function(r){ return r.fresh; }) ? ' \u00b7 ' + rows.filter(function(r){ return r.fresh; }).length + ' new' : ''), rows: rows });
     }).filter(Boolean);
     var box = function(l){ return '<div class="mlist vlist">' + l.join('') + '</div>'; };
     KEEP.visits = { title: 'Latest park visits', html: box(T), coasters: true };
