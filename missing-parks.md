@@ -184,7 +184,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Malibu Jack's (Lafayette) (Indiana, US)
 - Malibu Jack's (Louisville) (Kentucky, US)
 - Mardi Gras (ship)
-- Mariebergsskogen (Sweden)
 - Markstein Grand-Ballon (France)
 - Massanutten Family Adventure Park (Virginia, US)
 - Mattel City (Arizona, US)
@@ -435,3 +434,5 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Magic Planet (Alexandria) and (6th of October City), Egypt: pins estimated at City Centre Alexandria and Mall of Egypt (2026-12-14).
 - RM Roma Land (Dammam): pin estimated in central Dammam (2026-12-14).
 - Motor World (Virginia Beach, VA): pin estimated from 700 South Birdneck Road (2026-12-21, 505).
+- Hull Zoological Gardens (Spring Bank, Hull) and Fairworld Seaton Carew (the village): pins moved to estimates in the right town (2026-12-22, 516). Parque Japonés (Argentina) is pinned in Escobar, but its sources say Buenos Aires.
+- West View Park and West View Park (Pennsylvania) look like one park in two rows; asked Carter about merging (2026-12-22).
