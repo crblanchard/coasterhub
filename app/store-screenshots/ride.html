@@ -22,7 +22,7 @@ for(let x=-20;x<7940;x+=44){const a=ang(x);line(x,y(x),x-Math.sin(a)*52,y(x)+Mat
 for(const[off,w,k]of[[0,24,'#e8692a'],[52,30,'#0f6a7b']]){let d='M';for(let x=-50;x<=7970;x+=10){const a=ang(x);d+=`${x-Math.sin(a)*off} ${y(x)+Math.cos(a)*off} L`}o+=`<path d="${d.slice(0,-1)}" fill=none stroke="${k}" stroke-width=${w} />`}
 document.body.insertAdjacentHTML('beforeend',`<svg width=7920 height=${HH} viewBox="0 0 7920 ${HH}">${o}</svg>`);
 const SRC={1:'1-home',2:'2-log',3:'3-pick',4:'4-global',7:'5-coaster',6:'6-days-dark'};
-[1,2,3,4,7,6].forEach((n,i)=>{const w=K*(n==7?890:n==3?880:985),H=w*({2:816/402,3:2069/1108,7:2344/950,6:816/402}[n]||2250/1108);let x=W*i+660;for(let k=0;k<30;k++)x=W*i+660-Math.sin(ang(x))*H/2;const a=ang(x),L=70;let wh='';
+[1,2,3,4,7,6].forEach((n,i)=>{const w=K*(n==7?890:n==3?880:985),H=w*({2:816/402,4:2438/1206,3:2069/1108,7:2344/950,6:816/402}[n]||2250/1108);let x=W*i+660;for(let k=0;k<30;k++)x=W*i+660-Math.sin(ang(x))*H/2;const a=ang(x),L=70;let wh='';
 for(const k of[-.33,.33]){const cx=x+Math.cos(a)*w*k,cy=y(cx)-30;wh+=`<circle cx=${cx} cy=${cy} r=40 fill="#15181d"/><circle cx=${cx} cy=${cy} r=15 fill="#ffcd1f"/>`}
 document.body.insertAdjacentHTML('beforeend',`<svg width=7920 height=${HH}>${wh}</svg><div class=c style="width:${w}px;left:${x-w/2}px;bottom:${HH-y(x)+44}px;transform:rotate(${a}rad)"><img src=screens/${SRC[n]}.png></div>`)});
 </script>
