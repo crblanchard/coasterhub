@@ -124,6 +124,10 @@ var MSLUG=decodeURIComponent(PM[2]||'').toLowerCase();
 
 // Whose ticks: the signed-in rider, as on /count's park view. Signed out, no
 // ticks and no "you have ridden".
+// /category/<slug>: one category, Batman clones (Carter, 2026-12-22). The same
+// page as a model's, so it lives here; its members come from /api/clones.
+var CSLUG=decodeURIComponent((location.pathname.match(/^\/category\/([^\/]+)/)||[])[1]||'').toLowerCase();
+var cats=CSLUG ? fetch('/api/clones').then(function(r){ if(!r.ok) throw new Error('clones '+r.status); return r.json(); }) : null;
 var mine=CoasterHub.me().then(function(a){
   if(!(a && a.slug)) return null;
   return CoasterHub.fetchRides(a.slug).then(function(l){
@@ -134,7 +138,7 @@ var mine=CoasterHub.me().then(function(a){
 var PARKS={};
 // Every coaster row on the page opens in place (CoasterHub.openableCoasters).
 CoasterHub.openableCoasters(document.getElementById('body'));
-Promise.all([CoasterHub.fetchCoasters(), mine, CoasterHub.fetchParks().catch(function(){ return {}; })]).then(function(res){
+Promise.all([CoasterHub.fetchCoasters(), mine, CoasterHub.fetchParks().catch(function(){ return {}; }), cats]).then(function(res){
   var coasters=res[0].coasters, MINE=res[1]; PARKS=res[2]||{};
   var BY={};
   coasters.forEach(function(c){
@@ -143,7 +147,13 @@ Promise.all([CoasterHub.fetchCoasters(), mine, CoasterHub.fetchParks().catch(fun
   });
   $('loading').style.display='none';
   $('ui').style.display='block';
-  if(!SLUG) return index(BY, MINE);
+  if(CSLUG){
+    var cat=((res[3]&&res[3].groups)||[]).filter(function(g){ return CoasterHub.slugify(g.name)===CSLUG; })[0];
+    var ccs=cat ? coasters.filter(function(c){ return cat.ids.indexOf(c.id)>=0; }) : [];
+    if(ccs.length) return category(cat, ccs, MINE);
+    $('none').innerHTML='<div class="missing"><strong>No category at that address.</strong><p>A coaster\u2019s page links to the category it is in.</p></div>';
+  }
+  if(!SLUG && !CSLUG) return index(BY, MINE);
   var name=Object.keys(BY).filter(function(m){ return CoasterHub.slugify(m)===SLUG; })[0];
   if(!name){
     $('ui').style.display='none'; $('none').style.display='block';
@@ -325,6 +335,10 @@ function model(maker, mo, cs, MINE){
   document.title=mo+' — '+maker+' — Coaster Hub';
   CoasterHub.kindLine($('hero_sub'), 'Model', maker, CoasterHub.makerHref(maker));
   CoasterHub.crumbs($('crumb'), [['Manufacturers','/manufacturers'],[maker, CoasterHub.makerHref(maker)],[mo]]);
+  listing(cs, MINE);
+}
+// Everything under the heading, the same on a model's page and a category's.
+function listing(cs, MINE){
   CoasterHub.youStrip($('you'), cs, null, 'Not ridden yet');
   var open=cs.filter(CoasterHub.isLive).length;
   $('tiles').innerHTML=tile(open,'Operating')+(CoasterHub.goneCount(cs) ? tile(CoasterHub.goneCount(cs),'Defunct') : '')
@@ -338,6 +352,18 @@ function model(maker, mo, cs, MINE){
     +'<div id="ranked"></div>';
   CoasterHub.foldList($('instlist'), 10);
   CoasterHub.rankSection($('ranked'), cs, {model:false, fold:5});
+}
+// One category: a model page for a hand-kept set. The maker and model show only
+// when every ride shares them (Wacky Worms have dozens of makers).
+function category(g, cs, MINE){
+  var all=function(k){ var v=cs[0][k]; return v && cs.every(function(c){ return c[k]===v; }) ? v : null; };
+  var maker=all('manu'), mo=maker && all('model');
+  document.querySelector('.hero h1').textContent=g.name;
+  document.title=g.name+' — Coaster Hub';
+  CoasterHub.kindLine($('hero_sub'), 'Category', maker, maker && CoasterHub.makerHref(maker));
+  CoasterHub.crumbs($('crumb'), [['Manufacturers','/manufacturers'], maker && [maker, CoasterHub.makerHref(maker)],
+    mo && [mo, CoasterHub.makerHref(maker, mo)], [g.name]]);
+  listing(cs, MINE);
 }
 // A ride's models: its own, then any more it is (c.xmodels, coaster_models:
 // Objectif Mars is an Intamin Spinner and a Multi Dimension Coaster; Carter,

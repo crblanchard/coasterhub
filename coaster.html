@@ -210,6 +210,7 @@
   @media (max-width:640px){ .cphoto img{border-radius:12px} }
   .former b{color:var(--fg);font-weight:600}
   .former a{text-decoration:none}
+  .former a.catlink{color:var(--accent2);font-weight:600}
   .former a:hover b{color:var(--accent2)}
   .cnotes[hidden]{display:none}
   .cnotes ul{margin:0;padding:12px 16px 12px 32px;border:1px dashed var(--line);border-radius:12px;background-color:var(--panel);color:var(--muted);font-size:.88rem;line-height:1.5}
@@ -498,7 +499,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     var ids=ROWS.map(function(x){ return x.id; });
     var gs=((j&&j.groups)||[]).filter(function(g){ return (g.ids||[]).some(function(id){ return ids.indexOf(id)>=0; }); });
     if(!gs.length) return;
-    $('catline').innerHTML=(gs.length>1?'Categories: ':'Category: ')+gs.map(function(g){ return '<b>'+esc(g.name)+'</b>'; }).join(', ');
+    $('catline').innerHTML=(gs.length>1?'Categories: ':'Category: ')+gs.map(function(g){ return '<a class="catlink" href="/category/'+esc(CoasterHub.slugify(g.name))+'">'+esc(g.name)+'</a>'; }).join(', ');
     $('catline').style.display=''; $('facts').style.display='';
   }).catch(function(){});
   // The numbers as one strip. A flag only when it is in the top 10 of the

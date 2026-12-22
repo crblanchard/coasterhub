@@ -418,6 +418,7 @@ function prettyPage(path) {
   if (/^\/park\/[^/]+\/[^/]+$/.test(p)) return "/coaster";
   if (/^\/park\/[^/]+$/.test(p)) return "/park";
   if (p === "/manufacturers" || /^\/manufacturer\/[^/]+(\/[^/]+)?$/.test(p)) return "/manufacturer";
+  if (/^\/category\/[^/]+$/.test(p)) return "/manufacturer";
   if (p === "/locations" || /^\/location\/[^/]+$/.test(p)) return "/location";
   if (p === "/qc/models") return "/qc-models";
   if ((m = p.match(/^\/user\/[^/]+\/(credits|rankings|map|add)$/))) return "/" + m[1];
@@ -1056,7 +1057,7 @@ const RESERVED_SLUGS = new Set(["api","user","users","admin","new","all","everyo
   "changes","updates","database","qc","sitemap","index","account","accounts","login","logout",
   "signup","signin","profile","riders","me","auth","session","settings",
   // Pages at the site root that a rider slug would shadow (2026-09-27).
-  "welcome","install","map","locations","manufacturers",
+  "welcome","install","map","locations","manufacturers","category",
   "explore"]);
 function slugify(s) {
   return String(s == null ? "" : s).toLowerCase()

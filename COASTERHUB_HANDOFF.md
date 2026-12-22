@@ -6900,13 +6900,16 @@ on (Carter: "sure"; `ic_launcher_monochrome`, from `tools/render-android-icons.p
 `tools/render-light-icon.py`. `tools/render-app-icons.mjs` still draws the OLD pin
 icon over `AppIcon-512@2x.png`: do not run it.
 
-## 2026-12-22: Category pages, previewed but not built
+## 2026-12-22: Category pages
 
 Carter asked to see "Batman clones" from a coaster's page, ranked, in the model page's
-style, "not sure if i want to generate all of those but just to see". Previewed:
-`/category/<slug>` served by manufacturer.html (one page for every category, nothing to
-generate: the members come from /api/clones), with the coaster page's Category line as
-a link. Not on the site until Carter says so; it also needs a `_redirects` line.
+style; previewed, then "Add category pages". `/category/<slug>` is served by
+manufacturer.html (`category()`, sharing `listing()` with the model page): one page for
+every category, nothing to generate, members from /api/clones, so a new category or
+member shows by itself. The slug comes from the category's name, so renaming one moves
+its page. The coaster page's Category line links there. Maker and model show only when
+every ride shares them (Wacky Worms do not). The address is routed in three places:
+`_redirects`, `prettyPage` in the Worker, `tools/dev-server.mjs`.
 
 Same day: inside a /rankings category, every ride showed the FIRST ride's photo and POV
 (the lookup used the row's id; `data-cid` on `.rstats.mst` now), and the photo + POV

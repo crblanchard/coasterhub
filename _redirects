@@ -56,6 +56,9 @@
 /manufacturer/:maker/:model  /manufacturer 200
 /manufacturer/:maker  /manufacturer 200
 
+# A category (Batman clones), in the model page's layout (2026-12-22).
+/category/:cat        /manufacturer 200
+
 # A state or a country, and the list of them (2026-09-24).
 /locations            /location   200
 /location/:loc        /location   200
