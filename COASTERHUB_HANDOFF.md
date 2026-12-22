@@ -6899,3 +6899,15 @@ CH icon, plus a one-color themed version for Android 13+ riders who turn themed 
 on (Carter: "sure"; `ic_launcher_monochrome`, from `tools/render-android-icons.py`): a known exception to "the apps stay identical". Files and how they are made:
 `tools/render-light-icon.py`. `tools/render-app-icons.mjs` still draws the OLD pin
 icon over `AppIcon-512@2x.png`: do not run it.
+
+## 2026-12-22: Category pages, previewed but not built
+
+Carter asked to see "Batman clones" from a coaster's page, ranked, in the model page's
+style, "not sure if i want to generate all of those but just to see". Previewed:
+`/category/<slug>` served by manufacturer.html (one page for every category, nothing to
+generate: the members come from /api/clones), with the coaster page's Category line as
+a link. Not on the site until Carter says so; it also needs a `_redirects` line.
+
+Same day: inside a /rankings category, every ride showed the FIRST ride's photo and POV
+(the lookup used the row's id; `data-cid` on `.rstats.mst` now), and the photo + POV
+stack only went beside the stats in `.cx` rows, so /rankings was a single column.

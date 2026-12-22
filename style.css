@@ -1402,7 +1402,7 @@ img.hhphoto.ph{display:block;--hh:min(24vh,220px);height:var(--hh);width:min(100
   .hasphoto > img.cxphoto.ph{aspect-ratio:auto;height:auto;max-height:640px}
   .hasphoto > div.pgal.cxgal > .pgtrack{aspect-ratio:var(--ar,3/2);max-height:640px}
   /* With a POV, the photo and the video share one stack on the right (app.js cxSide). */
-  .cx.hasphoto > div.cxside.cxside{grid-column:2;grid-row:1 / span 2;align-self:center;min-width:0}
+  .hasphoto > div.cxside.cxside.cxside{grid-column:2;grid-row:1 / span 2;align-self:center;min-width:0}
   .cxside > div.pgal.cxgal{max-width:none;margin:4px 0 0}
   .cxside > div.pgal.cxgal > .pgtrack{aspect-ratio:var(--ar,3/2);max-height:640px}
   .cxside > div.cxpov{margin-top:14px}
