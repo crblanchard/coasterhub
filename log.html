@@ -1922,7 +1922,7 @@ function showDay(){
     $('baskethead').textContent = d ? 'This day' : 'No date';
     $('save').textContent = d ? 'Save day' : 'Save rides';
   }
-  $('datehint').textContent = 'For past rides when you don\u2019t know the day. Rerides count too.';
+  $('datehint').textContent = 'For past rides when you don\u2019t know the day. Rerides are still counted.';
 }
 function setDay(d){ $('date').value=d; $('date').dispatchEvent(new Event('change',{bubbles:true})); }
 function placeDay(){
