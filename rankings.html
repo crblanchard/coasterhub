@@ -499,6 +499,8 @@
      inside it (Carter, 2026-12-09: "numbers bleed" out of an open row). A
      shadow, not a margin, so nothing in the row moves when it opens. */
   #mine.readonly #ranklist .rrow.tap.open,#shared .srow:has(.stog[aria-expanded="true"]){box-shadow:-14px 0 0 var(--soft)}
+  /* The hover band reaches out under the number too (Carter, 2026-12-22). */
+  @media (hover:hover){ #shared .stog:hover{box-shadow:-14px 0 0 var(--tint)} }
   /* An empty flag slot, the flag's width. */
   .rfl0{width:20px;height:1px}
   @media (max-width:560px){ .rfl0{width:17px} }
