@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- The store pictures (Carter, 2026-12-22: "something like Snapchat where we can say LOG RANK
+     COMPARE FOLLOW PLAN", phones "always the same size", the teal). make-words.mjs renders it. -->
+<meta charset=utf8><style>
+@font-face{font-family:A;src:url(../../fonts/archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}body{width:10560px;height:100vh;display:flex;overflow:hidden}
+.p{position:relative;width:1320px;height:100%;flex:none;text-align:center;color:var(--ink)}
+.p h1{position:absolute;left:0;right:0;top:var(--wt);font-family:A;font-weight:900;font-stretch:88%;font-size:226px;line-height:1;letter-spacing:-.025em}
+.p p{position:absolute;left:0;right:0;top:calc(var(--wt) + 246px);font-family:A;font-weight:600;font-size:57px;line-height:1.2;letter-spacing:-.01em}
+.f{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--fb);width:calc(var(--fw) + 36px);border:18px solid #15171b;border-radius:112px;overflow:hidden;background-color:#15171b}
+.f img{display:block;width:100%;border-radius:94px}</style><body><script>
+const q=new URLSearchParams(location.search),H=+q.get('h')||2868,g=H<2700;
+const T=['#0f6a7b','#ffffff'];document.body.style.cssText=`--wt:${g?120:170}px;--fw:${g?960:1010}px;--fb:${g?110:150}px`;
+[['LOG','Add a park day in seconds','log'],['RANK','Two coasters. Pick the better one.','rank'],['COMPARE','Your list against everyone’s','compare'],['FOLLOW','See what your friends are riding','follow'],['PLAN','Map a trip around new credits','plan'],['EXPLORE','Stats for every coaster','explore'],['COUNT','All your credits in one place','count'],['RELIVE','Every park day you’ve logged','relive']].forEach(([w,s,i],n)=>{const k=T;
+document.body.insertAdjacentHTML('beforeend',`<div class=p style="background-color:${k[0]};--ink:${k[1]}"><h1>${w}</h1><p>${s}</p><div class=f><img src=screens/${n+1}-${i}.png></div></div>`)});
+</script>

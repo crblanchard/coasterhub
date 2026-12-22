@@ -6867,15 +6867,14 @@ rethemes and moved rides kept as two rows (Chimelong's Dive Coaster, Hulk, Big T
 Not merged, unsure: Fantasiana's Unknown (2) beside Fridolin's, Harbour Park's Nicky's Circus beside
 Circus Clown, Dreamworld's Sky Coaster beside Kenny's Forest Flyer.
 
-## 2026-12-22: Store pictures are one ride
+## 2026-12-22: Store pictures are one word each
 
-Carter: "all the AI app store preview photos look the same with screenshots over
-a blank color and text above. could we do something different", then picked
-"Finish the ride version" over plain full-bleed screenshots. Six pictures, no
-captions: each screen is a car on one continuous coaster track, morning to night,
-ending on dark mode. `app/store-screenshots/ride.html` draws it, `make-ride.mjs`
-cuts it into App Store sizes (1320x2868, 1206x2622) and Play's (1206x2412, in
-`app/play-assets`, zipped as `play-screenshots.zip`). `screens/` holds the six
-app screens; swap a file there and rerun to refresh one (a new shape also needs
-its ratio changed in ride.html). The older nine captioned panels are in git
-history; `make.py` made them and is no longer used for the panels.
+Eight panels, flat teal (#0f6a7b), one big word and a line under it, and a phone
+of the same size in every picture: LOG, RANK, COMPARE, FOLLOW, PLAN, EXPLORE,
+COUNT, RELIVE. Carter sent Snapchat's and Strava's as references ("something like
+Snapchat where we can say LOG RANK COMPARE FOLLOW PLAN", phones "always the same
+size") and picked teal over yellow, orange and mixed. The nine captioned
+sky-blue panels before it read as "so AI"; screens tilted as coaster cars on one
+track were made the same day and he liked them less. `words.html` +
+`make-words.mjs` in `app/store-screenshots` make the App Store sizes and Play's;
+to refresh one, replace its file in `screens/` (1206x2438, status bar cut off).
