@@ -231,13 +231,13 @@
     color:var(--paint);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
   .sc .v small{font-size:.5em;font-weight:700;font-stretch:100%;letter-spacing:0;margin-left:3px;color:var(--fg)}
   .sc .cap{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
-  .sc em{position:absolute;top:12px;right:12px;font-style:normal;font-size:.7rem;font-weight:700;color:var(--onaccent);
+  /* The "#10 fastest" flag sits under the number, on a phone and a computer
+     alike: beside the label it ran over it ("TOP SPEE…", Carter, 2026-11-26
+     and 2026-12-22). */
+  .sc em{display:inline-block;margin-top:9px;font-style:normal;font-size:.7rem;font-weight:700;color:var(--onaccent);
     background-color:var(--accentfill);border-radius:999px;padding:2px 8px}
   .gone .sc .v{color:var(--muted)}
   @media (max-width:560px){ .stats2{grid-template-columns:1fr 1fr;gap:10px} .sc .v{font-size:1.6rem} .sc:last-child:nth-child(odd){grid-column:1 / -1} }
-  /* Phones: the "#10 fastest" flag sits under the number, not over the label
-     ("TOP SPEE…", Carter, 2026-11-26). */
-  @media (max-width:560px){ .sc em{position:static;display:inline-block;margin-top:8px} }
   /* You and this ride, under the facts: your place, your rides, first ride, and Log. */
   .youcard{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin:6px 0 4px;padding:14px 18px;border-radius:14px;
     background-color:var(--paint-tint);border:1px solid var(--line)}
