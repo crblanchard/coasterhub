@@ -353,16 +353,16 @@ function listing(cs, MINE){
   CoasterHub.foldList($('instlist'), 10);
   CoasterHub.rankSection($('ranked'), cs, {model:false, fold:5});
 }
-// One category: a model page for a hand-kept set. The maker and model show only
+// One category: a model page for a hand-kept set. The maker shows only
 // when every ride shares them (Wacky Worms have dozens of makers).
 function category(g, cs, MINE){
   var all=function(k){ var v=cs[0][k]; return v && cs.every(function(c){ return c[k]===v; }) ? v : null; };
-  var maker=all('manu'), mo=maker && all('model');
+  var maker=all('manu');
   document.querySelector('.hero h1').textContent=g.name;
   document.title=g.name+' — Coaster Hub';
   CoasterHub.kindLine($('hero_sub'), 'Category', maker, maker && CoasterHub.makerHref(maker));
-  CoasterHub.crumbs($('crumb'), [['Manufacturers','/manufacturers'], maker && [maker, CoasterHub.makerHref(maker)],
-    mo && [mo, CoasterHub.makerHref(maker, mo)], [g.name]]);
+  // Under /category, the list of them (Carter, 2026-12-22).
+  CoasterHub.crumbs($('crumb'), [['Categories','/category'],[g.name]]);
   listing(cs, MINE);
 }
 // A ride's models: its own, then any more it is (c.xmodels, coaster_models:

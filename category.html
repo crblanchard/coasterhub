@@ -54,6 +54,12 @@
   /* A Coaster Hub category is the same on everybody's list. That is the fact
      worth marking; one you wrote yourself is just your list. */
   .seal{flex:none;color:var(--accent2);margin-left:6px}
+  /* Its own page, /category/<slug> (Carter, 2026-12-22: "from here let me click
+     into the categories"): the open one's name, and a link at the top. */
+  .cat .nm a.t{color:inherit;text-decoration:none}
+  .cat .nm a.t:hover{color:var(--accent2)}
+  .catgo{display:inline-block;margin:0 0 8px;font-size:.86rem;font-weight:600;color:var(--accent2);text-decoration:none}
+  #gatelist{margin-top:14px}
   .chev{flex:none;color:var(--muted);transition:transform .15s ease}
   .cat.open .chev{transform:rotate(180deg)}
   @media (prefers-reduced-motion: reduce){ .chev{transition:none} }
@@ -120,6 +126,7 @@
   <div id="gate" style="display:none">
     <p class="note">Categories belong to a rider, so you need to be signed in as
       one. <a href="/account" style="color:var(--accent2);font-weight:700">Sign in</a>.</p>
+    <div id="gatelist"></div>
   </div>
 
   <div id="ui" style="display:none">
@@ -220,6 +227,9 @@ function savePrefs(){
    should say so rather than let them wonder why their list did not change. */
 function ridden(g){ return g.ids.filter(function(id){ return RIDDEN[id]; }).length; }
 
+// Only the site's categories have a page; a rider's own do not.
+function pageOf(g){ return '/category/'+CoasterHub.slugify(g.name); }
+
 function catCard(g){
   var open=OPEN[g.key], n=ridden(g), own=!g.official;
   var h='<div class="cat'+(open?' open':'')+(g.off?' dim':'')+'" data-key="'+g.key+'">'
@@ -227,7 +237,7 @@ function catCard(g){
       +' aria-label="Use this category"></label>'
     +'<span class="nm" data-open="'+g.key+'" role="button" tabindex="0" '
       +'aria-expanded="'+(open?'true':'false')+'">'
-      +'<b><span class="t">'+esc(g.name)+'</span>'+(g.official?SEAL:'')+CHEV+'</b>'
+      +'<b>'+(open&&g.official ? '<a class="t" href="'+esc(pageOf(g))+'">'+esc(g.name)+'</a>' : '<span class="t">'+esc(g.name)+'</span>')+(g.official?SEAL:'')+CHEV+'</b>'
       +'<span>'+n+' of '+g.ids.length+' ridden'
       +(g.note?' · '+esc(g.note):'')+'</span></span>';
   if(open){
@@ -239,6 +249,7 @@ function catCard(g){
       return (RIDDEN[b]?1:0)-(RIDDEN[a]?1:0)
         || (x.park||'').localeCompare(y.park||'') || (x.name||'').localeCompare(y.name||''); });
     h+='<div class="body">'
+      +(g.official?'<a class="catgo" href="'+esc(pageOf(g))+'">Category page &rarr;</a>':'')
       +rows.map(function(id){ var c=BY[id]||{};
         return '<div class="mrow'+(RIDDEN[id]?'':' unridden')+'">'
           +'<span class="mp">'+esc(c.name||('#'+id))
@@ -327,8 +338,8 @@ function wire(){
 
   document.querySelectorAll('[data-open]').forEach(function(el){
     var go=function(){ var k=el.dataset.open; OPEN[k]=!OPEN[k]; render(); };
-    el.onclick=go;
-    el.onkeydown=function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); go(); } };
+    el.onclick=function(e){ if(!e.target.closest('a')) go(); };
+    el.onkeydown=function(e){ if(e.target.closest('a')) return; if(e.key===' '||e.key==='Enter'){ e.preventDefault(); go(); } };
   });
 
   document.querySelectorAll('[data-drop]').forEach(function(b){ b.onclick=function(){
@@ -415,7 +426,15 @@ $('more').onclick=function(){ SHOWALL=!SHOWALL; render(); };
 // ---- boot -----------------------------------------------------------------
 CoasterHub.me().then(function(acct){
   if(!acct || !acct.slug){ $('hero_p').textContent='Sign in to set these up.';
-    $('gate').style.display='block'; return; }
+    $('gate').style.display='block';
+    // Signed out there is nothing to switch on, but the pages are open to all.
+    api('GET','/api/clones').then(function(j){
+      $('gatelist').innerHTML=(j.groups||[]).filter(function(g){ return g.ids.length; })
+        .sort(function(a,b){ return a.name.localeCompare(b.name); })
+        .map(function(g){ return '<div class="cat"><span class="nm"><b><a class="t" href="'+esc(pageOf(g))+'">'+esc(g.name)+'</a></b>'
+          +'<span>'+g.ids.length+' coasters</span></span></div>'; }).join('');
+    }).catch(function(){});
+    return; }
   SLUG=acct.slug;
   return Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(),
                       CoasterHub.fetchUser(SLUG), api('GET','/api/categories/'+SLUG)])

@@ -6906,7 +6906,8 @@ Carter asked to see "Batman clones" from a coaster's page, ranked, in the model 
 style; previewed, then "Add category pages". `/category/<slug>` is served by
 manufacturer.html (`category()`, sharing `listing()` with the model page): one page for
 every category, nothing to generate, members from /api/clones, so a new category or
-member shows by itself. The slug comes from the category's name, so renaming one moves
+member shows by itself. The list page moved from /categories to `/category` (category.html;
+old address 301s) so they sit under it, and an opened category there links to its page. The slug comes from the category's name, so renaming one moves
 its page. The coaster page's Category line links there. Maker and model show only when
 every ride shares them (Wacky Worms do not). The address is routed in three places:
 `_redirects`, `prettyPage` in the Worker, `tools/dev-server.mjs`.

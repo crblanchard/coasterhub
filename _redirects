@@ -56,6 +56,8 @@
 /manufacturer/:maker/:model  /manufacturer 200
 /manufacturer/:maker  /manufacturer 200
 
+# The list was /categories until 2026-12-22; each one's page sits under it.
+/categories           /category    301
 # A category (Batman clones), in the model page's layout (2026-12-22).
 /category/:cat        /manufacturer 200
 
