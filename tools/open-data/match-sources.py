@@ -76,7 +76,8 @@ freq = collections.Counter(c['manu'] for c in coasters if c.get('manu'))
 ours = sorted(freq, key=lambda m: (-len(sq(m)), -freq[m]))
 def maker(v):
     # "Unknown" is no maker (Carter, 2026-12-10): offer nothing.
-    if re.match(r'\s*(unknown|\?|n/?a)\b', str(v or ''), re.I): return None
+    # Nor is "?", "unbekannt" or "Eigenbau" (2026-12-22: nine rides showed "?").
+    if re.match(r'\s*((unknown|unbekannt|inconnu|onbekend|nieznan\w*|eigenbau|n/?a)\b|[?–-]+\s*$)', str(v or ''), re.I): return None
     s = sq(v)
     for m in ours:
         if sq(m) and (sq(m) in s or (len(s) > 4 and s in sq(m))): return m
@@ -582,6 +583,13 @@ def de_table_rows():
     def maker_in(title):
         s = sq(title)
         return next((m for m in ours if len(sq(m)) >= 4 and sq(m) in s), None)
+    # A model page's first sentence names its maker ("... des Herstellers [[Pinfari]]").
+    # That wins over DE_MAKER, which had the Pinfari, Interpark, SBF and Fabbri models
+    # down as Zamperla and put it on dozens of rides (Carter, 2026-12-22).
+    def maker_on_page(text):
+        lead = text[max(0, text.find("'''")):][:700]
+        m = re.search(r"Hersteller[sn]?\s+\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", lead)
+        return m.group(1) if m else None
     seen, count = set(), collections.Counter()
     for line in open(p):
         r = json.loads(line)
@@ -599,6 +607,8 @@ def de_table_rows():
             maker0 = next((m for pat, m in DE_MAKER if re.match(pat, r['title'])), None)
             model0 = re.sub(r'\s*\((?:Achterbahn|Achterbahnmodell|transportable Achterbahn)\)$', '', r['title'])
             is_maker = bool(re.match(r'^(Pinfari|Bolliger|Intamin|Gerstlauer|Premier Rides|S&S|Chance Rides)', r['title']))
+            # S&S pages say "S&S – Sansei Technologies"; the site calls that S&S Sansei.
+            if not is_maker and maker0 != 'S&S': maker0 = maker_on_page(r['text']) or maker0
         else:
             # "Vekoma Junior Coaster", "Gerstlauer Euro-Fighter": the maker is in the title.
             maker0, model0, is_maker = maker_in(r['title']), None, False

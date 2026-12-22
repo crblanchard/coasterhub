@@ -6,6 +6,17 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 
 ---
 
+## 2026-12-22: Wikipedia approvals that overwrote good data (migrations 510-514)
+
+The Dec 20-21 Sources approvals took opening years and makers from Wikipedia's model
+tables over values already on the site. Carter checked a sample: the originals were
+right, so all 21 years and 17 makers went back ("keep all the originals not the new
+ones"). An approval changes `opened` but not `yr`, so `yr <> year(opened)` finds this
+kind of overwrite. Two causes, both in the reader: "Unknown" matched "Unknown" on name
+and park alone, and model pages got a maker from a wrong hand-made list (Pinfari's Z47
+as Zamperla). The maker now comes from the page itself. Treat a source that disagrees
+with a filled value as a question, not a correction.
+
 ## Project at a glance
 
 - **What it is:** static site (HTML/CSS/vanilla JS) visualising roller-coaster counts for
