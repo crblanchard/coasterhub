@@ -6858,3 +6858,11 @@ header search, /search, /parks, /coasters, Log's park box and Welcome's park lis
 from three letters, at the start of a word). In the site search only the PARK matches by city, never its
 coasters, and a name match still comes first. No city pages, and region still drives every filter.
 Also: "West View Park (Pennsylvania)" was merged into "West View Park" (517).
+
+## 2026-12-22: duplicate coasters, a third pass
+
+Eleven same-park pairs merged (521) after Carter saw Zmey Gorynych beside Serpent Dragon (520). Found
+by pairing coasters in one park with the same length plus height or speed. Left alone on purpose:
+rethemes and moved rides kept as two rows (Chimelong's Dive Coaster, Hulk, Big Thunder, Alpenexpress).
+Not merged, unsure: Fantasiana's Unknown (2) beside Fridolin's, Harbour Park's Nicky's Circus beside
+Circus Clown, Dreamworld's Sky Coaster beside Kenny's Forest Flyer.
