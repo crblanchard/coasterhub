@@ -2290,7 +2290,6 @@ async function addOpenCoaster(env, acct, park, name, refs, day) {
     for (const fr of (await env.DB.prepare("SELECT field, value, prec, cites_rcdb FROM open_record_facts WHERE source = ? AND ref = ?").bind(r.source, r.ref).all()).results)
       if (!facts[fr.field] && !openBlank(fr.value)) facts[fr.field] = { ...fr, source: r.source, ref: r.ref };
   }
-  const nid = ((await env.DB.prepare("SELECT MAX(id) AS m FROM coasters").first()) || {}).m + 1;
   const g = k => facts[k] ? facts[k].value : null, num = k => facts[k] ? +facts[k].value : null;
   const opened = g("opened"), closed = g("closed");
   // The maker in the site's own spelling when it is a company the site already
@@ -2316,11 +2315,13 @@ async function addOpenCoaster(env, acct, park, name, refs, day) {
     if (hit) model = hit.model;
   }
   if (!model) delete facts.model;
-  await env.DB.prepare(
-    "INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, laps, yr, opened, openedPrec, closed, closedPrec) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?)")
-    .bind(nid, name, park, g("type"), g("manu"), model, num("h"), num("s"), num("l"), num("inv"), num("dur"),
+  // The id is taken inside the insert: read first, two adds at once got the
+  // same one and the second failed (2026-12-22).
+  const nid = (await env.DB.prepare(
+    "INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, laps, yr, opened, openedPrec, closed, closedPrec) VALUES ((SELECT COALESCE(MAX(id), 0) + 1 FROM coasters), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(name, park, g("type"), g("manu"), model, num("h"), num("s"), num("l"), num("inv"), num("dur"),
           opened ? +String(opened).slice(0, 4) : null, opened, opened ? (facts.opened.prec || precOf(opened)) : null,
-          closed, closed ? (facts.closed.prec || precOf(closed)) : null).run();
+          closed, closed ? (facts.closed.prec || precOf(closed)) : null).first()).id;
   const st = [];
   for (const r of refs) {
     st.push(env.DB.prepare("INSERT OR REPLACE INTO open_links (coaster_id, source, ref, method, added) VALUES (?, ?, ?, 'added', ?)").bind(nid, r.source, r.ref, day));

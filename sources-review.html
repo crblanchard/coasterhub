@@ -163,6 +163,11 @@
     .act{display:flex;flex-wrap:wrap;gap:8px}
     .act button{margin:0}
   }
+  /* Saves in progress and any that failed; above the phone's tab bar. */
+  #savebar{position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(380px,calc(100vw - 32px));max-height:40vh;overflow:auto;background-color:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.85rem;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  #savebar[hidden]{display:none}
+  #savebar .bad{margin:4px 0;color:var(--fg)}
+  @media (max-width:680px){ #savebar{bottom:calc(84px + env(safe-area-inset-bottom))} }
   .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
   .controls input[type=search],.controls select{background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:9px 12px;border-radius:10px;font-size:.9rem}
   .controls input[type=search]{min-width:220px;flex:1}
@@ -248,6 +253,7 @@
     <div id="list"></div>
     <button id="more" hidden>Show more</button>
   </div>
+  <div id="savebar" role="status" hidden></div>
 </div></section>
 
 <script src="/app.js?v=20261222h"></script>
@@ -327,6 +333,8 @@ function parkHead(park) {
 // link it to another coaster ... thirteen and th13teen at Alton Towers are
 // the same"): links every source page on the card to that coaster, and the
 // card leaves the list.
+// The next card slides up under the pointer, so a double click must not decide it too.
+document.addEventListener('click', e => { if (Date.now() - ACTED < 350 && e.target.closest('#list button')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 function sameAs(a) {
   const cs = (BYPARK[a.park] || []).slice().sort((x, y) => x.name.localeCompare(y.name));
   if (!cs.length) return '';
@@ -340,8 +348,8 @@ document.addEventListener('change', e => {
   const cid = +s.value;
   const many = refs.map(r => ({ kind: 'match', source: r.source, ref: r.ref, coaster_id: cid, decision: 'approve' }))
     .concat([{ kind: 'add', source: refs[0].source, ref: refs[0].ref, decision: 'reject', note: 'same ride as #' + cid }]);
-  s.disabled = true;
-  after(post('/api/open-review', { many }), null).finally(() => { s.disabled = false; });
+  const it = D.adds.find(a => a.refs[0].source === refs[0].source && a.refs[0].ref === refs[0].ref);
+  act('adds', it, () => post('/api/open-review', { many }), { done: () => { STALE = true; } });
 });
 // "Or it's a park already on the site" on a New parks card (Carter,
 // 2026-11-20: "make it so when i match parks i can search for them"): a
@@ -419,6 +427,7 @@ function go(t, first) {
   $('tab-h').innerHTML = TABS[t].h; $('tab-p').innerHTML = TABS[t].p;
   $('filt').innerHTML = TABS[t].f.map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('');
   LIMIT = 100; render();
+  if (STALE) again();
 }
 function recent10() {
   const r = D.recent || [];
@@ -608,15 +617,75 @@ const VIEW = {
     + '<a class="go" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=' + encodeURIComponent(r.name + ' ' + r.park) + '+roller+coaster">web</a></td></tr>').join('') + '</tbody></table></div>',
 };
 
-function post(url, body) {
-  return fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-    .then(r => r.json().then(j => r.ok ? j : Promise.reject(j.error || r.status)));
+function post(url, body, method) {
+  return fetch(url, { method: method || 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+    .then(r => r.text().then(t => {
+      let j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (r.ok && j) return j;
+      // busy: worth another try (the database was overloaded, or Cloudflare's own error page).
+      const e = new Error(r.status >= 500 || r.status === 429 || !j ? 'the site was too busy' : String(j.error || r.status));
+      e.busy = r.status >= 500 || r.status === 429 || !j; throw e;
+    }), () => { const e = new Error('no connection'); e.busy = true; throw e; });
+}
+// A decision takes its card away at once and saves behind it (Carter,
+// 2026-12-22: "i get so many errors on sources review can i make rides
+// disappear faster after i click a response"). Every click used to download
+// the whole review again before the card went, which overloaded the database,
+// and a failed download read as "Could not save" on a decision that had saved.
+// Saves go one at a time, in order. A busy one is tried again; one that still
+// fails puts its card back and says so at the foot of the page.
+//   drop   [list on D, the item]      job(retry)  does the save
+let Q = Promise.resolve(), PENDING = 0, ACTS = 0, ACTED = 0, STALE = false;
+const FAILED = [];
+const nap = ms => new Promise(r => setTimeout(r, ms));
+function saveBar() {
+  const n = PENDING, bar = $('savebar');
+  bar.hidden = !n && !FAILED.length;
+  bar.innerHTML = (n ? '<div>Saving ' + n + '&hellip;</div>' : '')
+    + FAILED.map(f => '<div class="bad"><b>' + esc(f.name) + '</b> did not save: ' + esc(f.why) + '</div>').join('')
+    + (FAILED.length ? '<button type="button" class="ghost" data-saveok>OK</button>' : '');
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-saveok]')) { FAILED.length = 0; saveBar(); } });
+window.addEventListener('beforeunload', e => { if (PENDING) { e.preventDefault(); e.returnValue = ''; } });
+const recount = k => { if (D.counts && k in D.counts) D.counts[k] = D[k].length; };
+function act(k, item, job, opt) {
+  opt = opt || {};
+  const list = D[k] || [], at = list.indexOf(item);
+  if (at < 0) return;
+  list.splice(at, 1); recount(k); ACTS++; ACTED = Date.now(); PENDING++;
+  render(); saveBar();
+  Q = Q.then(async () => {
+    for (let t = 0; ; t++) {
+      try { await job(t > 0); if (opt.done) opt.done(); break; }
+      catch (err) {
+        if (err.busy && !opt.once && t < 3) { await nap([1500, 4000, 9000][t]); continue; }
+        const l = D[k] || (D[k] = []);
+        if (!l.includes(item)) l.splice(Math.min(at, l.length), 0, item);
+        recount(k); render();
+        FAILED.push({ name: item.name || item.coaster || item.park || 'That one', why: err.message === 'admins only' ? 'sign in as an admin first' : err.message });
+        break;
+      }
+    }
+    PENDING--; saveBar();
+  });
+}
+// The whole list again: after a bulk run, or on changing tab once a match was
+// linked (its stats then turn up under Blanks). Never over a save in progress.
+async function refresh() {
+  for (let t = 0; t < 3; t++) {
+    await Q;
+    const n = ACTS, d = await load();
+    if (n !== ACTS) continue;
+    D = d; STALE = false; render(); return;
+  }
 }
 function after(p, b) {
   if (b) b.disabled = true;
-  return p.then(load).then(d => { D = d; render(); })
-    .catch(err => { if (b) b.disabled = false; alert(err === 'admins only' ? 'Sign in as an admin to make changes.' : 'Could not save: ' + err); });
+  return p.then(() => refresh().catch(() => { STALE = true; alert('Saved, but the list could not be refreshed. Reload the page in a minute.'); }),
+    err => alert(err.message === 'admins only' ? 'Sign in as an admin to make changes.' : 'Could not save: ' + err.message))
+    .finally(() => { if (b) b.disabled = false; });
 }
+const again = () => refresh().catch(() => { STALE = true; });
 function payload(b) {
   const x = { kind: b.dataset.a, id: +b.dataset.id || undefined, field: b.dataset.f, source: b.dataset.s, value: b.dataset.v, park: b.dataset.park, name: b.dataset.name };
   if (b.dataset.refs) x.refs = JSON.parse(b.dataset.refs);
@@ -624,20 +693,20 @@ function payload(b) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('#list button[data-fx]'); if (!b) return;
-  after(post('/api/fixes/' + b.dataset.id, { decision: b.dataset.fx }), b);
+  act('fixes', (D.fixes || []).find(x => String(x.id) === b.dataset.id), () => post('/api/fixes/' + b.dataset.id, { decision: b.dataset.fx }));
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('#list button'); if (!b) return;
   if (b.dataset.np) {
     const p = LIST[+b.dataset.i], card = b.closest('.np');
-    if (b.dataset.np === 'no') return after(post('/api/cutover/apply', { kind: 'noaddpark', k: p.k, park: p.park }), b);
+    if (b.dataset.np === 'no') return act('newParks', p, () => post('/api/cutover/apply', { kind: 'noaddpark', k: p.k, park: p.park }));
     if (b.dataset.np === 'into') {
       const typed = card.querySelector('.np-target').value.trim();
       const target = Object.keys(PARKS).find(n => n.toLowerCase() === typed.toLowerCase());
       if (!target) return alert(typed ? typed + ' is not a park on the site: pick one from the list.' : 'Search for the park first.');
       const into = [...card.querySelectorAll('.npc input[data-j]:checked')].map(x => p.coasters[+x.dataset.j]).map(c => ({ name: c.name, refs: c.refs.map(r => ({ source: r.source, ref: r.ref })) }));
       if (!confirm(p.park + ' is ' + target + '?\n\n' + (into.length ? into.length + ' ticked coaster' + (into.length > 1 ? 's go' : ' goes') + ' in at ' + target + ' (any it already has are skipped), and ' : '') + '"' + p.park + '" becomes one of its former names.')) return;
-      return after(post('/api/cutover/apply', { kind: 'intopark', k: p.k, park: target, from: p.park, coasters: into }), b);
+      return act('newParks', p, () => post('/api/cutover/apply', { kind: 'intopark', k: p.k, park: target, from: p.park, coasters: into }));
     }
     const name = card.querySelector('.np-name').value.trim(), region = card.querySelector('.np-region').value.trim();
     const lat = card.querySelector('.np-lat').value.trim(), lon = card.querySelector('.np-lon').value.trim();
@@ -645,13 +714,24 @@ document.addEventListener('click', e => {
     if (!picked.length) return alert('Tick at least one coaster.');
     const travel = card.querySelector('.np-fair').checked;
     if (!confirm('Add ' + name + (region ? ' (' + region + ')' : '') + (travel ? ' as a travelling fair' : '') + ' with ' + picked.length + ' coaster' + (picked.length > 1 ? 's' : '') + '?' + (lat ? '' : '\n\nIt has no map pin yet.'))) return;
-    return after(post('/api/cutover/apply', { kind: 'addpark', k: p.k, park: name, region, lat, lon, travel, coasters: picked }), b);
+    // once: a second try after a half-done one would only say the park exists.
+    return act('newParks', p, () => post('/api/cutover/apply', { kind: 'addpark', k: p.k, park: name, region, lat, lon, travel, coasters: picked }), { once: true });
   }
   if (b.dataset.a) {
     if (b.dataset.a === 'add' && !confirm('Add ' + b.dataset.name + ' at ' + b.dataset.park + ' to the site?')) return;
-    return after(post('/api/cutover/apply', payload(b)), b);
+    const x = payload(b), add = b.dataset.a === 'add' || b.dataset.a === 'noadd';
+    const it = LIST.find(g => add ? g.refs[0].source === x.refs[0].source && g.refs[0].ref === x.refs[0].ref : g.id === x.id && g.field === x.field && g.source === x.source);
+    // On a second try, "already at" means the first one did go in.
+    return act(tab, it, again => post('/api/cutover/apply', x).catch(err => { if (!(again && x.kind === 'add' && / is already at /.test(err.message))) throw err; }));
   }
-  if (b.dataset.k) return after(post('/api/open-review', { kind: b.dataset.k, source: b.dataset.s, ref: b.dataset.r, coaster_id: +b.dataset.c, decision: b.dataset.d || null }), b);
+  if (b.dataset.k) {
+    const list = $('filt').value === 'done' ? 'decided' : 'matches', d = b.dataset.d || null;
+    const it = D[list].find(m => m.source === b.dataset.s && m.ref === b.dataset.r && String(m.coaster_id) === b.dataset.c);
+    return act(list, it, () => post('/api/open-review', { kind: b.dataset.k, source: b.dataset.s, ref: b.dataset.r, coaster_id: +b.dataset.c, decision: d }), { done: () => {
+      STALE = true;
+      if (d) (D.decided = D.decided || []).push(Object.assign({}, it, { decision: d, at: new Date().toISOString() }));
+    } });
+  }
 });
 // Ticks on New coasters: on by default unless the name isn't in English (needs
 // one first) or only OpenStreetMap has it (often not a coaster).
@@ -674,29 +754,26 @@ document.addEventListener('input', e => { if (e.target.classList.contains('md-in
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-raok],[data-rano]'); if (!b) return;
   const id = +b.closest('.ra').dataset.id, x = (D.riderAdds || []).find(r => r.id === id); if (!x) return;
-  if (b.hasAttribute('data-raok')) return after(post('/api/admin/rider-add-review', { id, decision: 'approve' }), b);
+  if (b.hasAttribute('data-raok')) return act('riderAdds', x, () => post('/api/admin/rider-add-review', { id, decision: 'approve' }));
   if (!confirm('Delete ' + x.name + ' (' + x.park + ')?' + (x.riders.length ? '\n\n' + x.riders.join(', ') + ' will lose the credit.' : ''))) return;
-  b.disabled = true;
-  after(fetch('/api/coaster/' + id + '?dropRides=1', { method: 'DELETE', credentials: 'same-origin' })
-    .then(r => r.json().then(j => r.ok ? j : Promise.reject(j.error || r.status)))
-    .then(() => post('/api/admin/rider-add-review', { id, decision: 'reject' })), b);
+  let gone = false;
+  act('riderAdds', x, () => (gone ? Promise.resolve() : post('/api/coaster/' + id + '?dropRides=1', null, 'DELETE').then(() => { gone = true; }))
+    .then(() => post('/api/admin/rider-add-review', { id, decision: 'reject' })));
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-muse],[data-mskip]'); if (!b) return;
   const card = b.closest('.mdc'), id = +card.dataset.id, m = modelOf(card), x = (D.models || []).find(o => o.id === id) || {};
   if (b.hasAttribute('data-muse') && !m) return;
-  b.disabled = true;
-  post('/api/cutover/apply', b.hasAttribute('data-muse') ? { kind: 'model', id, model: m, now: x.now || null } : { kind: 'nomodel', id })
-    .then(() => { D.models = D.models.filter(x => x.id !== id); D.counts.models = D.models.length; render(); })
-    .catch(err => { b.disabled = false; alert('Could not save: ' + err); });
+  const body = b.hasAttribute('data-muse') ? { kind: 'model', id, model: m, now: x.now || null } : { kind: 'nomodel', id };
+  act('models', x, () => post('/api/cutover/apply', body));
 });
 async function bulkModels() {
   const list = LIST.map(x => ({ kind: 'model', id: x.id, model: String(MEDIT[x.id] != null ? MEDIT[x.id] : x.suggest).trim(), now: x.now || null })).filter(x => x.model);
   if (!list.length || !confirm('Set the model on ' + list.length + ' coasters as shown?')) return;
   const b = $('bulk'); b.disabled = true;
   try { for (let i = 0; i < list.length; i += 100) { b.textContent = 'Saving… ' + Math.min(i + 100, list.length) + ' / ' + list.length; await post('/api/cutover/apply', { many: list.slice(i, i + 100) }); } }
-  catch (err) { alert('Stopped: ' + err + '. The ones before it were saved.'); }
-  b.disabled = false; D = await load(); render();
+  catch (err) { alert('Stopped: ' + err.message + '. The ones before it were saved.'); }
+  b.disabled = false; await again();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-above]'); if (!b) return;
@@ -725,9 +802,9 @@ async function bulkAdd(only) {
       ((r && (r.done || r.out)) || []).forEach(x => { if (x && x.skipped) skipped.push(x.skipped + ' (' + x.why + ')'); });
     }
     if (skipped.length) alert('Added ' + (list.length - skipped.length) + '. Skipped ' + skipped.length + ':\n' + skipped.slice(0, 30).join('\n') + (skipped.length > 30 ? '\n…' : ''));
-  } catch (err) { alert('Stopped: ' + err + '. The ones before it were added.'); }
+  } catch (err) { alert('Stopped: ' + err.message + '. The ones before it were added.'); }
   b.disabled = false;
-  D = await load(); render();
+  await again();
 }
 // New parks in bulk (pass 2). A park's card edits (name, region, pin) and
 // coaster ticks are remembered while the page is open, so scrolling or
@@ -767,13 +844,13 @@ async function bulkParks() {
   for (let i = 0; i < list.length; i += 3) {
     b.textContent = 'Adding parks… ' + Math.min(i + 3, list.length) + ' / ' + list.length;
     for (const one of list.slice(i, i + 3)) {
-      try { await post('/api/cutover/apply', one); done++; } catch (err) { failed.push(one.park + ': ' + err); }
+      try { await post('/api/cutover/apply', one); done++; } catch (err) { failed.push(one.park + ': ' + err.message); }
       await new Promise(r => setTimeout(r, 1500));   // a breath between parks, as bulkAdd (2026-12-01)
     }
   }
   b.disabled = false;
   if (failed.length) alert(done + ' parks added. Not added:\n' + failed.slice(0, 15).join('\n') + (failed.length > 15 ? '\n…and ' + (failed.length - 15) + ' more' : ''));
-  D = await load(); render();
+  await again();
 }
 function bulk() {
   if (tab === 'newParks') return bulkParks();

@@ -6929,3 +6929,13 @@ quarter of a list went from 20% to 6% of its length. Tried and dropped: a flat h
 a quarter or a third; credits only (Frankie's stayed ahead of Thunderbolt); a low vote for every
 ridden-but-unranked ride (Maverick 17 to 46). Last week's places are worked out with
 the same formula, so the change itself moves no arrows.
+
+## 2026-12-22: Sources review saves behind the click
+
+Carter: "i get so many errors on sources review can i make rides disappear faster".
+Each click re-downloaded the whole review (six figures of rows) before its card went;
+D1 answered "overloaded", and a failed download was reported as "Could not save" on a
+decision that had saved. Now `act()` drops the card at once and queues the save, one at
+a time, retrying busy answers; a real failure puts the card back and shows in #savebar.
+The list is fetched again only after a bulk run, or on a tab change after a match.
+addOpenCoaster takes its id inside the INSERT, so two adds at once cannot collide.
