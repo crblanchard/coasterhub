@@ -3678,17 +3678,15 @@ function foldActivity(rows) {
 // than written to `activity`: a photo taken down leaves the feed with it,
 // several approved at once cannot miscount, and no notification goes out. One
 // line per rider for a sitting (each photo within two hours of the next going
-// live). Only photos that went live from here on; the 172 before it were not
-// put in the feed.
-const PHOTO_FEED_FROM = "2026-12-22T22:45:00.000Z";
+// live, the feed's usual window).
 async function photoEvents(env) {
   let rows;
   try {
     rows = (await env.DB.prepare(
       "SELECT p.id, p.coaster_id, p.slug, p.park AS ppark, COALESCE(p.reviewed_at, p.at) AS live, c.name, c.park FROM photo_uploads p " +
       "JOIN users u ON u.slug = p.slug LEFT JOIN coasters c ON c.id = p.coaster_id " +
-      "WHERE p.status = 'approved' AND COALESCE(p.reviewed_at, p.at) >= ? ORDER BY live DESC, p.id DESC LIMIT 1000"
-    ).bind(env.PHOTO_FEED_FROM || PHOTO_FEED_FROM).all()).results || [];   // env: the test harness
+      "WHERE p.status = 'approved' ORDER BY live DESC, p.id DESC LIMIT 1000"
+    ).all()).results || [];
   } catch (e) { return []; /* no uploads table yet */ }
   const open = new Map(), out = [];
   for (const r of rows) {

@@ -6946,5 +6946,5 @@ addOpenCoaster takes its id inside the INSERT, so two adds at once cannot collid
 A line with links only, no thumbnails (Carter: "it'll just be a line/link right").
 `photoEvents()` in the worker reads approved `photo_uploads` at request time; nothing is
 written to `activity`, so a photo taken down leaves the feed and no push goes out. One
-line per rider per sitting (2 h chain); several rides open to a list. Starts at
-PHOTO_FEED_FROM, so the first 172 photos are not in it.
+line per rider per sitting (2 h chain); several rides open to a list. Past
+uploads are in it too (Carter, same day: "add past ones too").
