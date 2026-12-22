@@ -38,6 +38,11 @@
   a.crow .gk{flex:none;color:var(--accent2);font-size:.78rem;font-weight:700;white-space:nowrap}
   /* "Global" in quiet grey after the number (Carter, 2026-10-02). */
   a.crow .gk i{font-style:normal;font-weight:400;color:var(--muted)}
+  /* A phone: just the number (Carter, 2026-12-22: "maybe remove 'Global' on mobile"),
+     and a long model is what gets cut, never the number; opened, a row says Global. */
+  @media (max-width:560px){ a.crow .gk i{display:none}
+    a.crow.std .two .pk:has(.gk){display:flex;gap:5px} a.crow .pk:has(.gk) > .lnk{min-width:0;overflow:hidden;text-overflow:ellipsis}
+    a.crow .end:has(.rid){gap:7px;padding-left:0} a.crow .end .life{gap:4px} a.crow .end .rid:not(:empty){min-width:4.35em;text-align:right} }
   /* Grey, not orange: orange means defunct (critique, 2026-10-01). */
   a.crow .rid{flex:none;color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
   .joinline{margin:0 0 14px;font-size:.92rem;color:var(--muted)}
