@@ -11,7 +11,7 @@ for (const [w, h, out] of [[1024, 500, "../play-assets/feature-1024x500.png"], [
   // The group centred, with room to spare at both edges of the phone's 1.55:1 centre crop?
   const m = await p.evaluate(() => { const c = Math.min(innerWidth, innerHeight * 1.55), l = (innerWidth - c) / 2, q = document.querySelector(".box").getBoundingClientRect();
     const r = [...document.querySelectorAll(".c img,.c p")].map((e) => e.getBoundingClientRect());
-    return { off: Math.round((q.left + q.right - innerWidth) / 2), left: +((Math.min(...r.map((x) => x.left)) - l) / c).toFixed(3), right: +((l + c - Math.max(...r.map((x) => x.right))) / c).toFixed(3) }; });
+    return { off: Math.max(...[q, ...r].map((x) => Math.abs(Math.round((x.left + x.right - innerWidth) / 2)))), left: +((Math.min(...r.map((x) => x.left)) - l) / c).toFixed(3), right: +((l + c - Math.max(...r.map((x) => x.right))) / c).toFixed(3) }; });
   if (Math.abs(m.off) > 2 || m.left < 0.08 || m.right < 0.08) throw new Error(out + " would crop badly on a phone: " + JSON.stringify(m));
   await p.screenshot({ path: D + "/" + out }); await p.close(); console.log("wrote", out);
 }
