@@ -6949,7 +6949,7 @@ written to `activity`, so a photo taken down leaves the feed and no push goes ou
 line per rider per sitting (2 h chain); several rides open to a list. Past
 uploads are in it too (Carter, same day: "add past ones too").
 
-/updates also has a You tab, first in the row (Carter, 2026-12-22), hidden signed out;
+/updates also has a You tab, last in the row (Carter, 2026-12-22), hidden signed out;
 Everything stays the one it opens on. It is all of a rider's own rows, no week cutoff,
-database changes included (`/api/activity?actor=`), and lines keep the rider's name
+without coasters they added to the site (`/api/activity?riders=1&actor=`), and lines keep the rider's name
 rather than "You".

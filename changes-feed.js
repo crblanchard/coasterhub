@@ -483,7 +483,8 @@
     var EVENTS = [], FILTER = 'all';
     // The You filter (Carter, 2026-12-22: "everything you've done"): your own
     // rows, read on their own the first time it is opened, and all of them
-    // rather than the last `days`. null until they arrive.
+    // rather than the last `days`. Not coasters added to the site (Carter, same
+    // day). null until they arrive.
     var MINE = null, ME = null;
     var WHO = null, NOT = null;
     // Local midnight at the start of the oldest day still in the window.
@@ -561,7 +562,7 @@
 
     function loadMine(){
       if (!ME) return;
-      fetch('/api/activity?limit=500&fold=1&actor=' + encodeURIComponent(ME))
+      fetch('/api/activity?limit=500&riders=1&actor=' + encodeURIComponent(ME))
         .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); })
         .then(function(j){
           MINE = (j.events || []).sort(function(a, b){ return atTime(b.at) - atTime(a.at); });

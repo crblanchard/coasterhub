@@ -3512,6 +3512,8 @@ async function main() {
     db.exec("INSERT INTO activity (at, actor, kind, subject, n) VALUES ('2026-01-01T00:00:00Z', 'nia', 'coaster_added', 'X', NULL), ('2026-01-01T00:00:00Z', 'carter', 'coaster_added', 'Y', NULL), ('2026-01-01T00:00:00Z', 'carter', 'ranking', NULL, 2)");
     const own = await only("nia"), his = await only("carter");
     check("?actor= is one rider's own rows, photos and database changes included", own.every(e => e.actor === "nia") && own.some(e => e.kind === "photos") && own.some(e => e.subject === "X"), JSON.stringify(own));
+    const plain = (await call(db, "GET", "/api/activity?limit=500&riders=1&actor=nia")).data.events;
+    check("...with riders=1, no coasters added to the site", plain.some(e => e.kind === "photos") && !plain.some(e => e.kind === "coaster_added"), JSON.stringify(plain));
     check("...and never another's", his.length >= 2 && his.every(e => e.actor === "carter"), JSON.stringify(his));
     db.exec("DELETE FROM photo_uploads WHERE key LIKE 'f_.jpg'");
     // A second one, rejected: its file goes, its row stays.
