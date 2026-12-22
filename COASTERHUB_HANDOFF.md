@@ -6915,3 +6915,17 @@ every ride shares them (Wacky Worms do not). The address is routed in three plac
 Same day: inside a /rankings category, every ride showed the FIRST ride's photo and POV
 (the lookup used the row's id; `data-cid` on `.rstats.mst` now), and the photo + POV
 stack only went beside the stats in `.cx` rows, so /rankings was a single column.
+
+## 2026-12-22: Global score, unfinished lists
+
+Carter: kiddie coasters sat too high (Frankie's Mine Train #500, over Luna Park's
+Thunderbolt #586). Not mainly people skipping kiddies (42% left off against 37% of the
+rest): an unfinished list scored its last places as if everything unranked were worse,
+so #263 of 286 by a rider with 1,044 credits was worth 75. Carter's fix: some of the
+unranked are mixed in, fewer the more credits, less than half. `likelySpot()` in app.js,
+fitted on the 49 finished lists of 40+ rides cut to their tallest (only 7 have 200+, so
+that end is rougher; refit when more big lists are finished). Error at the bottom
+quarter of a list went from 20% to 6% of its length. Tried and dropped: a flat half,
+a quarter or a third; credits only (Frankie's stayed ahead of Thunderbolt); a low vote for every
+ridden-but-unranked ride (Maverick 17 to 46). Last week's places are worked out with
+the same formula, so the change itself moves no arrows.

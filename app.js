@@ -4737,6 +4737,8 @@
   //     with 800 credits who ranked only their top 100 gets their #100
   //     scored as top-12% of 800 — they did not bother ranking the back half,
   //     and that is not the same as it being their worst (Carter's idea).
+  //     Since 2026-12-22 an unfinished list's lower spots are moved down first
+  //     (likelySpot): not everything unranked is worse than everything ranked.
   //  2. A rider counts sqrt(credits), capped at 20 (400 credits): a big count
   //     outweighs a small one without one person drowning the rest.
   //  3. A ride's score is the weighted mean, pulled toward the site-wide mean
@@ -4747,6 +4749,21 @@
   //     40 (Carter, 2026-12-09). From 2026-10-05 it was a tenth, and 1 from 5.
   // Only lists of 10+ rides count, and only rides on 2+ of those get a Global
   // place. `score` is out of 100.
+  // Where a ride at `pos` (0 = first) on a list of `len` probably sits among all
+  // D of the rider's credits (Carter, 2026-12-22: kiddie coasters came out too
+  // high, "maybe scale the amount of rides mixed in vs below with number of
+  // credits people have?"). A #263 of 286 by somebody with 1,044 credits scored
+  // 75 as if all 758 others were worse. The share of the unranked rides taken as
+  // mixed in among the ranked ones was fitted on the 49 finished lists of 40+,
+  // each cut to its tallest rides (Rank more asks tallest first): it falls with
+  // credits (.75 at 60, .61 at 140, .51 at 280, .41 at 700, at the very bottom
+  // of the list) and grows from none at #1 to that at the last place, since a
+  // top ten hardly moves when the rest is ranked. A finished list is untouched.
+  function likelySpot(pos, len, D) {
+    if (!(D > len)) return pos;
+    var mix = Math.min(0.8, 2.1 / Math.pow(D, 0.25));
+    return pos * (1 + mix * (pos / len) * (D / len - 1));
+  }
   function globalScores(lists, credits, byId) {
     var t = {}, all = [], ws = [];
     lists.forEach(function (rk) {
@@ -4760,7 +4777,7 @@
       var D = Math.max((credits && credits[rk.slug]) || 0, order.length), w = Math.min(Math.sqrt(D), 20);
       ws.push(w);
       order.forEach(function (id, pos) {
-        var k = rideKey(byId[id]), sc = 100 * (1 - pos / D);
+        var k = rideKey(byId[id]), sc = 100 * (1 - likelySpot(pos, order.length, D) / D);
         var x = t[k] || (t[k] = { n: 0, sum: 0, sc: [], who: [], name: String(byId[id].name || "") });
         x.n++; x.sum += pos + 1; x.sc.push([sc, w]); all.push(sc);
         x.who.push({ name: rk.user || rk.slug, slug: rk.slug, pos: pos + 1 });
