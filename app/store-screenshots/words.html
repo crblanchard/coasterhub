@@ -11,6 +11,6 @@
 .f img{display:block;width:100%;border-radius:94px}</style><body><script>
 const q=new URLSearchParams(location.search),H=+q.get('h')||2868,g=H<2700;
 const T=['#0f6a7b','#ffffff'];document.body.style.cssText=`--wt:${g?120:170}px;--fw:${g?960:1010}px;--fb:${g?110:150}px`;
-[['LOG','Add a park day in seconds','log'],['RANK','Two coasters. Pick the better one.','rank'],['COMPARE','Your list against everyone’s','compare'],['FOLLOW','See what your friends are riding','follow'],['PLAN','Map a trip around new credits','plan'],['EXPLORE','Stats for every coaster','explore'],['COUNT','All your credits in one place','count'],['RELIVE','Every park day you’ve logged','relive']].forEach(([w,s,i],n)=>{const k=T;
+[['TRACK','All your credits in one place','track'],['RANK','Two coasters. Pick the better one.','rank'],['COMPARE','Your list against everyone’s','compare'],['LOG','Add a park day in seconds','log'],['EXPLORE','Stats for every coaster','explore'],['FOLLOW','See what your friends are riding','follow'],['PLAN','Map a trip around new credits','plan'],['RELIVE','Every park day you’ve logged','relive']].forEach(([w,s,i],n)=>{const k=T;
 document.body.insertAdjacentHTML('beforeend',`<div class=p style="background-color:${k[0]};--ink:${k[1]}"><h1>${w}</h1><p>${s}</p><div class=f><img src=screens/${n+1}-${i}.png></div></div>`)});
 </script>

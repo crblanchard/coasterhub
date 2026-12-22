@@ -6870,8 +6870,8 @@ Circus Clown, Dreamworld's Sky Coaster beside Kenny's Forest Flyer.
 ## 2026-12-22: Store pictures are one word each
 
 Eight panels, flat teal (#0f6a7b), one big word and a line under it, and a phone
-of the same size in every picture: LOG, RANK, COMPARE, FOLLOW, PLAN, EXPLORE,
-COUNT, RELIVE. Carter sent Snapchat's and Strava's as references ("something like
+of the same size in every picture: TRACK, RANK, COMPARE, LOG, EXPLORE,
+FOLLOW, PLAN, RELIVE (Carter's order). Carter sent Snapchat's and Strava's as references ("something like
 Snapchat where we can say LOG RANK COMPARE FOLLOW PLAN", phones "always the same
 size") and picked teal over yellow, orange and mixed. The nine captioned
 sky-blue panels before it read as "so AI"; screens tilted as coaster cars on one
