@@ -6880,8 +6880,9 @@ track were made the same day and he liked them less. `words.html` +
 to refresh one, replace its file in `screens/` (1206x2438, status bar cut off).
 
 The App Store header and Play feature graphic match (`header.html`,
-`make-banners.mjs`): teal, wordmark, "TRACK. RANK. LOG.", faint skyline, all
-CENTRED. A phone's App Store shows only a ~1.55:1 centre crop (measured from
+`make-banners.mjs`): teal, wordmark with "Track, rank, and log every
+coaster." under it and the skyline along the bottom (the old layout, Carter's pick over
+a stacked "TRACK. RANK. LOG."), the whole group CENTRED. A phone's App Store shows only a ~1.55:1 centre crop (measured from
 Carter's phone; Apple publishes no number, and takes only 3840x1646 / 5244x2950),
 which jammed the old left-set wordmark on the edge. Carter: "make the spacing not
 messed up like it is on app store currently, remember that". The script refuses

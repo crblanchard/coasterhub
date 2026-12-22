@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 /* Store banners (App Store header, Google Play feature graphic), 2026-12-22:
-   the same teal and lettering as the screenshots (words.html). EVERYTHING IS
-   CENTRED, both ways, and the wordmark and line stay inside the middle 1.55:1:
+   the same teal and lettering as the screenshots (words.html). THE
+   GROUP IS CENTRED, and all of it stays inside the middle 1.55:1:
    a phone's App Store shows only a centre crop of the header, and a wordmark
    set to the left sat jammed on its edge (Carter, 2026-12-08 and 2026-12-22:
    "make the spacing not messed up like it is on app store currently").
@@ -9,12 +9,15 @@
 @font-face{font-family:Archivo;src:url(../../fonts/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
 html,body{margin:0}
 .b{position:relative;width:100vw;height:100vh;overflow:hidden;background-color:#0f6a7b}
-.sky{position:absolute;bottom:-.5%;left:50%;height:40%;aspect-ratio:662/200;transform:translateX(-71%)/* the drawing sits right of its box */;opacity:.3;filter:brightness(0) invert(1)}
+/* The old layout (wordmark, line under it, skyline along the bottom right; Carter
+   liked it) in a box 124vh wide, centred, so a crop trims both sides evenly. */
+.box{position:absolute;top:0;bottom:0;left:50%;width:124vh;transform:translateX(-50%)}
+.sky{position:absolute;bottom:-.5%;left:-49.5vh;height:48%;aspect-ratio:662/200;opacity:.42;filter:brightness(0) invert(1)}
 .sky svg{width:100%;height:100%;overflow:visible}
-.c{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5.5vh}
-.c img{display:block;height:23vh;width:auto}
-p{white-space:nowrap;margin:0;font-family:Archivo;font-weight:900;font-stretch:88%;font-size:10.4vh;line-height:1;color:#fff;letter-spacing:-.01em}
+.c{position:absolute;left:0;top:13%;display:flex;flex-direction:column;align-items:flex-start;gap:4.6vh}
+.c img{display:block;height:21vh;width:auto}
+p{white-space:nowrap;margin:0 0 0 1vh;font-family:Archivo;font-weight:900;font-stretch:88%;font-size:7.2vh;line-height:1;color:#fff;letter-spacing:0;word-spacing:.07em}
 </style></head><body><div class="b">
-<div class="sky"><!--SKY--></div>
-<div class="c"><img src="wordmark-dark.png" alt="Coaster Hub"><p>TRACK. RANK. LOG.</p></div>
+<div class="box"><div class="sky"><!--SKY--></div>
+<div class="c"><img src="wordmark-dark.png" alt="Coaster Hub"><p>Track, rank, and log every coaster.</p></div></div>
 </div></body></html>
