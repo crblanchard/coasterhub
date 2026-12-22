@@ -58,6 +58,13 @@
   #gchart svg{display:block;width:100%;height:auto;color:var(--accent2)}
   #gchart .ax{fill:var(--muted);font-size:12px}
   #gchart .gl{stroke:var(--line)}
+  /* Point at the chart, or tap or drag on a phone, for one week's number (Carter, 2026-12-22). */
+  #gchart{position:relative;touch-action:pan-y;cursor:crosshair}
+  #gchart .gx{stroke:var(--muted);stroke-dasharray:3 3}
+  .gtip{position:absolute;left:0;top:0;pointer-events:none;padding:7px 11px;border-radius:9px;background-color:var(--bg);border:1px solid var(--line);
+    box-shadow:0 8px 22px -8px rgba(0,0,0,.35);font-size:.8rem;line-height:1.35;color:var(--muted);white-space:nowrap}
+  .gtip b{display:block;color:var(--fg);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .gtip[hidden]{display:none}
   .adwho{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .admrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 14px;border-top:1px solid var(--line);align-items:center}
   .admrow:first-child{border-top:0}
@@ -436,8 +443,31 @@ function growth(){
   $('gchart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + word + ' by ' + per + '"><defs><linearGradient id="gfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>' + g
     + '<path d="' + path + ' L' + p[n - 1][0] + ',' + y(0) + ' L' + p[0][0] + ',' + y(0) + ' Z" fill="url(#gfill)"/>'
     + '<path d="' + path + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
-    + '<circle cx="' + p[n - 1][0] + '" cy="' + p[n - 1][1] + '" r="5" fill="currentColor" stroke="var(--panel)" stroke-width="3"/></svg>';
+    + '<circle cx="' + p[n - 1][0] + '" cy="' + p[n - 1][1] + '" r="5" fill="currentColor" stroke="var(--panel)" stroke-width="3"/>'
+    + '<g class="gh" visibility="hidden"><line class="gx" y1="' + T + '" y2="' + y(0) + '"/><circle r="6" fill="currentColor" stroke="var(--panel)" stroke-width="3"/></g></svg><div class="gtip" hidden></div>';
+  var one = { riders: 'rider', rides: 'ride logged', ridden: 'ride', coasters: 'coaster added', photos: 'photo uploaded' }[GK], many = GK === 'ridden' ? 'rides' : word;
+  GPT = { W: W, p: p, tip: function(i){
+    return '<b>' + nf(v[i]) + ' ' + (v[i] === 1 ? one : many) + '</b>' + (per === 'week' ? 'Week of ' : '') + lab(wks[i]) + (per === 'week' && wks[i].slice(0, 4) !== wks[n - 1].slice(0, 4) ? ', ' + wks[i].slice(0, 4) : '')
+      + (total && i ? ' \u00b7 +' + nf(v[i] - v[i - 1]) : ''); } };
 }
+// The nearest point to the pointer: a dashed line, a dot and its number.
+var GPT = null;
+function gpoint(e){
+  var c = $('gchart'), g = c.querySelector('.gh'), t = c.querySelector('.gtip'); if (!GPT || !g) return;
+  var b = c.getBoundingClientRect(), k = b.width / GPT.W, px = (e.clientX - b.left) / k, i = 0;
+  GPT.p.forEach(function(q, j){ if (Math.abs(q[0] - px) < Math.abs(GPT.p[i][0] - px)) i = j; });
+  var q = GPT.p[i], l = g.firstChild, o = g.lastChild;
+  l.setAttribute('x1', q[0]); l.setAttribute('x2', q[0]); o.setAttribute('cx', q[0]); o.setAttribute('cy', q[1]);
+  g.setAttribute('visibility', 'visible'); t.innerHTML = GPT.tip(i); t.hidden = false;
+  // Beside the point, on whichever side has room.
+  var x = q[0] * k + 14, w = t.offsetWidth; if (x + w > b.width) x = q[0] * k - 14 - w;
+  t.style.left = Math.max(0, x) + 'px'; t.style.top = Math.max(0, Math.min(q[1] * k - t.offsetHeight / 2, b.height - 34 - t.offsetHeight)) + 'px';
+}
+function gleave(){ var c = $('gchart'), g = c.querySelector('.gh'); if (g) { g.setAttribute('visibility', 'hidden'); c.querySelector('.gtip').hidden = true; } }
+$('gchart').addEventListener('pointermove', gpoint);
+$('gchart').addEventListener('pointerdown', gpoint);
+$('gchart').addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') gleave(); });
+document.addEventListener('pointerdown', function(e){ if (!$('gchart').contains(e.target)) gleave(); });
 $('gtab').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !DATA) return; GK = b.getAttribute('data-k');
   [].forEach.call(this.children, function(x){ x.classList.toggle('on', x === b); }); growth(); });
 $('grange').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !DATA) return; GR = b.getAttribute('data-r');
