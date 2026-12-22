@@ -3389,7 +3389,8 @@
     if (!info.length && !nums.length && !mine.length) return '<p class="facts none">No stats on file yet.</p>' + (link ? '<div class="fgo">' + link + '</div>' : '');
     // Yours (rides, first ridden, rank) under the left column on a wide
     // screen (Carter, 2026-09-25); last of all on a phone.
-    // No numbers on file: one column, not a blank right half.
+    // No numbers on file: the facts themselves run in two columns (style.css
+    // .facts.nonum), not one with a blank right half.
     return '<div class="facts' + (nums.length ? '' : ' nonum') + '"><div class="fcol">' + info.join("") + '</div>' + (nums.length ? '<div class="fcol fnum">' + nums.join("") + '</div>' : '')
       + (mine.length ? '<div class="fme">' + mine.join("") + '</div>' : '')
       + movedLine + (link ? '<div class="fgo">' + link + '</div>' : '') + '</div>';
@@ -3997,7 +3998,7 @@
       if (!list.length || !el.isConnected || el.getAttribute("data-photo-for") !== String(id)) return;
       if (opts.cls === "cxphoto") {
         // An opened coaster: every photo, to swipe through.
-        var gal = photoGallery(list, { w: opts.w, cls: "cxgal", onEmpty: function () { el.classList.remove("hasphoto", "morer"); } });
+        var gal = photoGallery(list, { w: opts.w, cls: "cxgal", onEmpty: function () { el.classList.remove("morer"); if (!el.querySelector(":scope > .cxside > .cxpov")) el.classList.remove("hasphoto"); } });
         if (opts.first) el.insertBefore(gal, el.firstChild); else el.appendChild(gal);
         el.classList.add("hasphoto");
         cxSide(el);
@@ -4205,14 +4206,20 @@
   // Wide screens: the photo and its POV stacked together down the right, so the
   // video sits right under the photo rather than below the whole facts column
   // (Carter, 2026-12-21: "shouldn't the video be higher closer to the photo").
-  // Whichever of the two arrives second does the stacking.
+  // Whichever of the two arrives second joins the other there. A video with no
+  // photo goes on the right too (Carter, 2026-12-22: "still getting a lot of one
+  // column instances when i open rides"): under the facts it left the right blank.
   function cxSide(box) {
     if (!window.matchMedia || !matchMedia("(min-width:700px)").matches) return;
-    var gal = box.querySelector(":scope > .cxgal, :scope > .cxside > .cxgal"), pov = box.querySelector(":scope > .cxpov");
-    if (!gal || !pov) return;
+    var gal = box.querySelector(":scope > .cxgal"), pov = box.querySelector(":scope > .cxpov");
     var side = box.querySelector(":scope > .cxside");
-    if (!side) { side = document.createElement("div"); side.className = "cxside"; box.insertBefore(side, gal); side.appendChild(gal); }
-    side.appendChild(pov);
+    if (!side) {
+      if (!pov) return;
+      side = document.createElement("div"); side.className = "cxside"; box.insertBefore(side, box.firstChild);
+    }
+    if (gal) side.insertBefore(gal, side.firstChild);
+    if (pov) side.appendChild(pov);
+    box.classList.add("hasphoto");
   }
   function povInto(box, id) {
     fetch("/api/coaster-pov?v=3&id=" + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {

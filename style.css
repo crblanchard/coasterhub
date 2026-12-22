@@ -1406,6 +1406,8 @@ img.hhphoto.ph{display:block;--hh:min(24vh,220px);height:var(--hh);width:min(100
   .cxside > div.pgal.cxgal{max-width:none;margin:4px 0 0}
   .cxside > div.pgal.cxgal > .pgtrack{aspect-ratio:var(--ar,3/2);max-height:640px}
   .cxside > div.cxpov{margin-top:14px}
+  .cxside > div.cxpov:first-child{margin-top:4px}
+  .cxside > div.cxpov:first-child .cxpovf{max-width:none}
 }
 /* Facts in one column at every width so the photo gets three-fifths of the
    row: the photos are nearly all landscape (Carter, 2026-11-26). */
@@ -1418,6 +1420,12 @@ img.hhphoto.ph{display:block;--hh:min(24vh,220px);height:var(--hh);width:min(100
 .whol > .lbl{color:var(--muted);font-size:.8rem;font-weight:700;margin:0 0 6px}
 img.cxphoto.fit,img.hhphoto.fit{object-fit:contain}
 .facts.nonum{grid-template-columns:minmax(0,1fr)}
+/* Nothing beside them (no photo, no video, no numbers): two columns of facts
+   across the row (Carter, 2026-12-22). */
+@media (min-width:700px){
+  .cx:not(.hasphoto) > .facts.nonum .fcol,.rstats:not(.hasphoto) > .facts.nonum .fcol,.who:not(.hasphoto) > .facts.nonum .fcol{column-count:2;column-gap:28px}
+  .facts.nonum .kv{break-inside:avoid}
+}
 /* The photo carousel (photoGallery in app.js; Carter, 2026-11-25): one frame
    in the first photo's shape (--ar; upright ones too from 2026-12-13, Keltan:
    "if a photo is taken with a vertical aspect ratio ... shift slightly to match

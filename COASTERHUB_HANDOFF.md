@@ -6953,3 +6953,10 @@ uploads are in it too (Carter, same day: "add past ones too").
 Everything stays the one it opens on. It is all of a rider's own rows, no week cutoff,
 without coasters they added to the site (`/api/activity?riders=1&actor=`), and lines keep the rider's name
 rather than "You".
+
+## 2026-12-22: an opened ride is two columns on a computer whatever it has
+
+Carter: "still getting a lot of one column instances when i open rides". A POV with no
+photo sat under the facts with the right side blank; `cxSide` (app.js) now puts it on the
+right by itself, and a photo arriving later joins it. No numbers on file and nothing to
+show beside them: the facts run in two columns (`.facts.nonum`). Phones unchanged.
