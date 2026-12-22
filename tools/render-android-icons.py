@@ -71,3 +71,12 @@ def silhouette(n):
     return out.resize((n, n), Image.LANCZOS)
 for d, k in DENS.items():
     save(silhouette(round(24 * k)), f"{RES}/drawable-{d}/ic_stat_notify.png")
+
+# The themed icon (Android 13+, 2026-12-22): the mark as one flat shape on the
+# adaptive layer, same size and place as the foreground; the phone tints it from
+# the wallpaper, light or dark. Only riders who turn themed icons on see it.
+for d, k in DENS.items():
+    f = round(108 * k); inner = round(f * 0.78)
+    m = Image.new("RGBA", (f, f), (255, 255, 255, 0))
+    m.paste(silhouette(inner), ((f - inner) // 2, (f - inner) // 2))
+    save(m, f"{RES}/mipmap-{d}/ic_launcher_monochrome.png")

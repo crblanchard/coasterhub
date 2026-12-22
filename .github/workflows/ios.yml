@@ -36,8 +36,9 @@ on:
         type: boolean
         default: false
 
+# The event is in the group so a push never cancels a TestFlight run (2026-12-22).
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

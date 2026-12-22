@@ -6895,6 +6895,7 @@ to write a banner that is off centre or tight in that crop.
 Carter: "is it possible to make light mode/dark mode app icons", then "Add light
 icon". The iPhone app has both (iOS 18+ switches with the phone; the light one is
 the default, so older iPhones show it). Android has no such switch and keeps the dark
-CH icon: a known exception to "the apps stay identical". Files and how they are made:
+CH icon, plus a one-color themed version for Android 13+ riders who turn themed icons
+on (Carter: "sure"; `ic_launcher_monochrome`, from `tools/render-android-icons.py`): a known exception to "the apps stay identical". Files and how they are made:
 `tools/render-light-icon.py`. `tools/render-app-icons.mjs` still draws the OLD pin
 icon over `AppIcon-512@2x.png`: do not run it.
