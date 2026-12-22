@@ -6866,3 +6866,16 @@ by pairing coasters in one park with the same length plus height or speed. Left 
 rethemes and moved rides kept as two rows (Chimelong's Dive Coaster, Hulk, Big Thunder, Alpenexpress).
 Not merged, unsure: Fantasiana's Unknown (2) beside Fridolin's, Harbour Park's Nicky's Circus beside
 Circus Clown, Dreamworld's Sky Coaster beside Kenny's Forest Flyer.
+
+## 2026-12-22: Store pictures are one ride
+
+Carter: "all the AI app store preview photos look the same with screenshots over
+a blank color and text above. could we do something different", then picked
+"Finish the ride version" over plain full-bleed screenshots. Six pictures, no
+captions: each screen is a car on one continuous coaster track, morning to night,
+ending on dark mode. `app/store-screenshots/ride.html` draws it, `make-ride.mjs`
+cuts it into App Store sizes (1320x2868, 1206x2622) and Play's (1206x2412, in
+`app/play-assets`, zipped as `play-screenshots.zip`). `screens/` holds the six
+app screens; swap a file there and rerun to refresh one (a new shape also needs
+its ratio changed in ride.html). The older nine captioned panels are in git
+history; `make.py` made them and is no longer used for the panels.
