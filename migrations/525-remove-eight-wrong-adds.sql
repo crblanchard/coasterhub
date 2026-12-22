@@ -1,0 +1,18 @@
+-- 525: eight coasters the sources review added that are wrong (Carter,
+-- 2026-12-22: "Delete all 8"). No rides, rankings, relocations or photos.
+--   Triops (Liseberg): HangOver again, Vekoma, 1997-2002.
+--   Lightning Bolt (New York, New York): was at MGM Grand Adventures, on file.
+--   Western-Expressen (Mirabilandia): Family Adventure again, Vekoma, 2001-2011.
+--   Sky Mountain (Mirabilandia): the source means Mirabilandia in Brazil.
+--   Sky Coaster (Dreamworld): the source means Dream World in Bangkok.
+--   Thunderail, Zyklon (Celebration City): the Pinfari Zyklon on file at
+--     Branson USA, the park's earlier name, 2000-2001; Thunderail was its
+--     name at Hamel's Park.
+--   Vipere (La Ronde): announced for 2020, never opened.
+-- Their open_reviews 'add' rows stay, so the review does not offer them again.
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_deleted', name, NULL, json_object('id', id, 'park', park) FROM coasters WHERE (name, park) IN (VALUES ('Triops','Liseberg'),('Lightning Bolt','New York, New York Hotel & Casino'),('Western-Expressen','Mirabilandia'),('Sky Mountain','Mirabilandia'),('Sky Coaster','Dreamworld'),('Thunderail','Celebration City'),('Zyklon','Celebration City'),('Vipère','La Ronde')) AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings);
+DELETE FROM open_facts WHERE coaster_id IN (SELECT id FROM coasters WHERE (name, park) IN (VALUES ('Triops','Liseberg'),('Lightning Bolt','New York, New York Hotel & Casino'),('Western-Expressen','Mirabilandia'),('Sky Mountain','Mirabilandia'),('Sky Coaster','Dreamworld'),('Thunderail','Celebration City'),('Zyklon','Celebration City'),('Vipère','La Ronde')) AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings));
+DELETE FROM open_links WHERE coaster_id IN (SELECT id FROM coasters WHERE (name, park) IN (VALUES ('Triops','Liseberg'),('Lightning Bolt','New York, New York Hotel & Casino'),('Western-Expressen','Mirabilandia'),('Sky Mountain','Mirabilandia'),('Sky Coaster','Dreamworld'),('Thunderail','Celebration City'),('Zyklon','Celebration City'),('Vipère','La Ronde')) AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings));
+DELETE FROM open_matches WHERE coaster_id IN (SELECT id FROM coasters WHERE (name, park) IN (VALUES ('Triops','Liseberg'),('Lightning Bolt','New York, New York Hotel & Casino'),('Western-Expressen','Mirabilandia'),('Sky Mountain','Mirabilandia'),('Sky Coaster','Dreamworld'),('Thunderail','Celebration City'),('Zyklon','Celebration City'),('Vipère','La Ronde')) AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings));
+DELETE FROM coaster_sources WHERE coaster_id IN (SELECT id FROM coasters WHERE (name, park) IN (VALUES ('Triops','Liseberg'),('Lightning Bolt','New York, New York Hotel & Casino'),('Western-Expressen','Mirabilandia'),('Sky Mountain','Mirabilandia'),('Sky Coaster','Dreamworld'),('Thunderail','Celebration City'),('Zyklon','Celebration City'),('Vipère','La Ronde')) AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings));
+DELETE FROM coasters WHERE (name, park) IN (VALUES ('Triops','Liseberg'),('Lightning Bolt','New York, New York Hotel & Casino'),('Western-Expressen','Mirabilandia'),('Sky Mountain','Mirabilandia'),('Sky Coaster','Dreamworld'),('Thunderail','Celebration City'),('Zyklon','Celebration City'),('Vipère','La Ronde')) AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings);
