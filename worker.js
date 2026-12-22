@@ -3673,6 +3673,39 @@ function foldActivity(rows) {
   flush();
   return out;
 }
+// Photos riders added (Carter, 2026-12-22: "Add photo uploads", as "just a
+// line/link", no thumbnails), read off the approved uploads themselves rather
+// than written to `activity`: a photo taken down leaves the feed with it,
+// several approved at once cannot miscount, and no notification goes out. One
+// line per rider for a sitting (each photo within two hours of the next going
+// live). Only photos that went live from here on; the 172 before it were not
+// put in the feed.
+const PHOTO_FEED_FROM = "2026-12-22T22:45:00.000Z";
+async function photoEvents(env) {
+  let rows;
+  try {
+    rows = (await env.DB.prepare(
+      "SELECT p.id, p.coaster_id, p.slug, p.park AS ppark, COALESCE(p.reviewed_at, p.at) AS live, c.name, c.park FROM photo_uploads p " +
+      "JOIN users u ON u.slug = p.slug LEFT JOIN coasters c ON c.id = p.coaster_id " +
+      "WHERE p.status = 'approved' AND COALESCE(p.reviewed_at, p.at) >= ? ORDER BY live DESC, p.id DESC LIMIT 1000"
+    ).bind(env.PHOTO_FEED_FROM || PHOTO_FEED_FROM).all()).results || [];   // env: the test harness
+  } catch (e) { return []; /* no uploads table yet */ }
+  const open = new Map(), out = [];
+  for (const r of rows) {
+    if (r.coaster_id && !r.name) continue;
+    let g = open.get(r.slug);
+    if (!g || g.last - atMs(r.live) > FOLD_MS) {
+      g = { id: "p" + r.id, at: r.live, slug: r.slug, n: 0, of: new Map() };
+      open.set(r.slug, g); out.push(g);
+    }
+    g.last = atMs(r.live);
+    g.n++;
+    const o = r.coaster_id ? { name: r.name, park: r.park } : { name: null, park: r.ppark };
+    g.of.set((o.name || "") + "|" + o.park, o);
+  }
+  return out.map(g => ({ id: g.id, at: g.at, actor: g.slug, kind: "photos", subject: null, n: g.n,
+                         detail: JSON.stringify({ of: [...g.of.values()] }) }));
+}
 async function getActivity(env, limit, ridersOnly, fold) {
   const foldKinds = Object.keys(FOLD_KINDS);
   fold = fold && !ridersOnly;
@@ -3696,6 +3729,8 @@ async function getActivity(env, limit, ridersOnly, fold) {
     results = results.concat(foldActivity(fr.results))
       .sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
   }
+  const pics = await photoEvents(env);
+  if (pics.length) results = results.concat(pics).sort((a, b) => (atMs(b.at) || 0) - (atMs(a.at) || 0)).slice(0, limit);
   const names = await env.DB.prepare("SELECT slug, name FROM users").all();
   const by = {};
   for (const u of names.results) by[u.slug] = u.name;

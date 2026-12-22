@@ -51,12 +51,13 @@
     // Angle brackets: the site itself changed.
     site:     '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
     // A route between two pins: a trip planned (2026-12-20).
+    photos:   '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',
     trip:     '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>'
   };
   // Which of the two feeds an event belongs to: something a rider did to their own
   // count, or something that changed the shared list everyone draws from.
   var RIDER_KINDS = { rides:1, credits:1, ranking:1, ride_removed:1, user_added:1,
-                      claimed:1, import:1, day_edited:1, trip_saved:1, trip_renamed:1 };
+                      claimed:1, import:1, day_edited:1, trip_saved:1, trip_renamed:1, photos:1 };
   
   function icon(kind){
     var k = kind === 'ride_removed' ? 'removed'
@@ -171,6 +172,19 @@
       + (sub ? ', <b>' + esc(e.subject) + '</b>' : '') + (e.n ? ' &middot; ' + plural(e.n, 'park') : '');
     if (e.kind === 'trip_renamed') return (who || 'Someone') + ' renamed a trip'
       + (d.from ? ' from ' + esc(d.from) : '') + (sub ? ' to <b>' + esc(e.subject) + '</b>' : '');
+    // Photos added (2026-12-22): a line and links, no pictures. Several rides
+    // open to a list, the way added credits do.
+    if (e.kind === 'photos') {
+      var of = d.of || [], nc = of.filter(function(o){ return o.name; }).length, np = of.length - nc;
+      var item = function(o, at){ return o.name
+        ? rideLink(o.name, o.park, '<span class="sub">' + esc(o.name) + '</span>') + at(parkLink(o.park, esc(o.park)))
+        : parkLink(o.park, '<span class="sub">' + esc(o.park) + '</span>'); };
+      var pre = (who || 'Someone') + ' added ' + plural(e.n || of.length, 'photo') + ' of ';
+      if (of.length === 1) return pre + item(of[0], function(p){ return ' at ' + p; });
+      return pre + '<button type="button" class="cl" aria-expanded="false">'
+        + [nc ? plural(nc, 'coaster') : '', np ? plural(np, 'park') : ''].filter(Boolean).join(' and ') + '</button><ul class="cl" hidden>'
+        + of.map(function(o){ return '<li>' + item(o, function(p){ return ' <span class="at">' + p + '</span>'; }) + '</li>'; }).join('') + '</ul>';
+    }
     if (e.kind === 'rides') {
       var s = (who || 'Someone') + ' logged ' + plural(d.rides || e.n || 0, 'ride');
       if (sub) s += ' at ' + parkLink(e.subject, sub);

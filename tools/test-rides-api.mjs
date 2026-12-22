@@ -3498,6 +3498,18 @@ async function main() {
     r = await call(db, "GET", "/api/coaster-photo?many=1&id=1");
     const up = (r.data.photos || [])[0];
     check("approved, it leads the coaster's photos, credited to the rider", up && up.source === "upload" && up.author === "@nia" && up.url === "/photos/" + row.key, JSON.stringify(r.data.photos));
+    // The feed: one line per rider's sitting, only once approved (2026-12-22).
+    const feed = async (from) => (await call(db, "GET", "/api/activity?limit=50&riders=1", { env: from ? { PHOTO_FEED_FROM: from } : undefined })).data.events.filter(e => e.kind === "photos");
+    let f = await feed("2000-01-01");
+    check("the approved photo is a line in the feed", f.length === 1 && f[0].n === 1 && f[0].actor === "nia" && f[0].detail.of.length === 1 && !!f[0].detail.of[0].name, JSON.stringify(f));
+    const addPic = (coaster, status, at, key, park) => db.prepare("INSERT INTO photo_uploads (coaster_id, slug, key, status, at, reviewed_at, park) VALUES (?, 'nia', ?, ?, ?, ?, ?)").run(coaster, key, status, at, at, park || null);
+    const near = new Date(Date.now() - 60e3).toISOString();
+    addPic(1, "approved", near, "f1.jpg"); addPic(2, "approved", near, "f2.jpg"); addPic(0, "approved", near, "f3.jpg", "Holiday World"); addPic(2, "pending", near, "f4.jpg");
+    addPic(1, "approved", "2020-01-01T00:00:00.000Z", "f5.jpg");
+    f = await feed("2000-01-01");
+    check("a sitting is one line, a waiting photo is not in it", f.length === 2 && f[0].n === 4 && f[0].detail.of.length === 3 && f[1].n === 1, JSON.stringify(f));
+    check("photos from before the feed had them stay out", !(await feed()).some(e => e.at < "2026-12-22T22:45"));
+    db.exec("DELETE FROM photo_uploads WHERE key LIKE 'f_.jpg'");
     // A second one, rejected: its file goes, its row stays.
     await callBin(db, "POST", "/api/photo-upload?id=1", { body: jpg, type: "image/jpeg", cookie: nia, bucket });
     const two = rows(db, "SELECT * FROM photo_uploads ORDER BY id DESC")[0];

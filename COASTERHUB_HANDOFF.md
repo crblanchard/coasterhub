@@ -6939,3 +6939,12 @@ decision that had saved. Now `act()` drops the card at once and queues the save,
 a time, retrying busy answers; a real failure puts the card back and shows in #savebar.
 The list is fetched again only after a bulk run, or on a tab change after a match.
 addOpenCoaster takes its id inside the INSERT, so two adds at once cannot collide.
+
+## 2026-12-22: photo uploads in the feed
+
+"Carter added 3 photos of Voyage at Holiday World" in /updates (Users) and You & friends.
+A line with links only, no thumbnails (Carter: "it'll just be a line/link right").
+`photoEvents()` in the worker reads approved `photo_uploads` at request time; nothing is
+written to `activity`, so a photo taken down leaves the feed and no push goes out. One
+line per rider per sitting (2 h chain); several rides open to a list. Starts at
+PHOTO_FEED_FROM, so the first 172 photos are not in it.
