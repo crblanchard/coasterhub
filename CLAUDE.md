@@ -200,8 +200,8 @@ No `site-updates.json` entry for data (see above).
   go into added by riders").
   A rename gets `coaster_renamed`; a new category `clone_set`.
 - **Former names:** `coaster_aliases (coaster_id, former_name, note, added)`, note
-  `'rcdb'`. Use note `'renamed'` only for a rename Carter reports happening now
-  (that note shows the date on the site).
+  `'rcdb'`. Use note `'renamed'`, with the day in `added`, only for a rename Carter
+  reports happening now (it orders the names; no dates show, Carter 2026-12-22).
 - **Categories:** after any batch of new coasters, re-run `migrations/216-categories-catch-up.sql`
   (both statements). It adds every coaster whose model IS a category and writes the `clone_set`
   rows. Batman clones, Blue Fire clones (518) and Superman flyers are hand-picked, so add those by hand.
