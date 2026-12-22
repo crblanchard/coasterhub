@@ -271,7 +271,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Vollmar's Park (Ohio, US)
 - West End Amusement Park (United Kingdom)
 - West Point Park (Pennsylvania, US)
-- West View Park (Pennsylvania, US)
 - White City (Louisville) (Kentucky, US)
 - WonderPark (Bayamón) (Puerto Rico, US)
 - WonderPark (Carolina) (Puerto Rico, US)
@@ -435,4 +434,3 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - RM Roma Land (Dammam): pin estimated in central Dammam (2026-12-14).
 - Motor World (Virginia Beach, VA): pin estimated from 700 South Birdneck Road (2026-12-21, 505).
 - Hull Zoological Gardens (Spring Bank, Hull) and Fairworld Seaton Carew (the village): pins moved to estimates in the right town (2026-12-22, 516). Parque Japonés (Argentina) is pinned in Escobar, but its sources say Buenos Aires.
-- West View Park and West View Park (Pennsylvania) look like one park in two rows; asked Carter about merging (2026-12-22).
