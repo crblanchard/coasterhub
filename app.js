@@ -4692,8 +4692,7 @@
     return '<details class="mdl visit' + (stub ? ' tk' : '') + '"><summary>' + stub
       + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span>'
       // Whose day it was, when the list is everyone's (/admin, 2026-12-22).
-      + (o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a>'
-        + (o.who.at ? '<span class="vat"> at ' + E(o.who.at) + '</span>' : '') + '</span>' : '')
+      + (o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a></span>' : '')
       // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
       + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '') + '</span>'
       // "15 rides · 13 coasters": one line here, stacked on a phone so the park keeps its width.
@@ -4716,31 +4715,14 @@
       + '</details>';
   }
 
-  // What a park day is remembered for (Home's Latest park days, Carter,
-  // 2026-12-22): a round number of credits, a pile of laps, new credits, then
-  // the rides themselves, best placed on Global first. `v` is a row of
-  // /api/park-days, `rows` its rides with their coasters, `g` globalTally().
-  function dayHeadline(v, rows, g) {
-    var pos = function (r) { var x = g && g[rideKey(r.c)]; return (x && x.pos) || 1e6; };
-    var L = rows.slice().sort(function (a, b) { return pos(a) - pos(b) || b.n - a.n || String(a.c.name).localeCompare(String(b.c.name)); });
-    var most = L.slice().sort(function (a, b) { return b.n - a.n; })[0], fresh = L.filter(function (r) { return r.fresh; });
-    var nm = function (r) { return r.c.name; };
-    if (v.mark) return "Reached " + v.mark.toLocaleString() + " credits";
-    if (most.n >= 10) return most.n + " laps on " + nm(most);
-    if (fresh.length === 1) return "First ride on " + nm(fresh[0]);
-    if (fresh.length === 2) return "First rides on " + nm(fresh[0]) + " and " + nm(fresh[1]);
-    if (fresh.length) return fresh.length + " new credits, including " + nm(fresh[0]);
-    if (most.n >= 3) return most.n + " laps on " + nm(most);
-    if (L.length === 1) return (most.n === 2 ? "2 laps on " : "A ride on ") + nm(L[0]);
-    if (L.length === 2) return nm(L[0]) + " and " + nm(L[1]);
-    if (L.length === 3) return nm(L[0]) + ", " + nm(L[1]) + " and " + nm(L[2]);
-    return nm(L[0]) + ", " + nm(L[1]) + " and " + (L.length - 2) + " more";
-  }
+  // Home's Latest park days (/api/park-days), the same ticket as /admin's: the
+  // park, whose day it was, where. It led with the best part of the day ("30 laps
+  // on Mystic Timbers") for an hour; Carter, 2026-12-22: just the parks.
   // Draws up to `max` of them into `box`; resolves to how many it drew.
   function parkDays(box, max) {
     return Promise.all([fetch("/api/park-days").then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }),
-      fetchCoasters(), globalTally(), me().catch(function () { return null; }), fetchUsers().catch(function () {})]).then(function (a) {
-      var by = {}, no = (a[3] && a[3].blocked) || [];
+      fetchCoasters(), fetchParks(), me().catch(function () { return null; }), fetchUsers().catch(function () {})]).then(function (a) {
+      var by = {}, P = a[2] || {}, no = (a[3] && a[3].blocked) || [];
       a[1].coasters.forEach(function (c) { by[c.id] = c; });
       var pl = function (n, w) { return n.toLocaleString() + " " + w + (n === 1 ? "" : "s"); };
       var T = (a[0].days || []).filter(function (v) { return no.indexOf(v.slug) < 0; }).map(function (v) {
@@ -4749,8 +4731,9 @@
         if (!rows.length) return "";
         var pk = rows.map(function (r) { return r.c.park; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; });
         rows.forEach(function (r) { r.ctx = pk.length > 1 ? "park" : "model"; });
-        return visitRow({ title: dayHeadline(v, rows, a[2]), iso: v.d, date: v.d,
-          who: { slug: v.slug, name: v.name || v.slug, at: pk.slice(0, 2).join(" & ") + (pk.length > 2 ? " & " + (pk.length - 2) + " more" : "") },
+        return visitRow({ title: pk.join(" & "), parts: pk, iso: v.d, date: v.d,
+          who: { slug: v.slug, name: v.name || v.slug },
+          loc: pk.map(function (p) { return (P[p] || {}).region; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; }).join(" \u00b7 "),
           right: pl(rows.reduce(function (n, r) { return n + r.n; }, 0), "ride") + " \u00b7 " + pl(rows.length, "coaster"), rows: rows });
       }).filter(Boolean).slice(0, max || 3);
       box.innerHTML = T.join("");

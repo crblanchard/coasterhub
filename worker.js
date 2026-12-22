@@ -2783,8 +2783,7 @@ async function adminTraffic(env, days) {
 // that rider's first on that credit, never when they also have it undated. Ahead
 // by a day is allowed for: it is already tomorrow for some riders.
 //
-// Home's Latest park days (parkDays, below) is the same rows with an earlier
-// `to`; each day then also says how many credits its rider had by the end of it.
+// Home's Latest park days (parkDays, below) is the same rows with an earlier `to`.
 async function adminVisits(env, to) {
   to = to || new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   const { results } = await env.DB.prepare(
@@ -2806,37 +2805,18 @@ async function adminVisits(env, to) {
     if (!days.has(id)) days.set(id, { slug: r.slug, name: r.name, d: r.d, rides: [] });
     days.get(id).rides.push({ c: r.c, n: r.n, fresh: first[r.slug + "|" + r.k] === r.d });
   }
-  const had = {};
-  for (const k of Object.keys(first)) { const s = k.slice(0, k.indexOf("|")); (had[s] = had[s] || []).push(first[k]); }
-  for (const v of days.values()) v.credits = (had[v.slug] || []).filter((d) => d <= v.d).length;
   return { ok: true, visits: [...days.values()] };
 }
 
 // Home's "Latest park days" (Carter, 2026-12-22): public, so a day waits until
 // it is over everywhere (36 h back covers Hawaii) and never says where somebody
-// is right now. One ticket a rider, their best day of the last week: a round
-// number of credits, a pile of laps on one coaster, new credits, then rides.
-// Newest first; a few spare, because the page drops riders you have blocked.
-const roundCredits = (v) => {
-  const was = v.credits - v.rides.filter((r) => r.fresh).length;
-  const step = v.credits >= 100 ? 100 : 50;
-  const mark = Math.floor(v.credits / step) * step;
-  return mark && was < mark ? mark : 0;
-};
+// is right now. One ticket a rider, their latest, newest first; a few spare,
+// because the page drops riders you have blocked.
 async function parkDays(env) {
   const to = new Date(Date.now() - 36 * 36e5).toISOString().slice(0, 10);
-  const all = (await adminVisits(env, to)).visits.map((v) => ({ ...v, mark: roundCredits(v) }));
-  const laps = (v) => Math.max(...v.rides.map((r) => r.n));
-  const score = (v) => (v.mark ? 1e6 + v.mark : 0) + (laps(v) >= 10 ? 1e5 + laps(v) * 100 : 0) +
-    v.rides.filter((r) => r.fresh).length * 1000 + v.rides.reduce((n, r) => n + r.n, 0);
-  const best = new Map();
-  for (const v of all) {
-    if (v.slug === "coasterhubofficial") continue;   // the site's own test account
-    const b = best.get(v.slug);
-    if (!b) best.set(v.slug, { top: v, newest: v.d });
-    else if (Date.parse(b.newest) - Date.parse(v.d) < 7 * 864e5 && score(v) > score(b.top)) b.top = v;
-  }
-  return { days: [...best.values()].map((b) => b.top).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).slice(0, 10) };
+  const seen = new Set(["coasterhubofficial"]);   // the site's own test account
+  const days = (await adminVisits(env, to)).visits.filter((v) => !seen.has(v.slug) && seen.add(v.slug));
+  return { days: days.slice(0, 10) };
 }
 
 // /admin's numbers: totals, and every rider with their counts (Carter,

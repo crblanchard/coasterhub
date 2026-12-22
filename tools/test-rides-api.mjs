@@ -1124,13 +1124,13 @@ async function main() {
     check("...laps counted, and new only the first time", mine.length === 3 && mine[1].name === "Rider" && mine[1].rides.find(x => x.c === ca).n === 2 && !mine[1].rides.find(x => x.c === ca).fresh
       && mine[1].rides.find(x => x.c === cb).fresh && mine[2].rides[0].fresh && !mine[0].rides[0].fresh);
 
-    // Home's Latest park days: public, one a rider, their best, never today's.
+    // Home's Latest park days: public, one a rider, their latest, never today's.
     const ago = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
     db.exec("DELETE FROM rides");
     const ride = (u, c, d, n = 1) => { for (let i = 0; i < n; i++) db.exec("INSERT INTO rides (user_slug, coaster_id, d) VALUES ('" + u + "', " + c + ", '" + d + "')"); };
     ride("rider", ca, ago(0), 40); ride("rider", ca, ago(3), 2); ride("rider", ca, ago(5), 30); ride("rider", cb, ago(20), 50); ride("boss", cb, ago(4));
     r = await callNoPassword(db, "GET", "/api/park-days");
-    check("park days are public, one a rider, newest first", r.status === 200 && r.data.days.map(v => v.slug + v.d).join() === "boss" + ago(4) + ",rider" + ago(5), JSON.stringify(r.data).slice(0, 400));
+    check("park days are public, one a rider, newest first", r.status === 200 && r.data.days.map(v => v.slug + v.d).join() === "rider" + ago(3) + ",boss" + ago(4), JSON.stringify(r.data).slice(0, 400));
     check("...with nothing from today in them", !JSON.stringify(r.data).includes(ago(0)));
     r = await callNoPassword(db, "GET", "/api/activity?riders=1&actor=rider,boss");
     check("the feed takes several riders", r.status === 200 && new Set(r.data.events.map(e => e.actor)).size === 2 && r.data.events.every(e => ["rider", "boss"].includes(e.actor)), JSON.stringify(r.data).slice(0, 300));

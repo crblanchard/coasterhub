@@ -6966,10 +6966,9 @@ show beside them: the facts run in two columns (`.facts.nonum`). Phones unchange
 
 Carter liked /admin's visit tickets and wanted them public. Home now ends Latest park
 days (five, everyone's: about 11 a week site-wide, too few for friends only) / You & friends / Updates ("maybe we should keep all three"). `parkDays()` in the worker
-(`GET /api/park-days`, five-minute edge cache) picks one day a rider, the best of their last
-week; `dayHeadline()` in app.js words it: Reached N credits (every 50, then every 100), 10+ laps
-on one coaster, first rides / N new credits, 3+ laps, else the ride names, best Global place
-first. A day shows only once it is over everywhere (36 h), so a ticket never says where
+(`GET /api/park-days`, five-minute edge cache) gives each rider's latest day, titled by its park like
+/admin's. Headlines ("30 laps on Mystic Timbers", "Reached 600 credits") were tried for an hour and
+dropped: "lets just [do] regular parks here". A day shows only once it is over everywhere (36 h), so a ticket never says where
 somebody is now. The test account is left out.
 
 ## 2026-12-22: the squeezed sky on Credits and Map
