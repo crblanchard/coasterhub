@@ -59,14 +59,14 @@
   #gchart .ax{fill:var(--muted);font-size:12px}
   #gchart .gl{stroke:var(--line)}
   .adwho{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 14px;border-top:1px solid var(--line);align-items:center}
-  .wrow:first-child{border-top:0}
-  .wrow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--fg);text-decoration:none}
-  .wrow .nm small{font-weight:400;color:var(--muted);margin-left:6px}
-  .wrow .when{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .wrow .when.fresh{color:var(--accent2);font-weight:600}
-  .wrow .meta{grid-column:1 / -1;color:var(--muted);font-size:.82rem}
-  .wrow.noacct .when{color:var(--muted)}
+  .admrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 14px;border-top:1px solid var(--line);align-items:center}
+  .admrow:first-child{border-top:0}
+  .admrow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--fg);text-decoration:none}
+  .admrow .nm small{font-weight:400;color:var(--muted);margin-left:6px}
+  .admrow .when{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .admrow .when.fresh{color:var(--accent2);font-weight:600}
+  .admrow .meta{grid-column:1 / -1;color:var(--muted);font-size:.82rem}
+  .admrow.noacct .when{color:var(--muted)}
   .gate{color:var(--muted)}
   .adnt{width:100%;border-collapse:collapse;font-size:.88rem}
   .adnt th{text-align:left;color:var(--muted);font-weight:600;font-size:.78rem;padding:6px 8px;border-bottom:1px solid var(--line)}
@@ -83,8 +83,8 @@
   /* "+N more": the rest of a list in a popup (2026-12-21). */
   .admore{display:block;width:100%;margin-top:2px;padding:6px 8px;border:0;border-radius:8px;background-color:transparent;color:var(--accent2);font:inherit;font-size:.85rem;font-weight:600;text-align:left;cursor:pointer}
   .admore:hover{background-color:var(--soft)}
-  .wmore{display:block;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line);background-color:transparent;color:var(--accent2);font:inherit;font-weight:700;text-align:left;cursor:pointer}
-  .wmore:hover{background-color:var(--soft)}
+  .admmore{display:block;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line);background-color:transparent;color:var(--accent2);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+  .admmore:hover{background-color:var(--soft)}
   .adpop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background-color:rgba(0,0,0,.45)}
   .adpop-box{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:min(80vh,720px);background-color:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
   .adpop-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 10px 16px;border-bottom:1px solid var(--line)}
@@ -106,8 +106,8 @@
   .pvrow b{position:relative;font-variant-numeric:tabular-nums}
   /* The latest park days, everyone's (2026-12-22): the visit ticket with its rider on it. */
   .advis{margin-bottom:30px}
-  .advis .wmore{border:1px solid var(--line);border-radius:12px;background-color:var(--panel)}
-  .advis .wmore:hover{background-color:var(--soft)}
+  .advis .admmore{border:1px solid var(--line);border-radius:12px;background-color:var(--panel)}
+  .advis .admmore:hover{background-color:var(--soft)}
   .mlist .visit .mtwo:has(.vwho){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
   .vwho{display:block;max-width:100%;margin-top:3px;line-height:1.35}
   .vwho a{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--fg);font-size:.86rem;font-weight:600;text-decoration:none}
@@ -310,7 +310,7 @@ function draw(){
     if (r.lastride) bits.push('last ride ' + day(r.lastride));
     if (r.joined) bits.push('joined ' + day(r.joined));
     if (r.admin) bits.push('admin');
-    return '<div class="wrow' + (r.account ? '' : ' noacct') + '">'
+    return '<div class="admrow' + (r.account ? '' : ' noacct') + '">'
       + '<a class="nm" href="/user/' + encodeURIComponent(r.slug) + '">' + esc(r.name || r.slug) + '<small>@' + esc(r.slug) + '</small></a>'
       + '<span class="when' + (fresh ? ' fresh' : '') + '"' + (d ? ' title="' + esc(d.toLocaleString()) + '"' : '') + '>'
       + (r.account ? (d ? ago(d) : 'never') : 'no account') + '</span>'
@@ -319,7 +319,7 @@ function draw(){
   // The first ten here, everyone in a popup (Carter, 2026-12-21: "show the top
   // 10 and make the +20 popups so i dont have to scroll past everyone").
   $('who').innerHTML = list.slice(0, 10).map(row).join('')
-    + (list.length > 10 ? '<button type="button" class="wmore" data-pop="' + POPS.length + '">+' + nf(list.length - 10) + ' more</button>' : '');
+    + (list.length > 10 ? '<button type="button" class="admmore" data-pop="' + POPS.length + '">+' + nf(list.length - 10) + ' more</button>' : '');
   if (list.length > 10) POPS.push({ title: 'Riders', html: '<div class="adwho">' + list.map(row).join('') + '</div>' });
 }
 $('sort').addEventListener('click', function(e){
@@ -355,7 +355,7 @@ function pageViews(d){
       });
       // The top ten here, the rest in a popup, like Riders (Carter, 2026-12-22).
       KEEP.views = { title: 'Page views', html: '<div class="adpv" style="margin:0">' + rows.join('') + '</div>' };
-      $('pvlist').innerHTML = (rows.length ? rows.slice(0, 10).join('') + (rows.length > 10 ? '<button type="button" class="wmore" data-pop="views">+' + n(rows.length - 10) + ' more</button>' : '') : '<div class="pvmsg">No page views in that range.</div>')
+      $('pvlist').innerHTML = (rows.length ? rows.slice(0, 10).join('') + (rows.length > 10 ? '<button type="button" class="admmore" data-pop="views">+' + n(rows.length - 10) + ' more</button>' : '') : '<div class="pvmsg">No page views in that range.</div>')
         + (x.missing ? '<div class="pvmsg">' + x.missing + ' of the ' + x.days + ' days couldn\u2019t be read' + (x.note ? ' (' + esc(x.note) + ')' : '') + '.</div>' : '');
     })
     .catch(function(){ $('pvlist').innerHTML = '<div class="pvmsg">Couldn\u2019t load page views.</div>'; });
@@ -382,7 +382,7 @@ function visits(){
     }).filter(Boolean);
     var box = function(l){ return '<div class="mlist vlist">' + l.join('') + '</div>'; };
     KEEP.visits = { title: 'Latest park visits', html: box(T), coasters: true };
-    $('visits').innerHTML = T.length ? box(T.slice(0, 10)) + (T.length > 10 ? '<button type="button" class="wmore" data-pop="visits">+' + nf(T.length - 10) + ' more</button>' : '')
+    $('visits').innerHTML = T.length ? box(T.slice(0, 10)) + (T.length > 10 ? '<button type="button" class="admmore" data-pop="visits">+' + nf(T.length - 10) + ' more</button>' : '')
       : '<div class="pvmsg">No dated park days yet.</div>';
     CoasterHub.openableCoasters($('visits'));
   }).catch(function(e){ $('visits').innerHTML = '<div class="pvmsg">' + esc((e && e.message) || 'Couldn\u2019t load the latest visits.') + '</div>'; });
