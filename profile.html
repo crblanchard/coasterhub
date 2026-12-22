@@ -347,7 +347,8 @@
     .herotop.split .herocount .statrow{grid-column:1;grid-row:1;min-width:0}
     .herotop.split .herocount .statrow h1{font-size:1.35rem!important}
     .herotop.split .herocount .heroacts{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0}
-    .herotop.split .herocount .heroacts .btn{width:auto;max-width:160px;padding:10px 12px;font-size:.84rem;white-space:normal;line-height:1.2}
+    .herotop.split .herocount .heroacts .btn{width:auto;min-width:min(160px,40vw);max-width:160px;min-height:44px;padding:10px 12px;font-size:.92rem;white-space:normal;line-height:1.2}
+    /* min-width: the short "Rankings" label shrank both buttons (Carter, 2026-12-22). */
   }
   /* The rider switcher and the Account menu on one row. */
   .badgerow{display:flex;align-items:center;gap:16px;margin-bottom:22px}
