@@ -365,6 +365,8 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 .mlist details.mdl[open] > summary a.nm{color:var(--accent2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .mlist details.mdl[open] > summary a.nm:hover{text-decoration-color:currentColor}
 .mlist .visit .vloc{display:block;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.35;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* New credits that day stand out (Carter, 2026-12-22); --fg is black by day, white at night. */
+.mlist .visit .vct .vnew{color:var(--fg);font-weight:700}
 /* Whose day it was, on a list of everyone's (/admin, Home's Latest park days). */
 .mlist .visit .mtwo:has(.vwho){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
 .vwho{display:block;max-width:100%;margin-top:3px;line-height:1.35}

@@ -4696,7 +4696,7 @@
       // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
       + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '') + '</span>'
       // "15 rides · 13 coasters": one line here, stacked on a phone so the park keeps its width.
-      + '<span class="ct vct">' + String(o.right || "").split(" \u00b7 ").map(function (x) { return '<span>' + E(x) + '</span>'; }).join('<i> \u00b7 </i>') + '</span>' + chev + '</summary>'
+      + '<span class="ct vct">' + String(o.right || "").split(" \u00b7 ").map(function (x) { return '<span' + (/^[\d,.]+ new$/.test(x) ? ' class="vnew"' : '') + '>' + E(x) + '</span>'; }).join('<i> \u00b7 </i>') + '</span>' + chev + '</summary>'
       // Park by park on a day with two (Carter, 2026-10-23: Rocky Top Mountain
       // Coaster was landing between Dollywood's rides), keeping the order the
       // caller gave within each park — the sort is stable.
