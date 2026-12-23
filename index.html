@@ -47,7 +47,8 @@
   .swhead .rsw[hidden]{display:none}
   .swhead .rsw a{cursor:pointer}
   #feed[hidden],#feed_f[hidden],#pdays[hidden],#pdays_f[hidden]{display:none}
-  .pdnone{color:var(--muted);padding:14px 0}
+  .pdnone{color:var(--muted);padding:14px 16px}
+  #pdays_wrap .waiting{opacity:.5;transition:opacity .15s ease .15s}
   #pdays_wrap .more{margin:12px 0 0;font-size:.9rem}
   #pdays_wrap .more a{color:var(--accent2);font-weight:600;text-decoration:none}
   /* The Global top ten: a panel like every other list here. */
@@ -1126,7 +1127,7 @@ CoasterHub.fetchUsers().then(function(){
 
 // Park days and Updates each switch between Friends and Everyone once you follow
 // somebody (`circle`: you and them); with nobody, everyone's and no switch.
-var LOWER = false;
+var LOWER = false, PDV = null;
 function lower(circle){
   if (LOWER) return; LOWER = true;
   var $ = function(id){ return document.getElementById(id); }, done = {};
@@ -1139,18 +1140,22 @@ function lower(circle){
     $('up_more').href = v === 'friends' ? '/updates' : '/updates#everything';
   }
   function days(v){
-    var f = v === 'friends', box = $(f ? 'pdays_f' : 'pdays'), k = 'd' + v, first = !done.days; done.days = 1;
+    var f = v === 'friends', box = $(f ? 'pdays_f' : 'pdays'), k = 'd' + v, first = !done.days; done.days = 1; PDV = v;
+    // The list you are leaving stays up, dimmed, until the other has loaded: a
+    // "Loading" line there sat clipped in the corner (Carter, 2026-12-23).
+    var other = $(f ? 'pdays' : 'pdays_f'), show = function(){ other.classList.remove('waiting');
+      if (PDV === v) { box.classList.remove('waiting'); box.hidden = false; other.hidden = true; } };
     if (!done[k]) { done[k] = 1;
-      if (!first) box.innerHTML = '<div class="pdnone">Loading&hellip;</div>';
       CoasterHub.parkDays(box, 5, f ? circle : null).then(function(n){
-        // Opened on Friends and they have none: everyone's instead.
-        if (!n && f && first) { $('pd_sw').querySelector('[data-v=all]').click(); return; }
+        done[k] = 2;
         if (!n && !f && first) return;   // nothing at all: no heading
         if (!n) box.innerHTML = '<div class="pdnone">No park days' + (f ? ' from you or your friends' : '') + ' yet.</div>';
-        $('pdays_wrap').hidden = false;
+        // Opened on Friends and they have none: everyone's instead.
+        if (!n && f && first) { $('pd_sw').querySelector('[data-v=all]').click(); return; }
+        $('pdays_wrap').hidden = false; show();
       }).catch(function(){ done[k] = 0; if (first && !circle) return;
-        box.innerHTML = '<div class="pdnone">Couldn\u2019t load this.</div>'; $('pdays_wrap').hidden = false; }); }
-    $('pdays_f').hidden = !f; $('pdays').hidden = f;
+        box.innerHTML = '<div class="pdnone">Couldn\u2019t load this.</div>'; $('pdays_wrap').hidden = false; show(); }); }
+    if (first || done[k] === 2) show(); else other.classList.add('waiting');
     $('pd_more').href = f ? '/park-days#friends' : '/park-days';
   }
   function sw(el, fn){

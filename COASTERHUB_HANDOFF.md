@@ -7051,3 +7051,7 @@ numbers read credits, ranked, rides.
 - **Global score drops each ride's lowest 10%** (Carter, 2026-12-23, "Drop lowest 10%"; 5% since
   12-09). Voyage went #23 -> #12, Toutatis #26 -> #8. 15% was looked at (Voyage #4): it starts
   throwing out real opinions.
+- **Home's Park days switch keeps the old list up, dimmed, until the other loads** (Carter,
+  2026-12-23): the "Loading" line sat in an empty rounded panel, clipped by its corner.
+- Head-to-head rankings were tried on real lists the same day (top 5 nearly the same; unsteady with
+  so few shared riders) and Carter left it: "nah leave it".
