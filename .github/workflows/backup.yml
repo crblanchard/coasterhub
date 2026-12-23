@@ -89,7 +89,13 @@ jobs:
         run: |
           B="$RUNNER_TEMP/b"
           mkdir -p "$B/d1" "$B/avatars"
-          cp "$RUNNER_TEMP/coasterhub.sql" "$B/d1/coasterhub.sql"
+          # In pieces of up to 45 MB, whole lines each: GitHub refuses a file over
+          # 100 MB and the export passed that on 2026-12-21 (three nights lost).
+          # Not gzipped, so git still stores only what changed from night to night.
+          rm -f "$B"/d1/coasterhub.sql "$B"/d1/coasterhub.sql.*
+          split -C 45m -d -a 3 "$RUNNER_TEMP/coasterhub.sql" "$B/d1/coasterhub.sql."
+          cat "$B"/d1/coasterhub.sql.* | cmp - "$RUNNER_TEMP/coasterhub.sql" || { echo "::error::The pieces do not add up to the export"; exit 1; }
+          ls -l "$B/d1"
           curl -fsS https://coasterhub.org/api/users -o "$RUNNER_TEMP/users.json"
           node -e 'for (const u of require(process.argv[1]).users || []) if (u.avatar && /^[A-Za-z0-9._-]{1,120}$/.test(u.avatar)) console.log(u.avatar)' "$RUNNER_TEMP/users.json" > "$RUNNER_TEMP/keys.txt"
           n=0
@@ -99,26 +105,27 @@ jobs:
           done < "$RUNNER_TEMP/keys.txt"
           echo "New pictures: $n of $(wc -l < "$RUNNER_TEMP/keys.txt")"
           # How to put it back, kept beside the backup itself.
-          [ -s "$B/README.md" ] && grep -q "Restoring" "$B/README.md" || cat > "$B/README.md" <<'MD'
+          [ -s "$B/README.md" ] && grep -q "coasterhub.sql.\*" "$B/README.md" || cat > "$B/README.md" <<'MD'
           # Coaster Hub backups
 
           Written every night by `.github/workflows/backup.yml` in crblanchard/coasterhub.
-          Private on purpose: `d1/coasterhub.sql` holds emails and password hashes.
+          Private on purpose: `d1/` holds emails and password hashes.
 
-          - `d1/coasterhub.sql`: the whole D1 database (schema and rows) as SQL.
+          - `d1/coasterhub.sql.000`, `.001`, ...: the whole D1 database (schema and rows) as SQL, in
+            pieces because GitHub refuses files over 100 MB. Join them, in order, before use:
+            `cat d1/coasterhub.sql.* > coasterhub.sql`. Up to 2026-12-20 it was one file, `d1/coasterhub.sql`.
           - `avatars/<key>`: every profile picture, named by its R2 key.
 
           Each night overwrites the same files, so the git history is the archive.
-          `git log d1/coasterhub.sql` lists the nights; `git show <commit>:d1/coasterhub.sql`
-          gets one back.
+          `git log d1/` lists the nights; `git checkout <commit> -- d1/` gets one back.
 
           ## Restoring
 
           First try Cloudflare's Time Travel, which rewinds the live database to any
           minute in the last 30 days: `npx wrangler d1 time-travel restore coasterhub --timestamp=<ISO time>`.
 
-          Older than that, or a lost database: create an empty D1 database, then
-          `npx wrangler d1 execute <name> --remote --file d1/coasterhub.sql`, and point
+          Older than that, or a lost database: join the pieces (above), create an empty D1 database, then
+          `npx wrangler d1 execute <name> --remote --file coasterhub.sql`, and point
           wrangler.jsonc's database_id at it.
 
           A picture: `npx wrangler r2 object put coasterhub-avatars/<key> --file avatars/<key> --remote`.

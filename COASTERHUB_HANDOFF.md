@@ -7026,3 +7026,6 @@ numbers read credits, ranked, rides.
   Android's app web view cannot share files, so it opens `?story=` in a browser tab.
 - **Your own park day shows to you at once** (Carter, 2026-12-23), on Friends only; everyone
   else's still waits until it is over. That answer is no-store, since it is yours alone.
+- **Nightly backup is saved in pieces** (2026-12-23): the export passed GitHub's 100 MB file
+  limit and Dec 21-23 failed. backup.yml splits it into `d1/coasterhub.sql.000`, `.001` ...
+  (45 MB each) and checks they join back exactly; restoring is `cat` first (backups README).
