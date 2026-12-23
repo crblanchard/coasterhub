@@ -109,3 +109,9 @@ them. The best ones are taken in the real app on TestFlight, signed in with
 a real count: Home, your profile, your rankings, Log a day, a coaster page,
 the map. If your iPhone is a 6.9" model (Pro Max / Plus), its own screenshots
 are already the right size.
+
+## 1.0.2 release notes (2026-12-23)
+
+- **App Store, What's New**: `Share photos to Coaster Hub right from your Photos app, plus a new light app icon.`
+- **Google Play, release notes** (first public release):
+  `<en-US>Coaster Hub is on Google Play! Track every coaster you've ridden, rank your favorites and follow your friends.</en-US>`

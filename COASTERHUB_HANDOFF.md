@@ -7032,3 +7032,6 @@ numbers read credits, ranked, rides.
 - **The Passport story is an open passport** (Carter picked it of four, 2026-12-23): up to six
   stamps, laid out by count (`SPOTS` in story.js), so one park still fills the page. The
   "year as a coaster" idea (a hill a month) was liked as a possible second style, not built.
+- **Google Play production access granted 2026-12-23.** The production release is 1.0.2, Android
+  build 39 (the .aab on `android-test`); the App Store's is 1.0.2 build 81. Same commit, 9781e57.
+  Carter uploads and submits both by hand. What's New stays one line.
