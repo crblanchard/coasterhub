@@ -185,6 +185,19 @@
         + [nc ? plural(nc, 'coaster') : '', np ? plural(np, 'park') : ''].filter(Boolean).join(' and ') + '</button><ul class="cl" hidden>'
         + of.map(function(o){ return '<li>' + item(o, function(p){ return ' <span class="at">' + p + '</span>'; }) + '</li>'; }).join('') + '</ul>';
     }
+    // Three or more parks logged in one sitting (foldDays): one line that opens
+    // to the parks. The date is said once when they share it, else per park.
+    if (e.kind === 'rides' && d.parks) {
+      var one = d.parks.every(function(p){ return p.date === d.parks[0].date; }) ? d.parks[0].date : null;
+      return (who || 'Someone') + ' logged ' + plural(d.rides, 'ride') + ' at <button type="button" class="cl" aria-expanded="false">'
+        + plural(d.count, 'park') + '</button>'
+        + (one && !(COMPACT && one === ymd(atTime(e.at))) ? ' on ' + niceDate(one) : '')
+        + (d.newCredits ? ' &mdash; ' + plural(d.newCredits, 'new credit') : '')
+        + '<ul class="cl" hidden>' + d.parks.map(function(p){
+            return '<li>' + parkLink(p.park, esc(p.park)) + ' <span class="at">' + plural(p.rides, 'ride')
+              + (!one && p.date ? ' on ' + niceDate(p.date) : '') + '</span></li>';
+          }).join('') + '</ul>';
+    }
     if (e.kind === 'rides') {
       var s = (who || 'Someone') + ' logged ' + plural(d.rides || e.n || 0, 'ride');
       if (sub) s += ' at ' + parkLink(e.subject, sub);
@@ -367,7 +380,7 @@
   // credits are both one job done in installments: nobody means "I did six
   // separate things" by ticking a park's list in six saves. A dated RIDE is
   // different — each one is a day out, at a named park, and reads as a fact on
-  // its own.
+  // its own (until three parks in one sitting: foldDays).
   //
   // A category is the third: it is edited a few times in a row while you get it
   // right, and six rows saying "Batman clones category modified" is noise about
@@ -426,6 +439,38 @@
       var copy = Object.assign({}, e, { detail: Object.assign({}, e.detail) });
       if (key) open[key] = copy;
       out.push(copy);
+    });
+    return out;
+  }
+
+  // One rider logging three or more parks in one sitting is one line (Carter,
+  // 2026-12-23: "say someone rode x rides at x parks when it's more than say 2
+  // separate parks"): 25 parks logged in ten minutes filled the page. Chained
+  // like the rest, two hours from one save to the next; one or two parks keep
+  // their own lines.
+  var PARKS_MIN = 3;
+  function foldDays(list){
+    var open = {}, runs = [], of = new Array(list.length);
+    list.forEach(function(e, i){
+      if (e.kind !== 'rides' || !e.actor || !e.subject || isDayOnly(e.at)) return;
+      var g = open[e.actor];
+      if (!g || g.last - atTime(e.at) > GROUP_MS) { g = open[e.actor] = { first: i, parks: {}, rows: [] }; runs.push(g); }
+      g.last = atTime(e.at); g.parks[e.subject] = 1; g.rows.push(e); of[i] = g;
+    });
+    var out = [];
+    list.forEach(function(e, i){
+      var g = of[i];
+      if (!g || Object.keys(g.parks).length < PARKS_MIN) { out.push(e); return; }
+      if (g.first !== i) return;
+      var rides = 0, fresh = 0, by = {}, parks = [];
+      g.rows.forEach(function(x){
+        var d = x.detail || {}, n = d.rides || x.n || 0, k = x.subject + '|' + (d.date || '');
+        rides += n; fresh += d.newCredits || 0;
+        if (!by[k]) parks.push(by[k] = { park: x.subject, date: d.date || null, rides: 0 });
+        by[k].rides += n;
+      });
+      // The same park on two dates is two entries in the list but one park.
+      out.push(Object.assign({}, e, { n: rides, detail: { rides: rides, newCredits: fresh, parks: parks, count: Object.keys(g.parks).length } }));
     });
     return out;
   }
@@ -513,7 +558,7 @@
         if (FILTER === 'database') return !RIDER_KINDS[e.kind] && e.kind !== 'site_update';
         return true;
       }));
-      list = foldAdds(list);
+      list = foldDays(foldAdds(list));
       if (limit) list = list.slice(0, limit);
       if (!list.length){
         feedEl.innerHTML = '<div class="empty">' + esc(you ? 'Nothing yet. Log a day or rank a few coasters and it shows up here.' : opts.empty || 'Nothing here yet.') + '</div>';

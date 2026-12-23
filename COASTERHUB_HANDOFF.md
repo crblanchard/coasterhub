@@ -7117,3 +7117,8 @@ Carter asked for a merge button beside Approve / Reject. It lists the park's coa
 "Another park…". It posts `alias:false` to /api/merge, so the rider's typo does not become a former name. Two things found on the way:
 a page still holding a merged-away id used to fail to save ("unknown coaster id"); `mergedInto` now follows the merge for rides, day edits
 and rankings. And a site add used `MAX(id)+1`, so merging the newest coaster handed its id to the next one; use `NEXT_COASTER_ID`.
+
+### Three or more parks in one sitting is one Updates line (2026-12-23)
+Carter: "say someone rode x rides at x parks when it's more than say 2 separate parks". `foldDays` in changes-feed.js, display only: the
+activity rows are untouched. The park count opens to the list. Prompted by crpillon logging 36 parks of past credits on today's
+date; Carter said not to change that rider's rides yet.

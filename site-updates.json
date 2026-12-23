@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-23T23:04:50Z",
-      "text": "Pages no longer look signed out for a moment while they load, and your picture is there right away."
+      "at": "2026-12-23T23:22:48Z",
+      "text": "Pages no longer look signed out for a moment while they load. Also: logging three or more parks in one go is one line on Updates; tap it to see the parks."
     },
     {
       "at": "2026-12-23T20:01:24Z",
