@@ -4791,7 +4791,14 @@
         r.n = a[0].n; r.fresh = news.length === a.length;
         if (news.length && !r.fresh) r.end = '<span class="wmark"><span class="nw">New to</span>' + wMark(news, "", false) + '</span>';
       } else if (same && (!news.length || news.length === a.length)) r.end = wMark(a, a[0].n > 1 ? "\u00d7" + a[0].n : "", news.length);
-      else r.end = a.map(function (x) { return wMark([x], same && x.n === 1 ? "" : "\u00d7" + x.n, x.fresh); }).join("");
+      else {
+        // People who did the same share one mark, most laps first (Carter,
+        // 2026-12-23: "group us into x4 and x5").
+        var groups = [], at = {};
+        a.forEach(function (x) { var k = x.n + (x.fresh ? "n" : ""); (at[k] || (groups.push(at[k] = []), at[k])).push(x); });
+        groups.sort(function (x, y) { return y[0].n - x[0].n || y[0].fresh - x[0].fresh; });
+        r.end = groups.map(function (g) { return wMark(g, same && g[0].n === 1 ? "" : "\u00d7" + g[0].n, g[0].fresh); }).join("");
+      }
       if (r.end) r.end = '<span class="wmarks">' + r.end + '</span>';
     });
     var laps = rows.reduce(function (n, r) { return n + r.by.reduce(function (m, x) { return m + x.n; }, 0); }, 0);
