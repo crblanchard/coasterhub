@@ -108,7 +108,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223a"></script>
+<script src="/app.js?v=20261223b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('location');
@@ -267,7 +267,7 @@ function placeMap(ps, us, MINE){
     var got=MINE ? cs.filter(function(c){ return CoasterHub.hasAny(MINE, c); }).length : 0;
     function li(c){
       var cl=c.closed ? String(c.closed).slice(0,4).replace('?','') : '', o=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
-      var yrs=c.closed ? (o ? o+'–'+(cl||'?') : 'closed '+(cl||'?')) : o;
+      var yrs=c.closed ? (o ? CoasterHub.yearSpan(o, cl||'?') : 'closed '+(cl||'?')) : o;
       return '<li'+(c.closed?' class="gone"':'')+'>'+(MINE ? '<span class="tick">'+(CoasterHub.hasAny(MINE, c)?'✓':'')+'</span>' : '')
         +'<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(yrs ? '<span class="yrs">'+esc(yrs)+'</span>' : '')+'</li>';
     }

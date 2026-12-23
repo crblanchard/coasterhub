@@ -6991,3 +6991,14 @@ numbers read credits, ranked, rides.
   not names): nothing extra when everyone rode it equally; otherwise pictures with
   counts. A bare picture means who rode it, so new-to-some is "New to" + pictures.
 - **No picture: a colour per rider** (`CoasterHub.tint(slug)`), the same everywhere.
+
+### 2026-12-22: small fixes from a site look-over
+
+- **/coasters counted rides under construction as operating**, so it said 98 more
+  than /explore. Both count them as neither now.
+- **Riders to follow at the end of sign-up** (/welcome's last screen, `suggestFriends`).
+  That page heard "nobody signed in" before the account existed: `refreshMe()` asks again.
+  Home already suggests three to anyone who follows nobody.
+- **/parks draws 100 rows at a time**; how many are out is in `history.state` so Back works.
+- **/trip works without Leaflet** (its CDN down or blocked): `NOMAP` hides the map.
+- `CoasterHub.yearSpan(a, b)`: "1984", not "1984–1984".

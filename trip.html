@@ -458,7 +458,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223a"></script>
+<script src="/app.js?v=20261223b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('trip');
@@ -662,7 +662,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   function drawStops(){
     var el=$('stopwrap');
     if(!STOPS.length){
-      el.innerHTML='<div class="empty">Search above or tap a park on the map to start a trip'+(navigator.geolocation?'.<br><button type="button" class="tbtn" id="b_here">Parks near me</button>':'.')+'</div>';
+      el.innerHTML='<div class="empty">Search above'+(NOMAP?'':' or tap a park on the map')+' to start a trip'+(navigator.geolocation?'.<br><button type="button" class="tbtn" id="b_here">Parks near me</button>':'.')+'</div>';
       var b=$('b_here'); if(b) b.onclick=nearMe;
     } else {
       el.innerHTML='<div class="shd"><div class="sect">Stops</div><span>'+(RIDERS.length?'Tap a park for its new rides':'Tap a park for its rides')+' &middot; drag &#8942;&#8942; to reorder</span></div>'
@@ -730,7 +730,10 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   }
 
   // ---- the map -----------------------------------------------------------------
-  var map=null, dots=L.layerGroup(), stopsL=L.layerGroup(), line=null, fitted=false;
+  // Leaflet comes from a CDN. Without it the planner still works, minus the map
+  // (2026-12-22: the whole page used to say "Couldn't load the data").
+  var NOMAP=typeof L==='undefined';
+  var map=null, dots=NOMAP?null:L.layerGroup(), stopsL=NOMAP?null:L.layerGroup(), line=null, fitted=false;
   function setupMap(){
     map=L.map('tmap',{ preferCanvas:true, scrollWheelZoom:false, worldCopyJump:true, minZoom:2 }).setView([39,-96], window.innerWidth<=640?3:4);
     var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
@@ -818,7 +821,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       });
     });
   }
-  var CITIES=null, cityLayer=L.layerGroup(), measure=document.createElement('canvas').getContext('2d');
+  var CITIES=null, cityLayer=NOMAP?null:L.layerGroup(), measure=document.createElement('canvas').getContext('2d');
   function minPop(z){ return z<=2 ? 6000 : z<=3 ? 3000 : z<=4 ? 1200 : z<=5 ? 600 : z<=6 ? 300 : z<=7 ? 180 : 100; }
   function drawCities(){
     cityLayer.clearLayers();
@@ -1367,7 +1370,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     if(!me && !TRIPNAME && !window.TRIP_CODE) $('hero_p').textContent='Pick parks and see what each one has. Sign in to see which coasters are new to you.';
     $('loading').style.display='none'; $('ui').hidden=false;
     drawRiders();
-    setupMap(); $('b_big').hidden=false;
+    if(NOMAP){ document.querySelector('.mapwrap').style.display='none'; $('maphint').textContent='The map couldn\u2019t load, but you can still search for parks and plan here.'; }
+    else { setupMap(); $('b_big').hidden=false; }
     draw();
     try{ if(sessionStorage.getItem('ch_tbig')){ sessionStorage.removeItem('ch_tbig'); setBig(true); } }catch(x){}
   });

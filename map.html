@@ -223,7 +223,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223a"></script>
+<script src="/app.js?v=20261223b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('map');
@@ -368,7 +368,7 @@ Promise.all([
     var otherTxt=other ? (other.park===c.park ? 'rode it as '+other.name : 'rode it at '+CoasterHub.parkName(other.park)) : '';
     var theirs=CMP && !!CoasterHub.hasAny(CMP.has, c);
     var op=c.opened ? String(c.opened).slice(0,4) : (c.yr ? String(c.yr) : '');
-    var yrs = cl ? (op ? esc(op)+'–'+cl : 'closed '+cl) : esc(op);
+    var yrs = cl ? (op ? esc(CoasterHub.yearSpan(op,cl)) : 'closed '+cl) : esc(op);
     return '<li class="'+(log?((got||theirs)?'got':'miss'):'')+(cl?' gone':'')+'">'
       +(log ? (other ? '<span class="tick else" title="'+esc(YOU)+': '+esc(otherTxt)+'">✓*</span>' : tick(got,'',YOU)) : '')
       +(CMP ? tick(theirs,' them',CMP.name) : '')

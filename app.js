@@ -1667,6 +1667,8 @@
   // whose session has since expired.
   var mePromise = null;
   var ME_KEY = "ch_me";   // the last signed-in slug, for decisions made before /api/auth/me answers
+  // Asked again: signing up happens on a page that has already heard "nobody".
+  function refreshMe() { mePromise = null; return me(); }
   function me() {
     if (!mePromise) {
       mePromise = fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
@@ -3363,7 +3365,7 @@
       // "(2018–now)" (Carter, 2026-12-02).
       var a = yr0(x), nowY = String(new Date().getFullYear());
       var b = x.closed ? (String(x.closed) === "?" ? "?" : String(x.closed).slice(0, 4)) : a === nowY ? "" : "now";
-      var span = !a ? "" : (!x.closed && a > nowY) ? "opening " + a : a + "–" + b;
+      var span = !a ? "" : (!x.closed && a > nowY) ? "opening " + a : yearSpan(a, b);
       var t = '<a href="' + E(coasterHref(x)) + '">' + E(x.name) + '</a> at <a href="' + E(parkHref(x.park)) + '">' + E(x.park) + '</a>' + (span ? ' <span class="nw">(' + E(span) + ')</span>' : '');
       (yr0(c) && a && a > yr0(c) ? then : was).push(t);
     });
@@ -4246,6 +4248,8 @@
   // val, when given, takes the years' place (a height or a speed on /coasters).
   // A closed row whose ride lives on elsewhere (same_ride home is another
   // row) says Relocated, not Defunct (Carter, 2026-11-24). Same colour.
+  // "1984–1990", or just "1984" for a ride that opened and closed in one year.
+  function yearSpan(a, b) { return String(a) === String(b) ? String(a) : a + "–" + b; }
   function lifeTag(c, val) {
     var E = searchEsc;
     var op = c.opened ? String(c.opened).slice(0, 4) : (c.yr ? String(c.yr) : "");
@@ -4253,7 +4257,7 @@
     if (!op && c.building) op = "Unknown";   // announced, no year yet (Carter, 2026-12-11)
     if (!op && !cl && val == null)
       return fairRide(c) && !c.building ? '<span class="life"><span class="stat on">Operating</span></span>' : "";
-    var years = val != null ? E(val) : cl ? (op ? E(op) + "–" + E(cl) : "closed " + E(cl)) : E(op);
+    var years = val != null ? E(val) : cl ? (op ? E(yearSpan(op, cl)) : "closed " + E(cl)) : E(op);
     return '<span class="life">' + (c.building ? UNDER_CONSTRUCTION : c.closing ? CLOSING_SOON : '<span class="stat' + (cl ? ' off' : ' on') + '">' + (cl ? (c.same && c.same !== c.id ? "Relocated" : "Defunct") : "Operating") + '</span>')
       + '<span class="yrs">' + years + '</span></span>';
   }
@@ -5776,7 +5780,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
