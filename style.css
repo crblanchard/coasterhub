@@ -994,8 +994,9 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .storypic{height:min(58vh,560px);aspect-ratio:9/16;max-width:100%;margin:0 auto 14px;border-radius:16px;overflow:hidden;background-color:var(--soft);border:1px solid var(--line)}
 .storypic img{display:block;width:100%;height:100%;object-fit:contain}
 .storypic img[hidden]{display:none}
-.storyseg{display:inline-flex;padding:3px;margin:0 0 14px;border:1px solid var(--line);border-radius:999px;background-color:var(--soft)}
-.storyseg button{padding:6px 18px;border:0;border-radius:999px;background-color:transparent;color:var(--muted);font-family:inherit;font-weight:600;font-size:.86rem;cursor:pointer}
+.storysegs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 14px}
+.storyseg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background-color:var(--soft)}
+.storyseg button{padding:6px 14px;border:0;border-radius:999px;background-color:transparent;color:var(--muted);font-family:inherit;font-weight:600;font-size:.86rem;cursor:pointer}
 .storyseg button.on{background-color:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .storybox .storygo{display:block;width:100%}
 .storybox p{margin:8px 0 0;color:var(--muted);font-size:.84rem}

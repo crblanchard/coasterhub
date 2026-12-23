@@ -12,7 +12,7 @@
 <base href="/">
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
-<link rel="stylesheet" href="/style.css?v=20261223c">
+<link rel="stylesheet" href="/style.css?v=20261223d">
 <link rel="stylesheet" href="/lists.css?v=20261223b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -1072,12 +1072,13 @@ function mountShare(slug, name, mine){
 }
 
 // The story pictures (story.js, 2026-12-22), loaded the first time one is asked
-// for. STORY.profile is filled by render(), STORY.passport by the season card.
+// for. STORY.profile is filled by render(), STORY.passport by the season card
+// ('coaster' is the same year in its other style).
 var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261223b'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261223c'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
@@ -1596,9 +1597,17 @@ function render(s){
     // The story picture: these figures, and the parks visited most as stamps.
     STORY.passport=function(){
       var ps=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || Object.keys(parkDays[b]).sort().pop().localeCompare(Object.keys(parkDays[a]).sort().pop()); });
-      return Promise.resolve({ name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, stamps:ps.slice(0,6).map(function(p){
+      // A hill a month: its rides, and the state or country with the most of them.
+      var months=[]; for(var i=0;i<12;i++) months.push({n:0,at:{}});
+      cur.forEach(function(r){ var m=months[+r.d.slice(5,7)-1]; if(!m) return; m.n++;
+        var reg=String(((s.parks||{})[by[r.c].park]||{}).region||'').replace(/, US$/,''); if(reg) m.at[reg]=(m.at[reg]||0)+1; });
+      months=months.map(function(m){ return {n:m.n, place:Object.keys(m.at).sort(function(a,b){ return m.at[b]-m.at[a]||a.localeCompare(b); })[0]||''}; });
+      var unit=has.activity?'ride':'credit';
+      return Promise.resolve({ name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, months:months, unit:unit,
+        best:best && days[best].n>1 ? 'Biggest day: '+fmt(best)+', '+Object.keys(days[best].parks).map(CoasterHub.parkName).join(' & ')+' \u00b7 '+days[best].n+' '+unit+'s' : '', stamps:ps.slice(0,6).map(function(p){
         var ds=Object.keys(parkDays[p]).sort(); return { name:CoasterHub.parkName(p), note:ds.length>1?ds.length+' days':fmt(ds[0]) }; }) });
     };
+    STORY.coaster=STORY.passport;
     // Your own page only: render() has drawn this before it knows who you are.
     CoasterHub.me().then(function(a){
       if(!a || !a.slug || a.slug!==CoasterHub.currentUser()) return;
@@ -1612,7 +1621,7 @@ function render(s){
   // The Android app opens the picture in a browser tab (story.js says why).
   (function(){
     var k=new URLSearchParams(location.search).get('story');
-    if(k!=='profile' && k!=='passport') return;
+    if(k!=='profile' && k!=='passport' && k!=='coaster') return;
     history.replaceState(null,'',location.pathname); story(k);
   })();
 
