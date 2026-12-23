@@ -555,7 +555,7 @@
         });
       });
       // First and the one it opens on when you are signed in; signed out there
-      // is no "you" to show and Everything stays on.
+      // is no "you" to show and All stays on.
       var yb = filterEl.querySelector('[data-f="you"]'), touched = location.hash === '#everything';   // Home's All updates
       filterEl.addEventListener('click', function(){ touched = true; });
       if (yb && global.CoasterHub && global.CoasterHub.me) global.CoasterHub.me().then(function(a){
