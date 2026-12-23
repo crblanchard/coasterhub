@@ -1136,6 +1136,33 @@ async function main() {
     check("the feed takes several riders", r.status === 200 && new Set(r.data.events.map(e => e.actor)).size === 2 && r.data.events.every(e => ["rider", "boss"].includes(e.actor)), JSON.stringify(r.data).slice(0, 300));
   }
 
+  console.log("\nPark days: people who went together share a ticket, and the archive pages");
+  {
+    const db = freshDb();
+    db.exec("DELETE FROM rides");
+    const ids = db.prepare("SELECT id, park FROM coasters WHERE park IS NOT NULL ORDER BY id").all();
+    const here = ids.filter(c => c.park === ids[0].park).map(c => c.id), other = ids.find(c => c.park !== ids[0].park);
+    for (const n of ["pa", "pb", "pc"]) db.prepare("INSERT INTO users (slug, name) VALUES (?, ?)").run(n, n.toUpperCase());
+    const ride = (u, d, c, n = 1) => { for (let i = 0; i < n; i++) db.prepare("INSERT INTO rides (user_slug, coaster_id, d) VALUES (?, ?, ?)").run(u, c, d); };
+    db.exec("INSERT INTO follows (follower, followee, at) VALUES ('pb', 'pa', '2026-01-01')");
+    ride("pa", "2026-01-05", here[0], 3); ride("pb", "2026-01-05", here[0]); ride("pc", "2026-01-05", here[0]);
+    if (other) { ride("pa", "2026-01-04", here[0]); ride("pb", "2026-01-04", other.id); }
+    let r = await callNoPassword(db, "GET", "/api/park-days/archive");
+    const five = r.data.days.filter(v => v.d === "2026-01-05"), g = five.find(v => v.with);
+    check("riders who follow each other share a day", r.status === 200 && five.length === 2 && g && g.slug === "pa" && g.with.length === 1 && g.with[0].slug === "pb", JSON.stringify(r.data));
+    check("...a stranger there that day stays apart", five.some(v => v.slug === "pc" && !v.with));
+    check("...and so do friends at different parks", !other || r.data.days.filter(v => v.d === "2026-01-04" && !v.with).length === 2);
+    r = await callNoPassword(db, "GET", "/api/park-days/archive?who=pc");
+    check("the archive narrows to some riders", r.data.days.length === 1 && r.data.days[0].slug === "pc" && r.data.next === null);
+    r = await callNoPassword(db, "GET", "/api/park-days");
+    check("Home shows a pair once", r.data.days.length === 2 && !!r.data.days.find(v => v.with), JSON.stringify(r.data.days.map(v => v.slug)));
+    for (let i = 0; i < 60; i++) ride("pa", new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10), here[0]);
+    ride("pb", "2025-01-26", here[0]);
+    const seen = []; let from = 0;
+    for (let k = 0; from !== null && k < 9; k++) { r = await callNoPassword(db, "GET", "/api/park-days/archive?from=" + from); for (const v of r.data.days) for (const p of [v, ...(v.with || [])]) seen.push(p.slug + v.d); from = r.data.next; }
+    check("every day comes up once across the pages", from === null && seen.length === new Set(seen).size && seen.length === db.prepare("SELECT COUNT(*) n FROM (SELECT DISTINCT user_slug, d FROM rides)").get().n, seen.length);
+  }
+
   console.log("\nAdmin accounts open the shared database, so the password is optional");
   {
     const db = freshDb();

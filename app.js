@@ -1712,6 +1712,7 @@
         return;
       }
       a.textContent = String(label).trim().charAt(0).toUpperCase();
+      if (acct.slug) a.style.cssText += ";" + tint(acct.slug);
     });
   }
 
@@ -1808,7 +1809,7 @@
     function riderItem(u) {
       var av = u.avatar
         ? '<span class="rbav" style="background-image:url(&quot;/avatars/' + escAttr(u.avatar) + '&quot;)"></span>'
-        : '<span class="rbav">' + escAttr(String(u.name || u.slug || "?").trim().charAt(0).toUpperCase()) + "</span>";
+        : '<span class="rbav" style="' + tint(u.slug) + '">' + escAttr(String(u.name || u.slug || "?").trim().charAt(0).toUpperCase()) + "</span>";
       var n = CRED[u.slug];
       return '<button type="button" role="menuitem" class="rbitem rbrider' + (u.slug === slug ? " on" : "")
         + '" data-v="' + escAttr(u.slug) + '">' + av
@@ -2102,7 +2103,7 @@
   // or "Patrick's Profile"; the rest a fixed name. null means the big title
   // itself reads fine up there — a park, a coaster, a maker, a place.
   var BAR_WHOSE = { profile: "Profile", count: "Credits", rankings: "Rankings", map: "Map" };
-  var BAR_FIXED = { explore: "Explore", log: "Log Rides", updates: "Updates", coasters: "Coasters", parks: "Parks", fairs: "Fairs",
+  var BAR_FIXED = { explore: "Explore", log: "Log Rides", updates: "Updates", "park-days": "Park Days", coasters: "Coasters", parks: "Parks", fairs: "Fairs",
                     categories: "Categories", compare: "Compare", trip: "Trip Planner", users: "Riders",
                     sitemap: "Sitemap", account: "Your Profile", "how-rankings": "How Rankings Work",
                     terms: "Terms of Use", privacy: "Privacy Policy" };
@@ -2986,7 +2987,7 @@
       var nm = (u && u.name) || slug;
       var pic = u && u.avatar
         ? '<span class="rh-av" style="background-image:url(/avatars/' + encodeURIComponent(u.avatar) + ')"></span>'
-        : '<span class="rh-av">' + E(nm.charAt(0).toUpperCase()) + '</span>';
+        : '<span class="rh-av" style="' + tint(slug) + '">' + E(nm.charAt(0).toUpperCase()) + '</span>';
       el.innerHTML = '<a class="rh" href="' + userPageHref(slug, "profile") + '">' + pic
         + '<span class="rh-who"><b>' + E(nm) + '</b><span>@' + E(slug) + '</span></span></a>'
         + (sm ? '<p class="rh-count"><a href="' + userPageHref(slug, "count") + '">' + Number(sm.credits || 0).toLocaleString() + ' credits.</a> '
@@ -4330,7 +4331,7 @@
               // specific date").
               : (all && shared[u.slug] ? "<b>" + nf(shared[u.slug]) + " credit" + (shared[u.slug] > 1 ? "s" : "") + " in common</b>" : "Joined recently");
             var pic = u.avatar ? '<span class="av" style="background-image:url(/avatars/' + encodeURIComponent(u.avatar) + ')"></span>'
-                               : '<span class="av">' + E((u.name || "?").charAt(0).toUpperCase()) + "</span>";
+                               : '<span class="av" style="' + tint(u.slug) + '">' + E((u.name || "?").charAt(0).toUpperCase()) + "</span>";
             return '<div class="sugrow"><a class="riderrow" href="' + userPageHref(u.slug, "profile") + '">' + pic
               + '<span class="who"><b class="nm">' + E(u.name) + '</b><span class="un">@' + E(u.slug) + '</span>'
               + '<span class="sub">' + stats + '</span>' + (why ? '<span class="sub why">' + why + "</span>" : "") + "</span></a>"
@@ -4360,7 +4361,7 @@
     var E = searchEsc, nf = function (n) { return n == null ? "\u2014" : Number(n).toLocaleString(); };
     var pic = u.avatar
       ? '<span class="av" style="background-image:url(/avatars/' + encodeURIComponent(u.avatar) + ')"></span>'
-      : '<span class="av">' + E((u.name || "?").charAt(0).toUpperCase()) + '</span>';
+      : '<span class="av" style="' + tint(u.slug) + '">' + E((u.name || "?").charAt(0).toUpperCase()) + '</span>';
     var showRides = u.claimed && rides != null;
     // Every row reads the same way, "0 ranked" included, with credits and
     // rides underneath (Carter, 2026-10-31; it used to put credits in the big
@@ -4372,6 +4373,15 @@
       + '<span class="un">@' + E(u.slug) + '</span>' + (line ? '<span class="sub">' + line + '</span>' : '') + '</span>'
       + '<span class="nums"><b>' + nf(big[0]) + '</b><span>' + big[1] + '</span></span></a>';
   }
+  // A rider with no picture gets a colour of their own behind their initial
+  // (Carter, 2026-12-22: "misc colors like google"), picked from their address so
+  // it is the same everywhere. White passes AA on every one of them.
+  var TINTS = ["#1565c0", "#00796b", "#c2410c", "#7b1fa2", "#b3261e", "#2e7d32", "#ad1457", "#4f46b8", "#8d5524", "#0e7490", "#546e7a", "#7a6200"];
+  function tint(slug) {
+    var h = 0, t = String(slug || "?");
+    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+    return "background-color:" + TINTS[((h ^ (h >>> 9)) >>> 0) % TINTS.length] + ";color:#fff";
+  }
   // A rider's picture as a small circle, or their initial (chips on coaster,
   // park and ranking rows; 2026-10-01). Needs fetchUsers() to have landed for
   // the picture; the initial works either way.
@@ -4380,7 +4390,7 @@
     for (var i = 0; i < USERS.length; i++) if (USERS[i].slug === slug) { u = USERS[i]; break; }
     return u && u.avatar
       ? '<span class="rface" style="background-image:url(/avatars/' + encodeURIComponent(u.avatar) + ')"></span>'
-      : '<span class="rface">' + searchEsc(String(name || slug || "?").charAt(0).toUpperCase()) + '</span>';
+      : '<span class="rface" style="' + tint(slug) + '">' + searchEsc(String(name || slug || "?").charAt(0).toUpperCase()) + '</span>';
   }
   // Operating first, then A–Z. It used to put the ones you still need first
   // (2026-10-01); Carter took that back the next day ("dont show not ridden at
@@ -4674,7 +4684,7 @@
     return '<details class="mdl visit' + (stub ? ' tk' : '') + '"><summary>' + stub
       + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span>'
       // Whose day it was, when the list is everyone's (/admin, 2026-12-22).
-      + (o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a></span>' : '')
+      + (o.people && o.people.length > 1 ? togetherLine(o.people) : o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a></span>' : '')
       // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
       + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '') + '</span>'
       // "15 rides · 13 coasters": one line here, stacked on a phone so the park keeps its width.
@@ -4687,7 +4697,7 @@
         }).map(function (r) {
         // The day's laps sit right after the model (Carter, 2026-09-28), not
         // out on the far edge.
-        return coasterRow(r.c, { ctx: r.ctx, end: r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
+        return coasterRow(r.c, { ctx: r.ctx, end: r.end != null ? r.end : r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
       + (o.foot || o.edit ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'
@@ -4700,26 +4710,70 @@
   // Home's Latest park days (/api/park-days), the same ticket as /admin's: the
   // park, whose day it was, where. It led with the best part of the day ("30 laps
   // on Mystic Timbers") for an hour; Carter, 2026-12-22: just the parks.
+  // Resolves to a function that turns a list of days into tickets' HTML.
+  function dayTickets() {
+    return Promise.all([fetchCoasters(), fetchParks(), me().catch(function () { return null; }), fetchUsers().catch(function () {})]).then(function (a) {
+      var by = {}, P = a[1] || {}, no = (a[2] && a[2].blocked) || [];
+      a[0].coasters.forEach(function (c) { by[c.id] = c; });
+      return function (days) { return (days || []).map(function (v) { return dayTicket(v, by, P, no); }).filter(Boolean); };
+    });
+  }
+  // One day: a rider's, or several people's who went together (`v.with`).
+  function dayTicket(v, by, P, no) {
+    var uniq = function (l) { return l.filter(function (x, i) { return x && l.indexOf(x) === i; }); };
+    var pl = function (n, w) { return n.toLocaleString() + " " + w + (n === 1 ? "" : "s"); };
+    var who = [v].concat(v.with || []).filter(function (p) { return no.indexOf(p.slug) < 0; });
+    var ids = {}, rows = [];
+    who.forEach(function (p) {
+      p.rides.forEach(function (r) {
+        if (!by[r.c]) return;
+        if (!ids[r.c]) rows.push(ids[r.c] = { c: by[r.c], by: [] });
+        ids[r.c].by.push({ p: p, n: r.n, fresh: r.fresh });
+      });
+    });
+    if (!rows.length) return "";
+    rows.sort(function (x, y) { return String(x.c.name).localeCompare(String(y.c.name)); });
+    var pk = uniq(rows.map(function (r) { return r.c.park; })), many = who.length > 1;
+    rows.forEach(function (r) {
+      r.ctx = pk.length > 1 ? "park" : "model";
+      var a = r.by, same = a.every(function (x) { return x.n === a[0].n; }), news = a.filter(function (x) { return x.fresh; });
+      if (a.length === who.length && same) {
+        // Everyone, the same number of times: a row like any other. New to only
+        // some of them: "New to" and their
+        // pictures, since a picture on its own means who rode it.
+        r.n = a[0].n; r.fresh = news.length === a.length;
+        if (news.length && !r.fresh) r.end = '<span class="wmark"><span class="nw">New to</span>' + wMark(news, "", false) + '</span>';
+      } else if (same && (!news.length || news.length === a.length)) r.end = wMark(a, a[0].n > 1 ? "\u00d7" + a[0].n : "", news.length);
+      else r.end = a.map(function (x) { return wMark([x], same && x.n === 1 ? "" : "\u00d7" + x.n, x.fresh); }).join("");
+      if (r.end) r.end = '<span class="wmarks">' + r.end + '</span>';
+    });
+    var laps = rows.reduce(function (n, r) { return n + r.by.reduce(function (m, x) { return m + x.n; }, 0); }, 0);
+    var nw = rows.filter(function (r) { return r.by[0].fresh; }).length;   // credits new that day (Carter, 2026-12-22)
+    return visitRow({ title: pk.join(" & "), parts: pk, iso: v.d, date: v.d,
+      who: { slug: who[0].slug, name: who[0].name || who[0].slug }, people: who,
+      loc: uniq(pk.map(function (p) { return (P[p] || {}).region; })).join(" \u00b7 "),
+      // Together, laps and new credits are each person's own: they are on the rides.
+      right: many ? pl(rows.length, "coaster") : pl(laps, "ride") + " \u00b7 " + pl(rows.length, "coaster") + (nw ? " \u00b7 " + nw + " new" : ""), rows: rows });
+  }
+  // Who rode it when they did not all do the same (Carter, 2026-12-22: "pictures
+  // instead of names"): their pictures, how many times, and whether it was new.
+  function wMark(l, n, fresh) {
+    var t = l.map(function (x) { return x.p.name || x.p.slug; }).join(", ");
+    return '<span class="wmark" title="' + searchEsc(t) + '" aria-label="' + searchEsc(t) + '"><span class="fst">' + l.map(function (x) { return riderFace(x.p.slug, x.p.name); }).join("") + '</span>'
+      + (n ? '<b>' + n + '</b>' : '') + (fresh ? '<span class="nw">New</span>' : '') + '</span>';
+  }
+  // "Carter & Sean" beside their pictures; from four people, "Carter, Cole & 2 more".
+  function togetherLine(l) {
+    var E = searchEsc, nm = function (p) { return '<a href="/user/' + encodeURIComponent(p.slug) + '">' + E(p.name || p.slug) + '</a>'; };
+    var shown = l.length > 3 ? l.slice(0, 2) : l, rest = l.length - shown.length;
+    var t = shown.map(nm); if (rest) t.push(rest + " more");
+    return '<span class="vwho gp" title="' + E(l.map(function (p) { return p.name || p.slug; }).join(", ")) + '"><span class="fst">'
+      + l.slice(0, 5).map(function (p) { return riderFace(p.slug, p.name); }).join("") + '</span><span>' + t.slice(0, -1).join(", ") + ' &amp; ' + t[t.length - 1] + '</span></span>';
+  }
   // Draws up to `max` of them into `box`; resolves to how many it drew.
   function parkDays(box, max) {
-    return Promise.all([fetch("/api/park-days").then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }),
-      fetchCoasters(), fetchParks(), me().catch(function () { return null; }), fetchUsers().catch(function () {})]).then(function (a) {
-      var by = {}, P = a[2] || {}, no = (a[3] && a[3].blocked) || [];
-      a[1].coasters.forEach(function (c) { by[c.id] = c; });
-      var pl = function (n, w) { return n.toLocaleString() + " " + w + (n === 1 ? "" : "s"); };
-      var T = (a[0].days || []).filter(function (v) { return no.indexOf(v.slug) < 0; }).map(function (v) {
-        var rows = v.rides.map(function (r) { return { c: by[r.c], n: r.n, fresh: r.fresh }; }).filter(function (r) { return r.c; })
-          .sort(function (x, y) { return String(x.c.name).localeCompare(String(y.c.name)); });
-        if (!rows.length) return "";
-        var pk = rows.map(function (r) { return r.c.park; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; });
-        rows.forEach(function (r) { r.ctx = pk.length > 1 ? "park" : "model"; });
-        var nw = rows.filter(function (r) { return r.fresh; }).length;   // credits new that day (Carter, 2026-12-22)
-        return visitRow({ title: pk.join(" & "), parts: pk, iso: v.d, date: v.d,
-          who: { slug: v.slug, name: v.name || v.slug },
-          loc: pk.map(function (p) { return (P[p] || {}).region; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; }).join(" \u00b7 "),
-          right: pl(rows.reduce(function (n, r) { return n + r.n; }, 0), "ride") + " \u00b7 " + pl(rows.length, "coaster")
-            + (nw ? " \u00b7 " + nw + " new" : ""), rows: rows });
-      }).filter(Boolean).slice(0, max || 3);
+    return Promise.all([fetch("/api/park-days").then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }), dayTickets()]).then(function (a) {
+      var T = a[1](a[0].days).slice(0, max || 3);
       box.innerHTML = T.join("");
       if (T.length) openableCoasters(box);
       return T.length;
@@ -5722,7 +5776,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;

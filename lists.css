@@ -373,6 +373,16 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 .vwho a{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--fg);font-size:.86rem;font-weight:600;text-decoration:none}
 .vwho a:hover{color:var(--accent2)}
 .vwho .rface{margin-left:0}
+/* People who went together: overlapping pictures, then their names. */
+.vwho.gp{display:flex;align-items:center;gap:7px;color:var(--fg);font-size:.86rem;font-weight:600}
+.vwho.gp a{display:inline;font-size:inherit}
+.fst{display:inline-flex;flex:none}
+.fst .rface{margin:0 0 0 -5px;box-shadow:0 0 0 2px var(--panel)}
+.fst .rface:first-child{margin-left:0}
+/* On a ride they did not all do alike: who, how many times, whether it was new. */
+.wmarks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;max-width:190px}
+.wmark{display:inline-flex;align-items:center;gap:4px;font-size:.82rem}
+.wmark b{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
 /* A ticket row with a place under the park stacks the two (Carter, 2026-12-01: "below park names"). */
 .mlist .visit .mtwo:has(.vloc){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
 /* Columns that stack on their own, not a grid (Carter, 2026-12-21: "just cause one column

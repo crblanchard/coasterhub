@@ -1054,7 +1054,7 @@ const RESERVED_SLUGS = new Set(["api","user","users","admin","new","all","everyo
   // a rider called Park would shadow every one of those pages.
   "park", "coaster", "ride",
   "home","stats","rides","count","credits","rankings","coasters","parks","fairs","log","add","edit","import",
-  "changes","updates","database","qc","sitemap","index","account","accounts","login","logout",
+  "changes","updates","park-days","database","qc","sitemap","index","account","accounts","login","logout",
   "signup","signin","profile","riders","me","auth","session","settings",
   // Pages at the site root that a rider slug would shadow (2026-09-27).
   "welcome","install","map","locations","manufacturers","category",
@@ -2784,15 +2784,20 @@ async function adminTraffic(env, days) {
 // by a day is allowed for: it is already tomorrow for some riders.
 //
 // Home's Latest park days (parkDays, below) is the same rows with an earlier `to`.
-async function adminVisits(env, to) {
+// /park-days' archive pages through them: o.limit, o.offset, and o.who for only
+// those riders. The site's own test account is left out of everything public.
+async function adminVisits(env, to, o = {}) {
   to = to || new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   const { results } = await env.DB.prepare(
     "WITH v AS (SELECT user_slug, d, MAX(id) AS last FROM rides WHERE d GLOB '????-??-??' AND d <= ? " +
-    "GROUP BY user_slug, d ORDER BY d DESC, last DESC LIMIT 50) " +
-    "SELECT v.user_slug AS slug, u.name AS name, v.d AS d, r.coaster_id AS c, COUNT(*) AS n, COALESCE(s.ride, r.coaster_id) AS k " +
-    "FROM v JOIN rides r ON r.user_slug = v.user_slug AND r.d = v.d LEFT JOIN users u ON u.slug = v.user_slug " +
+    (o.open ? "AND user_slug <> 'coasterhubofficial' " : "") +
+    (o.who ? "AND user_slug IN (SELECT value FROM json_each(?)) " : "") +
+    "GROUP BY user_slug, d ORDER BY d DESC, last DESC LIMIT ? OFFSET ?) " +
+    "SELECT v.user_slug AS slug, u.name AS name, v.d AS d, r.coaster_id AS c, COUNT(*) AS n, COALESCE(s.ride, r.coaster_id) AS k, c.park AS p " +
+    "FROM v JOIN rides r ON r.user_slug = v.user_slug AND r.d = v.d LEFT JOIN users u ON u.slug = v.user_slug LEFT JOIN coasters c ON c.id = r.coaster_id " +
     "LEFT JOIN same_ride s ON s.coaster = r.coaster_id " +
-    "GROUP BY v.user_slug, v.d, r.coaster_id ORDER BY v.d DESC, v.last DESC").bind(to).all();
+    "GROUP BY v.user_slug, v.d, r.coaster_id ORDER BY v.d DESC, v.last DESC, v.user_slug")
+    .bind(to, ...(o.who ? [JSON.stringify(o.who)] : []), o.limit || 50, o.offset || 0).all();
   const who = [...new Set(results.map((r) => r.slug))], first = {};
   if (who.length) for (const f of (await env.DB.prepare(
     "SELECT r.user_slug AS slug, COALESCE(s.ride, r.coaster_id) AS k, MIN(COALESCE(r.d, '')) AS d " +
@@ -2803,7 +2808,7 @@ async function adminVisits(env, to) {
   for (const r of results) {
     const id = r.slug + "|" + r.d;
     if (!days.has(id)) days.set(id, { slug: r.slug, name: r.name, d: r.d, rides: [] });
-    days.get(id).rides.push({ c: r.c, n: r.n, fresh: first[r.slug + "|" + r.k] === r.d });
+    days.get(id).rides.push({ c: r.c, n: r.n, p: r.p, fresh: first[r.slug + "|" + r.k] === r.d });
   }
   return { ok: true, visits: [...days.values()] };
 }
@@ -2812,11 +2817,55 @@ async function adminVisits(env, to) {
 // it is over everywhere (36 h back covers Hawaii) and never says where somebody
 // is right now. One ticket a rider, their latest, newest first; a few spare,
 // because the page drops riders you have blocked.
+const dayOver = () => new Date(Date.now() - 36 * 36e5).toISOString().slice(0, 10);
 async function parkDays(env) {
-  const to = new Date(Date.now() - 36 * 36e5).toISOString().slice(0, 10);
-  const seen = new Set(["coasterhubofficial"]);   // the site's own test account
-  const days = (await adminVisits(env, to)).visits.filter((v) => !seen.has(v.slug) && seen.add(v.slug));
+  const seen = new Set();
+  const days = (await together(env, (await adminVisits(env, dayOver(), { open: true })).visits)).filter((v) => {
+    const all = [v, ...(v.with || [])], fresh = all.some((p) => !seen.has(p.slug));
+    if (fresh) all.forEach((p) => seen.add(p.slug));
+    return fresh;
+  });
   return { days: days.slice(0, 10) };
+}
+// People who went together share one ticket (Carter, 2026-12-22): the same date,
+// a park in common, and one follows the other, so strangers at Cedar Point on
+// one Saturday stay apart. The rider with the most rides leads; the rest are in
+// `with`, each with their own rides, and the page works out what differed.
+async function together(env, visits) {
+  let rows = [];
+  try {
+    const who = JSON.stringify([...new Set(visits.map((v) => v.slug))]);
+    rows = (await env.DB.prepare("SELECT follower AS a, followee AS b FROM follows WHERE follower IN (SELECT value FROM json_each(?1)) AND followee IN (SELECT value FROM json_each(?1))").bind(who).all()).results || [];
+  } catch (e) { /* no follows table: everybody on their own */ }
+  const know = new Set(rows.flatMap((r) => [r.a + "|" + r.b, r.b + "|" + r.a]));
+  const met = (p, q) => p.d === q.d && know.has(p.slug + "|" + q.slug) && p.rides.some((x) => q.rides.some((y) => x.p === y.p));
+  const groups = [];
+  for (const v of visits) {
+    const mine = groups.filter((g) => g.some((p) => met(p, v)));
+    if (!mine.length) { groups.push([v]); continue; }
+    mine[0].push(v);
+    for (const g of mine.slice(1)) { mine[0].push(...g); groups.splice(groups.indexOf(g), 1); }
+  }
+  const n = (v) => v.rides.reduce((t, r) => t + r.n, 0);
+  return groups.map((g) => {
+    if (g.length === 1) return g[0];
+    g.sort((a, b) => n(b) - n(a) || String(a.name).localeCompare(String(b.name)));
+    return { ...g[0], with: g.slice(1).map((p) => ({ slug: p.slug, name: p.name, rides: p.rides })) };
+  });
+}
+// /park-days (Carter, 2026-12-22: "an updates-like page where we see a longer
+// archive of these"): every rider's every day, about 40 at a time. `next` is
+// where the following page starts, null at the end. A page stops between two
+// dates, so people who went together are never split across it.
+async function parkDaysArchive(env, offset, who) {
+  const N = 40;
+  let { visits } = await adminVisits(env, dayOver(), { open: true, limit: N + 1, offset, who });
+  const more = visits.length > N;
+  if (more) {
+    const last = visits[N].d, whole = visits.filter((v) => v.d !== last);
+    visits = whole.length ? whole : visits.slice(0, N);
+  }
+  return { days: await together(env, visits), next: more ? offset + visits.length : null };
 }
 
 // /admin's numbers: totals, and every rider with their counts (Carter,
@@ -4292,6 +4341,12 @@ export default {
       // rule) and ranked.
       if (request.method === "GET" && path === "/api/park-days") {
         return edgePut(ctx, request, json(await parkDays(env), 200, LIST_CACHE));
+      }
+      // ?from= where to start, ?who= only these riders, with commas.
+      if (request.method === "GET" && path === "/api/park-days/archive") {
+        const from = Math.max(0, Math.floor(Number(url.searchParams.get("from")) || 0));
+        const who = (url.searchParams.get("who") || "").toLowerCase().split(",").filter(Boolean).slice(0, 500);
+        return json(await parkDaysArchive(env, from, who.length ? who : null), 200, SUMMARY_CACHE);
       }
       if (request.method === "GET" && path === "/api/summary") {
         return edgePut(ctx, request, json({ users: await getSummary(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));

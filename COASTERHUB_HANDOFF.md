@@ -6978,3 +6978,16 @@ light, 52px dark, 12px in from the right) outranked `.hero:has(.rh-count)`, so t
 gradient was drawn as a small strip. The size is now set by `:root:root .hero:has(.rh-count)`.
 Profile buttons are solid too, so the skyline does not run through them, and the three
 numbers read credits, ranked, rides.
+
+### 2026-12-22: park days together, the /park-days archive, initial colours
+
+- **/park-days** (Carter: "an updates-like page where we see a longer archive of
+  these"): every rider's every dated day, by month, about 40 at a time
+  (`/api/park-days/archive?from=&who=`), Everyone or You & friends. Linked under
+  Home's Latest park days and on /sitemap. Same 36-hour wait as Home.
+- **Together** (worker `together`): same date, a park in common, and one follows the
+  other. Pages break between dates so a group is never split.
+- **What a grouped ticket shows** (Carter picked "only what differed", with pictures
+  not names): nothing extra when everyone rode it equally; otherwise pictures with
+  counts. A bare picture means who rode it, so new-to-some is "New to" + pictures.
+- **No picture: a colour per rider** (`CoasterHub.tint(slug)`), the same everywhere.

@@ -260,9 +260,11 @@
     function paintAvatar(node) {
       if (me.avatar) {
         node.style.backgroundImage = 'url("/avatars/' + me.avatar + '")';
+        node.style.backgroundColor = node.style.color = "";
         node.textContent = "";
       } else {
         node.style.backgroundImage = "";
+        node.style.cssText += ";" + CoasterHub.tint(me.slug);
         node.textContent = String(me.name || me.slug || "?").trim().charAt(0).toUpperCase();
       }
     }
