@@ -7066,7 +7066,10 @@ log before reusing. The store-style set (post.html) is kept.
 
 ### A rename takes everything with it (2026-12-23)
 The admin push for a rename read "renamed to <the OLD name>" (the activity row's subject is the old
-username). It now says "is now @new (was @old)". Looking into it showed a rename left behind phone
+username). It and /updates now say "Name changed username to new" (Carter's wording); the row's detail keeps
+`to`, because the actor is rewritten by the next rename. Looking into it showed a rename left behind phone
 tokens, blocks, custom categories, double credits, photo uploads, trips, fixes and reports. They all
 move now: `RIDER_SLUGS` in the Worker. A new table holding a rider's slug goes in that list and in
-/api/account/delete. Checked on D1: nobody had lost anything but the test account's phone token.
+/api/account/delete. Also the "@name" credit on
+photos, the reviewer columns, and riders named inside coaster_deleted rows. Leftovers from the five
+earlier renames were moved by migration 534 (Carter: "move everything in every instance").

@@ -3169,15 +3169,23 @@ async function main() {
     r = await pushCall("POST", "/api/follow/" + a, { cookie: bob, body: {} });
     check("...and the admin being followed hears it once", r.sent.filter(m => m.token === "t-ann").length === 1, JSON.stringify(r.sent));
 
-    // A rename: the admin hears the new name with the old one after it, and the
+    // A rename: the admin hears the new username, and the
     // rider's phone and blocks move too (2026-12-23). Then back again.
     db.exec("INSERT INTO blocks (blocker, blocked, at) VALUES ('" + b + "', 'someone', 'x')");
+    db.exec("CREATE TABLE IF NOT EXISTS coaster_photo_pick (coaster_id INTEGER PRIMARY KEY, url TEXT NOT NULL, thumb TEXT, width INTEGER, height INTEGER, author TEXT, license TEXT, license_url TEXT, page TEXT, source TEXT, by TEXT, at TEXT)");
+    db.exec("INSERT INTO coaster_photo_pick (coaster_id, url, author, page, source, by) VALUES (995, 'u', '@" + b + "', '/user/" + b + "', 'upload', '" + b + "')");
+    db.prepare("INSERT INTO activity (at, kind, subject, detail) VALUES ('2020-01-01', 'coaster_deleted', 'Gone', ?)").run(JSON.stringify({ riders: [{ slug: b, name: "Push Bob" }] }));
     r = await pushCall("POST", "/api/account/profile", { cookie: bob, body: { username: "bob-two" } });
-    check("admin: a rename says the new username, then the old", r.sent.some(m => m.token === "t-ann" && m.notification.title === "Push Bob is now @bob-two (was @" + b + ")"), JSON.stringify(r.sent));
+    check("admin: a rename says the new username", r.sent.some(m => m.token === "t-ann" && m.notification.title === "Push Bob changed username to bob-two"), JSON.stringify(r.sent));
     check("rename: the phone and the blocks move with the rider",
       rows(db, "SELECT slug FROM push_tokens WHERE token='t-bob'")[0].slug === "bob-two"
       && rows(db, "SELECT blocker FROM blocks WHERE blocked='someone'")[0].blocker === "bob-two");
+    { const p = rows(db, "SELECT author, page, by FROM coaster_photo_pick WHERE coaster_id = 995")[0];
+      check("rename: the photo credit moves too", p.author === "@bob-two" && p.page === "/user/bob-two" && p.by === "bob-two", JSON.stringify(p)); }
+    check("rename: and the name inside a deleted coaster's row",
+      JSON.parse(rows(db, "SELECT detail FROM activity WHERE subject = 'Gone'")[0].detail).riders[0].slug === "bob-two");
     await pushCall("POST", "/api/account/profile", { cookie: bob, body: { username: b } });
+    db.exec("DELETE FROM coaster_photo_pick WHERE coaster_id = 995"); db.exec("DELETE FROM activity WHERE subject = 'Gone'");
     db.exec("DELETE FROM blocks WHERE blocked = 'someone'");
 
     // Someone coming on (2026-11-03): after 3+ hours away, once, to the admins.

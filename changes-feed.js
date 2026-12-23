@@ -325,8 +325,8 @@
     if (e.kind === 'user_added')      return (sub ? riderLink(e.actor, sub) : 'A rider') + ' joined' + at;
     if (e.kind === 'claimed')         return (sub ? riderLink(e.actor, sub) : 'A rider')
       + ' created an account' + at;
-    if (e.kind === 'user_renamed')    return (sub || 'A rider') + ' is now '
-      + (e.actor ? riderLink(e.actor, '<b>' + esc(e.actor) + '</b>') + at : 'somebody else');
+    if (e.kind === 'user_renamed')    return (who || sub || 'A rider') + ' changed username to '
+      + '<b>' + esc(d.to || e.actor || 'something else') + '</b>';
     if (e.kind === 'coaster_edited')  return (sub ? rideLink(e.subject, park, sub) : 'A coaster') + ' had '
       + plural(e.n || (d.fields || []).length || 1, 'detail') + ' updated';
     return esc(e.kind);

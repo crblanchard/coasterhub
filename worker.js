@@ -1290,7 +1290,7 @@ const ADMIN_WORDS = {
   import: (n) => "imported " + (n || "") + " rides",
   // The subject is the OLD username, the actor the new one (it said "renamed to
   // <old>" until 2026-12-23).
-  user_renamed: (n, s, who) => "is now @" + who + (s ? " (was @" + s + ")" : ""),
+  user_renamed: (n, s, who) => "changed username to " + who,
   report: (n, s) => "reported " + (s || "a rider"),
   fix: (n, s) => "suggested a fix" + (s ? ": " + s : ""),
   photo: (n, s) => "uploaded photos" + (s ? " of " + s : ""),
@@ -1455,7 +1455,11 @@ async function slugProblem(env, slug, selfSlug, raw) {
 const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", "blocked"],
   ["rider_categories", "user_slug"], ["rider_category_members", "user_slug"], ["category_prefs", "user_slug"],
   ["double_credits", "user_slug"], ["photo_uploads", "slug"], ["trip_links", "owner"], ["recaps", "slug"],
-  ["fix_suggestions", "reporter"], ["reports", "reporter"], ["reports", "target"]];
+  ["fix_suggestions", "reporter"], ["reports", "reporter"], ["reports", "target"],
+  // Who decided or picked something, on the review pages.
+  ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
+  ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
+  ["recent_checks", "by"], ["rider_add_reviews", "by"]];
 async function renameRider(env, from, to, quiet) {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET slug = ? WHERE slug = ?").bind(to, from),
@@ -1484,7 +1488,19 @@ async function renameRider(env, from, to, quiet) {
     try { await env.DB.prepare(`UPDATE OR REPLACE ${table} SET ${col} = ? WHERE ${col} = ?`).bind(to, from).run(); }
     catch (e) { if (!/no such (table|column)/i.test(String(e && e.message || e))) console.error("rename", table, e); }
   }
-  if (!quiet) await recordActivity(env, "user_renamed", { actor: to, subject: from });
+  // The credit on their photos: "@name", linking to their profile.
+  try {
+    await env.DB.prepare("UPDATE coaster_photo_pick SET author = ?, page = ? WHERE source = 'upload' AND author = ?")
+      .bind("@" + to, "/user/" + encodeURIComponent(to), "@" + from).run();
+  } catch (e) { if (!/no such (table|column)/i.test(String(e && e.message || e))) console.error("rename photo credit", e); }
+  // The riders listed inside a "coaster deleted" row's detail, which link to
+  // their profiles. (A user_renamed row's subject stays the old name: that is
+  // what the row says.)
+  try {
+    const was = '"slug":' + JSON.stringify(from), now = '"slug":' + JSON.stringify(to);
+    await env.DB.prepare("UPDATE activity SET detail = replace(detail, ?, ?) WHERE instr(detail, ?) > 0").bind(was, now, was).run();
+  } catch (e) { console.error("rename activity detail", e); }
+  if (!quiet) await recordActivity(env, "user_renamed", { actor: to, subject: from, detail: { to } });   // `to`: the actor moves on with the next rename
 }
 
 // ---- Following -------------------------------------------------------------
