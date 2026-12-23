@@ -1638,6 +1638,9 @@ footer.site .storebadge img{height:30px}
 .cxwho .who a{display:flex;align-items:center;gap:7px;text-decoration:none;background-color:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.85rem;color:var(--fg)}
 .cxwho .who a:hover{border-color:var(--accent2)}
 .cxwho .who a i{font-style:normal;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.who[hidden],.cxwho .who[hidden]{display:none}
+.lbl button.nrk{appearance:none;font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);background-color:transparent;border:0;padding:6px;margin:-6px;cursor:pointer}
+.lbl button.nrk:hover{text-decoration:underline}
 .cxwho .who .rest{display:contents}
 .cxwho .who .rest[hidden]{display:none}
 .cxwho .who button.more{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--accent2);background-color:transparent;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}

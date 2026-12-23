@@ -7043,3 +7043,6 @@ numbers read credits, ranked, rides.
   the logo. It is the site's own wide layout. Apple does not let an app drop iPad again. App Store
   pictures: app/store-screenshots/ipad-1..6.png (2064x2752, make-wide.mjs). A by-hand run of ios.yml
   also saves a picture of the real app on an iPad and an iPhone simulator (artifact "sim").
+- **"Ridden, not ranked · 11 riders"** (Carter, 2026-12-23): one line under an opened coaster's
+  Rankings, the riders open on a tap (app.js notRankedLine/notRankedTap, park.html whoRode). A
+  coaster nobody ranked still shows its Riders chips.

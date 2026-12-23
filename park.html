@@ -15,7 +15,7 @@
 <base href="/">
 <title>Park — Coaster Hub</title>
 <meta name="description" content="Every coaster at one park, and who has ridden them — Coaster Hub.">
-<link rel="stylesheet" href="/style.css?v=20261223b">
+<link rel="stylesheet" href="/style.css?v=20261223c">
 <link rel="stylesheet" href="/lists.css?v=20261223b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -97,6 +97,7 @@
   .who a:hover{border-color:var(--accent2)}
   .who a{align-items:center}
   .who a i{font-style:normal;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+  .who[hidden]{display:none}
   .who .rest{display:contents}
   .who .rest[hidden]{display:none}
   .who button.more{font:inherit;font-size:.9rem;font-weight:600;color:var(--accent2);background:none;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
@@ -169,7 +170,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223e"></script>
+<script src="/app.js?v=20261223f"></script>
 <script>
 // Picker thumbnails: bigger thumbnail, then the original, never hidden (2026-12-10).
 function CPIMG(im){
@@ -324,6 +325,7 @@ function showView(slug, name){
 // "+8 others" in an opened row: shows them, and keeps the row open (the row's
 // own handler closes it on any tap that is not a link).
 document.addEventListener('click', function(e){
+  if(CoasterHub.notRankedTap(e)){ e.stopPropagation(); return; }
   var b=e.target.closest && e.target.closest('.cx .who button.more'); if(!b) return;
   e.stopPropagation(); e.preventDefault();
   b.previousElementSibling.hidden=false; b.remove();
@@ -361,11 +363,16 @@ function more(c){
   // middle stop): the facts' Formerly / Later lines above list every stop.
   return (was.length?'<p class="former">Formerly '+was.map(function(n){ return '<b>'+esc(n)+'</b>'; }).join(', ')+'.</p>':'')
     +ranked(c, who)
-    +'<p class="lbl">'+(RANKS && RANKS[rkey(c)] && RANKS[rkey(c)].length ? 'Ridden, not ranked' : 'Riders')+'</p>'
-    +(who===undefined ? '<p class="nobody">Loading&hellip;</p>'
-      : (who=unranked(c, who)).length ? whoChips(youFirst(who))
-      : '<p class="nobody">'+(WHO[c.id] && WHO[c.id].length ? 'Everyone who rode it has ranked it.' : nobodyLine(c))+'</p>')
+    +whoRode(c, who)
     + elsewhere(c);
+}
+function whoRode(c, who){
+  var rk=!!(RANKS && RANKS[rkey(c)] && RANKS[rkey(c)].length), lbl='<p class="lbl">'+(rk ? 'Ridden, not ranked' : 'Riders')+'</p>';
+  if(who===undefined) return lbl+'<p class="nobody">Loading&hellip;</p>';
+  var l=unranked(c, who);
+  if(!l.length) return lbl+'<p class="nobody">'+(WHO[c.id] && WHO[c.id].length ? 'Everyone who rode it has ranked it.' : nobodyLine(c))+'</p>';
+  // One line with a count; the riders open on a tap (Carter, 2026-12-23).
+  return rk ? CoasterHub.notRankedLine(l.length)+whoChips(youFirst(l), true) : lbl+whoChips(youFirst(l));
 }
 // Who ranked it where, as on /rankings (Carter, 2026-11-25: "put people's
 // rankings like we do on rankings page ... then at the bottom something
@@ -450,9 +457,10 @@ var WHOLIST=null, WHOMAX=0;
 // the park's coasters (Carter, 2026-12-05: "Always show friends first").
 // You and the riders you follow as chips, the rest as "+8 others", which opens
 // them in place (Carter, 2026-12-21: "just show friends in there and say +x others").
-function whoChips(list){
+function whoChips(list, shut){
   var chip=function(w){ return '<a class="'+(w.slug===ME?'me':'')+'" href="'+esc(CoasterHub.userPageHref(w.slug,'count'))+'">'+CoasterHub.riderFace(w.slug,w.name)+(w.slug===ME?'You':esc(w.name))+(w.n>1?'<i>'+w.n+' rides</i>':'')+'</a>'; };
   var known=list.filter(function(w){ return w.slug===ME || CoasterHub.isFriend(w.slug); }), rest=list.slice(known.length);
+  if(shut) return '<div class="who" hidden>'+list.map(chip).join('')+'</div>';
   return '<div class="who">'+known.map(chip).join('')
     +(rest.length?'<span class="rest" hidden>'+rest.map(chip).join('')+'</span>'
       +'<button type="button" class="more">'+(known.length?'+':'')+rest.length+' '+(known.length?'other':'rider')+(rest.length===1?'':'s')+'</button>':'')+'</div>';

@@ -4081,6 +4081,7 @@
         // "+8 others" under Ridden, not ranked: show them, keep the row open.
         var mb = e.target.closest(".cxwho button.more");
         if (mb) { mb.previousElementSibling.hidden = false; mb.remove(); return; }
+        if (notRankedTap(e)) return;
         var prev = cx.previousElementSibling;
         cx.parentNode.removeChild(cx);
         if (prev) prev.classList.remove("open");
@@ -4168,6 +4169,16 @@
   // The ride's POV in an opened coaster, on every page (Carter, 2026-12-02,
   // first the trip planner, then "povs on every page"): the video's thumbnail under the facts
   // (Carter, 2026-12-02), the player loaded in place only when tapped. Nothing when there is none.
+  // "Ridden, not ranked · 11 riders": the riders open on a tap (Carter, 2026-12-23).
+  // The .who that follows starts hidden.
+  function notRankedLine(n) {
+    return '<p class="lbl">Ridden, not ranked &middot; <button type="button" class="nrk" aria-expanded="false">' + n + " rider" + (n === 1 ? "" : "s") + "</button></p>";
+  }
+  function notRankedTap(e) {
+    var b = e.target.closest && e.target.closest("button.nrk"); if (!b) return false;
+    var w = b.parentNode.nextElementSibling; w.hidden = !w.hidden; b.setAttribute("aria-expanded", String(!w.hidden));
+    return true;
+  }
   // Rankings and Ridden, not ranked under an opened coaster (cxWho): by ride,
   // so a relocated coaster ranked at its old park counts too. Every list is
   // read once a page (fetchAllRankings caches it); riders per ride on demand.
@@ -4212,11 +4223,12 @@
       var known = rest.filter(function (w) { return rank(w) < 2; }), more = rest.slice(known.length);
       var gone = c.closed && String(c.closed) <= new Date().toISOString().slice(0, 10);
       d.innerHTML = (ranks.length ? '<p class="lbl">Rankings</p>' + whoByPlace(ranks, me) : "")
-        + '<p class="lbl">' + (ranks.length ? "Ridden, not ranked" : "Riders") + "</p>"
+        + (ranks.length && rest.length ? notRankedLine(rest.length) + '<div class="who" hidden>' + rest.map(chip).join("") + "</div>"
+          : '<p class="lbl">' + (ranks.length ? "Ridden, not ranked" : "Riders") + "</p>"
         + (rest.length ? '<div class="who">' + known.map(chip).join("")
             + (more.length ? '<span class="rest" hidden>' + more.map(chip).join("") + '</span><button type="button" class="more">'
               + (known.length ? "+" + more.length + " other" : more.length + " rider") + (more.length === 1 ? "" : "s") + "</button>" : "") + "</div>"
-          : '<p class="nobody">' + (list.length ? "Everyone who rode it has ranked it." : "Nobody on the site has ridden it" + (gone ? "" : " yet") + ".") + "</p>");
+          : '<p class="nobody">' + (list.length ? "Everyone who rode it has ranked it." : "Nobody on the site has ridden it" + (gone ? "" : " yet") + ".") + "</p>"));
     });
   }
   // Wide screens: the photo and its POV stacked together down the right, so the
@@ -5813,7 +5825,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
+              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);
