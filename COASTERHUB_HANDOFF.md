@@ -7046,3 +7046,5 @@ numbers read credits, ranked, rides.
 - **"Ridden, not ranked · 11 riders"** (Carter, 2026-12-23): one line under an opened coaster's
   Rankings, the riders open on a tap (app.js notRankedLine/notRankedTap, park.html whoRode). A
   coaster nobody ranked still shows its Riders chips.
+- **HangTime shows Theme Park POV's video** (Carter, 2026-12-23): CoasterForce has only an off-ride
+  one and a rider-facing one. One-off picks like it go in the Worker's `POV_PICKS`, by coaster id.

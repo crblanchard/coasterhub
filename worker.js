@@ -102,6 +102,12 @@ const SUMMARY_CACHE = { "cache-control": "public, max-age=60" };
 // The YouTube channels whose POVs the coaster page shows, as YouTube names them
 // (Carter, 2026-12-02: one channel, so they are consistent).
 const POV_CHANNELS = ["CoasterForce", "MasaneMiyaPA"];   // MasaneMiyaPA only where CoasterForce has none (yt-pov-pull.py picks)
+// Hand-picked for a coaster neither channel has a proper POV of, by coaster id;
+// one from the channels, if it ever comes, wins (Carter, 2026-12-23).
+const POV_PICKS = {
+  241: { video: "wwA6sT_XH0c", title: "2019 HangTime Dive Roller Coaster Front and Back Seat On Ride HD POV Knott's Berry Farm",
+         channel: "Theme Park POV", channel_url: "https://www.youtube.com/@ThemeParkPOV" },
+};
 
 const KEYED_BY_COASTER = [
   ["rankings", "coaster_id"],
@@ -4428,6 +4434,7 @@ export default {
           ).bind(id, ...POV_CHANNELS).first();
           if (alt && (!pov || !/warped/i.test(alt.title || ""))) pov = alt;
         } catch (e) { /* keep what the channel list gave */ }
+        if (!pov) pov = POV_PICKS[id] || null;
         // A found POV may be kept an hour; "none" is not kept, so a POV loaded
         // later shows on the next visit (2026-12-02: Untamed stayed blank).
         return json({ pov }, 200, pov ? { "cache-control": "public, max-age=3600" } : {});
