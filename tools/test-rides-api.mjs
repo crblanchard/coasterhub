@@ -1150,6 +1150,15 @@ async function main() {
     let r = await callNoPassword(db, "GET", "/api/park-days/archive");
     const five = r.data.days.filter(v => v.d === "2026-01-05"), g = five.find(v => v.with);
     check("riders who follow each other share a day", r.status === 200 && five.length === 2 && g && g.slug === "pa" && g.with.length === 1 && g.with[0].slug === "pb", JSON.stringify(r.data));
+    // Their own rank rides along, by order (pos can have gaps), a M\u00f6bius counted twice taking two places.
+    {
+      db.exec("INSERT INTO coasters (id, name, park, type) VALUES (9901, 'Elsewhere', 'Nowhere', 'Steel')");
+      db.prepare("INSERT INTO rankings (user_slug, coaster_id, pos) VALUES ('pa', ?, 3), ('pa', ?, 7)").run(9901, here[0]);
+      const rk = async () => { const x = await callNoPassword(db, "GET", "/api/park-days/archive"); return x.data.days.map(v => [v, ...(v.with || [])]).flat().filter(p => p.d === "2026-01-05" || !p.d).map(p => p.slug + (p.rides[0].rank || "")).sort().join(); };
+      let k = await rk();
+      check("park days carry the rider's own rank, blank when unranked", k === "pa2,pb,pc", k);
+      db.exec("DELETE FROM rankings WHERE user_slug = 'pa'"); db.exec("DELETE FROM coasters WHERE id = 9901");
+    }
     check("...a stranger there that day stays apart", five.some(v => v.slug === "pc" && !v.with));
     check("...and so do friends at different parks", !other || r.data.days.filter(v => v.d === "2026-01-04" && !v.with).length === 2);
     r = await callNoPassword(db, "GET", "/api/park-days/archive?who=pc");

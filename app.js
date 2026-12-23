@@ -4745,7 +4745,9 @@
         }).map(function (r) {
         // The day's laps sit right after the model (Carter, 2026-09-28), not
         // out on the far edge.
-        return coasterRow(r.c, { ctx: r.ctx, paint: true, end: r.end != null ? r.end : r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
+        return coasterRow(r.c, { ctx: r.ctx, paint: true, end: r.end != null ? r.end : (r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '')
+            // Where they rank it, on Home's and /park-days' tickets (Carter, 2026-12-23).
+            + (r.rank ? '<span class="drk" title="' + E('On ' + (o.who && o.who.name ? o.who.name + "\u2019s" : 'their') + ' rankings') + '"><i>Ranked </i>#' + r.rank.toLocaleString() + '</span>' : ''),
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
       + (o.foot || o.edit ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'
@@ -4776,7 +4778,7 @@
       p.rides.forEach(function (r) {
         if (!by[r.c]) return;
         if (!ids[r.c]) rows.push(ids[r.c] = { c: by[r.c], by: [] });
-        ids[r.c].by.push({ p: p, n: r.n, fresh: r.fresh });
+        ids[r.c].by.push({ p: p, n: r.n, fresh: r.fresh, rank: r.rank });
       });
     });
     if (!rows.length) return "";
@@ -4784,6 +4786,7 @@
     var pk = uniq(rows.map(function (r) { return r.c.park; })), many = who.length > 1;
     rows.forEach(function (r) {
       r.ctx = pk.length > 1 ? "park" : "model";
+      if (!many) r.rank = r.by[0].rank;   // together, each has their own: the edge is their pictures
       var a = r.by, same = a.every(function (x) { return x.n === a[0].n; }), news = a.filter(function (x) { return x.fresh; });
       if (a.length === who.length && same) {
         // Everyone, the same number of times: a row like any other. New to only

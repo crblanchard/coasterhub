@@ -2845,13 +2845,41 @@ async function adminVisits(env, to, o = {}) {
     "FROM rides r LEFT JOIN same_ride s ON s.coaster = r.coaster_id " +
     "WHERE r.user_slug IN (" + who.map(() => "?").join(",") + ") GROUP BY 1, 2").bind(...who).all()).results || [])
     first[f.slug + "|" + f.k] = f.d;
-  const days = new Map();
+  const days = new Map(), rank = o.open ? await ranksFor(env, who, results.map((r) => r.k)) : {};
   for (const r of results) {
-    const id = r.slug + "|" + r.d;
+    const id = r.slug + "|" + r.d, at = rank[r.slug + "|" + r.k];
     if (!days.has(id)) days.set(id, { slug: r.slug, name: r.name, d: r.d, rides: [] });
-    days.get(id).rides.push({ c: r.c, n: r.n, p: r.p, fresh: first[r.slug + "|" + r.k] === r.d });
+    days.get(id).rides.push({ c: r.c, n: r.n, p: r.p, fresh: first[r.slug + "|" + r.k] === r.d, ...(at ? { rank: at } : {}) });
   }
   return { ok: true, visits: [...days.values()] };
+}
+
+// Where these riders rank these rides (same_ride keys) on their own lists, for the
+// right edge of a park day (Carter, 2026-12-23: "Add rankings"): "slug|key" -> the
+// number their list shows. Numbered by order, not `pos`, which can have gaps; a
+// Möbius coaster they count twice takes two places (see doublesOf).
+async function ranksFor(env, who, keys) {
+  const out = {};
+  if (!who.length) return out;
+  try {
+    const dbl = new Set(((await doubleRows(env, (q) => q, [])) || []).map((r) => r.s + "|" + r.c));
+    const want = new Set(keys);
+    for (const x of dbl) want.add(Number(x.slice(x.lastIndexOf("|") + 1)));
+    const { results } = await env.DB.prepare(
+      "SELECT * FROM (SELECT g.user_slug AS s, g.coaster_id AS c, COALESCE(m.ride, g.coaster_id) AS k, " +
+      "ROW_NUMBER() OVER (PARTITION BY g.user_slug ORDER BY g.pos) AS n " +
+      "FROM rankings g LEFT JOIN same_ride m ON m.coaster = g.coaster_id " +
+      "WHERE g.user_slug IN (SELECT value FROM json_each(?))) " +
+      "WHERE k IN (SELECT value FROM json_each(?)) OR c IN (SELECT value FROM json_each(?)) ORDER BY s, n")
+      .bind(JSON.stringify(who), JSON.stringify([...want]), JSON.stringify([...want])).all();
+    let s = null, extra = 0;
+    for (const r of results || []) {
+      if (r.s !== s) { s = r.s; extra = 0; }
+      if (!out[s + "|" + r.k]) out[s + "|" + r.k] = r.n + extra;
+      if (dbl.has(s + "|" + r.c)) extra++;
+    }
+  } catch (e) { /* no ranks rather than no park days */ }
+  return out;
 }
 
 // Home's "Latest park days" (Carter, 2026-12-22): public, so a day waits until
