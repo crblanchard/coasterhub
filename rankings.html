@@ -406,13 +406,15 @@
   .hhbox .sub{color:var(--muted);font-size:.85rem;margin-bottom:16px}
   /* Which is better, on a computer: much wider, so each ride's photo is big
      enough to see (Carter, 2026-11-25). Phones keep the compact box. */
-  @media (min-width:900px){
+  @media (min-width:700px){
     #hh .hhbox{max-width:980px;padding:28px 30px}
     #hh .hhbox h3{font-size:1.25rem}
     #hh .pick{padding:14px 14px 18px}
     #hh .pick b{font-size:1.1rem}
     #hh img.hhphoto.ph{--hh:min(40vh,320px);border-radius:10px;margin-bottom:12px}
   }
+  /* A tablet's two columns are narrower: a shorter photo, or it floats in a tall gray box. */
+  @media (min-width:700px) and (max-width:899px){ #hh img.hhphoto.ph{--hh:26vw} }
   .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
   .pick{background:transparent;border:1px solid var(--line);border-radius:12px;padding:16px 12px;cursor:pointer;
         color:var(--fg);text-align:center;font-family:inherit}
