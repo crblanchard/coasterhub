@@ -5031,6 +5031,23 @@ export default {
         let b; try { b = await request.json(); } catch (e) { return err(400, "bad JSON"); }
         return setOpenReview(env, acct, b);
       }
+      // /admin's "Send a test to my phone" (2026-12-22): the ordinary send, to your
+      // own phones only, now or in a few seconds so there is time to leave the app.
+      if (request.method === "POST" && path === "/api/push/test") {
+        if (!(acct && acct.admin && acct.slug)) return err(401, "admins only");
+        if (!env.FCM_SERVICE_ACCOUNT) return err(503, "Sending isn't set up (FCM_SERVICE_ACCOUNT).");
+        const b = await request.json().catch(() => ({}));
+        const wait = Math.min(15, Math.max(0, Number(b && b.wait) || 0));
+        let phones = [];
+        try { phones = (await env.DB.prepare("SELECT platform FROM push_tokens WHERE slug = ?").bind(acct.slug).all()).results.map(r => r.platform); } catch (e) {}
+        if (!phones.length) return err(404, "No phone is set up for your account. Allow notifications in the app first.");
+        const send = async () => {
+          if (wait) await new Promise(r => setTimeout(r, wait * 1000));
+          return sendPush(env, [acct.slug], { title: "Test notification", body: "Tap to open your page.", url: "/user/" + acct.slug });
+        };
+        if (wait && ctx && ctx.waitUntil) { ctx.waitUntil(send().catch(() => {})); return json({ ok: true, phones, wait }); }
+        return json({ ok: true, phones, sent: (await send()).sent });
+      }
       if (request.method === "GET" && path === "/api/push/test") {
         if (!(acct && acct.admin)) return err(401, "admins only");
         const out = { secret: !!env.FCM_SERVICE_ACCOUNT };

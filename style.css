@@ -1155,6 +1155,17 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
   font-size:.9rem;box-shadow:0 10px 30px var(--shadow);transform:translate(-50%,150%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
 .chtoast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .chtoast span{flex:1;min-width:0}
+/* A notification that arrives with the app open (app.js popup, 2026-12-22). */
+.chpop{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));z-index:9999;width:min(420px,calc(100vw - 20px));box-sizing:border-box;
+  display:flex;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:18px;background-color:var(--panel);color:var(--fg);border:1px solid var(--line);
+  text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.35);transform:translate(-50%,-170%);opacity:0;transition:transform .28s ease,opacity .28s ease;touch-action:none}
+.chpop.show{transform:translate(-50%,0);opacity:1}
+.chpop img{flex:none;border-radius:9px}
+.chpop span{flex:1;min-width:0}
+.chpop b,.chpop i{display:block;font-style:normal;line-height:1.3;overflow-wrap:anywhere}
+.chpop b{font-size:.93rem;font-weight:700}
+.chpop i{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){ .chpop{transition:opacity .2s;transform:translate(-50%,0)} }
 .chtoast a{flex:none;font-weight:700;color:#ffcc1f;text-decoration:none;white-space:nowrap}
 @media (min-width:681px){ .chtoast{bottom:24px} }
 @media (max-width:680px){

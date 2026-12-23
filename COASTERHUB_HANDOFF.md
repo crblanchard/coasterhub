@@ -7012,3 +7012,8 @@ numbers read credits, ranked, rides.
   from old urls ... I want ones for former coaster/park names to work but nothing based on
   our changes"). `_redirects` is rewrites only now; /changes, /riders, /categories, /stats,
   /user/x/count and the rest 404. When a page or category is renamed, do not add one.
+- **Notifications with the app open are the page's own popup** (Carter, 2026-12-22):
+  `CoasterHub.popup`, fed by `notificationReceived` in pushWire. Android draws nothing in the
+  foreground, so any build gets it. The iPhone drew its own banner; builds whose user agent
+  says CHPop/1 have that turned off (presentationOptions) and get ours, older ones keep
+  the banner, so nobody gets both. /admin has Preview, Send now and Send in 8 seconds.

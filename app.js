@@ -1610,6 +1610,29 @@
         headers: { "content-type": "application/json" }, body: JSON.stringify({ token: t.token }) });
     }).catch(function () {});
   }
+  // A notification drawn by the page: a card at the top, tap to open, flick up
+  // or wait to dismiss (Carter, 2026-12-22: "Popups would be cool").
+  var popEl = null, popT = null;
+  function popup(o) {
+    if (popEl) popEl.remove();
+    clearTimeout(popT);
+    var to = o.url && /^\/(?!\/)/.test(o.url) ? o.url : "";
+    var el = popEl = document.createElement(to ? "a" : "div");
+    if (to) el.href = to;
+    el.className = "chpop"; el.setAttribute("role", "status");
+    el.innerHTML = '<img src="/apple-touch-icon.png" alt="" width="38" height="38"><span><b></b><i></i></span>';
+    el.querySelector("b").textContent = o.title || "Coaster Hub";
+    el.querySelector("i").textContent = o.body || "";
+    document.body.appendChild(el);
+    var hide = function () { el.classList.remove("show"); clearTimeout(popT); setTimeout(function () { el.remove(); if (popEl === el) popEl = null; }, 300); };
+    var y0 = null, flicked = false;
+    el.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; flicked = false; }, { passive: true });
+    el.addEventListener("touchmove", function (e) { if (y0 != null && y0 - e.touches[0].clientY > 18) { flicked = true; y0 = null; hide(); } }, { passive: true });
+    el.addEventListener("click", function (e) { if (flicked) { e.preventDefault(); return; } hide(); });
+    void el.offsetWidth; el.classList.add("show");
+    haptic();
+    popT = setTimeout(hide, 6000);
+  }
   function pushWire() {
     var fm = nativePlugin("FirebaseMessaging");
     if (!fm) return;
@@ -1619,6 +1642,15 @@
       if (u && u.charAt(0) === "/") location.href = u;
     });
     fm.addListener("tokenReceived", function () { pushSync(false); });
+    // One arriving while the app is open. Android shows nothing itself then, so
+    // the page does (popup). The iPhone shows its own banner, except in builds
+    // that say CHPop/1 (capacitor.config.json turns the banner off there).
+    fm.addListener("notificationReceived", function (ev) {
+      var n = ev && ev.notification, os = window.Capacitor.getPlatform && window.Capacitor.getPlatform();
+      if (!n || !(n.title || n.body)) return;
+      if (os === "ios" && !/CHPop\/1/.test(navigator.userAgent || "")) return;
+      popup({ title: n.title, body: n.body, url: n.data && n.data.url });
+    });
     pushSync(false);
   }
 
@@ -5779,7 +5811,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

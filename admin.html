@@ -12,7 +12,7 @@
 <base href="/">
 <title>Admin — Coaster Hub</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/style.css?v=20261222c">
+<link rel="stylesheet" href="/style.css?v=20261223a">
 <link rel="stylesheet" href="/lists.css?v=20261223a">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -84,7 +84,11 @@
   /* The two review queues, side by side at the top (Carter, 2026-12-11). */
   .adpr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
   .adpr a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-weight:700;font-size:.92rem;text-decoration:none}
-  .adpr a:hover{border-color:var(--accent2)}
+  .adpr button{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background-color:var(--panel);color:var(--fg);font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  .adpr button:disabled{opacity:.55}
+  #popmsg{flex-basis:100%;color:var(--muted);font-size:.88rem}
+  #popmsg:empty{display:none}
+  .adpr a:hover,.adpr button:hover{border-color:var(--accent2)}
   .adpr a b{color:var(--accent2)}
   .adsub{color:var(--muted);font-size:.85rem;margin:-4px 0 12px}
   /* "+N more": the rest of a list in a popup (2026-12-21). */
@@ -144,6 +148,9 @@
     <!-- The review queues: riders' photos (2026-12-09) and the open-data
          sources (2026-12-11: "link to sources review at the top with photo review"). -->
     <p class="adpr"><a href="/photo-review" id="prlink">Photo review &rarr;</a><a href="/sources/review">Sources review &rarr;</a></p>
+    <!-- Try the notifications (Carter, 2026-12-22: "I want a way to test it").
+         Your own phones only. -->
+    <p class="adpr"><button type="button" data-note="show">Preview popup</button><button type="button" data-note="0">Send test to my phone</button><button type="button" data-note="8">Send in 8 seconds</button><span id="popmsg" role="status"></span></p>
     <div class="adhead"><h2>Activity</h2></div>
     <div class="adtiles" id="tiles"></div>
     <div class="adhead"><h2>Logged</h2></div>
@@ -193,7 +200,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223d"></script>
+<script src="/app.js?v=20261223e"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('admin');
@@ -363,6 +370,17 @@ function pageViews(d){
     .catch(function(){ $('pvlist').innerHTML = '<div class="pvmsg">Couldn\u2019t load page views.</div>'; });
 }
 $('pvrange').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) pageViews(+b.getAttribute('data-d')); });
+// The notification test buttons.
+document.querySelectorAll('[data-note]').forEach(function(b){ b.onclick = function(){
+  var m = $('popmsg'), v = b.getAttribute('data-note');
+  if (v === 'show') { m.textContent = ''; CoasterHub.popup({ title: 'Test notification', body: 'Tap to open your updates.', url: '/updates' }); return; }
+  b.disabled = true; m.textContent = 'Sending\u2026';
+  fetch('/api/push/test', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ wait: +v }) })
+    .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'Could not send'); return d; }); })
+    .then(function(d){ m.textContent = d.wait ? 'Coming in ' + d.wait + ' seconds. Leave the app now to see the regular one.'
+      : d.sent ? 'Sent to ' + d.sent + (d.sent === 1 ? ' phone.' : ' phones.') : 'It did not go through to any phone.'; })
+    .catch(function(e){ m.textContent = e.message; }).then(function(){ b.disabled = false; });
+}; });
 // Everyone's latest park days as visit tickets (worker adminVisits).
 function visits(){
   Promise.all([fetch('/api/admin/visits', { credentials: 'same-origin' }).then(function(r){ return r.json(); }),
