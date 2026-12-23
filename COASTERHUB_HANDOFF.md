@@ -7089,5 +7089,6 @@ the old lists.css, and `immutable` kept that copy under the new `?v=`. Bumping `
 The Last park day chips carry the model on a second line (Carter: "some display where we should put models").
 Right edge of a park-day row (Home and /park-days): the rider's own rank, "Ranked #61", desktop only ("Don't do
 rankings on mobile"), blank when unranked and on a day together (Carter: "Add rankings"). The Worker's ranksFor sends it with each ride.
-Park-day tickets list the most-ridden first, like Home's card; a day at two parks keeps its parks together. Profile and
+Park-day tickets list the most-ridden first, like Home's card; a day with several people is A-Z
+("it will be cleaner"), and a day at two parks keeps its parks together. Profile and
 Credits visits stay A-Z (his 2026-09-26 call).
