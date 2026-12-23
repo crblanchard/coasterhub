@@ -1077,7 +1077,7 @@ var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261223a'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261223b'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
@@ -1596,7 +1596,7 @@ function render(s){
     // The story picture: these figures, and the parks visited most as stamps.
     STORY.passport=function(){
       var ps=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || Object.keys(parkDays[b]).sort().pop().localeCompare(Object.keys(parkDays[a]).sort().pop()); });
-      return Promise.resolve({ name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, stamps:ps.slice(0,3).map(function(p){
+      return Promise.resolve({ name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, stamps:ps.slice(0,6).map(function(p){
         var ds=Object.keys(parkDays[p]).sort(); return { name:CoasterHub.parkName(p), note:ds.length>1?ds.length+' days':fmt(ds[0]) }; }) });
     };
     // Your own page only: render() has drawn this before it knows who you are.

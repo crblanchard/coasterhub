@@ -13,10 +13,10 @@
   'use strict';
   var W = 1080, H = 1920;
   var LOOK = {
-    dark: { sky: ['#070b22', '#0d1233', '#241c50'], fg: '#f3f4f6', muted: '#a9b4c8', big: '#ffcc1f', panel: '#131d38', tint: '#1a2a4a', line: 'rgba(255,255,255,.16)',
-      inks: ['#5fd0dc', '#ff9a52', '#ffcc1f'], art: '/skyline-paint-night.svg?v=16', logo: '/logo-word-dark.png?v=20261210a', stars: true },
-    light: { sky: ['#86c6f2', '#c4e4fa', '#fbe3c4'], fg: '#16181b', muted: '#4d5a68', big: '#0a5f92', panel: '#ffffff', tint: '#e3eff1', line: 'rgba(22,24,27,.18)',
-      inks: ['#0e7480', '#b05a1e', '#0a5f92'], art: '/skyline-paint-day.svg?v=16', logo: '/logo-word.png?v=20261210a' }
+    dark: { sky: ['#070b22', '#0d1233', '#241c50'], fg: '#f3f4f6', muted: '#a9b4c8', big: '#ffcc1f', panel: '#131d38',
+      art: '/skyline-paint-night.svg?v=16', logo: '/logo-word-dark.png?v=20261210a', stars: true },
+    light: { sky: ['#86c6f2', '#c4e4fa', '#fbe3c4'], fg: '#16181b', muted: '#4d5a68', big: '#0a5f92', panel: '#ffffff',
+      art: '/skyline-paint-day.svg?v=16', logo: '/logo-word.png?v=20261210a' }
   };
   function load(src) {
     return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; });
@@ -82,42 +82,99 @@
     return out;
   }
 
+  // An open passport (Carter, 2026-12-23): stamps on the top page, the photo page
+  // below. The paper is cream in both looks; only the sky behind it changes.
+  var INK = '#1b2440', PAPER = '#f3ead6', INKS = ['#0e6f7c', '#b0431e', '#2f4a9c', '#7a2f78', '#a8264a', '#2f7a45'];
+  // Where the stamps go, by how many there are: x, y, tilt, size, shape
+  // (0 square, 1 round, 2 oval, 3 six-sided), on a 904 x 536 page.
+  var SPOTS = [[],
+    [[452, 268, -7, 1.7, 0]],
+    [[245, 268, -8, 1.35, 0], [660, 268, 6, 1.4, 1]],
+    [[215, 165, -8, 1.15, 0], [660, 170, 6, 1.12, 2], [450, 390, -4, 1.1, 3]],
+    [[215, 148, -8, 1.08, 0], [655, 145, 6, 1.0, 1], [225, 395, 5, 1.05, 3], [675, 398, -6, 1.1, 2]],
+    [[170, 145, -9, 1, 0], [460, 140, 7, .96, 1], [728, 150, -5, .98, 2], [285, 392, 6, 1.02, 3], [632, 398, -7, 1.05, 0]],
+    [[165, 142, -9, 1, 0], [452, 138, 7, .94, 1], [728, 148, -5, .98, 2], [178, 392, 6, .98, 3], [464, 400, -6, .98, 0], [744, 396, 9, .94, 1]]];
+  function outline(x, k, d) {
+    x.beginPath();
+    if (k === 0) return round(x, -135 + d, -98 + d, 270 - 2 * d, 196 - 2 * d, 20 - d * .7);
+    if (k === 1) x.arc(0, 0, 132 - d, 0, 7);
+    else if (k === 2) x.ellipse(0, 0, 162 - d, 106 - d, 0, 0, 7);
+    else { var a = 90 - d * .6, b = 148 - d * 1.35, c = 108 - d; x.moveTo(-a, -c); x.lineTo(a, -c); x.lineTo(b, 0); x.lineTo(a, c); x.lineTo(-a, c); x.lineTo(-b, 0); x.closePath(); }
+  }
+  function stamp(x, p, s, ink) {
+    var max = [222, 188, 226, 204][s[4]], px = 34, name = p.name.toUpperCase(), ls;
+    // The largest size at which the whole name fits in three lines.
+    for (;; px--) {
+      x.font = disp(px); ls = wrap(x, name, max, 9);
+      if (px <= 15 || (ls.length <= 3 && ls.every(function (t) { return x.measureText(t).width <= max; }))) break;
+    }
+    ls = ls.slice(0, 3);
+    x.save(); x.translate(s[0], s[1]); x.rotate(s[2] * Math.PI / 180); x.scale(s[3], s[3]);
+    x.globalAlpha = .88; x.globalCompositeOperation = 'multiply'; x.strokeStyle = ink; x.lineJoin = 'round';
+    x.lineWidth = 6; outline(x, s[4], 0); x.stroke(); x.lineWidth = 2; outline(x, s[4], 12); x.stroke();
+    var lh = px * 1.12, top = -(ls.length * lh + 34) / 2 + px * .86;
+    ls.forEach(function (t, i) { x.font = disp(px); say(x, fit(x, t, disp, px, max, 13), 0, top + i * lh, ink, 'center'); });
+    caps(x, p.note, 0, top + (ls.length - 1) * lh + 38, 21, ink, 'center');
+    x.restore();
+  }
+  // A page: cream paper with the fine wavy printing, and the fold's shadow.
+  function page(x, l, t, w, h, wave, fold) {
+    x.save(); x.beginPath(); x.rect(l, t, w, h); x.clip();
+    x.fillStyle = PAPER; x.fillRect(l, t, w, h);
+    x.strokeStyle = wave; x.lineWidth = 2;
+    for (var i = -1; i * 40 < h + 60; i++) {
+      x.beginPath();
+      for (var a = 0; a <= w; a += 12) { var y = t + i * 40 + 20 * Math.sin(a / 90 + i * .55) + 9 * Math.sin(a / 37 - i); if (a) x.lineTo(l + a, y); else x.moveTo(l, y); }
+      x.stroke();
+    }
+    var f = fold === 'bottom' ? [t + h, t + h - 30] : [t, t + 26], g = x.createLinearGradient(0, f[0], 0, f[1]);
+    g.addColorStop(0, 'rgba(40,25,0,.3)'); g.addColorStop(1, 'rgba(40,25,0,0)'); x.fillStyle = g; x.fillRect(l, Math.min(f[0], f[1]), w, 30);
+    x.restore();
+  }
+  // The two lines of code at the foot of a real one.
+  function code(d) {
+    var up = function (t) { t = String(t); if (t.normalize) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return t.toUpperCase().replace(/[^A-Z0-9]+/g, '<').replace(/^<|<$/g, ''); };
+    var pad = function (t) { return (t + new Array(37).join('<')).slice(0, 36); };
+    return [pad(['CH', d.year, up(d.name), up(d.slug)].filter(Boolean).join('<')),
+      pad(d.figs.slice(0, 4).map(function (f) { return f[0] + up((f[0] === 1 ? f[2] : f[1]).split(' ').pop()); }).join('<'))];
+  }
   function drawPassport(x, d, L, pic) {
-    var l = 80, w = W - 160, t = 392, cut = 806, mid = 1172, b = 1476;
-    x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
-    round(x, l, t, w, b - t, 46); x.fillStyle = L.panel; x.fill(); x.restore();
-    x.save(); round(x, l, t, w, b - t, 46); x.clip(); x.fillStyle = L.tint; x.fillRect(l, cut, w, mid - cut); x.restore();
-    // Who, then the year.
-    face(x, d, pic, l + 108, t + 110, 58);
-    say(x, fit(x, d.name, disp, 46, w - 250), l + 190, t + 104, L.fg);
-    x.font = body(32, 500); say(x, '@' + d.slug, l + 190, t + 150, L.muted);
-    x.font = disp(176); say(x, d.year, l + 44, t + 336, L.big);
-    var yw = x.measureText(d.year).width;
-    caps(x, d.done ? 'In review' : 'Passport', l + 44 + yw + 34, t + 336, Math.min(50, (w - yw - 120) / 7), L.fg);
-    // The tear-off: the site's own season card.
-    x.strokeStyle = L.line; x.lineWidth = 5; x.setLineDash([18, 14]); x.beginPath(); x.moveTo(l + 40, cut); x.lineTo(l + w - 40, cut); x.stroke(); x.setLineDash([]);
-    [l, l + w].forEach(function (cx) {
-      x.save(); x.beginPath(); x.rect(l, cut - 40, w, 80); x.clip(); x.beginPath(); x.arc(cx, cut, 28, 0, 7); x.clip();
-      var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, L.sky[0]); g.addColorStop(.62, L.sky[1]); g.addColorStop(1, L.sky[2]);
-      x.fillStyle = g; x.fillRect(cx - 30, cut - 30, 60, 60); x.restore();
-    });
+    var l = 88, w = 904, t = 384, h1 = 536, m = t + h1 + 3, h2 = 544;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+    round(x, l - 18, t - 18, w + 36, h1 + h2 + 39, 36); x.fillStyle = '#0c2350'; x.fill(); x.restore();
+    x.save(); round(x, l, t, w, h1 + h2 + 3, 22); x.clip();
+    page(x, l, t, w, h1, 'rgba(201,168,106,.35)', 'bottom');
+    page(x, l, m, w, h2, 'rgba(111,163,181,.3)', 'top');
+    x.save(); x.translate(l, t);
+    var st = d.stamps.slice(0, 6); st.forEach(function (p, i) { stamp(x, p, SPOTS[st.length][i], INKS[i]); });
+    x.restore();
+    // The photo page.
+    caps(x, d.done ? 'My year in coasters' : 'Coaster passport', l + 44, m + 74, 27, '#7d5210');
+    x.font = disp(74); say(x, d.year, l + w - 44, m + 84, '#0a5f92', 'right');
+    var pl = l + 44, pt = m + 116, pw = 232, ph = 280;
+    x.save(); round(x, pl, pt, pw, ph, 14); x.clip();
+    if (pic) {
+      var k = Math.max(pw / pic.naturalWidth, ph / pic.naturalHeight), iw = pw / k, ih = ph / k;
+      x.drawImage(pic, (pic.naturalWidth - iw) / 2, (pic.naturalHeight - ih) / 2, iw, ih, pl, pt, pw, ph);
+    } else {
+      x.fillStyle = d.tint || '#0a6aa0'; x.fillRect(pl, pt, pw, ph); x.font = disp(150);
+      x.textBaseline = 'middle'; say(x, d.name.charAt(0).toUpperCase(), pl + pw / 2, pt + ph / 2 + 8, '#fff', 'center'); x.textBaseline = 'alphabetic';
+    }
+    x.restore();
+    var fl = pl + pw + 40, fw = l + w - 40 - fl, soft = '#665c49';
+    caps(x, 'Rider', fl, pt + 18, 20, soft);
+    say(x, fit(x, d.name, disp, 50, fw, 32), fl, pt + 68, INK);
     d.figs.slice(0, 4).forEach(function (f, i) {
-      var fx = l + 52 + (i % 2) * (w / 2), fy = cut + 118 + Math.floor(i / 2) * 170;
-      x.font = disp(104); say(x, nf(f[0]), fx, fy, L.big);
-      caps(x, f[0] === 1 ? f[2] : f[1], fx, fy + 42, 27, L.muted);
+      var fx = fl + (i % 2) * (fw / 2), fy = pt + 112 + Math.floor(i / 2) * 98;
+      caps(x, f[0] === 1 ? f[2] : f[1], fx, fy, 20, soft);
+      x.font = disp(64); say(x, nf(f[0]), fx, fy + 58, '#0a5f92');
     });
-    // Its stamps: the parks visited most that year.
-    var st = d.stamps.slice(0, 3), sw = 258, gap = (w - 60 - st.length * sw) / (st.length + 1), rot = [-.06, .045, -.03];
-    st.forEach(function (p, i) {
-      var cx = l + 30 + gap + sw / 2 + i * (sw + gap), cy = (mid + b) / 2 + [6, -8, 8][i], ink = L.inks[i];
-      x.save(); x.translate(cx, cy); x.rotate(rot[i]); x.globalAlpha = .95; x.strokeStyle = ink;
-      x.lineWidth = 6; round(x, -sw / 2, -108, sw, 216, 22); x.stroke();
-      x.lineWidth = 2; round(x, -sw / 2 + 11, -97, sw - 22, 194, 14); x.stroke();
-      x.font = disp(29); var ls = wrap(x, p.name.toUpperCase(), sw - 44, 3), y0 = -8 - (ls.length - 1) * 17;
-      ls.forEach(function (t2, k) { say(x, fit(x, t2, disp, 29, sw - 40, 16), 0, y0 + k * 34, ink, 'center'); });
-      caps(x, p.note, 0, 76, 22, ink, 'center'); x.restore();
-    });
-    address(x, d, L, 1548);
+    x.fillStyle = '#fffaf0'; x.fillRect(l, m + h2 - 118, w, 118);
+    var c = code(d), mono = function (p) { return '700 ' + p + 'px ui-monospace, Menlo, "Roboto Mono", monospace'; };
+    x.font = mono(40); x.font = mono(40 * (w - 88) / x.measureText(c[0]).width);
+    say(x, c[0], l + 44, m + h2 - 70, INK); say(x, c[1], l + 44, m + h2 - 24, INK);
+    x.restore();
+    address(x, d, L, 1552);
   }
 
   function drawProfile(x, d, L, pic) {

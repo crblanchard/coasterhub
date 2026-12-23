@@ -7029,3 +7029,6 @@ numbers read credits, ranked, rides.
 - **Nightly backup is saved in pieces** (2026-12-23): the export passed GitHub's 100 MB file
   limit and Dec 21-23 failed. backup.yml splits it into `d1/coasterhub.sql.000`, `.001` ...
   (45 MB each) and checks they join back exactly; restoring is `cat` first (backups README).
+- **The Passport story is an open passport** (Carter picked it of four, 2026-12-23): up to six
+  stamps, laid out by count (`SPOTS` in story.js), so one park still fills the page. The
+  "year as a coaster" idea (a hill a month) was liked as a possible second style, not built.
