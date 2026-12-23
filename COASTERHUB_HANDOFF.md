@@ -7092,3 +7092,7 @@ rankings on mobile"), blank when unranked and on a day together (Carter: "Add ra
 Park-day tickets list the most-ridden first, like Home's card; a day with several people is A-Z
 ("it will be cleaner"), and a day at two parks keeps its parks together. Profile and
 Credits visits stay A-Z (his 2026-09-26 call).
+
+### /credits was down for half a day (2026-12-23)
+The old-redirects cleanup (8bdbdbfe) deleted `var want` on /credits, which its opening view still reads, so every
+rider's Credits page showed "Couldn't load the data". Carter found it. Restored; tools/check-pages.mjs now opens every page.

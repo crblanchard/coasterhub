@@ -265,6 +265,10 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
 
 - `node tools/test-rides-api.mjs` — the real `worker.js` against `node:sqlite`.
 - `node tools/check-inline-js.mjs` — parses every inline `<script>`.
+- `node tools/check-pages.mjs` — opens every page and fails on a script error or a
+  "Couldn't load the data" box (needs the dev server; see its header). Run it after
+  any edit or cleanup that touches page scripts: a deleted `var` broke /credits for
+  everyone for half a day (2026-12-23) and parsing alone could not see it.
 - For anything visual: `node tools/shot.mjs` (see the **coasterhub-ui** skill,
   `.claude/skills/coasterhub-ui/`, which is the UI checklist). It shoots phone +
   desktop, light + dark, signed in as a local copy of the test account;

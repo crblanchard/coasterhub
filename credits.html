@@ -437,7 +437,8 @@ return Promise.all([
     // /park's crumb all point at a particular one. `day` is in the list now
     // that it is no longer the default — without it, a link to the rides view
     // could not be written.
-      // Visits (the park days, newest first) is where it opens now, when the
+    var want=new URLSearchParams(location.search).get('view');
+    // Visits (the park days, newest first) is where it opens now, when the
     // log has dates (Carter, 2026-11-26: "call the button visits ... make it
     // default to that"); an undated log still opens on Parks.
     if(want==='list' || want==='parks' || (want==='day' && DATED)) setView(want);
