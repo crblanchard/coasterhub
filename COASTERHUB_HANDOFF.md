@@ -7081,6 +7081,9 @@ Renegade once, Excalibur five times (Carter). Max has no The Racer (Blue) credit
 
 ### Park days: one look for the feed and Home's card (2026-12-23)
 Carter: "these should look a little more consistent - they're both kinda plain". Every coaster in a
-park-day ticket (visitRow) and in Home's Last park day / On this day chips has a steel or wood dot
-and its opening year, and the laps are gold in both. A chip's tint still means a new credit. In a
+park-day ticket (visitRow) and in Home's Last park day / On this day chips has a steel or wood dot,
+and the laps are gold in both. The opening year was tried and taken out the same day ("remove year"). A chip's tint still means a new credit. In a
 day together, people with the same laps share one mark ("group us into x4 and x5").
+The dots were missing on Carter's screen at first: most likely the page loaded mid-deploy, got the new HTML with
+the old lists.css, and `immutable` kept that copy under the new `?v=`. Bumping `?v=` again fixes it.
+Right edge of a park-day row: proposed the rider's own rank for the ride; waiting on Carter.

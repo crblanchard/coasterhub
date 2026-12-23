@@ -4745,7 +4745,7 @@
         }).map(function (r) {
         // The day's laps sit right after the model (Carter, 2026-09-28), not
         // out on the far edge.
-        return coasterRow(r.c, { ctx: r.ctx, paint: true, more: r.c.yr ? (r.ctx ? " \u00b7 " : "") + r.c.yr : "", end: r.end != null ? r.end : r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
+        return coasterRow(r.c, { ctx: r.ctx, paint: true, end: r.end != null ? r.end : r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
       + (o.foot || o.edit ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'
