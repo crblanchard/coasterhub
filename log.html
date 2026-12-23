@@ -774,7 +774,7 @@ function boot(){
   $('save').onclick=save;
   $('clear').onclick=function(){ if(EDITING){ cancelEdit(); return; } basket={}; renderList(); renderBasket(); $('msg').textContent=''; };
   // The list re-draws too: its "×2 today" tags and the line over it are this date's.
-  $('date').addEventListener('change',function(){ renderList(); offerDay(); });
+  $('date').addEventListener('change',function(){ AUTO_NONE=false; renderList(); offerDay(); });
   $('date').addEventListener('input',function(){ renderList(); offerDay(); });
   wireAdders(); wireRiderAdd(); wireRiderLine(); wireNearMe(); wireParkFilter();
   wireRegions(); wireMode(); wireSaveBar();
@@ -1094,8 +1094,19 @@ function showParkLine(){
   $('parklbl').textContent=p;
   document.querySelector('.setup').classList.toggle('chosen', !!p);
 }
+// A closed park starts on No date, not today: nobody rode it today (Carter,
+// 2026-12-23: "yes no date is perfect"). Only while nothing is staged and the
+// date is still the one the page chose; the next open park goes back to today.
+var AUTO_NONE=false;
+function closedDate(name){
+  if(MODE!=='day' || EDITING || basketCount()) return;
+  var d=$('date');
+  if(name && parkShut(name)){ if(d.value===TODAY){ d.value=''; AUTO_NONE=true; showDay(); offerDay(); } }
+  else if(AUTO_NONE){ AUTO_NONE=false; if(!d.value){ d.value=TODAY; showDay(); offerDay(); } }
+}
 function choosePark(name){
   sel().value=name;
+  closedDate(name);
   $('search').value='';
   showParkName();
   document.querySelector('.setup').classList.remove('picking');

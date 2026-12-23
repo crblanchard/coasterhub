@@ -7125,4 +7125,5 @@ date; Carter said not to change that rider's rides yet.
 
 ### Closed parks on Log (2026-12-23, reverses 2026-11-21)
 Carter: "Make it so people can add rides to closed parks on log a ride. But don't show them in the geographic thing". Typing a closed
-park's name on /log finds it (marked "Closed", after open ones). It is never in Nearest you or in the untyped list (`parkShut`).
+park's name on /log finds it (marked "Closed", after open ones). It is never in Nearest you or in the untyped list (`parkShut`). Picking one starts the date on
+No date (`closedDate`), unless rides are staged or a day was chosen; the next open park goes back to today.
