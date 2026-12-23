@@ -75,7 +75,7 @@
     </div>
     <p class="shown" id="shown"></p>
     <div class="panel" id="rows"></div>
-    <div class="more" id="more" hidden></div>
+    <div class="more" id="more" hidden>Loading more&hellip;</div>
   </div>
 </div></section>
 
@@ -91,7 +91,6 @@ CoasterHub.initNav('coasters');
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function $(id){return document.getElementById(id);}
 function fail(e){ console.error(e); $('loading').style.display='none'; $('err').style.display='block'; }
-var CAP=300;   // rows drawn; the rest wait for a narrower filter
 var ALL=[], PARKS={}, MINE=null;
 CoasterHub.openableCoasters($('rows'));
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.you()]).then(function(r){
@@ -140,15 +139,28 @@ function draw(){
     +(MINE ? ' · you have ridden <b>'+list.filter(function(c){ return MINE[c.id]; }).length.toLocaleString()+'</b>' : '');
   // The one coaster row: park · place beside the name, and on the right the
   // status with the years — or the height or speed when that is the sort.
-  $('rows').innerHTML=list.slice(0,CAP).map(function(c){
+  // 100 at a time, the next as you near the end, as on /parks (Carter,
+  // 2026-12-22; it stopped at a set number before). How many are out is kept
+  // in history.state, so Back finds its spot.
+  LIST=list; OUT=0; SORT=so; $('rows').innerHTML='';
+  if(!list.length){ $('rows').innerHTML='<div class="more">Nothing matches.</div>'; $('more').hidden=true; return; }
+  var st=FIRST && history.state && history.state.coastersOut; FIRST=false;
+  more(Math.max(100, Math.min(Number(st)||0, list.length)));
+}
+var LIST=[], OUT=0, SORT='name', FIRST=true;
+function more(n){
+  var so=SORT;
+  $('rows').insertAdjacentHTML('beforeend', LIST.slice(OUT, OUT+n).map(function(c){
     var val = so==='h' ? (c.h!=null?CoasterHub.fmtLen(c.h):'\u2014') : so==='s' ? (c.s!=null?CoasterHub.fmtSpd(c.s):'\u2014')
             : so==='l' ? (c.l!=null?CoasterHub.fmtLen(c.l):'\u2014') : null;
     var reg=(PARKS[c.park]||{}).region||'';
     return CoasterHub.coasterRow(c, { mine:MINE, ctx:'place', val:val });
-  }).join('') || '<div class="more">Nothing matches.</div>';
-  $('more').hidden = list.length<=CAP;
-  $('more').textContent='Showing the first '+CAP+' — search or filter to narrow it.';
+  }).join(''));
+  OUT=Math.min(OUT+n, LIST.length); $('more').hidden=OUT>=LIST.length;
+  try{ history.replaceState(Object.assign({}, history.state, {coastersOut:OUT}), ''); }catch(e){}
 }
+function nearEnd(){ return !$('more').hidden && $('more').getBoundingClientRect().top < window.innerHeight+1200; }
+window.addEventListener('scroll', function(){ while(nearEnd()) more(100); }, {passive:true});
 </script>
 </body>
 </html>

@@ -6999,6 +6999,6 @@ numbers read credits, ranked, rides.
 - **Riders to follow at the end of sign-up** (/welcome's last screen, `suggestFriends`).
   That page heard "nobody signed in" before the account existed: `refreshMe()` asks again.
   Home already suggests three to anyone who follows nobody.
-- **/parks draws 100 rows at a time**; how many are out is in `history.state` so Back works.
+- **/parks and /coasters draw 100 rows at a time** as you scroll; how many are out is in `history.state` so Back works.
 - **/trip works without Leaflet** (its CDN down or blocked): `NOMAP` hides the map.
 - `CoasterHub.yearSpan(a, b)`: "1984", not "1984–1984".
