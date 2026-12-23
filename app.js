@@ -4870,8 +4870,8 @@
   //     as if a QUARTER of an average rider also ranked it. That is the
   //     "very light" pull: Voltron, on 3 lists that all loved it, lands about
   //     #4; a ride two people happen to put first cannot run away with #1.
-  //  4. Each ride's lowest 5% of scores are dropped: 1 from 20 lists, 2 from
-  //     40 (Carter, 2026-12-09). From 2026-10-05 it was a tenth, and 1 from 5.
+  //  4. Each ride's lowest 10% of scores are dropped: 1 from 10 lists, 2 from
+  //     20 (Carter, 2026-12-23). 5% from 2026-12-09, a tenth and 1 from 5 before.
   // Only lists of 10+ rides count, and only rides on 2+ of those get a Global
   // place. `score` is out of 100.
   // Where a ride at `pos` (0 = first) on a list of `len` probably sits among all
@@ -4931,9 +4931,10 @@
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;
     var C = mean(all), m = Math.max(0.25, med / 16) * mean(ws);
     Object.keys(t).forEach(function (k) {
-      // The lowest 5% of a ride's scores are dropped: 1 from 20 lists, 2 from
-      // 40 and so on (Carter, 2026-12-09: "How about we remove bottom 5%").
-      var x = t[k], v = x.sc.slice().sort(function (a, b) { return a[0] - b[0]; }).slice(Math.floor(x.n / 20));
+      // The lowest 10% of a ride's scores are dropped: 1 from 10 lists, 2 from
+      // 20 and so on (Carter, 2026-12-23: Voyage, eight #1s on 24 lists, sat at
+      // #23 over a few near-bottom places). It was 5% from 2026-12-09.
+      var x = t[k], v = x.sc.slice().sort(function (a, b) { return a[0] - b[0]; }).slice(Math.floor(x.n / 10));
       var sw = 0, ww = 0; v.forEach(function (p) { sw += p[0] * p[1]; ww += p[1]; });
       x.score = (sw + m * C) / (ww + m); delete x.sc;
     });

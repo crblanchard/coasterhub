@@ -7048,3 +7048,6 @@ numbers read credits, ranked, rides.
   coaster nobody ranked still shows its Riders chips.
 - **HangTime shows Theme Park POV's video** (Carter, 2026-12-23): CoasterForce has only an off-ride
   one and a rider-facing one. One-off picks like it go in the Worker's `POV_PICKS`, by coaster id.
+- **Global score drops each ride's lowest 10%** (Carter, 2026-12-23, "Drop lowest 10%"; 5% since
+  12-09). Voyage went #23 -> #12, Toutatis #26 -> #8. 15% was looked at (Voyage #4): it starts
+  throwing out real opinions.
