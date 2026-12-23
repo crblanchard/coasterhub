@@ -383,6 +383,10 @@
   :root[data-theme="light"] :is(.daycard,.otdcard) .newc a i{color:#93600f}
   :is(.daycard,.otdcard) .newc a.old{background-color:transparent;border:1px solid var(--line)}
   :is(.daycard,.otdcard) .newc a.nt::before{display:none}
+  /* Last park day: the model on a second line under the name (Carter, 2026-12-23). */
+  .daycard .newc a{border-radius:12px;padding:6px 12px}
+  .daycard .newc .cm{line-height:1.25}
+  .daycard .newc .cm small{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
   :is(.daycard,.otdcard) .newc a.more{background-color:transparent;color:var(--accent2)}
   :is(.daycard,.otdcard) .newc a.more::before{display:none}
   .daycard .dshow{display:none;align-items:center;gap:4px;margin-left:10px;vertical-align:-1px;padding:2px 0;font:inherit;font-size:.88rem;font-weight:700;
@@ -820,7 +824,7 @@ CoasterHub.me().then(function(acct){
           // count ("by number of rides and alphabetical within those"); new
           // credits in their paint, rerides plain.
           + (order.length ? '<ul class="newc">' + order.slice().sort(function(a, b){ return times[b.id] - times[a.id] || a.name.localeCompare(b.name); }).map(function(c){
-              return '<li><a class="' + chipPaint(c, seenN[c.id]) + '" href="' + CoasterHub.coasterHref(c) + '">' + esc(c.name)
+              return '<li><a class="' + chipPaint(c, seenN[c.id]) + '" href="' + CoasterHub.coasterHref(c) + '"><span class="cm">' + esc(c.name) + (CoasterHub.maker(c) ? '<small>' + esc(CoasterHub.maker(c)) + '</small>' : '') + '</span>'
                 + (times[c.id] > 1 ? '<i>&times;' + times[c.id] + '</i>' : '') + '</a></li>'; }).join('')
               + '</ul><button type="button" class="dless" data-dopen="0">Show less</button>' : '')
           + '</div>';

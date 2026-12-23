@@ -7086,4 +7086,5 @@ and the laps are gold in both. The opening year was tried and taken out the same
 day together, people with the same laps share one mark ("group us into x4 and x5").
 The dots were missing on Carter's screen at first: most likely the page loaded mid-deploy, got the new HTML with
 the old lists.css, and `immutable` kept that copy under the new `?v=`. Bumping `?v=` again fixes it.
+The Last park day chips carry the model on a second line (Carter: "some display where we should put models").
 Right edge of a park-day row: proposed the rider's own rank for the ride; waiting on Carter.
