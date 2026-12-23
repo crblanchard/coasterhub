@@ -4782,7 +4782,10 @@
       });
     });
     if (!rows.length) return "";
-    rows.sort(function (x, y) { return String(x.c.name).localeCompare(String(y.c.name)); });
+    // Most-ridden first, everyone's laps together, A-Z within a count: the same
+    // order as Home's Last park day (Carter, 2026-12-23).
+    rows.forEach(function (r) { r.laps = r.by.reduce(function (n, x) { return n + x.n; }, 0); });
+    rows.sort(function (x, y) { return y.laps - x.laps || String(x.c.name).localeCompare(String(y.c.name)); });
     var pk = uniq(rows.map(function (r) { return r.c.park; })), many = who.length > 1;
     rows.forEach(function (r) {
       r.ctx = pk.length > 1 ? "park" : "model";
