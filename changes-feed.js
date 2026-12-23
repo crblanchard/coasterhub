@@ -490,6 +490,8 @@
     // Local midnight at the start of the oldest day still in the window.
     var SINCE = 0;
     if (opts.days) { var d0 = new Date(); d0.setHours(0, 0, 0, 0); d0.setDate(d0.getDate() - (opts.days - 1)); SINCE = d0.getTime(); }
+    // Kinds left out: Home's list leaves out park days, which are tickets above it.
+    var SKIP = {}; (opts.skip || []).forEach(function(k){ SKIP[k] = 1; });
     if (opts.who) { WHO = {}; opts.who.forEach(function(s){ WHO[s] = 1; }); }
 
     function render(){
@@ -505,6 +507,7 @@
         // (Carter, 2026-11-20: "the 'you & friends' list shows new coasters").
         if (WHO && !RIDER_KINDS[e.kind]) return false;
         if (NOT && e.actor && NOT[e.actor]) return false;
+        if (SKIP[e.kind]) return false;
         if (you) return true;
         if (SINCE && atTime(e.at) < SINCE) return false;
         if (FILTER === 'database') return !RIDER_KINDS[e.kind] && e.kind !== 'site_update';
@@ -602,7 +605,7 @@
       var full = !limit && !WHO && !NOT;
       var riders = full ? fetch('/api/activity?limit=300&riders=1').then(function(r){ return r.ok ? r.json() : { events: [] }; }).catch(function(){ return { events: [] }; })
                         : Promise.resolve({ events: [] });
-      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(40, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1' : '&fold=1'))
+      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(40, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1&actor=' + opts.who.map(encodeURIComponent).join(',') : '&fold=1'))
         .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); }), site, me, riders])
         .then(function(both){
           var j = both[0], blocked = (both[2] && both[2].blocked) || [];

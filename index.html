@@ -41,9 +41,15 @@
   .lists{padding-top:26px}
   /* The size of the shared list, under the feedback card: the same sentence
      the Database view of /count uses as its subheader, linking there. */
-  #factivity_wrap,#pdays_wrap{margin:0 0 34px}
-  #factivity_wrap .more,#pdays_wrap .more{margin:12px 0 0;font-size:.9rem}
-  #factivity_wrap .more a,#pdays_wrap .more a{color:var(--accent2);font-weight:600;text-decoration:none}
+  #pdays_wrap{margin:0 0 34px}
+  .swhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+  .swhead h2.sec{margin:0}
+  .swhead .rsw[hidden]{display:none}
+  .swhead .rsw a{cursor:pointer}
+  #feed[hidden],#feed_f[hidden],#pdays[hidden],#pdays_f[hidden]{display:none}
+  .pdnone{color:var(--muted);padding:14px 0}
+  #pdays_wrap .more{margin:12px 0 0;font-size:.9rem}
+  #pdays_wrap .more a{color:var(--accent2);font-weight:600;text-decoration:none}
   /* The Global top ten: a panel like every other list here. */
   #globaltop{margin:0 0 34px}
   #friends_wrap{margin:0 0 34px}
@@ -83,7 +89,7 @@
   .recent .feed .upd{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
   /* Less air above Recent changes (Carter, 2026-10-01). */
   section.block.recent{padding-top:28px}
-  .recent .more,#factivity_wrap .more{font-size:.9rem}
+  .recent .more{font-size:.9rem}
   .recent .more{margin:12px 0 0}
   .recent .more a{color:var(--accent2);font-weight:600;text-decoration:none}
   /* An empty friend feed is hidden rather than shown as a lone sentence. */
@@ -621,29 +627,26 @@ window.HERO_V = '2026-12-20a';
          was before. and don't need last activity from everyone"). -->
     <p class="more findf"><a href="/users">Find friends &rarr;</a></p>
   </div>
-  <!-- Latest park days (Carter, 2026-12-22): five tickets, everyone's, one a
-       rider: the park and who was there (CoasterHub.parkDays).
-       Above You & friends and Updates (Carter, same day: "park days on top"). -->
+  <!-- Park days (Carter, 2026-12-22): five tickets, the park and who was there
+       (CoasterHub.parkDays), everyone's or yours and your friends'. -->
   <div id="pdays_wrap" hidden>
-    <h2 class="sec">Latest park days</h2>
+    <div class="swhead"><h2 class="sec">Park days</h2>
+      <span class="rsw" id="pd_sw" hidden><a role="button" tabindex="0" data-v="friends">Friends</a><a role="button" tabindex="0" data-v="all" class="on">Everyone</a></span></div>
     <div class="mlist vlist" id="pdays"></div>
-    <p class="more"><a href="/park-days">All park days &rarr;</a></p>
-  </div>
-  <div id="factivity_wrap" hidden>
-    <h2 class="sec">You &amp; friends</h2>
-    <div class="feed" id="factivity"></div>
-    <p class="more"><a href="/updates">All activity &rarr;</a></p>
+    <div class="mlist vlist" id="pdays_f" hidden></div>
+    <p class="more"><a href="/park-days" id="pd_more">All park days &rarr;</a></p>
   </div>
 </div>
 
-<!-- What everyone has been up to, under who everyone is. The same feed /updates
-     draws (changes-feed.js), its last three lines. Swapped for the tickets for
-     an hour on 2026-12-22, then Carter: "i like this too maybe we should keep
-     all three". The link opens Everything; You & friends' opens its own tab. -->
+<!-- One list with a switch (Carter, 2026-12-22): You & friends and Updates were the
+     same feed filtered two ways. changes-feed.js, four lines, without park days,
+     which are the tickets above. Friends first when you follow somebody. -->
 <section class="block recent"><div class="container">
-  <h2 class="sec">Updates</h2>
+  <div class="swhead"><h2 class="sec">Updates</h2>
+    <span class="rsw" id="up_sw" hidden><a role="button" tabindex="0" data-v="friends" class="on">Friends</a><a role="button" tabindex="0" data-v="all">Everyone</a></span></div>
+  <div class="feed" id="feed_f" hidden></div>
   <div class="feed" id="feed"><div class="empty" data-loading>Loading&hellip;</div></div>
-  <p class="more"><a href="/updates#everything">All updates &rarr;</a></p>
+  <p class="more"><a href="/updates#everything" id="up_more">All updates &rarr;</a></p>
 </div></section>
 
 <!-- The way to reach a person, at the foot of the hub. The address is
@@ -659,8 +662,8 @@ window.HERO_V = '2026-12-20a';
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223b"></script>
-<script src="/changes-feed.js?v=20261222d"></script>
+<script src="/app.js?v=20261223c"></script>
+<script src="/changes-feed.js?v=20261223a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('riders');
@@ -1088,6 +1091,7 @@ CoasterHub.fetchUsers().then(function(){
     rows.sort(function(a, b){ return b.ranked - a.ranked || b.credits - a.credits || a.u.name.localeCompare(b.u.name); });
     function html(list){ return list.map(function(x){ return row(x.u, x.st, x.ranked); }).join(''); }
     document.getElementById('loading').style.display = 'none';
+    var circle = null;
     if (fol) {
       // The people you follow and you, in the same order as below (Carter,
       // 2026-10-05: "I want to see myself in the friends list" — 10-02 had
@@ -1107,38 +1111,58 @@ CoasterHub.fetchUsers().then(function(){
       }).catch(function(){});
       document.getElementById('friends_wrap').hidden = false;
       // You and the people you follow (Carter, 2026-09-26: "also show my own
-      // changes in there too") — so it shows whenever you are signed in.
-      var others = [fol.me].concat(fol.slugs.filter(function(s){ return s !== fol.me; }));
-      // Always there, signed in, and always with your own actions in it
-      // (Carter, 2026-10-02: "I don't see friend activity at the top anymore
-      // bring it back and put my own actions in there"). The last five things
-      // you or the people you follow did, however old — the three-day cutoff
-      // (2026-09-26) is what emptied it, and an empty one was hidden.
-      // Only once you follow somebody (home critique, 2026-11-17): with nobody
-      // to follow it showed the same rows Updates shows further down.
-      if (fol.me && fol.slugs.some(function(s){ return s !== fol.me; })) {
-        // Three, and short (Carter, 2026-10-02): five two-line entries were a
-        // long scroll on a phone before you reached anything else.
-        CoasterHubFeed.mount({ feed: document.getElementById('factivity'), limit: 3, who: others, compact: true,
-                               empty: 'Nothing from you or your friends yet. Log a day or rank a few coasters and it shows up here.' });
-        document.getElementById('factivity_wrap').hidden = false;
-      }
+      // changes in there too"). Only once you follow somebody.
+      if (fol.me && anyF) circle = [fol.me].concat(fol.slugs.filter(function(s){ return s !== fol.me; }));
     }
+    lower(circle);
     // Top users came off Home (Carter, 2026-10-30); everyone is on /users.
   });
 }).catch(function(e){
   console.error(e);
   document.getElementById('loading').style.display = 'none';
   document.getElementById('err').style.display = 'block';
+  lower(null);
 });
 
 // Latest park days (see the markup). Nothing to show, or no answer: no heading.
 CoasterHub.parkDays(document.getElementById('pdays'), 5).then(function(n){
   document.getElementById('pdays_wrap').hidden = !n;
 }).catch(function(){});
-// The short feed: three lines (Carter, 2026-11-28), everyone's, friends
-// included (2026-10-10), with the newest site update (2026-10-04).
-CoasterHubFeed.mount({ feed: document.getElementById('feed'), limit: 3, compact: true, site: true });
+// Park days and Updates each switch between Friends and Everyone once you follow
+// somebody (`circle`: you and them); with nobody, everyone's and no switch.
+var LOWER = false;
+function lower(circle){
+  if (LOWER) return; LOWER = true;
+  var $ = function(id){ return document.getElementById(id); }, done = {};
+  function feed(v){
+    if (!done[v]) { done[v] = 1;
+      CoasterHubFeed.mount(v === 'friends'
+        ? { feed: $('feed_f'), limit: 4, who: circle, compact: true, skip: ['rides'], empty: 'Nothing from you or your friends yet.' }
+        : { feed: $('feed'), limit: 4, compact: true, site: true, skip: ['rides'] }); }
+    $('feed_f').hidden = v !== 'friends'; $('feed').hidden = v === 'friends';
+    $('up_more').href = v === 'friends' ? '/updates' : '/updates#everything';
+  }
+  function days(v){
+    var f = v === 'friends', box = $('pdays_f');
+    if (f && !done.days) { done.days = 1; box.innerHTML = '<div class="pdnone">Loading&hellip;</div>';
+      CoasterHub.parkDays(box, 5, circle).then(function(n){ if (!n) box.innerHTML = '<div class="pdnone">No park days from you or your friends yet.</div>'; })
+        .catch(function(){ done.days = 0; box.innerHTML = '<div class="pdnone">Couldn\u2019t load this.</div>'; }); }
+    box.hidden = !f; $('pdays').hidden = f;
+    $('pd_more').href = f ? '/park-days#friends' : '/park-days';
+  }
+  function sw(el, fn){
+    el.hidden = false;
+    var pick = function(e){
+      var a = e.target.closest('a'); if (!a || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); [].forEach.call(el.children, function(x){ x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', String(x === a)); });
+      fn(a.getAttribute('data-v'));
+    };
+    [].forEach.call(el.children, function(x){ x.setAttribute('aria-pressed', String(x.classList.contains('on'))); });
+    el.addEventListener('click', pick); el.addEventListener('keydown', pick);
+  }
+  if (circle) { sw($('up_sw'), feed); sw($('pd_sw'), days); }
+  feed(circle ? 'friends' : 'all');
+}
 
 // A new credit since your last visit sends the skyline's train round once: up
 // the lift, over the top, down the drop and away (Carter, 2026-11-26). The

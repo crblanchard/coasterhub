@@ -2818,9 +2818,11 @@ async function adminVisits(env, to, o = {}) {
 // is right now. One ticket a rider, their latest, newest first; a few spare,
 // because the page drops riders you have blocked.
 const dayOver = () => new Date(Date.now() - 36 * 36e5).toISOString().slice(0, 10);
-async function parkDays(env) {
+// `who`: only those riders (Home's Friends), reading further back so one who goes
+// every week does not crowd out the rest.
+async function parkDays(env, who) {
   const seen = new Set();
-  const days = (await together(env, (await adminVisits(env, dayOver(), { open: true })).visits)).filter((v) => {
+  const days = (await together(env, (await adminVisits(env, dayOver(), { open: true, who, limit: who ? 400 : 50 })).visits)).filter((v) => {
     const all = [v, ...(v.with || [])], fresh = all.some((p) => !seen.has(p.slug));
     if (fresh) all.forEach((p) => seen.add(p.slug));
     return fresh;
@@ -4346,6 +4348,9 @@ export default {
       if (request.method === "GET" && path === "/api/park-days/archive") {
         const from = Math.max(0, Math.floor(Number(url.searchParams.get("from")) || 0));
         const who = (url.searchParams.get("who") || "").toLowerCase().split(",").filter(Boolean).slice(0, 500);
+        // latest=1: one ticket a rider, as Home draws them. Here and not on
+        // /api/park-days, whose edge copy does not look at the query.
+        if (url.searchParams.get("latest") === "1" && who.length) return json(await parkDays(env, who), 200, SUMMARY_CACHE);
         return json(await parkDaysArchive(env, from, who.length ? who : null), 200, SUMMARY_CACHE);
       }
       if (request.method === "GET" && path === "/api/summary") {

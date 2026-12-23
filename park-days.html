@@ -65,7 +65,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223b"></script>
+<script src="/app.js?v=20261223c"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('park-days');
@@ -106,7 +106,9 @@ $('filter').addEventListener('click', function(e){
   CoasterHub.follows(ME).then(function(f){ return ((f && f.following) || []).map(function(x){ return x.slug; }); }).catch(function(){ return []; })
     .then(function(l){ if (!b.classList.contains('on')) return; WHO = [ME].concat(l).map(encodeURIComponent).join(','); load(true); });
 });
-CoasterHub.me().then(function(a){ ME = (a && a.slug) || null; $('filter').hidden = !ME; }).catch(function(){});
+CoasterHub.me().then(function(a){ ME = (a && a.slug) || null; $('filter').hidden = !ME;
+  // Home's Friends switch links here with #friends.
+  if (ME && location.hash === '#friends') $('filter').querySelector('[data-f=you]').click(); }).catch(function(){});
 load(true);
 </script>
 </body>

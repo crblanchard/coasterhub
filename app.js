@@ -4775,8 +4775,9 @@
       + l.slice(0, 5).map(function (p) { return riderFace(p.slug, p.name); }).join("") + '</span><span>' + t.slice(0, -1).join(", ") + ' &amp; ' + t[t.length - 1] + '</span></span>';
   }
   // Draws up to `max` of them into `box`; resolves to how many it drew.
-  function parkDays(box, max) {
-    return Promise.all([fetch("/api/park-days").then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }), dayTickets()]).then(function (a) {
+  // `who`: only these riders' days, their latest first.
+  function parkDays(box, max, who) {
+    return Promise.all([fetch(who ? "/api/park-days/archive?latest=1&who=" + who.map(encodeURIComponent).join(",") : "/api/park-days").then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }), dayTickets()]).then(function (a) {
       var T = a[1](a[0].days).slice(0, max || 3);
       box.innerHTML = T.join("");
       if (T.length) openableCoasters(box);

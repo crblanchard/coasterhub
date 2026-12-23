@@ -1154,6 +1154,8 @@ async function main() {
     check("...and so do friends at different parks", !other || r.data.days.filter(v => v.d === "2026-01-04" && !v.with).length === 2);
     r = await callNoPassword(db, "GET", "/api/park-days/archive?who=pc");
     check("the archive narrows to some riders", r.data.days.length === 1 && r.data.days[0].slug === "pc" && r.data.next === null);
+    r = await callNoPassword(db, "GET", "/api/park-days/archive?latest=1&who=pa,pc");
+    check("Home's Friends: one ticket a rider, only theirs", r.data.days.length === 2 && r.data.days.every(v => v.d === "2026-01-05" && !v.with), JSON.stringify(r.data.days.map(v => v.slug + v.d)));
     r = await callNoPassword(db, "GET", "/api/park-days");
     check("Home shows a pair once", r.data.days.length === 2 && !!r.data.days.find(v => v.with), JSON.stringify(r.data.days.map(v => v.slug)));
     for (let i = 0; i < 60; i++) ride("pa", new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10), here[0]);
