@@ -7038,3 +7038,8 @@ numbers read credits, ranked, rides.
 - **Play's tablet and desktop pictures** (Carter, 2026-12-23): `make-wide.mjs` + `wide.html` in
   app/store-screenshots, six each (tablet-N 1440x2560, desktop-N 1920x1080 in play-assets). Tablets
   get the site's wide layout; "Which is better?" is now the big version from 700px, not 900.
+- **iPad version** (Carter, 2026-12-23, into 1.0.2 before it was submitted): TARGETED_DEVICE_FAMILY
+  "1,2", all four orientations, UIRequiresFullScreen so iPadOS windows don't put their buttons over
+  the logo. It is the site's own wide layout. Apple does not let an app drop iPad again. App Store
+  pictures: app/store-screenshots/ipad-1..6.png (2064x2752, make-wide.mjs). A by-hand run of ios.yml
+  also saves a picture of the real app on an iPad and an iPhone simulator (artifact "sim").

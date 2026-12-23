@@ -71,7 +71,23 @@ jobs:
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -40
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
+      # A look at the real app on an iPad and an iPhone, by hand runs only (2026-12-23).
+      - name: Simulator pictures
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"; mkdir -p "$RUNNER_TEMP/sim"
+          for k in iPad iPhone; do
+            id=$(xcrun simctl list devices available | grep "$k" | grep -oE '[0-9A-F-]{36}' | head -1)
+            xcrun simctl bootstatus "$id" -b; xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" org.coasterhub.app
+            sleep 25; xcrun simctl io "$id" screenshot "$RUNNER_TEMP/sim/$k.png"
+            xcrun simctl shutdown "$id"
+          done
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with: { name: sim, path: '${{ runner.temp }}/sim', if-no-files-found: ignore }
 
   testflight:
     if: github.event_name == 'workflow_dispatch' && inputs.testflight

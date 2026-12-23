@@ -14,8 +14,8 @@ folder changes (icon, permissions, plugins) — about once a year.
   service worker in a web view only for "app-bound domains", hence
   `WKAppBoundDomains` in `ios/App/App/Info.plist` and
   `limitsNavigationsToAppBoundDomains`.
-- `ios/` — the Xcode project, from `npx cap add ios`. iPhone only, portrait
-  only. Icon and launch screen: `node tools/render-app-icons.mjs`.
+- `ios/` — the Xcode project, from `npx cap add ios`. iPhone (portrait only)
+  and iPad (any way up, since 2026-12-23). Icon and launch screen: `node tools/render-app-icons.mjs`.
 - `android/` — the Android Studio project, from `npx cap add android`
   (2026-12-07). Portrait only. Icons, splash and the notification
   silhouette are cut from the iPhone icon: `python3 tools/render-android-icons.py`.
