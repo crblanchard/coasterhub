@@ -7087,5 +7087,5 @@ day together, people with the same laps share one mark ("group us into x4 and x5
 The dots were missing on Carter's screen at first: most likely the page loaded mid-deploy, got the new HTML with
 the old lists.css, and `immutable` kept that copy under the new `?v=`. Bumping `?v=` again fixes it.
 The Last park day chips carry the model on a second line (Carter: "some display where we should put models").
-Right edge of a park-day row (Home and /park-days): the rider's own rank, "Ranked #61" (just #61 on a phone), blank
-when unranked and on a day together (Carter: "Add rankings"). The Worker's ranksFor sends it with each ride.
+Right edge of a park-day row (Home and /park-days): the rider's own rank, "Ranked #61", desktop only ("Don't do
+rankings on mobile"), blank when unranked and on a day together (Carter: "Add rankings"). The Worker's ranksFor sends it with each ride.

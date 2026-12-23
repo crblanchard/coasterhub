@@ -416,4 +416,4 @@ a.crow.pwd .cn::before{background-color:var(--wood)}
 /* Where that rider ranks it, on the right edge of a park day. */
 a.crow .drk{color:var(--muted);font-size:.84rem;font-weight:600;font-variant-numeric:tabular-nums}
 a.crow .drk i{font-style:normal;font-weight:400}
-@media (max-width:560px){ a.crow .drk i{display:none} }
+@media (max-width:560px){ a.crow .drk{display:none} }   /* Carter: "Don't do rankings on mobile" */

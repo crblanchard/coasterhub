@@ -13,7 +13,7 @@
 <title>Coaster Hub — Track your coaster count</title>
 <meta name="description" content="Keep track of your roller coaster count — every credit, every reride, every park — and see it as maps, records and charts.">
 <link rel="stylesheet" href="/style.css?v=20261223c">
-<link rel="stylesheet" href="/lists.css?v=20261223e">
+<link rel="stylesheet" href="/lists.css?v=20261223f">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -357,15 +357,17 @@
   .daycards:not(:has(> :not([hidden]))){display:none}
   @media (min-width:820px){ .daycards:has(> .otdcard:not([hidden])){grid-template-columns:3fr 2fr} }
   .daycard[hidden],.otdcard[hidden],.rankcta[hidden]{display:none}
-  .daycard{--sw:108px;position:relative;display:flex;align-items:stretch;border-radius:14px;background-color:var(--panel);
+  .daycard{--sw:108px;position:relative;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);grid-template-rows:auto 1fr;border-radius:14px;background-color:var(--panel);
     border:1px solid var(--line);min-width:0;
     -webkit-mask:radial-gradient(circle 10px at var(--sw) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--sw) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
     mask:radial-gradient(circle 10px at var(--sw) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--sw) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
-  .daycard .stub{flex:none;width:var(--sw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  .daycard .stub{grid-row:1/-1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     padding:16px 6px;border-right:2px dashed var(--line);background-color:var(--steel-tint);border-radius:14px 0 0 14px}
   .daycard .stub small{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
   .daycard .stub b{font-family:var(--display);font-weight:850;font-stretch:115%;font-size:2.4rem;line-height:1;color:var(--fg);letter-spacing:-.03em}
-  .daycard .tix{flex:1;min-width:0;padding:16px 18px}
+  .daycard .tix{min-width:0;padding:16px 18px;align-self:center}
+  .daycard .tix:not(:last-child){padding-bottom:0}
+  .daycard .drows{grid-column:2;min-width:0;padding:0 18px 16px}
   .daycard .tix .lab2{display:block;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
   .daycard .tix h3{margin:0;font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1.2rem;line-height:1.2;letter-spacing:-.01em}
   .daycard .tix h3 a{color:var(--fg);text-decoration:none}
@@ -386,6 +388,8 @@
   /* Last park day: the model on a second line under the name (Carter, 2026-12-23). */
   .daycard .newc a{border-radius:12px;padding:6px 12px}
   .daycard .newc .cm{line-height:1.25}
+  .daycard .newc .cm b{font-weight:600}
+  .daycard .newc em{display:none}
   .daycard .newc .cm small{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
   :is(.daycard,.otdcard) .newc a.more{background-color:transparent;color:var(--accent2)}
   :is(.daycard,.otdcard) .newc a.more::before{display:none}
@@ -403,10 +407,26 @@
     .daycard{--sw:62px}
     .daycard .stub small{font-size:.6rem}
     .daycard .stub b{font-size:1.5rem}
-    .daycard .tix{padding:10px 12px}
+    .daycard .tix,.daycard .tix:not(:last-child){padding:10px 12px}
     .daycard .tix h3{font-size:1.05rem}
     .daycard .tix .dsum{margin-top:2px;font-size:.86rem}
-    .daycard .newc a{font-size:.8rem;padding:3px 9px}
+    /* Open, the rides are full-width rows under the ticket, as a park day's are
+       further down (Carter, 2026-12-23: "make this top section look like the bottom one"). */
+    .daycard:not(.dopen) .drows{display:none}
+    .daycard .stub{grid-row:1}
+    .daycard.dopen .stub{border-radius:14px 0 0 0}
+    .daycard .drows{grid-column:1/-1;padding:0;border-top:1px solid var(--line)}
+    .daycard .newc{display:block;margin:0}
+    .daycard .newc li + li{border-top:1px solid var(--soft)}
+    .daycard .newc a,.daycard .newc a.old,.daycard .newc a.wd{display:grid;grid-template-columns:7px auto 1fr auto;gap:1px 9px;align-items:center;padding:8px 13px 8px 22px;line-height:1.25;
+      border-style:none;border-radius:0;background-color:transparent;font-size:.9rem}
+    .daycard .newc a::before{grid-area:1/1}
+    .daycard .newc .cm{display:contents}
+    .daycard .newc .cm b{grid-area:1/2/2/4;min-width:0;font-family:var(--display);font-stretch:92%;font-weight:800;letter-spacing:-.01em}
+    .daycard .newc .cm small{grid-area:2/2}
+    .daycard .newc a i{grid-area:2/3;margin:0;font-size:.84rem;font-weight:600}
+    .daycard .newc em{display:block;grid-area:1/4/3/5;font-style:normal;color:var(--accent2);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .daycard.dopen .dless{display:block;width:100%;margin:0;padding:10px 13px;border-top:1px solid var(--soft)}
   }
   .otdcard{align-self:start}
   /* On this day: one quiet card. */
@@ -446,7 +466,7 @@
      the featured card shows its empty frame at once; signed in, the park-day
      card's height is kept and the line under the featured card too. */
   .featc:empty{pointer-events:none}
-  html.chme #daycard[hidden]:not([data-none]){display:flex;visibility:hidden;min-height:122px}
+  html.chme #daycard[hidden]:not([data-none]){display:grid;visibility:hidden;min-height:122px}
   @media (max-width:560px){ html.chme #daycard[hidden]:not([data-none]){min-height:84px} }
   html.chme .featyou:empty{display:block;min-height:1.45em}
   .featwrap{margin:0 0 26px}
@@ -823,11 +843,10 @@ CoasterHub.me().then(function(acct){
           // "how many times each one so x2 x3"), most-ridden first, A-Z within a
           // count ("by number of rides and alphabetical within those"); new
           // credits in their paint, rerides plain.
-          + (order.length ? '<ul class="newc">' + order.slice().sort(function(a, b){ return times[b.id] - times[a.id] || a.name.localeCompare(b.name); }).map(function(c){
-              return '<li><a class="' + chipPaint(c, seenN[c.id]) + '" href="' + CoasterHub.coasterHref(c) + '"><span class="cm">' + esc(c.name) + (CoasterHub.maker(c) ? '<small>' + esc(CoasterHub.maker(c)) + '</small>' : '') + '</span>'
-                + (times[c.id] > 1 ? '<i>&times;' + times[c.id] + '</i>' : '') + '</a></li>'; }).join('')
-              + '</ul><button type="button" class="dless" data-dopen="0">Show less</button>' : '')
-          + '</div>';
+          + '</div>' + (order.length ? '<div class="drows"><ul class="newc">' + order.slice().sort(function(a, b){ return times[b.id] - times[a.id] || a.name.localeCompare(b.name); }).map(function(c){
+              return '<li><a class="' + chipPaint(c, seenN[c.id]) + '" href="' + CoasterHub.coasterHref(c) + '"><span class="cm"><b>' + esc(c.name) + '</b>' + (CoasterHub.maker(c) ? '<small>' + esc(CoasterHub.maker(c)) + '</small>' : '') + '</span>'
+                + (times[c.id] > 1 ? '<i>&times;' + times[c.id] + '</i>' : '') + (seenN[c.id] ? '<em>New</em>' : '') + '</a></li>'; }).join('')
+              + '</ul><button type="button" class="dless" data-dopen="0">Show less</button></div>' : '');
         $('daycard').hidden = false;
         $('daycard').onclick = function(e){
           var b = e.target.closest && e.target.closest('[data-dopen]'); if (!b) return;
