@@ -151,6 +151,8 @@
   /* The one way to add it from here, kept quiet (Carter, 2026-09-27: "kinda
      subtle"): a small link inside the "You · none" chip. */
   .chips .notyet button{background:none;border:0;padding:0;font:inherit;font-size:.8rem;font-weight:600;color:var(--accent2);cursor:pointer}
+  /* On a phone the place has its own line under the park (Carter, 2026-12-23). */
+  @media (max-width:640px){ #hero_sub .cloc{display:block} #hero_sub .cloc > i{display:none} }
   .chips .notyet button:disabled{opacity:.5;cursor:default}
   .chips button.more{cursor:pointer;font:inherit;font-size:.85rem;border-style:solid;color:var(--accent2)}
   .chips button.more:hover{border-color:var(--accent2)}
@@ -406,7 +408,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // Then its country (or state), which is what the trail used to add.
   if(meta.region){
     var tr=CoasterHub.placeTrail(meta.region), last=tr[tr.length-1];
-    $('hero_sub').insertAdjacentHTML('beforeend','<i aria-hidden="true"> \u00b7 </i>'+(meta.city && meta.city!==meta.region ? esc(meta.city)+', ' : '')+'<a href="'+esc(last[1])+'">'+esc(meta.region)+'</a>');
+    $('hero_sub').insertAdjacentHTML('beforeend','<span class="cloc"><i aria-hidden="true"> \u00b7 </i>'+(meta.city && meta.city!==meta.region ? esc(meta.city)+', ' : '')+'<a href="'+esc(last[1])+'">'+esc(meta.region)+'</a></span>');
   }
   // No "You have ridden it" bar: that is your chip under Riders now.
 
