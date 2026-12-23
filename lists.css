@@ -407,3 +407,9 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 @media (min-width:700px){
   .cx.hasphoto > div.cxpov.cxpov{grid-column:2;grid-row:3;margin-top:10px}
 }
+/* A day's rides: steel or wood as a dot, the same one Home's day cards use. */
+a.crow:is(.pst,.pwd) .cn::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:.1em;background-color:var(--steel)}
+a.crow.pwd .cn::before{background-color:var(--wood)}
+@media (max-width:560px){ a.crow:is(.pst,.pwd) .pk{padding-left:16px} }
+/* The keyboard ring on a day: ours, not the browser's black box. */
+.mlist details.mdl.visit summary:focus-visible{outline:2px solid var(--accent2);outline-offset:-2px;border-radius:12px}

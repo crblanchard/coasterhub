@@ -4628,7 +4628,8 @@
     var tick = !opts.mine ? '' : got ? '<span class="tick">✓</span>'
       : opts.add ? '<span class="tick add" data-tick="' + c.id + '" role="button" aria-label="Add to your credits" title="Ridden it? Tap to add it to your credits"></span>'
       : '<span class="tick"></span>';
-    return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + (opts.mine ? (got ? ' got' : ' miss') : '') + '" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
+    // opts.paint: a steel or wood dot before the name, as on Home's day cards (Carter, 2026-12-23).
+    return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + (opts.paint ? (c.type === "Wood" ? ' pwd' : c.type === "Steel" ? ' pst' : '') : '') + (opts.mine ? (got ? ' got' : ' miss') : '') + '" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
       + tick
       + '<span class="two"><span class="cn">' + E(c.name) + '</span>' + (opts.ctx ? '<span class="pk">' + (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') + (opts.beside ? ' ' + opts.beside : '') + '</span>' : '') + '</span>'
       + '<span class="end">' + (opts.end != null ? opts.end : lifeTag(c, opts.val)) + '</span></a>';
@@ -4744,7 +4745,7 @@
         }).map(function (r) {
         // The day's laps sit right after the model (Carter, 2026-09-28), not
         // out on the far edge.
-        return coasterRow(r.c, { ctx: r.ctx, end: r.end != null ? r.end : r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
+        return coasterRow(r.c, { ctx: r.ctx, paint: true, more: r.c.yr ? (r.ctx ? " \u00b7 " : "") + r.c.yr : "", end: r.end != null ? r.end : r.fresh ? '<span class="nw" title="New credit — first time on this one">New</span>' : '',
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
       + (o.foot || o.edit ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'

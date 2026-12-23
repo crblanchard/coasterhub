@@ -7078,3 +7078,9 @@ earlier renames were moved by migration 534 (Carter: "move everything in every i
 July 24-30, 2020 and July 21-24, 2021, from Carter's log (migration 535). Their one ride per coaster
 became the trip's first lap, so credits did not change; only rerides were added. Cole and Max:
 Renegade once, Excalibur five times (Carter). Max has no The Racer (Blue) credit, so it was not copied.
+
+### Park days: one look for the feed and Home's card (2026-12-23)
+Carter: "these should look a little more consistent - they're both kinda plain". Every coaster in a
+park-day ticket (visitRow) and in Home's Last park day / On this day chips has a steel or wood dot
+and its opening year, and the laps are gold in both. A chip's tint still means a new credit. In a
+day together, people with the same laps share one mark ("group us into x4 and x5").
