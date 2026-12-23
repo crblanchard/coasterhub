@@ -435,7 +435,7 @@
       el.signout.disabled = true;
       Promise.resolve(window.CoasterHub && CoasterHub.pushForget ? CoasterHub.pushForget() : null)
         .then(function () { return post("/api/auth/logout", {}); })
-        .then(function () { location.href = "/"; })
+        .then(function () { try { localStorage.removeItem("ch_me"); localStorage.removeItem("ch_face"); } catch (e) {} location.href = "/"; })
         .catch(function () {
           el.signout.disabled = false;
           say(msg.out, "Could not sign out — try again.");

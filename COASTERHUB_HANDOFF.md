@@ -7105,3 +7105,9 @@ Only linked when a ride has a date; with none, the link stays the plain credits 
 Catapult Falls (SeaWorld San Antonio, launched log flume) went the same day, with four credits (541; they are listed there).
 Perilous Plunge (Intamin Mega Splash) removed at Carter's ask, with the two credits on it (migration 536). Do not add the other two of
 the model, Hydro/Drenched (Oakwood) and Pilgrims Plunge (Holiday World), from a source's water coaster list.
+
+### Signed in, pages looked signed out while loading (2026-12-23)
+Carter: "still consistently getting screens like this while I'm logged in just for a sec". The sign-in boxes on /log, /import, /add
+and /edit are `hidden` in the markup now and shown only once /api/auth/me says nobody is signed in; start any new gate hidden too.
+The header circle and the Me tab draw the last answer from `ch_face` at once (app.js `withFace`), then correct it. It is for
+drawing only. A failed /api/auth/me (5xx, offline) no longer clears `ch_me`; signing out clears both.

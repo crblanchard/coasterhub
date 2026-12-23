@@ -443,10 +443,11 @@
 </div></section>
 
 <!-- gate -->
-<div id="gate" class="gate">
+<!-- Hidden until /api/auth/me says nobody is signed in: it used to flash on every load (Carter, 2026-12-23). -->
+<div id="gate" class="gate" hidden>
   <h2>Sign in to log rides</h2>
   <p>Sign in to log rides to your count.</p>
-  <a class="primary" id="gosignin" href="/account?next=/log"
+  <a class="btn" id="gosignin" href="/account?next=/log"
      style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Sign in</a>
   <div class="msg bad" id="gate_msg"></div>
 </div>
@@ -621,7 +622,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223n"></script>
+<script src="/app.js?v=20261223o"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -700,7 +701,8 @@ function $(id){return document.getElementById(id);}
 var ME=null;
 CoasterHub.me().then(function(acct){
   ME=acct;
-  if(acct){ $('gate').style.display='none'; $('app').style.display='block'; $('daycard').hidden=false; $('loglinks').hidden=false; boot(); return; }
+  if(acct){ $('app').style.display='block'; $('daycard').hidden=false; $('loglinks').hidden=false; boot(); return; }
+  $('gate').hidden=false;
 });
 
 

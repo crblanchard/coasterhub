@@ -1698,15 +1698,37 @@
   // whose session has since expired.
   var mePromise = null;
   var ME_KEY = "ch_me";   // the last signed-in slug, for decisions made before /api/auth/me answers
+  // Your picture, drawn at once in the header and on the Me tab (Carter,
+  // 2026-12-23: signed in, every page looked signed out for a second). For
+  // drawing only: whether you ARE signed in is still /api/auth/me's to say.
+  var FACE_KEY = "ch_face";
+  function savedFace() {
+    try { var f = JSON.parse(window.localStorage.getItem(FACE_KEY) || "null"); return f && f.slug && f.slug === window.localStorage.getItem(ME_KEY) ? f : null; }
+    catch (e) { return null; }
+  }
+  // Draw the saved face now, then again only if the real answer differs.
+  function withFace(draw) {
+    var was = savedFace(), key = function (a) { return a ? [a.slug, a.name, a.avatar].join("|") : ""; };
+    if (was) draw(was);
+    me().then(function (a) {
+      if (!a && savedFace()) return;   // no answer (offline): the saved one stands
+      if (key(a) !== key(was)) draw(a);
+    });
+  }
   // Asked again: signing up happens on a page that has already heard "nobody".
   function refreshMe() { mePromise = null; return me(); }
   function me() {
     if (!mePromise) {
       mePromise = fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : { account: null }; })
+        .then(function (r) { if (!r.ok) throw new Error("auth/me " + r.status); return r.json(); })   // a server hiccup is not "signed out": the saved answer stays
         .then(function (d) {
           var a = (d && d.account) || null; MY_SLUG = a && a.slug;
-          try { if (a && a.slug) window.localStorage.setItem(ME_KEY, a.slug); else window.localStorage.removeItem(ME_KEY); } catch (e) {}
+          try {
+            if (a && a.slug) {
+              window.localStorage.setItem(ME_KEY, a.slug);
+              window.localStorage.setItem(FACE_KEY, JSON.stringify({ slug: a.slug, name: a.name, avatar: a.avatar }));
+            } else { window.localStorage.removeItem(ME_KEY); window.localStorage.removeItem(FACE_KEY); }
+          } catch (e) {}
           return a;
         })
         .catch(function () { return null; });   // offline, or the API is down
@@ -1719,14 +1741,19 @@
   var PERSON = '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"/>';
   function buildAccountLink(wrap) {
     var a = document.createElement("a");
-    a.className = "acctlink";
-    a.href = "/account";
-    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-      + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PERSON + "</svg>";
-    a.setAttribute("aria-label", "Sign in");
-    a.setAttribute("title", "Sign in");
     wrap.appendChild(a);
-    me().then(function (acct) {
+    function out() {
+      a.className = "acctlink";
+      a.removeAttribute("style");
+      a.href = "/account";
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PERSON + "</svg>";
+      a.setAttribute("aria-label", "Sign in");
+      a.setAttribute("title", "Sign in");
+    }
+    out();
+    withFace(function (acct) {
+      out();
       if (!acct) return;
       var label = acct.name || acct.slug || acct.email;
       // Signed in, this goes to your own profile: that is where the account
@@ -3077,16 +3104,16 @@
     // Your own face on the Profile tab, the way every app you already use does
     // it. No picture, or signed out, and the outline of a person stays — the
     // same placeholder the riders list draws.
-    me().then(function (acct) {
-      if (!acct || !acct.avatar) return;
-      var a = nav.querySelector('a[data-nav="profile"]');
-      var svg = a && a.querySelector("svg");
-      if (!svg) return;
-      var pic = document.createElement("span");
-      pic.className = "tabav";
-      pic.style.backgroundImage = 'url("/avatars/' + acct.avatar + '")';
-      svg.parentNode.replaceChild(pic, svg);
-    }).catch(function () { /* signed out: the outline is right */ });
+    var meTab = nav.querySelector('a[data-nav="profile"]'), person = meTab && meTab.querySelector("svg");
+    if (person) withFace(function (acct) {
+      var old = meTab.querySelector(".tabav"), pic = person;
+      if (acct && acct.avatar) {
+        pic = document.createElement("span");
+        pic.className = "tabav";
+        pic.style.backgroundImage = 'url("/avatars/' + acct.avatar + '")';
+      }
+      meTab.replaceChild(pic, old || person);
+    });
   }
 
   // The MODEL, not "manufacturer model" — most models already carry the maker's

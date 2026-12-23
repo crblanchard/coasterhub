@@ -178,7 +178,8 @@
 </style>
 </head>
 <body>
-  <div class="card" id="gate">
+  <!-- Hidden until /api/auth/me answers, so an admin never sees it flash (2026-12-23). -->
+  <div class="card" id="gate" hidden>
     <h1>Coaster Hub — Editor</h1>
     <p class="sub" id="gate_sub">Admin only. Sign in with an admin account to continue.</p>
     <div style="margin-top:16px"><a id="go" href="/account?next=/edit" style="display:block;text-align:center;text-decoration:none;font-size:.9rem;font-weight:600;border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);padding:9px 13px">Sign in</a></div>
@@ -360,12 +361,11 @@
         document.getElementById('gate_sub').textContent = "Admin only. You're signed in as @" + d.account.slug + ", which isn't an admin account.";
         document.getElementById('go').style.display = "none";
       }
-      if (!(d && d.account && d.account.admin)) return;
-      document.getElementById('gate').style.display = "none";
+      if (!(d && d.account && d.account.admin)){ document.getElementById('gate').hidden = false; return; }
       document.getElementById('app').style.display = "block";
       boot();
     })
-    .catch(function(){ /* offline: the gate stays */ });
+    .catch(function(){ document.getElementById('gate').hidden = false; });
 
   // ---------- boot ----------
   function distinct(key){

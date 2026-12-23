@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2026-12-23T23:04:50Z",
+      "text": "Pages no longer look signed out for a moment while they load, and your picture is there right away."
+    },
+    {
       "at": "2026-12-23T20:01:24Z",
       "text": "Global rankings now leave out each ride's lowest 10% of scores, and the yearly Passport story is an open passport. Also: tap your rides on a coaster's page to see just those days."
     },
