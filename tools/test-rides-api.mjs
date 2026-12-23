@@ -3169,6 +3169,17 @@ async function main() {
     r = await pushCall("POST", "/api/follow/" + a, { cookie: bob, body: {} });
     check("...and the admin being followed hears it once", r.sent.filter(m => m.token === "t-ann").length === 1, JSON.stringify(r.sent));
 
+    // A rename: the admin hears the new name with the old one after it, and the
+    // rider's phone and blocks move too (2026-12-23). Then back again.
+    db.exec("INSERT INTO blocks (blocker, blocked, at) VALUES ('" + b + "', 'someone', 'x')");
+    r = await pushCall("POST", "/api/account/profile", { cookie: bob, body: { username: "bob-two" } });
+    check("admin: a rename says the new username, then the old", r.sent.some(m => m.token === "t-ann" && m.notification.title === "Push Bob is now @bob-two (was @" + b + ")"), JSON.stringify(r.sent));
+    check("rename: the phone and the blocks move with the rider",
+      rows(db, "SELECT slug FROM push_tokens WHERE token='t-bob'")[0].slug === "bob-two"
+      && rows(db, "SELECT blocker FROM blocks WHERE blocked='someone'")[0].blocker === "bob-two");
+    await pushCall("POST", "/api/account/profile", { cookie: bob, body: { username: b } });
+    db.exec("DELETE FROM blocks WHERE blocked = 'someone'");
+
     // Someone coming on (2026-11-03): after 3+ hours away, once, to the admins.
     db.exec("UPDATE accounts SET seen = datetime('now','-5 hours') WHERE email = 'pb@x.y'");
     r = await pushCall("GET", "/api/auth/me", { cookie: bob });

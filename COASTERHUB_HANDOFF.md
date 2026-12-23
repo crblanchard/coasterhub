@@ -7063,3 +7063,10 @@ want more character/more actual personalization on social media". So app/social/
 own log drawn as the spreadsheet the site came from, with marker notes (131 Joker rides, 39 in one
 day, #610 of 610). `node app/social/make-post.mjs story`. Every number is real: re-check from their
 log before reusing. The store-style set (post.html) is kept.
+
+### A rename takes everything with it (2026-12-23)
+The admin push for a rename read "renamed to <the OLD name>" (the activity row's subject is the old
+username). It now says "is now @new (was @old)". Looking into it showed a rename left behind phone
+tokens, blocks, custom categories, double credits, photo uploads, trips, fixes and reports. They all
+move now: `RIDER_SLUGS` in the Worker. A new table holding a rider's slug goes in that list and in
+/api/account/delete. Checked on D1: nobody had lost anything but the test account's phone token.

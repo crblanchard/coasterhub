@@ -1288,7 +1288,9 @@ const ADMIN_WORDS = {
   day_edited: () => "edited a day",
   ride_removed: () => "removed a ride",
   import: (n) => "imported " + (n || "") + " rides",
-  user_renamed: (n, s) => "renamed to " + (s || "something new"),
+  // The subject is the OLD username, the actor the new one (it said "renamed to
+  // <old>" until 2026-12-23).
+  user_renamed: (n, s, who) => "is now @" + who + (s ? " (was @" + s + ")" : ""),
   report: (n, s) => "reported " + (s || "a rider"),
   fix: (n, s) => "suggested a fix" + (s ? ": " + s : ""),
   photo: (n, s) => "uploaded photos" + (s ? " of " + s : ""),
@@ -1450,6 +1452,10 @@ async function slugProblem(env, slug, selfSlug, raw) {
 // the old name was a placeholder Carter typed to get the count into the site,
 // and announcing "keltan is now <their name>" would publish the one thing
 // claiming exists to retire.
+const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", "blocked"],
+  ["rider_categories", "user_slug"], ["rider_category_members", "user_slug"], ["category_prefs", "user_slug"],
+  ["double_credits", "user_slug"], ["photo_uploads", "slug"], ["trip_links", "owner"], ["recaps", "slug"],
+  ["fix_suggestions", "reporter"], ["reports", "reporter"], ["reports", "target"]];
 async function renameRider(env, from, to, quiet) {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET slug = ? WHERE slug = ?").bind(to, from),
@@ -1468,6 +1474,16 @@ async function renameRider(env, from, to, quiet) {
       env.DB.prepare("UPDATE follows SET followee = ? WHERE followee = ?").bind(to, from),
     ]);
   } catch (e) { /* migration 010 not applied yet */ }
+  // Everything else that names a rider by slug. These were left behind until
+  // 2026-12-23: a renamed rider's phone stopped getting notifications, and the
+  // people they had blocked were no longer blocked. A new table with a rider's
+  // slug in it goes here AND in /api/account/delete. OR REPLACE because `to`
+  // was free, so a row already under it is somebody's leftover. One by one: a
+  // table an older database lacks must not stop the rest.
+  for (const [table, col] of RIDER_SLUGS) {
+    try { await env.DB.prepare(`UPDATE OR REPLACE ${table} SET ${col} = ? WHERE ${col} = ?`).bind(to, from).run(); }
+    catch (e) { if (!/no such (table|column)/i.test(String(e && e.message || e))) console.error("rename", table, e); }
+  }
   if (!quiet) await recordActivity(env, "user_renamed", { actor: to, subject: from });
 }
 
