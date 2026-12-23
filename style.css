@@ -321,6 +321,8 @@ body{background-image:
    see-through inside a hero, so the real colours, as on Home. */
 .heroacts .btn.alt{background-color:#15203a;border:1px solid var(--line);color:var(--fg)}
 :root[data-theme="light"] .heroacts .btn.alt{background-color:#fff}
+/* Solid is for the skyline behind them on a desktop; a phone has none there (Carter, 2026-12-23). */
+@media (max-width:640px){ :root .heroacts .btn.alt,:root[data-theme="light"] .heroacts .btn.alt{background-color:transparent} }
 .heroacts .btn.alt:hover{border-color:var(--accent2);color:var(--accent2)}
 /* Follow is an action, not a link, so it is a real <button> — which resets
    the font it inherits nowhere else in .heroacts. Less specific than the
