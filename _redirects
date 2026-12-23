@@ -1,63 +1,35 @@
-# / is the home page itself now — index.html, the riders list — so there is no
-# redirect here at all. /riders was its address for a day; keep it working.
-/riders               /           301
-/home                 /           301
-# The add-to-home-screen guide, retired 2026-10-30 for the real apps.
-/install              /           301
-# The activity page was /changes until 2026-12-01 (Carter: "call it updates").
-/changes              /updates    301
-
-# Pretty per-user URLs -> serve the page (JS reads the name from the path).
-# 200 = rewrite (browser keeps the pretty URL). Destinations use the CLEAN paths
-# (/profile not /profile.html) because Cloudflare Pages 301-redirects *.html to
-# the extensionless URL, which would bounce /user/<name> to /profile.
-# The whole shared ranking had its own page until 2026-09-27; the Global tab on
-# /rankings shows all of it now. The Worker 301s this too (see its fetch()).
-/rankings/all         /rankings     301
-
-# The QC table was /database until the everyone view of the count took that
-# word for its headline. Two pages called Database, one of them unlisted and
-# admin-shaped, was a question nobody should have to ask. 301, not a rewrite:
-# the old address should settle on the new one, the same treatment /coasters
-# and /stats got.
-/database             /qc           301
+# Pretty URLs -> the page that serves them (JS reads the name from the path).
+# 200 = rewrite: the browser keeps the pretty URL. Destinations are the CLEAN
+# paths (/profile, not /profile.html), because Cloudflare 301s *.html to the
+# extensionless URL, which would bounce /user/<name> to /profile.
+#
+# NO redirects from our own old addresses (Carter, 2026-12-22: "purge all
+# redirects from old urls ... I want ones for former coaster/park names to work
+# but nothing based on our changes"). When a page moves, its old address just
+# goes. Former coaster and park names need no rule here: the pages resolve them
+# through the former-name tables and correct the address bar themselves
+# (findPark/findCoaster in app.js).
 
 # The model table (2026-09-24): /qc's sibling, one row per maker and model.
 /qc/models            /qc-models    200
 
-# A park, and a coaster at it. The park leads because a coaster cannot exist
-# without one: chop the last segment off a coaster's URL and you land on its
-# park, which is a page that exists. A flat /coaster/<name> was never possible —
-# 93 names in the database are used at more than one park ("Wacky Worm" at ten
-# of them) — while the park+coaster pair is unique across all 1,114.
-#
-# 200 = rewrite, so the browser keeps the pretty URL, and the destinations are
-# the CLEAN paths (/coaster, not /coaster.html) for the same reason the rider
-# ones are. The two-segment rule MUST come first: the first matching rule wins,
-# and /park/:park would otherwise swallow the coaster segment.
-#
-# A rename does not need a rule here. Both pages resolve their slug through the
-# former-name tables that ride along with /api/coasters, then correct the
-# address bar to whatever the current names spell — see findPark/findCoaster in
-# app.js. Adding a redirect per rename would be a second, staler source of truth.
+# A park, and a coaster at it. The park leads because a name alone is not unique
+# ("Wacky Worm" is at ten parks). The two-segment rule MUST come first: the
+# first match wins, and /park/:park would swallow the coaster.
 /park/:park/:coaster  /coaster  200
 /park/:park           /park     200
 
-# A coaster maker, and the list of them (2026-09-24). Same shape as a park:
-# the slug is derived from the name, and the page resolves it.
-/manufacturers        /manufacturer 200
-# A model: its own page since 2026-09-24. Two segments before one, as with parks.
+# A coaster maker, the list of them, and a model; two segments before one.
 # :maker, NOT :m. Cloudflare substitutes placeholders by name, and a name that
 # is the start of another (":m" / ":model") broke this rule outright: every
 # model page 404'd live as a blank white screen (2026-09-25). Found by running
 # wrangler's local dev server, which applies this file the way production
 # does; tools/dev-server.mjs only hand-copies it. Never give two placeholders
 # prefix names.
+/manufacturers        /manufacturer 200
 /manufacturer/:maker/:model  /manufacturer 200
 /manufacturer/:maker  /manufacturer 200
 
-# The list was /categories until 2026-12-22; each one's page sits under it.
-/categories           /category    301
 # A category (Batman clones), in the model page's layout (2026-12-22).
 /category/:cat        /manufacturer 200
 
@@ -65,47 +37,12 @@
 /locations            /location   200
 /location/:loc        /location   200
 
+# A rider's pages.
 /user/:name/credits   /credits    200
 /user/:name/rankings  /rankings   200
 /user/:name/map       /map        200
 /user/:name/add       /add        200
 /user/:name           /profile    200
 
-# A rider's profile is /user/<name>, not /user/<name>/stats: the page is the
-# person, and "stats" was a filename showing through. 301, not a rewrite, so
-# every old link, bookmark and search result settles on the short URL — same
-# treatment /coasters got. This has to sit AFTER the rewrite above, because the
-# first matching rule wins and /user/:name would otherwise never be reached.
-/user/:name/stats     /user/:name  301
-
-# /stats held two different pages: a rider's profile and the everyone view. They
-# are two files now — profile.html and riders.html — and the bare URL means the
-# everyone one, which is what somebody typing /stats was most likely after.
-/stats                /riders      301
-
-# The page is /count now, not /rides — it holds a rider's whole count (the day
-# log, every ride, and the full credit list), and "rides" was one of the three
-# things on it. Same reasoning as the profile losing /stats.
-/user/:name/rides     /user/:name/credits          301
-/rides                /credits                     301
-
-# ...and /credits since 2026-09-25, to match the label everywhere else.
-# (count.html became credits.html; the internal page key is still "count".)
-/user/:name/count     /user/:name/credits          301
-/count                /credits                     301
-
-# /user/<name>/coasters was folded into the credits page as its "Full list"
-# view. 301, not 200: the old URLs should settle on the new one. (A bare
-# /coasters is its own page again since 2026-09-25 — every coaster on the
-# site — served straight from coasters.html, so it has no rule.)
-/user/:name/coasters  /user/:name/credits?view=list  301
-
-# The open-dataset dashboards (2026-11-18/19) became /cutover, and after the
-# switch /cutover's weekly review moved to /sources/review; /sources itself is
-# the public page about where the data comes from (2026-11-19).
+# /sources is public; its review page sits under it.
 /sources/review       /sources-review 200
-/cutover              /sources/review 301
-/open-compare         /sources/review 301
-/open-cleanup         /sources/review 301
-/open-review          /sources/review 301
-/open-cutover         /sources/review 301

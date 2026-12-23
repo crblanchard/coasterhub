@@ -7008,3 +7008,7 @@ numbers read credits, ranked, rides.
   switch (`lower()` in index.html). You & friends was the same feed as Updates, filtered.
   Rides rows are left out of Home's Updates: the tickets are above. Following nobody or
   signed out: everyone's, no switch.
+- **No redirects from our own old addresses** (Carter, 2026-12-22: "Purge all redirects
+  from old urls ... I want ones for former coaster/park names to work but nothing based on
+  our changes"). `_redirects` is rewrites only now; /changes, /riders, /categories, /stats,
+  /user/x/count and the rest 404. When a page or category is renamed, do not add one.

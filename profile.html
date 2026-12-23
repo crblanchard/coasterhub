@@ -676,7 +676,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261223c"></script>
+<script src="/app.js?v=20261223d"></script>
 <script src="/profile-edit.js?v=20261223a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -757,11 +757,11 @@ if(CoasterHub.currentUser()){
   });
 } else {
   // No rider in the URL. This file is ONE person's page now — the everyone view
-  // moved to /riders — so there is nothing to render here: go to your own page
+  // moved to Home — so there is nothing to render here: go to your own page
   // if we know who you are, and to the list of riders if we do not.
   CoasterHub.me().then(function(acct){
-    location.replace(acct && acct.slug ? CoasterHub.userPageHref(acct.slug,'profile') : '/riders');
-  }).catch(function(){ location.replace('/riders'); });
+    location.replace(acct && acct.slug ? CoasterHub.userPageHref(acct.slug,'profile') : '/');
+  }).catch(function(){ location.replace('/'); });
 }
 // ---- getting started ---------------------------------------------------------
 // Three steps, on your OWN page only (Carter approved, 2026-09-27): credits, a

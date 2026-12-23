@@ -199,7 +199,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261223c"></script>
+<script src="/app.js?v=20261223d"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('count');
@@ -273,14 +273,12 @@ if(slug){
 }
 // No rider in the address: this page is always somebody's now (2026-09-25).
 // The site-wide lists are /coasters and /parks; you go to your own credits,
-// and a visitor to the list they asked for. Old links (/credits?view=list,
-// ?view=parks) land where they meant. The everyone code below is kept but
+// and a visitor to every coaster. The everyone code below is kept but
 // never runs — the promise it waits on is never settled.
 if(!slug){
-  var want=new URLSearchParams(location.search).get('view');
   CoasterHub.me().catch(function(){ return null; }).then(function(a){
-    if(a && a.slug && !want) return location.replace(CoasterHub.userPageHref(a.slug,'count'));
-    location.replace(want==='parks' ? '/parks' : '/coasters');
+    if(a && a.slug) return location.replace(CoasterHub.userPageHref(a.slug,'count'));
+    location.replace('/coasters');
   });
 }
 
@@ -439,8 +437,7 @@ return Promise.all([
     // /park's crumb all point at a particular one. `day` is in the list now
     // that it is no longer the default — without it, a link to the rides view
     // could not be written.
-    var want=new URLSearchParams(location.search).get('view');
-    // Visits (the park days, newest first) is where it opens now, when the
+      // Visits (the park days, newest first) is where it opens now, when the
     // log has dates (Carter, 2026-11-26: "call the button visits ... make it
     // default to that"); an undated log still opens on Parks.
     if(want==='list' || want==='parks' || (want==='day' && DATED)) setView(want);

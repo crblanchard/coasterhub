@@ -284,17 +284,6 @@ createServer(async (req, res) => {
   // The same rewrites _redirects does, so a pretty URL behaves here as it will
   // live. Keep the two in step: a route that works only in one of them is worse
   // than a route that works in neither.
-  const st = p.match(/^(\/user\/[^/]+)\/stats$/);
-  if (st) { res.writeHead(301, { location: st[1] }); res.end(); return; }
-  const rd = p.match(/^(\/user\/[^/]+)?\/(rides|count)$/);
-  if (rd) { res.writeHead(301, { location: (rd[1] || "") + "/credits" + url.search }); res.end(); return; }
-  if (p === "/stats") { res.writeHead(301, { location: "/" }); res.end(); return; }
-  if (p === "/home" || p === "/riders") { res.writeHead(301, { location: "/" }); res.end(); return; }
-  if (p === "/categories") { res.writeHead(301, { location: "/category" }); res.end(); return; }
-  if (p === "/changes") { res.writeHead(301, { location: "/updates" }); res.end(); return; }
-  if (p === "/database") { res.writeHead(301, { location: "/qc" }); res.end(); return; }
-  if (p === "/rankings/all") { res.writeHead(301, { location: "/rankings" }); res.end(); return; }
-  if (["/cutover", "/open-compare", "/open-cleanup", "/open-review", "/open-cutover"].includes(p)) { res.writeHead(301, { location: "/sources/review" }); res.end(); return; }
   if (p === "/sources/review") p = "/sources-review.html";
   if (p === "/qc/models") p = "/qc-models.html";
   // A park page, and a coaster at it. Two placeholders where the rider rules

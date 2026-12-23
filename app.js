@@ -868,7 +868,6 @@
   // The page IS the person: it opens with their picture, name and count, and
   // "stats" was a filename showing through. Their other pages keep the suffix
   // because they are pages ABOUT that person: /user/<slug>/count, /rankings.
-  // _redirects 301s the old /stats forms here, so existing links still land.
   function userPageHref(slug, page) {
     if (page === "home") return "/";
     // Nobody picked: the page's own everyone view. A profile needs a person, and

@@ -4200,18 +4200,12 @@ export default {
       });
     }
 
-    // /rankings/all was the whole shared list on a page of its own; the Global
-    // tab on /rankings shows all of it now (Carter, 2026-09-27: "delete
-    // /rankings/all right what's the point of that"). Old links land there.
-    if (path.replace(/\/+$/, "") === "/rankings/all") return Response.redirect(new URL("/rankings", url).toString(), 301);
-
     // Short links, coasterhub.org/t/<code> (Carter, 2026-11-25: "is there an
     // auto bitly thing ... the url is sooo long"): our own, so a shared trip
     // stays on the site and nobody else sees who opened it. See /api/short.
     // Carter then, same day: "just trips. call it /trip and let me name the
     // trip/set personal url" — coasterhub.org/trip/<name or code>, the name
-    // carried along so the planner can title the trip. /t/ (the first hour's
-    // links) still works.
+    // carried along so the planner can title the trip.
     const tm = path.match(/^\/trip\/([a-z0-9][a-z0-9-]{1,47})\/?$/i);
     if (tm) {
       const code = tm[1].toLowerCase();
@@ -4249,12 +4243,6 @@ export default {
         }
       } catch (e) { /* the plain redirect below still opens the trip */ }
       return Response.redirect(full, 302);
-    }
-    const sm = path.match(/^\/t\/([A-Za-z0-9]{4,12})\/?$/);
-    if (sm) {
-      const row = await env.DB.prepare("SELECT url FROM short_links WHERE code = ?").bind(sm[1]).first().catch(() => null);
-      if (!row) return Response.redirect(new URL("/", url).toString(), 302);
-      return Response.redirect(new URL(row.url, url).toString(), 302);
     }
 
     if (!path.startsWith("/api/")) {
