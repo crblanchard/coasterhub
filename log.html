@@ -971,7 +971,6 @@ function toAddCredits(orElse){
 
 function setMode(m){
   MODE=m;
-  // The park list differs by mode (closed-only parks are Add credits only).
   if(COASTERS.length) fillParks();
   var btns=$('modesw').querySelectorAll('button');
   for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',btns[i].getAttribute('data-mode')===m);
@@ -1079,7 +1078,7 @@ function setHere(pos,quiet){
 // The three closest parks that can be placed at all. Always three, however far
 // away they are — see fillParks().
 function nearest(){
-  return Object.keys(PCOUNT).map(function(p){ return {p:p,mi:parkMiles(p)}; })
+  return Object.keys(PCOUNT).filter(function(p){ return !parkShut(p); }).map(function(p){ return {p:p,mi:parkMiles(p)}; })
     .filter(function(x){ return x.mi!=null; })
     .sort(function(a,b){ return a.mi-b.mi; })
     .slice(0,NEAR_N);
@@ -1226,15 +1225,16 @@ function applyRegions(){
 function parksShown(){
   return Object.keys(PCOUNT).filter(function(p){ return parkPasses(p, true); }).length;
 }
+// A park whose coasters have all closed: found by typing its name, for old days,
+// but never offered as somewhere near you or in the untyped list (Carter,
+// 2026-12-23: "add rides to closed parks ... don't show them in the geographic
+// thing"; from 2026-11-21 until then Log hid them altogether). A park with no
+// coasters yet is not closed.
+function parkShut(p){ return PCOUNT[p]>0 && !POPEN[p]; }
 // `strict` is for deciding whether the CHOSEN park survives; the list itself
 // always keeps the chosen one, so that typing or ticking cannot silently blank
 // what you are in the middle of logging.
 function parkPasses(p, strict){
-  // Logging a day: a park whose coasters have all closed is not somewhere you
-  // ride today (Carter, 2026-11-21: "on /log don't show parks with no
-  // operating coasters"). Add credits keeps them, for old credits; a park with
-  // no coasters yet stays so its first one can be added; the chosen park stays.
-  if(MODE==='day' && PCOUNT[p]>0 && !POPEN[p] && p!==sel().value) return false;
   var on=regionsOn();
   if(!on) return true;
   if(!strict && p===sel().value) return true;
@@ -1304,7 +1304,7 @@ function fillParks(keep){
     // is exactly when you most want to know what is nearest. A park with no
     // coordinates can't be placed, so it lives in the second group rather than
     // being dropped.
-    var near=names.map(function(p){ return {p:p,mi:parkMiles(p)}; })
+    var near=names.filter(function(p){ return !parkShut(p); }).map(function(p){ return {p:p,mi:parkMiles(p)}; })
       .filter(function(x){ return x.mi!=null; })
       .sort(function(a,b){ return a.mi-b.mi; })
       .slice(0,NEAR_N);
@@ -1353,20 +1353,21 @@ function parkPop(open){
   // A city finds its parks too (Carter, 2026-12-22).
   var inCity=function(p){ return t && p.toLowerCase().indexOf(t)<0 && CoasterHub.cityHit((PARKS[p]||{}).city, t); };
   if(t) names=names.filter(function(p){ return p.toLowerCase().indexOf(t)>=0 || inCity(p); });
+  else names=names.filter(function(p){ return !parkShut(p) || p===cur; });
   // Names that START with what you typed first: "six" should reach the Six
   // Flags parks before "Mystic Six".
   names.sort(function(a,b){
-    if(t){ var d=(a.toLowerCase().indexOf(t)===0?0:1)-(b.toLowerCase().indexOf(t)===0?0:1) || (inCity(a)?1:0)-(inCity(b)?1:0); if(d) return d; }
+    if(t){ var d=(a.toLowerCase().indexOf(t)===0?0:1)-(b.toLowerCase().indexOf(t)===0?0:1) || (inCity(a)?1:0)-(inCity(b)?1:0) || (parkShut(a)?1:0)-(parkShut(b)?1:0); if(d) return d; }
     return a.localeCompare(b);
   });
   var row=function(p,mi){
-    var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+(inCity(p)?esc(PARKS[p].city)+' · ':'')+n+(n===1?' coaster':' coasters');
+    var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+(inCity(p)?esc(PARKS[p].city)+' · ':'')+(parkShut(p)?'Closed · ':'')+n+(n===1?' coaster':' coasters');
     return '<button type="button" class="pp'+(p===cur?' on':'')+'" role="option" data-p="'+esc(p)+'">'
       +'<span>'+esc(p)+'</span><span class="m">'+meta+'</span></button>';
   };
   var html='';
   if(HERE && !t){
-    var near=names.map(function(p){ return {p:p,mi:parkMiles(p)}; })
+    var near=names.filter(function(p){ return !parkShut(p); }).map(function(p){ return {p:p,mi:parkMiles(p)}; })
       .filter(function(x){ return x.mi!=null; })
       .sort(function(a,b){ return a.mi-b.mi; }).slice(0,NEAR_N);
     var seen={}; near.forEach(function(x){ seen[x.p]=1; });

@@ -7122,3 +7122,7 @@ and rankings. And a site add used `MAX(id)+1`, so merging the newest coaster han
 Carter: "say someone rode x rides at x parks when it's more than say 2 separate parks". `foldDays` in changes-feed.js, display only: the
 activity rows are untouched. The park count opens to the list. Prompted by crpillon logging 36 parks of past credits on today's
 date; Carter said not to change that rider's rides yet.
+
+### Closed parks on Log (2026-12-23, reverses 2026-11-21)
+Carter: "Make it so people can add rides to closed parks on log a ride. But don't show them in the geographic thing". Typing a closed
+park's name on /log finds it (marked "Closed", after open ones). It is never in Nearest you or in the untyped list (`parkShut`).
