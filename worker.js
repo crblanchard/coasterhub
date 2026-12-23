@@ -1275,7 +1275,7 @@ const ADMIN_WORDS = {
   rides: (n, s) => "logged " + n + " ride" + (n === 1 ? "" : "s") + (s ? " at " + s : ""),
   credits: (n) => "added " + n + " credit" + (n === 1 ? "" : "s"),
   ranking: (n) => "ranked " + (n || "some") + " coaster" + (n === 1 ? "" : "s"),
-  user_added: (n, s) => "joined" + (s ? " as " + s : ""),
+  user_added: () => "joined",   // the subject is their own name again
   claimed: () => "claimed their page",
   coaster_added: (n, s) => "added a coaster" + (s ? ": " + s : ""),
   day_edited: () => "edited a day",
@@ -1314,7 +1314,8 @@ async function pushAdmins(env, kind, actor, subject, n, skip) {
   let who = actor || "Someone";
   if (actor) { try { const u = await env.DB.prepare("SELECT name FROM users WHERE slug = ?").bind(actor).first(); if (u && u.name) who = u.name; } catch (e) {} }
   const words = ADMIN_WORDS[kind] ? ADMIN_WORDS[kind](n, subject) : kind.replace(/_/g, " ") + (subject ? ": " + subject : "");
-  await sendPush(env, admins, { title: who + " " + words, body: "Coaster Hub activity", url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
+  // The second line is their username (Carter, 2026-12-22).
+  await sendPush(env, admins, { title: who + " " + words, body: actor ? "@" + actor : "Coaster Hub activity", url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
 }
 // Where a tapped admin push opens, when it is not the rider's profile.
 const ADMIN_URLS = { fix: "/sources/review#fixes", photo: "/photo-review" };
