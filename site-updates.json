@@ -1,341 +1,353 @@
 {
- "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
- "updates": [
-  {"at": "2026-12-23T19:30:10Z", "text": "Global rankings now leave out each ride's lowest 10% of scores, and the yearly Passport story is an open passport. Also: park days show steel or wood, each coaster's model, and (on a computer) where the rider ranks it."},
-  {"at": "2026-12-23T07:40:49Z", "text": "Share your profile or yearly Passport to your Instagram story, as a picture made for it. Also: notifications pop up inside the app, and your own park day shows on Home right away."},
-  {"at": "2026-12-23T02:07:12Z", "text": "Home is shorter: park days and updates each switch between friends and everyone, and riders who went together share a ticket. Also: a Park days page, and suggested riders at sign-up."},
-  {"at": "2026-12-22T02:43:25Z", "text": "Search by city: Sandusky finds Cedar Point, and park and coaster pages show the city too. Also: kiddie coasters name their maker in lists, like Zamperla Kiddie."},
-  {
-   "at": "2026-12-21T20:19:25Z",
-   "text": "Log a day has its own date card: Today, another day, or No date for past rides you can't place. Also: ranked counts in Updates open that rider's rankings."
-  },
-  {
-   "at": "2026-12-21T17:14:36Z",
-   "text": "Get the Coaster Hub app: store badges in the footer and on the welcome page, and phones get a one-time popup. New About page, linked from the footer."
-  },
-  {
-   "at": "2026-12-21T07:54:03Z",
-   "text": "Opened coasters show Rankings and Ridden, not ranked on every page, with you and the riders you follow first and everyone else behind +N more."
-  },
-  {
-   "at": "2026-12-21T04:52:26Z",
-   "text": "Photo credits are back on Home's featured coaster, and profiles' More stats get jump links and a Fewer stats button. Also: POV videos sit right under the photo, clearer empty spots on Home."
-  },
-  {
-   "at": "2026-12-20T20:51:30Z",
-   "text": "Upload up to 10 photos at once; a wide one becomes the featured photo, and each shows the year it was taken. New or renamed trips show on /updates, and the trip map has brighter dots."
-  },
-  {
-   "at": "2026-12-19T02:49:52Z",
-   "text": "The trip planner has a Full map: tap a park to see its coasters and add it, tap a stop to list its rides. Maps now show highways when zoomed in, and saved trips can be renamed or deleted."
-  },
-  {
-   "at": "2026-12-17T20:50:16Z",
-   "text": "Riders shows ten at a time with a Show 20 more button."
-  },
-  {
-   "at": "2026-12-17T06:00:32Z",
-   "text": "Incorrect info on a coaster or park page? Signed-in riders can Suggest a fix at the bottom and hear when it goes in. Also: tidier On this day, Credits filters on one row."
-  },
-  {
-   "at": "2026-12-16T22:00:12Z",
-   "text": "Long follower and following lists show the first 16 with a See all button."
-  },
-  {
-   "at": "2026-12-16T03:47:22Z",
-   "text": "Rankings' Gather bar now names the split-up category and where its pieces are, then highlights it with the usual Save bar."
-  },
-  {
-   "at": "2026-12-15T00:52:28Z",
-   "text": "Model pages' \"Years built\" counts a relocated ride once, by its first opening. Also: warped POVs only show when a ride has no other."
-  },
-  {
-   "at": "2026-12-14T18:20:01Z",
-   "text": "Park pages no longer list near-copies of the current name as former names. Also: Home's featured coaster uses the ride's own photo, rejected Coasterpedia additions stay rejected."
-  },
-  {
-   "at": "2026-12-14T03:47:06Z",
-   "text": "Database additions and friends' rankings now group into one line while each follows the last within two hours. Also: a subtle page shade, and moved rides count as defunct only once every stop closes."
-  },
-  {
-   "at": "2026-12-13T22:43:47Z",
-   "text": "Explore shows riders to follow by mutual friends and who follows you. The riders list has Follow buttons, sorts by mutuals, and counts total rankings."
-  },
-  {
-   "at": "2026-12-13T17:19:52Z",
-   "text": "Import can now read screenshots of a list, right on your phone. A numbered list can also be saved as your ranking, in its order."
-  },
-  {
-   "at": "2026-12-13T08:54:41Z",
-   "text": "You can now upload your own photos of a park, not just a coaster. Photos keep their own shape on coaster and park pages and are bigger while ranking, so tall phone shots fill their frame."
-  },
-  {
-   "at": "2026-12-12T23:52:57Z",
-   "text": "On Updates, tap the number in \"added N coasters to their count\" to see which coasters they were."
-  },
-  {
-   "at": "2026-12-12T01:36:51Z",
-   "text": "Global rankings can now be filtered by manufacturer, model and location, and every ranking list gets a Manufacturers filter."
-  },
-  {
-   "at": "2026-12-11T01:44:10Z",
-   "text": "Shared coaster, park and rider links now preview with real details on Reddit, iMessage and Discord. Also: rides you rode at another park get an asterisk, and rides with no known status are greyed."
-  },
-  {
-   "at": "2026-12-10T00:09:00Z",
-   "text": "Coaster pages show which category a ride is in, and every ranked list now counts toward Global, however short. Also: rides still being built no longer count as operating, a cleaner Top Thrill in the skyline."
-  },
-  {
-   "at": "2026-12-09T18:35:40Z",
-   "text": "On this day on Home now shows coasters you’ve ridden that opened on today’s date, and opens each past park day’s rides. Also: filter fairs by country."
-  },
-  {
-   "at": "2026-12-09T05:20:00Z",
-   "text": "You can now upload your own photos of a coaster, reviewed before they go live, and new coasters start ranking from the middle of your list. Also: map counts with Visited only."
-  },
-  {
-   "at": "2026-12-09T01:31:06Z",
-   "text": "Möbius coasters like Racer can count as two credits on your own total and list, still once on global lists. Also: coasters you add go on your credits, and country maps list each park's coasters."
-  },
-  {
-   "at": "2026-12-08T03:39:52Z",
-   "text": "The app opens with Coaster Hub folding into CH, in light or dark, and the wordmark now reads clearly as two words. Also: Log's past-rides buttons stay inside the card with large text."
-  },
-  {
-   "at": "2026-12-07T15:59:14Z",
-   "text": "Global ranking arrows now show how far a ride moved in the last seven days, not since Monday. Also: the app's back button works on scrolled pages and the top bar stays put."
-  },
-  {
-   "at": "2026-12-06T17:57:06Z",
-   "text": "Ranking one side of a racing pair (Winja's, American Eagle) now asks whether to rank both together, and a lone side keeps its own name in head-to-heads."
-  },
-  {
-   "at": "2026-12-05T02:17:52Z",
-   "text": "On phones the Coaster Hub logo now folds into CH as you scroll, its track doing a lap, with an orange back arrow. Also: racing pairs hold both places on Global (25–26), friends first in Riders."
-  },
-  {
-   "at": "2026-12-04T23:34:07Z",
-   "text": "A new Coaster Hub logo: the wordmark in the header, the CH mark on scroll and as the tab and home-screen icon. Also: about 800 more coasters show a model, tied ranks past 99 fit."
-  },
-  {
-   "at": "2026-12-04T02:19:56Z",
-   "text": "Ranked by lists no longer leave a stray space when you open the other riders at a place."
-  },
-  {
-   "at": "2026-12-03T01:47:39Z",
-   "text": "Profile top tens stop at tenth place when a racing pair takes two spots. Also: POVs match more rides, like both Space Mountain tracks."
-  },
-  {
-   "at": "2026-12-02T08:39:07Z",
-   "text": "Coaster pages and every opened coaster now show an on-ride POV for over 1,000 rides. Also: sign-up saves each park as you go, Home suggests riders to follow."
-  },
-  {
-   "at": "2026-12-02T03:35:22Z",
-   "text": "Coaster pages rank the top 10 tallest, fastest and longest separately for steel and wood, alpine coasters left out of length. Also: more photo sources, profile map parks link to their pages."
-  },
-  {
-   "at": "2026-12-01T23:52:16Z",
-   "text": "Stats now come in feet or metres: riders outside the US get metres and km/h, and a switch in the footer or Account menu changes it. Also: a new Fairs page, search opens a park when you type its name."
-  },
-  {
-   "at": "2026-12-01T07:32:32Z",
-   "text": "Every page's header skyline is redrawn to scale: Steel Vengeance, Millennium Force and Top Thrill Dragster. Racing coasters on a profile's top ten show as two credits."
-  },
-  {
-   "at": "2026-12-01T01:32:14Z",
-   "text": "Home's top 10 is tidier, without the extra line under its heading."
-  },
-  {
-   "at": "2026-11-30T23:14:05Z",
-   "text": "Enter in search opens a full results page, and search finds parks by former names. Country and state pages open with their flag and a map of their parks."
-  },
-  {
-   "at": "2026-11-29T23:24:43Z",
-   "text": "Refreshing a page no longer flashes a red \"couldn't load\" box for a moment before the page comes back. Top-bar titles are all in Title Case, like Trip Planner."
-  },
-  {
-   "at": "2026-11-29T21:38:38Z",
-   "text": "Home on phones is much shorter, so the Global top 10 starts on the first screen. Your header now shows how many parks, states and countries you've ridden in."
-  },
-  {
-   "at": "2026-11-28T18:53:47Z",
-   "text": "The trip planner's nearby parks list three highlights each, biggest coasters first. On phones, your last park day on Home shows three coasters with a +more button."
-  },
-  {
-   "at": "2026-11-27T19:04:49Z",
-   "text": "Home's Global top 10 and the Global rankings show a green or red arrow for each coaster that moved since last week. The phone hero has one yellow button."
-  },
-  {
-   "at": "2026-11-27T05:13:04Z",
-   "text": "Every page's header follows the same time-of-day sky as Home, in light and dark mode. In the iPhone app, swiping back shows the real previous page behind."
-  },
-  {
-   "at": "2026-11-26T02:38:35Z",
-   "text": "The home page sky follows the time of day and season, and your count sits on a flip board. Saved trips have their own Trips page, and lists use short names like B&M and RMC."
-  },
-  {
-   "at": "2026-11-25T22:54:54Z",
-   "text": "Coasters and the home page show bigger photos, with the same bold type for headings everywhere. The trip planner lists everyone's saved trips."
-  },
-  {
-   "at": "2026-11-25T02:00:51Z",
-   "text": "Coasters and parks now have photos you can swipe through or open full screen. The trip planner is back on Explore with named trip links you can save edits to."
-  },
-  {
-   "at": "2026-11-24T17:55:14Z",
-   "text": "A ride that moved to another park now says Relocated instead of Defunct in park, manufacturer and model lists."
-  },
-  {
-   "at": "2026-11-22T04:55:07Z",
-   "text": "Profiles got park-ticket touches: the season card is a tear-off pass, Recent visits are tickets and Records are sign plates. Home's ranking card and friends are tickets too."
-  },
-  {
-   "at": "2026-11-21T21:29:46Z",
-   "text": "Long multi-park days no longer take over Recent visits, and a friend's page has one clear Compare with me button. Categories show ridden rides in bold and closed ones as defunct."
-  },
-  {
-   "at": "2026-11-20T18:32:40Z",
-   "text": "Coaster Hub has a new look: a painted park skyline on every page, bolder headlines and a new home page. Coaster pages show each stat against the record holder and have a Log this ride button."
-  },
-  {
-   "at": "2026-11-19T03:40:00Z",
-   "text": "Coaster data now comes from open sources (Coasterpedia, Wikidata and OpenStreetMap) instead of RCDB. Some stats are blank for now; every rider's credits and rankings are unchanged."
-  },
-  {
-   "at": "2026-11-18T00:04:23Z",
-   "text": "Profiles have a This year so far card: new credits, rides, park days and your biggest day. Coaster pages show stats in a band, and relocated rides list Past locations as a timeline."
-  },
-  {
-   "at": "2026-11-17T23:24:10Z",
-   "text": "Coming back to a park day on Log shows what you've already ridden that day, with new credits marked. Your count on Home ticks up after you log."
-  },
-  {
-   "at": "2026-11-17T20:14:07Z",
-   "text": "Profiles have a cleaner Among friends section and a Lost credits list of rides that closed or moved. Rankings gained find-in-your-list and an All / Ridden / Not ridden filter."
-  },
-  {
-   "at": "2026-11-17T16:33:51Z",
-   "text": "Rides already on your count from before you started logging dates are no longer marked New in Recent visits or On this day."
-  },
-  {
-   "at": "2026-11-17T05:57:49Z",
-   "text": "On this day on your profile now lists each past visit on that date: the year, the park and the rides you took, with new credits marked."
-  },
-  {
-   "at": "2026-11-13T18:48:20Z",
-   "text": "The \"Can't decide\" button when ranking a coaster is now \"About the same\", which says what it does: puts the new ride right below the one you're comparing it with."
-  },
-  {
-   "at": "2026-11-06T20:03:35Z",
-   "text": "Coasters that haven't opened yet say \"Under construction\" in yellow until their opening day. The Rankings page no longer lists every rider's ranking under the Global list."
-  },
-  {
-   "at": "2026-11-05T22:39:06Z",
-   "text": "Categories page is cleaner: no note under each Coaster Hub category, and a shorter intro."
-  },
-  {
-   "at": "2026-11-04T04:39:28Z",
-   "text": "Global rankings now get stricter on their own as more people rank, so a few fans can't outrank a crowd; today's order doesn't change."
-  },
-  {
-   "at": "2026-11-03T20:15:39Z",
-   "text": "You can now sign in with your username or your email."
-  },
-  {
-   "at": "2026-11-02T22:36:38Z",
-   "text": "Rankings pages now just say whose rankings they are, without the extra tagline."
-  },
-  {
-   "at": "2026-11-02T20:08:24Z",
-   "text": "Log a day is cleaner: one + per coaster, the date as a chip and closed rides folded away. Sign-up also limits new accounts per connection."
-  },
-  {
-   "at": "2026-11-02T15:45:19Z",
-   "text": "Profiles no longer scroll sideways on a phone when \"On this day\" lists a coaster at a park with a long name."
-  },
-  {
-   "at": "2026-11-02T06:36:50Z",
-   "text": "Racing coasters like Superman: Escape From Krypton show as one row in the Global rankings and top tens, at the better side's place. Opening the row shows each side."
-  },
-  {
-   "at": "2026-11-01T16:28:49Z",
-   "text": "Resetting a forgotten password works again: the Set password button on the reset page did nothing when pressed, and now saves the new password and signs you in."
-  },
-  {
-   "at": "2026-10-30T17:00:46Z",
-   "text": "Pages open faster on phones: scripts and coaster lists stay on your phone instead of re-downloading on every tap. In the iPhone app, Back slides like a native app."
-  },
-  {
-   "at": "2026-10-30T04:33:42Z",
-   "text": "You can now delete your account, report or block a rider, and share any profile. Terms of Use and a Privacy Policy are linked at the bottom of every page."
-  },
-  {
-   "at": "2026-10-30T01:14:19Z",
-   "text": "On phones, Coaster Hub feels like an app: pages slide, swipe or long-press a coaster to log it, and offline rides send once you're back. You can also edit or delete any logged day."
-  },
-  {
-   "at": "2026-10-17T23:34:17Z",
-   "text": "Relocated rides are now linked as one credit with their history on each coaster page. Traveling shows are labeled Fair operator with their own filter on /parks."
-  },
-  {
-   "at": "2026-10-17T01:49:12Z",
-   "text": "New Trip planner maps your trip with new credits per park for you and friends, and Compare puts you head to head with a friend. Manufacturer pages list every coaster they built."
-  },
-  {
-   "at": "2026-10-10T00:12:46Z",
-   "text": "The Updates section on Home now includes what your friends did, not just everyone else."
-  },
-  {
-   "at": "2026-10-07T16:09:13Z",
-   "text": "New How rankings work page explains how Rank more places a ride and how every list becomes the Global score. It's linked from the bottom of your list on Rankings and from the Global list's heading."
-  },
-  {
-   "at": "2026-10-05T21:12:49Z",
-   "text": "Coaster pages show when a former name was in use, like \"Formerly Canyon Blaster (1999 – June 5, 2026)\". \"Manufacturers\" replaces \"makers\" across the site."
-  },
-  {
-   "at": "2026-10-05T07:27:57Z",
-   "text": "Global rankings use a score out of 100 weighted by each rider's credits, and ranking got a Can't decide button. Another rider's list shows how much you agree with them."
-  },
-  {
-   "at": "2026-10-04T16:36:35Z",
-   "text": "Import takes a Google Sheets link, matches near-misses for you, and lets you add a missing ride or park right from the list."
-  },
-  {
-   "at": "2026-10-03T15:00:51Z",
-   "text": "On your profile the Account menu now sits beside the rider switcher, with Log a day and your rankings next to your stats on a phone. Other riders' profiles no longer show how many coasters you've both ridden."
-  },
-  {
-   "at": "2026-10-02T22:07:17Z",
-   "text": "Park, manufacturer, model, location and coaster pages share one layout, and /log has one search box. Every Global list shows the average with your own place under it."
-  },
-  {
-   "at": "2026-10-01T23:06:10Z",
-   "text": "Coaster, park, manufacturer, model and location pages were reworked: your verdict up top and Global rankings first. Dark mode is a deeper night blue."
-  },
-  {
-   "at": "2026-09-29T05:20:11Z",
-   "text": "New /users page lists everyone A–Z with site-wide totals, and the home page now shows the top ten with a link to it. Phone lists and opened rows are tighter, and profiles have a rankings button for everyone."
-  },
-  {
-   "at": "2026-09-29T00:36:02Z",
-   "text": "Page headers carry a little park skyline with a coaster, Ferris wheel, drop tower and swings, lit up at night. Dark mode is navy instead of grey throughout."
-  },
-  {
-   "at": "2026-09-28T18:50:30Z",
-   "text": "Every coaster, park and model list now shares one row style that matches /rankings. Manufacturer, model and location pages have a Mine / Global ranking."
-  },
-  {
-   "at": "2026-09-27T23:47:02Z",
-   "text": "New riders get a two-minute setup that ends with a head-to-head top ten. Rankings can be filtered by model, and Manufacturers is A–Z with each maker's stats in the list."
-  },
-  {
-   "at": "2026-09-27T00:41:44Z",
-   "text": "A day copied to a friend now shows in the feed a minute after the original."
-  },
-  {
-   "at": "2026-09-26T20:16:04Z",
-   "text": "Relocated rides now count as one credit with one page, search forgives typos and knows park initials, and the homepage and profile got tidier."
-  }
- ]
+  "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
+  "updates": [
+    {
+      "at": "2026-12-23T20:01:24Z",
+      "text": "Global rankings now leave out each ride's lowest 10% of scores, and the yearly Passport story is an open passport. Also: tap your rides on a coaster's page to see just those days."
+    },
+    {
+      "at": "2026-12-23T07:40:49Z",
+      "text": "Share your profile or yearly Passport to your Instagram story, as a picture made for it. Also: notifications pop up inside the app, and your own park day shows on Home right away."
+    },
+    {
+      "at": "2026-12-23T02:07:12Z",
+      "text": "Home is shorter: park days and updates each switch between friends and everyone, and riders who went together share a ticket. Also: a Park days page, and suggested riders at sign-up."
+    },
+    {
+      "at": "2026-12-22T02:43:25Z",
+      "text": "Search by city: Sandusky finds Cedar Point, and park and coaster pages show the city too. Also: kiddie coasters name their maker in lists, like Zamperla Kiddie."
+    },
+    {
+      "at": "2026-12-21T20:19:25Z",
+      "text": "Log a day has its own date card: Today, another day, or No date for past rides you can't place. Also: ranked counts in Updates open that rider's rankings."
+    },
+    {
+      "at": "2026-12-21T17:14:36Z",
+      "text": "Get the Coaster Hub app: store badges in the footer and on the welcome page, and phones get a one-time popup. New About page, linked from the footer."
+    },
+    {
+      "at": "2026-12-21T07:54:03Z",
+      "text": "Opened coasters show Rankings and Ridden, not ranked on every page, with you and the riders you follow first and everyone else behind +N more."
+    },
+    {
+      "at": "2026-12-21T04:52:26Z",
+      "text": "Photo credits are back on Home's featured coaster, and profiles' More stats get jump links and a Fewer stats button. Also: POV videos sit right under the photo, clearer empty spots on Home."
+    },
+    {
+      "at": "2026-12-20T20:51:30Z",
+      "text": "Upload up to 10 photos at once; a wide one becomes the featured photo, and each shows the year it was taken. New or renamed trips show on /updates, and the trip map has brighter dots."
+    },
+    {
+      "at": "2026-12-19T02:49:52Z",
+      "text": "The trip planner has a Full map: tap a park to see its coasters and add it, tap a stop to list its rides. Maps now show highways when zoomed in, and saved trips can be renamed or deleted."
+    },
+    {
+      "at": "2026-12-17T20:50:16Z",
+      "text": "Riders shows ten at a time with a Show 20 more button."
+    },
+    {
+      "at": "2026-12-17T06:00:32Z",
+      "text": "Incorrect info on a coaster or park page? Signed-in riders can Suggest a fix at the bottom and hear when it goes in. Also: tidier On this day, Credits filters on one row."
+    },
+    {
+      "at": "2026-12-16T22:00:12Z",
+      "text": "Long follower and following lists show the first 16 with a See all button."
+    },
+    {
+      "at": "2026-12-16T03:47:22Z",
+      "text": "Rankings' Gather bar now names the split-up category and where its pieces are, then highlights it with the usual Save bar."
+    },
+    {
+      "at": "2026-12-15T00:52:28Z",
+      "text": "Model pages' \"Years built\" counts a relocated ride once, by its first opening. Also: warped POVs only show when a ride has no other."
+    },
+    {
+      "at": "2026-12-14T18:20:01Z",
+      "text": "Park pages no longer list near-copies of the current name as former names. Also: Home's featured coaster uses the ride's own photo, rejected Coasterpedia additions stay rejected."
+    },
+    {
+      "at": "2026-12-14T03:47:06Z",
+      "text": "Database additions and friends' rankings now group into one line while each follows the last within two hours. Also: a subtle page shade, and moved rides count as defunct only once every stop closes."
+    },
+    {
+      "at": "2026-12-13T22:43:47Z",
+      "text": "Explore shows riders to follow by mutual friends and who follows you. The riders list has Follow buttons, sorts by mutuals, and counts total rankings."
+    },
+    {
+      "at": "2026-12-13T17:19:52Z",
+      "text": "Import can now read screenshots of a list, right on your phone. A numbered list can also be saved as your ranking, in its order."
+    },
+    {
+      "at": "2026-12-13T08:54:41Z",
+      "text": "You can now upload your own photos of a park, not just a coaster. Photos keep their own shape on coaster and park pages and are bigger while ranking, so tall phone shots fill their frame."
+    },
+    {
+      "at": "2026-12-12T23:52:57Z",
+      "text": "On Updates, tap the number in \"added N coasters to their count\" to see which coasters they were."
+    },
+    {
+      "at": "2026-12-12T01:36:51Z",
+      "text": "Global rankings can now be filtered by manufacturer, model and location, and every ranking list gets a Manufacturers filter."
+    },
+    {
+      "at": "2026-12-11T01:44:10Z",
+      "text": "Shared coaster, park and rider links now preview with real details on Reddit, iMessage and Discord. Also: rides you rode at another park get an asterisk, and rides with no known status are greyed."
+    },
+    {
+      "at": "2026-12-10T00:09:00Z",
+      "text": "Coaster pages show which category a ride is in, and every ranked list now counts toward Global, however short. Also: rides still being built no longer count as operating, a cleaner Top Thrill in the skyline."
+    },
+    {
+      "at": "2026-12-09T18:35:40Z",
+      "text": "On this day on Home now shows coasters you’ve ridden that opened on today’s date, and opens each past park day’s rides. Also: filter fairs by country."
+    },
+    {
+      "at": "2026-12-09T05:20:00Z",
+      "text": "You can now upload your own photos of a coaster, reviewed before they go live, and new coasters start ranking from the middle of your list. Also: map counts with Visited only."
+    },
+    {
+      "at": "2026-12-09T01:31:06Z",
+      "text": "Möbius coasters like Racer can count as two credits on your own total and list, still once on global lists. Also: coasters you add go on your credits, and country maps list each park's coasters."
+    },
+    {
+      "at": "2026-12-08T03:39:52Z",
+      "text": "The app opens with Coaster Hub folding into CH, in light or dark, and the wordmark now reads clearly as two words. Also: Log's past-rides buttons stay inside the card with large text."
+    },
+    {
+      "at": "2026-12-07T15:59:14Z",
+      "text": "Global ranking arrows now show how far a ride moved in the last seven days, not since Monday. Also: the app's back button works on scrolled pages and the top bar stays put."
+    },
+    {
+      "at": "2026-12-06T17:57:06Z",
+      "text": "Ranking one side of a racing pair (Winja's, American Eagle) now asks whether to rank both together, and a lone side keeps its own name in head-to-heads."
+    },
+    {
+      "at": "2026-12-05T02:17:52Z",
+      "text": "On phones the Coaster Hub logo now folds into CH as you scroll, its track doing a lap, with an orange back arrow. Also: racing pairs hold both places on Global (25–26), friends first in Riders."
+    },
+    {
+      "at": "2026-12-04T23:34:07Z",
+      "text": "A new Coaster Hub logo: the wordmark in the header, the CH mark on scroll and as the tab and home-screen icon. Also: about 800 more coasters show a model, tied ranks past 99 fit."
+    },
+    {
+      "at": "2026-12-04T02:19:56Z",
+      "text": "Ranked by lists no longer leave a stray space when you open the other riders at a place."
+    },
+    {
+      "at": "2026-12-03T01:47:39Z",
+      "text": "Profile top tens stop at tenth place when a racing pair takes two spots. Also: POVs match more rides, like both Space Mountain tracks."
+    },
+    {
+      "at": "2026-12-02T08:39:07Z",
+      "text": "Coaster pages and every opened coaster now show an on-ride POV for over 1,000 rides. Also: sign-up saves each park as you go, Home suggests riders to follow."
+    },
+    {
+      "at": "2026-12-02T03:35:22Z",
+      "text": "Coaster pages rank the top 10 tallest, fastest and longest separately for steel and wood, alpine coasters left out of length. Also: more photo sources, profile map parks link to their pages."
+    },
+    {
+      "at": "2026-12-01T23:52:16Z",
+      "text": "Stats now come in feet or metres: riders outside the US get metres and km/h, and a switch in the footer or Account menu changes it. Also: a new Fairs page, search opens a park when you type its name."
+    },
+    {
+      "at": "2026-12-01T07:32:32Z",
+      "text": "Every page's header skyline is redrawn to scale: Steel Vengeance, Millennium Force and Top Thrill Dragster. Racing coasters on a profile's top ten show as two credits."
+    },
+    {
+      "at": "2026-12-01T01:32:14Z",
+      "text": "Home's top 10 is tidier, without the extra line under its heading."
+    },
+    {
+      "at": "2026-11-30T23:14:05Z",
+      "text": "Enter in search opens a full results page, and search finds parks by former names. Country and state pages open with their flag and a map of their parks."
+    },
+    {
+      "at": "2026-11-29T23:24:43Z",
+      "text": "Refreshing a page no longer flashes a red \"couldn't load\" box for a moment before the page comes back. Top-bar titles are all in Title Case, like Trip Planner."
+    },
+    {
+      "at": "2026-11-29T21:38:38Z",
+      "text": "Home on phones is much shorter, so the Global top 10 starts on the first screen. Your header now shows how many parks, states and countries you've ridden in."
+    },
+    {
+      "at": "2026-11-28T18:53:47Z",
+      "text": "The trip planner's nearby parks list three highlights each, biggest coasters first. On phones, your last park day on Home shows three coasters with a +more button."
+    },
+    {
+      "at": "2026-11-27T19:04:49Z",
+      "text": "Home's Global top 10 and the Global rankings show a green or red arrow for each coaster that moved since last week. The phone hero has one yellow button."
+    },
+    {
+      "at": "2026-11-27T05:13:04Z",
+      "text": "Every page's header follows the same time-of-day sky as Home, in light and dark mode. In the iPhone app, swiping back shows the real previous page behind."
+    },
+    {
+      "at": "2026-11-26T02:38:35Z",
+      "text": "The home page sky follows the time of day and season, and your count sits on a flip board. Saved trips have their own Trips page, and lists use short names like B&M and RMC."
+    },
+    {
+      "at": "2026-11-25T22:54:54Z",
+      "text": "Coasters and the home page show bigger photos, with the same bold type for headings everywhere. The trip planner lists everyone's saved trips."
+    },
+    {
+      "at": "2026-11-25T02:00:51Z",
+      "text": "Coasters and parks now have photos you can swipe through or open full screen. The trip planner is back on Explore with named trip links you can save edits to."
+    },
+    {
+      "at": "2026-11-24T17:55:14Z",
+      "text": "A ride that moved to another park now says Relocated instead of Defunct in park, manufacturer and model lists."
+    },
+    {
+      "at": "2026-11-22T04:55:07Z",
+      "text": "Profiles got park-ticket touches: the season card is a tear-off pass, Recent visits are tickets and Records are sign plates. Home's ranking card and friends are tickets too."
+    },
+    {
+      "at": "2026-11-21T21:29:46Z",
+      "text": "Long multi-park days no longer take over Recent visits, and a friend's page has one clear Compare with me button. Categories show ridden rides in bold and closed ones as defunct."
+    },
+    {
+      "at": "2026-11-20T18:32:40Z",
+      "text": "Coaster Hub has a new look: a painted park skyline on every page, bolder headlines and a new home page. Coaster pages show each stat against the record holder and have a Log this ride button."
+    },
+    {
+      "at": "2026-11-19T03:40:00Z",
+      "text": "Coaster data now comes from open sources (Coasterpedia, Wikidata and OpenStreetMap) instead of RCDB. Some stats are blank for now; every rider's credits and rankings are unchanged."
+    },
+    {
+      "at": "2026-11-18T00:04:23Z",
+      "text": "Profiles have a This year so far card: new credits, rides, park days and your biggest day. Coaster pages show stats in a band, and relocated rides list Past locations as a timeline."
+    },
+    {
+      "at": "2026-11-17T23:24:10Z",
+      "text": "Coming back to a park day on Log shows what you've already ridden that day, with new credits marked. Your count on Home ticks up after you log."
+    },
+    {
+      "at": "2026-11-17T20:14:07Z",
+      "text": "Profiles have a cleaner Among friends section and a Lost credits list of rides that closed or moved. Rankings gained find-in-your-list and an All / Ridden / Not ridden filter."
+    },
+    {
+      "at": "2026-11-17T16:33:51Z",
+      "text": "Rides already on your count from before you started logging dates are no longer marked New in Recent visits or On this day."
+    },
+    {
+      "at": "2026-11-17T05:57:49Z",
+      "text": "On this day on your profile now lists each past visit on that date: the year, the park and the rides you took, with new credits marked."
+    },
+    {
+      "at": "2026-11-13T18:48:20Z",
+      "text": "The \"Can't decide\" button when ranking a coaster is now \"About the same\", which says what it does: puts the new ride right below the one you're comparing it with."
+    },
+    {
+      "at": "2026-11-06T20:03:35Z",
+      "text": "Coasters that haven't opened yet say \"Under construction\" in yellow until their opening day. The Rankings page no longer lists every rider's ranking under the Global list."
+    },
+    {
+      "at": "2026-11-05T22:39:06Z",
+      "text": "Categories page is cleaner: no note under each Coaster Hub category, and a shorter intro."
+    },
+    {
+      "at": "2026-11-04T04:39:28Z",
+      "text": "Global rankings now get stricter on their own as more people rank, so a few fans can't outrank a crowd; today's order doesn't change."
+    },
+    {
+      "at": "2026-11-03T20:15:39Z",
+      "text": "You can now sign in with your username or your email."
+    },
+    {
+      "at": "2026-11-02T22:36:38Z",
+      "text": "Rankings pages now just say whose rankings they are, without the extra tagline."
+    },
+    {
+      "at": "2026-11-02T20:08:24Z",
+      "text": "Log a day is cleaner: one + per coaster, the date as a chip and closed rides folded away. Sign-up also limits new accounts per connection."
+    },
+    {
+      "at": "2026-11-02T15:45:19Z",
+      "text": "Profiles no longer scroll sideways on a phone when \"On this day\" lists a coaster at a park with a long name."
+    },
+    {
+      "at": "2026-11-02T06:36:50Z",
+      "text": "Racing coasters like Superman: Escape From Krypton show as one row in the Global rankings and top tens, at the better side's place. Opening the row shows each side."
+    },
+    {
+      "at": "2026-11-01T16:28:49Z",
+      "text": "Resetting a forgotten password works again: the Set password button on the reset page did nothing when pressed, and now saves the new password and signs you in."
+    },
+    {
+      "at": "2026-10-30T17:00:46Z",
+      "text": "Pages open faster on phones: scripts and coaster lists stay on your phone instead of re-downloading on every tap. In the iPhone app, Back slides like a native app."
+    },
+    {
+      "at": "2026-10-30T04:33:42Z",
+      "text": "You can now delete your account, report or block a rider, and share any profile. Terms of Use and a Privacy Policy are linked at the bottom of every page."
+    },
+    {
+      "at": "2026-10-30T01:14:19Z",
+      "text": "On phones, Coaster Hub feels like an app: pages slide, swipe or long-press a coaster to log it, and offline rides send once you're back. You can also edit or delete any logged day."
+    },
+    {
+      "at": "2026-10-17T23:34:17Z",
+      "text": "Relocated rides are now linked as one credit with their history on each coaster page. Traveling shows are labeled Fair operator with their own filter on /parks."
+    },
+    {
+      "at": "2026-10-17T01:49:12Z",
+      "text": "New Trip planner maps your trip with new credits per park for you and friends, and Compare puts you head to head with a friend. Manufacturer pages list every coaster they built."
+    },
+    {
+      "at": "2026-10-10T00:12:46Z",
+      "text": "The Updates section on Home now includes what your friends did, not just everyone else."
+    },
+    {
+      "at": "2026-10-07T16:09:13Z",
+      "text": "New How rankings work page explains how Rank more places a ride and how every list becomes the Global score. It's linked from the bottom of your list on Rankings and from the Global list's heading."
+    },
+    {
+      "at": "2026-10-05T21:12:49Z",
+      "text": "Coaster pages show when a former name was in use, like \"Formerly Canyon Blaster (1999 – June 5, 2026)\". \"Manufacturers\" replaces \"makers\" across the site."
+    },
+    {
+      "at": "2026-10-05T07:27:57Z",
+      "text": "Global rankings use a score out of 100 weighted by each rider's credits, and ranking got a Can't decide button. Another rider's list shows how much you agree with them."
+    },
+    {
+      "at": "2026-10-04T16:36:35Z",
+      "text": "Import takes a Google Sheets link, matches near-misses for you, and lets you add a missing ride or park right from the list."
+    },
+    {
+      "at": "2026-10-03T15:00:51Z",
+      "text": "On your profile the Account menu now sits beside the rider switcher, with Log a day and your rankings next to your stats on a phone. Other riders' profiles no longer show how many coasters you've both ridden."
+    },
+    {
+      "at": "2026-10-02T22:07:17Z",
+      "text": "Park, manufacturer, model, location and coaster pages share one layout, and /log has one search box. Every Global list shows the average with your own place under it."
+    },
+    {
+      "at": "2026-10-01T23:06:10Z",
+      "text": "Coaster, park, manufacturer, model and location pages were reworked: your verdict up top and Global rankings first. Dark mode is a deeper night blue."
+    },
+    {
+      "at": "2026-09-29T05:20:11Z",
+      "text": "New /users page lists everyone A–Z with site-wide totals, and the home page now shows the top ten with a link to it. Phone lists and opened rows are tighter, and profiles have a rankings button for everyone."
+    },
+    {
+      "at": "2026-09-29T00:36:02Z",
+      "text": "Page headers carry a little park skyline with a coaster, Ferris wheel, drop tower and swings, lit up at night. Dark mode is navy instead of grey throughout."
+    },
+    {
+      "at": "2026-09-28T18:50:30Z",
+      "text": "Every coaster, park and model list now shares one row style that matches /rankings. Manufacturer, model and location pages have a Mine / Global ranking."
+    },
+    {
+      "at": "2026-09-27T23:47:02Z",
+      "text": "New riders get a two-minute setup that ends with a head-to-head top ten. Rankings can be filtered by model, and Manufacturers is A–Z with each maker's stats in the list."
+    },
+    {
+      "at": "2026-09-27T00:41:44Z",
+      "text": "A day copied to a friend now shows in the feed a minute after the original."
+    },
+    {
+      "at": "2026-09-26T20:16:04Z",
+      "text": "Relocated rides now count as one credit with one page, search forgives typos and knows park initials, and the homepage and profile got tidier."
+    }
+  ]
 }

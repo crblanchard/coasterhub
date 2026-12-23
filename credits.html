@@ -57,6 +57,13 @@
   #c_more.on{color:var(--fg);border-color:var(--accent2)}
   .count{color:var(--muted);font-size:.85rem;margin-bottom:12px}
   .count b{color:var(--accent2)}
+  /* One coaster's rides (?ride=): the coaster and a way back to everything. */
+  .onlyride{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-bottom:6px}
+  .onlyride[hidden]{display:none}
+  .onlyride h2{margin:0;font-size:1.25rem}
+  .onlyride h2 a{color:var(--fg);text-decoration:none}
+  .onlyride h2 a:hover{color:var(--accent2)}
+  .onlyride > a{color:var(--accent2);font-weight:600;font-size:.9rem;text-decoration:none}
   #c_count{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .rmtog{flex:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);background:transparent;
     border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
@@ -125,7 +132,8 @@
   <div id="err"><strong>Couldn&rsquo;t load the data.</strong> This page reads external data files, so it needs to be served over the web.</div>
   <div id="loading">Loading rides&hellip;</div>
   <div id="ui" style="display:none">
-    <div class="controls">
+    <div class="onlyride" id="onlyride" hidden></div>
+    <div class="controls" id="maincontrols">
       <div class="seg" id="seg">
         <!-- Rides, parks, coasters — Carter's order, 2026-09-20, back from the
              widest-first pass earlier the same day. WHICH ONE OPENS is a
@@ -438,6 +446,18 @@ return Promise.all([
     // that it is no longer the default — without it, a link to the rides view
     // could not be written.
     var want=new URLSearchParams(location.search).get('view');
+    // ?ride=<id>[,<id>]: just this coaster's rides, day by day, from its page's
+    // rider chips and You card (Carter, 2026-12-23). A moved ride sends every row's id.
+    var ids=(new URLSearchParams(location.search).get('ride')||'').split(',').map(Number).filter(function(i){ return byId[i]; });
+    if(ids.length && !COMBINED && LOG.some(function(r){ return r.d && ids.indexOf(r.c)>=0; })){
+      RIDE=ids;
+      var rc=byId[ids[0]], bar=document.getElementById('onlyride');
+      bar.innerHTML='<h2><a href="'+esc(CoasterHub.coasterHref(rc))+'">'+esc(rc.name)+'</a></h2><a href="'+esc(location.pathname)+'">All credits</a>';
+      bar.hidden=false;
+      document.getElementById('maincontrols').style.display='none';
+      setView('day');
+      return;
+    }
     // Visits (the park days, newest first) is where it opens now, when the
     // log has dates (Carter, 2026-11-26: "call the button visits ... make it
     // default to that"); an undated log still opens on Parks.
@@ -525,6 +545,7 @@ function wire(){
     d.insertAdjacentHTML('beforeend', parkBody(d.getAttribute('data-park')));
   }, true);
 }
+var RIDE=null;   // the coaster ids ?ride= narrows the visits to
 function setView(v){
   view=v; page=0;
   document.getElementById('v_day').classList.toggle('on',v==='day');
@@ -566,6 +587,7 @@ function filtered(){
   var fr=onlyQ?'':document.getElementById('f_rider').value;
   var fl=document.getElementById('f_loc').value;
   return LOG.filter(function(r){
+    if(RIDE && RIDE.indexOf(r.c)<0)return false;
     if(fl&&!inLoc(r.loc,fl))return false;
     if(fr&&r.rider!==fr)return false;
     if(fy&&(!r.d||r.d.slice(0,4)!==fy))return false;
@@ -627,6 +649,10 @@ function renderDays(rows){
   var total=keys.length, start=page*DAYS, slice=keys.slice(start,start+DAYS);
   document.getElementById('count').innerHTML='Showing <b>'+slice.length+'</b> of '+total+' day'+(total===1?'':'s')
     +(undated?' <span style="opacity:.7">· '+undated.toLocaleString()+' undated credit'+(undated===1?'':'s')+' in Coaster list</span>':'');
+  if(RIDE){
+    var dated=rows.length, one=function(n,w){ return '<b>'+n.toLocaleString()+'</b> '+w+(n===1?'':'s'); };
+    document.getElementById('count').innerHTML=one(dated+undated,'ride')+' &middot; '+one(total,'day')+(undated?' &middot; '+undated.toLocaleString()+' without a date':'');
+  }
   document.getElementById('dayview').innerHTML=slice.map(function(k){
     var list=byDay[k], d=k.split('|')[0];
     var laps={}; list.forEach(function(r){ laps[r.c]=(laps[r.c]||0)+1; });
@@ -652,7 +678,7 @@ function renderDays(rows){
       title: pk.join(' & '), parts: pk, iso: (COMBINED||d==='\u2014') ? null : d,
       loc: pk.map(function(p){ return (PARKS_MAP[p]||{}).region||''; }).filter(function(r,i,all){ return r && all.indexOf(r)===i; }).join(' \u00b7 '),
       date: (COMBINED ? (list[0].rider||'')+' \u00b7 ' : '')+fmtDate(d==='\u2014'?null:d),
-      right: isRides ? list.length+' ride'+(list.length===1?'':'s')+' \u00b7 '+uniqRows.length+' coaster'+(uniqRows.length===1?'':'s')
+      right: RIDE ? list.length+' ride'+(list.length===1?'':'s') : isRides ? list.length+' ride'+(list.length===1?'':'s')+' \u00b7 '+uniqRows.length+' coaster'+(uniqRows.length===1?'':'s')
                      : uniqRows.length+' new credit'+(uniqRows.length===1?'':'s'),
       rows: uniqRows.map(function(r){
         return { c:{ id:r.c, name:r.name, park:r.park, manu:r.manu, model:r.model, opened:r.op, closed:r.cl, closing:r.soon },
@@ -662,7 +688,7 @@ function renderDays(rows){
       foot: nNew ? nNew+' new credit'+(nNew===1?'':'s') : '',
       // Your own day: change it on /log, which opens with it loaded.
       edit: (OWNER && !COMBINED) ? '/log?edit='+encodeURIComponent(d) : null,
-      del: (OWNER && !COMBINED) ? {user:slug, d:d} : null
+      del: (OWNER && !COMBINED && !RIDE) ? {user:slug, d:d} : null
     });
   }).join('') || (LOG.length ? '<p class="lead" style="padding:12px 16px;margin:0">No rides match those filters.</p>' : emptyCount());
   CoasterHub.openableCoasters(document.getElementById('dayview'));

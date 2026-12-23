@@ -7096,3 +7096,7 @@ Credits visits stay A-Z (his 2026-09-26 call).
 ### /credits was down for half a day (2026-12-23)
 The old-redirects cleanup (8bdbdbfe) deleted `var want` on /credits, which its opening view still reads, so every
 rider's Credits page showed "Couldn't load the data". Carter found it. Restored; tools/check-pages.mjs now opens every page.
+
+### One coaster's rides: /user/<slug>/credits?ride=<id>[,<id>] (2026-12-23)
+The rider chips and the You card's ride count on a coaster page open just that coaster's days, with "All credits" back.
+Only linked when a ride has a date; with none, the link stays the plain credits page. No Delete day there (it deletes the whole day).

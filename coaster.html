@@ -245,6 +245,8 @@
     background-color:var(--paint-tint);border:1px solid var(--line)}
   .youcard[hidden]{display:none}
   .youcard .yk{display:flex;flex-direction:column;min-width:64px}
+  .youcard a.yk{text-decoration:none}
+  .youcard a.yk:hover b{color:var(--accent2)}
   .youcard .yk b{font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.5rem;line-height:1.05;color:var(--fg)}
   .youcard .yk span{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .youcard .ylab{font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1rem;margin-right:auto}
@@ -649,7 +651,8 @@ function youLine(me, mine){
       yc.innerHTML='<span class="ylab">You</span>'
         // Your rank first, then rides, then first ride (Carter, 2026-11-21).
         +(myPlace?'<span class="yk" title="of '+myOf+' places on your list"><b>#'+myPlace+'</b><span>of '+myOf+'</span></span>':'')
-        +'<span class="yk"><b>'+r+'</b><span>'+(r===1?'ride':'rides')+'</span></span>'
+        // Your rides open as their days (Carter, 2026-12-23), when any has a date.
+        +(first?'<a class="yk" href="'+esc(CoasterHub.userPageHref(me.slug,'count'))+'?ride='+[C.id].concat(ROWS.map(function(x){ return x.id; }).filter(function(id){ return id!==C.id && me.rides[id]; })).join(',')+'">':'<span class="yk">')+'<b>'+r+'</b><span>'+(r===1?'ride':'rides')+'</span>'+(first?'</a>':'</span>')
         +(first?'<span class="yk"><b>'+esc(String(first).slice(0,4))+'</b><span>first ride</span></span>':'')
         +'<span class="yacts">'+logBtn+'</span>'
         // A Möbius coaster: one track, two stations (Carter, 2026-12-08). Off
@@ -797,7 +800,7 @@ function riders(){
       var bits=p.laps>1?[p.laps+' rides']:[];
       if(p.first) bits.push(String(p.first).slice(0,4));
       // Your place in your ranking is in the Rankings section now, not here (Carter, 2026-10-01).
-      var a='<a class="'+(isMe?'me':'')+'" href="'+esc(CoasterHub.userPageHref(p.slug,'count'))+'"'
+      var a='<a class="'+(isMe?'me':'')+'" href="'+esc(CoasterHub.userPageHref(p.slug,'count')+(p.first&&row?'?ride='+row.id:''))+'"'
         +(p.first?' title="First rode it '+esc(fmtDay(p.first))+'"':'')+'>'
         +face(p.slug,p.name)+(isMe?'You':esc(p.name))+(bits.length?'<i>'+esc(bits.join(' · '))+'</i>':'')+'</a>';
       // Yours opens your count like anyone's; ⋯ holds +1 ride and remove
