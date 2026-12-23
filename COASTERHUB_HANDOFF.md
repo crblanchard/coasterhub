@@ -7031,8 +7031,8 @@ numbers read credits, ranked, rides.
   (45 MB each) and checks they join back exactly; restoring is `cat` first (backups README).
 - **The Passport story is an open passport** (Carter picked it of four, 2026-12-23): up to six
   stamps, laid out by count (`SPOTS` in story.js), so one park still fills the page. The
-  "year as a coaster" (a hill a month, `drawYear`) is the second style since the same day, on a
-  Passport / Coaster switch in the dialog. Opened by `?story=coaster` too.
+  "year as a coaster" idea (a hill a month) was built as a second style and taken out the same day:
+  "I just want a single graphic people can post not a full thing". One graphic, no style switch.
 - **Google Play production access granted 2026-12-23.** The production release is 1.0.2, Android
   build 39 (the .aab on `android-test`); the App Store's is 1.0.2 build 81. Same commit, 9781e57.
   Carter uploads and submits both by hand. What's New stays one line.

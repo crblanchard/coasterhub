@@ -13,9 +13,9 @@
   'use strict';
   var W = 1080, H = 1920;
   var LOOK = {
-    dark: { sky: ['#070b22', '#0d1233', '#241c50'], fg: '#f3f4f6', muted: '#a9b4c8', big: '#ffcc1f', panel: '#131d38', track: '#4fd1c5', wood: 'rgba(255,217,184,.45)',
+    dark: { sky: ['#070b22', '#0d1233', '#241c50'], fg: '#f3f4f6', muted: '#a9b4c8', big: '#ffcc1f', panel: '#131d38',
       art: '/skyline-paint-night.svg?v=16', logo: '/logo-word-dark.png?v=20261210a', stars: true },
-    light: { sky: ['#86c6f2', '#c4e4fa', '#fbe3c4'], fg: '#16181b', muted: '#4d5a68', big: '#0a5f92', panel: '#ffffff', track: '#15757c', wood: 'rgba(150,84,40,.5)',
+    light: { sky: ['#86c6f2', '#c4e4fa', '#fbe3c4'], fg: '#16181b', muted: '#4d5a68', big: '#0a5f92', panel: '#ffffff',
       art: '/skyline-paint-day.svg?v=16', logo: '/logo-word.png?v=20261210a' }
   };
   function load(src) {
@@ -177,68 +177,6 @@
     address(x, d, L, 1552);
   }
 
-  // The year as a coaster (Carter's third passport idea, built 2026-12-23): a hill
-  // a month, taller the more was ridden, its train climbing the biggest.
-  function drawYear(x, d, L) {
-    var ms = d.months, top = Math.max.apply(null, ms.map(function (m) { return m.n; })) || 1, base = 1172;
-    // A long name is what gets cut, never the year.
-    var tail = '\u2019s ' + d.year, who = d.name, tp = 66; x.font = disp(tp);
-    while (x.measureText(who + tail).width > 920 && tp > 40) x.font = disp(tp -= 2);
-    say(x, fit(x, who, function () { return disp(tp); }, tp, 920 - x.measureText(tail).width, tp) + tail, W / 2, 432, L.fg, 'center');
-    // .8 keeps a quiet month's hill in sight beside a big one.
-    var px = [-24], py = [base - 22];
-    ms.forEach(function (m, i) { px.push(110 + i * 78.2); py.push(base - 26 - Math.pow(m.n / top, .8) * 500); });
-    px.push(W + 24); py.push(base - 22);
-    // Steepness at each month: level on a crest or in a dip, never past the next
-    // month's height, so no hill shows rides that were not there.
-    var n = px.length, sl = [], tan = [0];
-    for (var i = 0; i < n - 1; i++) sl.push((py[i + 1] - py[i]) / (px[i + 1] - px[i]));
-    for (i = 1; i < n - 1; i++) tan.push(sl[i - 1] * sl[i] <= 0 ? 0 : 2 * sl[i - 1] * sl[i] / (sl[i - 1] + sl[i]));
-    tan.push(0);
-    var pts = [];
-    for (i = 0; i < n - 1; i++) for (var a = px[i], h = px[i + 1] - a, u = 0; u < 1; u += .004) {
-      var q = u * u, c = q * u;
-      pts.push([a + u * h, (2 * c - 3 * q + 1) * py[i] + (c - 2 * q + u) * h * tan[i] + (3 * q - 2 * c) * py[i + 1] + (c - q) * h * tan[i + 1]]);
-    }
-    x.save(); x.strokeStyle = L.wood; x.lineWidth = 3; x.beginPath();
-    for (var k = 0, at = 6; k < pts.length; k++) if (pts[k][0] >= at) { x.moveTo(pts[k][0], pts[k][1]); x.lineTo(pts[k][0], base); at += 26; }
-    x.moveTo(0, base); x.lineTo(W, base); x.stroke();
-    x.lineJoin = x.lineCap = 'round'; x.strokeStyle = L.track; x.lineWidth = 9;
-    x.beginPath(); pts.forEach(function (t) { x.lineTo(t[0], t[1]); }); x.stroke(); x.restore();
-    // Crests worth naming: the biggest month, and the next one with room for its words.
-    var crest = ms.map(function (m, i) { return i; }).filter(function (i) { return ms[i].n && ms[i].n >= (i ? ms[i - 1].n : 0) && ms[i].n >= (i < 11 ? ms[i + 1].n : 0); })
-      .sort(function (a, b) { return ms[b].n - ms[a].n || a - b; });
-    var big = crest[0], named = [big], two = crest.filter(function (i) { return Math.abs(i - big) > 3; })[0];
-    if (two !== undefined) named.push(two);
-    // The train, four cars on the climb up the biggest hill.
-    var end = 0; while (end < pts.length - 1 && pts[end][0] < px[big + 1] - 16) end++;
-    for (var car = 0, gone = 0, j = end; car < 4 && j > 1; j--) {
-      var dx = pts[j][0] - pts[j - 1][0], dy = pts[j][1] - pts[j - 1][1];
-      if (gone <= 0) {
-        x.save(); x.translate(pts[j][0], pts[j][1]); x.rotate(Math.atan2(dy, dx)); round(x, -17, -29, 34, 22, 6); x.fillStyle = '#ff7a2f'; x.fill(); x.restore();
-        car++; gone += 40;
-      }
-      gone -= Math.sqrt(dx * dx + dy * dy);
-    }
-    named.forEach(function (i) {
-      var m = ms[i], y = py[i + 1], t = nf(m.n) + ' ' + d.unit + (m.n === 1 ? '' : 's');
-      x.font = disp(46); var half = x.measureText(t).width / 2, pf = function (p) { return body(p, 600); };
-      var pl = m.place ? fit(x, m.place, pf, 28, 300, 24) : ''; half = Math.max(half, pl ? x.measureText(pl).width / 2 : 0);
-      var cx = Math.min(W - 50 - half, Math.max(50 + half, px[i + 1]));
-      if (pl) say(x, pl, cx, y - 42, L.fg, 'center');
-      x.font = disp(46); say(x, t, cx, y - (pl ? 82 : 46), L.big, 'center');
-    });
-    ms.forEach(function (m, i) { x.font = body(28, 700); say(x, 'JFMAMJJASOND'.charAt(i), px[i + 1], base + 46, i === big ? L.big : L.muted, 'center'); });
-    var cw = 940 / d.figs.length;
-    d.figs.forEach(function (f, i) {
-      var cx = 70 + cw * (i + .5);
-      say(x, fit(x, nf(f[0]), disp, 84, cw - 16, 50), cx, 1346, L.big, 'center');
-      caps(x, f[0] === 1 ? f[2] : f[1], cx, 1388, 22, L.muted, 'center');
-    });
-    if (d.best) { var bf = function (p) { return body(p, 600); }; say(x, fit(x, d.best, bf, 34, 940, 26), W / 2, 1468, L.fg, 'center'); }
-    address(x, d, L, 1548);
-  }
-
   function drawProfile(x, d, L, pic) {
     face(x, d, pic, W / 2, 500, 112);
     x.strokeStyle = L.panel; x.lineWidth = 10; x.beginPath(); x.arc(W / 2, 500, 112, 0, 7); x.stroke();
@@ -273,33 +211,29 @@
     var fonts = document.fonts && document.fonts.load ? Promise.all([disp(40), body(40), body(40, 500), body(40, 700)].map(function (f) { return document.fonts.load(f, 'Aa09é'); })).catch(function () {}) : Promise.resolve();
     return Promise.all([loadArt(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts]).then(function (r) {
       backdrop(x, L, r[0], r[1]);
-      (kind === 'coaster' ? drawYear : kind === 'passport' ? drawPassport : drawProfile)(x, d, L, r[2]);
+      (kind === 'passport' ? drawPassport : drawProfile)(x, d, L, r[2]);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { if (b) ok(b); else no(new Error('no picture')); }, 'image/png'); });
     });
   }
 
-  // The yearly one comes in two styles, 'passport' and 'coaster'.
   function open(kind, d) {
-    var yearly = kind !== 'profile';
     var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', made = {}, blob = null, url = '';
     var phone = /iPhone|iPad|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
     var el = document.createElement('div'); el.className = 'chdlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Share to your story');
     el.innerHTML = '<div class="chdlg-box storybox"><div class="storypic" aria-busy="true"><img alt="" hidden></div>'
-      + '<div class="storysegs">' + (yearly ? '<div class="storyseg"><button type="button" data-k="passport">Passport</button><button type="button" data-k="coaster">Coaster</button></div>' : '')
-      + '<div class="storyseg"><button type="button" data-t="dark">Night</button><button type="button" data-t="light">Day</button></div></div>'
+      + '<div class="storyseg"><button type="button" data-t="dark">Night</button><button type="button" data-t="light">Day</button></div>'
       + '<button type="button" class="btn storygo" disabled>' + (phone ? 'Share to Instagram story' : 'Save picture') + '</button>'
       + (phone ? '<p>Pick Instagram, then Story.</p>' : '<p>Post it to your story from your phone.</p>')
       + '<button type="button" class="storyx">Cancel</button></div>';
     document.body.appendChild(el);
     var img = el.querySelector('img'), go = el.querySelector('.storygo'), pic = el.querySelector('.storypic');
-    function press(at, v) { [].forEach.call(el.querySelectorAll('[' + at + ']'), function (b) { var on = b.getAttribute(at) === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
-    function show() {
-      var t = kind + theme; go.disabled = true; blob = null; pic.setAttribute('aria-busy', 'true');
-      press('data-t', theme); press('data-k', kind);
-      (made[t] = made[t] || draw(kind, d, theme)).then(function (b) {
-        if (kind + theme !== t) return;
+    function show(t) {
+      theme = t; go.disabled = true; blob = null; pic.setAttribute('aria-busy', 'true');
+      [].forEach.call(el.querySelectorAll('[data-t]'), function (b) { var on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      (made[t] = made[t] || draw(kind, d, t)).then(function (b) {
+        if (theme !== t) return;
         blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
-        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Passport' : kind === 'coaster' ? '’s ' + d.year + ' as a coaster' : ' on Coaster Hub'); img.hidden = false; go.disabled = false; pic.removeAttribute('aria-busy');
+        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Passport' : ' on Coaster Hub'); img.hidden = false; go.disabled = false; pic.removeAttribute('aria-busy');
       }).catch(function () { delete made[t]; pic.removeAttribute('aria-busy'); CoasterHub.toast('<span>Could not make the picture. Try again.</span>'); });
     }
     function close() { document.removeEventListener('keydown', key); el.remove(); if (url) URL.revokeObjectURL(url); }
@@ -307,10 +241,9 @@
     document.addEventListener('keydown', key);
     el.addEventListener('click', function (e) {
       if (e.target === el || e.target.closest('.storyx')) return close();
-      var t = e.target.closest('[data-t],[data-k]');
-      if (t) { theme = t.getAttribute('data-t') || theme; kind = t.getAttribute('data-k') || kind; return show(); }
+      var t = e.target.closest('[data-t]'); if (t) return show(t.getAttribute('data-t'));
       if (!e.target.closest('.storygo') || !blob) return;
-      var name = 'coaster-hub-' + (yearly ? d.year + '-' + kind : d.slug) + '.png', file = null;
+      var name = 'coaster-hub-' + (kind === 'passport' ? d.year + '-passport' : d.slug) + '.png', file = null;
       try { file = new File([blob], name, { type: 'image/png' }); } catch (x) {}
       if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file] }).then(close, function (x) { if (x && x.name !== 'AbortError') CoasterHub.toast('<span>Could not open the share sheet.</span>'); });
@@ -321,7 +254,7 @@
       var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       CoasterHub.toast('<span>Saved the picture.</span>');
     });
-    show();
+    show(theme);
   }
   window.CoasterHubStory = { open: open, draw: draw };
 })();
