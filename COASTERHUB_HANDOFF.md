@@ -7035,3 +7035,6 @@ numbers read credits, ranked, rides.
 - **Google Play production access granted 2026-12-23.** The production release is 1.0.2, Android
   build 39 (the .aab on `android-test`); the App Store's is 1.0.2 build 81. Same commit, 9781e57.
   Carter uploads and submits both by hand. What's New stays one line.
+- **Play's tablet and desktop pictures** (Carter, 2026-12-23): `make-wide.mjs` + `wide.html` in
+  app/store-screenshots, six each (tablet-N 1440x2560, desktop-N 1920x1080 in play-assets). Tablets
+  get the site's wide layout; "Which is better?" is now the big version from 700px, not 900.

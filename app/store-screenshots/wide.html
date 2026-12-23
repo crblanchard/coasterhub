@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Google Play's tablet (1440x2560) and desktop (1920x1080) pictures, in words.html's style
+     (Carter, 2026-12-23). make-wide.mjs renders it from screens-wide/. -->
+<meta charset=utf8><style>
+@font-face{font-family:A;src:url(../../fonts/archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}body{width:100vw;height:100vh;overflow:hidden;position:relative;background-color:#0f6a7b;color:#fff;text-align:center;font-family:A}
+h1{position:absolute;left:0;right:0;top:120px;font-weight:900;font-stretch:88%;font-size:250px;line-height:1;letter-spacing:-.025em}
+p{position:absolute;left:0;right:0;top:392px;font-weight:600;font-size:62px;line-height:1.2;letter-spacing:-.01em}
+.f{position:absolute;left:50%;transform:translateX(-50%);top:540px;width:1210px;border:26px solid #15171b;border-radius:64px;overflow:hidden;background-color:#15171b}
+.f img{display:block;width:100%;border-radius:38px}
+.desk h1{top:48px;font-size:136px}.desk p{top:190px;font-size:38px}
+.desk .f{top:264px;width:1216px;border-width:14px;border-radius:26px}.desk .f img{border-radius:12px}
+</style><body></body><script>
+const q=new URLSearchParams(location.search),k=q.get('k');document.body.className=k;
+document.body.innerHTML=`<h1>${q.get('w')}</h1><p>${q.get('s')}</p><div class=f><img src="screens-wide/${k}-${q.get('i')}.png"></div>`;
+</script>
