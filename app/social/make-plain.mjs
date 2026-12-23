@@ -1,6 +1,7 @@
 // Carter's own phone screenshots on a plain sky-blue border, plus a card with the
 // app icon and store badges (Carter, 2026-12-23: "very plain border ... so it pops").
 //   node app/social/make-plain.mjs shot1.png shot2.png ...   -> app/social/plain/1.png ... + app.png
+//   ISLAND=0 node ... for shots with nothing in the Dynamic Island
 // 3:4 (1080x1440 at 2x), Instagram's tallest. The Dynamic Island's music is painted black.
 import { createRequire } from 'module'; import { readFileSync } from 'fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -13,7 +14,7 @@ const css = `*{margin:0;box-sizing:border-box}body{width:1080px;height:1440px;ba
 .wd{width:620px;margin:64px 0 96px}.bd{display:flex;gap:28px;align-items:center}.bd img{height:104px;display:block}`;
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1440 }, deviceScaleFactor: 2 });
 const snap = async (h, f) => { await p.setContent('<style>' + css + '</style>' + h); await p.evaluate(() => Promise.all([...document.images].map(i => i.decode()))); await p.screenshot({ path: OUT + f }); };
-let n = 0; for (const f of process.argv.slice(2)) await snap(`<div class="ph"><img src="${uri(f, 'image/png')}"><i></i></div>`, ++n + '.png');
+let n = 0; for (const f of process.argv.slice(2)) await snap(`<div class="ph"><img src="${uri(f, 'image/png')}">${process.env.ISLAND === '0' ? '' : '<i></i>'}</div>`, ++n + '.png');
 await snap(`<div class="card"><img class="ic" src="${uri(R + 'app/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-light.png', 'image/png')}"><img class="wd" src="${uri(R + 'logo-word.png', 'image/png')}">
 <div class="bd"><img src="${uri(R + 'badge-app-store.svg', 'image/svg+xml')}"><img src="${uri(R + 'badge-google-play.svg', 'image/svg+xml')}"></div></div>`, 'app.png');
 await b.close();
