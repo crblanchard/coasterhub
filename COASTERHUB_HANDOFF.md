@@ -7100,3 +7100,7 @@ rider's Credits page showed "Couldn't load the data". Carter found it. Restored;
 ### One coaster's rides: /user/<slug>/credits?ride=<id>[,<id>] (2026-12-23)
 The rider chips and the You card's ride count on a coaster page open just that coaster's days, with "All credits" back.
 Only linked when a ride has a date; with none, the link stays the plain credits page. No Delete day there (it deletes the whole day).
+
+### Water rides are not coasters (2026-12-23)
+Perilous Plunge (Intamin Mega Splash) removed at Carter's ask, with the two credits on it (migration 536). Do not add the other two of
+the model, Hydro/Drenched (Oakwood) and Pilgrims Plunge (Holiday World), from a source's water coaster list.
