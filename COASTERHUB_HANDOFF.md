@@ -7024,3 +7024,5 @@ numbers read credits, ranked, rides.
   Own page only. It opens the share sheet with the picture; opening Instagram's story
   editor directly needs a Meta app ID plus native code in both apps, not done.
   Android's app web view cannot share files, so it opens `?story=` in a browser tab.
+- **Your own park day shows to you at once** (Carter, 2026-12-23), on Friends only; everyone
+  else's still waits until it is over. That answer is no-store, since it is yours alone.

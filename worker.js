@@ -2788,9 +2788,11 @@ async function adminTraffic(env, days) {
 // /park-days' archive pages through them: o.limit, o.offset, and o.who for only
 // those riders. The site's own test account is left out of everything public.
 async function adminVisits(env, to, o = {}) {
-  to = to || new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  // o.mine: the signed-in rider, whose own days need not wait for `to`.
+  const soon = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  to = to || soon;
   const { results } = await env.DB.prepare(
-    "WITH v AS (SELECT user_slug, d, MAX(id) AS last FROM rides WHERE d GLOB '????-??-??' AND d <= ? " +
+    "WITH v AS (SELECT user_slug, d, MAX(id) AS last FROM rides WHERE d GLOB '????-??-??' AND (d <= ? OR (user_slug = ? AND d <= ?)) " +
     (o.open ? "AND user_slug <> 'coasterhubofficial' " : "") +
     (o.who ? "AND user_slug IN (SELECT value FROM json_each(?)) " : "") +
     "GROUP BY user_slug, d ORDER BY d DESC, last DESC LIMIT ? OFFSET ?) " +
@@ -2798,7 +2800,7 @@ async function adminVisits(env, to, o = {}) {
     "FROM v JOIN rides r ON r.user_slug = v.user_slug AND r.d = v.d LEFT JOIN users u ON u.slug = v.user_slug LEFT JOIN coasters c ON c.id = r.coaster_id " +
     "LEFT JOIN same_ride s ON s.coaster = r.coaster_id " +
     "GROUP BY v.user_slug, v.d, r.coaster_id ORDER BY v.d DESC, v.last DESC, v.user_slug")
-    .bind(to, ...(o.who ? [JSON.stringify(o.who)] : []), o.limit || 50, o.offset || 0).all();
+    .bind(to, o.mine || "", soon, ...(o.who ? [JSON.stringify(o.who)] : []), o.limit || 50, o.offset || 0).all();
   const who = [...new Set(results.map((r) => r.slug))], first = {};
   if (who.length) for (const f of (await env.DB.prepare(
     "SELECT r.user_slug AS slug, COALESCE(s.ride, r.coaster_id) AS k, MIN(COALESCE(r.d, '')) AS d " +
@@ -2821,9 +2823,9 @@ async function adminVisits(env, to, o = {}) {
 const dayOver = () => new Date(Date.now() - 36 * 36e5).toISOString().slice(0, 10);
 // `who`: only those riders (Home's Friends), reading further back so one who goes
 // every week does not crowd out the rest.
-async function parkDays(env, who) {
+async function parkDays(env, who, mine) {
   const seen = new Set();
-  const days = (await together(env, (await adminVisits(env, dayOver(), { open: true, who, limit: who ? 400 : 50 })).visits)).filter((v) => {
+  const days = (await together(env, (await adminVisits(env, dayOver(), { open: true, who, mine, limit: who ? 400 : 50 })).visits)).filter((v) => {
     const all = [v, ...(v.with || [])], fresh = all.some((p) => !seen.has(p.slug));
     if (fresh) all.forEach((p) => seen.add(p.slug));
     return fresh;
@@ -2860,9 +2862,9 @@ async function together(env, visits) {
 // archive of these"): every rider's every day, about 40 at a time. `next` is
 // where the following page starts, null at the end. A page stops between two
 // dates, so people who went together are never split across it.
-async function parkDaysArchive(env, offset, who) {
+async function parkDaysArchive(env, offset, who, mine) {
   const N = 40;
-  let { visits } = await adminVisits(env, dayOver(), { open: true, limit: N + 1, offset, who });
+  let { visits } = await adminVisits(env, dayOver(), { open: true, limit: N + 1, offset, who, mine });
   const more = visits.length > N;
   if (more) {
     const last = visits[N].d, whole = visits.filter((v) => v.d !== last);
@@ -4347,8 +4349,11 @@ export default {
         const who = (url.searchParams.get("who") || "").toLowerCase().split(",").filter(Boolean).slice(0, 500);
         // latest=1: one ticket a rider, as Home draws them. Here and not on
         // /api/park-days, whose edge copy does not look at the query.
-        if (url.searchParams.get("latest") === "1" && who.length) return json(await parkDays(env, who), 200, SUMMARY_CACHE);
-        return json(await parkDaysArchive(env, from, who.length ? who : null), 200, SUMMARY_CACHE);
+        // Your own days show to you at once, today's included (Carter, 2026-12-23),
+        // when you are one of `who`. That answer is only yours: never cached.
+        const mine = acct && acct.slug && who.includes(acct.slug) ? acct.slug : null, keep = mine ? {} : SUMMARY_CACHE;
+        if (url.searchParams.get("latest") === "1" && who.length) return json(await parkDays(env, who, mine), 200, keep);
+        return json(await parkDaysArchive(env, from, who.length ? who : null, mine), 200, keep);
       }
       if (request.method === "GET" && path === "/api/summary") {
         return edgePut(ctx, request, json({ users: await getSummary(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));

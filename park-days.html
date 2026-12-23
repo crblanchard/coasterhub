@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204a">
 <meta property="og:title" content="Coaster Hub — Park days">
 <meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
-<link rel="stylesheet" href="/lists.css?v=20261223a">
+<link rel="stylesheet" href="/lists.css?v=20261223b">
 <style>
   /* The tickets are lists.css's (CoasterHub.dayTickets), the same as Home's. */
   .seg{margin-bottom:18px}
@@ -72,7 +72,8 @@ CoasterHub.initNav('park-days');
 
 // The archive behind Home's Latest park days (Carter, 2026-12-22): every rider's
 // every dated day (worker parkDaysArchive), a page at a time, under its month.
-// Not today's: a day shows once it is over, so it never says where anyone is.
+// Not today's, except your own under You & friends: a day shows once it is over,
+// so it never says where anyone is.
 var $ = function(id){ return document.getElementById(id); };
 var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var WHO = '', ME = null, NEXT = 0, LASTM = null, RUN = 0, DRAW = CoasterHub.dayTickets();

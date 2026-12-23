@@ -72,6 +72,8 @@ a.crow{align-items:center}
 .rsw a{padding:3px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:.78rem;cursor:pointer;text-decoration:none}
 .rsw a:hover{color:var(--fg)}
 .rsw a.on{background-color:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+/* By night the panel color all but matched the track around it (2026-12-23). */
+:root:not([data-theme="light"]) .rsw a.on{background-color:rgba(255,255,255,.15)}
 .rnone{color:var(--muted);font-size:.86rem;margin:4px 2px 0}
 .rnone a{color:var(--accent2);font-weight:600;text-decoration:none}
 /* Global rows: /rankings' master-list look (.srow .meta, .chev, .wrow). */
@@ -370,7 +372,7 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 /* Whose day it was, on a list of everyone's (/admin, Home's Latest park days). */
 .mlist .visit .mtwo:has(.vwho){flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
 .vwho{display:block;max-width:100%;margin-top:3px;line-height:1.35}
-.vwho a{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--fg);font-size:.86rem;font-weight:600;text-decoration:none}
+.vwho a{vertical-align:top;display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--fg);font-size:.86rem;font-weight:600;text-decoration:none}
 .vwho a:hover{color:var(--accent2)}
 .vwho .rface{margin-left:0}
 /* People who went together: overlapping pictures, then their names. */
