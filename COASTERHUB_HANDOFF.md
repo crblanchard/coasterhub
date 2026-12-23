@@ -7056,3 +7056,10 @@ numbers read credits, ranked, rides.
   2026-12-23): the "Loading" line sat in an empty rounded panel, clipped by its corner.
 - Head-to-head rankings were tried on real lists the same day (top 5 nearly the same; unsteady with
   so few shared riders) and Carter left it: "nah leave it".
+
+### Social posts are Carter's story, not the store pictures (2026-12-23)
+Carter on the store-style launch pictures: "i think theyre good for app store/google play but we
+want more character/more actual personalization on social media". So app/social/story.html is their
+own log drawn as the spreadsheet the site came from, with marker notes (131 Joker rides, 39 in one
+day, #610 of 610). `node app/social/make-post.mjs story`. Every number is real: re-check from their
+log before reusing. The store-style set (post.html) is kept.

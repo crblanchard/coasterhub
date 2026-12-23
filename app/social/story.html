@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Carter's own story for social (2026-12-23: "we want more character/more actual personalization on
+     social media"): the spreadsheet the app came from, with marker notes on it. Every number is from
+     their log. make-post.mjs story renders it. Marker: Permanent Marker (Apache 2.0). -->
+<meta charset=utf8><style>
+@font-face{font-family:A;src:url(../../fonts/archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:M;src:url(marker.woff2)}
+*{margin:0;box-sizing:border-box}body{width:5400px;height:1350px;display:flex;overflow:hidden;font-family:A;color:#15171b}
+.p{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;background-color:#fff}
+.m{position:absolute;font-family:M;color:#d92b1c;line-height:1.08}
+svg.ink{position:absolute;left:0;top:0;width:1080px;height:1350px;fill:none;stroke:#d92b1c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+/* the photo */
+.photo img{position:absolute;left:0;top:0;width:1080px}
+.photo .say{position:absolute;left:60px;bottom:70px;font-weight:850;font-size:92px;line-height:1.22;letter-spacing:-.025em}
+.say span{background-color:#fff;padding:0 20px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:14px}
+/* the sheet */
+.top{position:absolute;left:0;right:0;top:0;height:74px;background-color:#1d7044;color:#fff;font-weight:650;font-size:30px;line-height:74px;padding-left:32px}
+table{position:absolute;left:0;top:74px;width:1080px;border-collapse:collapse;table-layout:fixed;font-size:29px;font-weight:500}
+td,th{height:58px;border:2px solid #d9dcdf;padding:0 14px;white-space:nowrap;overflow:hidden;text-align:left}
+th{background-color:#eef0f1;color:#5c646c;font-weight:600;text-align:center}
+td:first-child{background-color:#eef0f1;color:#5c646c;text-align:center;padding:0}
+.y td:not(:first-child){background-color:#fff2b3}
+.h td:not(:first-child){font-weight:800}
+.big{position:absolute;left:0;right:0;background-color:#fff;border-top:2px solid #d9dcdf;border-bottom:2px solid #d9dcdf;padding:0 56px;display:flex;flex-direction:column;justify-content:center;font-weight:900;font-stretch:92%;letter-spacing:-.03em;line-height:.98}
+/* the app */
+.app{background-color:#0f6a7b;color:#fff}
+.f{position:absolute;left:50%;transform:translateX(-50%) rotate(-4deg);top:470px;width:680px;border:14px solid #15171b;border-radius:78px;overflow:hidden;background-color:#15171b}
+.f img{display:block;width:100%;border-radius:64px}
+</style><body>
+<div class="p photo"><img src="../../about-carter.jpg"><div class=say><span>I’ve ridden Joker<br>131 times.</span></div>
+<svg class=ink><path d="M742 380C690 385 650 420 622 470M622 470l-4-44M622 470l40-20"/></svg><div class=m style="left:752px;top:318px;font-size:46px;transform:rotate(-3deg)">me, a month<br>before it<br>opened</div></div>
+<script>
+const P=h=>document.body.insertAdjacentHTML('beforeend',`<div class=p>${h}</div>`);
+const T=(cols,rows,head,n0=1)=>`<table><colgroup><col style="width:76px">${cols.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><tr><th></th>${cols.map((_,i)=>`<th>${'ABCDEFG'[i]}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr class="${r.k||(i===0&&head?'h':'')}"><td>${i+n0}</td>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const bar='<div class=top>coaster log.xlsx</div>',y=a=>Object.assign(a,{k:'y'});
+// 2: Nov 26, 2016. The other 17 rides of the day are not shown; these 39 are the Jokers.
+const J=[['Nov 26, 2016','','']];for(let r=0;r<13;r++)J.push(y([0,1,2].map(c=>`Joker &nbsp;<span style="color:#8a7a2c">#${c*13+r+1}</span>`)));for(let i=0;i<9;i++)J.push(['','','']);
+P(bar+T([335,335,334],J,1)+`<div class=big style="top:964px;height:386px;font-size:116px">39 of those were in one day.</div><svg class=ink><path d="M800 889C880 880 1010 884 1032 908C1050 940 950 957 860 955C770 953 722 934 738 910C750 894 800 888 850 887"/></svg>`);
+// 3: the first rows of the log.
+const R=[['Date','Coaster','Park'],['Apr 4, 2004','Flying Dragon Coaster','Pixieland'],['Apr 4, 2004','Flying Dragon Coaster','Pixieland'],['Apr 4, 2004','Flying Dragon Coaster','Pixieland'],['Jun 16, 2006','Tiger Trek','Oakland Zoo'],['Jun 16, 2006','Tiger Trek','Oakland Zoo']];y(R[1]);y(R[2]);y(R[3]);for(let i=0;i<17;i++)R.push(['','','']);
+P(bar+T([240,420,344],R,1)+`<div class=big style="top:770px;height:580px;font-size:112px"><div>I’ve logged every ride since.</div><div style="font-size:58px;font-weight:700;letter-spacing:-.015em;line-height:1.28;margin-top:36px;font-stretch:100%">2,476 rides<br>610 coasters<br>246 park days</div></div><svg class=ink><path d="M930 560C1010 540 1050 430 1000 340M1000 340l-6 42M1000 340l42 14"/></svg><div class=m style="left:470px;top:560px;font-size:54px;transform:rotate(-3deg)">my first credit.<br>went 3 times</div>`);
+// 4: the ranking, top and bottom.
+const K=[['Rank','Coaster','Park'],y([1,'Eejanaika','Fuji-Q Highland']),[2,'Steel Vengeance','Cedar Point'],[3,'Voyage','Holiday World'],[4,'Wildcat’s Revenge','Hersheypark'],[5,'Pantherian','Kings Dominion']];
+const B=[[606,'Mini Mouse','Luna Park'],[607,'Skyflyer','Deno’s Wonder Wheel'],[608,'Incredible Express','John’s Incredible Pizza'],[609,'Tiger Mike','Boomers!'],y([610,'Rocky Top Glider','Wilderness at the Smokies'])];
+P(bar+T([110,440,454],K,1)+`<div class=big style="top:480px;height:420px;font-size:140px">Then I ranked all 610.</div>`+T([110,440,454],B,0,607).replace('<table>','<table style="top:842px">')+`<svg class=ink><path d="M560 1290C520 1286 480 1270 446 1236M446 1236l6 40M446 1236l40 6"/></svg><div class=m style="left:580px;top:1252px;font-size:54px;transform:rotate(-2deg)">sorry buddy</div>`);
+document.body.insertAdjacentHTML('beforeend',`<div class="p app"><div style="position:absolute;left:60px;right:60px;top:80px;font-weight:900;font-stretch:92%;font-size:124px;line-height:.98;letter-spacing:-.03em">So I made it<br>an app.</div><div class=m style="color:#ffcc1f;left:66px;top:352px;font-size:52px;transform:rotate(-2deg)">free on iPhone + Android</div><div class=f><img src=../store-screenshots/screens/1-track.png></div></div>`);
+</script>
