@@ -7073,3 +7073,8 @@ move now: `RIDER_SLUGS` in the Worker. A new table holding a rider's slug goes i
 /api/account/delete. Also the "@name" credit on
 photos, the reviewer columns, and riders named inside coaster_deleted rows. Leftovers from the five
 earlier renames were moved by migration 534 (Carter: "move everything in every instance").
+
+### Two Midwest trips copied to Cole, Sean and Max (2026-12-23)
+July 24-30, 2020 and July 21-24, 2021, from Carter's log (migration 535). Their one ride per coaster
+became the trip's first lap, so credits did not change; only rerides were added. Cole and Max:
+Renegade once, Excalibur five times (Carter). Max has no The Racer (Blue) credit, so it was not copied.
