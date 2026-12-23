@@ -192,6 +192,8 @@ No `site-updates.json` entry for data (see above).
   name, park, type (Steel/Wood), manu, model, h (ft), s (mph), l (ft), inv, dur
   (seconds), yr, opened, openedPrec, closed, closedPrec, laps (1). Dates are
   `YYYY-MM-DD`/`day`, `YYYY-MM`/`month`, or `YYYY`/`year`; NULL what you don't know.
+- **Never reuse a deleted id:** if the newest coasters were just merged or deleted, `MAX(id) + 1`
+  hands their ids out again and old activity rows claim the new ride. Copy 538's id expression.
 - **Activity:** a `coaster_added` row for each new coaster (copy 167's statement),
   with `'via', 'sql'` in its `json_object(...)` detail: without it the coaster lands in
   the Sources review's "Added by riders" tab (Carter, 2026-12-11: "don't need them to
