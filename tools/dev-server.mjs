@@ -301,7 +301,10 @@ createServer(async (req, res) => {
   if (!extname(p)) p += ".html";
 
   const file = join(ROOT, p);
-  if (!file.startsWith(ROOT) || !existsSync(file)) { res.writeHead(404).end("not found"); return; }
+  if (!file.startsWith(ROOT) || !existsSync(file)) {
+    // The Worker answers a page address that is nothing with 404.html.
+    if (extname(p) === ".html" && !extname(url.pathname)) { res.writeHead(404, { "content-type": "text/html" }).end(readFileSync(join(ROOT, "404.html"))); return; }
+    res.writeHead(404).end("not found"); return; }
   res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream",
                        "cache-control": "no-store" });
   let out = readFileSync(file);

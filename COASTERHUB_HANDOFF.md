@@ -7017,3 +7017,5 @@ numbers read credits, ranked, rides.
   foreground, so any build gets it. The iPhone drew its own banner; builds whose user agent
   says CHPop/1 have that turned off (presentationOptions) and get ours, older ones keep
   the banner, so nobody gets both. /admin has Preview, Send now and Send in 8 seconds.
+- **404.html is served by the Worker**, not by wrangler's `not_found_handling`: that setting
+  answers page visits without running the Worker, so /trip/<name> would show it too.

@@ -4260,6 +4260,14 @@ export default {
           const alt = await env.ASSETS.fetch(new Request(new URL(page, request.url).toString(), request));
           if (alt.ok) return devSkin(await withPreview(alt, path, env), env);
         }
+        // Page not found (Carter, 2026-12-22): 404.html, still answering 404.
+        // Here and not as wrangler's not_found_handling, which answers a page
+        // visit WITHOUT running this Worker: /trip/<name> would stop opening.
+        // A fresh request, or the browser's If-None-Match could get a 304.
+        if (!/\.[a-z0-9]{2,5}$/i.test(path)) {
+          const nf = await env.ASSETS.fetch(new Request(new URL("/404", request.url).toString(), { headers: { accept: "text/html" } }));
+          if (nf.ok) return new Response(request.method === "HEAD" ? null : nf.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+        }
       }
       return devSkin(path.startsWith("/park/") || path.startsWith("/user/") ? await withPreview(res, path, env) : res, env);
     }
