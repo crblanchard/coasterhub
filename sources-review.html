@@ -101,7 +101,9 @@
   .addc .aboveall{margin-left:auto;font-size:.82rem}
   .facts1{display:block;margin:3px 0 0;font-size:.82rem;color:var(--fg);font-variant-numeric:tabular-nums}
   .facts1.none{color:var(--muted);font-style:italic}
-  .mdc .mdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
+  .mdc .mdrow,.ra .mdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
+  .ra .mdrow[hidden],.ra .ra-any[hidden]{display:none}
+  .ra .mdrow select,.ra .mdrow input{flex:1 1 220px;max-width:420px;min-width:0;font-family:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background-color:var(--well);color:var(--fg)}
   .mdc .md-in{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--fg)}
   .mdc .mdtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
   .mdc .mdtag.have{color:var(--accent2)}
@@ -309,7 +311,7 @@ const TABS = {
   // Coasters riders added with Add (Carter, 2026-12-02): approve leaves it,
   // reject deletes it (and the credit, from whoever logged it).
   riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
-    p: 'Every coaster a rider put on the list with Add, newest first. Approve leaves it as it is (fix its details on its page with Edit) and takes it off this list; Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
+    p: 'Every coaster a rider put on the list with Add, newest first. Approve leaves it as it is (fix its details on its page with Edit) and takes it off this list; Merge is for one the site already has: everyone&rsquo;s credits, rankings and dates move to the right coaster and this one goes. Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
     f: [['', 'All'], ['bare', 'Name only (no maker or dates)']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
     p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no maker, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article, and they arrive here on the next Monday refresh.',
@@ -614,7 +616,8 @@ const VIEW = {
     + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
     + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
     + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'nobody has it saved') + '</small>'
-    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>Approve</button><button type="button" class="ghost sm" data-rano>Reject</button></div></div>').join('') + '</div>',
+    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>Approve</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button><button type="button" class="ghost sm" data-rano>Reject</button></div>'
+    + '<div class="mdrow ramerge" hidden></div></div>').join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
     '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
     + '<a class="go" target="_blank" rel="noopener" href="https://coasterpedia.net/w/index.php?search=' + encodeURIComponent(r.name) + '">Coasterpedia</a> · '
@@ -753,6 +756,49 @@ document.addEventListener('change', e => {
   if (e.target.classList.contains('add-tick')) { (e.target.checked ? TICK : UNTICK).add(k); (e.target.checked ? UNTICK : TICK).delete(k); }
   if (e.target.classList.contains('add-rename')) { const v = e.target.value.trim(); if (v) { RENAME[k] = v; TICK.add(k); UNTICK.delete(k); } else delete RENAME[k]; render(); return; }
   $('bulk').textContent = 'Add all ticked (' + fmt(LIST.filter(ticked).length) + ')';
+});
+// Merge a rider's add into the coaster it really is (Carter, 2026-12-23). The
+// park's coasters come best guess first, former names counted; "Another park"
+// searches the whole site. The typed name is not kept as a former name.
+function likeness(a, b) {
+  const g = t => { const x = String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''), o = new Set(); for (let i = 0; i < x.length - 1; i++) o.add(x.slice(i, i + 2)); return o; };
+  const p = g(a), q = g(b); let n = 0; p.forEach(v => { if (q.has(v)) n++; });
+  return p.size + q.size ? 2 * n / (p.size + q.size) : 0;
+}
+const anyLabel = c => c.name + ' (' + c.park + ')';
+function mergeRow(x, row) {
+  const best = (x.same || []).map(c => {
+    const hit = [c.name].concat(c.aka).map(n => ({ n, s: likeness(x.name, n) })).sort((a, b) => b.s - a.s)[0];
+    return { c, s: hit.s, old: hit.n !== c.name && hit.s >= .5 ? hit.n : '' };
+  }).sort((a, b) => b.s - a.s || a.c.name.localeCompare(b.c.name));
+  const sure = best[0] && best[0].s >= .5;
+  row.innerHTML = '<select class="ra-to" aria-label="Merge into"><option value="">Merge into\u2026</option>'
+    + best.map((b, i) => '<option value="' + b.c.id + '"' + (sure && !i ? ' selected' : '') + '>' + esc(b.c.name) + (b.old ? ' (was ' + esc(b.old) + ')' : '') + (b.c.closed ? ' \u00b7 closed' : '') + '</option>').join('')
+    + '<option value="any">Another park\u2026</option></select>'
+    + '<input class="ra-any" list="coasters-dl" placeholder="Search every coaster\u2026" aria-label="Search every coaster" hidden>'
+    + '<button type="button" class="btn sm" data-rago>Merge</button>';
+  row.hidden = false;
+}
+document.addEventListener('change', e => {
+  if (!e.target.classList.contains('ra-to')) return;
+  const box = e.target.parentNode.querySelector('.ra-any'); box.hidden = e.target.value !== 'any';
+  if (box.hidden) return;
+  if (!document.getElementById('coasters-dl')) {
+    const dl = document.createElement('datalist'); dl.id = 'coasters-dl';
+    dl.innerHTML = Object.values(BYPARK).flat().map(c => '<option value="' + esc(anyLabel(c)) + '">').join('');
+    document.body.appendChild(dl);
+  }
+  box.focus();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ramg],[data-rago]'); if (!b) return;
+  const card = b.closest('.ra'), id = +card.dataset.id, x = (D.riderAdds || []).find(r => r.id === id), row = card.querySelector('.ramerge'); if (!x) return;
+  if (b.hasAttribute('data-ramg')) { if (row.hidden) mergeRow(x, row); else row.hidden = true; return; }
+  const v = row.querySelector('.ra-to').value, typed = row.querySelector('.ra-any').value.trim().toLowerCase();
+  const to = v === 'any' ? Object.values(BYPARK).flat().find(c => c.id !== id && anyLabel(c).toLowerCase() === typed) : (x.same || []).find(c => c.id === +v);
+  if (!to) return alert('Pick the coaster it really is first.');
+  if (!confirm('Merge ' + x.name + ' into ' + to.name + (to.park ? ' (' + to.park + ')' : '') + '?\n\n' + (x.riders.length ? x.riders.join(', ') + ' will have ' + to.name + ' instead.' : 'Nobody has it saved yet.'))) return;
+  act('riderAdds', x, () => post('/api/merge', { from: id, to: to.id, alias: false }));
 });
 // Models: Use / Skip one, or Use all shown (each box as it reads now).
 document.addEventListener('input', e => { if (e.target.classList.contains('md-in')) { const card = e.target.closest('.mdc'); MEDIT[card.dataset.id] = e.target.value; modelTag(card); } });

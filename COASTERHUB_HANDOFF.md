@@ -7111,3 +7111,9 @@ Carter: "still consistently getting screens like this while I'm logged in just f
 and /edit are `hidden` in the markup now and shown only once /api/auth/me says nobody is signed in; start any new gate hidden too.
 The header circle and the Me tab draw the last answer from `ch_face` at once (app.js `withFace`), then correct it. It is for
 drawing only. A failed /api/auth/me (5xx, offline) no longer clears `ch_me`; signing out clears both.
+
+### Merge on "Added by riders" (2026-12-23)
+Carter asked for a merge button beside Approve / Reject. It lists the park's coasters best guess first, former names counted, plus
+"Another park…". It posts `alias:false` to /api/merge, so the rider's typo does not become a former name. Two things found on the way:
+a page still holding a merged-away id used to fail to save ("unknown coaster id"); `mergedInto` now follows the merge for rides, day edits
+and rankings. And a site add used `MAX(id)+1`, so merging the newest coaster handed its id to the next one; use `NEXT_COASTER_ID`.

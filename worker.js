@@ -2091,8 +2091,15 @@ async function getRiderAdds(env) {
     "AND NOT EXISTS (SELECT 1 FROM parks p WHERE p.name = c.park AND p.travel = 1))) " +
     "ORDER BY a.at DESC LIMIT 500").all()).results || [];
   const seen = new Set();
-  return rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id))
-    .map(r => ({ ...r, riders: r.riders ? String(r.riders).split(",") : [] }));
+  const list = rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id));
+  // The park's other coasters with their former names, for the Merge button's
+  // pick list ("Mic doogans motocoaster" is Lost Mine Mayhem's old name).
+  const parks = [...new Set(list.map(r => r.park).filter(Boolean))].slice(0, 80), at = {};
+  if (parks.length) for (const c of (await env.DB.prepare(
+    "SELECT c.id, c.name, c.park, c.closed, (SELECT group_concat(a.former_name, '|') FROM coaster_aliases a WHERE a.coaster_id = c.id) AS aka " +
+    "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name").bind(...parks).all()).results || [])
+    (at[c.park] = at[c.park] || []).push({ id: c.id, name: c.name, closed: c.closed, aka: c.aka ? String(c.aka).split("|") : [] });
+  return list.map(r => ({ ...r, riders: r.riders ? String(r.riders).split(",") : [], same: (at[r.park] || []).filter(c => c.id !== r.id) }));
 }
 
 // Models to suggest (Carter, 2026-11-25: "what other coasters don't have
@@ -2357,7 +2364,7 @@ async function addOpenCoaster(env, acct, park, name, refs, day) {
   // The id is taken inside the insert: read first, two adds at once got the
   // same one and the second failed (2026-12-22).
   const nid = (await env.DB.prepare(
-    "INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, laps, yr, opened, openedPrec, closed, closedPrec) VALUES ((SELECT COALESCE(MAX(id), 0) + 1 FROM coasters), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?) RETURNING id")
+    "INSERT INTO coasters (id, name, park, type, manu, model, h, s, l, inv, dur, laps, yr, opened, openedPrec, closed, closedPrec) VALUES (" + NEXT_COASTER_ID + ", ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?) RETURNING id")
     .bind(name, park, g("type"), g("manu"), model, num("h"), num("s"), num("l"), num("inv"), num("dur"),
           opened ? +String(opened).slice(0, 4) : null, opened, opened ? (facts.opened.prec || precOf(opened)) : null,
           closed, closed ? (facts.closed.prec || precOf(closed)) : null).first()).id;
@@ -3308,6 +3315,31 @@ async function knownCoasterIds(env, ids) {
   return known;
 }
 
+// A coaster merged away while somebody had a page open (Carter, 2026-12-23: a
+// rider's typo merged while they were still logging it): the id they send is
+// gone, and the merge's activity row says where it went. Map(old id -> living
+// id) for the ids that are not on the list and can be followed.
+async function mergedInto(env, ids) {
+  const known = await knownCoasterIds(env, ids), out = new Map();
+  for (const id of ids.filter((i) => !known.has(i)).slice(0, 20)) {
+    let at = id;
+    for (let hop = 0; hop < 5; hop++) {
+      const m = await env.DB.prepare(
+        "SELECT json_extract(detail, '$.to') AS t FROM activity WHERE kind = 'coaster_merged' AND json_extract(detail, '$.from') = ? ORDER BY id DESC LIMIT 1"
+      ).bind(at).first().catch(() => null);
+      if (!m || !m.t) break;
+      at = Number(m.t);
+      if ((await knownCoasterIds(env, [at])).has(at)) { out.set(id, at); break; }
+    }
+  }
+  return out;
+}
+
+// The next coaster id, for use inside an INSERT: past every id ever added, so a
+// merged or deleted coaster's number is never given to a new ride.
+const NEXT_COASTER_ID = "(SELECT MAX((SELECT COALESCE(MAX(id), 0) FROM coasters), " +
+  "(SELECT COALESCE(MAX(json_extract(detail, '$.id')), 0) FROM activity WHERE kind = 'coaster_added')) + 1)";
+
 // Credits are the headline number (distinct rides — a relocated coaster's two
 // rows are one, see getSummary); rides counts the laps.
 async function userTotal(env, slug) {
@@ -3371,6 +3403,9 @@ async function editDay(env, b) {
     if (!Number.isFinite(n) || n < 1) n = 1;
     if (n > 50) n = 50;                          // the same laps clamp as addRides
     want.set(c, (want.get(c) || 0) + n);
+  }
+  for (const [was, now] of await mergedInto(env, [...want.keys()])) {
+    want.set(now, (want.get(now) || 0) + want.get(was)); want.delete(was);
   }
   const ids = [...want.keys()];
   if (ids.length) {
@@ -3449,6 +3484,8 @@ async function addRides(env, b) {
     if (extra > 500) extra = 500;
     norm.push({ c: c, n: n, extra: extra });
   }
+  const went = await mergedInto(env, [...new Set(norm.map(e => e.c))]);
+  for (const e of norm) if (went.has(e.c)) e.c = went.get(e.c);
 
   const ids = [...new Set(norm.map(e => e.c))];
   const known = await knownCoasterIds(env, ids);
@@ -4011,9 +4048,11 @@ async function putRankings(env, slug, body) {
   if (raw.length > 5000) return { bad: [400, "order too long"] };
 
   const seen = new Set(), order = [];
+  const went = await mergedInto(env, [...new Set(raw.map(Number).filter((i) => Number.isInteger(i) && i > 0))]);
   for (const v of raw) {
-    const id = Number(v);
+    let id = Number(v);
     if (!Number.isInteger(id) || id <= 0) return { bad: [400, "bad coaster id: " + v] };
+    if (went.has(id)) id = went.get(id);
     if (seen.has(id)) continue;            // a coaster can only sit in one place
     seen.add(id); order.push(id);
   }
@@ -6267,13 +6306,11 @@ export default {
       if (request.method === "POST" && path === "/api/coaster") {
         const b = await request.json();
         if (typeof b.opened === "string" && /^\d{4}/.test(b.opened)) b.yr = Number(b.opened.slice(0, 4));
-        const row = await env.DB.prepare("SELECT COALESCE(MAX(id),0)+1 AS nid FROM coasters").first();
-        const id = row.nid;
-        await env.DB.prepare(
-          "INSERT INTO coasters (id,name,park,type,manu,model,h,s,l,inv,dur,laps,yr,opened,openedPrec,closed,closedPrec) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
-        ).bind(id, b.name??null, b.park??null, b.type??"Steel", b.manu??null, b.model??null,
+        const id = (await env.DB.prepare(
+          "INSERT INTO coasters (id,name,park,type,manu,model,h,s,l,inv,dur,laps,yr,opened,openedPrec,closed,closedPrec) VALUES (" + NEXT_COASTER_ID + ",?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id"
+        ).bind(b.name??null, b.park??null, b.type??"Steel", b.manu??null, b.model??null,
           b.h??null, b.s??null, b.l??null, b.inv??null, b.dur??null, b.laps??1, b.yr??null,
-          b.opened??null, b.openedPrec??null, b.closed??null, b.closedPrec??null).run();
+          b.opened??null, b.openedPrec??null, b.closed??null, b.closedPrec??null).first()).id;
         // Who added it (2026-12-02): a rider's add goes to the Sources review's
         // "Added by riders" tab, and that tab wants to say whose it was.
         await recordActivity(env, "coaster_added",
@@ -6464,7 +6501,9 @@ export default {
           env.DB.prepare("DELETE FROM coaster_aliases WHERE coaster_id = ?").bind(from),
           env.DB.prepare("DELETE FROM coasters WHERE id = ?").bind(from),
         ];
-        const rec = src && recordAlias(env, to, src.name, "merge");
+        // alias:false = the name was a rider's typo or duplicate, never a name
+        // the ride had (the Sources review's Merge, 2026-12-23).
+        const rec = src && body.alias !== false && recordAlias(env, to, src.name, "merge");
         if (rec) batch.unshift(rec);
         await env.DB.batch(batch);
 

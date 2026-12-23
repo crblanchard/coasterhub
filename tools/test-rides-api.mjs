@@ -2439,6 +2439,18 @@ async function main() {
       const d = JSON.parse(e.detail);
       check("a merge records its ids as numbers, whatever it was sent",
         d.from === 3 && d.to === 1, e.detail);
+      // A page still holding the merged-away id saves onto the survivor, and
+      // the dead id is never handed to a new coaster (2026-12-23).
+      const who = rows(db2, "SELECT slug FROM users LIMIT 1")[0].slug;
+      const sv = await call(db2, "POST", "/api/rides", { token: PW, body: { user: who, d: "2026-01-02", entries: [{ c: 3, n: 1 }] } });
+      check("a ride saved on a merged-away coaster lands on the survivor", sv.status === 200 &&
+        rows(db2, "SELECT coaster_id AS c FROM rides WHERE d='2026-01-02'").map((r) => r.c).join() === "1", sv.status + "");
+      const n1 = (await (await call(db2, "POST", "/api/coaster", { token: PW, body: { name: "Tipo", park: "P" } })).json?.()) || rows(db2, "SELECT MAX(id) AS id FROM coasters")[0];
+      await call(db2, "POST", "/api/merge", { token: PW, body: { from: n1.id, to: 1, alias: false } });
+      check("alias:false keeps the typo out of the former names",
+        rows(db2, "SELECT 1 FROM coaster_aliases WHERE former_name='Tipo'").length === 0);
+      await call(db2, "POST", "/api/coaster", { token: PW, body: { name: "Next", park: "P" } });
+      check("a merged-away id is not reused", rows(db2, "SELECT id FROM coasters WHERE name='Next'")[0].id === n1.id + 1);
       const r2 = await call(db2, "POST", "/api/merge", { token: PW, body: { from: "x", to: 1 } });
       check("...and a non-numeric id is a 400", r2.status === 400, r2.status + "");
     }
