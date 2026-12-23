@@ -7003,8 +7003,8 @@ numbers read credits, ranked, rides.
 - **/trip works without Leaflet** (its CDN down or blocked): `NOMAP` hides the map.
 - `CoasterHub.yearSpan(a, b)`: "1984", not "1984–1984".
 - **Home's bottom is two sections, not three** (Carter: "it's just not that great", then
-  "I think that's good ... park ticket still 5"): Park days (five tickets, opens on
-  Everyone) and Updates (four lines, opens on Friends), each with a Friends | Everyone
+  "I think that's good ... park ticket still 5"): Park days (five tickets) and
+  Updates (four lines), both opening on Friends (Carter, 2026-12-22), each with a Friends | Everyone
   switch (`lower()` in index.html). You & friends was the same feed as Updates, filtered.
   Rides rows are left out of Home's Updates: the tickets are above. Following nobody or
   signed out: everyone's, no switch.

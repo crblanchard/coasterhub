@@ -631,7 +631,7 @@ window.HERO_V = '2026-12-20a';
        (CoasterHub.parkDays), everyone's or yours and your friends'. -->
   <div id="pdays_wrap" hidden>
     <div class="swhead"><h2 class="sec">Park days</h2>
-      <span class="rsw" id="pd_sw" hidden><a role="button" tabindex="0" data-v="friends">Friends</a><a role="button" tabindex="0" data-v="all" class="on">Everyone</a></span></div>
+      <span class="rsw" id="pd_sw" hidden><a role="button" tabindex="0" data-v="friends" class="on">Friends</a><a role="button" tabindex="0" data-v="all">Everyone</a></span></div>
     <div class="mlist vlist" id="pdays"></div>
     <div class="mlist vlist" id="pdays_f" hidden></div>
     <p class="more"><a href="/park-days" id="pd_more">All park days &rarr;</a></p>
@@ -1124,10 +1124,6 @@ CoasterHub.fetchUsers().then(function(){
   lower(null);
 });
 
-// Latest park days (see the markup). Nothing to show, or no answer: no heading.
-CoasterHub.parkDays(document.getElementById('pdays'), 5).then(function(n){
-  document.getElementById('pdays_wrap').hidden = !n;
-}).catch(function(){});
 // Park days and Updates each switch between Friends and Everyone once you follow
 // somebody (`circle`: you and them); with nobody, everyone's and no switch.
 var LOWER = false;
@@ -1143,11 +1139,18 @@ function lower(circle){
     $('up_more').href = v === 'friends' ? '/updates' : '/updates#everything';
   }
   function days(v){
-    var f = v === 'friends', box = $('pdays_f');
-    if (f && !done.days) { done.days = 1; box.innerHTML = '<div class="pdnone">Loading&hellip;</div>';
-      CoasterHub.parkDays(box, 5, circle).then(function(n){ if (!n) box.innerHTML = '<div class="pdnone">No park days from you or your friends yet.</div>'; })
-        .catch(function(){ done.days = 0; box.innerHTML = '<div class="pdnone">Couldn\u2019t load this.</div>'; }); }
-    box.hidden = !f; $('pdays').hidden = f;
+    var f = v === 'friends', box = $(f ? 'pdays_f' : 'pdays'), k = 'd' + v, first = !done.days; done.days = 1;
+    if (!done[k]) { done[k] = 1;
+      if (!first) box.innerHTML = '<div class="pdnone">Loading&hellip;</div>';
+      CoasterHub.parkDays(box, 5, f ? circle : null).then(function(n){
+        // Opened on Friends and they have none: everyone's instead.
+        if (!n && f && first) { $('pd_sw').querySelector('[data-v=all]').click(); return; }
+        if (!n && !f && first) return;   // nothing at all: no heading
+        if (!n) box.innerHTML = '<div class="pdnone">No park days' + (f ? ' from you or your friends' : '') + ' yet.</div>';
+        $('pdays_wrap').hidden = false;
+      }).catch(function(){ done[k] = 0; if (first && !circle) return;
+        box.innerHTML = '<div class="pdnone">Couldn\u2019t load this.</div>'; $('pdays_wrap').hidden = false; }); }
+    $('pdays_f').hidden = !f; $('pdays').hidden = f;
     $('pd_more').href = f ? '/park-days#friends' : '/park-days';
   }
   function sw(el, fn){
@@ -1161,7 +1164,7 @@ function lower(circle){
     el.addEventListener('click', pick); el.addEventListener('keydown', pick);
   }
   if (circle) { sw($('up_sw'), feed); sw($('pd_sw'), days); }
-  feed(circle ? 'friends' : 'all');
+  feed(circle ? 'friends' : 'all'); days(circle ? 'friends' : 'all');
 }
 
 // A new credit since your last visit sends the skyline's train round once: up
