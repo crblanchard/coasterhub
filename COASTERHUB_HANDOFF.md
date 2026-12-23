@@ -7019,3 +7019,8 @@ numbers read credits, ranked, rides.
   the banner, so nobody gets both. /admin has Preview, Send now and Send in 8 seconds.
 - **404.html is served by the Worker**, not by wrangler's `not_found_handling`: that setting
   answers page visits without running the Worker, so /trip/<name> would show it too.
+- **Instagram story pictures** (Carter, 2026-12-22): `story.js`, loaded on demand by
+  profile.html (`story('profile')` / `story('passport')`), drawn on a canvas on the phone.
+  Own page only. It opens the share sheet with the picture; opening Instagram's story
+  editor directly needs a Meta app ID plus native code in both apps, not done.
+  Android's app web view cannot share files, so it opens `?story=` in a browser tab.

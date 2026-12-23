@@ -12,7 +12,7 @@
 <base href="/">
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
-<link rel="stylesheet" href="/style.css?v=20261223a">
+<link rel="stylesheet" href="/style.css?v=20261223b">
 <link rel="stylesheet" href="/lists.css?v=20261223a">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -49,6 +49,8 @@
   .season .sfig div:first-child{border-left:0}
   .season .sfig b{display:block;font-size:1.5rem;font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums;line-height:1.1}
   .season .sfig span{display:block;color:var(--muted);font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
+  .season .sstory{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:10px 14px;border:0;border-top:1px solid var(--line);background-color:transparent;color:var(--fg);font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  .season .sstory:hover{background-color:var(--soft)}
   .season .slines{margin:0;padding:12px 18px 14px;list-style:none}
   /* A season pass (Carter, 2026-11-22: "season yes"): the figures are the tear-off
      strip — a dashed perforation under the title with a notch cut at each end,
@@ -1049,7 +1051,15 @@ function mountShare(slug, name, mine){
   var b=document.createElement('button'); b.type='button'; b.className='sharebtn'; b.id='hero_share';
   b.setAttribute('aria-label','Share this profile'); b.innerHTML=SHARE_ICON;
   end.insertBefore(b, end.firstChild);
+  // Your own page: a story picture or the link. Anyone else's: the link.
   b.onclick=function(){
+    if(!mine) return link();
+    CoasterHub.actionSheet('Share your profile', [
+      { label:'Instagram story', run:function(){ story('profile'); } },
+      { label:'Send a link', run:link }
+    ]);
+  };
+  function link(){
     var url='https://coasterhub.org/user/'+encodeURIComponent(slug);
     var title=(mine?'My':name+'’s')+' coaster count on Coaster Hub';
     var P=window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
@@ -1058,7 +1068,24 @@ function mountShare(slug, name, mine){
     var done=function(){ CoasterHub.toast('<span>Link copied.</span>'); };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('Copy this link:', url); });
     else prompt('Copy this link:', url);
-  };
+  }
+}
+
+// The story pictures (story.js, 2026-12-22), loaded the first time one is asked
+// for. STORY.profile is filled by render(), STORY.passport by the season card.
+var STORY={}, STORY_P=null;
+function story(kind){
+  if(!STORY[kind]) return;
+  STORY_P=STORY_P||new Promise(function(ok,no){
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261223a'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    document.head.appendChild(sc);
+  });
+  var slug=CoasterHub.currentUser();
+  Promise.all([STORY[kind](), STORY_P]).then(function(r){
+    var d=r[0];
+    d.slug=slug; d.name=d.name||slug; d.tint=(CoasterHub.tint(slug).match(/#[0-9a-f]+/i)||[])[0];
+    window.CoasterHubStory.open(kind, d);
+  }).catch(function(){ CoasterHub.toast('<span>Could not make the picture. Check your connection.</span>'); });
 }
 
 var BLOCKED=false;
@@ -1129,6 +1156,17 @@ function render(s){
   document.getElementById('loading').style.display='none';
   document.getElementById('content').style.display='block';
   const k=s.kpi, has=s.has||{activity:true,rideCounts:true};
+  STORY.profile=function(){
+    return CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; }).then(function(j){
+      var by=s.coastersById||{}, top=((j&&j.order)||[]).map(function(id){ return by[id]; }).filter(Boolean).slice(0,5), R=s.records||{};
+      var rec=[['Tallest','tallest'],['Fastest','fastest'],['Longest','longest']].filter(function(r){ return R[r[1]]; });
+      return { name:s.userName, avatar:s.avatar||'', credits:k.credits,
+        figs:(k.rides&&k.rides>k.credits?[[k.rides,'Rides','Ride']]:[]).concat([[k.parks,'Parks','Park'],[k.countries,'Countries','Country']]),
+        rowsTitle:top.length>=3?'My top '+top.length:'Records',
+        rows:top.length>=3?top.map(function(c,i){ return [i+1,c.name,CoasterHub.parkName(c.park)]; })
+          :rec.map(function(r){ var v=R[r[1]]; return [r[0],v.name,Number(v.val).toLocaleString()+' '+v.unit]; }) };
+    });
+  };
   // Whose count is this? "my" for Carter, "<Name>'s" for a friend.
   const name=esc(s.userName||'Carter');
   const mine=false;
@@ -1551,10 +1589,31 @@ function render(s){
     if(newParks) lines.push('<b>'+newParks+'</b> first-time park'+(newParks===1?'':'s'));
     var last=Object.keys(days).sort().pop();
     document.getElementById('season').innerHTML='<div class="shd"><h2>'+(done?Y+' in review':'Your '+Y+' Passport').replace('Your ',mine?'Your ':esc(s.userName||'Their')+'\u2019s ')+'</h2>'
-      +(done?'':'<span>Last day '+fmt(last)+'</span>')+'</div>'
+      +'<span>'+(done?'':'Last day '+fmt(last))+'</span></div>'
       +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1])+'</span></div>'; }).join('')+'</div>'
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
     document.getElementById('sec_season').hidden=false;
+    // The story picture: these figures, and the parks visited most as stamps.
+    STORY.passport=function(){
+      var ps=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || Object.keys(parkDays[b]).sort().pop().localeCompare(Object.keys(parkDays[a]).sort().pop()); });
+      return Promise.resolve({ name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, stamps:ps.slice(0,3).map(function(p){
+        var ds=Object.keys(parkDays[p]).sort(); return { name:CoasterHub.parkName(p), note:ds.length>1?ds.length+' days':fmt(ds[0]) }; }) });
+    };
+    // Your own page only: render() has drawn this before it knows who you are.
+    CoasterHub.me().then(function(a){
+      if(!a || !a.slug || a.slug!==CoasterHub.currentUser()) return;
+      var sb=document.createElement('button'); sb.type='button'; sb.className='sstory';
+      sb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Share to Instagram story';
+      sb.onclick=function(){ story('passport'); };
+      document.getElementById('season').appendChild(sb);
+    }).catch(function(){});
+  })();
+
+  // The Android app opens the picture in a browser tab (story.js says why).
+  (function(){
+    var k=new URLSearchParams(location.search).get('story');
+    if(k!=='profile' && k!=='passport') return;
+    history.replaceState(null,'',location.pathname); story(k);
   })();
 
   // Lost credits (Carter, 2026-11-17): every ride this rider has done that is
