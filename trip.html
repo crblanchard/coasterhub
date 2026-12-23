@@ -75,7 +75,7 @@
   body.tbig #tmap{position:fixed !important;top:0;left:0;right:0;bottom:0;height:auto;z-index:3000;border-radius:0;border-width:0}
   body.tbig .bigopen{display:none}
   /* Leaflet writes position:relative onto the map itself, hence the !important. */
-  .bigpanel{position:fixed;z-index:3001;top:12px;right:12px;width:340px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;
+  .bigpanel{position:fixed;z-index:3001;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:340px;max-height:calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;
     background-color:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
   .bigpanel[hidden],.bighead[hidden]{display:none}
   .bph{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--soft)}
@@ -118,7 +118,7 @@
   @media (max-width:640px){ .bpc{padding-left:40px} }
   /* The trip's own bar across the top: name, parks and miles, who is going and
      what each of them gains. */
-  .bighead{position:fixed;z-index:3001;top:12px;left:12px;width:min(520px, calc(100% - 388px));display:flex;flex-direction:column;gap:10px;padding:14px 14px 14px 18px;
+  .bighead{position:fixed;z-index:3001;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:min(520px, calc(100% - 388px));display:flex;flex-direction:column;gap:10px;padding:14px 14px 14px 18px;
     background-color:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.28);box-sizing:border-box}
   .bhtop,.bhbot{display:flex;align-items:center;gap:10px}
   .bhn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -153,7 +153,7 @@
   .bclose{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
     background-color:var(--soft);color:var(--fg);border:1px solid var(--line)}
   .bclose:hover{border-color:var(--accent2);color:var(--accent2)}
-  body.tbig .leaflet-top.leaflet-left{top:150px}
+  body.tbig .leaflet-top.leaflet-left{top:calc(150px + env(safe-area-inset-top,0px))}
   /* /map's park discs, in the planner's colours: yellow with a count of new
      credits, a muted ring where there is nothing new. */
   .leaflet-div-icon.pk{background:none;border:0}
