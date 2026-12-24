@@ -7262,3 +7262,7 @@ Riders kept asking how to remove a credit. The You card on a coaster's page now 
 Add past credits (/welcome?add=1): the checks already in your count were locked; unchecking one now asks, then removes it (Carter: "yes let people
 uncheck them"). Same for a check saved earlier in the run. Proposed, not decided: Remove in every opened row, a
 "Remove credits" button beside Add missing credits, and Undo.
+
+### 2026-12-24: Global pull toward the average halved
+`m` in app.js globalScores is half what it was. Falcons Flight (3 lists, all #1) went #38 -> #21. Carter picked half over 30% less (#32, top 3
+unchanged) knowing it puts Eejanaika (13 lists) over VelociCoaster (100) and Dinoconda (5) at #9. A quarter would let three lists reach #6: too far.
