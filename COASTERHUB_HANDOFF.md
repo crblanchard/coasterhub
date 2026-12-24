@@ -7266,3 +7266,7 @@ uncheck them"). Same for a check saved earlier in the run. Proposed, not decided
 ### 2026-12-24: Global pull toward the average halved
 `m` in app.js globalScores is half what it was. Falcons Flight (3 lists, all #1) went #38 -> #21. Carter picked half over 30% less (#32, top 3
 unchanged) knowing it puts Eejanaika (13 lists) over VelociCoaster (100) and Dinoconda (5) at #9. A quarter would let three lists reach #6: too far.
+
+### 2026-12-24: desktop profile header, skyline uncovered
+Buttons are one row across the top, the numbers sit left of the skyline (profile.html, 641px+). Three buttons used to run down over it
+(Carter: "should we reformat this don't cover the skyline maybe?"). 641-799px drops the skyline; phones unchanged.

@@ -259,9 +259,28 @@
      (Carter, 2026-09-26: "make 562/2394/231 to the left of all the buttons to
      save space"). A phone keeps the stack — style.css's 640px rule. */
   @media (min-width:641px){
-    .herotop.split .herocount{display:flex;align-items:center;gap:32px}
+    /* Since 2026-12-24 the buttons are one row across the top and the numbers
+       sit left of the skyline, so nothing covers it (Carter: "don't cover the
+       skyline maybe?"). 275px is the skyline's width at its full 120px. */
+    .herotop.split .herocount{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-end;gap:18px}
     .herotop.split .herocount h1{margin:0}
-    .herotop.split .herocount .heroacts{margin-top:0}
+    .herotop.split .herocount .statrow{padding-right:300px}
+    .herotop.split .herocount .heroacts{margin-top:0;flex-direction:row;justify-content:flex-end;align-items:stretch}
+    .herotop.split .herocount .heroacts .btn{width:auto;min-width:104px;min-height:44px;padding:10px 18px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+    .herotop.split .herocount .heroacts .btn[hidden]{display:none}
+    /* Side by side at any width: a long name wraps instead of the numbers dropping. */
+    .herotop.split{flex-wrap:nowrap}
+    .herotop.split .herocount{flex:none}
+  }
+  @media (min-width:641px) and (max-width:1000px){
+    .herotop.split{column-gap:20px}
+    .herotop.split .herocount h1{font-size:1.45rem}
+    .herotop.split .herocount .heroacts .btn{min-width:0;padding:10px 13px;font-size:.86rem}
+  }
+  /* A small tablet has no room beside the numbers for it. */
+  @media (min-width:641px) and (max-width:799px){
+    .herotop.split .herocount .statrow{padding-right:0}
+    html.pg-profile.pg-profile .hero.hero:has(.herotop.split){background-size:0 0,100% 100%!important}
   }
   /* Recent visits: CoasterHub.visitRow rows, lists.css — the same as /credits' Rides tab. */
   /* Far less air between sections (Carter, 2026-09-26: "cut down on all this
