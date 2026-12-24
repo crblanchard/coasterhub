@@ -280,9 +280,15 @@ function norm(s){
   return String(s==null?'':s).toLowerCase()
     .replace(/[‘’ʼ`´']/g,'')
     .normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/ł/g,'l').replace(/ø/g,'o').replace(/ß/g,'ss').replace(/æ/g,'ae')
     .replace(/^(the|a)\s+/,'')
     .replace(/[^a-z0-9]+/g,' ').trim();
 }
+// The words that tell one name from another: "Dragon Coaster" and "Dragon Roller Coaster"
+// are both "dragon", "La Feria de Chapultepec" is "chapultepec feria" (Carter, 2026-12-24:
+// "I feel like it should know").
+var RIDEWORDS=/^(the|roller|coaster|rollercoaster|ride)$/, PARKWORDS=/^(the|a|an|at|and|of|de|del|la|las|le|les|el|los|der|die|das|park|parks|parc|parque|parco|amusement|amusements|theme|themepark|attractions|resort)$/;
+function core(s,drop){ return norm(s).split(' ').filter(function(w,i,a){ return w&&!drop.test(w)&&a.indexOf(w)===i; }).sort(); }
 function squash(s){ return norm(s).replace(/ /g,''); }
 function sim(a,b){
   if(a===b) return 1;
@@ -346,6 +352,19 @@ function nearPark(name){
     .filter(function(v,i,a){ return a.indexOf(v)===i; }));
   return p;
 }
+// A park by its telling words, when the ride settles which one: "Tripsdrill" for Erlebnispark
+// Tripsdrill, or part of a former name. Only if one single such park has the ride.
+function parksLike(name){
+  var q=core(name,PARKWORDS); if(!q.length||q.join('').length<4) return [];
+  var at={}, look=function(n,p){ if(!BY_PARK[p]) return; var w=core(n,PARKWORDS); if(q.every(function(x){ return w.indexOf(x)>=0; })) at[p]=1; };
+  Object.keys(BY_PARK).forEach(function(p){ look(p,p); });
+  PALIAS.forEach(function(a){ look(a.n,a.p); });
+  return Object.keys(at).sort();
+}
+function wordPark(name,ride){
+  var has=parksLike(name).filter(function(p){ var h=findCoaster(ride,p); return h&&(h.c||h.how==='ambiguous'); });
+  return has.length===1&&findCoaster(ride,has[0]).c?has[0]:null;
+}
 function nearCoaster(name, list){
   if(!list||!list.length) return null;
   var q=squash(name), byN={};
@@ -361,6 +380,9 @@ function findCoaster(name,park){
     var al=ALIAS_BY_ID[cands[i].id]||[];
     for(k=0;k<al.length;k++) if(squash(al[k])===q) return {c:cands[i],how:'former name “'+al[k]+'”'};
   }
+  var w=core(name,RIDEWORDS).join(' '), same=w?cands.filter(function(c){
+    return [c.name].concat(ALIAS_BY_ID[c.id]||[]).some(function(n){ return core(n,RIDEWORDS).join(' ')===w; }); }):[];
+  if(same.length===1) return {c:same[0],how:'close match'};
   var part=cands.filter(function(c){ var s=squash(c.name); return q&&(q.indexOf(s)>=0||s.indexOf(q)>=0); });
   if(part.length===1) return {c:part[0],how:'close match'};
   if(part.length>1) return {c:null,how:'ambiguous',opts:part};
@@ -1322,7 +1344,8 @@ function run(){
     var park=p.park?findPark(p.park):null, near='', hit=null;
     if(!park&&p.park&&FIXES[(p.park||'')+'\u0000'+p.name]==null){
       var np=nearPark(p.park);
-      if(np&&findCoaster(p.name,np).c){ park=np; near='park “'+np+'” · '; }
+      if(!np||!findCoaster(p.name,np).c) np=wordPark(p.park,p.name);
+      if(np){ park=np; near='park “'+np+'” · '; }
     }
     if(!park){
       if(skipMode&&!p.park){ skipped.push({src:p,why:'no park'}); return; }
@@ -1437,8 +1460,14 @@ function fixOptions(r){
       +esc(c.name)+(withPark?esc(' — '+c.park):'')+(OWNED[c.id]?' · already yours':'')+'</option>';
   };
   here.forEach(function(c){ seen[c.id]=1; h+=lbl(c,false); });
+  // No park by that exact name, but some with it in theirs: their rides come first
+  // (Carter, 2026-12-24: "I want to see rides at fantasy island too").
+  if(!here.length){ var t=newParkFor(r), np=t&&nearPark(t), like=t?parksLike(t):[];
+    if(np&&BY_PARK[np]&&like.indexOf(np)<0) like.unshift(np);
+    if(like.length<=8) like.forEach(function(p){ h+='<optgroup label="'+esc(p)+'">'
+      +BY_PARK[p].slice().sort(byName).map(function(c){ seen[c.id]=1; return lbl(c,false); }).join('')+'</optgroup>'; }); }
   var away=(r.alts||[]).filter(function(c){ return !seen[c.id]; });
-  if(away.length) h+='<optgroup label="'+(here.length?'Elsewhere':'Anywhere')+'">'
+  if(away.length) h+='<optgroup label="'+(Object.keys(seen).length?'Elsewhere':'Anywhere')+'">'
     +away.map(function(c){ return lbl(c,true); }).join('')+'</optgroup>';
   // Missing from the site altogether: make it right here (Carter, 2026-10-04:
   // "Can't add missing credits to the database from the /import last picker").

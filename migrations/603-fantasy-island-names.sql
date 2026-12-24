@@ -1,0 +1,5 @@
+-- 603: former names an import needed (Carter, 2026-12-24: "I want to see rides at fantasy island too"). Wikipedia: Niagara Amusement Park & Splash
+-- World was Fantasy Island, Two Flags Over Niagara and Martin's Fantasy Island; Crazy Bats was Space Center and Temple of the Night Hawk.
+-- "(Grand Island)" because three other parks are called Fantasy Island: a bare one would send their riders to New York.
+INSERT OR IGNORE INTO park_aliases (park, former_name, note, added) SELECT p.name, v.n, 'wikipedia', date('now') FROM parks p, (SELECT 'Fantasy Island (Grand Island)' n UNION ALL SELECT 'Martin''s Fantasy Island' UNION ALL SELECT 'Two Flags Over Niagara Fun Park') v WHERE p.name = 'Niagara Amusement Park & Splash World';
+INSERT INTO coaster_aliases (coaster_id, former_name, note, added) SELECT c.id, v.n, 'wikipedia', date('now') FROM coasters c, (SELECT 'Temple of the Night Hawk' n UNION ALL SELECT 'Space Center') v WHERE c.name = 'Crazy Bats' AND c.park = 'Phantasialand' AND NOT EXISTS (SELECT 1 FROM coaster_aliases a WHERE a.coaster_id = c.id AND a.former_name = v.n);

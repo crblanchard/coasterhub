@@ -51,6 +51,14 @@ ok("a day in the future is not read",await p.evaluate(()=>dateOf("7/4/2060")===n
 const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); };
 const save=async()=>{ if(await p.isDisabled("#save")) return "nothing to add"; await p.click("#save"); await p.waitForFunction(()=>/Added|Could|not/.test(document.getElementById("msg").textContent),null,{timeout:15000}); return p.textContent("#msg"); };
 const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.name===n&&c.park===k); const j=await (await fetch("/api/rides/"+document.getElementById("rider").value,{cache:"no-store"})).json(); const r=j.rides.filter(r=>r.c===c.id); return r.length+"/"+r.filter(x=>x.d).map(x=>x.d).sort().join(","); },[name,park]);
+// names that aren't letter for letter (Carter, 2026-12-24: La Feria; Energylandia's Dragon Coaster)
+{ const m=async(line)=>{ await add(line); return p.evaluate(()=>{ const f=(k)=>(ROWS[k]||[]).map(r=>k+":"+(r.c?r.c.name+" @ "+r.c.park:"-")); return [...f("ready"),...f("check"),...f("more"),...f("owned"),...f("fix")].join(" | "); }); };
+  const H="Coaster\tPark\n";
+  for(const [l,w] of [["Montana Rusa\tLa Feria de Chapultepec","Montaña Rusa @ Aztlán Parque Urbano"],["Dragon Coaster\tEnergylandia","Dragon Roller Coaster @ Energylandia"],["Mayan\tEnergylandia","Roller Coaster Mayan @ Energylandia"],["Formula\tEnergylandia","Formuła @ Energylandia"],["Karacho\tTripsdrill","Karacho @ Erlebnispark Tripsdrill"],["Raptor\tCedar Point Amusement Park","Raptor @ Cedar Point"]]){
+    const g=await m(H+l); ok("close name: "+l.replace("\t"," @ "),/^(ready|check|more|owned):/.test(g)&&g.endsWith(w),g); }
+  await m(H+"Crazy Mouse\tFantasy Island"); const g=await p.$$eval('select[data-f] optgroup',x=>x.map(o=>o.label+" "+o.children.length)); ok("an unknown park offers the rides of parks like it",g.filter(x=>/^Fantasy Island/.test(x)).length>=3&&/^(Elsewhere)/.test(g[g.length-1]),g.join(" | "));
+  for(const l of ["Rampage\tThe Big Sheep","Batman The Ride\tSix Flags","Boomerang\tFun Park","Raptor\tCedar"]){ const g=await m(H+l); console.log("       "+l.replace("\t"," @ ")+" -> "+g); }
+}
 const free=await p.evaluate(()=>{ const u=new Set(Object.keys(OWNED).map(Number)); const by=Object.keys(BY_PARK).map(k=>[k,BY_PARK[k].filter(c=>!u.has(c.id)&&!c.closed&&(c.yr||9999)<2010&&/^[A-Za-z ]+$/.test(c.name)&&BY_NAME[squash(c.name)].length===1)]).filter(x=>x[1].length>=4&&/^[A-Za-z ]+$/.test(x[0]))[0]; return {park:by[0],names:by[1].map(c=>c.name)}; });
 const [A,Bb,C,D]=free.names, K=free.park; console.log("  using "+K+": "+[A,Bb,C,D].join(", "));
 await add([K,...Array(20).fill(A),Bb+" x7",C].join("\n"));
