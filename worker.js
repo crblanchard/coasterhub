@@ -6488,11 +6488,17 @@ export default {
 
         const batch = [
           env.DB.prepare("UPDATE coasters SET " + fills + " WHERE id = ?2").bind(from, to),
-          env.DB.prepare("UPDATE rides SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),
+          // A rider with both rows had one undated ride counted twice, so the
+          // disappearing row's undated rides go when they already have the
+          // survivor undated. ONLY these two coasters, ONLY those riders: this
+          // used to sweep every duplicate undated ride on the site, and undated
+          // rides are real counts now, so each merge wiped everybody's
+          // (2026-12-24, reported as "they appeared for a minute").
           env.DB.prepare(
-            "DELETE FROM rides WHERE d IS NULL AND id NOT IN " +
-            "(SELECT MIN(id) FROM rides WHERE d IS NULL GROUP BY user_slug, coaster_id)"
-          ),
+            "DELETE FROM rides WHERE d IS NULL AND coaster_id = ?1 AND EXISTS " +
+            "(SELECT 1 FROM rides k WHERE k.coaster_id = ?2 AND k.d IS NULL AND k.user_slug = rides.user_slug)"
+          ).bind(from, to),
+          env.DB.prepare("UPDATE rides SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),
           env.DB.prepare("UPDATE OR IGNORE coaster_aliases SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),
           env.DB.prepare("DELETE FROM coaster_aliases WHERE coaster_id = ?").bind(from),
           env.DB.prepare("DELETE FROM coasters WHERE id = ?").bind(from),
