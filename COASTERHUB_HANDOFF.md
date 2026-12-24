@@ -7183,8 +7183,8 @@ Carter: "lets do it tonight. maybe 11pm pacific ONLY IF there's no activity for 
 OLD = d4742d82-f606-498a-8520-bcbfec7dcf91 (live now). NEW = 07f434f1-8f92-471e-8f7b-5f760d03c735 (`coasterhub-live2`, empty).
 Practice = a32e95cc-0b5b-405e-bac5-20880225d17a. Workflow `copy-database.yml` (steps copy/compare/rewind/status, `expect` = db/paused|open).
 Rehearsed on the practice copy: copy + compare identical, rewind and forward both exact. STOP at anything unexpected; never retry a denied step.
-0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 10 minutes. Else look again every 10 minutes until
-   1 am Pacific (09:00 UTC; the nightly backup is 09:17 at the earliest), then give up for the night. status expect=original/open. NEW empty.
+0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 5 minutes (Carter, that evening: "5 min no activity"; it was 10). Else look again every 5 minutes until
+   1 am Pacific (09:00 UTC; the nightly backup is set for 08:17 but GitHub starts it around 14:00-18:00: check none is running first), then give up for the night. status expect=original/open. NEW empty.
 1. wrangler.jsonc SAVES_PAUSED = now + 15 min (UTC ISO; lifts itself; Carter: "bring it back in maybe 15 if there's an issue"). Never extend it. Push main, wait for the deploy, then
    `step=copy target=NEW expect=original/paused`. Must say ALL THE SAME. If not: SAVES_PAUSED "0", push, stop.
 2. On NEW: CREATE TABLE db_marker (name TEXT); INSERT 'live2'. At least 8 minutes of pause left, or stop ("0", push; the site is still on OLD). wrangler.jsonc database_id = NEW
@@ -7194,7 +7194,7 @@ Rehearsed on the practice copy: copy + compare identical, rewind and forward bot
    MAX(rides.id) and MAX(activity.id) stand still. From here never point the site back at OLD without carrying new rows over.
 4. OLD only: `step=rewind target=OLD to=2026-12-23T23:19:40Z`, keep the "Before"/previous bookmark; SELECT coaster_id, COUNT(*) of undated rides
    for samueltibbs, coastinwithaj, burgerboy341. Then `to=2026-12-24T00:43:00Z` for cosplaycoasters, moonflwer-gutz, pgp-gamer. Then forward to
-   the kept bookmark, so OLD ends as a full copy of the moment of the move.
+   the kept bookmark. While it is rewound, also just read crpillon's `rankings` (pos, coaster_id): Gather dropped about 8 categories from them. OLD ends as a full copy of the moment of the move.
 5. On NEW: archive those six first (554's statement), then per rider and coaster insert only the shortfall (old count minus undated rows now),
    never delete, skip a rider who has re-entered counts since 01:03 UTC, map merged coasters (from -> to in coaster_merged), keep `added` as it was.
    Expected about: coastinwithaj 291, burgerboy341 106, cosplaycoasters 69, moonflwer-gutz 54, samueltibbs 4-6, pgp-gamer 5. Far off: stop.
