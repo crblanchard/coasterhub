@@ -48,7 +48,7 @@ ok("a day in the future is not read",await p.evaluate(()=>dateOf("7/4/2060")===n
     t([ln(0,"Cedar Point"),ln(50,"1) Raptor"),ln(100,"2) Gemini"),ln(150,"Kings Island"),ln(200,"3) The Beast")])]; });
   ok("LogRide screenshot: counts on the right, park below",g[0]==="Xcelerator @ Knott's Berry Farm x6 | Fury 325 @ Carowinds x12 | GhostRider @ Knott's Berry Farm x5",g[0]);
   ok("a numbered list under park headings is not LogRide",g[1]===null,g[1]); }
-const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); };
+const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); p.popup=!!(await p.$(".chdlg")); if(p.popup) await p.keyboard.press("Escape"); };
 const save=async()=>{ if(await p.isDisabled("#save")) return "nothing to add"; await p.click("#save"); await p.waitForFunction(()=>/Added|Could|not/.test(document.getElementById("msg").textContent),null,{timeout:15000}); return p.textContent("#msg"); };
 const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.name===n&&c.park===k); const j=await (await fetch("/api/rides/"+document.getElementById("rider").value,{cache:"no-store"})).json(); const r=j.rides.filter(r=>r.c===c.id); return r.length+"/"+r.filter(x=>x.d).map(x=>x.d).sort().join(","); },[name,park]);
 // names that aren't letter for letter (Carter, 2026-12-24: La Feria; Energylandia's Dragon Coaster)
@@ -62,12 +62,12 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
 // "Is this list in order?" (Carter, 2026-12-24)
 { const asked=()=>p.evaluate(()=>!document.getElementById("askrank").hidden), H="Coaster\tPark\n";
   const L=H+"Steel Vengeance\tCedar Point\nFury 325\tCarowinds\nMaverick\tCedar Point\nTaron\tPhantasialand\nHelix\tLiseberg\nFury 325\tCarowinds\nMontu\tBusch Gardens Tampa";
-  await add(L); ok("a mixed list is asked about",await asked()); await p.click("#rk_yes");
+  await add(L); ok("a mixed list is asked about, in a popup",await asked()&&p.popup); await p.click("#rk_yes");
   const r=await p.evaluate(()=>[rankIds().map(i=>BY_ID[i].name).join(),document.getElementById("save").textContent]); ok("yes ranks it in its own order, a repeat once",r[0]==="Steel Vengeance,Fury 325,Maverick,Taron,Helix,Montu"&&/ranking/.test(r[1]),r.join(" / "));
   await p.click("#rk_no"); ok("no saves no ranking",!/ranking/.test(await p.textContent("#save")));
   await p.click("#rk_yes"); await save(); await p.waitForFunction(()=>/ranking of 6/.test(document.getElementById("msg").textContent),null,{timeout:15000}).catch(()=>{});
   const o=await p.evaluate(async()=>(await (await fetch("/api/rankings/"+document.getElementById("rider").value,{cache:"no-store"})).json()).order.length); ok("...saved, and not asked again",o===6&&!(await asked()),o+" "+await asked());
-  await add("Cedar Point\nRaptor\nGemini\nMaverick\nCarowinds\nFury 325\nAfterburn"); ok("a list set out by park is not",!(await asked()));
+  await add("Cedar Point\nRaptor\nGemini\nMaverick\nCarowinds\nFury 325\nAfterburn"); ok("a list set out by park is not",!(await asked())&&!p.popup);
 }
 { await add("Coaster\tPark\nSOS Blahblah\tParc Asterix"); const g=await p.evaluate(()=>[document.querySelector("select[data-f]").options[1].textContent,document.querySelector("[data-fix] .why").textContent,chosen().length].join(" / "));
   ok("a shared word is suggested, not taken",/^SOS Tournevis.* \/ .*maybe SOS Tournevis\? \/ 0$/.test(g),g); }

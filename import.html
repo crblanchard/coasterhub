@@ -1359,6 +1359,25 @@ function couldRank(ps){
   if(az>=(ps.length-1)*0.95) return false;
   return !(runs&&!back&&ps.length/runs>=1.5);
 }
+// The same question as a popup, once per list (Carter, 2026-12-24: "maybe a popup if there's
+// a list but no numbers? To see if it's in order"). Closing it leaves the card to answer.
+var ASKED='';
+function askOrder(){
+  if(ASKED===ORDERFOR||ORDER||$('askrank').hidden||document.querySelector('.chdlg')) return;
+  ASKED=ORDERFOR;
+  var was=document.activeElement, w=document.createElement('div'), top=[], seen={};
+  PARSED.forEach(function(p){ var c=p.row&&p.row.c, n=c?c.name:p.name; if(top.length<3&&!seen[n]){ seen[n]=1; top.push(n); } });
+  w.className='chdlg'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','oq_t');
+  w.innerHTML='<div class="chdlg-box"><b id="oq_t" style="display:block;font-size:1.05rem;line-height:1.3">'+esc($('askq').textContent)+'</b>'
+    +'<span style="display:block;color:var(--muted);font-size:.88rem;margin-top:6px">If so, we\u2019ll save it as your ranking too:</span>'
+    +'<ol style="margin:10px 0 14px;padding-left:1.5em;font-size:.94rem;line-height:1.6">'+top.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ol>'
+    +'<div class="chdlg-acts"><button type="button" class="ghost" data-o="no">No, just credits</button><button type="button" class="primary" data-o="yes">Yes, it\u2019s in order</button></div></div>';
+  var close=function(){ document.removeEventListener('keydown',key); w.remove(); if(was&&was.focus) was.focus({preventScroll:true}); };
+  var key=function(e){ if(e.key==='Escape') close(); };
+  document.addEventListener('keydown',key);
+  w.addEventListener('click',function(e){ var o=e.target.getAttribute('data-o'); if(e.target!==w&&!o) return; close(); if(o) answerOrder(o); });
+  document.body.appendChild(w); w.querySelector('[data-o="yes"]').focus({preventScroll:true});
+}
 // Answering reads the list again (a repeat in a ranking is no second ride), and keeps
 // whatever was unticked.
 function answerOrder(a){
@@ -1477,6 +1496,7 @@ function run(){
   $('askq').textContent=NUMBERED?'This list is numbered. Is that your ranking?':'Is this list in order, favorite first?';
   renderReview();
   $('review').style.display='block';
+  askOrder();
 }
 
 function bucket(id,cls,n,title,detail,body,open){
