@@ -1344,9 +1344,9 @@ async function adminPushBody(env, kind, actor, detail) {
     return "Rider number " + num(u.n);
   }
   if (actor) {
-    if (kind === "ranking") out.push(num(d.total || 0) + " ranked in all");
+    if (kind === "ranking") out.push(num(d.total || 0) + " ranked total");
     const t = await env.DB.prepare("SELECT COUNT(DISTINCT coaster_id) AS credits, COUNT(*) AS rides FROM rides WHERE user_slug = ?").bind(actor).first();
-    if (t && t.rides) { out.push(count(t.credits, "credit") + (out.length ? " in all" : "")); if (out.length === 1 && t.rides > t.credits) out.push(count(t.rides, "ride")); }
+    if (t && t.rides) { out.push(count(t.credits, "credit") + (out.length ? " total" : "")); if (out.length === 1 && t.rides > t.credits) out.push(count(t.rides, "ride")); }
     else if (!out.length) out.push("No credits yet");
   }
   return out.join(" \u00b7 ");

@@ -5069,12 +5069,14 @@
     // "just show the highest rank of the 2 in lists. Then you open and see
     // both"): the lower side gets the same number, .under its partner, and is
     // left out of lists; the leader carries .sides, best first.
-    var fam = racingFamilies(Object.keys(byId).map(function (id) { return byId[id]; })), lead = {}, n = 0, units = [];
+    // Unless the sides sit 10 or more places apart: then each is its own row
+    // (Carter, 2026-12-24, over Battlestar Galactica's Human and Cylon).
+    var fam = racingFamilies(Object.keys(byId).map(function (id) { return byId[id]; })), lead = {}, at = {}, n = 0, units = [];
     Object.keys(t).filter(function (k) { return t[k].n >= MIN; })
       .sort(function (a, b) { var x = t[a], y = t[b]; return y.score - x.score || y.n - x.n || x.name.localeCompare(y.name); })
-      .forEach(function (k) {
-        var f = fam[k];
-        if (f && lead[f.key]) { var L = t[lead[f.key]]; t[k].under = lead[f.key]; L.sides.push(k); return; }
+      .forEach(function (k, i) {
+        var f = fam[k]; at[k] = i;
+        if (f && lead[f.key] && i - at[lead[f.key]] < 10) { var L = t[lead[f.key]]; t[k].under = lead[f.key]; L.sides.push(k); return; }
         units.push(k);
         if (f) { lead[f.key] = k; t[k].sides = [k]; t[k].race = f.name; }
       });
@@ -5085,6 +5087,15 @@
       t[k].pos = ++n;
       (t[k].sides || []).slice(1).forEach(function (s) { t[s].pos = ++n; });
       if (t[k].sides && t[k].sides.length > 1) t[k].to = n;
+    });
+    // Sides with rows of their own: opening either still shows them all
+    // (Carter, same day: "when you click it you can see both").
+    var kin = {};
+    Object.keys(lead).length && Object.keys(t).forEach(function (k) { if (t[k].pos && fam[k]) (kin[fam[k].key] = kin[fam[k].key] || []).push(k); });
+    Object.keys(kin).forEach(function (f) {
+      var ks = kin[f]; if (ks.length < 2 || ks.filter(function (k) { return !t[k].under; }).length < 2) return;
+      ks.sort(function (a, b) { return t[a].pos - t[b].pos; });
+      ks.forEach(function (k) { t[k].apart = ks; });
     });
     // Not a ride: how many lists a Global place takes, for the "2+" wording.
     Object.defineProperty(t, "min", { value: MIN, enumerable: false });
@@ -5114,14 +5125,27 @@
   // The open panel of a Global row that stands for a racing pair: each side
   // under its own name, with its score and who put it where.
   function racingWho(g, glob, byId, meSlug) {
-    if (!g || !g.sides || g.sides.length < 2) return null;
-    var fam = racingFamilies(g.sides.map(function (k) { return byId[k]; }).filter(Boolean));
-    return g.sides.map(function (k) {
+    var sides = g && (g.apart || g.sides);
+    if (!sides || sides.length < 2) return null;
+    var fam = racingFamilies(sides.map(function (k) { return byId[k]; }).filter(Boolean));
+    return sides.map(function (k) {
       var x = glob[k], c = byId[k] || {}, f = fam[k];
       return '<div class="wside" style="font-weight:700;margin:10px 0 2px">' + (x.pos ? '<span style="color:var(--accent2)">#' + x.pos + '</span> ' : '') + searchEsc(f ? f.side : c.name || "")
         + ' <span style="color:var(--muted);font-weight:600">&middot; ' + scoreText(x.score) + '</span></div>'
         + whoByPlace(x.who, meSlug);
     }).join("");
+  }
+  // The same row's stats: each side's under its own name (Carter, 2026-12-24:
+  // "it's unclear what the stats are for"), or once, headed "Both sides", when
+  // they match. `one(c)` draws a coaster's facts. Null for a lone coaster.
+  function pairFacts(g, byId, one) {
+    var sides = (g && (g.apart || g.sides) || []).map(function (k) { return byId[k]; }).filter(Boolean);
+    if (sides.length < 2) return null;
+    var fam = racingFamilies(sides), KS = ["type", "manu", "model", "h", "s", "l", "inv", "dur", "yr", "opened", "closed"];
+    var same = sides.every(function (c) { return KS.every(function (k) { return (c[k] == null ? null : c[k]) === (sides[0][k] == null ? null : sides[0][k]); }); });
+    var head = function (t, first) { return '<div class="wside" style="font-weight:700;margin:' + (first ? 2 : 14) + 'px 0 2px">' + searchEsc(t) + '</div>'; };
+    return '<div class="rsides">' + (same ? head(sides.length > 2 ? "All sides" : "Both sides", true) + one(sides[0])
+      : sides.map(function (c, i) { return head(fam[c.id] ? fam[c.id].side : c.name, !i) + one(c); }).join("")) + '</div>';
   }
   // "97.5": one decimal, because the top of the list sits within a point or two.
   // Home's arrow beside a Global place: up, down or new since the snapshot
@@ -5397,8 +5421,11 @@
       // Your ranking, first ridden and the maker/model counts too, as every
       // other opened coaster has them (Carter, 2026-11-26).
       Promise.all([fetchCoasters().catch(function () { return null; }), you().catch(function () { return null; })]).then(function (rr) {
-        var yl = youLines(r.c, (rr[0] && rr[0].coasters) || cs, rr[1], true, null, true);
-        box.innerHTML = coasterFacts(r.c, yl.extra, '<a class="go" href="' + E(coasterHref(r.c)) + '">Coaster page &rarr;</a>', yl.among)
+        var one = function (c) {
+          var yl = youLines(c, (rr[0] && rr[0].coasters) || cs, rr[1], true, null, true);
+          return coasterFacts(c, yl.extra, '<a class="go" href="' + E(coasterHref(c)) + '">Coaster page &rarr;</a>', yl.among);
+        };
+        box.innerHTML = (pairFacts(r.g, byId, one) || one(r.c))
           + '<div class="whol"><p class="lbl">Ranked by</p>' + (racingWho(r.g, st.glob, byId, st.me) || whoByPlace(r.who, st.me)) + '</div>';
         photoInto(box, r.c.id, { cls: "cxphoto", w: cxW(), first: true });
         povInto(box, r.c.id);
@@ -6004,7 +6031,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
+              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);

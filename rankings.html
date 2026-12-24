@@ -877,6 +877,8 @@
       <!-- Manufacturers · Models · Locations over the Global list (Carter,
            2026-12-12). Rows hide; Global numbers stay as they are. -->
       <div class="gpills" id="gpills" hidden><button class="catpill" id="gmkbtn" type="button" aria-expanded="false" aria-controls="gmkpanel">Manufacturers<span class="n" id="gmkn"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="catpill" id="gmdbtn" type="button" aria-expanded="false" aria-controls="gmdpanel">Models<span class="n" id="gmdn"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="catpill" id="glcbtn" type="button" aria-expanded="false" aria-controls="glcpanel">Locations<span class="n" id="glcn"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mfpanel" id="gmkpanel" hidden><input type="search" id="gmkq" placeholder="Search manufacturers&hellip;" autocomplete="off" aria-label="Search manufacturers"><div class="mflist" id="gmklist"></div><div class="mfacts"><button type="button" class="ghost" data-clear="mk">Clear</button><button type="button" class="ghost" data-done="mk">Done</button></div></div><div class="mfpanel" id="gmdpanel" hidden><input type="search" id="gmdq" placeholder="Search models&hellip;" autocomplete="off" aria-label="Search models"><div class="mflist" id="gmdlist"></div><div class="mfacts"><button type="button" class="ghost" data-clear="md">Clear</button><button type="button" class="ghost" data-done="md">Done</button></div></div><div class="mfpanel" id="glcpanel" hidden><input type="search" id="glcq" placeholder="Search countries and states&hellip;" autocomplete="off" aria-label="Search countries and states"><div class="mflist" id="glclist"></div><div class="mfacts"><button type="button" class="ghost" data-clear="lc">Clear</button><button type="button" class="ghost" data-done="lc">Done</button></div></div></div>
+      <!-- The same box a rider's own list has (Carter, 2026-12-24). -->
+      <div class="findbar" id="gfind" hidden><input type="search" id="gq" placeholder="Find in this list&hellip;" autocomplete="off" aria-label="Find in the Global list"></div>
       <p class="mfnote" id="gnote" hidden></p>
       <div class="shared" id="shared"></div>
     </div>
@@ -1079,7 +1081,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224l"></script>
+<script src="/app.js?v=20261224m"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1257,14 +1259,14 @@ if(!slug){
           // Stats first, then who ranked it where, the photo beside them: the
           // same order as an opened row on a rider's list (Carter, 2026-11-24).
           +'<div class="who" hidden>'
-            +CoasterHub.coasterFacts(c, null, c.park?'<a class="go" href="'+esc(CoasterHub.coasterHref(c))+'">Coaster page &rarr;</a>':'')
+            +(CoasterHub.pairFacts(G, BYID, gFacts) || gFacts(c))
             +'<div class="whol"><p class="lbl">Ranked by</p>'+full+'</div></div>'
           +'</div>';
       }).join('');
       // One open at a time (Carter, 2026-09-28 — this used to keep each row
       // independent, for comparing two side by side).
       srowToggles($('shared'));
-      gWire(shared.map(function(t){ return t.id; }));
+      GF.gt=GT; gWire(shared.map(function(t){ return t.id; }));
       // All · Ridden · Not ridden (2026-11-17): the crowd's order over your own
       // credits, or the best-rated rides you still need. Global numbers stay
       // as they are; the rows just hide. Signed in only — it is about YOUR count.
@@ -1621,7 +1623,12 @@ function myRidesLine(id){
 // Manufacturers (stored maker), Models (CoasterHub.maker: the model, else the
 // maker) and Locations (a country, or a US state; "United States" takes in
 // every state), ANDed with All · Ridden · Not ridden. Rows only hide.
-var GF={ridden:'', got:{}, mk:{}, md:{}, lc:{}, ids:[]};
+var GF={ridden:'', got:{}, mk:{}, md:{}, lc:{}, ids:[], q:'', gt:{}};
+// Typed text against a name: accents and curly apostrophes off both.
+function plain(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").toLowerCase(); }
+// A racing pair is one row, found by either side's name.
+function gqHit(id){ if(!GF.q) return true;
+  return ((GF.gt[id]&&GF.gt[id].sides)||[id]).some(function(k){ var c=BYID[k]||{}; return plain((c.name||'')+' '+CoasterHub.parkName(c.park||'')+' '+(c.park||'')).indexOf(GF.q)>=0; }); }
 var GKEY={
   mk: function(c){ return c.manu||''; },
   md: function(c){ return CoasterHub.maker(c)||''; },
@@ -1635,7 +1642,7 @@ function applyG(){
   var shown=0, total=0;
   $('shared').querySelectorAll('.srow').forEach(function(row){
     var id=row.getAttribute('data-k'), c=BYID[id]||{}, has=!!GF.got[id];
-    var ok=(GF.ridden==='y' ? has : GF.ridden==='n' ? !has : true) && gHit('mk',c) && gHit('md',c) && gHit('lc',c);
+    var ok=(GF.ridden==='y' ? has : GF.ridden==='n' ? !has : true) && gHit('mk',c) && gHit('md',c) && gHit('lc',c) && gqHit(id);
     row.hidden=!ok; total++; if(ok) shown++;
   });
   ['mk','md','lc'].forEach(function(k){ if(!$('g'+k+'panel').hidden) gDraw(k); });
@@ -1643,9 +1650,10 @@ function applyG(){
   if(Object.keys(GF.mk).length) bits.push(Object.keys(GF.mk).map(function(m){ return esc(CoasterHub.manuLabel(m)||m); }).sort().join(', '));
   if(Object.keys(GF.md).length) bits.push(Object.keys(GF.md).sort().map(function(m){ return esc(/s$/i.test(m)?m:m+'s'); }).join(', '));
   if(Object.keys(GF.lc).length) bits.push('in '+Object.keys(GF.lc).sort().map(function(m){ return esc(m.replace(/, US$/,'')); }).join(', '));
+  if(GF.q) bits.push('&ldquo;'+esc($('gq').value.trim())+'&rdquo;');
   var n=$('gnote');
   if(bits.length){ n.hidden=false; n.innerHTML=(shown ? 'Showing '+nf(shown)+' of '+nf(total) : 'Nothing on the Global list matches')+' &middot; '+bits.join(' &middot; ')+' &middot; <a href="#" id="goff" style="color:var(--accent2)">show all</a>';
-    $('goff').onclick=function(e){ e.preventDefault(); GF.mk={}; GF.md={}; GF.lc={}; ['mk','md','lc'].forEach(function(k){ $('g'+k+'q').value=''; gDraw(k); }); applyG(); }; }
+    $('goff').onclick=function(e){ e.preventDefault(); GF.mk={}; GF.md={}; GF.lc={}; GF.q=''; $('gq').value=''; ['mk','md','lc'].forEach(function(k){ $('g'+k+'q').value=''; gDraw(k); }); applyG(); }; }
   else n.hidden=true;
 }
 function gDraw(k){
@@ -1653,7 +1661,7 @@ function gDraw(k){
   // Only rows the other filters (and All · Ridden · Not ridden) leave showing.
   GF.ids.forEach(function(id){ var c=BYID[id]; if(!c) return;
     if(GF.ridden==='y' ? !GF.got[id] : GF.ridden==='n' ? !!GF.got[id] : false) return;
-    if(['mk','md','lc'].some(function(o){ return o!==k && !gHit(o,c); })) return;
+    if(!gqHit(id) || ['mk','md','lc'].some(function(o){ return o!==k && !gHit(o,c); })) return;
     var v=GKEY[k](c); if(!v) return;
     n[v]=(n[v]||0)+1; if(k==='lc' && /, US$/.test(v)) n['United States']=(n['United States']||0)+1; });
   keepTicked(n, GF[k]);
@@ -1665,9 +1673,11 @@ function gDraw(k){
   }).join('') || '<p class="mfnote" style="margin:6px 0">Nothing called that on the Global list.</p>';
   var c=Object.keys(GF[k]).length; $('g'+k+'n').textContent = c ? String(c) : '';
 }
+function gFacts(c){ return CoasterHub.coasterFacts(c, null, c.park?'<a class="go" href="'+esc(CoasterHub.coasterHref(c))+'">Coaster page &rarr;</a>':''); }
 function gWire(ids){
   GF.ids=ids; var box=$('gpills'); if(box._wired){ ['mk','md','lc'].forEach(gDraw); applyG(); return; }
-  box._wired=1; box.hidden=false;
+  box._wired=1; box.hidden=false; $('gfind').hidden=false;
+  $('gq').addEventListener('input', function(){ GF.q=plain(this.value.trim()); applyG(); });
   ['mk','md','lc'].forEach(function(k){
     $('g'+k+'btn').onclick=function(){ var p=$('g'+k+'panel'), open=p.hidden;
       ['mk','md','lc'].forEach(function(o){ $('g'+o+'panel').hidden=true; $('g'+o+'btn').setAttribute('aria-expanded','false'); });
@@ -1702,7 +1712,7 @@ var LSEL={};
 function lselOn(){ return Object.keys(LSEL).length>0; }
 function locOf(id){ return String((BYID[id]||{}).loc||''); }
 function locHit(id){ var l=locOf(id); return !!LSEL[l] || (!!LSEL['United States'] && /, US$/.test(l)); }
-function fqHit(id){ var c=BYID[id]||{}; return (String(c.name||'')+' '+String(c.park||'')).toLowerCase().indexOf(FQ)>=0; }
+function fqHit(id){ var c=BYID[id]||{}; return plain((c.name||'')+' '+(c.park||'')).indexOf(plain(FQ))>=0; }
 function idMatch(id){ return (!Object.keys(MSEL).length || !!MSEL[CoasterHub.maker(BYID[id]||{})]) && (!Object.keys(ASEL).length || !!ASEL[(BYID[id]||{}).manu||'']) && (!lselOn() || locHit(id)) && (!FQ || fqHit(id)); }
 // Each panel lists only what the OTHER panels leave showing (Carter,
 // 2026-12-12: "show only stuff within other filters"); a ticked entry stays
