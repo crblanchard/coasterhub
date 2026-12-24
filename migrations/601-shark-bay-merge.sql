@@ -1,0 +1,7 @@
+-- 601: dex added Shark Bay at Crealy Theme Park (7396) while the original (3341) still sat under the park's other page (599).
+-- Carter, 2026-12-24: "Merge Shark Bay". dex's one undated ride moves over. Archived first. Nobody ranks either.
+-- 7396 is now a deleted id: the next new coaster must not reuse it (597's id expression).
+INSERT INTO rider_archive (at, why, user_slug, rides, rankings) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'before 601 Shark Bay merge', u.s, (SELECT json_group_array(json_array(id, coaster_id, d, added)) FROM rides WHERE user_slug = u.s), (SELECT json_group_array(json_array(coaster_id, pos)) FROM rankings WHERE user_slug = u.s) FROM (SELECT user_slug s FROM rides WHERE coaster_id IN (3341, 7396) UNION SELECT user_slug FROM rankings WHERE coaster_id IN (3341, 7396)) u WHERE NOT EXISTS (SELECT 1 FROM rider_archive WHERE why = 'before 601 Shark Bay merge');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_merged', t.name, NULL, json_object('from', f.id, 'to', t.id, 'fromName', f.name, 'park', t.park, 'via', 'sql') FROM coasters f JOIN coasters t ON t.id = 3341 AND t.park = f.park AND t.name = f.name WHERE f.id = 7396;
+UPDATE rides SET coaster_id = 3341 WHERE coaster_id = 7396;
+DELETE FROM coasters WHERE id = 7396 AND name = 'Shark Bay' AND park = 'Crealy Theme Park' AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings);
