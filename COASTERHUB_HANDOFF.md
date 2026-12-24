@@ -11,7 +11,8 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 Carter: "something i can screenshot and post on IG to show how the site's doing well". The top
 card (rides, riders, coasters, parks, countries) plus the most ridden coaster's photo fit one
 phone screen. Riders is every account, the test one too (Carter: "should be 414"). The All time / 2026
-switch came off at his ask. Miles of track is each ride's length once, inversions likewise. Lists show five, the rest a tap away; the credits total came off.
+switch came off at his ask. Credits and coasters ranked are on the
+card in place of miles of track and inversions (Carter's pick, same day). Lists show five, the rest a tap away; the credits total came off.
 
 ## 2026-12-24: a random coaster's photo on maker, model, category and location pages
 

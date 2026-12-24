@@ -51,7 +51,7 @@
     .stot{padding:18px 18px 16px}
     .stot .big b{font-size:3.3rem}
     .stot .sm b{font-size:1.4rem}
-    .stot .sm span{font-size:.8rem}
+    .stot .sm span{font-size:.76rem;white-space:nowrap}
     /* One line, so the totals and the top coaster's photo share a phone screen. */
     .hero.compact.stathero h1.wide{font-size:1.2rem;max-width:none;white-space:nowrap}
     :root:root .hero.compact.stathero{background-size:auto 38px,100% 100%!important}
@@ -127,13 +127,13 @@ var TODAY=new Date(Date.now()-NOW.getTimezoneOffset()*60000).toISOString().slice
 var R='one', D=null, PARKS={}, BY={}, YOU=null;
 
 function tally(riders){
-  var t={rides:0, ft:0, inv:0, wood:0, steel:0, co:{}, pk:{}, mf:{}, mo:{}, dec:{}, mon:[0,0,0,0,0,0,0,0,0,0,0,0], days:{}};
+  var t={rides:0, wood:0, steel:0, co:{}, pk:{}, mf:{}, mo:{}, dec:{}, mon:[0,0,0,0,0,0,0,0,0,0,0,0], days:{}};
   riders.forEach(function(u){
     if(u.slug===TEST) return;
     var got={}, pk={}, dd={};
     (u.rides||[]).forEach(function(x){
       var c=BY[x.c]; if(!c) return;
-      t.rides++; t.ft+=+c.l||0; t.inv+=+c.inv||0; got[CoasterHub.rideKey(c)]=c;
+      t.rides++; got[CoasterHub.rideKey(c)]=c;
       // A travelling fair is not a park.
       if(!(PARKS[c.park]&&PARKS[c.park].travel)) pk[c.park]=1;
       if(/^\d{4}-\d{2}-\d{2}$/.test(x.d||'') && x.d<=TODAY) dd[x.d]=(dd[x.d]||0)+1;
@@ -210,8 +210,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   var tall=function(l){ return l.sort(function(a,b){ return b.h-a.h || a.id-b.id; }).slice(0,10); };
   D.one=tall(one); D.none=tall(none); D.ones=Object.keys(all).filter(function(k){ return all[k]===1; }).length;
   // Everyone's #1. A list of under five has no favorite worth counting.
-  var picks={}, lists=0;
-  (r[3]||[]).forEach(function(x){ if(x.slug===TEST) return; var o=(x.order||[]).filter(function(id){ return BY[id]; }); if(o.length<5) return; lists++;
+  var picks={}, lists=0, ranked=0;   // ranked: places on everyone's lists, as /admin counts it
+  (r[3]||[]).forEach(function(x){ if(x.slug===TEST) return; var o=(x.order||[]).filter(function(id){ return BY[id]; }); ranked+=o.length; if(o.length<5) return; lists++;
     var k=CoasterHub.rideKey(BY[o[0]]); picks[k]=(picks[k]||0)+1; });
   var a=D.T, got=Object.keys(all).length;
   // Everyone signed up, rides logged or not, the test account too (Carter, 2026-12-24: "should be 414").
@@ -220,10 +220,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   // and a cruise ship is not a country.
   var lands={};
   Object.keys(all).forEach(function(k){ var g=((PARKS[(BY[k]||{}).park]||{}).region||'').replace(/^.*, US$/,'US'); if(g && g!=='ship') lands[g]=1; });
-  var km=CoasterHub.lenUnit()==='m';
   $('tot').innerHTML='<div class="big"><b>'+nf(a.rides)+'</b><span>coaster rides logged</span></div><div class="sm">'
-    +[[signed,'riders'],[got,'coasters ridden'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries'],
-      [Math.round(a.ft/5280*(km?1.609344:1)),(km?'km':'miles')+' of track'],[a.inv,'inversions']]
+    +[[signed,'riders'],[a.wood+a.steel,'credits logged'],[ranked,'coasters ranked'],
+      [got,'coasters ridden'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries']]
     .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div>';
   $('top').innerHTML=coasterRows(top10(picks),function(n){ return '<b>'+nf(n)+'</b> list'+(n===1?'':'s'); })||NONE;
   fold('top');
