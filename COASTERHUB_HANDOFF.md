@@ -6,6 +6,13 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 
 ---
 
+## 2026-12-24: a random coaster's photo on maker, model and category pages
+
+`spotlight()` in manufacturer.html: a shorter version of Home's featured card under the
+tiles, with the Global place and yours when it has them. Any coaster on the page can come
+up, ranked or not (Carter: "truly random could be fun"); it is not limited to the top ones.
+No card when twelve tries find no photo.
+
 ## 2026-12-24: a busy database read as "signed out"
 
 Carter's Fill gaps save said "admins only" on an admin account, then worked a minute later. `haveAccounts()` returned

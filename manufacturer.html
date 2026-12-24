@@ -45,6 +45,29 @@
   .allbar input{flex:1 1 220px}
   .allbar select{flex:0 1 auto;cursor:pointer}
   .allnone{color:var(--muted);padding:14px 16px;margin:0}
+  /* One of this page's coasters in a photo, a new one each visit (Carter,
+     2026-12-24: "more color more photos is always a good thing"). Home's
+     featured card, shorter, so the list still shows under it. */
+  .spotwrap{margin:0 0 22px}
+  .spotwrap[hidden]{display:none}
+  .spot{position:relative;display:block;overflow:hidden;border-radius:16px;aspect-ratio:16/6;max-height:300px;width:100%;
+        background-color:var(--soft);color:#fff;text-decoration:none}
+  .spot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+  .spot .sno{position:absolute;top:12px;left:16px;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:3.2rem;line-height:1;letter-spacing:-.03em}
+  .spot .sno small{display:block;margin-top:4px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:.72rem;font-weight:800;font-stretch:100%;letter-spacing:.06em;text-transform:uppercase}
+  .spot .stx{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;background-image:linear-gradient(to top,rgba(8,14,26,.62),rgba(8,14,26,0))}
+  .spot .stx b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.7rem;line-height:1.05;letter-spacing:-.02em}
+  .spot .stx span{display:block;margin-top:3px;font-size:.9rem;font-weight:600}
+  .spot .sno,.spot .stx{text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.5)}
+  .spotcred{margin:4px 4px 0;text-align:right;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spotcred a{color:inherit;text-decoration:none}
+  @media (max-width:640px){
+    .spot{aspect-ratio:16/9}
+    .spot .sno{top:10px;left:12px;font-size:2.3rem}
+    .spot .stx{padding:44px 12px 11px}
+    .spot .stx b{font-size:1.2rem}
+    .spot .stx span{font-size:.82rem}
+  }
 </style>
 </head>
 <body>
@@ -75,6 +98,7 @@
     <p id="crumb"></p>
     <p id="you" hidden></p>
     <div class="tiles row3" id="tiles"></div>
+    <div class="spotwrap" id="spotwrap" hidden><a class="spot" id="spot"></a><p class="spotcred" id="spotcred"></p></div>
     <div id="body"></div>
   </div>
   <div id="none" style="display:none">
@@ -265,6 +289,7 @@ function one(name, cs, MINE){
   // 2026-10-02): Operating · Defunct (only when there are any) · this page's own.
   $('tiles').innerHTML=tile(open,'Operating')+(CoasterHub.goneCount(cs) ? tile(CoasterHub.goneCount(cs),'Defunct') : '')
     +tile(models.filter(Boolean).length,'Models');
+  spotlight(cs);
   $('body').innerHTML='<div class="sect">Models</div><div class="panel mlist" id="modellist">'+models.map(function(mo){
     var list=byModel[mo].slice().sort(CoasterHub.needFirst(MINE));   // ones you need first (2026-10-01)
     var g=MINE ? list.filter(function(c){ return MINE[c.id]; }).length : null;
@@ -297,6 +322,52 @@ function one(name, cs, MINE){
     var d=document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if(d && d.tagName==='DETAILS'){ d.open=true; d.scrollIntoView({behavior:'instant',block:'start'}); }
   }
+}
+// The photo card: any one of these coasters at random, wherever it ranks or
+// if it doesn't (Carter, 2026-12-24: "truly random could be fun even if it's a
+// lower ranked one"). Up to twelve are asked for until one has a photo, then the
+// card goes. Its frame is held meanwhile so the list does not jump.
+function spotlight(cs){
+  var wrap=$('spotwrap'), el=$('spot'), seen={}, list=[];
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  wrap.hidden=false;
+  Promise.all([CoasterHub.globalTally(), CoasterHub.you().catch(function(){ return null; })]).then(function(r){
+    var g=r[0]||{}, Y=r[1];
+    // A moved ride once, as its home row when that is on the page.
+    cs.slice().sort(function(a,b){ return (CoasterHub.rideKey(b)==b.id)-(CoasterHub.rideKey(a)==a.id); }).forEach(function(c){
+      var k=CoasterHub.rideKey(c); if(seen[k]) return; seen[k]=1;
+      list.push({ c:c, k:k, pos:(g[k]&&g[k].pos)||null });
+    });
+    var order=shuffle(list).slice(0,12);
+    (function tryAt(n){
+      if(n>=order.length){ wrap.hidden=true; return; }
+      var x=order[n], c=x.c;
+      fetch('/api/coaster-photo?many=1&id='+c.id).then(function(q){ return q.ok?q.json():null; }).then(function(j){
+        // The card is wide: Carter's pick, else the first wide photo, else the first.
+        var ps=(j&&j.photos)||[], p=(j&&j.picked&&ps[0]) || ps.filter(function(q){ return q.width && q.height && q.width>=q.height; })[0] || ps[0];
+        if(!p) return tryAt(n+1);
+        // The same sizes to fall back through as Home's card.
+        var steps=[CoasterHub.photoSize(p.thumb||p.url,1280), CoasterHub.photoSize(p.thumb||p.url,960), p.thumb, p.url]
+          .filter(function(v,i,a){ return v && a.indexOf(v)===i; }), si=0;
+        (function next(){
+          if(si>=steps.length) return tryAt(n+1);
+          var u=steps[si++], img=new Image(), timer=setTimeout(function(){ img.onload=img.onerror=null; next(); }, 8000);
+          img.alt=''; img.referrerPolicy='no-referrer';
+          img.onerror=function(){ clearTimeout(timer); next(); };
+          img.onload=function(){
+            clearTimeout(timer);
+            var my=Y && Y.rank && (Y.rank[c.id]||Y.rank[x.k]);
+            el.href=CoasterHub.coasterHref(c);
+            el.innerHTML=(x.pos ? '<span class="sno">#'+x.pos+'<small>Global'+(my?' \u00b7 your #'+my:'')+'</small></span>' : '')
+              +'<span class="stx"><b>'+esc(c.name)+'</b><span>'+esc(CoasterHub.parkName(c.park))+'</span></span>';
+            el.insertBefore(img, el.firstChild);
+            $('spotcred').innerHTML=CoasterHub.photoCredit(p,40);
+          };
+          img.src=u;
+        })();
+      }).catch(function(){ tryAt(n+1); });
+    })(0);
+  }).catch(function(){ wrap.hidden=true; });
 }
 // The whole list under the models. Built again on every keystroke or sort,
 // wrapper and all, so foldList's "Show N more" never stacks up.
@@ -343,6 +414,7 @@ function listing(cs, MINE){
   var open=cs.filter(CoasterHub.isLive).length;
   $('tiles').innerHTML=tile(open,'Operating')+(CoasterHub.goneCount(cs) ? tile(CoasterHub.goneCount(cs),'Defunct') : '')
     +tile(years(cs)||'—','Years built');
+  spotlight(cs);
   // No Statistics block (Carter, 2026-09-29: "remove stats from model pages").
   var rows=cs.slice().sort(CoasterHub.needFirst(MINE));   // ones you need first (2026-10-01)
   $('body').innerHTML=''
