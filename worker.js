@@ -4278,10 +4278,16 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    // Saving paused while the database is rewound to read lost rides
-    // (tools/recover-rides.mjs, 2026-12-24): reading works, writing is told to
-    // come back, so nothing anyone enters is lost. Set SAVES_PAUSED=1 on the
-    // Worker for the run and take it off after.
+    // Saving paused while the site moves to another database (2026-12-24):
+    // reading works, writing is told to come back, so nothing anyone enters is
+    // lost. SAVES_PAUSED in wrangler.jsonc: "1" on, "0" off. Never just remove
+    // it: keep_vars would leave the last value in place.
+    // /api/status says which database this Worker is really talking to
+    // (db_marker exists only in one the site was moved to).
+    if (path === "/api/status" && request.method === "GET") {
+      const m = await env.DB.prepare("SELECT name FROM db_marker LIMIT 1").first().catch(() => null);
+      return json({ db: m ? m.name : "original", paused: env.SAVES_PAUSED === "1" });
+    }
     if (env.SAVES_PAUSED === "1" && path.startsWith("/api/") && request.method !== "GET" && request.method !== "HEAD") {
       return err(503, "Saving is paused for a few minutes of maintenance. Nothing was saved, so please try again shortly.");
     }

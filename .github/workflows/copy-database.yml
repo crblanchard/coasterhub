@@ -1,17 +1,25 @@
 name: Copy the database
 
-# Carter, 2026-12-24: "Make practice copy". Copies the live D1 database into a
-# second, EMPTY one, times each part and compares every row. It only ever reads
-# the live database; the target must be another id and must be empty.
-# This repo's logs are public: wrangler's output (it prints signed links to the
-# whole export) goes to files, and only table names and counts are printed.
+# Carter, 2026-12-24: moving the live site onto a checked copy of its database so
+# the ORIGINAL can be rewound (D1 Time Travel only works in place) to read rides an
+# old bug dropped. "please please please don't mess anything up": every step here
+# stops at the first thing that is not as expected.
+#   copy     live -> an EMPTY database, every row compared
+#   compare  two databases, every row (a = first, target = second)
+#   rewind   a database that is NOT the live one, to a time or a bookmark
+#   status   what the live site says: which database, saving paused or not
+# The live database (the id in wrangler.jsonc) is only ever read. This repo's logs
+# are public: wrangler's output (it prints signed links to the whole export) goes to
+# files, and only table names, counts and bookmarks are printed.
 
 on:
   workflow_dispatch:
     inputs:
-      target:
-        description: Id of the empty D1 database to copy into
-        required: true
+      step: { description: 'copy, compare, rewind or status', required: true }
+      target: { description: 'Database id (copy into / second / rewind)', required: false, default: '' }
+      a: { description: 'compare: first database id', required: false, default: '' }
+      to: { description: 'rewind: ISO time or bookmark', required: false, default: '' }
+      expect: { description: 'What the live site must say first, e.g. original/paused', required: false, default: '' }
 
 concurrency:
   group: backup
@@ -21,38 +29,81 @@ permissions:
   contents: read
 
 jobs:
-  copy:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      STEP: ${{ inputs.step }}
       TARGET: ${{ inputs.target }}
+      A: ${{ inputs.a }}
+      TO: ${{ inputs.to }}
+      EXPECT: ${{ inputs.expect }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check the target
+      - name: Check what was asked
         run: |
-          [[ "$TARGET" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]] || { echo "::error::Not a database id"; exit 1; }
-          if grep -q "$TARGET" wrangler.jsonc; then echo "::error::That is the LIVE database"; exit 1; fi
-          mkdir -p "$RUNNER_TEMP/t"
-          printf '{"name":"copy","compatibility_date":"2026-01-01","d1_databases":[{"binding":"COPY","database_name":"copytarget","database_id":"%s"}]}' "$TARGET" > "$RUNNER_TEMP/t/wrangler.json"
+          case "$STEP" in copy|compare|rewind|status) ;; *) echo "::error::Unknown step"; exit 1;; esac
+          id='^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+          LIVE=$(grep -oE '"database_id": *"[^"]+"' wrangler.jsonc | grep -oE '[0-9a-f-]{36}')
+          [[ "$LIVE" =~ $id ]] || { echo "::error::Cannot read the live id"; exit 1; }
+          if [ "$STEP" != status ]; then [[ "$TARGET" =~ $id ]] || { echo "::error::Not a database id"; exit 1; }; fi
+          if [ "$STEP" = compare ]; then [[ "$A" =~ $id ]] || { echo "::error::Not a database id"; exit 1; }; fi
+          if [ "$STEP" = copy ] || [ "$STEP" = rewind ]; then
+            [ "$TARGET" != "$LIVE" ] || { echo "::error::That is the LIVE database"; exit 1; }
+          fi
+          cfg() { mkdir -p "$RUNNER_TEMP/$1"; printf '{"name":"x","compatibility_date":"2026-01-01","d1_databases":[{"binding":"X","database_name":"%s","database_id":"%s"}]}' "$1" "$2" > "$RUNNER_TEMP/$1/wrangler.json"; }
+          cfg live "$LIVE"; cfg target "$TARGET"; cfg first "$A"
           cat > "$RUNNER_TEMP/q.sh" <<'SH'
-          # q.sh <log> <wrangler args...>: run quietly, blank any link on failure
-          log="$1"; shift
-          if ! npx --yes wrangler@4 "$@" > "$log" 2>&1; then
+          # q.sh <log> <database> <d1 args...>: run quietly, blank any link on failure
+          log="$RUNNER_TEMP/$1.log"; db="$2"; shift 2
+          if ! npx --yes wrangler@4 d1 "$@" --config "$RUNNER_TEMP/$db/wrangler.json" > "$log" 2>&1; then
             tail -n 15 "$log" | sed -E 's#https?://[^ ]+#[link removed]#g' | cut -c1-300; echo "::error::wrangler failed"; exit 1
           fi
           SH
-          bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/empty.log" d1 execute copytarget --config "$RUNNER_TEMP/t/wrangler.json" --remote --json --command "SELECT COUNT(*) AS tables_there FROM sqlite_master WHERE name NOT LIKE '_cf_%' AND name NOT LIKE 'sqlite_%'"
+      - name: The live site
+        if: inputs.step == 'status' || inputs.expect != ''
+        run: |
+          # Several times over: every answer has to agree, not just one.
+          for i in 1 2 3 4 5 6; do
+            s=$(curl -fsS --max-time 15 "https://coasterhub.org/api/status?n=$i$RANDOM" | node -e 'const j=JSON.parse(require("fs").readFileSync(0));console.log(j.db+"/"+(j.paused?"paused":"open"))')
+            w=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -X POST -H 'content-type: application/json' -d '{}' https://coasterhub.org/api/no-such-thing)
+            echo "$s, a save answers $w"
+            if [ -n "$EXPECT" ]; then
+              [ "$s" = "$EXPECT" ] || { echo "::error::Expected $EXPECT"; exit 1; }
+              case "$EXPECT" in
+                */paused) [ "$w" = 503 ] || { echo "::error::Saving is not paused"; exit 1; } ;;
+                *) [ "$w" != 503 ] || { echo "::error::Saving is still paused"; exit 1; } ;;
+              esac
+            fi
+            sleep 2
+          done
+      - name: Copy into an empty database
+        if: inputs.step == 'copy'
+        run: |
+          bash "$RUNNER_TEMP/q.sh" empty target execute target --remote --json --command "SELECT COUNT(*) AS tables_there FROM sqlite_master WHERE name NOT LIKE '_cf_%' AND name NOT LIKE 'sqlite_%'"
           grep -Eq '"tables_there": *0\b' "$RUNNER_TEMP/empty.log" || { echo "::error::The target is not empty"; exit 1; }
-      - name: Export the live database
-        run: bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/1.log" d1 export coasterhub --remote --output "$RUNNER_TEMP/live.sql" && ls -l "$RUNNER_TEMP/live.sql" | awk '{print $5" bytes"}'
-      - name: Load it into the copy
-        run: bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/2.log" d1 execute copytarget --config "$RUNNER_TEMP/t/wrangler.json" --remote --yes --file "$RUNNER_TEMP/live.sql"
-      - name: Export the copy
-        run: bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/3.log" d1 export copytarget --config "$RUNNER_TEMP/t/wrangler.json" --remote --output "$RUNNER_TEMP/copy.sql"
-      - name: Compare every row
-        run: python3 tools/compare-dumps.py "$RUNNER_TEMP/live.sql" "$RUNNER_TEMP/copy.sql"
+          bash "$RUNNER_TEMP/q.sh" 1 live export live --remote --output "$RUNNER_TEMP/one.sql"
+          bash "$RUNNER_TEMP/q.sh" 2 target execute target --remote --yes --file "$RUNNER_TEMP/one.sql"
+          bash "$RUNNER_TEMP/q.sh" 3 target export target --remote --output "$RUNNER_TEMP/two.sql"
+          python3 tools/compare-dumps.py "$RUNNER_TEMP/one.sql" "$RUNNER_TEMP/two.sql"
+      - name: Compare
+        if: inputs.step == 'compare'
+        run: |
+          bash "$RUNNER_TEMP/q.sh" 1 first export first --remote --output "$RUNNER_TEMP/one.sql"
+          bash "$RUNNER_TEMP/q.sh" 2 target export target --remote --output "$RUNNER_TEMP/two.sql"
+          python3 tools/compare-dumps.py "$RUNNER_TEMP/one.sql" "$RUNNER_TEMP/two.sql" --site
+      - name: Rewind
+        if: inputs.step == 'rewind'
+        run: |
+          if [[ "$TO" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$ ]]; then how="--timestamp=$TO"
+          elif [[ "$TO" =~ ^[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{32}$ ]]; then how="--bookmark=$TO"
+          else echo "::error::Not a time or a bookmark"; exit 1; fi
+          bash "$RUNNER_TEMP/q.sh" now target time-travel info target --json
+          echo "Before: $(grep -oE '[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{32}' "$RUNNER_TEMP/now.log" | head -1)"
+          bash "$RUNNER_TEMP/q.sh" back target time-travel restore target "$how" --json
+          grep -oE '"[a-z_]*bookmark": *"[^"]+"' "$RUNNER_TEMP/back.log" || true
