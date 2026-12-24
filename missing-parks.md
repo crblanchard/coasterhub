@@ -450,3 +450,5 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - The Track, Gulf Shores: Bannister lists an SBF spinner from 2017 to before the 2020 one, location unclear.
 
 - Sports Plus Entertainment Center (Lake Grove, NY): estimated pin, 110 New Moriches Road (567)
+- Sould Park (Leganés, Spain): estimated pin, Av. Gran Bretaña (569)
+- Burlington Amusement Park (Burlington, Prince Edward Island, Canada): "Roller Coaster", Allan Herschell Little Dipper, later Swing's Safari Express at Shining Waters (2007-2017). No dates yet (569)
