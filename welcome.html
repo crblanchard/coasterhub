@@ -61,8 +61,6 @@
   #wel .tick{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
   #wel .item.on .tick{background:var(--accent2);border-color:var(--accent2)}
   /* Already in your count (?add=1): checked, and not yours to uncheck here. */
-  #wel .item.owned{cursor:default;opacity:.6}
-  #wel .item.owned:hover{background:none}
   #wel .item.on .tick::after{content:"";width:10px;height:6px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
   #wel .item.gone .tx b{color:var(--muted)}
   #wel .tag{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gone)}
@@ -196,7 +194,8 @@ function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
 var ME=null, PREVIEW=false, HAD=0, OLD_ORDER=[];
 // ?add=1 — "Add credits" for a count that already exists (2026-09-27, the /log
 // tab and /credits' "Add missing credits" come here): the same parks and
-// checks, with what you have already ridden checked and locked, the corner
+// checks, with what you have already ridden checked (unchecking asks, then
+// removes the credit; it was locked until 2026-12-24), the corner
 // counting your whole count, and only the new checks saved. No count screen,
 // no ranking; it ends on where to go next.
 var ADD=false, OWNED={}, OWNKEY={};
@@ -463,13 +462,13 @@ function vCoasters(){
   var p=S.parks[S.pi];
   var open=p.coasters.filter(function(c){ return !c.gone && !c.moved; }), gone=p.coasters.filter(function(c){ return c.gone || c.moved; });
   var row=function(c){ var own=ADD&&OWNED[c.id];
-    return '<button type="button" class="item'+(S.ridden[c.id]||own?' on':'')+(own?' owned':'')+(c.gone||c.moved?' gone':'')+'"'+(own?' disabled title="Already in your count"':' data-c="'+c.id+'"')+'><span class="tick"></span>'
+    return '<button type="button" class="item'+(S.ridden[c.id]||own?' on':'')+(own?' owned':'')+(c.gone||c.moved?' gone':'')+'"'+' data-c="'+c.id+'"'+'><span class="tick"></span>'
       +'<span class="tx"><b>'+esc(c.name)+'</b><span>'+esc([c.model?CoasterHub.maker(c):'', c.h?CoasterHub.fmtLen(c.h):'', years(c)].filter(Boolean).join(' · '))+'</span></span>'
       +(c.moved?'<span class="tag">Relocated</span>':c.gone?'<span class="tag">Defunct</span>':c.building?'<span class="tag" style="color:var(--accent)">Under construction</span>':c.soon?'<span class="tag" style="color:var(--bad)">Closing soon</span>':'')+'</button>'; };
   var last = S.pi===S.parks.length-1;
   $('view').innerHTML =
     '<div class="eyebrow">Park '+(S.pi+1)+' of '+S.parks.length+'</div><h1>'+esc(p.name)+'</h1>'
-   +'<p class="lead">Check the coasters you&rsquo;ve ridden here. '+(ADD?'The ones already in your count are checked.':'You can add dates and rerides later.')+'</p>'
+   +'<p class="lead">Check the coasters you&rsquo;ve ridden here. '+(ADD?'The ones already in your count are checked; uncheck one to remove it.':'You can add dates and rerides later.')+'</p>'
    +'<div class="sechead"><h2>Operating</h2>'+(open.length?'<button type="button" class="link small" id="all">Check all</button>':'')+'</div>'
    +'<div class="list">'+(open.map(row).join('')||'<div class="empty">None operating.</div>')+'</div>'
    +(gone.length?'<div class="sechead"><h2>Defunct/relocated</h2></div><div class="list">'+gone.map(row).join('')+'</div>':'')
@@ -511,7 +510,12 @@ function vCoasters(){
   }
   $('view').onclick=function(e){
     var r=e.target.closest('[data-c]'); if(!r) return;
-    var id=+r.dataset.c; if(S.ridden[id]) delete S.ridden[id]; else S.ridden[id]=1;
+    var id=+r.dataset.c;
+    // Already a credit: unchecking takes it off the count, after asking (Carter,
+    // 2026-12-24: "yes let people uncheck them"). One saved earlier in this run
+    // (Next park, then Back) counts too: its check used to go and the credit stay.
+    if(!PREVIEW && ((ADD&&OWNED[id]) || S.savedIds[id])){ uncredit(BYID[id]).then(function(ok){ if(ok){ r.classList.remove('on','owned'); tally(); saveDraft(); } }); return; }
+    if(S.ridden[id]) delete S.ridden[id]; else S.ridden[id]=1;
     r.classList.toggle('on',!!S.ridden[id]); tally(); saveDraft();
   };
   if($('all')) $('all').onclick=function(e){ e.stopPropagation(); open.forEach(function(c){ if(!(ADD&&OWNED[c.id]) && !c.building) S.ridden[c.id]=1; });   /* not a ride that hasn't opened (Carter, 2026-12-09) */ vCoasters(); };
@@ -525,6 +529,19 @@ function vCoasters(){
       .catch(function(err){ btn.disabled=false; btn.textContent='Try again'; $('ctally').textContent='Could not save this park: '+(err.message||err); });
   };
   tally();
+}
+
+function uncredit(c){
+  var n=(OWNED[c.id]||0) || (S.counts ? Math.max(1, Math.min(500, Math.round(+S.cn[c.id]||1))) : 1);
+  return CoasterHub.confirmRemove({id:c.id, name:c.name, park:c.park.name}, ME.slug, n).then(function(ok){
+    if(!ok) return false;
+    if(OWNED[c.id]) c.park.have=Math.max(0,(c.park.have||0)-1);
+    delete OWNED[c.id]; delete S.ridden[c.id]; delete S.savedIds[c.id];
+    // A ride that moved can still be yours at its other park.
+    if(!Object.keys(OWNED).some(function(id){ return BYID[id] && BYID[id].key===c.key; })) delete OWNKEY[c.key];
+    OLD_ORDER=OLD_ORDER.filter(function(id){ return id!==c.id; });
+    return true;
+  });
 }
 
 // The checks become credits here, before the ranking, so skipping the ranking
@@ -734,7 +751,7 @@ Promise.all([
     ADD = qs.get('add')==='1';
     if(ADD){
       Object.keys((y&&y.rides)||{}).forEach(function(id){ var c=BYID[id]; if(!c) return;
-        OWNED[id]=1; OWNKEY[c.key]=1; c.park.have=(c.park.have||0)+1; });
+        OWNED[id]=y.rides[id].n||1; OWNKEY[c.key]=1; c.park.have=(c.park.have||0)+1; });
       document.title='Add credits — Coaster Hub';
     }
     PREVIEW = !ADD && (HAD>0 || qs.get('preview')==='1');
@@ -742,6 +759,9 @@ Promise.all([
     // even though those saved parks mean the count is no longer empty.
     var resume = qs.get('preview')==='1' ? false : loadDraft();
     if(resume) PREVIEW=false;
+    // Saved in that draft but taken off the count since (a coaster's page, your
+    // credits): not checked any more, and free to be checked again.
+    if(resume && y) Object.keys(S.savedIds).forEach(function(id){ if(!y.rides[id]){ delete S.savedIds[id]; delete S.ridden[id]; } });
     if(PREVIEW){
       $('preview').hidden=false;
       $('preview').innerHTML='<b>Preview.</b> '+(HAD?'Your count already has '+plural(HAD,'coaster')+', so nothing':'Nothing')

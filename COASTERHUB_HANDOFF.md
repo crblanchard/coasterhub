@@ -7259,5 +7259,6 @@ ones the run before had pushed, and conflicted. It now takes main fresh after th
 
 ### 2026-12-24: Remove credit on the coaster page
 Riders kept asking how to remove a credit. The You card on a coaster's page now has **Remove credit** where "+ Add to credits" was (Carter: "1 yes").
-Proposed, not decided: Add past credits unticking "in your count" ("2 I don't completely understand maybe?"), Remove in every opened row, a
+Add past credits (/welcome?add=1): the checks already in your count were locked; unchecking one now asks, then removes it (Carter: "yes let people
+uncheck them"). Same for a check saved earlier in the run. Proposed, not decided: Remove in every opened row, a
 "Remove credits" button beside Add missing credits, and Undo.
