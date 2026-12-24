@@ -41,6 +41,13 @@ await is("a day beside a park","Cedar Point 7/4/2019\nRaptor\nGemini\nCarowinds\
 await is("tomorrow and month 13 are no dates","Cedar Point\nRaptor","Raptor@Cedar Point");
 ok("a day in the future is not read",await p.evaluate(()=>dateOf("7/4/2060")===null&&dateOf("2019-13-01")===null&&dateOf("2/30/2019")===null),"");
 // what goes in
+// A LogRide stats screenshot, as the reader hands it over: words with places.
+{ const g=await p.evaluate(()=>{ const ln=(y,left,right)=>{ let x=80; const words=left.split(" ").filter(Boolean).map(t=>{ const w={text:t,bbox:{x0:x,x1:x+t.length*20}}; x+=t.length*20+12; return w; }); if(right) words.push({text:right,bbox:{x0:1085,x1:1120}}); return {bbox:{x0:80,x1:1120,y0:y,y1:y+40},words}; };
+  const d=l=>({blocks:[{paragraphs:[{lines:l}]}]}), t=l=>{ const r=logRide(d(l)); return r&&r.rows.map(x=>x.t+" x"+x.n).join(" | "); };
+  return [t([ln(0,"Top Parks",">"),ln(50,"1) Knott's Berry Farm","1"),ln(90,"Buena Park, California"),ln(150,"Top Attractions",">"),ln(200,"1) Xcelerator","6"),ln(240,"Knott's Berry Farm"),ln(300,"2) Fury 325","12"),ln(340,"Carowinds"),ln(400,"3) GhostRider"),ln(420,"","5"),ln(440,"Knott's Berry Farm"),ln(500,"Parks Stats Park Pals Lists")]),
+    t([ln(0,"Cedar Point"),ln(50,"1) Raptor"),ln(100,"2) Gemini"),ln(150,"Kings Island"),ln(200,"3) The Beast")])]; });
+  ok("LogRide screenshot: counts on the right, park below",g[0]==="Xcelerator @ Knott's Berry Farm x6 | Fury 325 @ Carowinds x12 | GhostRider @ Knott's Berry Farm x5",g[0]);
+  ok("a numbered list under park headings is not LogRide",g[1]===null,g[1]); }
 const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); };
 const save=async()=>{ if(await p.isDisabled("#save")) return "nothing to add"; await p.click("#save"); await p.waitForFunction(()=>/Added|Could|not/.test(document.getElementById("msg").textContent),null,{timeout:15000}); return p.textContent("#msg"); };
 const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.name===n&&c.park===k); const j=await (await fetch("/api/rides/"+document.getElementById("rider").value,{cache:"no-store"})).json(); const r=j.rides.filter(r=>r.c===c.id); return r.length+"/"+r.filter(x=>x.d).map(x=>x.d).sort().join(","); },[name,park]);
