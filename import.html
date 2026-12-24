@@ -406,7 +406,8 @@ function findCoaster(name,park){
   if(part.length===1) return {c:part[0],how:'close match'};
   if(part.length>1) return {c:null,how:'ambiguous',opts:part};
   var best=null,score=0;
-  cands.forEach(function(c){ var r=sim(q,squash(c.name)); if(r>score&&r>=0.82){ score=r; best=c; } });
+  cands.forEach(function(c){ [c.name].concat(ALIAS_BY_ID[c.id]||[]).forEach(function(n){
+    var r=sim(q,squash(n)); if(r>score&&r>=0.82){ score=r; best=c; } }); });
   if(best) return {c:best,how:'looks like a typo',opts:cands};
   return {c:null,how:'none'};
 }
