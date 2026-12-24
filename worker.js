@@ -1459,7 +1459,29 @@ const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", 
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
   ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
-  ["recent_checks", "by"], ["rider_add_reviews", "by"]];
+  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"]];
+
+// A copy of everyone about to be touched, kept BEFORE a merge or a delete that
+// takes rides (Carter, 2026-12-24: "in every instance we address new coasters
+// please save archives beforehand of everyone affected so we can restore if
+// something goes wrong"). One row per rider holding the coaster: all their rides
+// as [id, coaster, date, added] and their ranking as [coaster, pos]. No try here:
+// if the copy cannot be saved, the merge does not happen. Kept 90 days.
+async function archiveRiders(env, why, coaster) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_archive (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, " +
+    "why TEXT NOT NULL, user_slug TEXT NOT NULL, rides TEXT NOT NULL, rankings TEXT NOT NULL)").run();
+  await env.DB.prepare("DELETE FROM rider_archive WHERE at < ?").bind(new Date(Date.now() - 90 * 864e5).toISOString()).run();
+  const save = (cols) => env.DB.prepare(
+    "INSERT INTO rider_archive (at, why, user_slug, rides, rankings) SELECT ?1, ?2, u.s, " +
+    "(SELECT json_group_array(json_array(" + cols + ")) FROM rides WHERE user_slug = u.s), " +
+    "(SELECT json_group_array(json_array(coaster_id, pos)) FROM rankings WHERE user_slug = u.s) FROM " +
+    "(SELECT user_slug s FROM rides WHERE coaster_id = ?3 UNION SELECT user_slug FROM rankings WHERE coaster_id = ?3) u"
+  ).bind(new Date().toISOString(), why, coaster).run();
+  // A database from before rides.added still gets its copy.
+  try { await save("id, coaster_id, d, added"); }
+  catch (e) { if (!/no such column: added/i.test(String(e && e.message || e))) throw e; await save("id, coaster_id, d"); }
+}
+
 async function renameRider(env, from, to, quiet) {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET slug = ? WHERE slug = ?").bind(to, from),
@@ -5852,6 +5874,7 @@ export default {
           q("DELETE FROM blocks WHERE blocker = ? OR blocked = ?", slug, slug),
           q("DELETE FROM push_tokens WHERE slug = ?", slug),
           q("DELETE FROM recaps WHERE slug = ?", slug),
+          q("DELETE FROM rider_archive WHERE user_slug = ?", slug),
           q("DELETE FROM reports WHERE target = ?", slug),
           q("UPDATE reports SET reporter = NULL WHERE reporter = ?", slug),
           q("DELETE FROM invites WHERE slug = ?", slug),
@@ -6423,6 +6446,7 @@ export default {
           }, 409);
         }
         if (drop && results.length) {
+          await archiveRiders(env, "delete " + id + " " + row.name, id);
           await env.DB.prepare("DELETE FROM rides WHERE coaster_id = ?").bind(id).run();
         }
         // Belt and braces: the guard above is a separate read, so re-assert it in
@@ -6454,8 +6478,6 @@ export default {
       }
 
       // merge coaster `from` into `to` (repoints every ride, deletes `from`)
-      // Two undated rows for the same rider would collapse into one credit
-      // anyway, so the dedupe keeps the table honest rather than changing counts.
       if (request.method === "POST" && path === "/api/merge") {
         const body = await request.json();
         // Numbers, always. SQLite compares a text '137' against an INTEGER
@@ -6495,17 +6517,20 @@ export default {
           (c) => c + " = COALESCE(" + c + ", (SELECT " + c + " FROM coasters WHERE id = ?1))"
         ).join(", ");
 
+        await archiveRiders(env, "merge " + from + " into " + to, from);
+
         const batch = [
           env.DB.prepare("UPDATE coasters SET " + fills + " WHERE id = ?2").bind(from, to),
-          // A rider with both rows had one undated ride counted twice, so the
-          // disappearing row's undated rides go when they already have the
-          // survivor undated. ONLY these two coasters, ONLY those riders: this
-          // used to sweep every duplicate undated ride on the site, and undated
-          // rides are real counts now, so each merge wiped everybody's
-          // (2026-12-24, reported as "they appeared for a minute").
+          // A rider with undated rides on both rows has the same rides typed
+          // twice, so they keep the LARGER of the two counts: as many of the
+          // disappearing row's undated rides go as the survivor already has, and
+          // the rest move over (2026-12-24: "make sure no data is lost"). ONLY
+          // these two coasters: this once swept every duplicate undated ride on
+          // the site, and each merge wiped everybody's counts.
           env.DB.prepare(
-            "DELETE FROM rides WHERE d IS NULL AND coaster_id = ?1 AND EXISTS " +
-            "(SELECT 1 FROM rides k WHERE k.coaster_id = ?2 AND k.d IS NULL AND k.user_slug = rides.user_slug)"
+            "DELETE FROM rides WHERE id IN (SELECT x.id FROM (SELECT id, user_slug, " +
+            "ROW_NUMBER() OVER (PARTITION BY user_slug ORDER BY id) n FROM rides WHERE d IS NULL AND coaster_id = ?1) x " +
+            "WHERE x.n <= (SELECT COUNT(*) FROM rides k WHERE k.coaster_id = ?2 AND k.d IS NULL AND k.user_slug = x.user_slug))"
           ).bind(from, to),
           env.DB.prepare("UPDATE rides SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),
           env.DB.prepare("UPDATE OR IGNORE coaster_aliases SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),

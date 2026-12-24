@@ -437,3 +437,5 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Wonderla Amusement Park Bhubaneswar: pin estimated at Khordha; the park is at Kumbharbasta (2026-12-23).
 
 - Holiday Valley (Ellicottville, New York), added 2026-12-24: pin estimated from the resort.
+- Aerie's Resort and Winery (Grafton, Illinois) and Okemo Mountain Resort (Ludlow, Vermont), added 2026-12-24: pins are the town's and the mountain's.
+- Snowbird (Utah), added 2026-12-24: pin estimated from the resort.

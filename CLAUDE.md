@@ -181,6 +181,14 @@ no longer needed.
 5. Tell Carter in a few lines what went in, and ask about anything unclear.
 No `site-updates.json` entry for data (see above).
 
+**Archive first, every time** (Carter, 2026-12-24: "in every instance we address new
+coasters please save archives beforehand of everyone affected so we can restore if
+something goes wrong"). Before any SQL that merges, moves or deletes a coaster, copy
+everyone holding it into `rider_archive` (migration 554 has the statement; the Worker's
+`archiveRiders` does it for the site's Merge and Delete), check its counts against
+live, and compare again after. Undated rows are real ride counts: move them, never
+delete them as "duplicates".
+
 **What each migration does, in order:**
 - **Park:** `INSERT INTO parks (name, lat, lon, region, travel, city)`. Region is
   `"State, US"` for the US, the country name elsewhere (`"Germany"`, `"Kuwait"`,

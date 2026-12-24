@@ -607,6 +607,13 @@ async function main() {
     check("a merge leaves undated ride counts on other coasters alone", left(us[0], 1) === 3, String(left(us[0], 1)));
     check("...keeps the survivor's own count, without the duplicate credit", left(us[0], 2) === 2, String(left(us[0], 2)));
     check("...and carries a rider's count over whole", left(us[1], 2) === 2 && left(us[1], 3) === 0);
+    const kept = rows(dbu, "SELECT user_slug, rides FROM rider_archive ORDER BY user_slug");
+    check("a merge first archives everyone who holds the coaster, all their rides", kept.length === 2
+      && JSON.parse(kept.find(k => k.user_slug === us[0]).rides).length === 6, JSON.stringify(kept));
+    // the bigger count was on the row going away
+    dbu.exec(`INSERT INTO rides (user_slug,coaster_id,d) VALUES ('${us[1]}',1,NULL)`);
+    await call(dbu, "POST", "/api/merge", { token: PW, body: { from: 2, to: 1 } });
+    check("...and keeps the larger count when a rider has undated rides on both", left(us[1], 1) === 2, String(left(us[1], 1)));
 
     // delete must not leave an alias pointing at nothing
     const db3 = freshDb();

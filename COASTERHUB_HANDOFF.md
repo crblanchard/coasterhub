@@ -7149,3 +7149,14 @@ ticket never said where somebody is right now) is gone; Updates and profiles alr
 was only ever a credit. Since /welcome and /log take counts with no date, each merge wiped them all. It now
 touches only the two coasters. A rider reported it ("they appeared for a minute"). Lost counts: the repo's
 <rider>.json history has the older ones; those saved on Dec 23 were never in a backup, only D1 Time Travel.
+
+## 2026-12-24: riders are archived before a merge or delete
+
+`rider_archive` in D1 (never in this public repo) holds a full copy of each affected rider's rides and rankings,
+saved before a merge or a drop-rides delete; if the copy fails, the merge does not run. Kept 90 days; renamed and
+deleted with the account. A merge now keeps the larger undated count when a rider has both coasters. D1's history
+cannot be read or cloned, only rewound in place, so counts lost on Dec 23 were not recovered (Cameron is re-entering
+theirs). `SAVES_PAUSED=1` on the Worker pauses writes if a rewind is ever needed.
+
+"Nobody has it saved" on the Added by riders tab meant the rider was mid-import: the coaster joins the list when they
+press Add, their credit when they finish. Approving changes neither.
