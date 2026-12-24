@@ -29,7 +29,7 @@
         background-image:linear-gradient(160deg,#0a1431 0%,#15326b 58%,#5a3a78 100%)}
   .stot .big b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:4.2rem;line-height:1;letter-spacing:-.03em;color:#ffd02e;font-variant-numeric:tabular-nums}
   .stot .big span{display:block;margin-top:6px;font-size:1rem;font-weight:700}
-  .stot .sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+  .stot .sm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
   .stot .sm b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.6rem;line-height:1.1}
   .stot .sm span{display:block;margin-top:3px;font-size:.84rem;color:rgba(255,255,255,.82)}
   #spotwrap{margin:16px 0 0}
@@ -44,12 +44,18 @@
   .smon div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
   .smon i{display:block;width:100%;max-width:34px;min-height:2px;border-radius:5px 5px 0 0;background-color:var(--accent2)}
   .smon div.off i{opacity:.25}
+  .smon.dec{grid-template-columns:repeat(8,minmax(0,1fr))}
   .snone{color:var(--muted);padding:16px}
   @media (max-width:760px){
     .sgrid{grid-template-columns:minmax(0,1fr)}
     .stot{padding:18px 18px 16px}
     .stot .big b{font-size:3.3rem}
-    .stot .sm{grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:16px;padding-top:14px}
+    .stot .sm b{font-size:1.4rem}
+    .stot .sm span{font-size:.8rem}
+    /* One line, so the totals and the top coaster's photo share a phone screen. */
+    .hero.compact.stathero h1.wide{font-size:1.2rem;max-width:none;white-space:nowrap}
+    :root:root .hero.compact.stathero{background-size:auto 38px,100% 100%!important}
+    .stot .sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:16px;padding-top:14px}
     .smon{gap:4px;padding:14px 10px 10px}
     .smon div{font-size:.66rem}
   }
@@ -71,23 +77,22 @@
   <div class="people" id="people"></div>
 </div></header>
 
-<section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
-  <h1 class="wide">Stats</h1>
-  <p>What everyone has been riding.</p>
+<section class="hero compact stathero" style="--hero-t:20px;--hero-b:18px"><div class="container">
+  <h1 class="wide">Everyone&rsquo;s coaster rides</h1>
 </div></section>
 
 <section class="block" style="padding-top:20px"><div class="container">
   <div id="wait" class="snone" data-loading>Loading&hellip;</div>
   <div id="ui" hidden>
     <div class="stot" id="tot"></div>
-    <div class="seg" id="when"><button type="button" data-w="all" class="on">All time</button><button type="button" data-w="yr" id="yrb"></button></div>
     <div class="spotwrap" id="spotwrap" hidden></div>
     <div class="sgrid">
       <div class="sbox"><h2>Most ridden coasters</h2><p class="ssub" id="s_co"></p><div class="panel" id="co"></div></div>
       <div class="sbox"><h2>Most visited parks</h2><p class="ssub" id="s_pk"></p><div class="panel" id="pk"></div></div>
       <div class="sbox"><h2>Most ridden makers</h2><p class="ssub">By credits: one for each coaster a rider has been on.</p><div class="panel" id="mf"></div></div>
       <div class="sbox"><h2>Most ridden models</h2><p class="ssub">By credits. Kiddie coasters are left out.</p><div class="panel" id="mo"></div></div>
-      <div class="sbox" style="grid-column:1 / -1"><h2>Park days by month</h2><p class="ssub" id="s_mon"></p><div class="panel smon" id="mon"></div></div>
+      <div class="sbox"><h2>Credits by decade</h2><p class="ssub" id="s_dec"></p><div class="panel smon dec" id="dec"></div></div>
+      <div class="sbox"><h2>Park days by month</h2><p class="ssub" id="s_mon"></p><div class="panel smon" id="mon"></div></div>
     </div>
     <div class="sgrid" style="margin-top:34px">
       <div class="sbox"><h2>Favorite #1s</h2><p class="ssub" id="s_top"></p><div class="panel" id="top"></div></div>
@@ -117,36 +122,31 @@ var $=function(id){ return document.getElementById(id); };
 var E=function(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 var nf=function(n){ return Number(n||0).toLocaleString(); }, pl=function(n,w){ return nf(n)+' '+w+(n===1?'':'s'); };
 var TEST='coasterhubofficial', MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-// In January there is no year to speak of yet: last year's stands until February.
-var NOW=new Date(), YEAR=NOW.getMonth()===0 ? NOW.getFullYear()-1 : NOW.getFullYear();
+var NOW=new Date();
 var TODAY=new Date(Date.now()-NOW.getTimezoneOffset()*60000).toISOString().slice(0,10);
-var W='all', R='one', D=null, PARKS={}, BY={}, YOU=null;
+var R='one', D=null, PARKS={}, BY={}, YOU=null;
 
 function tally(riders){
-  var mk=function(){ return {rides:0, riders:0, credits:0, co:{}, pk:{}, mf:{}, mo:{}, mon:[0,0,0,0,0,0,0,0,0,0,0,0], days:{}}; };
-  var T={all:mk(), yr:mk()}, y=String(YEAR);
+  var t={rides:0, ft:0, inv:0, wood:0, steel:0, co:{}, pk:{}, mf:{}, mo:{}, dec:{}, mon:[0,0,0,0,0,0,0,0,0,0,0,0], days:{}};
   riders.forEach(function(u){
     if(u.slug===TEST) return;
-    ['all','yr'].forEach(function(w){
-      var t=T[w], got={}, pk={}, dd={}, n=0;
-      (u.rides||[]).forEach(function(x){
-        var c=BY[x.c]; if(!c) return;
-        if(w==='yr' && !(x.d && x.d.slice(0,4)===y && x.d<=TODAY)) return;
-        n++; got[CoasterHub.rideKey(c)]=c;
-        // A travelling fair is not a park.
-        if(!(PARKS[c.park]&&PARKS[c.park].travel)) pk[c.park]=1;
-        if(/^\d{4}-\d{2}-\d{2}$/.test(x.d||'') && x.d<=TODAY) dd[x.d]=(dd[x.d]||0)+1;
-      });
-      if(!n) return;
-      t.riders++; t.rides+=n;
-      Object.keys(got).forEach(function(k){ var c=got[k]; t.credits++; t.co[k]=(t.co[k]||0)+1;
-        if(c.manu && !/^in-house$/i.test(c.manu)) t.mf[c.manu]=(t.mf[c.manu]||0)+1;
-        if(c.manu && c.model && c.model!=='Kiddie'){ var m=c.manu+'|'+c.model; t.mo[m]=(t.mo[m]||0)+1; } });
-      Object.keys(pk).forEach(function(p){ t.pk[p]=(t.pk[p]||0)+1; });
-      Object.keys(dd).forEach(function(d){ var m=+d.slice(5,7)-1; if(t.mon[m]!=null) t.mon[m]++; var z=t.days[d]||(t.days[d]={riders:0,rides:0}); z.riders++; z.rides+=dd[d]; });
+    var got={}, pk={}, dd={};
+    (u.rides||[]).forEach(function(x){
+      var c=BY[x.c]; if(!c) return;
+      t.rides++; t.ft+=+c.l||0; t.inv+=+c.inv||0; got[CoasterHub.rideKey(c)]=c;
+      // A travelling fair is not a park.
+      if(!(PARKS[c.park]&&PARKS[c.park].travel)) pk[c.park]=1;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(x.d||'') && x.d<=TODAY) dd[x.d]=(dd[x.d]||0)+1;
     });
+    Object.keys(got).forEach(function(k){ var c=got[k], y=+String(c.opened||c.yr||'').slice(0,4); t.co[k]=(t.co[k]||0)+1;
+      if(c.type==='Wood') t.wood++; else t.steel++;
+      if(y){ var d=Math.max(1950,Math.floor(y/10)*10); t.dec[d]=(t.dec[d]||0)+1; }
+      if(c.manu && !/^in-house$/i.test(c.manu)) t.mf[c.manu]=(t.mf[c.manu]||0)+1;
+      if(c.manu && c.model && c.model!=='Kiddie'){ var m=c.manu+'|'+c.model; t.mo[m]=(t.mo[m]||0)+1; } });
+    Object.keys(pk).forEach(function(p){ t.pk[p]=(t.pk[p]||0)+1; });
+    Object.keys(dd).forEach(function(d){ t.mon[+d.slice(5,7)-1]++; var z=t.days[d]||(t.days[d]={riders:0,rides:0}); z.riders++; z.rides+=dd[d]; });
   });
-  return T;
+  return t;
 }
 function top10(o){ return Object.keys(o).map(function(k){ return [k,o[k]]; }).sort(function(a,b){ return b[1]-a[1] || (a[0]<b[0]?-1:1); }).slice(0,10); }
 // Equal counts share a number.
@@ -169,26 +169,27 @@ function mine(k){ return !!(BY[k] && CoasterHub.hasAny(YOU.rides, BY[k])); }
 
 // Five a list, the rest a tap away: the page is a set of short boards.
 function fold(id){ CoasterHub.foldList($(id),5); }
-var SPOT=null;
+// Bars with their number on top: [label, n] each.
+function bars(l){ var mx=Math.max.apply(null,l.map(function(x){ return x[1]; }).concat(1));
+  return l.map(function(x){ return '<div'+(x[1]?'':' class="off"')+'><span>'+nf(x[1])+'</span><i style="height:'+Math.round(x[1]/mx*120)+'px"></i>'+x[0]+'</div>'; }).join(''); }
 function draw(){
-  var t=D.T[W], when=W==='all'?'':' in '+YEAR;
-  var co=top10(t.co), pk=top10(t.pk), been={};
+  var t=D.T, best=null, co=top10(t.co), pk=top10(t.pk), been={};
   if(YOU) Object.keys(YOU.rides).forEach(function(id){ if(BY[id]) been[BY[id].park]=1; });
   $('co').innerHTML=coasterRows(co,riders)||NONE;
-  $('s_co').innerHTML='By riders'+when+'.'+had(co,mine,'ridden');
+  $('s_co').innerHTML='By riders.'+had(co,mine,'ridden');
   $('pk').innerHTML=linkRows(pk,CoasterHub.parkHref,CoasterHub.parkName,function(p){ return (PARKS[p]&&PARKS[p].region)||''; },riders)||NONE;
-  $('s_pk').innerHTML='By riders'+when+'.'+had(pk,function(p){ return been[p]; },'been to');
+  $('s_pk').innerHTML='By riders.'+had(pk,function(p){ return been[p]; },'been to');
   $('mf').innerHTML=linkRows(top10(t.mf),function(m){ return CoasterHub.makerHref(m); },function(m){ return m; },function(){ return ''; },creds)||NONE;
   $('mo').innerHTML=linkRows(top10(t.mo),function(m){ var a=m.split('|'); return CoasterHub.makerHref(a[0],a[1]); },function(m){ return m.split('|')[1]; },function(){ return ''; },creds)||NONE;
   ['co','pk','mf','mo'].forEach(fold);
   // The most ridden coaster, in a photo over its list.
   var lead=co[0] && BY[co[0][0]];
-  if(!lead) $('spotwrap').hidden=true;
-  else if(SPOT!==lead.id+W){ SPOT=lead.id+W; CoasterHub.spotlight($('spotwrap'), [lead], {tag:'Most ridden'+(W==='all'?'':' in '+YEAR), line:pl(co[0][1],'rider')}); }
-  var mx=Math.max.apply(null,t.mon.concat(1)), best=null;
-  $('mon').innerHTML=t.mon.map(function(n,i){ return '<div'+(n?'':' class="off"')+'><span>'+nf(n)+'</span><i style="height:'+Math.round(n/mx*120)+'px"></i>'+MONS[i]+'</div>'; }).join('');
+  if(lead) CoasterHub.spotlight($('spotwrap'), [lead], {tag:'Most ridden', line:pl(co[0][1],'rider')});
+  $('dec').innerHTML=bars([1950,1960,1970,1980,1990,2000,2010,2020].map(function(d){ return [d===1950?'Pre-60':"'"+String(d).slice(2)+'s', t.dec[d]||0]; }));
+  $('s_dec').innerHTML='When the coasters people have ridden opened. Wood is '+Math.round(t.wood/Math.max(1,t.wood+t.steel)*100)+'% of all credits.';
+  $('mon').innerHTML=bars(t.mon.map(function(n,i){ return [MONS[i],n]; }));
   Object.keys(t.days).forEach(function(d){ var z=t.days[d]; if(!best || z.riders>best.riders || (z.riders===best.riders && z.rides>best.rides)) best={d:d, riders:z.riders, rides:z.rides}; });
-  $('s_mon').innerHTML='One rider out on one date is a park day'+(W==='all'?', all years together':', '+YEAR)+'.'
+  $('s_mon').innerHTML='One rider out on one date is a park day, all years together.'
     +(best && best.riders>1?' Busiest date: '+CoasterHub.mdy(best.d)+', with '+pl(best.riders,'rider')+' out.':'');
 }
 function rare(){
@@ -202,7 +203,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   var cs=r[0].coasters||[]; cs.forEach(function(c){ BY[c.id]=c; }); PARKS=r[1]||{}; YOU=r[4];
   D={T:tally(r[2])};
   // Tallest with one rider, and tallest running ones with none; one row a ride.
-  var seen={}, all=D.T.all.co, one=[], none=[], known=0;
+  var seen={}, all=D.T.co, one=[], none=[], known=0;
   cs.forEach(function(c){ var k=CoasterHub.rideKey(c); if(seen[k]) return; seen[k]=1; known++;
     var h=BY[k]||c; if(h.h==null) return;
     if(all[k]===1) one.push(h); else if(!all[k] && !h.closed && !h.building) none.push(h); });
@@ -212,17 +213,18 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   var picks={}, lists=0;
   (r[3]||[]).forEach(function(x){ if(x.slug===TEST) return; var o=(x.order||[]).filter(function(id){ return BY[id]; }); if(o.length<5) return; lists++;
     var k=CoasterHub.rideKey(BY[o[0]]); picks[k]=(picks[k]||0)+1; });
-  var a=D.T.all, got=Object.keys(all).length;
-  // Everyone signed up, rides logged or not (Carter, 2026-12-24).
-  var signed=r[2].filter(function(u){ return u.slug!==TEST; }).length;
+  var a=D.T, got=Object.keys(all).length;
+  // Everyone signed up, rides logged or not, the test account too (Carter, 2026-12-24: "should be 414").
+  var signed=r[2].length;
   // Parks and countries somebody has been to: a travelling fair is not a park,
   // and a cruise ship is not a country.
   var lands={};
   Object.keys(all).forEach(function(k){ var g=((PARKS[(BY[k]||{}).park]||{}).region||'').replace(/^.*, US$/,'US'); if(g && g!=='ship') lands[g]=1; });
+  var km=CoasterHub.lenUnit()==='m';
   $('tot').innerHTML='<div class="big"><b>'+nf(a.rides)+'</b><span>coaster rides logged</span></div><div class="sm">'
-    +[[signed,'riders'],[got,'coasters ridden'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries']]
+    +[[signed,'riders'],[got,'coasters ridden'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries'],
+      [Math.round(a.ft/5280*(km?1.609344:1)),(km?'km':'miles')+' of track'],[a.inv,'inversions']]
     .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div>';
-  $('yrb').textContent=YEAR;
   $('top').innerHTML=coasterRows(top10(picks),function(n){ return '<b>'+nf(n)+'</b> list'+(n===1?'':'s'); })||NONE;
   fold('top');
   $('s_top').textContent='What '+pl(lists,'rider')+' put at the top of their ranking.';
@@ -231,7 +233,6 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
 }).catch(function(){ $('wait').textContent='Couldn\u2019t load the stats. Try again in a minute.'; });
 function seg(id, fn){ $(id).addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
   [].forEach.call(this.children,function(x){ x.classList.toggle('on',x===b); }); fn(b); }); }
-seg('when',function(b){ W=b.getAttribute('data-w'); draw(); });
 seg('rtab',function(b){ R=b.getAttribute('data-r'); rare(); });
 ['co','top','rare'].forEach(function(id){ CoasterHub.openableCoasters($(id)); });
 </script>
