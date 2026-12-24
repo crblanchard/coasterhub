@@ -478,6 +478,6 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 ## Retired by the November 2026 switch (checked and closed 2026-12-24)
 
 The switch removed coasters with no open source that nobody had ridden. 596 and 597 put the real ones back (30 in all);
-597's header lists the ones that were already here under another name. Left out, unsure: Crealy Shark Trip (no dates),
-Adventureland (New York) Roller Coaster 1964-1980 (probably its Little Dipper, same maker).
+597's header lists the ones that were already here under another name. Crealy's Shark Trip and Adventureland
+(New York)'s Roller Coaster were here already too, as Shark Bay and Little Dipper (599). Nothing left over.
 Estimated pins: Habtoorland, Qingdao International Beer City, Sommerland Syd.
