@@ -7256,3 +7256,8 @@ Carter: "8 yes let's try it. 9 definitely. 10 yes. 11 yes. 12 let's skip it".
 ### 2026-12-24: the data sync failed every second run
 Queueing the sync runs (Dec 23) had a side effect: a queued run checked out main as it was when it was queued, then replayed its data files over the
 ones the run before had pushed, and conflicted. It now takes main fresh after the wait, and starts over if main moves again.
+
+### 2026-12-24: Remove credit on the coaster page
+Riders kept asking how to remove a credit. The You card on a coaster's page now has **Remove credit** where "+ Add to credits" was (Carter: "1 yes").
+Proposed, not decided: Add past credits unticking "in your count" ("2 I don't completely understand maybe?"), Remove in every opened row, a
+"Remove credits" button beside Add missing credits, and Undo.

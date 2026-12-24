@@ -253,6 +253,9 @@
   .youcard .ylab{font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1rem;margin-right:auto}
   .youcard .yacts{display:flex;gap:8px;flex-wrap:wrap}
   .youcard .btn{padding:9px 16px;font-size:.92rem;white-space:nowrap}
+  /* Remove is plain, so Log a ride stays the one to press. */
+  .youcard #rmme{background-color:transparent;border:1px solid var(--line);color:var(--fg);font-weight:600}
+  .youcard #rmme:hover{border-color:var(--bad);color:var(--bad)}
   .youcard .ydbl{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:-4px;font-size:.84rem;color:var(--muted);cursor:pointer}
   .youcard .ydbl input{width:16px;height:16px;margin:0;accent-color:var(--accent2);flex:none;cursor:pointer}
   /* A phone: "You" on top, the numbers in one row, Log across the bottom
@@ -657,7 +660,9 @@ function youLine(me, mine){
         // Your rides open as their days (Carter, 2026-12-23), when any has a date.
         +(first?'<a class="yk" href="'+esc(CoasterHub.userPageHref(me.slug,'count'))+'?ride='+[C.id].concat(ROWS.map(function(x){ return x.id; }).filter(function(id){ return id!==C.id && me.rides[id]; })).join(',')+'">':'<span class="yk">')+'<b>'+r+'</b><span>'+(r===1?'ride':'rides')+'</span>'+(first?'</a>':'</span>')
         +(first?'<span class="yk"><b>'+esc(String(first).slice(0,4))+'</b><span>first ride</span></span>':'')
-        +'<span class="yacts">'+logBtn+'</span>'
+        // Remove sits where "+ Add to credits" was (Carter, 2026-12-24: "lots of
+        // people ... can't figure out how to remove credits"). It asks first.
+        +'<span class="yacts"><button type="button" class="btn alt" id="rmme">Remove credit</button>'+logBtn+'</span>'
         // A Möbius coaster: one track, two stations (Carter, 2026-12-08). Off
         // by default; ticked, it is two credits in YOUR count and two places
         // on your own list, and still one everywhere global.
@@ -676,6 +681,11 @@ function youLine(me, mine){
       }).catch(function(e){ box.checked=!box.checked; box.disabled=false; CoasterHub.toast ? CoasterHub.toast(String(e.message||'Could not save')) : alert(e.message); });
     };
     if($('addme2')) $('addme2').onclick=function(){ CoasterHub.confirmAdd(C, me.slug).then(function(ok){ if(ok) location.reload(); }); };
+    // A ride that moved can be yours at more than one park: this page's first.
+    if($('rmme')) $('rmme').onclick=function(){
+      var row=[C].concat(ROWS).filter(function(x){ return me.rides[x.id]; })[0]; if(!row) return;
+      CoasterHub.confirmRemove(row, me.slug, me.rides[row.id].n).then(function(ok){ if(ok) location.reload(); });
+    };
     return;
   }
   var el=document.createElement('span'); el.className='heroyou';
