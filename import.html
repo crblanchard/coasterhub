@@ -1273,6 +1273,12 @@ function loadFile(file){
 // dead entry in a "couldn't do it" list: it carries a park box and a ride box,
 // pre-filled with the best guess, and is imported the moment both are set. That
 // is the whole point — an unmatched line is work to do, not a line to drop.
+// Rides at the park that share a telling word with the line ("SOS Numerobis", SOS Tournevis):
+// too loose to take, close enough to put first and ask (Carter, 2026-12-24: "the name is similar").
+function wordMates(name,park){
+  var w=core(name,RIDEWORDS).filter(function(x){ return x.length>2&&!/^(der|die|das|des|del|les|los|las|and|mine|wild|mountain|express|family|kiddie|junior|train)$/.test(x); });
+  return w.length?(BY_PARK[park]||[]).filter(function(c){ var k=core(c.name,RIDEWORDS); return w.some(function(x){ return k.indexOf(x)>=0; }); }):[];
+}
 function fixRow(p,why){
   var key=(p.park||'')+'\u0000'+p.name;   // NUL: no park or ride name contains one
   var r={src:p,lines:[p],park:null,c:null,alts:[],why:why||'',pick:false,key:key};
@@ -1288,7 +1294,8 @@ function fixRow(p,why){
     // Same name at another park is the usual cause of a line landing here: a
     // heading that names the wrong park, or a coaster that has since moved.
     r.alts=findAnywhere(p.name).list.filter(function(c){ return c.park!==park; });
-    if(!r.why) r.why=r.alts.length?'not at '+park:'not in the list';
+    var mates=wordMates(p.name,park);
+    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'not in the list';
     return r;
   }
   var g=findAnywhere(p.name);
@@ -1535,7 +1542,8 @@ function fixOptions(r){
     return '<option value="'+c.id+'"'+(r.c&&r.c.id===c.id?' selected':'')+'>'
       +esc(c.name)+(withPark?esc(' — '+c.park):'')+(OWNED[c.id]?' · already yours':'')+'</option>';
   };
-  here.forEach(function(c){ seen[c.id]=1; h+=lbl(c,false); });
+  var mates=here.length?wordMates(r.src.name,r.park):[];
+  mates.concat(here.filter(function(c){ return mates.indexOf(c)<0; })).forEach(function(c){ seen[c.id]=1; h+=lbl(c,false); });
   // No park by that exact name, but some with it in theirs: their rides come first
   // (Carter, 2026-12-24: "I want to see rides at fantasy island too").
   if(!here.length){ var t=newParkFor(r), np=t&&nearPark(t), like=t?parksLike(t):[];

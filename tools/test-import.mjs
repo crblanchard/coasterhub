@@ -69,6 +69,8 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   const o=await p.evaluate(async()=>(await (await fetch("/api/rankings/"+document.getElementById("rider").value,{cache:"no-store"})).json()).order.length); ok("...saved, and not asked again",o===6&&!(await asked()),o+" "+await asked());
   await add("Cedar Point\nRaptor\nGemini\nMaverick\nCarowinds\nFury 325\nAfterburn"); ok("a list set out by park is not",!(await asked()));
 }
+{ await add("Coaster\tPark\nSOS Blahblah\tParc Asterix"); const g=await p.evaluate(()=>[document.querySelector("select[data-f]").options[1].textContent,document.querySelector("[data-fix] .why").textContent,chosen().length].join(" / "));
+  ok("a shared word is suggested, not taken",/^SOS Tournevis.* \/ .*maybe SOS Tournevis\? \/ 0$/.test(g),g); }
 // "Change" on a partial match: pick by park (Carter, 2026-12-24)
 { await add("Coaster\tPark\nDragon Coaster\tEnergylandia\nRaptor\tCedar Point");
   await p.click("[data-chg]"); await p.fill("input[data-p]","cedar po"); await p.click('.psug button[data-park="Cedar Point"]');
