@@ -54,6 +54,9 @@
     #mine:not(.readonly) > .bar:first-child .status{order:8}
     #mine:not(.readonly) > .bar:first-child .mfpanel{order:9}
   }
+  /* Everything ranked: no Rank more (Carter, 2026-12-24). The display above beat [hidden]. */
+  #mine > .bar:first-child > #rankmore[hidden]{display:none}
+  @media (max-width:560px){ #mine:not(.readonly) > .bar:first-child #rankmore[hidden] + #rerank{margin-left:auto} }
   .status{color:var(--muted);font-size:.84rem}
   .status.dirty{color:var(--accent)}
   .status.ok{color:var(--accent2)}
