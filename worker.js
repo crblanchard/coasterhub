@@ -3089,6 +3089,23 @@ function tripEditors(row) {
   try { w = (new URL(row.url, "https://x").searchParams.get("with") || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean); } catch (e) {}
   return [row.owner].concat(w).filter(Boolean);
 }
+// A trip made private: its "planned a trip" and "renamed a trip" lines come off
+// /updates, under every name it has had. Only lines by the people on it.
+async function forgetTripActivity(env, row) {
+  const who = [...new Set(tripEditors(row))];
+  if (!who.length || !row.name) return;
+  try {
+    const inWho = " AND actor IN (" + who.map(() => "?").join(",") + ")";
+    const rows = (await env.DB.prepare("SELECT rowid AS rid, kind, subject, detail FROM activity WHERE kind IN ('trip_saved', 'trip_renamed')" + inWho + " ORDER BY at DESC, rowid DESC").bind(...who).all()).results || [];
+    let name = row.name;
+    for (const r of rows) {
+      if (r.subject !== name) continue;
+      await env.DB.prepare("DELETE FROM activity WHERE rowid = ?").bind(r.rid).run();
+      if (r.kind === "trip_saved") break;
+      try { name = JSON.parse(r.detail || "{}").from || name; } catch (e) { /* the same name */ }
+    }
+  } catch (e) { if (!/no such table/i.test(String(e && e.message || e))) throw e; }
+}
 // A source's coaster with no name, only a Wikidata id ("Q123456"), goes in as
 // "Unknown" (Carter, 2026-11-25), the name unnamed rides already use; a second
 // one at the same park is "Unknown (2)" and so on, since names are unique per park.
@@ -4388,9 +4405,18 @@ export default {
     const tm = path.match(/^\/trip\/([a-z0-9][a-z0-9-]{1,47})\/?$/i);
     if (tm) {
       const code = tm[1].toLowerCase();
-      const row = await env.DB.prepare("SELECT url, name, owner FROM trip_links WHERE code = ?").bind(code).first()
-        .catch(() => env.DB.prepare("SELECT url, name FROM trip_links WHERE code = ?").bind(code).first().catch(() => null));
+      // Without the private column (563) nothing is private; any other failure
+      // of that read opens nothing, rather than a trip that may be private.
+      const row = await env.DB.prepare("SELECT url, name, owner, private FROM trip_links WHERE code = ?").bind(code).first()
+        .catch(e => /no such column/i.test(String(e && e.message || e))
+          ? env.DB.prepare("SELECT url, name, owner FROM trip_links WHERE code = ?").bind(code).first().catch(() => null) : null);
       if (!row) return Response.redirect(new URL("/trip", url).toString(), 302);
+      // A private trip opens for the people on it only (Carter, 2026-12-24).
+      // Anyone else gets the planner and a line saying so, never its name.
+      if (row.private) {
+        const who = devAs(env) ? await devAccount(env) : (cookieToken(request) ? await currentAccount(request, env).catch(() => null) : null);
+        if (!who || !who.slug || !tripEditors(row).includes(who.slug)) return new Response(null, { status: 302, headers: { location: new URL("/trip?private=" + code, url).toString(), "cache-control": "no-store" } });
+      }
       // waitUntil: a write nobody awaits can be cut off when the response goes.
       const hit = env.DB.prepare("UPDATE trip_links SET hits = hits + 1 WHERE code = ?").bind(code).run().catch(() => {});
       if (ctx && ctx.waitUntil) ctx.waitUntil(hit);
@@ -4411,7 +4437,7 @@ export default {
         if (page.ok) {
           const qs = new URL(full).search;
           let rw = new HTMLRewriter()
-            .on("head", { element(e) { e.prepend("<script>window.TRIP_QS=" + JSON.stringify(qs).replace(/</g, "\\u003c") + ";window.TRIP_CODE=" + JSON.stringify(code) + ";window.TRIP_EDITORS=" + JSON.stringify(tripEditors(row)).replace(/</g, "\\u003c") + "</script>", { html: true }); } });
+            .on("head", { element(e) { e.prepend("<script>window.TRIP_QS=" + JSON.stringify(qs).replace(/</g, "\\u003c") + ";window.TRIP_CODE=" + JSON.stringify(code) + ";window.TRIP_PRIVATE=" + (row.private ? "true" : "false") + ";window.TRIP_EDITORS=" + JSON.stringify(tripEditors(row)).replace(/</g, "\\u003c") + "</script>", { html: true }); } });
           if (row.name) {
             const title = row.name + " trip plan";
             rw = rw.on("title", { element(e) { e.setInnerContent(title + " — Coaster Hub"); } })
@@ -4675,6 +4701,20 @@ export default {
           if (!row) return err(404, "no such trip link");
           if (!acct || !acct.slug) return err(401, "Sign in to save changes to this trip");
           if (!tripEditors(row).includes(acct.slug)) return err(403, "Only people on this trip can save changes to it");
+          // {code, private: true|false}: the page's Make private / Make public,
+          // which changes nothing else. Its lines on /updates go when it does.
+          if (b && typeof b.private === "boolean") {
+            if (!row.name) return err(400, "Name the trip first");
+            try {
+              await env.DB.prepare("UPDATE trip_links SET private = ? WHERE code = ?").bind(b.private ? 1 : 0, edit).run();
+            } catch (e) {
+              if (/no such column/i.test(String(e && e.message || e))) return err(503, "private trips need migrations/563-private-trips.sql");
+              throw e;
+            }
+            if (b.private) await forgetTripActivity(env, row);
+            return json({ code: edit, private: b.private });
+          }
+          const hush = !!(await env.DB.prepare("SELECT private FROM trip_links WHERE code = ?").bind(edit).first().catch(() => null) || {}).private;
           // updated: for Open a trip's last-edited-first order (252); before
           // that migration has run, the save still goes through without it.
           // nameOnly: the page's Rename, which leaves the stops alone.
@@ -4683,7 +4723,7 @@ export default {
           // A new name from the full map's rename (Carter, 2026-12-19): the
           // link keeps its address, the trip takes the name.
           if (name) await env.DB.prepare("UPDATE trip_links SET name = ? WHERE code = ?").bind(name, edit).run();
-          if (name && name !== (row.name || "")) ctx.waitUntil(recordActivity(env, row.name ? "trip_renamed" : "trip_saved",
+          if (name && !hush && name !== (row.name || "")) ctx.waitUntil(recordActivity(env, row.name ? "trip_renamed" : "trip_saved",
             { actor: acct.slug, subject: name, n: tripStops((b && b.nameOnly) ? row.url : u), detail: row.name ? { from: row.name } : null }).catch(() => {}));
           return json({ code: edit, short: url.origin + "/trip/" + edit, saved: true, name: name || undefined });
         }
@@ -4692,9 +4732,21 @@ export default {
           if (code.length < 3) return err(400, "Give the trip a name of at least 3 letters or numbers");
           const had = await env.DB.prepare("SELECT url FROM trip_links WHERE code = ?").bind(code).first();
           if (had && had.url !== u) return err(409, "coasterhub.org/trip/" + code + " is already another trip. Try another name.");
-          if (!had) await env.DB.prepare("INSERT INTO trip_links (code, url, name, created, owner) VALUES (?, ?, ?, ?, ?)").bind(code, u, name, now, (acct && acct.slug) || null).run();
-          // A new named trip from a signed-in rider goes on /updates.
-          if (!had && acct && acct.slug) ctx.waitUntil(recordActivity(env, "trip_saved", { actor: acct.slug, subject: name, n: tripStops(u) }).catch(() => {}));
+          const priv = !!(b && b.private === true);
+          if (priv && !(acct && acct.slug)) return err(401, "Sign in to make a private trip");
+          if (!had && priv) {
+            try {
+              await env.DB.prepare("INSERT INTO trip_links (code, url, name, created, owner, private) VALUES (?, ?, ?, ?, ?, 1)").bind(code, u, name, now, acct.slug).run();
+            } catch (e) {
+              if (/no column named|no such column/i.test(String(e && e.message || e))) return err(503, "private trips need migrations/563-private-trips.sql");
+              throw e;
+            }
+          } else if (!had) await env.DB.prepare("INSERT INTO trip_links (code, url, name, created, owner) VALUES (?, ?, ?, ?, ?)").bind(code, u, name, now, (acct && acct.slug) || null).run();
+          // Someone else already saved this very trip under this very name.
+          else if (priv) return err(409, "coasterhub.org/trip/" + code + " is already saved. Open it to make it private.");
+          // A new named trip from a signed-in rider goes on /updates, unless private.
+          if (!had && priv) { /* nothing to announce */ }
+          else if (!had && acct && acct.slug) ctx.waitUntil(recordActivity(env, "trip_saved", { actor: acct.slug, subject: name, n: tripStops(u) }).catch(() => {}));
           else await env.DB.prepare("UPDATE trip_links SET name = ? WHERE code = ?").bind(name, code).run();
           return json({ code, short: url.origin + "/trip/" + code });
         }
@@ -4729,13 +4781,17 @@ export default {
         try {
           // Last edited first (Carter, 2026-11-26), a trip never edited by when
           // it was made; by when it was made alone until 252 has run.
-          const q = " FROM trip_links WHERE name IS NOT NULL AND name != '' ORDER BY ";
-          const rows = ((await env.DB.prepare("SELECT code, url, name, created, updated, hits, owner" + q + "COALESCE(updated, created) DESC LIMIT 200").all()
-            .catch(() => env.DB.prepare("SELECT code, url, name, created, hits, owner" + q + "created DESC LIMIT 200").all())).results) || [];
+          // SELECT *, so a column a database lacks is simply absent: naming them
+          // needed a fallback query, and that one listed private trips.
+          const when = r => String(r.updated || r.created || "");
+          const rows = ((await env.DB.prepare("SELECT * FROM trip_links WHERE name IS NOT NULL AND name != ''").all()).results || [])
+            // A private one (563) is listed to the people on it only.
+            .filter(r => !r.private || (acct && acct.slug && tripEditors(r).includes(acct.slug)))
+            .sort((a, b) => when(b).localeCompare(when(a))).slice(0, 200);
           return json({ trips: rows.map(r => {
             let parks = [];
             try { parks = (new URL(r.url, "https://x").searchParams.get("p") || "").split(",").filter(Boolean); } catch (e) {}
-            return { code: r.code, name: r.name, created: r.created, edited: r.updated || r.created || null, hits: r.hits || 0, riders: [...new Set(tripEditors(r))], parks };
+            return { code: r.code, name: r.name, created: r.created, edited: r.updated || r.created || null, hits: r.hits || 0, riders: [...new Set(tripEditors(r))], parks, private: r.private ? true : undefined };
           }) });
         } catch (e) {
           if (/no such (table|column)/i.test(String(e && e.message || e))) return json({ trips: [] });

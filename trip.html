@@ -288,6 +288,12 @@
   .tripmng #t_delete{color:var(--muted)}
   .tolist a{color:var(--accent2);font-weight:600;text-decoration:none}
   .tolist a:hover{text-decoration:underline}
+  .tshare .tpriv{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:500;font-size:.9rem;cursor:pointer} .tshare .tpriv[hidden]{display:none} .tshare .tpriv input{width:auto;flex:none;margin:0}
+  .tlfold{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;margin:0 0 10px;color:var(--fg);font-family:inherit;cursor:pointer;text-align:left}
+  .tlfold .sect{margin:0}
+  .tlfold svg{color:var(--muted);transition:transform .15s} .tlfold[aria-expanded="false"] svg{transform:rotate(-90deg)}
+  .near .row small.gt{white-space:normal;color:var(--accent2);font-weight:700}
+  .tlock{color:var(--muted);font-size:.9rem}
   #triplist .tlc{color:var(--muted);font-weight:600;font-size:.8em}
   /* Each park its own box, a little apart (Carter, 2026-11-25: easier to read
      on a phone). */
@@ -443,19 +449,21 @@
       <label for="tname">Name this trip</label>
       <div class="trow"><input id="tname" type="text" maxlength="60" placeholder="Ohio run" autocomplete="off">
         <button type="button" class="btn" id="b_link">Get link</button></div>
+      <label class="tpriv" id="tpriv_l" hidden><input type="checkbox" id="tpriv"> Private: only people on this trip can open it</label>
       <p class="tprev" id="tprev"></p>
     </div>
     <div class="after" id="after" hidden></div>
     <div id="stopwrap"></div>
-    <div id="triplist"></div>
     <div id="near_wrap" hidden>
       <div class="sect" id="near_h">Worth adding nearby</div>
       <!-- Order and a floor (Carter, 2026-12-24: "for sorting detours can you add a toggle for x number of credits?"). -->
       <div class="nearctl"><div class="seg" id="near_by" role="group" aria-label="Sort"><button type="button" data-by="d">Shortest detour</button><button type="button" data-by="s">Most new</button></div>
         <select id="near_min" aria-label="At least this many new credits"></select></div>
       <div class="near" id="near"></div>
-      <p class="note">Distances are as the crow flies.</p>
+      <p class="note">Distances are as the crow flies.<span id="near_top" hidden> A park with a <b>Global top 200</b> coaster you need moves up, whatever the minimum.</span></p>
     </div>
+    <!-- Under Worth adding since 2026-12-24 (Carter), and it folds. -->
+    <div id="triplist"></div>
   </div>
 </div></section>
 
@@ -495,7 +503,7 @@ var PENCIL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 function showName(){ var h=document.querySelector('.hero h1'), hp=document.getElementById('hero_p');
   if(h){ h.textContent=TRIPNAME || (window.TRIP_CODE ? h.textContent : 'Trip planner'); if(TRIPNAME) document.title=TRIPNAME+' \u2014 Coaster Hub';
     if(!window.TRIP_CODE || CANSAVE){ var pb=document.createElement('button'); pb.type='button'; pb.className='tpen'; pb.id='t_rename'; pb.setAttribute('aria-label', TRIPNAME ? 'Rename this trip' : 'Name this trip'); pb.innerHTML=PENCIL; h.appendChild(pb); } }
-  if(hp && (TRIPNAME || window.TRIP_CODE)) hp.innerHTML='Edit trip plan below.'+(window.TRIP_CODE && CANSAVE ? '<span class="tripmng"><button type="button" id="t_delete">Delete trip</button></span>' : '');
+  if(hp && (TRIPNAME || window.TRIP_CODE)) hp.innerHTML='Edit trip plan below.'+(window.TRIP_CODE && window.TRIP_PRIVATE ? ' <span class="tlock">Private: only the people on it can see it.</span>' : '')+(window.TRIP_CODE && CANSAVE ? '<span class="tripmng">'+(TRIPNAME?'<button type="button" id="t_priv">'+(window.TRIP_PRIVATE?'Make public':'Make private')+'</button> &middot; ':'')+'<button type="button" id="t_delete">Delete trip</button></span>' : '');
   var rn=document.getElementById('t_rename'), dl=document.getElementById('t_delete');
   if(rn) rn.onclick=function(){
     var name=(prompt(TRIPNAME ? 'Rename this trip' : 'Name this trip', TRIPNAME||'')||'').replace(/\s+/g,' ').trim(); if(!name || name===TRIPNAME) return;
@@ -509,6 +517,16 @@ function showName(){ var h=document.querySelector('.hero h1'), hp=document.getEl
     }
     if(NAMER) NAMER(name, function(t){ if(t && t!=='Saving…') alert(t); }, function(){});
   };
+  var pv=document.getElementById('t_priv');
+  if(pv) pv.onclick=function(){
+    var on=!window.TRIP_PRIVATE;
+    if(!confirm(on ? 'Make this trip private? Only the people on it can open it, signed in, and it comes off Trips and Updates.' : 'Make this trip public? Anyone can open it, and it shows on the Trips page.')) return;
+    pv.disabled=true;
+    fetch('/api/trip-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ url:'/trip', code:window.TRIP_CODE, private:on })})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Could not change it'); return j; }); })
+      .then(function(){ window.TRIP_PRIVATE=on; showName(); })
+      .catch(function(e){ pv.disabled=false; alert(e.message); });
+  };
   if(dl) dl.onclick=function(){
     if(!confirm('Delete \u201c'+(TRIPNAME||'this trip')+'\u201d for everyone on it? Its link will stop working.')) return;
     fetch('/api/trip-link?code='+encodeURIComponent(window.TRIP_CODE),{method:'DELETE'})
@@ -518,6 +536,13 @@ function showName(){ var h=document.querySelector('.hero h1'), hp=document.getEl
   };
 }
 showName();
+// Sent here from a private trip's link: say so, without saying which trip.
+if(Q.get('private')) (function(){
+  var c=Q.get('private'), hp=$('hero_p'); history.replaceState(null,'','/trip');
+  CoasterHub.me().catch(function(){ return null; }).then(function(a){
+    if(hp) hp.innerHTML='That trip is private. '+(a ? 'Only the people on it can open it.' : '<a href="/account?next='+encodeURIComponent('/trip/'+c.replace(/[^a-z0-9-]/gi,''))+'">Sign in</a> if you\u2019re on it.');
+  });
+})();
 var css=function(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
 
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me().catch(function(){ return null; })]).then(function(r){
@@ -714,6 +739,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     $('near_min').innerHTML=[1,2,3,5,10].map(function(n){ return '<option value="'+n+'"'+(n===NEARBY.min?' selected':'')+'>'+n+'+ '+(RIDERS.length?'new':(n===1?'coaster':'coasters'))+'</option>'; }).join('');
     $('near_min').onchange=function(){ NEARBY.min=+this.value; redo(); };
   }
+  // Global top 200 (Carter, 2026-12-24): a park with one you still need counts as
+  // half its detour, or as that many more new credits, and beats the minimum.
+  var GLOB=null;
+  CoasterHub.globalTally().then(function(t){ GLOB=t; drawNear(); }).catch(function(){});
+  function tops(p){
+    if(!GLOB) return [];
+    return p.open.map(function(c){ var x=GLOB[CoasterHub.rideKey(c)]; return { c:c, n:x&&x.pos||0 }; })
+      .filter(function(x){ return x.n && x.n<=200 && (!RIDERS.length || RIDERS.some(function(R){ return isNew(R,x.c); })); })
+      .sort(function(a,b){ return a.n-b.n; });
+  }
   function drawNear(){
     var from=STOPS.map(function(n){ return P[n]; }).filter(function(p){ return p.lat!=null; });
     if(!from.length && HERE) from=[{ name:'you', lat:HERE.lat, lon:HERE.lon, here:true }];
@@ -738,14 +773,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
           }
         }
       }
-      return { p:p, d:Math.max(0,d), where:where, at:at, k:counts(p), s:RIDERS.length?score(p):p.open.length };
-    }).filter(function(x){ return x.d<=200 && x.s && (x.k.length ? Math.max.apply(null,x.k) : x.s)>=NEARBY.min; })
-      .sort(function(a,b){ return NEARBY.by==='s' ? b.s-a.s || a.d-b.d : a.d-b.d || b.s-a.s; }).slice(0,8);
+      return { p:p, d:Math.max(0,d), where:where, at:at, k:counts(p), s:RIDERS.length?score(p):p.open.length, t:tops(p) };
+    }).filter(function(x){ return x.d<=200 && x.s && (x.t.length || (x.k.length ? Math.max.apply(null,x.k) : x.s)>=NEARBY.min); })
+      .sort(function(a,b){ var ad=a.t.length?a.d/2:a.d, bd=b.t.length?b.d/2:b.d, as=a.s+a.t.length, bs=b.s+b.t.length;
+        return NEARBY.by==='s' ? bs-as || ad-bd : ad-bd || bs-as; }).slice(0,8);
     $('near_wrap').hidden=false; nearCtl();
+    $('near_top').hidden=!cand.some(function(x){ return x.t.length; });
     $('near_h').textContent=from[0].here && !STOPS.length ? 'Parks near you' : 'Worth adding nearby';
     $('near').innerHTML=cand.length ? cand.map(function(x){
       var dist=seq.length>1 ? mi(x.d)+' mi detour' : mi(x.d)+' mi away';
-      return '<div class="row"><span class="two"><a href="'+esc(CoasterHub.parkHref(x.p.name))+'"><b>'+esc(x.p.name)+'</b></a><small><b>'+esc(dist)+'</b></small>'+(x.where?'<small>'+esc(x.where)+'</small>':'')+(solo()?'':'<small>'+countLine(x.k)+'</small>')+highlights(x.p)+'</span>'
+      return '<div class="row"><span class="two"><a href="'+esc(CoasterHub.parkHref(x.p.name))+'"><b>'+esc(x.p.name)+'</b></a><small><b>'+esc(dist)+'</b></small>'+(x.t.length?'<small class="gt">Global #'+x.t[0].n+' '+esc(x.t[0].c.name)+(x.t.length>1?' + '+(x.t.length-1)+' more':'')+'</small>':'')+(x.where?'<small>'+esc(x.where)+'</small>':'')+(solo()?'':'<small>'+countLine(x.k)+'</small>')+highlights(x.p)+'</span>'
         +(solo() ? bigTag(RIDERS.length?x.k[0]:x.p.open.length, RIDERS.length?'new':'coasters') : '')
         +'<button type="button" class="add" data-add="'+esc(x.p.name)+'" data-at="'+x.at+'">Add</button></div>';
     }).join('') : '<div class="row"><span class="two"><small>'+(NEARBY.min>1?'No park within 200 miles has '+NEARBY.min+'+'+(RIDERS.length?' new':' coasters')+'.':'Nothing new within 200 miles.')+'</small></span></div>';
@@ -1022,6 +1059,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   var FLAG='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
   // "Your #600", not "Your 600th" (Carter, 2026-12-01).
   function ordinal(n){ return '#'+n.toLocaleString(); }
+  var LISTSHUT=false; try { LISTSHUT=localStorage.getItem('ch_trip_credits')==='shut'; } catch(e){}
   function drawList(){
     var el=$('triplist');
     // The credit list's rows open the standard coaster card, with its POV
@@ -1061,7 +1099,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       return '<div class="tlpark"><div class="tlph"><span class="dot">'+(si+1)+'</span><a href="'+esc(CoasterHub.parkHref(n))+'">'+esc(n)+'</a><small>'+(RIDERS.length ? rows.length+' new' : rows.length)+'</small></div>'
         +body+soon+'</div>';
     }).join('');
-    el.innerHTML = h ? '<div class="sect">Credit list <span class="tlc">'+total+'</span></div><div class="tlist">'+h+'</div>' : '';
+    el.innerHTML = h ? '<button type="button" class="tlfold" id="tl_fold" aria-expanded="'+!LISTSHUT+'"><span class="sect">Credit list <span class="tlc">'+total+'</span></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tlist"'+(LISTSHUT?' hidden':'')+'>'+h+'</div>' : '';
+    if(h) $('tl_fold').onclick=function(){ LISTSHUT=!LISTSHUT; try { localStorage.setItem('ch_trip_credits', LISTSHUT?'shut':'open'); } catch(e){}
+      this.setAttribute('aria-expanded', !LISTSHUT); el.querySelector('.tlist').hidden=LISTSHUT; };
   }
   function draw(){ drawAfter(); drawStops(); drawList(); drawNear(); drawMap(); drawBig(); save(); }
 
@@ -1284,6 +1324,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   if(window.TRIP_CODE) $('b_share').textContent='Share trip'; else $('b_link').textContent='Save';
   $('b_share').onclick=function(){
     var box=$('tshare'); box.hidden=!box.hidden;
+    $('tpriv_l').hidden=!me || window.TRIP_CODE!=null;
     if(!box.hidden){ $('tname').value=$('tname').value||TRIPNAME||''; preview(); $('tname').focus(); }
   };
   // Save an edited trip link (see save()); Undo goes back to the saved trip.
@@ -1301,7 +1342,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   $('tname').onkeydown=function(e){ if(e.key==='Enter') $('b_link').click(); };
   $('b_link').onclick=function(){
     var b=this, name=$('tname').value.trim(); b.disabled=true;
-    fetch('/api/trip-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:'/trip'+(TRIPQS?'?'+TRIPQS:''),name:name})})
+    fetch('/api/trip-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:'/trip'+(TRIPQS?'?'+TRIPQS:''),name:name,private:!!(name && $('tpriv').checked && window.TRIP_CODE==null)})})
       .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Could not make a link'); return j; }); })
       .then(function(j){
         // A new trip, once saved, opens as the saved trip at its own address,

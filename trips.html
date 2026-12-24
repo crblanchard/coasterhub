@@ -38,6 +38,7 @@
   .atrip .ae{display:block;color:var(--muted);font-size:.72rem;margin-top:4px;opacity:.85}
   .atnone{color:var(--muted);font-size:.9rem;margin:4px 0}
   @media (max-width:520px){ .tqrow{flex-direction:column;align-items:stretch} .tqrow .btn{text-align:center} }
+  .atrip .tpv{font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ function draw(){
   var hit=TS.filter(function(t){ return !q || t.hay.indexOf(q)>=0; });
   $('alltrips').innerHTML=hit.length ? hit.map(function(t){
     var shown=t.names.slice(0,4).map(esc).join(', ')+(t.names.length>4?' &amp; '+(t.names.length-4)+' more':'');
-    return '<a class="atrip" href="/trip/'+encodeURIComponent(t.code)+'"><b>'+esc(t.name)+'</b>'
+    return '<a class="atrip" href="/trip/'+encodeURIComponent(t.code)+'"><b>'+esc(t.name)+(t.priv?' <small class="tpv">Private</small>':'')+'</b>'
       +'<span class="ap">'+t.names.length+' park'+(t.names.length===1?'':'s')+(t.names.length?' &middot; '+shown:'')+'</span>'
       +(t.people.length?'<span class="aw">'+esc(t.people.join(', '))+'</span>':'')
       +(t.edited?'<span class="ae">Last edited '+esc(t.edited)+'</span>':'')+'</a>';
@@ -104,7 +105,7 @@ Promise.all([
     var names=t.parks.map(function(sl){ return by[sl]; }).filter(Boolean);
     var people=t.riders.map(function(sl){ return who[sl]; }).filter(Boolean);
     var ed=t.edited ? new Date(t.edited) : null;
-    return { code:t.code, name:t.name, names:names, people:people,
+    return { code:t.code, name:t.name, priv:!!t.private, names:names, people:people,
       edited: ed && !isNaN(ed) ? ed.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '',
       hay:[t.name].concat(names, people).join(' ').toLowerCase() };
   });

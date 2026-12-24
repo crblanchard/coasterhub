@@ -48,6 +48,7 @@
     #mine:not(.readonly) > .bar:first-child #catpill{order:3}
     #mine:not(.readonly) > .bar:first-child .spacer{order:4;display:block;flex:1 1 100%;height:0}
     #mine:not(.readonly) > .bar:first-child #rankmore{order:5;margin-left:auto}
+    #mine:not(.readonly) > .bar:first-child #rerank{order:5}
     #mine:not(.readonly) > .bar:first-child #cancel{order:6}
     #mine:not(.readonly) > .bar:first-child #save{order:7}
     #mine:not(.readonly) > .bar:first-child .status{order:8}
@@ -715,10 +716,37 @@
   .gpills[hidden]{display:none}
   /* Rank more · Cancel · Save in a dock above the tab bar on a phone. */
   .editdock{display:none}
+  /* Re-rank several (Carter, 2026-12-24, a rider's idea): tap rows or give a
+     range, then place them again two at a time, or send them back unranked. */
+  #mine.readonly #rerank{display:none}
+  .rrpick{display:none;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:12px;background-color:var(--panel);font-size:.9rem}
+  .rrpick .grow{flex:1 1 200px}
+  .rrpick input{width:66px;min-width:0;font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background-color:var(--bg);color:var(--fg)}
+  .rrpick span.rg{display:inline-flex;align-items:center;gap:6px}
+  #mine.picking .rrpick{display:flex}
+  #mine.picking > .bar:first-child,#mine.picking .edithint,#mine.picking #gatherbar{display:none}
+  #mine.picking .rrow .grip,#mine.picking .rrow .acts,#mine.picking .rrow .del.lone,#mine.picking .rrow .swdel,#mine.picking .rrow .members{display:none!important}
+  #mine.picking .rrow{cursor:pointer}
+  #mine.picking .rrow > .pos{text-decoration:none}
+  #mine.picking .rrow::before{content:"";flex:none;width:20px;height:20px;box-sizing:border-box;border:2px solid var(--muted);border-radius:6px}
+  #mine.picking .rrow.sel{background:var(--tint)}
+  #mine.picking .rrow.sel::before{border-color:var(--accent2);background-color:var(--accent2);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");background-size:100%}
+  .rrdock{display:none}
+  body:has(#mine.picking) .rrdock{display:flex;position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:24px;width:min(560px,calc(100vw - 20px));
+    box-sizing:border-box;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:14px;background-color:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .rrdock .status{flex:1;min-width:0;white-space:nowrap}
+  .rrdock button{min-height:42px;white-space:nowrap}
+  .rrdock button[disabled]{opacity:.45;cursor:default}
+  body:has(#mine.picking){padding-bottom:110px}
   @media (max-width:680px){
     body:has(#mine:not(.readonly)) .editdock{display:flex;position:fixed;z-index:19;left:10px;right:10px;
       bottom:calc(98px + env(safe-area-inset-bottom,0px));align-items:center;gap:8px;padding:8px 8px 8px 14px;
       border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+    body:has(#mine.picking) .editdock{display:none}
+    body:has(#mine.picking) .rrdock{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+    .rrdock .ghost,.rrdock .primary{padding-left:11px;padding-right:11px}
     .editdock .status{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .editdock button{min-height:42px}
     body:has(#mine:not(.readonly)){padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
@@ -898,6 +926,7 @@
       <span class="spacer"></span>
       <span class="status" id="status"></span>
       <button class="ghost" id="rankmore" hidden>Rank more</button>
+      <button class="ghost" id="rerank" type="button">Re-rank</button>
       <button class="ghost" id="edit" hidden>Edit</button>
       <button class="ghost" id="cancel" type="button">Cancel</button>
       <button class="primary" id="save">Save</button>
@@ -929,6 +958,9 @@
       </div>
       <div class="findbar" id="findbar" hidden><input type="search" id="fq" placeholder="Find in this list&hellip;" autocomplete="off" aria-label="Find in this list"></div>
       <p class="edithint">Drag the handle, or tap a number to move it to a spot.<span class="swhint"> Swipe left to remove a ride from your ranking.</span></p>
+      <div class="rrpick" id="rrpick"><span class="grow">Tap the coasters you want to re-rank, or pick a range.</span>
+        <span class="rg"><input id="rr_a" type="number" inputmode="numeric" min="1" placeholder="193" aria-label="From spot"> to <input id="rr_b" type="number" inputmode="numeric" min="1" placeholder="215" aria-label="To spot">
+        <button class="ghost" id="rr_add" type="button">Select</button></span></div>
       <div class="rank" id="ranklist"></div>
       <div class="hint" id="rank_empty" style="display:none">Nothing ranked yet.</div>
     </div>
@@ -1027,6 +1059,12 @@
 </div>
 
 <!-- Editing on a phone: Cancel and Save stay in reach (critique, 2026-10-02). -->
+<div class="rrdock" id="rrdock">
+  <span class="status" id="rr_n">0 selected</span>
+  <button class="ghost" id="rr_x" type="button">Cancel</button>
+  <button class="ghost" id="rr_un" type="button">Unrank</button>
+  <button class="primary" id="rr_go" type="button">Re-rank</button>
+</div>
 <div class="editdock" id="editdock">
   <span class="status" id="dockstatus">No changes</span>
   <button class="ghost" id="dock_cancel" type="button">Cancel</button>
@@ -1429,6 +1467,7 @@ function wire(){
   // save to exit update mode, it says saved already"). Nothing to save: just
   // leave. Something to save: leave once it has saved, stay if it failed.
   $('cancel').onclick=function(){ closeHH(); RQ=null; cancelEdit(); };
+  wirePick();
   $('save').onclick=function(){ if(dirty||prefsDirty) save(doneEditing); else doneEditing(); };
   // Cancel stops a Rank-more batch too, keeping what it had already placed.
   $('hh_cancel').onclick=function(){
@@ -1436,6 +1475,8 @@ function wire(){
     if(hh && hh.restore!=null){ ORDER.splice.apply(ORDER,[hh.restore,0,hh.id].concat(hh.mates||[])); closeHH(); renderRank(); return; }
     // Cancel mid-run keeps what was placed, saves it, and goes back to the
     // read-only list if that is where the run started.
+    // A re-rank stopped half way: what is not placed yet goes back where it was.
+    if(RQ && RQ.back){ stopRerank(); return; }
     var was=!!RQ, fr=RQ&&RQ.fromRead; RQ=null; closeHH();
     if(was && dirty) save(fr ? doneEditing : null); else if(was && fr) cancelEdit(); };
   $('hh_undo').onclick=function(){
@@ -1746,7 +1787,7 @@ function wireSwipe(el){
   var row=null, x0=0, y0=0, dx=0, mode='';
   var close=function(except){ el.querySelectorAll('.rrow.swiped').forEach(function(r){ if(r!==except) r.classList.remove('swiped'); }); };
   el.addEventListener('touchstart',function(ev){
-    if($('mine').classList.contains('readonly')||ev.touches.length!==1) return;
+    if($('mine').classList.contains('readonly')||PICK||ev.touches.length!==1) return;
     var r=ev.target.closest('.rrow');
     if(!r||ev.target.closest('.grip, .acts, .swdel, .members, input, select')){ if(!ev.target.closest('.swdel')) close(); row=null; return; }
     // A touch on the open row puts it away, like iOS; on another row, closes the open one.
@@ -1910,6 +1951,7 @@ function renderRank(){
         
       +'</span>'+members+(b.g?'':statsFor(b.ids[0]))+'</div>';
   }).join('');
+  if(PICK) drawPick();
   if($('mfoff')) $('mfoff').onclick=function(e){ e.preventDefault(); MSEL={}; LSEL={}; ASEL={}; FQ=''; $('fq').value=''; mfDraw(); lfDraw(); afDraw(); renderRank(); };
   // The find box only earns its place on a list long enough to lose a ride in.
   $('findbar').hidden = ORDER.length < 15;
@@ -3175,9 +3217,10 @@ function askRacing(id){
     PULLED[id]=1; CATS.pulled=(CATS.pulled||[]).concat([id]); delete CLONE[id];
     markPrefs(); openHH(id); };
 }
-function openHH(id, mates, g){
+function openHH(id, mates, g, asIs){
   mates=mates||[];
-  var fam=CLONE[id];
+  // asIs: a row being re-ranked goes back as the row it was, no category questions.
+  var fam=asIs ? null : CLONE[id];
   // `g` means a whole family is being placed at once, none of it ranked yet —
   // that one really is a comparison.
   var regroup=null;
@@ -3449,7 +3492,75 @@ function nextRQ(){
   // off-screen, they reloaded, and a whole Rank 10 run was gone).
   if(RQ.done>0 && dirty) runSave();
   RQ.done++;
-  openHH(id);
+  if(RQ.back) openHH(id, RQ.unit[id].mates, RQ.unit[id].g, true); else openHH(id);
+}
+
+// ---- Re-rank several (Carter, 2026-12-24: "8 yes let's try it") --------------
+// Edit, Re-rank, tick rows or a range (193 to 215). Re-rank takes them all out
+// and places each again, two at a time, against the rest; Unrank sends them back
+// to Add coasters / Rank more. Nothing is lost by stopping: until a row is
+// placed, every save (and Cancel) still has it where it was (fullOrder).
+var PICK=null;        // {id:1} while ticking rows
+function fullOrder(){
+  if(!RQ || !RQ.back) return ORDER.slice();
+  var out=ORDER.slice(), has={}, prev=-1; out.forEach(function(id){ has[id]=1; });
+  RQ.back.forEach(function(id){
+    if(has[id]){ if(!RQ.out[id]) prev=id; return; }     // placed again already: not a landmark
+    out.splice(prev===-1 ? 0 : out.indexOf(prev)+1, 0, id); prev=id;
+  });
+  return out;
+}
+function stopRerank(){
+  var was=RQ.wasDirty, back=RQ.back; ORDER=fullOrder(); RQ=null; closeHH();
+  var same=ORDER.length===back.length && ORDER.every(function(id,i){ return id===back[i]; });
+  renderRank(); renderAdd();
+  if(!same){ markDirty(); save(); } else if(was) markDirty();
+}
+function drawPick(){
+  var n=0, bs=blocks();
+  $('ranklist').querySelectorAll('.rrow[data-i]').forEach(function(r){ var b=bs[+r.dataset.i];
+    r.classList.toggle('sel', !!(b && PICK[b.ids[0]])); });
+  bs.forEach(function(b){ if(PICK[b.ids[0]]) n+=b.ids.length; });
+  $('rr_n').textContent=n+' selected';
+  $('rr_go').disabled=!n || n>=ORDER.length; $('rr_un').disabled=!n;
+}
+function startPick(){ PICK={}; closeHH(); setView('rank'); $('mine').classList.add('picking'); drawPick(); }
+function endPick(){ PICK=null; $('mine').classList.remove('picking'); }
+function wirePick(){
+  $('rerank').onclick=startPick; $('rr_x').onclick=endPick;
+  $('ranklist').addEventListener('click',function(ev){
+    if(!PICK) return;
+    var r=ev.target.closest('.rrow[data-i]'); if(!r) return;
+    ev.stopPropagation(); ev.preventDefault();
+    var id=blocks()[+r.dataset.i].ids[0]; if(PICK[id]) delete PICK[id]; else PICK[id]=1;
+    drawPick();
+  }, true);
+  $('rr_add').onclick=function(){
+    var a=parseInt($('rr_a').value,10), z=parseInt($('rr_b').value,10); if(!a && !z) return;
+    a=a||z; z=z||a; if(a>z){ var t=a; a=z; z=t; }
+    var first=null;
+    blocks().forEach(function(b){ if(PF(b.from)<=z && PT(b.to)>=a){ PICK[b.ids[0]]=1; if(first==null) first=b.ids[0]; } });
+    drawPick();
+    var r=first!=null && $('ranklist').querySelector('.rrow[data-rid="'+first+'"]'); if(r) r.scrollIntoView({behavior:'instant', block:'center'});
+  };
+  $('rr_b').onkeydown=$('rr_a').onkeydown=function(e){ if(e.key==='Enter') $('rr_add').click(); };
+  $('rr_un').onclick=function(){
+    var gone=[]; blocks().forEach(function(b){ if(PICK[b.ids[0]]) gone=gone.concat(b.ids); });
+    var out={}; gone.forEach(function(id){ out[id]=1; });
+    ORDER=ORDER.filter(function(id){ return !out[id]; });
+    skipJoins(gone); endPick(); markDirty(); renderRank(); renderAdd();
+  };
+  $('rr_go').onclick=function(){
+    var unit={}, out={}, ids=[], back=ORDER.slice();
+    blocks().forEach(function(b){ if(!PICK[b.ids[0]]) return;
+      ids.push(b.ids[0]); unit[b.ids[0]]={ mates:b.ids.slice(1), g:b.g||null, was:PF(b.from) };
+      b.ids.forEach(function(id){ out[id]=1; }); });
+    if(!ids.length) return;
+    ORDER=ORDER.filter(function(id){ return !out[id]; });
+    endPick(); renderRank();
+    RQ={ ids:ids.slice(), all:ids, done:0, total:ids.length, fromRead:false, back:back, out:out, unit:unit, wasDirty:dirty };
+    nextRQ();
+  };
 }
 
 // The end of a Rank more run (critique, 2026-10-02: it just stopped): where
@@ -3457,15 +3568,15 @@ function nextRQ(){
 // saves, and a run started from the read-only list goes back to it.
 function finishRQ(r){
   var at={}; ORDER.forEach(function(id,i){ var k=KEY(id); if(at[k]==null) at[k]=i+1; });
-  var rows=r.all.map(function(id){ return {c:BYID[id]||{}, n:at[KEY(id)]}; }).filter(function(x){ return x.n; })
+  var rows=r.all.map(function(id){ var u=r.unit&&r.unit[id]; return {c:u&&u.g ? {name:u.g.name, park:(u.mates.length+1)+' rides'} : BYID[id]||{}, n:at[KEY(id)], was:u&&u.was}; }).filter(function(x){ return x.n; })
     .sort(function(a,b){ return a.n-b.n; });
   var left=unranked().length, all=MINE.length+dblIn(MINE);
   left+=dblIn(unranked());
-  $('rqd_h').textContent = rows.length===1 ? 'Ranked 1 more' : 'Ranked '+rows.length+' more';
+  $('rqd_h').textContent = r.back ? 'Re-ranked '+rows.length : rows.length===1 ? 'Ranked 1 more' : 'Ranked '+rows.length+' more';
   $('rqd_list').innerHTML=rows.map(function(x){
-    return '<div class="rqrow"><b>#'+x.n+'</b><span>'+esc(x.c.name||'')+'<i>'+esc(x.c.park||'')+'</i></span></div>'; }).join('');
+    return '<div class="rqrow"><b>#'+x.n+'</b><span>'+esc(x.c.name||'')+'<i>'+esc(x.c.park||'')+(x.was ? ' \u00b7 was #'+x.was : '')+'</i></span></div>'; }).join('');
   $('rqd_prog').textContent=(all-left).toLocaleString()+' of '+all.toLocaleString()+' credits ranked';
-  $('rqd_more').hidden=!left;
+  $('rqd_more').hidden=!left || !!r.back;
   $('rqd_more').textContent='Rank '+Math.min(5,left)+' more';
   $('rqdone').style.display='flex';
   var after=function(){ if(r.fromRead) doneEditing(); };
@@ -3507,7 +3618,7 @@ function savePrefs(){
 // save happened since (Rank more saves at the end of its run) — and out of
 // edit mode. Category changes made while editing go back too.
 var SNAP=null;
-function snapEdit(){ SNAP={ order:ORDER.slice(), cats:JSON.stringify(CATS) }; }
+function snapEdit(){ SNAP={ order:fullOrder(), cats:JSON.stringify(CATS) }; }
 function cancelEdit(){
   if(SNAP){
     ORDER=SNAP.order.slice();
@@ -3518,7 +3629,7 @@ function cancelEdit(){
   doneEditing(); renderRank(); renderAdd(); setView('rank');
 }
 function doneEditing(){
-  RQ=null;
+  RQ=null; endPick();
   $('mine').classList.add('readonly');
   $('hero_p').textContent='';
   closeHH();
@@ -3528,7 +3639,7 @@ function save(then){
   $('status').className='status'; $('status').textContent='Saving…';
   fetch('/api/rankings/'+slug,{method:'PUT',credentials:'same-origin',
                                headers:{'content-type':'application/json'},
-                               body:JSON.stringify({order:ORDER})})
+                               body:JSON.stringify({order:fullOrder()})})
     .then(function(r){ return r.json().then(function(j){
       if(!r.ok){ var e=new Error(j.error||('HTTP '+r.status)); e.status=r.status; throw e; }
       return j; }); })

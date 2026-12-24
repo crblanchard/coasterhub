@@ -3429,6 +3429,36 @@ async function main() {
     check("...and only with a trip", r.status === 400, JSON.stringify(r.data));
     r = await call(db, "GET", "/api/trips");
     check("everyone's trips: the named ones, with parks and riders", r.status === 200 && r.data.trips.length === 1 && r.data.trips[0].code === "ohio-run" && r.data.trips[0].parks.length === 3 && r.data.trips[0].riders.includes("trip-rider"), JSON.stringify(r.data));
+    // Private trips (Carter, 2026-12-24): only the people on one can open or see it.
+    r = await call(db, "POST", "/api/trip-link", { cookie: rider, body: { code: "ohio-run", private: true, url: "/trip" } });
+    check("private before 563: a 503 naming the file", r.status === 503 && /563/.test(r.data.error), JSON.stringify(r.data));
+    db.exec("ALTER TABLE trip_links ADD COLUMN private INTEGER NOT NULL DEFAULT 0");
+    r = await call(db, "POST", "/api/trip-link", { cookie: rider, body: { code: "ohio-run", url: "/trip", name: "Secret Ohio", nameOnly: true } });
+    await new Promise(z => setTimeout(z, 10));
+    const tripActs = () => rows(db, "SELECT subject FROM activity WHERE kind IN ('trip_saved','trip_renamed')").map(x => x.subject);
+    const before = tripActs();
+    r = await call(db, "POST", "/api/trip-link", { cookie: outsider, body: { code: "ohio-run", private: true, url: "/trip" } });
+    check("someone not on a trip can't make it private", r.status === 403, JSON.stringify(r.data));
+    r = await call(db, "POST", "/api/trip-link", { cookie: rider, body: { code: "ohio-run", private: true, url: "/trip" } });
+    const kept = rows(db, "SELECT url, name, private FROM trip_links WHERE code = 'ohio-run'")[0];
+    check("a rider on it can, and nothing else changes", r.status === 200 && r.data.private === true && kept.private === 1 && kept.name === "Secret Ohio" && /holiday-world/.test(kept.url), JSON.stringify([r.data, kept]));
+    check("...and its lines leave /updates", before.includes("Secret Ohio") && !tripActs().includes("Secret Ohio"), JSON.stringify([before, tripActs()]));
+    const open = c => worker.fetch(new Request("https://coasterhub.org/trip/ohio-run", c ? { headers: { cookie: c } } : {}), E, ctx).then(x => x.headers.get("location"));
+    check("signed out, a private trip shows nothing of itself", (await open()) === "https://coasterhub.org/trip?private=ohio-run", await open());
+    check("...nor to someone not on it", (await open(outsider)) === "https://coasterhub.org/trip?private=ohio-run", await open(outsider));
+    check("...and opens for the people on it", /holiday-world/.test(await open(rider)), await open(rider));
+    const listed = async c => (await call(db, "GET", "/api/trips", c ? { cookie: c } : {})).data.trips.map(t => t.code + (t.private ? "*" : ""));
+    check("Trips lists it to its riders only", !(await listed()).length && !(await listed(outsider)).length && (await listed(rider)).join() === "ohio-run*", JSON.stringify([await listed(), await listed(rider)]));
+    r = await call(db, "POST", "/api/trip-link", { cookie: rider, body: { code: "ohio-run", url: "/trip", name: "Quiet Ohio", nameOnly: true } });
+    await new Promise(z => setTimeout(z, 10));
+    check("renaming a private trip isn't announced", r.status === 200 && !tripActs().includes("Quiet Ohio"), JSON.stringify(tripActs()));
+    r = await call(db, "POST", "/api/trip-link", { body: { url: "/trip?p=dollywood", name: "Hidden One", private: true } });
+    check("a private trip needs a sign-in", r.status === 401, JSON.stringify(r.data));
+    r = await call(db, "POST", "/api/trip-link", { cookie: rider, body: { url: "/trip?p=dollywood&with=trip-rider", name: "Hidden One", private: true } });
+    await new Promise(z => setTimeout(z, 10));
+    check("a new trip can start private, unannounced", r.status === 200 && rows(db, "SELECT private FROM trip_links WHERE code = 'hidden-one'")[0].private === 1 && !tripActs().includes("Hidden One"), JSON.stringify(r.data));
+    r = await call(db, "POST", "/api/trip-link", { cookie: rider, body: { code: "ohio-run", private: false, url: "/trip" } });
+    check("...and public again, it opens for anyone", r.status === 200 && /holiday-world/.test(await open()), await open());
     res = await worker.fetch(new Request("https://coasterhub.org/trip/nothere"), E, ctx);
     check("an unknown trip goes to the planner", res.status === 302 && res.headers.get("location") === "https://coasterhub.org/trip", res.status + " " + res.headers.get("location"));
   }

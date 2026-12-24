@@ -7241,4 +7241,14 @@ Carter, on a rider's long message:
 - **Your own map opens on visited parks** (it was only other people's). A log with nothing in it opens on everything.
 - **Explore tiles** centred with bigger names. **Worth adding nearby**: Shortest detour / Most new, and 1+ 2+ 3+ 5+ 10+ (the most any one rider on
   the trip gets). Opens on shortest, 2+: at 1+ it was a column of Miner Mikes. Remembered in `ch_trip_near`.
-- Coast2coaster import: "skip". Still open: bulk re-rank, private trips, Worth adding above the credit list, a boost for Global top 200 parks.
+- Coast2coaster import: "skip". The rest is in the next entry.
+
+### 2026-12-24: bulk re-rank, private trips, top 200 boost
+Carter: "8 yes let's try it. 9 definitely. 10 yes. 11 yes. 12 let's skip it".
+- **Re-rank** (Edit on your rankings): tick rows or give a range, then Re-rank (all come out, each placed again two at a time) or Unrank. Until a
+  ride is placed, every save and Cancel still has it at its old spot (`fullOrder`), so stopping half way loses nothing. A category moves as its row.
+- **Private trips** (`trip_links.private`, 563, run live): only the owner and the riders on it can open it or see it on /trips; others land on
+  the planner with "That trip is private". Its lines leave /updates (`forgetTripActivity`) and don't come back if it goes public. Named trips only.
+  The reads must never fall back to a query without the column on just any error, or a private trip opens to everyone.
+- **Trip planner**: Worth adding sits above the Credit list, which folds (`ch_trip_credits`). A park with an unridden Global top 200 coaster counts as
+  half its detour (or one extra new credit per such ride), shows whatever the minimum, and says which coaster.
