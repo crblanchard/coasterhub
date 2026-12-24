@@ -460,3 +460,12 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Left out of 576 (fan list only): Fernandez's Dragon Coaster and Mini-Coaster, Drew's Orient Express, Murphy Brothers' Dragon Wagon and
   Sooper Jet, Rockwell's second Orient Express.
 - Maybe duplicates: Helm & Sons "Raptor Coaster" (1197) = Ray Cammack's Raptor (1172)?; Little D at Race World (4963) = Island in Pigeon Forge (4334)?
+
+## Butterflies (579, 2026-12-24)
+- Estimated pins: Wildpark Lüneburger Heide, Ferienpark de Bergen (Wanroij), Elevenpark (Budapest), Freizeitpark Zahmer Kaiser, Gulliver-Welt
+  (Saarbrücken), Freizeitpark Bell, Lütge Land, Rømø Lege & Hesteland, Der Wilde Berg (Mautern), Marielyst Familiepark & Aqualand, Nordsjællands
+  Sommerpark, Pfiff-Erlebnispark, Salzberger Erlebnispark, Freizeit- und Miniaturpark Allgäu, Funhall Mering, Familienpark Villingen-Schwenningen.
+- Left out, not confirmed: Freizeitzentrum Stubenberg (unnamed, 1990) and Spielpark Leutasch (Pendelbahn, 1989), status unknown since 2011;
+  a second Butterfly at Freizeitpark Lochmühle (1995 or 1998) and a second Adlerflug; Bayern-Park's at LandErlebnis Janßen (still "under construction");
+  Ferrari Land and Kinderland Yabadoo (Luna Loop) on coaster.cloud only; Cavallino Matto's after it went to Fantasiland.
+- Status not checked since 2011: Der Wilde Berg (2002). RCDB counts 103.

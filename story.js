@@ -49,7 +49,7 @@
     say(x, t.toUpperCase(), l, y, color, align);
     if ('letterSpacing' in x) x.letterSpacing = '0px';
   }
-  function backdrop(x, L, art, logo, lh) {
+  function backdrop(x, L, art, logo, lh, ly) {
     var g = x.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, L.sky[0]); g.addColorStop(.62, L.sky[1]); g.addColorStop(1, L.sky[2]);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -59,7 +59,7 @@
     }
     x.globalAlpha = 1;
     if (art) x.drawImage(art, 0, H - 326, W, 326);
-    if (logo) { var lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, 258, lw, lh); }
+    if (logo) { var lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, ly, lw, lh); }
   }
   function face(x, d, pic, cx, cy, r) {
     x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
@@ -174,7 +174,7 @@
     cv.width = W; cv.height = H;
     var fonts = document.fonts && document.fonts.load ? Promise.all([disp(40), body(40), body(40, 500), body(40, 700)].map(function (f) { return document.fonts.load(f, 'Aa09é'); })).catch(function () {}) : Promise.resolve();
     return Promise.all([loadArt(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts]).then(function (r) {
-      backdrop(x, L, r[0], r[1], kind === 'passport' ? 150 : 78);
+      backdrop(x, L, r[0], r[1], kind === 'passport' ? 150 : 78, kind === 'passport' ? 222 : 258);
       (kind === 'passport' ? drawPassport : drawProfile)(x, d, L, r[2]);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { if (b) ok(b); else no(new Error('no picture')); }, 'image/png'); });
     });
