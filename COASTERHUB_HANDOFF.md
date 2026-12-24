@@ -7177,6 +7177,7 @@ Practice copy, 2026-12-24 01:37 UTC (`copy-database.yml` into `coasterhub-practi
 tables all identical, `rides.added` and triggers included. The practice database holds real accounts: delete it once done with.
 
 ### RUNBOOK: the database move, 2026-12-23 11 pm Pacific (07:00 UTC Dec 24)
+Carter OK'd a 5-6 minute pause ("Yes", 2026-12-23 evening), 15 at the very most.
 Carter: "lets do it tonight. maybe 11pm pacific ONLY IF there's no activity for 10 minutes before ... please don't mess anything up
 ... if you're at all not sure something will work just dont do anything", then "Run it tonight if you're feeling really good about it".
 OLD = d4742d82-f606-498a-8520-bcbfec7dcf91 (live now). NEW = 07f434f1-8f92-471e-8f7b-5f760d03c735 (`coasterhub-live2`, empty).
@@ -7184,9 +7185,9 @@ Practice = a32e95cc-0b5b-405e-bac5-20880225d17a. Workflow `copy-database.yml` (s
 Rehearsed on the practice copy: copy + compare identical, rewind and forward both exact. STOP at anything unexpected; never retry a denied step.
 0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 10 minutes. Else look again every 10 minutes until
    1 am Pacific (09:00 UTC; the nightly backup is 09:17 at the earliest), then give up for the night. status expect=original/open. NEW empty.
-1. wrangler.jsonc SAVES_PAUSED = now + 25 min (UTC ISO; lifts itself). Push main, wait for the deploy, then
+1. wrangler.jsonc SAVES_PAUSED = now + 15 min (UTC ISO; lifts itself; Carter: "bring it back in maybe 15 if there's an issue"). Never extend it. Push main, wait for the deploy, then
    `step=copy target=NEW expect=original/paused`. Must say ALL THE SAME. If not: SAVES_PAUSED "0", push, stop.
-2. On NEW: CREATE TABLE db_marker (name TEXT); INSERT 'live2'. At least 12 minutes of pause left, or stop. wrangler.jsonc database_id = NEW
+2. On NEW: CREATE TABLE db_marker (name TEXT); INSERT 'live2'. At least 8 minutes of pause left, or stop ("0", push; the site is still on OLD). wrangler.jsonc database_id = NEW
    (still paused), push, deploy, then `step=compare a=OLD target=NEW expect=live2/paused`: ALL THE SAME (nothing was saved in between).
    If not: put OLD back and "0" in one push, stop.
 3. SAVES_PAUSED "0", push, deploy, `step=status expect=live2/open`. The site is now on NEW. OLD must take no more writes: check later that its
