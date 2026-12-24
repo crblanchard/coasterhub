@@ -439,3 +439,4 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Holiday Valley (Ellicottville, New York), added 2026-12-24: pin estimated from the resort.
 - Aerie's Resort and Winery (Grafton, Illinois) and Okemo Mountain Resort (Ludlow, Vermont), added 2026-12-24: pins are the town's and the mountain's.
 - Snowbird (Utah), added 2026-12-24: pin estimated from the resort.
+- Celebration Station (Clearwater, Florida), added 2026-12-24: pin estimated.
