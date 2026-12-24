@@ -1,0 +1,58 @@
+name: Copy the database
+
+# Carter, 2026-12-24: "Make practice copy". Copies the live D1 database into a
+# second, EMPTY one, times each part and compares every row. It only ever reads
+# the live database; the target must be another id and must be empty.
+# This repo's logs are public: wrangler's output (it prints signed links to the
+# whole export) goes to files, and only table names and counts are printed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Id of the empty D1 database to copy into
+        required: true
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the target
+        run: |
+          [[ "$TARGET" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]] || { echo "::error::Not a database id"; exit 1; }
+          if grep -q "$TARGET" wrangler.jsonc; then echo "::error::That is the LIVE database"; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/t"
+          printf '{"name":"copy","compatibility_date":"2026-01-01","d1_databases":[{"binding":"COPY","database_name":"copytarget","database_id":"%s"}]}' "$TARGET" > "$RUNNER_TEMP/t/wrangler.json"
+          cat > "$RUNNER_TEMP/q.sh" <<'SH'
+          # q.sh <log> <wrangler args...>: run quietly, blank any link on failure
+          log="$1"; shift
+          if ! npx --yes wrangler@4 "$@" > "$log" 2>&1; then
+            tail -n 15 "$log" | sed -E 's#https?://[^ ]+#[link removed]#g' | cut -c1-300; echo "::error::wrangler failed"; exit 1
+          fi
+          SH
+          bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/empty.log" d1 execute copytarget --config "$RUNNER_TEMP/t/wrangler.json" --remote --json --command "SELECT COUNT(*) AS tables_there FROM sqlite_master WHERE name NOT LIKE '_cf_%' AND name NOT LIKE 'sqlite_%'"
+          grep -Eq '"tables_there": *0\b' "$RUNNER_TEMP/empty.log" || { echo "::error::The target is not empty"; exit 1; }
+      - name: Export the live database
+        run: bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/1.log" d1 export coasterhub --remote --output "$RUNNER_TEMP/live.sql" && ls -l "$RUNNER_TEMP/live.sql" | awk '{print $5" bytes"}'
+      - name: Load it into the copy
+        run: bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/2.log" d1 execute copytarget --config "$RUNNER_TEMP/t/wrangler.json" --remote --yes --file "$RUNNER_TEMP/live.sql"
+      - name: Export the copy
+        run: bash "$RUNNER_TEMP/q.sh" "$RUNNER_TEMP/3.log" d1 export copytarget --config "$RUNNER_TEMP/t/wrangler.json" --remote --output "$RUNNER_TEMP/copy.sql"
+      - name: Compare every row
+        run: python3 tools/compare-dumps.py "$RUNNER_TEMP/live.sql" "$RUNNER_TEMP/copy.sql"
