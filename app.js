@@ -4388,8 +4388,9 @@
   // val, when given, takes the years' place (a height or a speed on /coasters).
   // A closed row whose ride lives on elsewhere (same_ride home is another
   // row) says Relocated, not Defunct (Carter, 2026-11-24). Same colour.
-  // "1984–1990", or just "1984" for a ride that opened and closed in one year.
-  function yearSpan(a, b) { return String(a) === String(b) ? String(a) : a + "–" + b; }
+  // "1984–1990", and "2018–2018" for a ride that opened and closed in one year:
+  // a bare "2018" read as still open (Carter, 2026-12-24, reversing 2026-12-23).
+  function yearSpan(a, b) { return a + "–" + b; }
   function lifeTag(c, val) {
     var E = searchEsc;
     var op = c.opened ? String(c.opened).slice(0, 4) : (c.yr ? String(c.yr) : "");

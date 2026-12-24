@@ -7001,7 +7001,7 @@ numbers read credits, ranked, rides.
   Home already suggests three to anyone who follows nobody.
 - **/parks and /coasters draw 100 rows at a time** as you scroll; how many are out is in `history.state` so Back works.
 - **/trip works without Leaflet** (its CDN down or blocked): `NOMAP` hides the map.
-- `CoasterHub.yearSpan(a, b)`: "1984", not "1984–1984".
+- `CoasterHub.yearSpan(a, b)`: "2018–2018" for a one-year ride (Carter, 2026-12-24, "to make it more clear"; it was a bare "2018" for a day).
 - **Home's bottom is two sections, not three** (Carter: "it's just not that great", then
   "I think that's good ... park ticket still 5"): Park days (five tickets) and
   Updates (four lines), both opening on Friends (Carter, 2026-12-22), each with a Friends | Everyone

@@ -178,7 +178,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224h"></script>
+<script src="/app.js?v=20261224i"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 var $=function(id){ return document.getElementById(id); };
@@ -456,7 +456,7 @@ function vParks(){
 // closing dates here"); an open one just the year it opened.
 function years(c){
   if(!c.closedYr) return c.yr ? String(c.yr) : c.building ? 'Unknown' : '';
-  return (c.yr && String(c.yr)!==c.closedYr ? c.yr+'–' : c.yr ? '' : 'closed ')+c.closedYr;
+  return (c.yr ? c.yr+'–' : 'closed ')+c.closedYr;
 }
 function vCoasters(){
   var p=S.parks[S.pi];
