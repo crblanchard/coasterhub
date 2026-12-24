@@ -337,6 +337,9 @@
   .empty .tbtn{margin-top:10px}
   /* Nearby parks worth adding. */
   .near{border:1px solid var(--line);border-radius:14px;background-color:var(--panel);overflow:hidden}
+  .nearctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+  .nearctl select{font:inherit;font-size:.86rem;font-weight:600;color:var(--fg);background-color:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  @media (max-width:520px){ .nearctl{gap:6px} .nearctl .seg > button{padding-left:11px;padding-right:11px} .nearctl select{padding:7px 8px} }
   .near .row{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--soft)}
   .near .row:last-child{border-bottom:0}
   .near .row small.hl{white-space:normal;line-height:1.4}
@@ -447,6 +450,9 @@
     <div id="triplist"></div>
     <div id="near_wrap" hidden>
       <div class="sect" id="near_h">Worth adding nearby</div>
+      <!-- Order and a floor (Carter, 2026-12-24: "for sorting detours can you add a toggle for x number of credits?"). -->
+      <div class="nearctl"><div class="seg" id="near_by" role="group" aria-label="Sort"><button type="button" data-by="d">Shortest detour</button><button type="button" data-by="s">Most new</button></div>
+        <select id="near_min" aria-label="At least this many new credits"></select></div>
       <div class="near" id="near"></div>
       <p class="note">Distances are as the crow flies.</p>
     </div>
@@ -458,7 +464,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224d"></script>
+<script src="/app.js?v=20261224e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('trip');
@@ -693,6 +699,21 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       return '<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+(m?' <i>'+esc(m)+'</i>':'');
     }).join(', ')+'</small>';
   }
+  // Shortest detour first, or most new credits; and only parks worth N or more
+  // to somebody on the trip. Both remembered on this device.
+  // Opens at 2+, so a string of single kiddie coasters doesn't fill the list.
+  var NEARBY={by:'d',min:2};
+  try { var nb0=JSON.parse(localStorage.getItem('ch_trip_near')||'null'); if(nb0) NEARBY={by:nb0.by==='s'?'s':'d', min:[1,2,3,5,10].indexOf(nb0.min)<0?2:nb0.min}; } catch(e){}
+  function nearCtl(){
+    var redo=function(){ try { localStorage.setItem('ch_trip_near', JSON.stringify(NEARBY)); } catch(e){} drawNear(); };
+    $('near_by').querySelectorAll('button').forEach(function(b){
+      var on=b.getAttribute('data-by')===NEARBY.by; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+      b.textContent=b.getAttribute('data-by')==='d' ? (STOPS.length>1?'Shortest detour':'Nearest') : (RIDERS.length?'Most new':'Most coasters');
+      b.onclick=function(){ NEARBY.by=b.getAttribute('data-by'); redo(); };
+    });
+    $('near_min').innerHTML=[1,2,3,5,10].map(function(n){ return '<option value="'+n+'"'+(n===NEARBY.min?' selected':'')+'>'+n+'+ '+(RIDERS.length?'new':(n===1?'coaster':'coasters'))+'</option>'; }).join('');
+    $('near_min').onchange=function(){ NEARBY.min=+this.value; redo(); };
+  }
   function drawNear(){
     var from=STOPS.map(function(n){ return P[n]; }).filter(function(p){ return p.lat!=null; });
     if(!from.length && HERE) from=[{ name:'you', lat:HERE.lat, lon:HERE.lon, here:true }];
@@ -718,15 +739,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
         }
       }
       return { p:p, d:Math.max(0,d), where:where, at:at, k:counts(p), s:RIDERS.length?score(p):p.open.length };
-    }).filter(function(x){ return x.d<=200 && x.s; }).sort(function(a,b){ return b.s-a.s || a.d-b.d; }).slice(0,8);
-    $('near_wrap').hidden=false;
+    }).filter(function(x){ return x.d<=200 && x.s && (x.k.length ? Math.max.apply(null,x.k) : x.s)>=NEARBY.min; })
+      .sort(function(a,b){ return NEARBY.by==='s' ? b.s-a.s || a.d-b.d : a.d-b.d || b.s-a.s; }).slice(0,8);
+    $('near_wrap').hidden=false; nearCtl();
     $('near_h').textContent=from[0].here && !STOPS.length ? 'Parks near you' : 'Worth adding nearby';
     $('near').innerHTML=cand.length ? cand.map(function(x){
       var dist=seq.length>1 ? mi(x.d)+' mi detour' : mi(x.d)+' mi away';
       return '<div class="row"><span class="two"><a href="'+esc(CoasterHub.parkHref(x.p.name))+'"><b>'+esc(x.p.name)+'</b></a><small><b>'+esc(dist)+'</b></small>'+(x.where?'<small>'+esc(x.where)+'</small>':'')+(solo()?'':'<small>'+countLine(x.k)+'</small>')+highlights(x.p)+'</span>'
         +(solo() ? bigTag(RIDERS.length?x.k[0]:x.p.open.length, RIDERS.length?'new':'coasters') : '')
         +'<button type="button" class="add" data-add="'+esc(x.p.name)+'" data-at="'+x.at+'">Add</button></div>';
-    }).join('') : '<div class="row"><span class="two"><small>Nothing new within 200 miles.</small></span></div>';
+    }).join('') : '<div class="row"><span class="two"><small>'+(NEARBY.min>1?'No park within 200 miles has '+NEARBY.min+'+'+(RIDERS.length?' new':' coasters')+'.':'Nothing new within 200 miles.')+'</small></span></div>';
   }
 
   // ---- the map -----------------------------------------------------------------

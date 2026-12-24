@@ -223,7 +223,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224d"></script>
+<script src="/app.js?v=20261224e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('map');
@@ -519,9 +519,10 @@ Promise.all([
 
   // Which parks are on the map. Somebody else's map opens on just the parks
   // they have been to (Carter, 2026-09-24: "when you click on someone else's
-  // map make it default to just visited"); your own opens complete.
-  var SHOW={all:true, been:true, not:!others, both:true, me:true, them:true, neither:true};
-  // The discs were drawn before SHOW existed; somebody else's map opens on
+  // map make it default to just visited"); so does your
+  // own since 2026-12-24 ("Me map yes"), unless nothing is logged yet.
+  var SHOW={all:true, been:true, not:!(log && (log.rides||[]).length), both:true, me:true, them:true, neither:true};
+  // The discs were drawn before SHOW existed; a rider's map opens on
   // Visited only, so it shows their counts from the start.
   if(ownOnly()) placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
   // Parks whose coasters are all closed are off until asked for (Carter,
@@ -544,7 +545,8 @@ Promise.all([
   var VIS=[], PIN=null;
   function cull(){
     var b=map.getBounds().pad(0.5), keep=new Set();
-    VIS.forEach(function(p){ if(p===PIN || b.contains([p.lat,p.lon])) keep.add(p.marker); });
+    if(PIN) keep.add(PIN.marker);   // the park a link asked for, even when a filter hides it
+    VIS.forEach(function(p){ if(b.contains([p.lat,p.lon])) keep.add(p.marker); });
     group.eachLayer(function(m){ if(!keep.has(m)) group.removeLayer(m); });
     keep.forEach(function(m){ if(!group.hasLayer(m)) group.addLayer(m); });
   }

@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2026-12-24T15:58:42Z",
+      "text": "The trip planner sorts nearby parks by shortest detour or most new credits, with a minimum you pick. Also: your own map opens on the parks you've visited, and Global rankings need 3 lists again."
+    },
+    {
       "at": "2026-12-24T06:23:22Z",
       "text": "New skyline: Cedar Point, cut from a real photo. Also: edit how many undated rides you have on a coaster, and rankings no longer mix up your own categories with the site's."
     },

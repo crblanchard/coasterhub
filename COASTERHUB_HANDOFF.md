@@ -7232,3 +7232,13 @@ spike is shortened on purpose, lines are thinned, and the picture is 1146x500. M
 - **Site and rider categories share id numbers** (two tables). rankings.html compared `g.id`, so Cameron's own category #N was mixed with the site's #N:
   a false "are split up" notice, and **Gather dropped the second category's rides from the ranking** (credits untouched). Everything uses `catKey(g)`
   now ("c5" / "r5").
+
+### 2026-12-24: bugmonster1's list
+Carter, on a rider's long message:
+- **"Delete the first matchup again"**: last night's recheck in the head-to-head (asking an early pick a second time) is gone; riders read it as a
+  repeat. The 350 ms guard against double taps stays. Don't bring the recheck back.
+- **Global bar**: "Make it 3 now then when we're 300+ go to 4". 2 under 100 lists, 3 until 300, then one more per 100 (`globalScores`).
+- **Your own map opens on visited parks** (it was only other people's). A log with nothing in it opens on everything.
+- **Explore tiles** centred with bigger names. **Worth adding nearby**: Shortest detour / Most new, and 1+ 2+ 3+ 5+ 10+ (the most any one rider on
+  the trip gets). Opens on shortest, 2+: at 1+ it was a column of Miner Mikes. Remembered in `ch_trip_near`.
+- Coast2coaster import: "skip". Still open: bulk re-rank, private trips, Worth adding above the credit list, a boost for Global top 200 parks.

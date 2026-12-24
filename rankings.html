@@ -1038,7 +1038,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224d"></script>
+<script src="/app.js?v=20261224e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1440,7 +1440,7 @@ function wire(){
     if(was && dirty) save(fr ? doneEditing : null); else if(was && fr) cancelEdit(); };
   $('hh_undo').onclick=function(){
     if(!hh || !hh.hist || !hh.hist.length) return;
-    var h=hh.hist.pop(); hh.lo=h.lo; hh.hi=h.hi; hh.asked=h.asked; hh.cmp=h.cmp; hh.again=h.again; stepHH(); };
+    var h=hh.hist.pop(); hh.lo=h.lo; hh.hi=h.hi; hh.asked=h.asked; hh.cmp=h.cmp; stepHH(); };
   $('rqd_close').onclick=function(){ $('rqdone').style.display='none'; };
   $('rqd_more').onclick=function(){ $('rqdone').style.display='none'; rankMore(5); };
   $('dock_cancel').onclick=function(){ $('cancel').click(); };
@@ -3247,17 +3247,6 @@ function nextHH(){
   if(hh.lo<hh.hi) return Math.floor((hh.lo+hh.hi)/2);
   if(hh.lo-1>=0 && hh.cmp[hh.lo-1]===undefined) return hh.lo-1;          // the one above
   if(hh.lo<hh.B.length && hh.cmp[hh.lo]===undefined) return hh.lo;        // the one below
-  // One early pick held against everything since: it lost to #36, then beat the
-  // next four or more, so #36 alone is what stops it (Cameron, 2026-12-24:
-  // Wildcat's Revenge beat five and still landed at 37). Ask that one again
-  // before settling; the other answer reopens everything past it.
-  if(hh.again && !hh.again.done) return hh.again.mid;
-  var h=hh.hist||[], n=0, way=h.length && h[h.length-1].better;
-  for(var i=h.length-1;i>=0 && h[i].better===way;i--) n++;
-  if(!hh.again && n>=4 && i>=0){
-    var edge = way ? hh.lo-1 : hh.lo;
-    if(h[i].mid===edge){ hh.again={mid:edge, lo:way?h[i].lo:hh.lo, hi:way?hh.hi:h[i].hi}; return edge; }
-  }
   return -1;
 }
 function stepHH(){
@@ -3315,7 +3304,7 @@ function stepHH(){
   var bName = gb ? gb.name : (b.name||'');
   var bSub  = gb ? gb.sub : (b.park||'');
   $('hh_sub').textContent='Placing '+aName
-    +(hh.g && n>1 ? ' ('+n+' rides, as one)' : '')+(hh.again && !hh.again.done ? ' — once more, to be sure of the spot.' : ' — every pick narrows it to one exact spot.');
+    +(hh.g && n>1 ? ' ('+n+' rides, as one)' : '')+' — every pick narrows it to one exact spot.';
   var aMdl = ga ? ga.mdl : CoasterHub.maker(a), bMdl = gb ? gb.mdl : CoasterHub.maker(b);
   $('hh_a').innerHTML='<b>'+esc(aName)+'</b><span>'+esc(aSub)+'</span>'+(aMdl?'<span class="mdl">'+esc(aMdl)+'</span>':'');
   $('hh_b').innerHTML='<b>'+esc(bName)+'</b><span>'+esc(bSub)+'</span>'+(bMdl?'<span class="mdl">'+esc(bMdl)+'</span>':'');
@@ -3339,13 +3328,7 @@ function answerHH(mid,better){
   // A second tap within a moment of the card changing was meant for the card
   // before it: it used to answer a question nobody had read.
   if(Date.now()-hh.shown<350) return;
-  hh.hist.push({lo:hh.lo, hi:hh.hi, asked:hh.asked, cmp:Object.assign({}, hh.cmp), again:hh.again, mid:mid, better:better});
-  var ag=hh.again;
-  if(ag && !ag.done && mid===ag.mid){
-    hh.again={mid:mid, done:true};
-    // A changed mind takes back the answer that closed that side.
-    if(hh.cmp[mid]!==better){ if(better) hh.lo=ag.lo; else hh.hi=ag.hi; }
-  }
+  hh.hist.push({lo:hh.lo, hi:hh.hi, asked:hh.asked, cmp:Object.assign({}, hh.cmp)});
   // A tapped card must not look picked on the next question.
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   hh.cmp[mid]=better;
