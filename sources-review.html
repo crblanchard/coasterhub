@@ -694,6 +694,12 @@ function after(p, b) {
     .finally(() => { if (b) b.disabled = false; });
 }
 const again = () => refresh().catch(() => { STALE = true; });
+// Back on this tab after two minutes or more: the list may have moved on.
+let AWAY = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { AWAY = Date.now(); return; }
+  if (D && AWAY && Date.now() - AWAY > 120000 && !PENDING && !document.querySelector('.ramerge:not([hidden])')) again();
+});
 function payload(b) {
   const x = { kind: b.dataset.a, id: +b.dataset.id || undefined, field: b.dataset.f, source: b.dataset.s, value: b.dataset.v, park: b.dataset.park, name: b.dataset.name };
   if (b.dataset.refs) x.refs = JSON.parse(b.dataset.refs);
@@ -796,6 +802,10 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-ramg')) { if (row.hidden) mergeRow(x, row); else row.hidden = true; return; }
   const v = row.querySelector('.ra-to').value, typed = row.querySelector('.ra-any').value.trim().toLowerCase();
   const to = v === 'any' ? Object.values(BYPARK).flat().find(c => c.id !== id && anyLabel(c).toLowerCase() === typed) : (x.same || []).find(c => c.id === +v);
+  // The card can be older than the site: Minor Mike had already become the Miner
+  // Mike being picked (Carter, 2026-12-24: "weird this didnt work").
+  const self = !to && v === 'any' && Object.values(BYPARK).flat().find(c => c.id === id && anyLabel(c).toLowerCase() === typed);
+  if (self) { alert(self.name === x.name ? 'That is this same coaster, so there is nothing to merge.' : x.name + ' has already been renamed ' + self.name + ', so there is nothing to merge. Refreshing the list.'); again(); return; }
   if (!to) return alert('Pick the coaster it really is first.');
   if (!confirm('Merge ' + x.name + ' into ' + to.name + (to.park ? ' (' + to.park + ')' : '') + '?\n\n' + (x.riders.length ? x.riders.join(', ') + ' will have ' + to.name + ' instead.' : 'Nobody has it saved yet.'))) return;
   act('riderAdds', x, () => post('/api/merge', { from: id, to: to.id, alias: false }));
@@ -808,7 +818,7 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-raok')) return act('riderAdds', x, () => post('/api/admin/rider-add-review', { id, decision: 'approve' }));
   if (!confirm('Delete ' + x.name + ' (' + x.park + ')?' + (x.riders.length ? '\n\n' + x.riders.join(', ') + ' will lose the credit.' : ''))) return;
   let gone = false;
-  act('riderAdds', x, () => (gone ? Promise.resolve() : post('/api/coaster/' + id + '?dropRides=1', null, 'DELETE').then(() => { gone = true; }))
+  act('riderAdds', x, () => (gone ? Promise.resolve() : post('/api/coaster/' + id + '?dropRides=1&review=1', null, 'DELETE').then(() => { gone = true; }))
     .then(() => post('/api/admin/rider-add-review', { id, decision: 'reject' })));
 });
 document.addEventListener('click', e => {

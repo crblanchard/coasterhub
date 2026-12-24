@@ -7165,3 +7165,10 @@ press Add, their credit when they finish. Approving changes neither.
 Carter's pasted ranking ("Lost Gravity - Walibi Holland") came back all Not found: only "Ride @ Park" was split. `ridePark`
 in import.html also takes a dash, bar, comma, "at", brackets, or the park first. A side counts as the park only when the site
 has it (or a near typo that has the ride); once half a list is written that way, unknown parks are split too (`listSep`).
+
+### Recovering the evening of 2026-12-23's ride counts: plan (not run)
+The old Merge bug trimmed every rider's undated rides to one per coaster. Counts typed 22:16-23:51 UTC that night exist only in
+D1's Time Travel, which can only rewind a database in place. Safest order: copy the live database into a new one, check the copy
+table by table, point the site at the COPY, and rewind the old one, which by then serves nobody. Two moments are needed: just
+before the 23:19:51 merge (samueltibbs, coastinwithaj, burgerboy341) and just before the 00:43:30 one (cosplaycoasters,
+moonflwer-gutz, pgp-gamer). Saves pause (SAVES_PAUSED) only while copying. Ask Carter before each step.

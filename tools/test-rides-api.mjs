@@ -615,6 +615,17 @@ async function main() {
     await call(dbu, "POST", "/api/merge", { token: PW, body: { from: 2, to: 1 } });
     check("...and keeps the larger count when a rider has undated rides on both", left(us[1], 1) === 2, String(left(us[1], 1)));
 
+    // Reject on a stale review page: approved since, so nothing goes
+    const dbr = freshDb();
+    await call(dbr, "POST", "/api/admin/rider-add-review", { token: PW, body: { id: 3, decision: "approve" } });
+    const stale = await call(dbr, "DELETE", "/api/coaster/3?dropRides=1&review=1", { token: PW });
+    check("rejecting a coaster approved since deletes nothing",
+      stale.status === 409 && rows(dbr, "SELECT id FROM coasters WHERE id=3").length === 1, String(stale.status));
+    dbr.exec("DELETE FROM rider_add_reviews");
+    const fresh = await call(dbr, "DELETE", "/api/coaster/3?dropRides=1&review=1", { token: PW });
+    check("...and an undecided one still goes",
+      fresh.status === 200 && rows(dbr, "SELECT id FROM coasters WHERE id=3").length === 0, String(fresh.status));
+
     // delete must not leave an alias pointing at nothing
     const db3 = freshDb();
     db3.exec("INSERT INTO coaster_aliases (coaster_id,former_name) VALUES (3,'Old Blue')");

@@ -6437,6 +6437,12 @@ export default {
         // names every rider whose count just changed and by how much, because
         // that row is the only trace the rides leave.
         const drop = new URL(request.url).searchParams.get("dropRides") === "1";
+        // Reject on an out-of-date review page must not delete a coaster that
+        // has been approved since (2026-12-24).
+        if (new URL(request.url).searchParams.get("review") === "1" &&
+            await env.DB.prepare("SELECT 1 FROM rider_add_reviews WHERE coaster_id = ? AND decision = 'approve'").bind(id).first().catch(() => null)) {
+          return err(409, "it has already been approved, so nothing was deleted. Reload the page");
+        }
         if (results.length && !drop) {
           return json({
             error: results.length + " rider" + (results.length === 1 ? "" : "s") +
