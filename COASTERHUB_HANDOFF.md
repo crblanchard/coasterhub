@@ -7269,4 +7269,5 @@ unchanged) knowing it puts Eejanaika (13 lists) over VelociCoaster (100) and Din
 
 ### 2026-12-24: desktop profile header, tried and put back
 Buttons in one row on top with the numbers left of the skyline was live for a few minutes. Carter: "go back to how it was ... this is less
-clean i think". Three stacked buttons over the skyline's top is fine. When Carter asks "should we", send a picture before shipping a layout.
+clean i think". Three stacked buttons over the skyline's top is fine.
+Shipping it to look at was fine ("no shipping it was fine most of the time those are good"): keep doing that for small changes, and undo if asked.
