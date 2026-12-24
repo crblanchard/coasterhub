@@ -475,23 +475,9 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
   Ferrari Land and Kinderland Yabadoo (Luna Loop) on coaster.cloud only; Cavallino Matto's after it went to Fantasiland.
 - Status not checked since 2011: Der Wilde Berg (2002). RCDB counts 103.
 
-## Retired by the November 2026 switch and still not on the site (checked 2026-12-24)
+## Retired by the November 2026 switch (checked and closed 2026-12-24)
 
-The switch removed coasters with no open source that nobody had ridden. Most came back or were renamed since;
-these look genuinely missing. Dates are from the pre-switch data. Not added: offered to Carter first.
-(Luna Park Sydney's three went back in with 596.)
-
-- **At parks we have:** Cedar Point Wildcat (1970-1978) · Adventureland (Iowa) Der Flitzer (1974-1990) ·
-  Adventureland (New York) Dragon Wagon (1996-2000), Roller Coaster (1964-1980) · Beech Bend Wild Mouse (1958-1971) ·
-  Celebration City Flying Dragon Wagon (1999-2001), Zyklon (2000-2001) · Hansa-Park Seeschlange (1977-1992) ·
-  Lotte World Londonderry Express (1989-2002) · Jerudong Park Pony Express (1995-2006) ·
-  Wild Adventures Fiesta Express (2003-2011) · ZooTampa Magic Dragon (1960-1987), Dragon Wagon (1996) ·
-  Salitre Magico Gusano Loco (2001), Montana Rusa (1975-2000) · Geiselwind Wilde Maus (2012-2013) ·
-  Live Oak Canyon Farm Dragon Ride (2021-2022) · Parque de Atracciones de Montjuic Mini Montaña Rusa (1966-1998),
-  Montaña Rusa (1966-1972), second Vikingo track.
-- **At parks we don't have:** Habtoorland: Colossus, Mighty Worm, Twister (2004-2011) · Noble Park Funland: Jet Star
-  (1985-1986), Galaxi (1987-1988) · Qingdao International Beer City: Boomerang, Unknown (1998-2010) · Kiwanis Kiddieland
-  Go-Gator (2008) · Fun Way Amusement Park Serpent (2009-2019) · Fun City Gold Rush (2025) · Rocky Mountain Pumpkin
-  Ranch Dragon Coaster (2014) · Sommerland Syd Wilde Maus (2010).
-- **Unsure (no dates, maybe a rename):** Crealy Shark Trip, Brean Crazy Loop, Lightwater Valley Little Dipper,
-  Harbour Park Caterpillar Coaster, Drayton Manor Buffalo Coaster, City Park (Pueblo) Roller Coaster.
+The switch removed coasters with no open source that nobody had ridden. 596 and 597 put the real ones back (30 in all);
+597's header lists the ones that were already here under another name. Left out, unsure: Crealy Shark Trip (no dates),
+Adventureland (New York) Roller Coaster 1964-1980 (probably its Little Dipper, same maker).
+Estimated pins: Habtoorland, Qingdao International Beer City, Sommerland Syd.
