@@ -387,12 +387,22 @@ function noParkMode(){ return '__fix__'; }
 // the page can tell you.
 var COLS=null;
 var PARK_HEAD=/^(park|parks|park name|theme park|amusement park|parc|parc d'attractions|parque|parco|freizeitpark|pretpark|location|lieu)$/i;
-var RIDE_HEAD=/^(coaster|coasters|coaster name|roller coaster|roller coasters|ride|rides|ride name|name|nom|attraction|attractions|manege|manège|montagnes russes|montagne russe|achterbahn|nombre|naam|credit|credits)$/i;
+var RIDE_HEAD=/^(title|coaster title|ride title|coaster|coasters|coaster name|roller coaster|roller coasters|ride|rides|ride name|name|nom|attraction|attractions|manege|manège|montagnes russes|montagne russe|achterbahn|nombre|naam|credit|credits)$/i;
+// Column titles, not rides ("Title", "Coaster/Park", "Rank"): every cell of the row
+// has to be one, and a lone cell that is a park's or a coaster's own name never is.
+// (Carter, 2026-12-24, from a rider: "it thinks title and headers are rides".)
+var HEAD_WORD=/^(#|no|nr|num|number|title|names?|parks?|(theme|amusement) parks?|(roller )?coasters?|rides?|attractions?|(coaster|ride|park) (name|title)|name of (coaster|ride|park)|type|dates?|year|day|notes?|comments?|counts?|credits?|ranks?|rankings?|position|pos|place|score|rating|times ridden|ride count|location|city|state|country|region|manufacturers?|maker|model|opened|opening|status|height|speed|length|inversions|first ridden|date ridden|last ridden)$/i;
+function headCell(v){ return String(v).split(/\s*[\/&|+,]\s*|\s+[-\u2013\u2014]\s+|\s+and\s+/i).every(function(w){ return HEAD_WORD.test(w.replace(/[.:*]+$/,'').trim()); }); }
+function headRow(cells){
+  var c=cells.map(function(v){ return String(v||'').trim(); }).filter(Boolean);
+  if(!c.length||!c.every(headCell)) return false;
+  return c.length>1||!(findPark(c[0])||BY_NAME[squash(c[0])]);
+}
 function pickCols(rows){
   var head=(rows[0]||[]).map(function(c){ return String(c||'').trim(); });
   var hp=-1, hr=-1;
   head.forEach(function(c,i){ if(hp<0&&PARK_HEAD.test(c)) hp=i; else if(hr<0&&RIDE_HEAD.test(c)) hr=i; });
-  var body=(hp>=0||hr>=0)?rows.slice(1):rows, n=0;
+  var body=(hp>=0||hr>=0||headRow(head))?rows.slice(1):rows, n=0;
   rows.forEach(function(r){ n=Math.max(n,r.length); });
   var park=[], ride=[], num=[], full=[];
   for(var i=0;i<n;i++){ park[i]=0; ride[i]=0; num[i]=0; full[i]=0; }
@@ -415,7 +425,7 @@ function pickCols(rows){
   var RANK_HEAD=/^(#|no\.?|nr\.?|rank|ranking|position|pos\.?|place|top)$/i, K=-1;
   head.forEach(function(c,i){ if(K<0&&RANK_HEAD.test(c)) K=i; });
   if(K<0) for(var q=0;q<n;q++) if(q!==P&&q!==R&&full[q]>=3&&num[q]>=full[q]*0.8){ K=q; break; }
-  return {park:P, name:R, rank:K, drop:(hp>=0||hr>=0)?1:0};
+  return {park:P, name:R, rank:K, drop:(hp>=0||hr>=0||headRow(head))?1:0};
 }
 function colName(i){ return i<0?'?':String.fromCharCode(65+i); }
 
@@ -470,6 +480,13 @@ function parseText(text){
     // Put every line into park<TAB>coaster order before anything else reads it.
     var cells=lines.map(function(l){ return l.split('\t'); });
     var first=0; while(first<cells.length&&!lines[first].trim()) first++;
+    // A sheet's own title sits above its column titles: go straight to them.
+    for(var h=first+1;h<Math.min(cells.length,first+5);h++) if(headRow(cells[h])){
+      var over=cells.slice(first,h).every(function(r){ var v=r.filter(function(x){ return x.trim(); });
+        return v.length<2&&!v.some(function(x){ x=x.trim(); return findPark(x)||BY_NAME[squash(x)]; }); });
+      if(over){ lines.splice(first,h-first); cells.splice(first,h-first); }
+      break;
+    }
     var c=pickCols(cells.slice(first).filter(function(r,i){ return i===0||r.join('').trim(); }));
     COLS=c;
     if(c.drop) lines.splice(first,1), cells.splice(first,1);
@@ -485,9 +502,8 @@ function parseText(text){
   // has to be a column title for the row to go: merely containing the word
   // "park" is not enough, or a list that opens with a park heading we don't have
   // ("Some Little Park") loses the heading and everything under it goes parkless.
-  var HEAD_WORD=/^(#|no\.?|num|number|park|park name|theme park|coaster|coasters|coaster name|ride|rides|ride name|name|type|date|year|notes?|count|credit|credits)$/i;
-  var firstCells=(lines[0]||'').split('\t').map(function(s){return s.trim();}).filter(function(s){return s;});
-  if(firstCells.length&&firstCells.every(function(s){return HEAD_WORD.test(s);})&&!findPark(firstCells[0])) lines=lines.slice(1);
+  var fi=0; while(fi<lines.length&&!lines[fi].trim()) fi++;
+  if(fi<lines.length&&headRow(lines[fi].split('\t'))) lines.splice(fi,1);
 
   // The list's own title ("My top coasters", "Coaster credits 2026") is not a
   // ride: it was matched to one called Top Coaster (2026-12-24). Only the first
@@ -495,7 +511,11 @@ function parseText(text){
   var ti=0; while(ti<lines.length&&!lines[ti].trim()) ti++;
   var title=(lines[ti]||'').trim();
   if(!useTabs&&/\b(coasters|credits?|rankings?|ranked|coaster (list|count|log)|(list|count) of)\b/i.test(countHead(title)||title)&&!/^#?\d{1,4}[.)]/.test(title)
-     &&!findPark(title)&&!BY_NAME[squash(title)]) lines.splice(ti,1);
+     &&!findPark(title)&&!BY_NAME[squash(title)]){
+    lines.splice(ti,1);
+    while(ti<lines.length&&!lines[ti].trim()) ti++;
+    if(ti<lines.length&&headRow([lines[ti]])) lines.splice(ti,1);
+  }
 
   var blockStart=true, sep=useTabs?null:listSep(lines);
   lines.forEach(function(raw){

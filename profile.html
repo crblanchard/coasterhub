@@ -207,6 +207,9 @@
   #records .rec .rname .rsub{font-family:inherit;font-stretch:100%;font-weight:500;letter-spacing:0}
   #records .rec .rsub a{color:inherit;text-decoration:none}
   #records .rec .rsub a:hover{color:var(--accent2)}
+  /* On this day: parks and rides open their pages, as Records do (Carter, 2026-12-24). */
+  #otd .rec a{color:inherit;text-decoration:none}
+  #otd .rec a:hover{color:var(--accent2)}
   /* On this day's own visits: one row per year and park, the rides listed
      under it. The ride list wraps (it is the point of the row), unlike a
      record's park line, and the row spans both columns. */
@@ -1496,7 +1499,7 @@ function render(s){
     var cy=now.getFullYear();
     function otdCards(list,key,label){
       return '<div class="records" style="--rows:'+Math.ceil(list.length/2)+'">'+list.map(function(c){var y=c[key].slice(0,4);var age=cy-parseInt(y,10);
-        return '<div class="rec"><span class="tag">'+label+' '+y+'</span><span class="rname">'+c.name+'<span class="rsub">'+c.park+' · '+(age===0?'this year':age===1?'1 yr ago':age+' yrs ago')+'</span></span></div>';}).join('')+'</div>';
+        return '<div class="rec"><span class="tag">'+label+' '+y+'</span><span class="rname"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a><span class="rsub"><a href="'+esc(CoasterHub.parkHref(c.park))+'">'+esc(CoasterHub.parkName(c.park))+'</a> · '+(age===0?'this year':age===1?'1 yr ago':age+' yrs ago')+'</span></span></div>';}).join('')+'</div>';
     }
     var opened=(s.coasters||[]).filter(function(c){return s.byCoaster[c.id]&&c.opened&&c.openedPrec==='day'&&c.opened.slice(5)===mmdd;}).sort(function(a,b){return a.opened.localeCompare(b.opened);});
     var closed=(s.coasters||[]).filter(function(c){return s.byCoaster[c.id]&&c.closed&&c.closedPrec==='day'&&c.closed.slice(5)===mmdd;}).sort(function(a,b){return a.closed.localeCompare(b.closed);});
@@ -1543,12 +1546,12 @@ function render(s){
         var v=visits[k], age=cy-parseInt(v.y,10);
         var list=v.ids.map(function(id){ return v.by[id]; }).sort(function(a,b){ return b.n-a.n||a.c.name.localeCompare(b.c.name); });
         var nNew=list.filter(function(x){ return x.isNew; }).length;
-        var names=list.slice(0,MAXN).map(function(x){ return esc(x.c.name)+(has.activity&&x.n>1?' \u00d7'+x.n:'')+(has.activity&&x.isNew?' <span class="new">new</span>':''); });
+        var names=list.slice(0,MAXN).map(function(x){ return '<a href="'+esc(CoasterHub.coasterHref(x.c))+'">'+esc(x.c.name)+'</a>'+(has.activity&&x.n>1?' \u00d7'+x.n:'')+(has.activity&&x.isNew?' <span class="new">new</span>':''); });
         if(list.length>MAXN) names.push('& '+(list.length-MAXN)+' more');
         var tail=has.activity?(v.n+' ride'+(v.n>1?'s':'')+(nNew?' \u00b7 '+nNew+' new':'')):(list.length+' credit'+(list.length>1?'s':''));
         // The count sits under the park, not in a right-hand column: on a phone
         // that column squeezed the park and the ride list to a word a line.
-        return '<div class="rec"><span class="tag">'+v.y+'</span><span class="rname">'+esc(v.park)
+        return '<div class="rec"><span class="tag">'+v.y+'</span><span class="rname"><a href="'+esc(CoasterHub.parkHref(v.park))+'">'+esc(CoasterHub.parkName(v.park))+'</a>'
           +'<span class="meta">'+(age===0?'This year':age===1?'1 yr ago':age+' yrs ago')+' \u00b7 '+tail+'</span>'
           +'<span class="rsub">'+names.join(', ')+'</span></span></div>';
       }).join('')+'</div>';
