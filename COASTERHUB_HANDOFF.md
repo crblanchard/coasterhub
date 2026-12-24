@@ -7222,3 +7222,5 @@ first pick (#36) was lost, and a fast second tap could answer that first card un
 pick). Moving a ride while the list is filtered was broken since Undo came in (its `hh` had no `hist`): fixed.
 Also: a ride folded into its category was remembered as skipped in the browser, so after being taken out of the count and logged again it never
 rejoined. Only rides taken out of the list by hand are remembered now.
+Later that night (Carter: thinner lines, the spike "just a tiny bit bigger than the tower on the right", the whole thing bigger): Top Thrill 2's
+spike is shortened on purpose, lines are thinned, and the picture is 1146x500. Made by `tools/skyline-park.py` from `tools/skyline-park.png`.
