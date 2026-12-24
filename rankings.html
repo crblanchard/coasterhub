@@ -1440,7 +1440,7 @@ function wire(){
     if(was && dirty) save(fr ? doneEditing : null); else if(was && fr) cancelEdit(); };
   $('hh_undo').onclick=function(){
     if(!hh || !hh.hist || !hh.hist.length) return;
-    var h=hh.hist.pop(); hh.lo=h.lo; hh.hi=h.hi; hh.asked=h.asked; hh.cmp=h.cmp; stepHH(); };
+    var h=hh.hist.pop(); hh.lo=h.lo; hh.hi=h.hi; hh.asked=h.asked; hh.cmp=h.cmp; hh.again=h.again; stepHH(); };
   $('rqd_close').onclick=function(){ $('rqdone').style.display='none'; };
   $('rqd_more').onclick=function(){ $('rqdone').style.display='none'; rankMore(5); };
   $('dock_cancel').onclick=function(){ $('cancel').click(); };
@@ -1984,11 +1984,11 @@ function renderRank(){
   // rides off one at a time is what the group exists to save you.
   el.querySelectorAll('[data-del]').forEach(function(b){ b.onclick=function(){
     var blk=blocks()[+b.dataset.del]; if(!blk) return;
-    ORDER.splice(blk.from,blk.ids.length); markDirty(); renderRank(); renderAdd(); }; });
+    skipJoins(ORDER.splice(blk.from,blk.ids.length)); markDirty(); renderRank(); renderAdd(); }; });
   // ...unless you open it and drop one, which leaves the rest where they are.
   el.querySelectorAll('[data-dropone]').forEach(function(b){ b.onclick=function(){
     var k=ORDER.indexOf(+b.dataset.dropone);
-    if(k>=0){ ORDER.splice(k,1); markDirty(); renderRank(); renderAdd(); } }; });
+    if(k>=0){ skipJoins(ORDER.splice(k,1)); markDirty(); renderRank(); renderAdd(); } }; });
   el.querySelectorAll('[data-grip],[data-mgrip]').forEach(function(g){
     g.addEventListener('pointerdown',startDrag); });
 
@@ -2359,7 +2359,7 @@ function moveFilteredTo(at, t){
   var lo, hi;
   if(d>0){ lo=where(past)+1; hi= beyond!=null ? where(beyond) : B2.length; }
   else   { hi=where(past);   lo= beyond!=null ? where(beyond)+1 : 0; }
-  hh={id:id, mates:ids.slice(1), g:bs[at].g||null, B:B2.map(function(b){ return b.from; }), lo:lo, hi:hi, asked:0, cmp:{},
+  hh={id:id, mates:ids.slice(1), g:bs[at].g||null, B:B2.map(function(b){ return b.from; }), lo:lo, hi:hi, asked:0, cmp:{}, hist:[],
       restore:was, skipAt: d>0 ? lo : hi,
       skipLabel: 'Just put it '+(d>0?'after ':'above ')+((BYID[past]||{}).name||'it')};
   // The bounds are already decided — do not ask about them again.
@@ -3036,14 +3036,21 @@ function maybeOfferJoins(){
   if(JOIN_ASKED) return;
   if(!CANEDIT) return;                                   // not your list to fix
   if($('hh').style.display==='flex') return;
-  var skip=joinSkipped();
+  // One that is in the list is not skipped, whatever was remembered before.
+  var skip=joinSkipped(), inNow={}; ORDER.forEach(function(id){ inNow[id]=1; });
+  if(skip.some(function(id){ return inNow[id]; })){
+    skip=skip.filter(function(id){ return !inNow[id]; });
+    try { localStorage.setItem(joinKey(), JSON.stringify(skip)); } catch(e){}
+  }
   var rows=joiners().filter(function(r){ return skip.indexOf(r.id)<0; });
   if(!rows.length) return;
   JOIN_ASKED=true; JOIN_ROWS=rows;
   // No dialog any more (Carter, 2026-10-05: "Shorten this language actually make
   // it automatically sort itself"): a clone's place IS its row's place, so
   // there was never a decision in it. Fold, save, and say so in one line.
-  skipJoins(rows.map(function(r){ return r.id; }));
+  // Not remembered as skipped (2026-12-24): a ride folded in once, then taken
+  // out of the count and logged again, never came back to its category. Only
+  // one the rider takes out of the list stays out (the row's × below).
   var wasRead=$('mine').classList.contains('readonly');
   rows.forEach(function(r){ foldInto(r.id, r.g); });
   var first=rows[0];
@@ -3237,6 +3244,17 @@ function nextHH(){
   if(hh.lo<hh.hi) return Math.floor((hh.lo+hh.hi)/2);
   if(hh.lo-1>=0 && hh.cmp[hh.lo-1]===undefined) return hh.lo-1;          // the one above
   if(hh.lo<hh.B.length && hh.cmp[hh.lo]===undefined) return hh.lo;        // the one below
+  // One early pick held against everything since: it lost to #36, then beat the
+  // next four or more, so #36 alone is what stops it (Cameron, 2026-12-24:
+  // Wildcat's Revenge beat five and still landed at 37). Ask that one again
+  // before settling; the other answer reopens everything past it.
+  if(hh.again && !hh.again.done) return hh.again.mid;
+  var h=hh.hist||[], n=0, way=h.length && h[h.length-1].better;
+  for(var i=h.length-1;i>=0 && h[i].better===way;i--) n++;
+  if(!hh.again && n>=4 && i>=0){
+    var edge = way ? hh.lo-1 : hh.lo;
+    if(h[i].mid===edge){ hh.again={mid:edge, lo:way?h[i].lo:hh.lo, hi:way?hh.hi:h[i].hi}; return edge; }
+  }
   return -1;
 }
 function stepHH(){
@@ -3251,6 +3269,7 @@ function stepHH(){
     else if(RQ) setTimeout(nextRQ,0);
     return;
   }
+  hh.shown=Date.now();
   var pos=hh.B[mid];                // mid is a row; pos is where it starts
   $('hh_skip').hidden = hh.skipAt==null;
   if(hh.skipAt!=null) $('hh_skip').textContent=hh.skipLabel;
@@ -3293,7 +3312,7 @@ function stepHH(){
   var bName = gb ? gb.name : (b.name||'');
   var bSub  = gb ? gb.sub : (b.park||'');
   $('hh_sub').textContent='Placing '+aName
-    +(hh.g && n>1 ? ' ('+n+' rides, as one)' : '')+' — every pick narrows it to one exact spot.';
+    +(hh.g && n>1 ? ' ('+n+' rides, as one)' : '')+(hh.again && !hh.again.done ? ' — once more, to be sure of the spot.' : ' — every pick narrows it to one exact spot.');
   var aMdl = ga ? ga.mdl : CoasterHub.maker(a), bMdl = gb ? gb.mdl : CoasterHub.maker(b);
   $('hh_a').innerHTML='<b>'+esc(aName)+'</b><span>'+esc(aSub)+'</span>'+(aMdl?'<span class="mdl">'+esc(aMdl)+'</span>':'');
   $('hh_b').innerHTML='<b>'+esc(bName)+'</b><span>'+esc(bSub)+'</span>'+(bMdl?'<span class="mdl">'+esc(bMdl)+'</span>':'');
@@ -3314,7 +3333,16 @@ function stepHH(){
   $('hh_b').onclick=function(){ answerHH(mid,false); };  // candidate is worse
 }
 function answerHH(mid,better){
-  hh.hist.push({lo:hh.lo, hi:hh.hi, asked:hh.asked, cmp:Object.assign({}, hh.cmp)});
+  // A second tap within a moment of the card changing was meant for the card
+  // before it: it used to answer a question nobody had read.
+  if(Date.now()-hh.shown<350) return;
+  hh.hist.push({lo:hh.lo, hi:hh.hi, asked:hh.asked, cmp:Object.assign({}, hh.cmp), again:hh.again, mid:mid, better:better});
+  var ag=hh.again;
+  if(ag && !ag.done && mid===ag.mid){
+    hh.again={mid:mid, done:true};
+    // A changed mind takes back the answer that closed that side.
+    if(hh.cmp[mid]!==better){ if(better) hh.lo=ag.lo; else hh.hi=ag.hi; }
+  }
   // A tapped card must not look picked on the next question.
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   hh.cmp[mid]=better;

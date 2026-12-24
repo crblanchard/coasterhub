@@ -7214,3 +7214,11 @@ just take skyline out and make everything the same color"), then: "Let's send it
 GateKeeper's drop at the right run past the photo's edges and are drawn on. /about credits the photo. Gone with the drawn skyline: the train that
 ran round it after a new credit (it needed the drawing's track) and the December lights. The old drawings (skyline-paint-*.svg,
 tools/make-skyline.py) are still here to go back to. Every page's phone band draws it at 56px in both themes (light was 72 and touched the words).
+
+### 2026-12-24: head-to-head, one early pick could wall a coaster off
+Cameron: Wildcat's Revenge beat five coasters around their 40-60 and was put at 37. The search does reach #1; it stops there only if the
+first pick (#36) was lost, and a fast second tap could answer that first card unseen. Now taps in the first 350 ms of a card are ignored, and when
+4+ picks in a row press against one earlier answer, that one is asked again; a changed answer reopens that side (about 1 placing in 6 costs one more
+pick). Moving a ride while the list is filtered was broken since Undo came in (its `hh` had no `hist`): fixed.
+Also: a ride folded into its category was remembered as skipped in the browser, so after being taken out of the count and logged again it never
+rejoined. Only rides taken out of the list by hand are remembered now.
