@@ -217,7 +217,7 @@ delete them as "duplicates".
   Vekoma Boomerangs, Vekoma SLCs, Vekoma SFCs, Zierer Tivolis, Schwarzkopf Jet
   Stars, SDC Galaxis, Wacky Worms, Dragon Wagons (Wisdom), Go Gators, RES Roller
   Balls, Zyklons (Pinfari + Interpark, 284), Batman clones. Roller Skaters are two: 207 m is
-  `Vekoma Roller Skater`, 335 m is `Vekoma Large Roller Skater` (571). Add every matching new ride.
+  `Vekoma Roller Skater`, 335 m is `Vekoma Roller Skater (335m)` (571). Add every matching new ride.
 - **Relocations:** `same_ride (coaster, ride)` where `ride` is the HOME row's id,
   and the home links to itself too. The home is the row running now, else the
   latest one (a future row counts). Then a `same_ride_set` activity row per home
