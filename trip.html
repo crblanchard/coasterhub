@@ -499,11 +499,14 @@ var TRIPNAME=(Q.get('name')||'').trim().slice(0,60);
 // The title carries a pencil, as on the full map, wherever you may name it:
 // a new trip (naming saves it) or a saved one you are on.
 var NAMER=null;
+// Under a trip's name: its parks and miles, kept current by drawStops (Carter,
+// 2026-12-24: "Change edit trip plan below text?").
+var HEROSUM='';
 var PENCIL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 function showName(){ var h=document.querySelector('.hero h1'), hp=document.getElementById('hero_p');
   if(h){ h.textContent=TRIPNAME || (window.TRIP_CODE ? h.textContent : 'Trip planner'); if(TRIPNAME) document.title=TRIPNAME+' \u2014 Coaster Hub';
     if(!window.TRIP_CODE || CANSAVE){ var pb=document.createElement('button'); pb.type='button'; pb.className='tpen'; pb.id='t_rename'; pb.setAttribute('aria-label', TRIPNAME ? 'Rename this trip' : 'Name this trip'); pb.innerHTML=PENCIL; h.appendChild(pb); } }
-  if(hp && (TRIPNAME || window.TRIP_CODE)) hp.innerHTML='Edit trip plan below.'+(window.TRIP_CODE && window.TRIP_PRIVATE ? ' <span class="tlock">Private: only the people on it can see it.</span>' : '')+(window.TRIP_CODE && CANSAVE ? '<span class="tripmng">'+(TRIPNAME?'<button type="button" id="t_priv">'+(window.TRIP_PRIVATE?'Make public':'Make private')+'</button> &middot; ':'')+'<button type="button" id="t_delete">Delete trip</button></span>' : '');
+  if(hp && (TRIPNAME || window.TRIP_CODE)) hp.innerHTML='<span id="hp_sum">'+(HEROSUM||'&nbsp;')+'</span>'+(window.TRIP_CODE && window.TRIP_PRIVATE ? ' <span class="tlock">Private: only the people on it can see it.</span>' : '')+(window.TRIP_CODE && CANSAVE ? '<span class="tripmng">'+(TRIPNAME?'<button type="button" id="t_priv">'+(window.TRIP_PRIVATE?'Make public':'Make private')+'</button> &middot; ':'')+'<button type="button" id="t_delete">Delete trip</button></span>' : '');
   var rn=document.getElementById('t_rename'), dl=document.getElementById('t_delete');
   if(rn) rn.onclick=function(){
     var name=(prompt(TRIPNAME ? 'Rename this trip' : 'Name this trip', TRIPNAME||'')||'').replace(/\s+/g,' ').trim(); if(!name || name===TRIPNAME) return;
@@ -691,6 +694,9 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     return h;
   }
   function drawStops(){
+    var hd=0; STOPS.forEach(function(n,i){ var a=P[STOPS[i-1]], b=P[n]; if(a && a.lat!=null && b.lat!=null) hd+=miles(a,b); });
+    HEROSUM=STOPS.length ? STOPS.length+' park'+(STOPS.length===1?'':'s')+(hd?' &middot; '+mi(hd)+' mi':'') : 'No parks yet.';
+    if($('hp_sum')) $('hp_sum').innerHTML=HEROSUM;
     var el=$('stopwrap');
     if(!STOPS.length){
       el.innerHTML='<div class="empty">Search above'+(NOMAP?'':' or tap a park on the map')+' to start a trip'+(navigator.geolocation?'.<br><button type="button" class="tbtn" id="b_here">Parks near me</button>':'.')+'</div>';
