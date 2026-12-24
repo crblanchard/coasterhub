@@ -7183,8 +7183,8 @@ Carter: "lets do it tonight. maybe 11pm pacific ONLY IF there's no activity for 
 OLD = d4742d82-f606-498a-8520-bcbfec7dcf91 (live now). NEW = 07f434f1-8f92-471e-8f7b-5f760d03c735 (`coasterhub-live2`, empty).
 Practice = a32e95cc-0b5b-405e-bac5-20880225d17a. Workflow `copy-database.yml` (steps copy/compare/rewind/status, `expect` = db/paused|open).
 Rehearsed on the practice copy: copy + compare identical, rewind and forward both exact. STOP at anything unexpected; never retry a denied step.
-0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 10 minutes (Carter, that evening: "10 is good", and midnight Pacific). Else look again every 10 minutes until
-   1 am Pacific (09:00 UTC; the nightly backup is set for 08:17 but GitHub starts it around 14:00-18:00: check none is running first), then give up for the night. status expect=original/open. NEW empty.
+0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 10 minutes (Carter, that evening: "10 is good"). SECOND TRY, Carter 2026-12-24 ("Yes try it tonight"): Dec 25, 1 am to 5 am Pacific (09:00-13:00 UTC). Else look again every 10 minutes until
+   5 am Pacific (13:00 UTC; the nightly backup is set for 08:17 but GitHub starts it around 14:00-18:00: check none is running first), then give up for the night. status expect=original/open. NEW empty.
 1. wrangler.jsonc SAVES_PAUSED = now + 15 min (UTC ISO; lifts itself; Carter: "bring it back in maybe 15 if there's an issue"). Never extend it. Push main, wait for the deploy, then
    `step=copy target=NEW expect=original/paused`. Must say ALL THE SAME. If not: SAVES_PAUSED "0", push, stop.
 2. On NEW: CREATE TABLE db_marker (name TEXT); INSERT 'live2'. At least 8 minutes of pause left, or stop ("0", push; the site is still on OLD). wrangler.jsonc database_id = NEW
@@ -7252,3 +7252,7 @@ Carter: "8 yes let's try it. 9 definitely. 10 yes. 11 yes. 12 let's skip it".
   The reads must never fall back to a query without the column on just any error, or a private trip opens to everyone.
 - **Trip planner**: Worth adding sits above the Credit list, which folds (`ch_trip_credits`). A park with an unridden Global top 200 coaster counts as
   half its detour (or one extra new credit per such ride), shows whatever the minimum, and says which coaster.
+
+### 2026-12-24: the data sync failed every second run
+Queueing the sync runs (Dec 23) had a side effect: a queued run checked out main as it was when it was queued, then replayed its data files over the
+ones the run before had pushed, and conflicted. It now takes main fresh after the wait, and starts over if main moves again.

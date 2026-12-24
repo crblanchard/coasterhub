@@ -39,31 +39,28 @@ jobs:
         if: github.event_name == 'repository_dispatch'
         run: sleep 1200
 
-      - name: Pull the latest data from the live site
-        run: node tools/sync-static.mjs https://coasterhub.org
-
-      - name: Commit only if the data actually changed
+      # Start each try from main as it is NOW, not as it was when the run was
+      # queued. The run before this one has usually pushed new data files since,
+      # and replaying an old copy on top of them conflicted: every second run
+      # failed and emailed Carter (2026-12-24). If main moves again before the
+      # push, throw the try away and take the data afresh.
+      - name: Pull the latest data and commit it if it changed
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "coasterhub-sync[bot]"
-            git config user.email "coasterhub-sync@users.noreply.github.com"
+          git config user.name "coasterhub-sync[bot]"
+          git config user.email "coasterhub-sync@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git checkout -q -f -B main origin/main
+            node tools/sync-static.mjs https://coasterhub.org
             # Every JSON file at the root, not a hardcoded list. The list was
             # written before Sean existed and never gained him, so his file was
             # regenerated on every run and staged on none of them — it sat stale
             # for weeks while every other rider updated. Riders can now be added
             # from /log and /import, so naming files here cannot keep up.
             git add -- '*.json'
-            git commit -m "chore: sync static JSON from D1"
-            # main moves during the two-minute wait whenever a session pushes
-            # code (2026-10-17: three runs in a row were rejected "fetch
-            # first"). Nobody else edits the data files this job writes, so replaying the
-            # commit on top of the new main cannot conflict.
-            for i in 1 2 3; do
-              git pull --rebase -q origin main && git push && break
-              [ "$i" = 3 ] && exit 1
-              sleep 5
-            done
-            echo "Synced and pushed."
-          else
-            echo "No changes to commit."
-          fi
+            if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
+            git commit -q -m "chore: sync static JSON from D1"
+            if git push -q origin main; then echo "Synced and pushed."; exit 0; fi
+            sleep 5
+          done
+          exit 1
