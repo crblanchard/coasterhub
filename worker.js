@@ -1037,7 +1037,9 @@ async function getAllRides(env) {
 async function getParkRiders(env, park) {
   const { results } = await env.DB.prepare(
     "SELECT r.coaster_id AS c, r.user_slug AS slug, u.name AS name, COUNT(*) AS n " +
-    "FROM rides r JOIN coasters k ON k.id = r.coaster_id JOIN users u ON u.slug = r.user_slug " +
+    // CROSS JOIN: the park's coasters first, then their rides by idx_rides_coaster
+    // (581). The other way round it reads every ride on the site.
+    "FROM coasters k CROSS JOIN rides r ON r.coaster_id = k.id JOIN users u ON u.slug = r.user_slug " +
     "WHERE k.park = ? GROUP BY r.coaster_id, r.user_slug").bind(park).all();
   const out = {};
   results.forEach((x) => { (out[x.c] = out[x.c] || []).push({ slug: x.slug, name: x.name || x.slug, n: x.n }); });

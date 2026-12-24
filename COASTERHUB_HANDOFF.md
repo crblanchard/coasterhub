@@ -13,8 +13,9 @@ index on coaster_id, so 500 candidates read the whole table 500 times (~30 milli
 load. That, plus the Models tab reading most of `open_raw`, overloaded D1; the error was caught as
 an empty list. Now: one pass over the rides already read, `open_raw` looked up by key from
 `open_links`, and `reviewQuery()` retries once and then throws, so the page says it could not load.
-Never turn a failed read into an empty list on this page. An index on `rides(coaster_id)` would
-help every coaster page too; hold it until after the database move.
+Never turn a failed read into an empty list on this page. Carter then OK'd an index on
+rides (581, `idx_rides_coaster`), added live the same day; the move's copy is a full export, so it
+comes along, and NEW should have it (check in step 2).
 
 ## 2026-12-24: /stats has a scoreboard to screenshot
 
