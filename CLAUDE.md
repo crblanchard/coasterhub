@@ -216,7 +216,7 @@ delete them as "duplicates".
   `clone_members (coaster, group_id)` by `clone_groups.name`:
   Vekoma Boomerangs, Vekoma SLCs, Vekoma SFCs, Zierer Tivolis, Schwarzkopf Jet
   Stars, SDC Galaxis, Wacky Worms, Dragon Wagons (Wisdom), Go Gators, RES Roller
-  Balls, Zyklons (Pinfari + Interpark, 284), Batman clones. Roller Skaters are two: 207 m is
+  Balls, Zyklons (Pinfari + Interpark, 284), Butterflies (Heege + Sunkid, 578), Batman clones. Roller Skaters are two: 207 m is
   `Vekoma Roller Skater (207m)`, 335 m is `Vekoma Roller Skater (335m)` (571-573). Add every matching new ride.
 - **Relocations:** `same_ride (coaster, ride)` where `ride` is the HOME row's id,
   and the home links to itself too. The home is the row running now, else the
