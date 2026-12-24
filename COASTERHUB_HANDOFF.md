@@ -7132,3 +7132,8 @@ No date (`closedDate`), unless rides are staged or a day was chosen; the next op
 `readDocx` in import.html, no library: `openZip` is shared with `readXlsx`. Word keeps a numbered list's numbers out of the text, so they are
 counted and put back, which makes a numbered doc a ranking. Tables become tab-separated rows. .doc, .pages, .numbers, .odt, .rtf and .pdf get
 a message instead of gibberish. The list's own title line is dropped (`title` in parseText), for pasted lists too.
+
+### The Passport story is tickets (2026-12-24)
+Carter: "clean up the passport. use the same ticket kinda thing we have on the site and make the logo a lot bigger." Replaces the
+open passport with stamps (2026-12-23): one big ticket for the rider and their figures, then up to five park tickets, most days first
+(`ticket` / `drawPassport` in story.js). The logo is 150px tall there and still 78 on the profile picture.

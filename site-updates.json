@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-24T00:33:44Z",
-      "text": "Import reads Word docs, numbered rankings included, and Log can add rides at closed parks by name. Also: three or more parks logged in one go is one line on Updates."
+      "at": "2026-12-24T00:37:21Z",
+      "text": "The Passport picture for Instagram stories is now park tickets, and Import reads Word docs. Also: Log can add rides at closed parks, and three or more parks logged in one go is one line on Updates."
     },
     {
       "at": "2026-12-23T20:01:24Z",

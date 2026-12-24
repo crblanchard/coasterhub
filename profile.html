@@ -876,7 +876,7 @@ function mountAmong(slug, name, mine){
       g.cs.push(c);
     });
     var rows=function(all){
-      var top=all ? groups : groups.slice(0,6);
+      var top=all ? groups : groups.slice(0,5);
       var rest=groups.slice(top.length).reduce(function(n,g){ return n+g.cs.length; },0);
       return top.map(function(g){
           return '<div class="apr"><p class="apk"><a href="'+e(CoasterHub.parkHref(g.park))+'">'+e(CoasterHub.parkName(g.park))+'</a>'
@@ -1085,7 +1085,7 @@ var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261223b'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261224a'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
@@ -1601,11 +1601,14 @@ function render(s){
       +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1])+'</span></div>'; }).join('')+'</div>'
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
     document.getElementById('sec_season').hidden=false;
-    // The story picture: these figures, and the parks visited most as stamps.
+    // The story picture: these figures, and the parks visited most, a ticket each.
     STORY.passport=function(){
       var ps=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || Object.keys(parkDays[b]).sort().pop().localeCompare(Object.keys(parkDays[a]).sort().pop()); });
-      return Promise.resolve({ name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, stamps:ps.slice(0,6).map(function(p){
-        var ds=Object.keys(parkDays[p]).sort(); return { name:CoasterHub.parkName(p), note:ds.length>1?ds.length+' days':fmt(ds[0]) }; }) });
+      return CoasterHub.fetchParks().catch(function(){ return {}; }).then(function(P){ P=P||{}; return { name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs, stamps:ps.slice(0,5).map(function(p){
+        var ds=Object.keys(parkDays[p]).sort(), q=ds[0].split('-');
+        // The ticket's stub: [5, 'days'], or a lone day as ['Oct', '25', 1].
+        return { name:CoasterHub.parkName(p), loc:(P[p]||{}).region||'', rides:has.activity?cur.filter(function(r){ return by[r.c].park===p; }).length:0,
+          stub:ds.length>1?[ds.length,'days']:[new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{timeZone:'UTC',month:'short'}),String(+q[2]),1] }; }) }; });
     };
     // Your own page only: render() has drawn this before it knows who you are.
     CoasterHub.me().then(function(a){
