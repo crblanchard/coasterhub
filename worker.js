@@ -4231,6 +4231,7 @@ export default {
   // notif when your friends log rides"); the function stays, unused, for if it
   // comes back.
   async scheduled(event, env, ctx) {
+    if (env.SAVES_PAUSED === "1") return;   // see handle(): the database is being rewound
     const t = event && event.scheduledTime || Date.now();
     ctx.waitUntil(weeklyRankSnapshot(env, t).catch(() => {}));
     ctx.waitUntil(adminDaily(env, t).catch(() => {}));
@@ -4253,6 +4254,14 @@ export default {
     if (proto === "http") {
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
+    }
+
+    // Saving paused while the database is rewound to read lost rides
+    // (tools/recover-rides.mjs, 2026-12-24): reading works, writing is told to
+    // come back, so nothing anyone enters is lost. Set SAVES_PAUSED=1 on the
+    // Worker for the run and take it off after.
+    if (env.SAVES_PAUSED === "1" && path.startsWith("/api/") && request.method !== "GET" && request.method !== "HEAD") {
+      return err(503, "Saving is paused for a few minutes of maintenance. Nothing was saved, so please try again shortly.");
     }
 
     // The iPhone app's claim on coasterhub.org (2026-10-30): a coasterhub.org
