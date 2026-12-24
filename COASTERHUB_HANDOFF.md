@@ -7142,3 +7142,10 @@ coasters ridden most and "7/10 my top 10 ridden" on the stub ("Top 3" when they 
 ### Park days show today's (2026-12-24)
 Carter: "let's show today's visits in park days." Home and /park-days, for everyone, as soon as they are logged. The 36-hour wait (so a
 ticket never said where somebody is right now) is gone; Updates and profiles already showed the same rides at once.
+
+## 2026-12-24: every merge was wiping undated ride counts
+
+/api/merge deleted duplicate undated rides for EVERY rider and coaster, a cleanup from when an undated ride
+was only ever a credit. Since /welcome and /log take counts with no date, each merge wiped them all. It now
+touches only the two coasters. A rider reported it ("they appeared for a minute"). Lost counts: the repo's
+<rider>.json history has the older ones; those saved on Dec 23 were never in a backup, only D1 Time Travel.

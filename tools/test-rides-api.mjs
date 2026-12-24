@@ -595,6 +595,19 @@ async function main() {
     check("...and leaves none behind on the deleted id",
       rows(db2, "SELECT * FROM coaster_aliases WHERE coaster_id=3").length === 0);
 
+    // a merge touches only its two coasters: it used to delete every rider's
+    // extra undated rides on every coaster (2026-12-24)
+    const dbu = freshDb();
+    const us = rows(dbu, "SELECT slug FROM users LIMIT 2").map(x => x.slug);
+    dbu.exec("DELETE FROM rides");
+    for (const [u, c] of [[us[0],1],[us[0],1],[us[0],1],[us[0],2],[us[0],3],[us[0],2],[us[1],3],[us[1],3]])
+      dbu.exec(`INSERT INTO rides (user_slug,coaster_id,d) VALUES ('${u}',${c},NULL)`);
+    await call(dbu, "POST", "/api/merge", { token: PW, body: { from: 3, to: 2 } });
+    const left = (u, c) => rows(dbu, `SELECT * FROM rides WHERE user_slug='${u}' AND coaster_id=${c}`).length;
+    check("a merge leaves undated ride counts on other coasters alone", left(us[0], 1) === 3, String(left(us[0], 1)));
+    check("...keeps the survivor's own count, without the duplicate credit", left(us[0], 2) === 2, String(left(us[0], 2)));
+    check("...and carries a rider's count over whole", left(us[1], 2) === 2 && left(us[1], 3) === 0);
+
     // delete must not leave an alias pointing at nothing
     const db3 = freshDb();
     db3.exec("INSERT INTO coaster_aliases (coaster_id,former_name) VALUES (3,'Old Blue')");
