@@ -7175,3 +7175,27 @@ moonflwer-gutz, pgp-gamer). Saves pause (SAVES_PAUSED) only while copying. Ask C
 
 Practice copy, 2026-12-24 01:37 UTC (`copy-database.yml` into `coasterhub-practice`): export 10 s, load 18 s, 564,055 rows in 73
 tables all identical, `rides.added` and triggers included. The practice database holds real accounts: delete it once done with.
+
+### RUNBOOK: the database move, 2026-12-23 11 pm Pacific (07:00 UTC Dec 24)
+Carter: "lets do it tonight. maybe 11pm pacific ONLY IF there's no activity for 10 minutes before ... please don't mess anything up
+... if you're at all not sure something will work just dont do anything", then "Run it tonight if you're feeling really good about it".
+OLD = d4742d82-f606-498a-8520-bcbfec7dcf91 (live now). NEW = 07f434f1-8f92-471e-8f7b-5f760d03c735 (`coasterhub-live2`, empty).
+Practice = a32e95cc-0b5b-405e-bac5-20880225d17a. Workflow `copy-database.yml` (steps copy/compare/rewind/status, `expect` = db/paused|open).
+Rehearsed on the practice copy: copy + compare identical, rewind and forward both exact. STOP at anything unexpected; never retry a denied step.
+0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 10 minutes. Else look again every 10 minutes until
+   1 am Pacific (09:00 UTC; the nightly backup is 09:17 at the earliest), then give up for the night. status expect=original/open. NEW empty.
+1. wrangler.jsonc SAVES_PAUSED = now + 25 min (UTC ISO; lifts itself). Push main, wait for the deploy, then
+   `step=copy target=NEW expect=original/paused`. Must say ALL THE SAME. If not: SAVES_PAUSED "0", push, stop.
+2. On NEW: CREATE TABLE db_marker (name TEXT); INSERT 'live2'. At least 12 minutes of pause left, or stop. wrangler.jsonc database_id = NEW
+   (still paused), push, deploy, then `step=compare a=OLD target=NEW expect=live2/paused`: ALL THE SAME (nothing was saved in between).
+   If not: put OLD back and "0" in one push, stop.
+3. SAVES_PAUSED "0", push, deploy, `step=status expect=live2/open`. The site is now on NEW. OLD must take no more writes: check later that its
+   MAX(rides.id) and MAX(activity.id) stand still. From here never point the site back at OLD without carrying new rows over.
+4. OLD only: `step=rewind target=OLD to=2026-12-23T23:19:40Z`, keep the "Before"/previous bookmark; SELECT coaster_id, COUNT(*) of undated rides
+   for samueltibbs, coastinwithaj, burgerboy341. Then `to=2026-12-24T00:43:00Z` for cosplaycoasters, moonflwer-gutz, pgp-gamer. Then forward to
+   the kept bookmark, so OLD ends as a full copy of the moment of the move.
+5. On NEW: archive those six first (554's statement), then per rider and coaster insert only the shortfall (old count minus undated rows now),
+   never delete, skip a rider who has re-entered counts since 01:03 UTC, map merged coasters (from -> to in coaster_merged), keep `added` as it was.
+   Expected about: coastinwithaj 291, burgerboy341 106, cosplaycoasters 69, moonflwer-gutz 54, samueltibbs 4-6, pgp-gamer 5. Far off: stop.
+   Then check nobody else's counts moved.
+6. Afterwards: the database id in CLAUDE.md, a handoff entry, the sync action, a manual run of the backup, tell Carter. Ask before deleting OLD or Practice.

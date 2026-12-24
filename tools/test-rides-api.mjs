@@ -615,6 +615,19 @@ async function main() {
     await call(dbu, "POST", "/api/merge", { token: PW, body: { from: 2, to: 1 } });
     check("...and keeps the larger count when a rider has undated rides on both", left(us[1], 1) === 2, String(left(us[1], 1)));
 
+    // Pausing saves for a database move, and the pause lifting itself
+    const dbp = freshDb(), soon = m => new Date(Date.now() + m * 6e4).toISOString();
+    const save = v => call(dbp, "POST", "/api/no-such-thing", { token: PW, body: {}, env: { SAVES_PAUSED: v } });
+    const got = {}; for (const [k, v] of Object.entries({ off: "0", on: "1", until: soon(20), over: soon(-1), far: soon(90), junk: "soon" })) got[k] = (await save(v)).status === 503;
+    check("saving pauses for 1 or a time within the hour, and lifts by itself after it",
+      JSON.stringify(got) === '{"off":false,"on":true,"until":true,"over":false,"far":false,"junk":false}', JSON.stringify(got));
+    const st1 = await call(dbp, "GET", "/api/status", { env: { SAVES_PAUSED: soon(20) } });
+    dbp.exec("CREATE TABLE db_marker (name TEXT)"); dbp.exec("INSERT INTO db_marker VALUES ('live2')");
+    const st2 = await call(dbp, "GET", "/api/status", { env: { SAVES_PAUSED: "0" } });
+    check("/api/status names the database and the pause, reading still works while paused",
+      st1.data.db === "original" && st1.data.paused === true && st2.data.db === "live2" && st2.data.paused === false
+      && (await call(dbp, "GET", "/api/coasters", { env: { SAVES_PAUSED: "1" } })).status === 200, JSON.stringify([st1.data, st2.data]));
+
     // Reject on a stale review page: approved since, so nothing goes
     const dbr = freshDb();
     await call(dbr, "POST", "/api/admin/rider-add-review", { token: PW, body: { id: 3, decision: "approve" } });

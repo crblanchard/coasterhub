@@ -4246,6 +4246,16 @@ async function geocodeMissing(env, limit) {
   return { ok: true, added: added, failed: failed, remaining: remain.n };
 }
 
+// Is saving paused? SAVES_PAUSED is "0" (no), "1" (yes) or, better, a time such
+// as "2026-12-24T07:25:00Z": paused until then, at most an hour ahead, so a
+// pause nobody lifts lifts itself.
+function savesPaused(env, now) {
+  const v = String(env.SAVES_PAUSED || "0");
+  if (v === "1") return true;
+  const left = /^20\d\d-/.test(v) ? Date.parse(v) - (now || Date.now()) : 0;
+  return left > 0 && left <= 3600e3;
+}
+
 // ---- Router ---------------------------------------------------------------
 export default {
   // The cron in wrangler.jsonc: the weekly Global snapshot. The morning push
@@ -4253,7 +4263,7 @@ export default {
   // notif when your friends log rides"); the function stays, unused, for if it
   // comes back.
   async scheduled(event, env, ctx) {
-    if (env.SAVES_PAUSED === "1") return;   // see handle(): the database is being rewound
+    if (savesPaused(env)) return;   // see handle(): the site is moving database
     const t = event && event.scheduledTime || Date.now();
     ctx.waitUntil(weeklyRankSnapshot(env, t).catch(() => {}));
     ctx.waitUntil(adminDaily(env, t).catch(() => {}));
@@ -4286,9 +4296,9 @@ export default {
     // (db_marker exists only in one the site was moved to).
     if (path === "/api/status" && request.method === "GET") {
       const m = await env.DB.prepare("SELECT name FROM db_marker LIMIT 1").first().catch(() => null);
-      return json({ db: m ? m.name : "original", paused: env.SAVES_PAUSED === "1" });
+      return json({ db: m ? m.name : "original", paused: savesPaused(env) });
     }
-    if (env.SAVES_PAUSED === "1" && path.startsWith("/api/") && request.method !== "GET" && request.method !== "HEAD") {
+    if (savesPaused(env) && path.startsWith("/api/") && request.method !== "GET" && request.method !== "HEAD") {
       return err(503, "Saving is paused for a few minutes of maintenance. Nothing was saved, so please try again shortly.");
     }
 
