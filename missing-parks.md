@@ -454,6 +454,7 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Burlington Amusement Park (Burlington, Prince Edward Island, Canada): "Roller Coaster", Allan Herschell Little Dipper, later Swing's Safari Express at Shining Waters (2007-2017). No dates yet (569)
 - Estimated pins (570): Highlands Outpost (Scaly Mountain NC), Track Family Fun Park (Myrtle Beach), Beverland (Maaseik), Cracow Eye (Kraków), Plaza de Juegos (Córdoba, Argentina), Parque Japonés (Buenos Aires)
 - Estimated pins (583): Geming Park (Xi'an), Huashan Scenic Spot (Huayin), People's Park (Shanghai). No pin at all: Qicai Amusement Park (Tianhe, Guangzhou)
+- Osteria Ai Pioppi: Catapulta left out, never operated (589)
 
 ## Traveling US operators still to add (2026-12-24)
 - Source: rec.roller-coaster "Traveling North America Coasters 2023" (groups.google.com, now allowed). About 50 small operators with one
