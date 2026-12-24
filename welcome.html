@@ -178,7 +178,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224k"></script>
+<script src="/app.js?v=20261224l"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 var $=function(id){ return document.getElementById(id); };
@@ -460,7 +460,8 @@ function years(c){
 }
 function vCoasters(){
   var p=S.parks[S.pi];
-  var open=p.coasters.filter(function(c){ return !c.gone && !c.moved; }), gone=p.coasters.filter(function(c){ return c.gone || c.moved; });
+  // An optional credit (590) sits in its own list under the rest (Carter, 2026-12-24).
+  var run=p.coasters.filter(function(c){ return !c.gone && !c.moved; }), open=run.filter(function(c){ return !c.optional; }), opt=run.filter(function(c){ return c.optional; }), gone=p.coasters.filter(function(c){ return c.gone || c.moved; });
   var row=function(c){ var own=ADD&&OWNED[c.id];
     return '<button type="button" class="item'+(S.ridden[c.id]||own?' on':'')+(own?' owned':'')+(c.gone||c.moved?' gone':'')+'"'+' data-c="'+c.id+'"'+'><span class="tick"></span>'
       +'<span class="tx"><b>'+esc(c.name)+'</b><span>'+esc([c.model?CoasterHub.maker(c):'', c.h?CoasterHub.fmtLen(c.h):'', years(c)].filter(Boolean).join(' · '))+'</span></span>'
@@ -471,6 +472,7 @@ function vCoasters(){
    +'<p class="lead">Check the coasters you&rsquo;ve ridden here. '+(ADD?'The ones already in your count are checked; uncheck one to remove it.':'You can add dates and rerides later.')+'</p>'
    +'<div class="sechead"><h2>Operating</h2>'+(open.length?'<button type="button" class="link small" id="all">Check all</button>':'')+'</div>'
    +'<div class="list">'+(open.map(row).join('')||'<div class="empty">None operating.</div>')+'</div>'
+   +(opt.length?'<div class="sechead"><h2>Optional</h2></div><p class="small muted" style="margin:0 0 8px">Most people don&rsquo;t count '+(opt.length>1?'these':'this one')+'. Check it if you do.</p><div class="list">'+opt.map(row).join('')+'</div>':'')
    +(gone.length?'<div class="sechead"><h2>Defunct/relocated</h2></div><div class="list">'+gone.map(row).join('')+'</div>':'')
    +'<div class="when" id="when"></div>'
    +'<div class="sticky"><div class="row2"><button class="go alt" type="button" id="cback">Back</button>'
@@ -729,7 +731,7 @@ Promise.all([
   (list.coasters||[]).forEach(function(c){
     var m=pmeta[c.park]||{};
     var p=byName[c.park] || (byName[c.park]={name:c.park, region:m.region||'', city:m.city||'', lat:typeof m.lat==='number'?m.lat:null, lon:typeof m.lon==='number'?m.lon:null, coasters:[], riders:0});
-    var o={ id:c.id, name:c.name, park:p, h:c.h, yr:c.yr, model:CoasterHub.maker(c), gone:!!c.closed, soon:!!c.closing, building:!!c.building, closedYr:c.closed?String(c.closed).slice(0,4):'',
+    var o={ id:c.id, name:c.name, park:p, h:c.h, yr:c.yr, model:CoasterHub.maker(c), gone:!!c.closed, soon:!!c.closing, building:!!c.building, optional:!!c.optional, closedYr:c.closed?String(c.closed).slice(0,4):'',
             key:CoasterHub.rideKey(c), moved:!!(c.same && c.same!==c.id) };
     p.coasters.push(o); CO.push(o); BYID[c.id]=o;
   });

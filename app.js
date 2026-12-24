@@ -3418,7 +3418,7 @@
         // Out of what still RUNS (critique, 2026-10-02): a defunct one is a
         // count you can no longer add to, so "19 of 23" with three gone read
         // as four to go. A list that is all defunct counts all of it.
-        var live = cs.filter(isLive), base = live.length ? live : cs;
+        var base = countable(cs, function (c) { return hasAny(y.rides, c); });
         var rode = base.filter(function (c) { return hasAny(y.rides, c); }).length, left = base.length - rode;
         // No word "operating" in it: the Operating tile right beside it says
         // what the number is out of, and with it the line wrapped on a phone.
@@ -4548,7 +4548,7 @@
   // 2026-12-11: "assume fair rides are operating unless otherwise specified").
   function fairRide(c) { var g = PARKS_SEEN[c.park]; return !!g && traveling(g); }
   function noStatus(c) { return !c.closed && !c.building && !c.opened && !c.yr && !fairRide(c); }
-  function lifeRank(c) { return c.closed ? 2 : noStatus(c) ? 1 : 0; }
+  function lifeRank(c) { return c.closed ? 2 : noStatus(c) ? 1 : c.optional ? 0.5 : 0; }   // an optional credit goes under the rest
   function needFirst(mine) {
     return function (a, b) {
       // Same name (every Batman: The Ride): by park, A-Z (Carter, 2026-12-02).
@@ -4618,12 +4618,20 @@
   // the same rule as the you line; all of it when none does. "" signed out.
   function riddenOf(cs, mine) {
     if (!mine || !cs.length) return "";
-    var live = cs.filter(isLive), base = live.length ? live : cs;
+    var base = countable(cs, function (c) { return mine[c.id]; });
     return base.filter(function (c) { return mine[c.id]; }).length + "/" + base.length + " ridden";
   }
   // Running now: not closed and not still being built (Carter, 2026-12-09:
   // Magic Mountain said 18 operating with two rides not open yet).
   function isLive(c) { return !c.closed && !c.building; }
+  // What an "x of y ridden" is out of: what still runs (everything, when none
+  // does), less an OPTIONAL credit (migrations/590, Carter 2026-12-24: most
+  // people don't count Dudley Do-Right's) unless this rider does count it.
+  function countable(cs, has) {
+    var live = cs.filter(isLive), base = live.length ? live : cs;
+    var out = base.filter(function (c) { return !c.optional || has(c); });
+    return out.length ? out : base;
+  }
   // How many in a list are defunct, counting a RIDE rather than a row: a
   // relocated ride whose rows share `same` is defunct only while none of its
   // rows in the list runs, and once however many old homes it had (Carter,

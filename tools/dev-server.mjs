@@ -134,6 +134,7 @@ function seed() {
     ic.run(c.id, c.name ?? null, c.park ?? null, c.type ?? null, c.manu ?? null, c.model ?? null,
       c.h ?? null, c.s ?? null, c.l ?? null, c.inv ?? null, c.dur ?? null, c.laps ?? null,
       c.yr ?? null, c.opened ?? null, c.openedPrec ?? null, c.closed ?? null, c.closedPrec ?? null);
+    if (c.optional) { try { db.exec("ALTER TABLE coasters ADD COLUMN optional INTEGER"); } catch (e) {} db.prepare("UPDATE coasters SET optional = 1 WHERE id = ?").run(c.id); }
   }
 
   // Former names, which coasters.json carries alongside the list. Without these

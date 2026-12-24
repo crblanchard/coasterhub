@@ -7311,3 +7311,10 @@ Shipping it to look at was fine ("no shipping it was fine most of the time those
 /api/rides-all and /api/rankings-all, so no Worker route. Never a rider's name, page views or sign-ups; the test account is left out;
 relocated rides are one; fairs are not parks; a list needs 5+ rides for its #1 to count. The year tab shows last year through January.
 Linked from Explore (a small link beside "All riders"; a tile was too loud, Carter same day) and the sitemap. If rides-all gets too heavy, move the tally into a cached Worker route.
+
+### Optional credits (2026-12-24, migration 590)
+Carter on Dudley Do-Right's Ripsaw Falls: "make it a special category where when you say you've ridden everything it doesn't select it ... most
+people don't count it as a credit but if people want to they can", then "track it as a normal credit but put a flag on it so it shows at the
+bottom". `coasters.optional = 1`: its own Optional list under Operating on Add past credits, skipped by Check all, last among a park's open
+rides (`lifeRank`), a line on its page, and never what an "x of y ridden", a finished park on the map or a trip's "new" waits for
+(`countable`, `isNew`). Everything else is an ordinary credit. Restored with its own id and its 4 riders' 7 rides from `rider_archive`.

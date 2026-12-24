@@ -3613,6 +3613,8 @@ async function main() {
     let r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "carter", coaster_id: 1, on: true } });
     check("before the migration: a 503 naming the file", r.status === 503 && /381/.test(r.data.error), JSON.stringify(r.data));
     db.exec(`ALTER TABLE coasters ADD COLUMN mobius INTEGER;
+      ALTER TABLE coasters ADD COLUMN optional INTEGER;
+      UPDATE coasters SET optional = 1 WHERE id = 1;
       CREATE TABLE IF NOT EXISTS double_credits (user_slug TEXT NOT NULL, coaster_id INTEGER NOT NULL, PRIMARY KEY (user_slug, coaster_id));
       ALTER TABLE users ADD COLUMN mobius2 INTEGER;
       ALTER TABLE double_credits ADD COLUMN two INTEGER NOT NULL DEFAULT 1;
@@ -3642,6 +3644,7 @@ async function main() {
     await call(db, "PUT", "/api/double", { token: PW, body: { user: "carter", coaster_id: 2, on: false } });
     r = await call(db, "GET", "/api/coasters");
     const c1 = r.data.coasters.find(c => c.id === 1), c3 = r.data.coasters.find(c => c.id === 3);
+    check("the coaster list flags optional credits only", c1.optional === 1 && !("optional" in c3), JSON.stringify(c1));
     check("the coaster list flags Möbius coasters only", c1.mobius === 1 && !("mobius" in c3), JSON.stringify(c1));
     r = await call(db, "GET", "/api/rankings/carter");
     check("the stored ranking is still one place per coaster", JSON.stringify(r.data.order) === "[1,2]", JSON.stringify(r.data.order));

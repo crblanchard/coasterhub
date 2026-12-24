@@ -804,6 +804,9 @@ function coasterRow(r) {
   // A Möbius coaster (380-mobius-two-credits.sql): one track ridden from two
   // stations, so a rider may count it as two credits. Absent on the rest.
   if (r.mobius) o.mobius = 1;
+  // An optional credit (590-optional-credits.sql): most people don't count it,
+  // so "Check all" skips it. Absent on the rest.
+  if (r.optional) o.optional = 1;
   return o;
 }
 
