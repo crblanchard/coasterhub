@@ -26,7 +26,7 @@
     padding:10px 12px;border-radius:10px;font-size:.9rem;font-family:inherit}
   textarea{width:100%;min-height:120px;resize:vertical;line-height:1.45;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem}
-  button.primary{background:var(--accent2);border:0;color:#06121a;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;font-size:.92rem}
+  button.primary{background:var(--accent2);border:0;color:var(--well);font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;font-size:.92rem}
   button.primary:disabled{opacity:.4;cursor:default}
   button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:.9rem}
   button.ghost:hover{color:var(--fg)}
@@ -39,8 +39,16 @@
   .setup .fld{flex:1 1 210px;min-width:0}
   .setup select{width:100%;max-width:100%}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
-  .panel h3{font-size:.82rem;color:var(--muted);margin-bottom:4px}
-  .panel .sub{color:var(--muted);font-size:.85rem;margin:0 0 12px;max-width:74ch}
+  .panel .sub{color:var(--muted);font-size:.85rem;margin:8px 0 0;max-width:74ch}
+  .kinds{list-style:none;margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px}
+  .kinds li{display:grid;gap:2px;justify-items:start;align-content:start;font-size:.95rem}
+  .kinds span{color:var(--muted);font-size:.84rem}
+  .kinds code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent2);margin-top:3px}
+  .srclab{display:block;font-weight:600;font-size:.92rem;margin:0 0 8px}
+  .gs{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+  .gs summary{cursor:pointer;color:var(--accent2);font-weight:600;padding:4px 0}
+  .gs p{margin:6px 0 0;max-width:74ch}
+  .gs p b{color:var(--fg);font-weight:600}
   .drop{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:.86rem;margin-top:10px}
   .drop.over{border-color:var(--accent2);color:var(--fg)}
   .drop input{display:none}
@@ -96,6 +104,11 @@
   /* On a phone a fix row is four controls deep, so every part gets its own line
      rather than three truncated boxes fighting over 350px. */
   @media (max-width:680px){
+    .kinds{grid-template-columns:minmax(0,1fr);gap:12px}
+    .kinds li{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+    .kinds b{grid-area:1/1} .kinds span{grid-area:2/1} .kinds code{grid-area:1/2/3/3;margin:0}
+    .dropword{display:none}
+    #src{font-size:16px}
     .irow{flex-wrap:wrap}
     .irow select,.irow .to,.irow input[type=text]{max-width:none;flex-basis:100%}
     .irow .src{flex-basis:calc(100% - 28px)}
@@ -120,8 +133,8 @@
 </div></header>
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
-  <h1 class="wide">Import credit list</h1>
-  <p>Paste a list or a Google Sheets link, or add a spreadsheet, Word doc or screenshots of your list. Anything we can&rsquo;t match, you pick.</p>
+  <h1 class="wide">Import a list</h1>
+  <p>Your credits, your ranking, how many times you&rsquo;ve ridden each coaster, or all three at once.</p>
 </div></section>
 
 <!-- Hidden until /api/auth/me says nobody is signed in: it used to flash on every load (Carter, 2026-12-23). -->
@@ -159,15 +172,24 @@
   <datalist id="parklist"></datalist>
 
   <div class="panel">
-    <h3>Paste it</h3>
-    <p class="sub">One coaster per line, under its park&rsquo;s name &mdash; or columns copied
-      from a spreadsheet. Ride counts and dates come along too. A Sheets link must be shared &ldquo;anyone with the link&rdquo;.</p>
-    <textarea id="src" spellcheck="false" placeholder="Cedar Point&#10;Millennium Force&#10;Steel Vengeance&#10;Magnum XL-200"></textarea>
+    <!-- What a list can be, spelled out (Carter, 2026-12-24: "say specifically you
+         can import credit list, ranked list, and/or number of rides per coaster"). -->
+    <ul class="kinds">
+      <li><b>Credit list</b><span>What you&rsquo;ve ridden</span><code>Steel Vengeance</code></li>
+      <li><b>Ranked list</b><span>Best first</span><code>1. Steel Vengeance</code></li>
+      <li><b>Ride counts</b><span>Rides on each</span><code>Steel Vengeance x12</code></li>
+    </ul>
+    <label class="srclab" for="src">Paste your list or a Google Sheets link</label>
+    <textarea id="src" spellcheck="false" placeholder="Cedar Point&#10;Steel Vengeance x12&#10;Millennium Force x5&#10;Magnum XL-200"></textarea>
+    <p class="sub">Put coasters under their park&rsquo;s name, or paste columns from a spreadsheet. Dates work too.</p>
+    <details class="gs"><summary>Using Google Sheets?</summary>
+      <p><b>On a computer:</b> click the sheet, press Ctrl+A (&#8984;A on a Mac), copy, and paste it above.</p>
+      <p><b>On a phone, or with a link:</b> in the sheet, tap Share, set General access to &ldquo;Anyone with the link&rdquo;, then copy the link and paste it above.</p>
+    </details>
     <div class="drop" id="drop">
-      Or drop a file here &mdash; <b id="pick">choose one</b>
+      <b id="pick">Add a file or screenshots</b><span class="dropword"> or drop them here</span>
       <input id="file" type="file" accept=".xlsx,.docx,.csv,.tsv,.txt,image/*" multiple>
-      <div style="margin-top:5px;font-size:.79rem">Excel (.xlsx), Word (.docx), .csv, .tsv, .txt or screenshots of a list</div>
-      <input type="hidden">
+      <div style="margin-top:5px;font-size:.79rem">Excel, Word, .csv, .tsv, .txt or pictures of a list</div>
     </div>
     <div class="tot">
       <button class="primary" id="go">Check the list</button>
@@ -872,6 +894,8 @@ function boot(){
     loadOwned(); $('review').style.display='none';
   });
   $('go').onclick=run;
+  // A Google Sheets link pasted on its own is read at once, no button press.
+  $('src').addEventListener('paste',function(){ var t=this; setTimeout(function(){ var v=t.value.trim(); if(SHEET_RE.test(v)&&!/\s/.test(v)) run(); },0); });
   $('clear').onclick=function(){ $('src').value=''; $('review').style.display='none';
     FIXES={}; DSWAP=null; $('parse_msg').textContent=''; $('msg').textContent=''; };
   $('save').onclick=save;
