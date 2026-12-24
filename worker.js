@@ -1303,7 +1303,9 @@ const ADMIN_WORDS = {
   coaster_added: (n, s) => "added a coaster" + (s ? ": " + s : ""),
   day_edited: () => "edited a day",
   ride_removed: () => "removed a ride",
-  import: (n) => "imported " + (n || "") + " rides",
+  import: (n) => "imported " + (n || "some") + " credit" + (n === 1 ? "" : "s"),
+  trip_saved: (n, s) => "saved a trip" + (s ? ": " + s : ""),
+  trip_renamed: (n, s) => "renamed a trip" + (s ? ": " + s : ""),
   // The subject is the OLD username, the actor the new one (it said "renamed to
   // <old>" until 2026-12-23).
   user_renamed: (n, s, who) => "changed username to " + who,
@@ -1325,7 +1327,31 @@ function notifyOn(env, slug, kind) {
 }
 // `skip`: an admin who already got their own notification for this (the one
 // being followed), so they are not told twice.
-async function pushAdmins(env, kind, actor, subject, n, skip) {
+// The line under the title (Carter, 2026-12-24: it only ever said "Coaster Hub
+// activity"): what is worth knowing about this one, then where the rider stands.
+async function adminPushBody(env, kind, actor, detail) {
+  const d = detail || {}, out = [];
+  const num = (x) => Number(x).toLocaleString("en-US"), count = (x, w) => num(x) + " " + w + (x === 1 ? "" : "s");
+  const day = (x) => /^\d{4}-\d\d-\d\d$/.test(x || "") ? new Date(x + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
+  if (kind === "fix" || kind === "report") return d.note || (actor ? "@" + actor : "Tap to see it");
+  if (kind === "coaster_added") { if (d.park) out.push(d.park); }
+  if (kind === "photo") out.push("Waiting for review");
+  if (kind === "rides" || kind === "day_edited") { if (day(d.date)) out.push(day(d.date)); }
+  if (kind === "day_edited") { if (d.added) out.push(num(d.added) + " added"); if (d.removed) out.push(num(d.removed) + " removed"); }
+  if (d.newCredits > 0 && kind === "rides") out.push(count(d.newCredits, "new credit"));
+  if (kind === "user_added") {
+    const u = await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first();
+    return "Rider number " + num(u.n);
+  }
+  if (actor) {
+    if (kind === "ranking") out.push(num(d.total || 0) + " ranked in all");
+    const t = await env.DB.prepare("SELECT COUNT(DISTINCT coaster_id) AS credits, COUNT(*) AS rides FROM rides WHERE user_slug = ?").bind(actor).first();
+    if (t && t.rides) { out.push(count(t.credits, "credit") + (out.length ? " in all" : "")); if (out.length === 1 && t.rides > t.credits) out.push(count(t.rides, "ride")); }
+    else if (!out.length) out.push("No credits yet");
+  }
+  return out.join(" \u00b7 ");
+}
+async function pushAdmins(env, kind, actor, subject, n, skip, detail) {
   if (!env.FCM_SERVICE_ACCOUNT) return;
   let admins = [];
   try { admins = (await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results.map(r => r.slug); }
@@ -1339,7 +1365,9 @@ async function pushAdmins(env, kind, actor, subject, n, skip) {
   let who = actor || "Someone";
   if (actor) { try { const u = await env.DB.prepare("SELECT name FROM users WHERE slug = ?").bind(actor).first(); if (u && u.name) who = u.name; } catch (e) {} }
   const words = ADMIN_WORDS[kind] ? ADMIN_WORDS[kind](n, subject, actor) : kind.replace(/_/g, " ") + (subject ? ": " + subject : "");
-  await sendPush(env, admins, { title: who + " " + words, body: "Coaster Hub activity", url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
+  let body = "";
+  try { body = await adminPushBody(env, kind, actor, detail); } catch (e) {}
+  await sendPush(env, admins, { title: who + " " + words, body: String(body || "Tap to see it").slice(0, 160), url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
 }
 // Where a tapped admin push opens, when it is not the rider's profile.
 const ADMIN_URLS = { fix: "/sources/review#fixes", photo: "/photo-review" };
@@ -3754,7 +3782,7 @@ async function recordActivity(env, kind, { actor = null, subject = null, n = nul
   // Every feed row is a notification to the admins (pushAdmins), sent after
   // the answer through the request's own waitUntil.
   const ctx = REQ.getStore();
-  if (ctx && !ctx.quietPush && env.FCM_SERVICE_ACCOUNT) ctx.waitUntil(pushAdmins(env, kind, actor, subject, n).catch(() => {}));
+  if (ctx && !ctx.quietPush && env.FCM_SERVICE_ACCOUNT) ctx.waitUntil(pushAdmins(env, kind, actor, subject, n, null, detail).catch(() => {}));
 }
 
 // Ranking arrives in bursts. Building a list is fifty small saves — drag one
@@ -5398,7 +5426,7 @@ export default {
         if (recent && recent.n >= 20) return err(429, "that's a lot of fixes for one day, thank you! Try again tomorrow");
         await env.DB.prepare("INSERT INTO fix_suggestions (at, reporter, coaster_id, park, kind, note, source) VALUES (?,?,?,?,?,?,?)")
           .bind(new Date().toISOString(), acct.slug, cid, park, kind, note, source).run();
-        ctx.waitUntil(pushAdmins(env, "fix", acct.slug, label, null).catch(() => {}));
+        ctx.waitUntil(pushAdmins(env, "fix", acct.slug, label, null, null, { note }).catch(() => {}));
         return json({ ok: true });
       }
       if (request.method === "GET" && path === "/api/fixes") {
@@ -5448,7 +5476,7 @@ export default {
           .bind(new Date().toISOString(), acct.slug, slug, reason, note).run();
         // Emailed to every admin, after the answer: a report must never fail
         // because mail did. Without RESEND_API_KEY it sits in the table.
-        ctx.waitUntil(pushAdmins(env, "report", acct.slug, them.name + " — " + REPORT_REASONS[reason], null).catch(() => {}));
+        ctx.waitUntil(pushAdmins(env, "report", acct.slug, them.name + " — " + REPORT_REASONS[reason], null, null, { note }).catch(() => {}));
         if (mailConfigured(env)) ctx.waitUntil((async () => {
           try {
             const { results } = await env.DB.prepare("SELECT email FROM accounts WHERE is_admin = 1").all();

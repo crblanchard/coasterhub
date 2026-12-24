@@ -3263,6 +3263,8 @@ async function main() {
     db.exec("UPDATE accounts SET is_admin = 1 WHERE email = 'pa@x.y'");
     r = await pushCall("POST", "/api/rides", { cookie: bob, body: { user: b, d: today, entries: [{ c: 995, n: 2 }] } });
     check("admin: someone logging rides notifies the admin", r.sent.some(m => m.token === "t-ann" && /Push Bob logged 2 rides at Push Park/.test(m.notification.title)), JSON.stringify(r.sent));
+    { const m = r.sent.find(m => m.token === "t-ann");
+      check("admin: the line under it says the date and their total", !!m && /^[A-Z][a-z]{2} \d+, \d{4} \u00b7 (.* \u00b7 )?1 credit in all$/.test(m.notification.body), JSON.stringify(m)); }
     db.exec("INSERT INTO coasters (id,name,park,type) VALUES (996,'Q','Push Park','Steel')");
     r = await pushCall("POST", "/api/rides", { cookie: ann, body: { user: a, d: today, entries: [{ c: 996, n: 1 }] } });
     check("...but not about the admin's own", !r.sent.some(m => m.token === "t-ann"), JSON.stringify(r.sent));
@@ -3298,6 +3300,7 @@ async function main() {
     db.exec("UPDATE accounts SET seen = datetime('now','-5 hours') WHERE email = 'pb@x.y'");
     r = await pushCall("GET", "/api/auth/me", { cookie: bob });
     check("admin: someone back after hours away notifies the admin", r.sent.some(m => m.token === "t-ann" && m.notification.title === "Push Bob is on Coaster Hub"), JSON.stringify(r.sent));
+    check("...with where they stand", r.sent.some(m => m.token === "t-ann" && /^1 credit \u00b7 \d+ rides$/.test(m.notification.body)), JSON.stringify(r.sent));
     // An app opening fires a burst of requests at once; all of them read the
     // same stale `seen`. Exactly one may notify (2026-11-04: seven arrived).
     db.exec("UPDATE accounts SET seen = datetime('now','-5 hours') WHERE email = 'pb@x.y'");
