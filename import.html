@@ -117,7 +117,7 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">Import credit list</h1>
-  <p>Paste a list, a spreadsheet, a Google Sheets link or screenshots of a list. Anything we can&rsquo;t match, you pick.</p>
+  <p>Paste a list or a Google Sheets link, or add a spreadsheet, Word doc or screenshots of your list. Anything we can&rsquo;t match, you pick.</p>
 </div></section>
 
 <!-- Hidden until /api/auth/me says nobody is signed in: it used to flash on every load (Carter, 2026-12-23). -->
@@ -161,8 +161,8 @@
     <textarea id="src" spellcheck="false" placeholder="Cedar Point&#10;Millennium Force&#10;Steel Vengeance&#10;Magnum XL-200"></textarea>
     <div class="drop" id="drop">
       Or drop a file here &mdash; <b id="pick">choose one</b>
-      <input id="file" type="file" accept=".xlsx,.csv,.tsv,.txt,image/*" multiple>
-      <div style="margin-top:5px;font-size:.79rem">.xlsx, .csv, .tsv, .txt or screenshots of a list</div>
+      <input id="file" type="file" accept=".xlsx,.docx,.csv,.tsv,.txt,image/*" multiple>
+      <div style="margin-top:5px;font-size:.79rem">Excel (.xlsx), Word (.docx), .csv, .tsv, .txt or screenshots of a list</div>
       <input type="hidden">
     </div>
     <div class="tot">
@@ -449,6 +449,14 @@ function parseText(text){
   var firstCells=(lines[0]||'').split('\t').map(function(s){return s.trim();}).filter(function(s){return s;});
   if(firstCells.length&&firstCells.every(function(s){return HEAD_WORD.test(s);})&&!findPark(firstCells[0])) lines=lines.slice(1);
 
+  // The list's own title ("My top coasters", "Coaster credits 2026") is not a
+  // ride: it was matched to one called Top Coaster (2026-12-24). Only the first
+  // line, and never one that is a park's or a coaster's exact name.
+  var ti=0; while(ti<lines.length&&!lines[ti].trim()) ti++;
+  var title=(lines[ti]||'').trim();
+  if(!useTabs&&/\b(coasters|credits?|rankings?|ranked|coaster (list|count|log)|(list|count) of)\b/i.test(title)&&!/^#?\d{1,4}[.)]/.test(title)
+     &&!findPark(title)&&!BY_NAME[squash(title)]) lines.splice(ti,1);
+
   var blockStart=true;
   lines.forEach(function(raw){
     if(!raw.trim()){ blockStart=true; return; }
@@ -485,15 +493,17 @@ function parseText(text){
   return out;
 }
 
-// ---- xlsx, with no library -------------------------------------------------
-// An .xlsx is a ZIP of XML. DecompressionStream('deflate-raw') inflates the
+// ---- xlsx and docx, with no library ----------------------------------------
+// An .xlsx or .docx is a ZIP of XML. DecompressionStream('deflate-raw') inflates the
 // entries natively, so this needs no dependency and no build step — which the
 // rest of this project does not have either.
-async function readXlsx(buf){
+// Resolves to a function that reads one part of the file as text ('' if absent),
+// with .names listing the parts.
+function openZip(buf){
   var dv=new DataView(buf), u8=new Uint8Array(buf);
   var eocd=-1;
   for(var i=u8.length-22;i>=0&&i>u8.length-70000;i--) if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; }
-  if(eocd<0) throw new Error('not a valid .xlsx (no zip directory)');
+  if(eocd<0) throw new Error('it is damaged, or not really that kind of file');
   var count=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true);
   var files={};
   for(var n=0;n<count;n++){
@@ -514,6 +524,11 @@ async function readXlsx(buf){
     var out=new Response(new Blob([f.data]).stream().pipeThrough(ds));
     return await out.text();
   }
+  text.names=Object.keys(files);
+  return text;
+}
+async function readXlsx(buf){
+  var text=openZip(buf);
   var P=new DOMParser();
   var shared=[];
   var ss=await text('xl/sharedStrings.xml');
@@ -525,7 +540,7 @@ async function readXlsx(buf){
     });
   }
   // first worksheet by part name; workbook order is not needed for a single sheet
-  var sheetName=Object.keys(files).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort()[0];
+  var sheetName=text.names.filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort()[0];
   if(!sheetName) throw new Error('no worksheet found in that file');
   var sd2=P.parseFromString(await text(sheetName),'application/xml');
   var rows=[];
@@ -548,6 +563,89 @@ async function readXlsx(buf){
     var a=[]; for(var i=0;i<Math.max(2,r.length);i++) a.push((r[i]==null?'':String(r[i])).replace(/\t/g,' '));
     return a.join('\t');
   }).join('\n');
+}
+
+// A Word doc (Carter, 2026-12-24), as the text the parser reads: a line per
+// paragraph, a table row as tab-separated cells. Word keeps the numbers of a
+// numbered list out of the text, so they are counted here and put back: a
+// numbered list is a ranking (see rankOf / rankme).
+async function readDocx(buf){
+  var text=openZip(buf), P=new DOMParser();
+  var body=await text('word/document.xml');
+  if(!body) throw new Error('no text found in it');
+  var kids=function(n,nm){ return [].filter.call(n?n.childNodes:[],function(x){ return x.nodeType===1&&(!nm||x.localName===nm); }); };
+  var kid=function(n,nm){ return kids(n,nm)[0]||null; };
+  var val=function(n){ return n?(n.getAttribute('w:val')||''):''; };
+  var numOf=function(pPr){ var np=kid(pPr,'numPr'); return np?{id:val(kid(np,'numId')),lvl:val(kid(np,'ilvl'))}:null; };
+  // Numbered-list definitions: numId -> level -> {fmt,start}; and the styles
+  // that carry a list of their own ("List Number").
+  var lists={}, abs={}, styles={}, nx=await text('word/numbering.xml'), sx=await text('word/styles.xml');
+  if(nx){
+    var root=P.parseFromString(nx,'application/xml').documentElement;
+    var levels=function(n){ var o={}; kids(n,'lvl').forEach(function(l){
+      o[l.getAttribute('w:ilvl')]={fmt:val(kid(l,'numFmt')),start:+(val(kid(l,'start'))||1)}; }); return o; };
+    kids(root,'abstractNum').forEach(function(a){ abs[a.getAttribute('w:abstractNumId')]=levels(a); });
+    kids(root,'num').forEach(function(n){
+      var a=val(kid(n,'abstractNumId')), l=Object.assign({},abs[a]), own=false;
+      kids(n,'lvlOverride').forEach(function(o){ var st=kid(o,'startOverride'), i=o.getAttribute('w:ilvl');
+        if(st){ own=true; l[i]=Object.assign({},l[i],{start:+val(st)}); } });
+      // Two lists on one definition count on from each other unless one restarts.
+      lists[n.getAttribute('w:numId')]={lv:l,key:own?'n'+n.getAttribute('w:numId'):'a'+a};
+    });
+  }
+  if(sx) kids(P.parseFromString(sx,'application/xml').documentElement,'style').forEach(function(st){
+    var n=numOf(kid(st,'pPr')); styles[st.getAttribute('w:styleId')]={num:n,name:val(kid(st,'name'))}; });
+  var count={};
+  function paraText(n){
+    var t='';
+    kids(n).forEach(function(x){
+      var k=x.localName;
+      if(k==='t') t+=x.textContent;
+      else if(k==='tab') t+='\t';
+      else if(k==='br'||k==='cr') t+='\n';
+      else if(k==='noBreakHyphen') t+='-';
+      else if(k==='pPr'||k==='rPr'||k==='del'||k==='moveFrom'||k==='Fallback'||k==='drawing'||k==='pict') return;
+      else t+=paraText(x);
+    });
+    return t;
+  }
+  function para(p){
+    var pPr=kid(p,'pPr'), st=styles[val(kid(pPr,'pStyle'))]||{}, n=numOf(pPr)||st.num, t=paraText(p);
+    if(!t.trim()) return [''];
+    var l=n&&lists[n.id], i=+((n&&n.lvl)||0), d=l&&l.lv[i];
+    if(d&&d.fmt==='decimal'){
+      var c=count[l.key]=count[l.key]||{};
+      c[i]=c[i]==null?d.start:c[i]+1;
+      Object.keys(c).forEach(function(k){ if(+k>i) delete c[k]; });
+      t=c[i]+'. '+t.trim();
+    }
+    var out=t.split('\n');
+    // A heading opens a block, as a blank line does in a typed list.
+    return /^heading/i.test(st.name||'')?[''].concat(out):out;
+  }
+  function blocks(n){
+    var out=[];
+    kids(n).forEach(function(x){
+      var k=x.localName;
+      if(k==='p') out=out.concat(para(x));
+      else if(k==='tbl') out=out.concat(table(x));
+      else if(k==='sdt'||k==='sdtContent'||k==='ins'||k==='customXml') out=out.concat(blocks(x));
+    });
+    return out;
+  }
+  function table(t){
+    var out=[''];
+    kids(t,'tr').forEach(function(tr){
+      var cells=kids(tr,'tc').map(function(c){ return blocks(c).filter(function(s){ return s.trim(); }); });
+      // Several lines in a cell is a list laid out in columns, not a row of facts.
+      if(cells.some(function(c){ return c.length>2; })) cells.forEach(function(c){ out=out.concat('',c); });
+      else out.push(cells.map(function(c){ return c.join(' ').replace(/\t/g,' '); }).join('\t'));
+    });
+    return out.concat('');
+  }
+  var lines=blocks(kid(P.parseFromString(body,'application/xml').documentElement,'body'));
+  if(!lines.some(function(s){ return s.trim(); })) throw new Error('no text found in it');
+  return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 
 // ---- boot ------------------------------------------------------------------
@@ -795,21 +893,21 @@ function loadSheet(link){
 
 function loadFile(file){
   var m=$('parse_msg'); m.className='msg'; m.textContent='Reading '+file.name+'…';
-  var isXlsx=/\.xlsx$/i.test(file.name);
-  if(/\.xls$/i.test(file.name)){
-    m.className='msg bad';
-    m.textContent='Old .xls files aren’t readable here — open it and Save As .xlsx or .csv.';
-    return;
-  }
+  var isXlsx=/\.xlsx$/i.test(file.name), isDocx=/\.docx$/i.test(file.name);
+  var no=/\.xls$/i.test(file.name) ? 'Old .xls files aren’t readable here. Open it and Save As .xlsx or .csv.'
+    : /\.(doc|odt|rtf|pages)$/i.test(file.name) ? 'That kind of document isn’t readable here. Save it as .docx, or copy the list and paste it above.'
+    : /\.numbers$/i.test(file.name) ? 'Numbers files aren’t readable here. Export it as .xlsx or .csv.'
+    : /\.pdf$/i.test(file.name) ? 'PDFs aren’t readable here. Copy the list and paste it above, or add screenshots of it.' : '';
+  if(no){ m.className='msg bad'; m.textContent=no; return; }
   var fr=new FileReader();
   fr.onerror=function(){ m.className='msg bad'; m.textContent='Could not read that file.'; };
   fr.onload=function(){
-    if(isXlsx){
-      readXlsx(fr.result).then(function(txt){
+    if(isXlsx||isDocx){
+      (isDocx?readDocx:readXlsx)(fr.result).then(function(txt){
         $('src').value=txt; m.className='msg ok';
         m.textContent='Loaded '+file.name+'. Check it below, then press Check the list.';
         run();
-      }).catch(function(err){ m.className='msg bad'; m.textContent='Could not read that spreadsheet: '+err.message; });
+      }).catch(function(err){ m.className='msg bad'; m.textContent='Could not read that '+(isDocx?'Word doc':'spreadsheet')+': '+err.message; });
     } else {
       var txt=String(fr.result);
       // A real CSV reader (2026-10-04): quoted cells keep their commas, so a
@@ -820,7 +918,7 @@ function loadFile(file){
       m.textContent='Loaded '+file.name+'.'; run();
     }
   };
-  if(isXlsx) fr.readAsArrayBuffer(file); else fr.readAsText(file);
+  if(isXlsx||isDocx) fr.readAsArrayBuffer(file); else fr.readAsText(file);
 }
 
 // ---- resolve + review ------------------------------------------------------

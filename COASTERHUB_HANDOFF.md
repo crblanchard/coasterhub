@@ -7127,3 +7127,8 @@ date; Carter said not to change that rider's rides yet.
 Carter: "Make it so people can add rides to closed parks on log a ride. But don't show them in the geographic thing". Typing a closed
 park's name on /log finds it (marked "Closed", after open ones). It is never in Nearest you or in the untyped list (`parkShut`). Picking one starts the date on
 No date (`closedDate`), unless rides are staged or a day was chosen; the next open park goes back to today.
+
+### Import reads Word docs (2026-12-24)
+`readDocx` in import.html, no library: `openZip` is shared with `readXlsx`. Word keeps a numbered list's numbers out of the text, so they are
+counted and put back, which makes a numbered doc a ranking. Tables become tab-separated rows. .doc, .pages, .numbers, .odt, .rtf and .pdf get
+a message instead of gibberish. The list's own title line is dropped (`title` in parseText), for pasted lists too.
