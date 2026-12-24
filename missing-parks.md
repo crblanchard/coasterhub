@@ -448,3 +448,5 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Reithoffer Shows (we have Galaxy, Racing, Wild Mouse). Bannister names Iron Dragon, Western Mouse and two Orient Expresses.
 - Strates Shows (we have Zyklon). Coasterpedia also names Go Gator and Wacky Worm, undated.
 - The Track, Gulf Shores: Bannister lists an SBF spinner from 2017 to before the 2020 one, location unclear.
+
+- Sports Plus Entertainment Center (Lake Grove, NY): estimated pin, 110 New Moriches Road (567)
