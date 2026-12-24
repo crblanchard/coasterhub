@@ -6,6 +6,14 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 
 ---
 
+## 2026-12-24: a busy database read as "signed out"
+
+Carter's Fill gaps save said "admins only" on an admin account, then worked a minute later. `haveAccounts()` returned
+false on ANY error, so an overloaded D1 meant no accounts, so nobody signed in: 401s, and random signed-out screens
+(`/api/auth/me` answered `account: null`, which clears the saved face). Now only "no such table" is a no; anything else is
+asked once more, then thrown (500, which the pages treat as busy). A heavy `open_raw` LIKE scan (960k rows) was running at
+the time: keep those off the live database. /sources/review also names the account when a save really is refused.
+
 ## 2026-12-22: city names on parks, and "Zamperla Kiddie"
 
 - **`parks.city`** (migration 515) is a label only (Carter: "don't want to change how

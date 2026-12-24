@@ -625,6 +625,11 @@ const VIEW = {
     + '<a class="go" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=' + encodeURIComponent(r.name + ' ' + r.park) + '+roller+coaster">web</a></td></tr>').join('') + '</tbody></table></div>',
 };
 
+// "admins only" alone left Carter guessing (2026-12-24): say which account this
+// browser is in. Usually it is the test account.
+const notAdmin = () => fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json())
+  .then(j => { const m = j && (j.account || j.me || j); return m && m.slug ? 'this browser is signed in as @' + m.slug + ', which is not an admin' : 'you are signed out on this browser'; })
+  .catch(() => 'sign in as an admin first');
 function post(url, body, method) {
   return fetch(url, { method: method || 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
     .then(r => r.text().then(t => {
@@ -670,7 +675,7 @@ function act(k, item, job, opt) {
         const l = D[k] || (D[k] = []);
         if (!l.includes(item)) l.splice(Math.min(at, l.length), 0, item);
         recount(k); render();
-        FAILED.push({ name: item.name || item.coaster || item.park || 'That one', why: err.message === 'admins only' ? 'sign in as an admin first' : err.message });
+        FAILED.push({ name: item.name || item.coaster || item.park || 'That one', why: err.message === 'admins only' ? await notAdmin() : err.message });
         break;
       }
     }
@@ -690,7 +695,7 @@ async function refresh() {
 function after(p, b) {
   if (b) b.disabled = true;
   return p.then(() => refresh().catch(() => { STALE = true; alert('Saved, but the list could not be refreshed. Reload the page in a minute.'); }),
-    err => alert(err.message === 'admins only' ? 'Sign in as an admin to make changes.' : 'Could not save: ' + err.message))
+    async err => alert(err.message === 'admins only' ? 'Not saved: ' + await notAdmin() + '.' : 'Could not save: ' + err.message))
     .finally(() => { if (b) b.disabled = false; });
 }
 const again = () => refresh().catch(() => { STALE = true; });

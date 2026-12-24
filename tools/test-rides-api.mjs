@@ -989,6 +989,14 @@ async function main() {
     check("/api/auth/me names the signed-in rider",
       me.status === 200 && me.data.account.slug === "nia" && me.data.account.name === "Nia"
       && me.data.account.admin === false, JSON.stringify(me.data));
+    // A busy database is not "signed out" (Carter, an admin, was told "admins
+    // only", 2026-12-24): one hiccup is ridden out, a longer one is a 500.
+    const busy = left => { const d = new FakeD1(db), real = d.prepare.bind(d);
+      d.prepare = q => { if (/SELECT 1 FROM accounts/.test(q) && left-- > 0) throw new Error("D1_ERROR: D1 DB is overloaded."); return real(q); }; return { DB: d }; };
+    const once = await call(db, "GET", "/api/auth/me", { cookie: r.cookie, env: busy(1) });
+    check("one busy moment does not sign anyone out", once.status === 200 && once.data.account && once.data.account.slug === "nia", JSON.stringify(once.data));
+    const long = await call(db, "GET", "/api/auth/me", { cookie: r.cookie, env: busy(99) });
+    check("...and a busy database is a 500, never a null account", long.status === 500, JSON.stringify(long.data));
     const anon = await call(db, "GET", "/api/auth/me");
     check("/api/auth/me is a 200 with a null account when signed out",
       anon.status === 200 && anon.data.account === null, JSON.stringify(anon.data));

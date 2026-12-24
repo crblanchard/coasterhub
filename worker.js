@@ -326,11 +326,22 @@ async function haveResets(env) {
     return true;
   } catch (e) { return false; }
 }
+//
+// Only a missing table is a "no". A busy database used to be one too, so for a
+// moment a signed-in rider was signed out and Carter, an admin, was told
+// "admins only" (2026-12-24). Now it is asked once more, then it is a 500,
+// which the pages already read as "busy": retried, never as signed out.
 async function haveAccounts(env) {
-  try {
-    await env.DB.prepare("SELECT 1 FROM accounts LIMIT 1").first();
-    return true;
-  } catch (e) { return false; }
+  for (let t = 0; ; t++) {
+    try {
+      await env.DB.prepare("SELECT 1 FROM accounts LIMIT 1").first();
+      return true;
+    } catch (e) {
+      if (/no such table/i.test(String(e && e.message || e))) return false;
+      if (t) throw e;
+      await new Promise(r => setTimeout(r, 150));
+    }
+  }
 }
 
 function randomToken() { return hex(crypto.getRandomValues(new Uint8Array(32))); }
