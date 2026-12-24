@@ -212,7 +212,7 @@
       // collapsed the twenty rows Nick's import wrote could not reasonably
       // carry nineteen dates through a console paste.
       var days = Array.isArray(d.days) ? d.days.length : (+d.days || 0);
-      return (who || 'Someone') + ' imported ' + plural(e.n || 0, 'credit')
+      return (who || 'Someone') + ' imported ' + (!e.n && d.rides ? plural(d.rides, 'ride') : plural(e.n || 0, 'credit'))
         + (days ? ' <span class="sub">across ' + plural(days, 'day') + '</span>' : '');
     }
     // A logged day changed after the fact: laps, a coaster on or off it, or the

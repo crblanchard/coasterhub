@@ -3581,7 +3581,14 @@ async function addRides(env, b) {
     let extra = Math.round(Number(e && e.extra));
     if (!Number.isFinite(extra) || extra < 0) extra = 0;
     if (extra > 500) extra = 500;
-    norm.push({ c: c, n: n, extra: extra });
+    // /import sends a whole list in one bulk call, each entry with its own day
+    // (or null for none); without one it is the call's `d`, as ever.
+    let day = d;
+    if (b.bulk && e.d !== undefined) {
+      day = e.d == null || e.d === "" ? null : String(e.d);
+      if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return { bad: [400, "need d as YYYY-MM-DD or null"] };
+    }
+    norm.push({ c: c, n: n, extra: extra, d: day });
   }
   const went = await mergedInto(env, [...new Set(norm.map(e => e.c))]);
   for (const e of norm) if (went.has(e.c)) e.c = went.get(e.c);
@@ -3603,7 +3610,7 @@ async function addRides(env, b) {
   // not "I rode it twice". Dated rides have no such guard — riding something
   // twice on one day is a real thing to record.
   for (const e of norm) {
-    if (d === null) {
+    if (e.d === null) {
       // Laps are unknown, so an undated entry is a single row — and only if
       // the rider has NO row for that coaster yet. "I have ridden this" adds
       // nothing when we already know they have, whether from a logged day or
@@ -3616,7 +3623,7 @@ async function addRides(env, b) {
       creditOf[batch.length - 1] = e.c;
     } else {
       for (let k = 0; k < e.n; k++) {
-        batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").bind(slug, e.c, d));
+        batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").bind(slug, e.c, e.d));
       }
     }
     for (let k = 0; k < e.extra; k++) {
@@ -3656,7 +3663,8 @@ async function addRides(env, b) {
     // 'imported 183 credits' as one line item".)
     if (b && b.bulk) {
       await recordImport(env, slug, { rides: inserted,
-                                      credits: total.credits - wasCredits, day: d });
+                                      credits: total.credits - wasCredits,
+                                      dates: [...new Set(norm.map(e => e.d).filter(Boolean))] });
     } else if (d === null) {
       await recordCredits(env, slug, { rides: inserted, coasters: norm.length,
                                        newCredits: total.credits - wasCredits, ids: newIds });
@@ -3805,7 +3813,7 @@ async function recordRanking(env, slug, { added, removed, reordered, credited, t
 //
 // The days are kept as a list rather than a count so a second call for a date
 // already seen does not inflate it; nothing else needs them.
-async function recordImport(env, slug, { rides, credits, day }) {
+async function recordImport(env, slug, { rides, credits, dates }) {
   const now = new Date().toISOString();
   try {
     const prev = await env.DB.prepare(
@@ -3814,7 +3822,7 @@ async function recordImport(env, slug, { rides, credits, day }) {
     if (prev && Date.parse(now) - Date.parse(prev.at) < RANKING_MERGE_MS) {
       const d = JSON.parse(prev.detail || "{}");
       const days = new Set(Array.isArray(d.days) ? d.days : []);
-      if (day) days.add(day);
+      for (const day of dates) days.add(day);
       const merged = {
         rides: (d.rides || 0) + rides,
         credits: (d.credits || prev.n || 0) + credits,
@@ -3828,7 +3836,7 @@ async function recordImport(env, slug, { rides, credits, day }) {
   } catch (e) { /* fall through and record it as its own row */ }
   await recordActivity(env, "import", {
     actor: slug, n: credits,
-    detail: { rides: rides, credits: credits, days: day ? [day] : [], calls: 1 },
+    detail: { rides: rides, credits: credits, days: dates, calls: 1 },
   });
 }
 

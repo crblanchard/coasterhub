@@ -7318,3 +7318,15 @@ people don't count it as a credit but if people want to they can", then "track i
 bottom". `coasters.optional = 1`: its own Optional list under Operating on Add past credits, skipped by Check all, last among a park's open
 rides (`lifeRank`), a line on its page, and never what an "x of y ridden", a finished park on the map or a trip's "new" waits for
 (`countable`, `isNew`). Everything else is an ordinary credit. Restored with its own id and its 4 riders' 7 rides from `rider_archive`.
+
+### Import reads ride counts and dates (2026-12-24)
+Carter: "say someone has a list of the same coaster 20 times or a column of realistic numbers next to coaster names use those. or even
+better if they have dates import it as dated". In import.html each parsed line can carry `n` and `d` (`takeCount`, `takeDate`, `pickCols`):
+- Counts: "x20", "(20)", "20 rides", a Rides/Times column, or an untitled column of small whole numbers that repeat (a rank never does).
+  One that could be a score out of ten starts unticked. A numbered list is still a ranking and its repeats are not rides.
+- Dates: a column (Excel's date cells included), on the line, beside a park, or a line of their own. Month or day first is read off the
+  list itself, else the device; a button swaps it. A day outside the years the ride ran goes in with no date.
+- A number beside a "first ridden" date, or beside a coaster's only date, is a total: one ride dated, the rest not.
+- `planOf` tops up and never doubles: the live count is read again just before saving, so importing the same list twice adds nothing.
+  Coasters already in the count with rides missing are the "More rides" group. An old undated credit is left as it is.
+- The Worker takes each entry's own `d` in a bulk call (about 800 rides a call). `node tools/test-import.mjs` drives the page.

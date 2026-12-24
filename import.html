@@ -87,6 +87,10 @@
   .tot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:16px 0 0}
   .rankopt{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-weight:600;font-size:.95rem;cursor:pointer}
   .rankopt[hidden]{display:none}
+  .rankopt label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .rankopt .ghost{padding:6px 10px;font-size:.8rem}
+  .irow .rn{flex:none;color:var(--muted);font-size:.78rem}
+  .irow .rn:empty{display:none}
   .rankopt i{font-style:normal;color:var(--muted);font-weight:400}
   .tot .big{font-weight:800;font-size:1.05rem}
   /* On a phone a fix row is four controls deep, so every part gets its own line
@@ -156,8 +160,8 @@
 
   <div class="panel">
     <h3>Paste it</h3>
-    <p class="sub">One coaster per line, under its park&rsquo;s name &mdash; or two columns copied
-      from a spreadsheet. A Sheets link must be shared &ldquo;anyone with the link&rdquo;.</p>
+    <p class="sub">One coaster per line, under its park&rsquo;s name &mdash; or columns copied
+      from a spreadsheet. Ride counts and dates come along too. A Sheets link must be shared &ldquo;anyone with the link&rdquo;.</p>
     <textarea id="src" spellcheck="false" placeholder="Cedar Point&#10;Millennium Force&#10;Steel Vengeance&#10;Magnum XL-200"></textarea>
     <div class="drop" id="drop">
       Or drop a file here &mdash; <b id="pick">choose one</b>
@@ -177,6 +181,10 @@
     <!-- Shown when the list is numbered (2026-12-13, Carter: "if people have
          coasters ranked with numbers already could it pick that up"). -->
     <label class="rankopt" id="rankopt" hidden><input type="checkbox" id="rankme"><span>Also save this order as my ranking <i id="rankn"></i></span></label>
+    <!-- Ride counts and dates found in the list (2026-12-24). -->
+    <label class="rankopt" id="cntopt" hidden><input type="checkbox" id="usecnt" checked><span>Use the ride counts</span></label>
+    <div class="rankopt" id="dateopt" hidden><label><input type="checkbox" id="usedate" checked><span>Use the dates <i id="daten"></i></span></label>
+      <button class="ghost" id="dswap" type="button" hidden></button></div>
     <div class="tot">
       <span class="big" id="chosen">0 selected</span>
       <button class="primary" id="save" disabled>Add to count</button>
@@ -365,6 +373,76 @@ function findAnywhere(name){
   return {list:near.slice(0,12).map(function(x){ return x.c; }),how:near.length?'typo':'none'};
 }
 
+// ---- ride counts and dates --------------------------------------------------
+// Carter, 2026-12-24: "say someone has a list of the same coaster 20 times or a column of
+// realistic numbers next to coaster names use those. or even better if they have dates
+// import it as dated". A line can carry `n` (rides) and `d` (a day); both can be turned off
+// under the list, and nothing here ever takes a ride away: see planOf.
+var DORDER='mdy', DSWAP=null, SLASHY=false, SPACEN=false;
+var MONTHS={jan:1,ene:1,gen:1,feb:2,fev:2,mar:3,mrt:3,maa:3,apr:4,abr:4,avr:4,may:5,mai:5,mei:5,mag:5,jun:6,jui:6,giu:6,jul:7,lug:7,aug:8,ago:8,aou:8,sep:9,set:9,oct:10,okt:10,ott:10,nov:11,dec:12,dez:12,dic:12};
+function monthNo(w){ w=norm(w).replace(/ /g,''); return /^juil/.test(w)?7:MONTHS[w.slice(0,3)]||0; }
+function today(){ return new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function isoDay(y,m,d){
+  y=+y; m=+m; d=+d;
+  if(y<100) y+=y<=+today().slice(2,4)?2000:1900;
+  var t=new Date(Date.UTC(y,m-1,d));
+  if(y<1884||t.getUTCMonth()!==m-1||t.getUTCDate()!==d) return null;
+  var s=t.toISOString().slice(0,10); return s<=today()?s:null;
+}
+var CLOCK='(?:[T ]\\s*\\d{1,2}:\\d{2}(?::\\d{2}(?:\\.\\d+)?)?\\s*(?:Z|[ap]m)?)?', WKDAY='(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?\\.?,?\\s+)?';
+var DATE_RE=[
+  [new RegExp('(?:^|[^\\d])((\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})'+CLOCK+')(?![\\d/])','i'),function(m){ return isoDay(m[2],m[3],m[4]); }],
+  [new RegExp('(?:^|[^\\d/])('+WKDAY+'(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{4}|\\d{2})'+CLOCK+')(?![\\d/])','i'),function(m){
+    var a=isoDay(m[4],m[2],m[3]), b=isoDay(m[4],m[3],m[2]); return DORDER==='dmy'?b||a:a||b; }],
+  [new RegExp('(?:^|[^\\w])('+WKDAY+'([a-z\\u00c0-\\u017f]{3,9})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4}))(?!\\d)','i'),function(m){ var k=monthNo(m[2]); return k?isoDay(m[4],k,m[3]):null; }],
+  [new RegExp('(?:^|[^\\w])('+WKDAY+'(\\d{1,2})(?:st|nd|rd|th|\\.)?[\\s-]+(?:de\\s+)?([a-z\\u00c0-\\u017f]{3,9})\\.?,?[\\s-]+(?:de\\s+)?(\\d{4}))(?!\\d)','i'),function(m){ var k=monthNo(m[3]); return k?isoDay(m[4],k,m[2]):null; }]];
+function findDate(s){
+  for(var i=0;i<DATE_RE.length;i++){ var m=DATE_RE[i][0].exec(s), d=m&&DATE_RE[i][1](m); if(d) return {d:d,at:m.index+m[0].length-m[1].length,len:m[1].length}; }
+  return null;
+}
+// A cell that is a date and nothing else.
+function dateOf(v){ v=String(v||'').trim(); var f=v&&findDate(v); return f&&f.len===v.length?f.d:null; }
+// Month first or day first: whatever the list itself proves (a 25 can't be a month),
+// else dots mean day first, else the device's own habit. The page offers the other.
+function readOrder(text){
+  var re=/(?:^|[^\d\/.\-])(\d{1,2})([\/.\-])(\d{1,2})\2(\d{4}|\d{2})(?![\d\/])/gm, m, a=0, b=0, dots=0, all=0;
+  while((m=re.exec(text))){ all++; if(+m[1]>12&&+m[3]<=12) a++; else if(+m[3]>12&&+m[1]<=12) b++; if(m[2]==='.') dots++; }
+  SLASHY=all>0;
+  var lang=(navigator.language||'en-US'), us=/^en(-US|-PH)?$/i.test(lang);
+  DORDER=DSWAP||(a!==b?(a>b?'dmy':'mdy'):dots>all/2?'dmy':us?'mdy':'dmy');
+}
+function trimSep(s){ return s.replace(/^[\s,;:|\u2013\u2014\-)\]]+|[\s,;:|\u2013\u2014\-(\[]+$/g,''); }
+// The date out of a typed line: "Raptor 7/4/2019", "2019-07-04 - Cedar Point".
+function takeDate(line){
+  if(BY_NAME[squash(line)]||findPark(line)) return null;
+  var f=findDate(line); if(!f) return null;
+  var a=trimSep(line.slice(0,f.at)), b=trimSep(line.slice(f.at+f.len));
+  if(a&&/^on$/i.test(a)) a='';
+  a=a.replace(/\s+on$/i,'');
+  return {d:f.d,rest:a&&b?a+' - '+b:a||b};
+}
+function rides(v){ v=Math.round(+v); return v>=1&&v<=500?v:null; }
+// "Raptor x20", "20x Raptor", "Raptor (20 rides)"; and with no such word, "Raptor (20)" or
+// "Raptor - 20", only when what is left is a coaster by that very name.
+function takeCount(line,park){
+  // A coaster's own name ends in a number often enough ("Fury 325"), unless the park
+  // above has no such ride and does have the one without it (Gemini 7 at Cedar Point).
+  var here=park&&findPark(park), at=function(t,near){ return !!here&&(near?/exact|ambiguous|close/:/exact/).test(findCoaster(t,here).how); };
+  if(BY_NAME[squash(line)]){
+    var g=/^(.*\S?)\s*[-\u2013\u2014:,|(\[\s]\s*(\d{1,3})\s*[)\]]?$/.exec(line);
+    return g&&rides(g[2])&&!at(line)&&at(trimSep(g[1]),true)?{n:rides(g[2]),rest:trimSep(g[1])}:null;
+  }
+  var known=function(t){ return !!BY_NAME[squash(t)]||at(t,true)||!!ridePark(t); };
+  var m=/^(\d{1,3})\s*[x\u00d7]\s+(.+)$/i.exec(line);
+  if(m&&rides(m[1])) return {n:rides(m[1]),rest:m[2]};
+  m=/^(.*?\S)\s*(?:[-\u2013\u2014:,|]\s*)?[(\[]?\s*(?:(?:^|[\s(\[])[x\u00d7]\s*(\d{1,3})|(\d{1,3})\s*(?:[x\u00d7]|times?|rides?|laps?|keer|mal|fois|veces)(?:\s+ridden)?)\s*[)\]]?$/i.exec(line);
+  if(m&&rides(m[2]||m[3])&&(!findPark(m[1])||BY_NAME[squash(m[1])])) return {n:rides(m[2]||m[3]),rest:trimSep(m[1])};
+  m=/^(.*\S)\s*(?:[-\u2013\u2014:,|]\s*(\d{1,3})|[(\[]\s*(\d{1,3})\s*[)\]])$/.exec(line)||(SPACEN&&/^(.*\S)\s+(\d{1,3})$/.exec(line));
+  if(m&&rides(m[2]||m[3])&&known(trimSep(m[1]))) return {n:rides(m[2]||m[3]),rest:trimSep(m[1])};
+  return null;
+}
+function cellCount(v){ var m=/^[x\u00d7]?\s*(\d{1,4})(?:[.,]0+)?\s*(?:[x\u00d7]|times?|rides?|laps?)?$/i.exec(String(v||'').trim()); return m?rides(m[1]):null; }
+
 // ---- parsing ---------------------------------------------------------------
 // Handles the three shapes people actually have: a park heading with coasters
 // beneath it, two columns pasted from a spreadsheet (park often filled only on
@@ -391,7 +469,7 @@ var RIDE_HEAD=/^(title|coaster title|ride title|coaster|coasters|coaster name|ro
 // Column titles, not rides ("Title", "Coaster/Park", "Rank"): every cell of the row
 // has to be one, and a lone cell that is a park's or a coaster's own name never is.
 // (Carter, 2026-12-24, from a rider: "it thinks title and headers are rides".)
-var HEAD_WORD=/^(#|no|nr|num|number|title|names?|parks?|(theme|amusement) parks?|(roller )?coasters?|rides?|attractions?|(coaster|ride|park) (name|title)|name of (coaster|ride|park)|type|dates?|year|day|notes?|comments?|counts?|credits?|ranks?|rankings?|position|pos|place|score|rating|times ridden|ride count|location|city|state|country|region|manufacturers?|maker|model|opened|opening|status|height|speed|length|inversions|first ridden|date ridden|last ridden)$/i;
+var HEAD_WORD=/^(#|no|nr|num|number|title|names?|parks?|(theme|amusement) parks?|(roller )?coasters?|rides?|attractions?|(coaster|ride|park) (name|title)|name of (coaster|ride|park)|type|dates?|year|day|notes?|comments?|counts?|credits?|ranks?|rankings?|position|pos|place|score|rating|times ridden|ride count|location|city|state|country|region|manufacturers?|maker|model|opened|opening|status|height|speed|length|inversions|times|laps|total rides|rides? count|(#|number|no\.?) of (rides|times)|total|first ridden|date ridden|last ridden|first ride|last ride)$/i;
 function headCell(v){ return String(v).split(/\s*[\/&|+,]\s*|\s+[-\u2013\u2014]\s+|\s+and\s+/i).every(function(w){ return HEAD_WORD.test(w.replace(/[.:*]+$/,'').trim()); }); }
 function headRow(cells){
   var c=cells.map(function(v){ return String(v||'').trim(); }).filter(Boolean);
@@ -400,32 +478,58 @@ function headRow(cells){
 }
 function pickCols(rows){
   var head=(rows[0]||[]).map(function(c){ return String(c||'').trim(); });
+  // "Rides" over a column of numbers is a count, not the coasters' names.
+  var numCol=function(i){ var v=rows.slice(1).map(function(r){ return String(r[i]||'').trim(); }).filter(Boolean); return v.length>0&&v.filter(function(x){ return /^\d+$/.test(x); }).length>v.length/2; };
   var hp=-1, hr=-1;
-  head.forEach(function(c,i){ if(hp<0&&PARK_HEAD.test(c)) hp=i; else if(hr<0&&RIDE_HEAD.test(c)) hr=i; });
+  head.forEach(function(c,i){ if(hp<0&&PARK_HEAD.test(c)) hp=i; else if(hr<0&&RIDE_HEAD.test(c)&&!numCol(i)) hr=i; });
   var body=(hp>=0||hr>=0||headRow(head))?rows.slice(1):rows, n=0;
   rows.forEach(function(r){ n=Math.max(n,r.length); });
-  var park=[], ride=[], num=[], full=[];
-  for(var i=0;i<n;i++){ park[i]=0; ride[i]=0; num[i]=0; full[i]=0; }
+  var park=[], ride=[], num=[], full=[], dt=[];
+  for(var i=0;i<n;i++){ park[i]=0; ride[i]=0; num[i]=0; full[i]=0; dt[i]=0; }
   body.forEach(function(r){ for(var i=0;i<n;i++){
     var v=String(r[i]||'').trim(); if(!v) continue;
     full[i]++;
-    if(/^[#]?\d+([.,]\d+)?\.?$/.test(v)) { num[i]++; continue; }
+    if(dateOf(v)){ dt[i]++; continue; }
+    if(/^[#]?\d+([.,]\d+)?\.?$/.test(v)||cellCount(v)) { num[i]++; continue; }
     if(findPark(v)) park[i]++;
     if(BY_NAME[squash(v)]) ride[i]++;
   }});
-  var text=function(i){ return full[i] && num[i] < full[i]/2; };
+  var text=function(i){ return full[i] && num[i]+dt[i] < full[i]/2; };
   var best=function(score, not){ var b=-1; for(var i=0;i<n;i++) if(i!==not&&text(i)&&score[i]>0&&(b<0||score[i]>score[b])) b=i; return b; };
   var P=hp>=0?hp:best(park,hr), R=hr>=0?hr:best(ride,P);
   if(P<0&&R<0){ for(var i=0;i<n;i++) if(text(i)){ if(P<0) P=i; else if(R<0){ R=i; break; } } }
   else if(R<0){ for(var j=0;j<n;j++) if(j!==P&&text(j)){ R=j; break; } }
   else if(P<0){ for(var k=0;k<n;k++) if(k!==R&&text(k)){ P=k; break; } }
   // A rank column (2026-12-13): titled #, rank, no., position..., or else the
-  // first column that is nearly all whole numbers. Its numbers order the list
-  // when the rider saves it as their ranking.
-  var RANK_HEAD=/^(#|no\.?|nr\.?|rank|ranking|position|pos\.?|place|top)$/i, K=-1;
-  head.forEach(function(c,i){ if(K<0&&RANK_HEAD.test(c)) K=i; });
-  if(K<0) for(var q=0;q<n;q++) if(q!==P&&q!==R&&full[q]>=3&&num[q]>=full[q]*0.8){ K=q; break; }
-  return {park:P, name:R, rank:K, drop:(hp>=0||hr>=0||headRow(head))?1:0};
+  // first column of whole numbers that runs like a list's own numbering. Its
+  // numbers order the list when the rider saves it as their ranking.
+  // A ride-count column (2026-12-24): titled so, or else small whole numbers that
+  // repeat, which a rank never does. A column titled as something else (Height,
+  // Year, Score) is neither.
+  var drop=(hp>=0||hr>=0||headRow(head))?1:0, title=function(i){ return drop?head[i]||'':''; };
+  var RANK_HEAD=/^(#|no\.?|nr\.?|rank|ranking|position|pos\.?|place|top)$/i, K=-1, N=-1, D=-1, sure=true;
+  var COUNT_HEAD=/^(times|rode|ridden|rides?|laps?|total rides|rides? (count|taken|total)s?|lap count|(times|rides) ?(ridden|taken|total)?|(#|no\.?|nr\.?|num|number|amount|total)( of)? ?(times|rides|laps)( ridden)?|aantal( ritten| keer)?|anzahl|fahrten|veces|fois)$/i;
+  var MAYBE=/^(#|no\.?|nr\.?|counts?|total|credits?|qty|quantity|x)$/i;
+  var DATE_HEAD=/^(dates?|day|when|ridden|rode|datum|fecha|visit(ed)?( date)?|date (ridden|visited|of (visit|ride))|(date )?(of )?(first|last|1st)( (ride|ridden|rode|time|date|visit))?|(first|last) (ride|ridden) date)$/i;
+  var ints=function(i){ return body.map(function(r){ return String(r[i]||'').trim(); }).filter(Boolean).map(function(v){ return /^#?\d+\.?$/.test(v)?+v.replace(/\D/g,''):NaN; }); };
+  var numbery=function(i){ return i!==P&&i!==R&&full[i]>0&&num[i]>=full[i]*0.8; };
+  var asRank=function(i){ var v=ints(i).filter(function(x){ return !isNaN(x); }); if(v.length<3) return false;
+    var set={}; v.forEach(function(x){ set[x]=1; }); var hi=Math.max.apply(null,v), lo=Math.min.apply(null,v);
+    return Object.keys(set).length>=v.length*0.9&&hi-lo<=v.length*1.5+5&&!(lo>=1850&&hi<=2100); };
+  var asCount=function(i){ var v=ints(i); if(v.length<3||v.some(function(x){ return isNaN(x)||x<1||x>500; })) return false;
+    var s=v.slice().sort(function(a,b){ return a-b; }), set={}; v.forEach(function(x){ set[x]=1; });
+    return s[s.length>>1]<=20&&Object.keys(set).length<v.length; };
+  for(var x=0;x<n;x++) if(N<0&&numbery(x)&&COUNT_HEAD.test(title(x))) N=x;
+  for(x=0;x<n;x++) if(N<0&&numbery(x)&&MAYBE.test(title(x))&&!asRank(x)&&asCount(x)) N=x;
+  head.forEach(function(c,i){ if(K<0&&i!==N&&RANK_HEAD.test(c)) K=i; });
+  var free=function(i){ return numbery(i)&&i!==N&&i!==K&&(!title(i)||MAYBE.test(title(i))||!HEAD_WORD.test(title(i))); };
+  if(K<0) for(x=0;x<n;x++) if(free(x)&&asRank(x)){ K=x; break; }
+  // No title to go by: taken as counts, but not ticked when it could as well be
+  // a score out of ten.
+  if(N<0) for(x=0;x<n;x++) if(free(x)&&!title(x)&&asCount(x)){ N=x; var v=ints(x).sort(function(a,b){ return a-b; }); sure=!(v[v.length-1]<=10&&v[v.length>>1]>=5); break; }
+  for(x=0;x<n;x++) if(D<0&&x!==P&&x!==R&&dt[x]&&dt[x]>=full[x]*0.5&&DATE_HEAD.test(title(x))) D=x;
+  if(D<0) for(x=0;x<n;x++) if(x!==P&&x!==R&&dt[x]>=2&&dt[x]>=full[x]*0.5&&(!title(x)||!(HEAD_WORD.test(title(x))||/open|clos|built|birth/i.test(title(x))))){ D=x; break; }
+  return {park:P, name:R, rank:K, count:N, countSure:sure, date:D, first:D>=0&&/first|last|1st/i.test(title(D)), drop:drop};
 }
 function colName(i){ return i<0?'?':String.fromCharCode(65+i); }
 
@@ -472,7 +576,8 @@ function listSep(lines){
 }
 function parseText(text){
   var lines=String(text).replace(/\r\n?/g,'\n').split('\n');
-  var out=[], park=null, dflt=null;
+  var out=[], park=null, dflt=null, day=null, dayOf='', dayOf0='', underPark=false;
+  readOrder(text);
   var tabbed=lines.filter(function(l){return l.indexOf('\t')>=0;}).length;
   var useTabs=tabbed>=Math.max(2,lines.filter(function(l){return l.trim();}).length*0.5);
   COLS=null;
@@ -493,7 +598,8 @@ function parseText(text){
     lines=cells.map(function(r){
       if(!r.join('').trim()) return '';
       return String(c.park>=0?r[c.park]||'':'').trim()+'\t'+String(c.name>=0?r[c.name]||'':'').trim()
-        +'\t'+String(c.rank>=0?r[c.rank]||'':'').trim();
+        +'\t'+String(c.rank>=0?r[c.rank]||'':'').trim()
+        +'\t'+String(c.count>=0?r[c.count]||'':'').trim()+'\t'+String(c.date>=0?r[c.date]||'':r.filter(function(v){ return v.trim(); }).length===1&&dateOf(r.join(''))||'').trim();
     });
   }
 
@@ -518,41 +624,63 @@ function parseText(text){
   }
 
   var blockStart=true, sep=useTabs?null:listSep(lines);
+  // "Raptor 12" on line after line: with no dash or brackets it takes half the list.
+  var said=lines.filter(function(l){ return l.trim(); });
+  SPACEN=!useTabs&&said.filter(function(l){ l=l.trim(); var m=/^(.*\S)\s+\d{1,3}$/.exec(l); return m&&!BY_NAME[squash(l)]&&BY_NAME[squash(m[1])]; }).length>=Math.max(3,said.length*0.4);
+  // A day belongs to the park it was written with, or, on a line of its own above the
+  // park, to everything until the next day. `fd`: a "first ridden" column.
+  function put(o){ if(!o.d&&day){ o.d=day; o.dh=1; } out.push(o); }
+  function toPark(p){ park=p; underPark=true; if(dayOf==='park') day=null; }
   lines.forEach(function(raw){
     if(!raw.trim()){ blockStart=true; return; }
     if(useTabs){
       var cell=raw.split('\t').map(function(s){return s.trim();});
-      var a=cell[0]||'', b=cell[1]||'', rk=rankOf(cell[2]||'');
+      var a=cell[0]||'', b=cell[1]||'', rk=rankOf(cell[2]||''), cn=cellCount(cell[3]||''), cd=dateOf(cell[4]||'');
+      if(!a&&!b){ if(cd){ day=cd; dayOf='line'; } return; }
+      var ds=!cd&&takeDate(a||'');            // "Cedar Point 7/4/2019" in the park's cell
+      if(ds&&findPark(ds.rest)){ a=ds.rest; toPark(a); day=ds.d; dayOf='park'; }
+      if(b&&COLS.count<0&&!cn){ var ct2=takeCount(b,a||park); if(ct2&&/[x\u00d7]|ride|time|lap/i.test(b.slice(ct2.rest.length))){ b=ct2.rest; cn=ct2.n; } }
       a=(a&&countHead(a))||a;
-      if(a&&b){ park=a; out.push({park:a,name:b,rank:rk}); return; }
+      var row=function(o){ o.rank=rk; if(cn) o.n=cn; if(cd){ o.d=cd; if(COLS.first) o.fd=1; } put(o); };
+      if(a&&b){ if(squash(a)!==squash(park||'')) toPark(a); row({park:a,name:b}); return; }
       // A park column filled on the first row of a block and blank after it is
       // the normal spreadsheet shape, so the park carries down. An UNKNOWN name
       // in that column still becomes the current park — otherwise its coasters
       // silently inherit the park above and get credited to the wrong place.
-      if(a&&!b){ if(findPark(a)){ park=a; return; } out.push({park:park||dflt,name:a,rank:rk}); return; }
-      if(b) out.push({park:park||dflt,name:b,rank:rk});
+      if(a&&!b){ if(findPark(a)){ toPark(a); if(cd){ day=cd; dayOf='park'; } return; } row({park:park||dflt,name:a}); return; }
+      if(b) row({park:park||dflt,name:b});
       return;
     }
     // A list number ("12." "12)" "#12") is the rider's rank for that ride
     // (2026-12-13); kept so the list can be saved as their ranking.
-    var line=raw.trim().replace(/^[-*•]\s*/,''), rk=null;
+    var line=raw.trim().replace(/^[-*•]\s*/,''), rk=null, n=null, d=null, td=takeDate(line);
+    if(td){
+      line=td.rest; d=td.d;
+      // A line that is only a date. The first one says how the list is laid out: straight
+      // under a park's name it is that park's day, otherwise it covers what follows.
+      if(!line){ day=d; dayOf=dayOf0=dayOf0||(underPark?'park':'line'); blockStart=true; return; }
+    }
     var nm=/^#?(\d{1,4})(?:[.)]\s*|\s*[-\u2013:]\s+|\s+(?=#))/.exec(line) || /^#(\d{1,4})\s+/.exec(line);
     if(nm){ rk=+nm[1]; line=line.slice(nm[0].length); }
     if(!line){ return; }
-    var wasStart=blockStart; blockStart=false;
+    var wasStart=blockStart; blockStart=false; underPark=false;
+    // How many times, before the name is looked up. Never off a numbered park heading.
+    var tc=countHead(line,park)?null:takeCount(line,park);
+    if(tc){ line=tc.rest; n=tc.n; }
+    var add=function(o){ o.rank=rk; if(n) o.n=n; if(d) o.d=d; put(o); };
     var rp=rk==null&&countHead(line,park)?null:ridePark(line);
     if(!rp&&sep&&!(rk==null&&countHead(line,park))&&!findPark(line)&&!BY_NAME[squash(line)]){ var ct=cuts(line,sep)[0]; if(ct) rp={name:ct[0],park:ct[1]}; }
-    if(rp){ out.push({park:rp.park,name:rp.name,rank:rk}); return; }
-    if(rk==null&&findPark(line)){ park=line; return; }   // a bare park name is a heading
+    if(rp){ add({park:rp.park,name:rp.name}); return; }
+    if(rk==null&&n==null&&findPark(line)){ toPark(line); if(d){ day=d; dayOf='park'; } return; }   // a bare park name is a heading
     var ch=rk==null?countHead(line,park):null;
-    if(ch){ park=ch; return; }
+    if(ch){ toPark(ch); if(d){ day=d; dayOf='park'; } return; }
     // A line opening a block that matches NOTHING in the database — not a
     // coaster at the park above, not a coaster anywhere — is far more likely to
     // be a park we don't have than a ride. Carrying it as an unknown park keeps
     // everything under it out of the park above's count; those lines land in the
     // fix-up list showing the heading, which is a question, not a wrong answer.
-    if(rk==null&&wasStart&&!findCoaster(line,park||'').c&&!findAnywhere(line).list.length){ park=line; return; }
-    out.push({park:park||dflt,name:line,rank:rk});
+    if(rk==null&&n==null&&wasStart&&!findCoaster(line,park||'').c&&!findAnywhere(line).list.length){ toPark(line); if(d){ day=d; dayOf='park'; } return; }
+    add({park:park||dflt,name:line});
   });
   return out;
 }
@@ -603,6 +731,14 @@ async function readXlsx(buf){
       shared.push(t);
     });
   }
+  // Excel keeps a date as a day number and only its cell style says it is one.
+  var dateX=[], y4=/date1904="(1|true)"/i.test(await text('xl/workbook.xml')), sty=await text('xl/styles.xml');
+  if(sty){
+    var sx=P.parseFromString(sty,'application/xml'), fm={}, xfs=sx.getElementsByTagName('cellXfs')[0];
+    [].forEach.call(sx.getElementsByTagName('numFmt'),function(f){ fm[f.getAttribute('numFmtId')]=(f.getAttribute('formatCode')||'').replace(/"[^"]*"|\[[^\]]*\]|\\./g,''); });
+    if(xfs) [].forEach.call(xfs.getElementsByTagName('xf'),function(xf,i){ var id=+xf.getAttribute('numFmtId'), c=fm[id];
+      dateX[i]=c!=null?(/[yd]/i.test(c)&&!/[0#?]/.test(c)&&!/general|standard/i.test(c)?(/d/i.test(c)?2:1):0):(id>=14&&id<=16)||id===22||(id>=27&&id<=31)||(id>=50&&id<=58)?2:id===17?1:0; });
+  }
   // first worksheet by part name; workbook order is not needed for a single sheet
   var sheetName=text.names.filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort()[0];
   if(!sheetName) throw new Error('no worksheet found in that file');
@@ -616,7 +752,10 @@ async function readXlsx(buf){
       var t=c.getAttribute('t'), v=c.getElementsByTagName('v')[0], val='';
       if(t==='s'&&v) val=shared[+v.textContent]||'';
       else if(t==='inlineStr'){ var is=c.getElementsByTagName('t')[0]; val=is?is.textContent:''; }
-      else if(v) val=v.textContent;
+      else if(v){ val=v.textContent;
+        var ds=dateX[+(c.getAttribute('s')||0)], dn=+val;
+        if(ds&&(!t||t==='n')&&dn>=1&&dn<80000) val=new Date(Date.UTC(1899,11,30)+(Math.floor(dn)+(y4?1462:0))*864e5).toISOString().slice(0,ds===2?10:7);
+      }
       cells[ci]=val;
     });
     rows.push(cells);
@@ -734,9 +873,11 @@ function boot(){
   });
   $('go').onclick=run;
   $('clear').onclick=function(){ $('src').value=''; $('review').style.display='none';
-    FIXES={}; $('parse_msg').textContent=''; $('msg').textContent=''; };
+    FIXES={}; DSWAP=null; $('parse_msg').textContent=''; $('msg').textContent=''; };
   $('save').onclick=save;
   $('rankme').onchange=tally;
+  $('usecnt').onchange=$('usedate').onchange=renderReview;
+  $('dswap').onclick=function(e){ e.preventDefault(); DSWAP=DORDER==='dmy'?'mdy':'dmy'; run(); };
   wireFile(); wireRiderAdd();
 }
 
@@ -813,11 +954,23 @@ function wireRiderAdd(){
 }
 
 function loadOwned(){
-  var slug=$('rider').value; OWNED={};
+  var slug=$('rider').value; OWNED={}; HAVE=null; loadHave(slug);
   return CoasterHub.fetchRides(slug).then(function(log){
     if($('rider').value!==slug) return;
     (log.rides||[]).forEach(function(r){ OWNED[r.c]=true; });
   }).catch(function(){});
+}
+
+// How many rides, and on which days: straight from the count itself. The saved copy
+// OWNED can fall back to is not good enough to add on top of.
+function loadHave(slug){
+  return fetch('/api/rides/'+encodeURIComponent(slug),{cache:'no-store',credentials:'same-origin'})
+    .then(function(r){ if(!r.ok) throw new Error('Could not read the current count. Try again.'); return r.json(); })
+    .then(function(j){
+      if($('rider').value!==slug) return;
+      var h={}; (j.rides||[]).forEach(function(r){ var x=h[r.c]=h[r.c]||{n:0,days:{}}, k=r.n||1; x.n+=k; if(r.d) x.days[r.d]=(x.days[r.d]||0)+k; });
+      HAVE=h; Object.keys(h).forEach(function(c){ OWNED[c]=true; });
+    });
 }
 
 function wireFile(){
@@ -992,7 +1145,7 @@ function loadFile(file){
 // is the whole point — an unmatched line is work to do, not a line to drop.
 function fixRow(p,why){
   var key=(p.park||'')+'\u0000'+p.name;   // NUL: no park or ride name contains one
-  var r={src:p,park:null,c:null,alts:[],why:why||'',pick:false,key:key};
+  var r={src:p,lines:[p],park:null,c:null,alts:[],why:why||'',pick:false,key:key};
 
   // A choice already made by hand outranks any guess, and survives re-checking
   // the list, saving, or reloading the database.
@@ -1019,6 +1172,41 @@ function fixRow(p,why){
     r.why=p.park?'park not in the list':'no park on that line';
   }
   return r;
+}
+
+// What a row would add: rides on days, and rides with no date. The list is topped up,
+// never doubled: a day already logged with that many rides, or a total already reached,
+// adds nothing, so the same list can go in twice. A number beside a "first ridden" date
+// (or beside the only date a coaster has) is a total, so one ride gets the date and the
+// rest go in without one.
+var LOGLIKE=false, HAVE=null;
+function okDay(c,d){
+  var y=+d.slice(0,4), a=+String(c.opened||c.yr||'').slice(0,4), b=c.closed&&c.closed!=='?'?+String(c.closed).slice(0,4):0;
+  return !(a&&y<a)&&!(b&&y>b);
+}
+function planOf(c,lines,all){
+  var useN=all||$('usecnt').checked, useD=all||$('usedate').checked, days={}, und=0, bad=false;
+  (lines||[]).forEach(function(p){
+    var n=useN&&p.n?p.n:1, d=useD&&p.d?p.d:null;
+    if(d&&!okDay(c,d)){ bad=true; d=null; }
+    if(d){ var k=p.fd||!(LOGLIKE||p.dh)?1:Math.min(n,50); days[d]=(days[d]||0)+k; und+=n-k; } else und+=n;
+  });
+  if(!useN){ Object.keys(days).forEach(function(d){ days[d]=1; }); und=Math.min(und,Object.keys(days).length?0:1); }
+  var h=HAVE&&HAVE[c.id]||{n:0,days:{}}, add={}, total=und, put=0, nd=0;
+  Object.keys(days).forEach(function(d){ var k=Math.max(0,days[d]-(h.days[d]||0)); total+=days[d]; if(k){ add[d]=k; put+=k; nd++; } });
+  // The count is in, but how many of each could not be read: add nothing on top.
+  if(OWNED[c.id]&&!HAVE) return {days:{},und:0,rides:0,nd:0,bad:bad};
+  var u=Math.min(500,Math.max(0,total-h.n-put));
+  return {days:add,und:u,rides:put+u,dated:put,nd:nd,bad:bad};
+}
+function niceDay(d){ return new Date(d+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }
+function planText(r){
+  if(!r.c) return '';
+  var p=planOf(r.c,r.lines), own=OWNED[r.c.id], ds=Object.keys(p.days), s='';
+  if(ds.length===1&&p.rides===1) s=niceDay(ds[0]);
+  else if(p.rides>1||own) s=p.rides+' ride'+(p.rides===1?'':'s')+(ds.length?', '+(ds.length===1?(p.dated<p.rides?'first ':'')+niceDay(ds[0]):ds.length+' days'):'');
+  if(own&&p.rides) s='+'+s;
+  return s+(p.bad?(s?' \u00b7 ':'')+'date is outside when it ran, left off':'');
 }
 
 function run(){
@@ -1059,7 +1247,14 @@ function run(){
       if(one) hit={c:one,how:'close match',opts:hit.opts};
     }
     if(!hit.c){ fix.push(p.row=fixRow(p,hit.how==='ambiguous'?'more than one match':'')); return; }
-    if(seen[hit.c.id]){
+    // The same line again, or the same ride on another day: more rides on it (Carter,
+    // 2026-12-24: "a list of the same coaster 20 times"). Not in a ranked list, and a
+    // repeat that could be another coaster of the same name is still asked about.
+    var had=seen[hit.c.id];
+    if(had&&!RANKED&&(p.d||p.n||(squash(had.src.name)===squash(p.name)&&(p.park&&findPark(p.park)||(BY_NAME[squash(p.name)]||[]).length<2)))){
+      had.lines.push(p); p.row=had; return;
+    }
+    if(had){
       // The same ride twice. Usually a repeat, but sometimes a second ride of
       // the same name ("Big Apple", two "Ice Mountain"s), so it goes in the
       // Skipped list as a fix row rather than vanishing (Carter, 2026-10-04).
@@ -1068,29 +1263,47 @@ function run(){
       var memo=FIXES[dkey]!=null?BY_ID[FIXES[dkey]]:null;
       fix.push({src:p,park:memo?memo.park:park,c:memo||null,pick:!!memo,key:dkey,dup:true,
         alts:findAnywhere(p.name).list.filter(function(c){ return c.park!==park; }),
-        why:memo?'you picked this':'same as '+seen[hit.c.id]+' above'});
+        why:memo?'you picked this':'same as '+had.c.name+' above',lines:[p]});
       return;
     }
-    seen[hit.c.id]=hit.c.name;
-    if(OWNED[hit.c.id]){ owned.push(p.row={src:p,c:hit.c,own:true}); return; }
-    var rec={src:p,park:park,c:hit.c,how:near+hit.how,opts:hit.opts||[],pick:true};
-    p.row=rec;
+    if(OWNED[hit.c.id]){ owned.push(p.row=seen[hit.c.id]={src:p,c:hit.c,own:true,lines:[p]}); return; }
+    var rec={src:p,park:park,c:hit.c,how:near+hit.how,opts:hit.opts||[],pick:true,lines:[p]};
+    p.row=seen[hit.c.id]=rec;
     if(!near&&(hit.how==='exact'||hit.how.indexOf('former name')===0)) ready.push(rec); else check.push(rec);
   });
 
+  // The same unmatched line twenty times is one thing to fix, not twenty.
+  if(!RANKED){ var byKey={}; fix=fix.filter(function(r){
+    if(r.dup) return true;
+    var o=byKey[r.key]; if(o){ o.lines=o.lines.concat(r.lines); r.src.row=o; return false; }
+    byKey[r.key]=r; return true; }); }
+  var days={}; LOGLIKE=false;
+  parsed.forEach(function(p){ if(!p.d||p.fd) return; var k=(p.park||'')+'|'+squash(p.name); if(p.dh||(days[k]&&days[k]!==p.d)) LOGLIKE=true; days[k]=p.d; });
   // A fix row that lands on a coaster the rider already has belongs with the
   // rest of their count, not in a list of things still to do — which is what it
   // would otherwise look like after saving, since saving re-checks the list.
   fix=fix.filter(function(r){
-    if(r.c&&OWNED[r.c.id]){ owned.push(r.src.row={src:r.src,c:r.c,own:true}); return false; }
+    if(r.c&&OWNED[r.c.id]){ var ro=owned.filter(function(o){ return o.c.id===r.c.id; })[0]; if(ro) ro.lines=ro.lines.concat(r.lines); else owned.push(ro={src:r.src,c:r.c,own:true,lines:r.lines}); r.src.row=ro; return false; }
     return true;
   });
 
-  ROWS={ready:ready,check:check,owned:owned,fix:fix,skipped:skipped,dupes:dupes};
+  // Rides this list has that the count doesn't, on coasters already in it.
+  var could=function(r){ return planOf(r.c,r.lines,true).rides>0; };
+  var more=owned.filter(could); more.forEach(function(r){ r.pick=true; });
+  owned=owned.filter(function(r){ return !r.pick; });
+  ROWS={ready:ready,check:check,more:more,owned:owned,fix:fix,skipped:skipped,dupes:dupes};
+  var every=parsed.filter(function(p){ return p.name; }), reps=[].concat(ready,check,more,owned,fix).some(function(r){ return (r.lines||[]).length>1; });
+  $('cntopt').hidden=!(every.some(function(p){ return p.n>1; })||reps);
+  $('usecnt').checked=!(COLS&&COLS.count>=0&&!COLS.countSure);
+  var dated=every.filter(function(p){ return p.d; });
+  $('dateopt').hidden=!dated.length; $('usedate').checked=true;
+  $('dswap').hidden=!(dated.length&&SLASHY);
+  $('dswap').textContent=DORDER==='dmy'?'Read them as month/day':'Read them as day/month';
   m.className='msg';
   // Just the count (Carter, 2026-10-04: "cut that to x coasters read"); which
   // column was which still decides everything, it just isn't narrated.
-  m.textContent=parsed.length+' coaster'+(parsed.length===1?'':'s')+' read.';
+  var uniq=[].concat(ready,check,more,owned,fix).length+skipped.length;
+  m.textContent=(uniq<parsed.length?parsed.length+' lines read, ':'')+uniq+' coaster'+(uniq===1?'':'s')+(uniq<parsed.length?'':' read')+'.';
   $('rankopt').hidden=!RANKED;
   if(!RANKED) $('rankme').checked=false;
   renderReview();
@@ -1113,11 +1326,11 @@ function rowHtml(r,i,kind){
       +'<span class="to" style="color:var(--muted)">already yours — '+esc(r.c.name)+'</span></div>';
   if(kind==='check'&&r.opts&&r.opts.length>1){
     var opts=r.opts.map(function(o){return '<option value="'+o.id+'"'+(o.id===r.c.id?' selected':'')+'>'+esc(o.name)+'</option>';}).join('');
-    return '<div class="irow">'+pick+src+'<select data-i="'+i+'">'+opts+'</select>'
+    return '<div class="irow">'+pick+src+'<select data-i="'+i+'">'+opts+'</select><span class="rn">'+esc(planText(r))+'</span>'
       +'<span class="why">'+esc(r.how)+'</span></div>';
   }
   return '<div class="irow">'+pick+src+'<span class="to">&rarr; '+esc(r.c.name)+'</span>'
-    +(kind==='check'?'<span class="why">'+esc(r.how)+'</span>':'')+'</div>';
+    +'<span class="rn">'+esc(planText(r))+'</span>'+(kind==='check'?'<span class="why">'+esc(r.how)+'</span>':'')+'</div>';
 }
 
 // The rides on offer for a fix row: everything at the park in its box, plus
@@ -1153,8 +1366,9 @@ function fixHtml(r,i){
     +'<input type="text" list="parklist" data-p="'+i+'" placeholder="Park" autocomplete="off" '
       +'value="'+esc(r.park||r.src.park||'')+'"'+((r.park||!(r.src.park))?'':' class="unknown"')+'>'
     +'<select data-f="'+i+'">'+fixOptions(r)+'</select>'
-    +'<span class="why">'+esc(r.why||'')+'</span></div>';
+    +'<span class="why">'+esc(whyOf(r))+'</span></div>';
 }
+function whyOf(r){ return [planText(r),r.why].filter(Boolean).join(' \u00b7 '); }
 // Repaint one fix row in place. A full re-render would collapse the buckets and
 // throw away the scroll position after every single pick, which makes going
 // through two hundred lines by hand unbearable.
@@ -1169,7 +1383,7 @@ function refreshFix(i){
   if(document.activeElement!==pk) pk.value=r.park||(r.typed!=null?r.typed:r.src.park)||'';
   pk.classList.toggle('unknown',!!(pk.value.trim()&&!r.park));
   el.querySelector('select').innerHTML=fixOptions(r);
-  el.querySelector('.why').textContent=r.why||'';
+  el.querySelector('.why').textContent=whyOf(r);
   tally();
 }
 function renderReview(){
@@ -1179,6 +1393,8 @@ function renderReview(){
       R.check.length===0&&!R.fix.some(function(r){ return !r.dup; }));
   if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','close, not exact — check or untick',
       R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
+  if(R.more.length) h+=bucket('b_more','',R.more.length,'More rides','already credits, with rides your count doesn\u2019t have',
+      R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), true);
   var nf=R.fix.filter(function(r){ return !r.dup; }).length, nd=R.fix.length-nf;
   if(nf) h+=bucket('b_fix','warn',nf,'Not found','pick the park and ride yourself',
       '<div class="fixbar">Nothing here goes in until you pick a ride. Not on the site at all? '
@@ -1219,7 +1435,7 @@ function setFixPark(r,park,typed){
     if(hit.c&&!r.c){ r.c=hit.c; r.pick=true; FIXES[r.key]=hit.c.id; }
     // Something the rider already has is resolved, but there is nothing to add —
     // leaving it ticked would promise a credit that never appears.
-    if(r.c&&OWNED[r.c.id]) r.pick=false;
+    if(r.c&&OWNED[r.c.id]) r.pick=planOf(r.c,r.lines).rides>0;
     r.why=r.c?(OWNED[r.c.id]?'already in the count'
                             :(hit.how==='exact'?'matched at '+park:hit.how))
              :(r.alts.length?'not at '+park:'pick one from '+park);
@@ -1258,7 +1474,7 @@ function wireFix(){
       if(sel.value==='__new__') return addMissing(r,i,sel);
       var c=sel.value?BY_ID[+sel.value]:null;
       r.c=c||null;
-      if(c){ r.park=c.park; r.pick=!OWNED[c.id]; FIXES[r.key]=c.id;
+      if(c){ r.park=c.park; r.pick=!OWNED[c.id]||planOf(c,r.lines).rides>0; FIXES[r.key]=c.id;
              r.why=OWNED[c.id]?'already in the count':'picked by hand'; }
       else { r.pick=false; delete FIXES[r.key]; r.why=r.park?'pick one from '+r.park:'no park yet'; }
       refreshFix(i);
@@ -1303,6 +1519,19 @@ function chosen(){
     if(r.pick&&r.c&&!ids[r.c.id]&&!OWNED[r.c.id]){ ids[r.c.id]=1; out.push(r.c.id); } }); });
   return out;
 }
+// Every ticked row as what it adds, one per coaster however many rows named it.
+function plans(){
+  var by={}, out=[];
+  ['ready','check','more','fix'].forEach(function(k){ (ROWS[k]||[]).forEach(function(r){
+    if(!r.pick||!r.c) return;
+    if(!by[r.c.id]) out.push(by[r.c.id]={c:r.c,lines:[]});
+    // Two different names for one ride, neither with a day or a number: one credit.
+    if(r.dup&&by[r.c.id].lines.length) return;
+    by[r.c.id].lines=by[r.c.id].lines.concat(r.lines); }); });
+  out.forEach(function(x){ x.p=planOf(x.c,x.lines); });
+  return out.filter(function(x){ return x.p.rides>0; });
+}
+function sumOf(ps){ var s={rides:0,dated:0}; ps.forEach(function(x){ s.rides+=x.p.rides; s.dated+=x.p.dated; }); return s; }
 // The list's order as a ranking (2026-12-13): by the numbers on the lines, a
 // line with none keeping its place after the one above. Every ride that is or
 // is about to be in the count; an unticked one is left out, since ranking a
@@ -1323,14 +1552,15 @@ function unresolved(){
   return (ROWS.fix||[]).filter(function(r){ return !r.c&&!r.dup; }).length;
 }
 function tally(){
-  var n=chosen().length, left=unresolved();
+  var n=chosen().length, left=unresolved(), sm=sumOf(plans());
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=$('rankme').checked?rankIds().length:0;
-  $('chosen').textContent=n+' selected'+(left?(' · '+left+' not found'):'');
+  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' not found'):'');
   $('rankn').textContent=RANKED?'('+rankIds().length+' ride'+(rankIds().length===1?'':'s')+')':'';
-  $('save').disabled=!n&&!rk;
-  $('save').textContent=n?(rk?'Add to count and save ranking':'Add to count'):'Save ranking';
+  $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
+  $('save').disabled=!sm.rides&&!rk;
+  $('save').textContent=sm.rides||!rk?(rk?'Add to count and save ranking':'Add to count'):'Save ranking';
 }
 
 function save(){
@@ -1353,31 +1583,48 @@ function save(){
           $('rankme').checked=false; run();
         }).catch(function(e){ $('save').disabled=false; $('msg').className='msg bad'; $('msg').textContent='Could not save the ranking: '+(e.message||e); });
       };
-      if(chosen().length) saveCredits(putRank); else putRank();
+      if(plans().length) saveCredits(putRank); else putRank();
     });
 }
 function saveCredits(after, asked){
-  var ids=chosen(), rider=$('rider').value, left=unresolved();
-  if(!ids.length) return;
-  if(!asked&&!confirm('Add '+ids.length+' coaster'+(ids.length===1?'':'s')+' to '+
+  var ps=plans(), n=chosen().length, sm=sumOf(ps), rider=$('rider').value, left=unresolved(), pl=function(k,w){ return k.toLocaleString()+' '+w+(k===1?'':'s'); };
+  if(!ps.length) return;
+  var und=sm.rides-sm.dated, what=n?pl(n,'coaster')+(sm.rides>n?' ('+pl(sm.rides,'ride')+')':''):pl(sm.rides,'ride');
+  if(!asked&&!confirm('Add '+what+' to '+
       (ME?'your':$('rider').options[$('rider').selectedIndex].text+"'s")+" count?\n\n"+
-      'They go in without dates, which is right for a list built from memory.'+
+      (!sm.dated?'They go in without dates, which is right for a list built from memory.'
+        :und?pl(sm.dated,'ride')+' with a date, '+und.toLocaleString()+' without.':'All with their dates.')+
       (left?('\n\n'+left+' line'+(left===1?'':'s')+' still have no ride picked and will NOT go in. '
              +'They stay on screen — nothing is lost if you cancel and finish them first.'):''))) return;
   $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Adding…';
-  // bulk: this is one import however many coasters it carries, so the feed
-  // records it as one line rather than a row per call (worker.js, recordImport).
-  api('POST','/api/rides',{user:rider,d:null,bulk:true,
-                           entries:ids.map(function(c){return {c:c,n:1};})})
-    .then(function(r){
-      ids.forEach(function(i){ OWNED[i]=true; });
-      $('msg').className='msg ok';
-      $('msg').innerHTML='Added '+r.added+' coaster'+(r.added===1?'':'s')+'. Now on <b>'+
-        r.credits.toLocaleString()+'</b>. <a href="/user/'+encodeURIComponent(rider)+'/credits">See the list →</a>';
-      if(after) return after();
-      run();
-    })
-    .catch(function(e){ $('save').disabled=false; $('msg').className='msg bad'; $('msg').textContent=String(e.message||e); });
+  var added=0, last=null;
+  // The count as it stands this second, then what the list has that it doesn't.
+  loadHave(rider).then(function(){
+    var dated=[], bare=[];
+    plans().forEach(function(x){
+      Object.keys(x.p.days).forEach(function(d){ dated.push({c:x.c.id,d:d,n:x.p.days[d]}); });
+      // One ride is the credit itself; past that, or on top of dated ones, they are extra.
+      if(x.p.und){ var has=OWNED[x.c.id]||x.p.dated; bare.push({c:x.c.id,d:null,n:1,extra:x.p.und-(has?0:1)}); }
+    });
+    dated.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
+    // In parts of about 800 rides, days first, one after another.
+    var parts=[], part=null, k=0;
+    dated.concat(bare).forEach(function(e){ var w=e.n+(e.extra||0); if(!part||k+w>800){ parts.push(part=[]); k=0; } part.push(e); k+=w; });
+    // bulk: this is one import however many calls it takes, so the feed records
+    // it as one line rather than a row per call (worker.js, recordImport).
+    return parts.reduce(function(go,es,i){ return go.then(function(){
+      if(parts.length>1) $('msg').textContent='Adding… '+Math.round(i/parts.length*100)+'%';
+      return api('POST','/api/rides',{user:rider,d:null,bulk:true,entries:es}).then(function(r){ added+=r.added; last=r; });
+    }); },Promise.resolve());
+  }).then(function(){
+    $('msg').className='msg ok';
+    $('msg').innerHTML='Added '+(added>n||!n?pl(added,'ride')+(n?' on '+pl(n,'new coaster'):''):pl(n,'coaster'))+'. '+(last?'Now on <b>'+
+      last.credits.toLocaleString()+'</b> credits. ':'')+'<a href="/user/'+encodeURIComponent(rider)+'/credits">See the list →</a>';
+    return loadHave(rider).catch(function(){}).then(function(){ if(after) return after(); run(); });
+  }).catch(function(e){
+    var m=String(e.message||e)+(added?' '+pl(added,'ride')+' went in; press Add again and only the rest is added.':'');
+    return loadHave(rider).catch(function(){}).then(function(){ run(); $('msg').className='msg bad'; $('msg').textContent=m; });
+  });
 }
 </script>
 </body>

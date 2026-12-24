@@ -394,6 +394,18 @@ async function main() {
       && rows(db, "SELECT * FROM rides WHERE user_slug='cole' AND coaster_id=95 AND d IS NULL").length === 2);
     r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", d: null, entries: [{ c: 96, extra: 99999 }] } });
     check("extra is clamped", rows(db, "SELECT * FROM rides WHERE user_slug='cole' AND coaster_id=96").length === 501);
+
+    // /import (2026-12-24): one bulk call carrying each entry's own day.
+    r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "max", d: null, bulk: true, entries: [
+      { c: 94, d: "2025-05-01", n: 2 }, { c: 94, d: "2025-05-02", n: 1 }, { c: 95, d: null, n: 1, extra: 3 }, { c: 94, d: null, n: 1, extra: 4 }] } });
+    check("a bulk call writes each entry on its own day, and the undated ones without",
+      r.data.added === 11 && rows(db, "SELECT * FROM rides WHERE user_slug='max' AND coaster_id=94 AND d='2025-05-01'").length === 2
+      && rows(db, "SELECT * FROM rides WHERE user_slug='max' AND coaster_id=94 AND d IS NULL").length === 4
+      && rows(db, "SELECT * FROM rides WHERE user_slug='max' AND coaster_id=95 AND d IS NULL").length === 4, JSON.stringify(r.data));
+    const imp = rows(db, "SELECT * FROM activity WHERE kind='import' AND actor='max'");
+    check("...as one feed line with both days", imp.length === 1 && JSON.parse(imp[0].detail).days.join() === "2025-05-01,2025-05-02", JSON.stringify(imp));
+    r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "max", d: null, bulk: true, entries: [{ c: 94, d: "5/1/2025", n: 1 }] } });
+    check("...and a malformed day on an entry is refused", r.status === 400);
   }
 
   console.log("\nDELETE /api/ride");
