@@ -149,7 +149,7 @@ Actions -> "Sync static JSON from D1" -> Run workflow   (or the GitHub connector
 git fetch origin main && git pull --ff-only origin main
 ```
 
-It debounces two minutes, then commits only what actually changed. A sync run
+Started by hand it runs at once (edits on the site gather for 20 minutes) and commits only what actually changed. A sync run
 that commits nothing means the snapshot was already current, which is also an
 answer.
 

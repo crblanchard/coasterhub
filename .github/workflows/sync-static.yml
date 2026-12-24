@@ -13,13 +13,14 @@ on:
   schedule:
     - cron: '47 22 * * 0'
 
-# Debounce. While you keep editing, each new ping starts a fresh run and cancels
-# the previous one, so only the run after your LAST edit survives. Together with
-# the wait step below, that means a whole editing session collapses into a single
-# commit, landing ~2 minutes after you stop.
+# One at a time. A ping while one waits just queues behind it (and replaces any
+# other queued one), so a busy evening is one commit about every 20 minutes. It
+# used to cancel the waiting run instead: with riders saving every few seconds
+# on 2026-12-23, 99 runs in a row were cancelled and nothing synced for hours.
+# Runs started by hand have their own line and do not wait.
 concurrency:
-  group: sync-static
-  cancel-in-progress: true
+  group: sync-static-${{ github.event_name == 'repository_dispatch' && 'edits' || 'now' }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -34,10 +35,9 @@ jobs:
         with:
           node-version: '20'
 
-      # Wait for edits to settle. If another edit lands during this window, the
-      # concurrency rule above cancels this run and the timer starts over.
-      - name: Debounce (wait 2 min for edits to settle)
-        run: sleep 120
+      - name: Let edits gather (20 minutes; not when started by hand)
+        if: github.event_name == 'repository_dispatch'
+        run: sleep 1200
 
       - name: Pull the latest data from the live site
         run: node tools/sync-static.mjs https://coasterhub.org
