@@ -7183,7 +7183,7 @@ Carter: "lets do it tonight. maybe 11pm pacific ONLY IF there's no activity for 
 OLD = d4742d82-f606-498a-8520-bcbfec7dcf91 (live now). NEW = 07f434f1-8f92-471e-8f7b-5f760d03c735 (`coasterhub-live2`, empty).
 Practice = a32e95cc-0b5b-405e-bac5-20880225d17a. Workflow `copy-database.yml` (steps copy/compare/rewind/status, `expect` = db/paused|open).
 Rehearsed on the practice copy: copy + compare identical, rewind and forward both exact. STOP at anything unexpected; never retry a denied step.
-0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 5 minutes (Carter, that evening: "5 min no activity"; it was 10). Else look again every 5 minutes until
+0. Quiet? On OLD: no `activity.at`, `rides.added` or `sessions.created` in the last 10 minutes (Carter, that evening: "10 is good", and midnight Pacific). Else look again every 10 minutes until
    1 am Pacific (09:00 UTC; the nightly backup is set for 08:17 but GitHub starts it around 14:00-18:00: check none is running first), then give up for the night. status expect=original/open. NEW empty.
 1. wrangler.jsonc SAVES_PAUSED = now + 15 min (UTC ISO; lifts itself; Carter: "bring it back in maybe 15 if there's an issue"). Never extend it. Push main, wait for the deploy, then
    `step=copy target=NEW expect=original/paused`. Must say ALL THE SAME. If not: SAVES_PAUSED "0", push, stop.
