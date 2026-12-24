@@ -5185,6 +5185,54 @@
     return m ? '<span class="sg"><span class="sgi">' + searchEsc(m) + '</span></span>' : "";
   }
 
+  // The photo card: any one of these coasters at random, wherever it ranks or
+  // if it doesn't (Carter, 2026-12-24: "truly random could be fun even if it's a
+  // lower ranked one"). Up to twelve are asked for until one has a photo, then the
+  // card goes. On maker, model, category and location pages. Its frame is held meanwhile so the list does not jump.
+  function spotlight(wrap, cs){
+    if(!wrap) return;
+    wrap.innerHTML='<a class="spot"></a><p class="spotcred"></p>';
+    var el=wrap.firstChild, esc=searchEsc, seen={}, list=[];
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    wrap.hidden=false;
+    Promise.all([globalTally(), you().catch(function(){ return null; })]).then(function(r){
+      var g=r[0]||{}, Y=r[1];
+      // A moved ride once, as its home row when that is on the page.
+      cs.slice().sort(function(a,b){ return (rideKey(b)==b.id)-(rideKey(a)==a.id); }).forEach(function(c){
+        var k=rideKey(c); if(seen[k]) return; seen[k]=1;
+        list.push({ c:c, k:k, pos:(g[k]&&g[k].pos)||null });
+      });
+      var order=shuffle(list).slice(0,12);
+      (function tryAt(n){
+        if(n>=order.length){ wrap.hidden=true; return; }
+        var x=order[n], c=x.c;
+        fetch('/api/coaster-photo?many=1&id='+c.id).then(function(q){ return q.ok?q.json():null; }).then(function(j){
+          // The card is wide: Carter's pick, else the first wide photo, else the first.
+          var ps=(j&&j.photos)||[], p=(j&&j.picked&&ps[0]) || ps.filter(function(q){ return q.width && q.height && q.width>=q.height; })[0] || ps[0];
+          if(!p) return tryAt(n+1);
+          // The same sizes to fall back through as Home's card.
+          var steps=[photoSize(p.thumb||p.url,1280), photoSize(p.thumb||p.url,960), p.thumb, p.url]
+            .filter(function(v,i,a){ return v && a.indexOf(v)===i; }), si=0;
+          (function next(){
+            if(si>=steps.length) return tryAt(n+1);
+            var u=steps[si++], img=new Image(), timer=setTimeout(function(){ img.onload=img.onerror=null; next(); }, 8000);
+            img.alt=''; img.referrerPolicy='no-referrer';
+            img.onerror=function(){ clearTimeout(timer); next(); };
+            img.onload=function(){
+              clearTimeout(timer);
+              var my=Y && Y.rank && (Y.rank[c.id]||Y.rank[x.k]);
+              el.href=coasterHref(c);
+              el.innerHTML=(x.pos ? '<span class="sno">#'+x.pos+'<small>Global'+(my?' \u00b7 your #'+my:'')+'</small></span>' : '')
+                +'<span class="stx"><b>'+esc(c.name)+'</b><span>'+esc(parkName(c.park))+'</span></span>';
+              el.insertBefore(img, el.firstChild);
+              wrap.lastChild.innerHTML=photoCredit(p,40);
+            };
+            img.src=u;
+          })();
+        }).catch(function(){ tryAt(n+1); });
+      })(0);
+    }).catch(function(){ wrap.hidden=true; });
+  }
   function rankSection(el, cs, opts) {
     if (!el) return;
     opts = opts || {};
@@ -5943,7 +5991,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
