@@ -7160,3 +7160,8 @@ theirs). `SAVES_PAUSED=1` on the Worker pauses writes if a rewind is ever needed
 
 "Nobody has it saved" on the Added by riders tab meant the rider was mid-import: the coaster joins the list when they
 press Add, their credit when they finish. Approving changes neither.
+
+### Import reads "Ride - Park" (2026-12-24)
+Carter's pasted ranking ("Lost Gravity - Walibi Holland") came back all Not found: only "Ride @ Park" was split. `ridePark`
+in import.html also takes a dash, bar, comma, "at", brackets, or the park first. A side counts as the park only when the site
+has it (or a near typo that has the ride); once half a list is written that way, unknown parks are split too (`listSep`).

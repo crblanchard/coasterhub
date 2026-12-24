@@ -431,6 +431,35 @@ function countHead(line,park){
   if(findPark(m[1])) return m[1];
   return m[2]&&!findCoaster(m[1],park||'').c&&!findAnywhere(m[1]).list.length?m[1]:null;
 }
+// One line holding the ride AND its park: "Lost Gravity - Walibi Holland" (Carter,
+// 2026-12-24: "Why didn't this work"), and the same with @, "at", a comma, a bar or the
+// park in brackets, or the park first. A side only counts as the park when it is one on
+// the site, or (typo) nearly one that has that ride. A line that is a park's or a
+// coaster's own name is left whole.
+var SEPS=[/\s@\s/g,/\s[-\u2013\u2014]\s/g,/\s*\|\s*/g,/,\s*/g,/\sat\s/gi];
+function cuts(line,re){
+  var out=[], m; re.lastIndex=0;
+  while((m=re.exec(line))){ var a=line.slice(0,m.index).trim(), b=line.slice(m.index+m[0].length).trim(); if(a&&b) out.push([a,b]); }
+  return out.reverse();   // the last one first: "Xpress - Platform 13 - Walibi Holland"
+}
+function ridePark(line){
+  if(findPark(line)||BY_NAME[squash(line)]) return null;
+  var all=[], i, br=/^(.*\S)\s*[(\[]([^()\[\]]+)[)\]]$/.exec(line);
+  SEPS.forEach(function(re){ all=all.concat(cuts(line,re)); });
+  if(br) all.push([br[1],br[2].trim()]);
+  for(i=0;i<all.length;i++) if(findPark(all[i][1])) return {name:all[i][0],park:all[i][1]};
+  for(i=0;i<all.length;i++) if(findPark(all[i][0])&&findCoaster(all[i][1],all[i][0]).c) return {name:all[i][1],park:all[i][0]};
+  for(i=0;i<all.length;i++){ var n=nearPark(all[i][1]); if(n&&findCoaster(all[i][0],n).c) return {name:all[i][0],park:n}; }
+  return null;
+}
+// Once a list is clearly written that way, its lines at a park we don't have are cut
+// the same way, so they ask about the park instead of reading as one long ride name.
+function listSep(lines){
+  var n=lines.filter(function(l){ return l.trim(); }).length;
+  return SEPS.slice(0,3).filter(function(re){
+    var k=lines.filter(function(l){ return cuts(l,re).some(function(c){ return findPark(c[1]); }); }).length;
+    return k>=2&&k>=n*0.5; })[0]||null;
+}
 function parseText(text){
   var lines=String(text).replace(/\r\n?/g,'\n').split('\n');
   var out=[], park=null, dflt=null;
@@ -468,7 +497,7 @@ function parseText(text){
   if(!useTabs&&/\b(coasters|credits?|rankings?|ranked|coaster (list|count|log)|(list|count) of)\b/i.test(countHead(title)||title)&&!/^#?\d{1,4}[.)]/.test(title)
      &&!findPark(title)&&!BY_NAME[squash(title)]) lines.splice(ti,1);
 
-  var blockStart=true;
+  var blockStart=true, sep=useTabs?null:listSep(lines);
   lines.forEach(function(raw){
     if(!raw.trim()){ blockStart=true; return; }
     if(useTabs){
@@ -491,8 +520,9 @@ function parseText(text){
     if(nm){ rk=+nm[1]; line=line.slice(nm[0].length); }
     if(!line){ return; }
     var wasStart=blockStart; blockStart=false;
-    var atP=line.split(' @ ');
-    if(atP.length===2&&findPark(atP[1].trim())){ out.push({park:atP[1].trim(),name:atP[0].trim(),rank:rk}); return; }
+    var rp=rk==null&&countHead(line,park)?null:ridePark(line);
+    if(!rp&&sep&&!(rk==null&&countHead(line,park))&&!findPark(line)&&!BY_NAME[squash(line)]){ var ct=cuts(line,sep)[0]; if(ct) rp={name:ct[0],park:ct[1]}; }
+    if(rp){ out.push({park:rp.park,name:rp.name,rank:rk}); return; }
     if(rk==null&&findPark(line)){ park=line; return; }   // a bare park name is a heading
     var ch=rk==null?countHead(line,park):null;
     if(ch){ park=ch; return; }
