@@ -4791,7 +4791,7 @@
     var wrap = document.createElement("div");
     wrap.className = "chdlg"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true");
     wrap.innerHTML = '<div class="chdlg-box"><b style="display:block;font-size:1.05rem;line-height:1.3">Delete ' + searchEsc(nice) + '?</b>'
-      + '<span style="display:block;color:var(--muted);font-size:.86rem;margin-top:6px">' + searchEsc(b.getAttribute("data-t") || "") + '. Every ride logged that day comes off your count. A coaster you rode only that day leaves your credits too.</span>'
+      + '<span style="display:block;color:var(--muted);font-size:.86rem;margin-top:6px">' + searchEsc(b.getAttribute("data-t") || "") + '. Every ride logged that day comes off your count. A coaster you rode only that day leaves your credits and ranking too.</span>'
       + '<p id="dd_msg" style="color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em"></p>'
       + '<div class="chdlg-acts"><button type="button" id="dd_no" style="font:inherit;font-weight:600;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer">Cancel</button>'
       + '<button type="button" id="dd_yes" style="font:inherit;font-weight:700;background:var(--bad);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer">Delete day</button></div></div>';

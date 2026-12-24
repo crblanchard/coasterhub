@@ -1345,7 +1345,7 @@ async function adminPushBody(env, kind, actor, detail) {
   }
   if (actor) {
     if (kind === "ranking") out.push(num(d.total || 0) + " ranked total");
-    const t = await env.DB.prepare("SELECT COUNT(DISTINCT coaster_id) AS credits, COUNT(*) AS rides FROM rides WHERE user_slug = ?").bind(actor).first();
+    const t = await userTotal(env, actor);
     if (t && t.rides) { out.push(count(t.credits, "credit") + (out.length ? " total" : "")); if (out.length === 1 && t.rides > t.credits) out.push(count(t.rides, "ride")); }
     else if (!out.length) out.push("No credits yet");
   }
@@ -3539,6 +3539,7 @@ async function editDay(env, b) {
   // After the reconcile, so the new rows move with the day too.
   if (moved) batch.push(env.DB.prepare("UPDATE rides SET d = ? WHERE user_slug = ? AND d = ?").bind(to, slug, d));
   if (batch.length) await env.DB.batch(batch);
+  if (removed) await unrankGone(env, slug, [...held.keys()].filter((c) => !want.has(c)));
 
   const after = [...want.values()].reduce((a, n) => a + n, 0);
   await recordActivity(env, "day_edited", {
@@ -3551,6 +3552,35 @@ async function editDay(env, b) {
   // numbers every other write reports; the day's own count is `onDay`. Not
   // `rides: after` — that name is taken by the total and the spread would win.
   return { added, removed, moved, onDay: after, coasters: ids.length, ...(await userTotal(env, slug)) };
+}
+
+// A ride that has just left a rider's credits leaves their ranking too (Carter,
+// 2026-12-24: "rides need to be pulled from rankings if theyre not on credit
+// list"), and the places below close up. `ids`: the coasters a write took rides
+// off; one still ridden, here or at another stop of the same ride, stays put.
+async function unrankGone(env, slug, ids) {
+  ids = [...new Set((ids || []).map(Number))].filter((i) => Number.isInteger(i) && i > 0);
+  if (!slug || !ids.length) return 0;
+  const ridden = "SELECT 1 FROM rides r WHERE r.user_slug = k.user_slug AND ";
+  const gone = [];
+  for (let i = 0; i < ids.length; i += SQL_VARS - 1) {
+    const part = ids.slice(i, i + SQL_VARS - 1), head = "SELECT k.coaster_id AS c, k.pos AS pos FROM rankings k WHERE k.user_slug = ? AND k.coaster_id IN (" +
+      part.map(() => "?").join(",") + ") AND NOT EXISTS (" + ridden + "r.coaster_id = k.coaster_id)";
+    let got;
+    try {
+      got = await env.DB.prepare(head + " AND NOT EXISTS (" + ridden + "r.coaster_id IN (SELECT b.coaster FROM same_ride a JOIN same_ride b ON b.ride = a.ride WHERE a.coaster = k.coaster_id))").bind(slug, ...part).all();
+    } catch (e) { got = await env.DB.prepare(head).bind(slug, ...part).all(); }   // same_ride not there yet
+    gone.push(...got.results);
+  }
+  if (!gone.length) return 0;
+  gone.sort((a, b) => b.pos - a.pos);   // from the bottom, so each place is still right when its turn comes
+  const batch = [];
+  for (const g of gone) {
+    batch.push(env.DB.prepare("DELETE FROM rankings WHERE user_slug = ? AND coaster_id = ?").bind(slug, g.c));
+    batch.push(env.DB.prepare("UPDATE rankings SET pos = pos - 1 WHERE user_slug = ? AND pos > ?").bind(slug, g.pos));
+  }
+  await env.DB.batch(batch);
+  return gone.length;
 }
 
 // "Edit undated ride count" (Carter, 2026-12-24): { user, coaster_id, was, n }
@@ -6104,6 +6134,7 @@ export default {
         const b = await request.json();
         if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
         await env.DB.prepare("DELETE FROM rides WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run();
+        await unrankGone(env, b.user, [b.coaster_id]);
         try { await env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run(); } catch (e) {}
         return afterWrite(ctx, env, request, json({ ok: true }));
       }
@@ -6157,12 +6188,13 @@ export default {
         const i = Number(b && b.i);
         if (!Number.isInteger(i) || i <= 0) return err(400, "need i (ride row id)");
         const row = await env.DB.prepare(
-          "SELECT r.user_slug AS slug, c.name AS name FROM rides r " +
+          "SELECT r.user_slug AS slug, r.coaster_id AS c, c.name AS name FROM rides r " +
           "LEFT JOIN coasters c ON c.id = r.coaster_id WHERE r.id = ?"
         ).bind(i).first();
         if (!row) return err(404, "no such ride");
         if (!mayWriteRider(request, env, row.slug, acct)) return err(401, "unauthorized");
         await env.DB.prepare("DELETE FROM rides WHERE id = ?").bind(i).run();
+        await unrankGone(env, row.slug, [row.c]);
         await recordActivity(env, "ride_removed", { actor: row.slug, subject: row.name });
         return afterWrite(ctx, env, request, json({ ok: true, ...(await userTotal(env, row.slug)) }));
       }

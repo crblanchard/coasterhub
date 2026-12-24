@@ -3340,6 +3340,29 @@ async function main() {
     check("push: signing out removes the phone", r.status === 200 && rows(db, "SELECT 1 FROM push_tokens WHERE token='t-ann'").length === 0);
   }
 
+  // ---- a ride that leaves the credits leaves the ranking (2026-12-24) -------
+  {
+    const db = freshDb();
+    const eve = await signedUp(db, "un@x.y", "Un Rank");
+    const u = rows(db, "SELECT slug FROM accounts WHERE email='un@x.y'")[0].slug;
+    db.exec("INSERT INTO coasters (id,name,park,type) VALUES (9101,'A1','UP','Steel'),(9102,'A2','UP','Steel'),(9103,'A3','UP','Steel'),(9104,'A4','UP','Steel'),(9105,'A5','UP2','Steel')");
+    db.exec("CREATE TABLE IF NOT EXISTS same_ride (coaster INTEGER PRIMARY KEY, ride INTEGER NOT NULL)");
+    const ride = (c, d) => db.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").run(u, c, d);
+    const set = () => { db.exec("DELETE FROM rides; DELETE FROM rankings; DELETE FROM same_ride"); [9101, 9102, 9103, 9104].forEach((c, i) => { ride(c, "2020-01-01"); db.prepare("INSERT INTO rankings VALUES (?,?,?)").run(u, c, i + 1); }); };
+    const list = () => rows(db, "SELECT coaster_id c, pos FROM rankings ORDER BY pos").map((x) => x.pos + ":" + x.c).join(" ");
+    set(); await call(db, "DELETE", "/api/credit", { cookie: eve, body: { user: u, coaster_id: 9102 } });
+    check("unrank: removing a credit takes it off the ranking and closes the gap", list() === "1:9101 2:9103 3:9104", list());
+    set(); ride(9103, null); await call(db, "PUT", "/api/day", { cookie: eve, body: { user: u, d: "2020-01-01", to: "2020-01-01", entries: [{ c: 9104, n: 1 }] } });
+    check("...emptying a day takes only the ones left with no ride", list() === "1:9103 2:9104", list());
+    set(); db.exec("INSERT INTO same_ride VALUES (9101,9101),(9105,9101)"); ride(9105, null);
+    await call(db, "DELETE", "/api/credit", { cookie: eve, body: { user: u, coaster_id: 9101 } });
+    check("...one still ridden at its other park stays", list() === "1:9101 2:9102 3:9103 4:9104", list());
+    set(); { const i = rows(db, "SELECT id FROM rides WHERE coaster_id=9104")[0].id; await call(db, "DELETE", "/api/ride", { cookie: eve, body: { i } }); }
+    check("...undoing the only ride too", list() === "1:9101 2:9102 3:9103", list());
+    set(); await call(db, "PUT", "/api/day", { cookie: eve, body: { user: u, d: "2020-01-01", to: "2020-01-02", entries: [9101, 9102, 9103, 9104].map((c) => ({ c, n: 1 })) } });
+    check("...moving a day changes nothing", list() === "1:9101 2:9102 3:9103 4:9104", list());
+  }
+
   // ---- the name and bio filter (2026-10-30) --------------------------------
   {
     const db = freshDb();
