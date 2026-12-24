@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-24T23:06:58Z",
-      "text": "The import page now spells out what it takes (credit lists, ranked lists, ride counts) and matches close and former park and ride names. Also: search on the Global list and a Stats page."
+      "at": "2026-12-24T23:40:32Z",
+      "text": "Importing a list asks if it's in order and can save it as your ranking, matches close and former names, and lets you pick by park to fix a match. Also: search on the Global list and a Stats page."
     },
     {
       "at": "2026-12-24T06:23:22Z",

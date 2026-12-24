@@ -56,9 +56,27 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   const H="Coaster\tPark\n";
   for(const [l,w] of [["Montana Rusa\tLa Feria de Chapultepec","Montaña Rusa @ Aztlán Parque Urbano"],["Dragon Coaster\tEnergylandia","Dragon Roller Coaster @ Energylandia"],["Mayan\tEnergylandia","Roller Coaster Mayan @ Energylandia"],["Formula\tEnergylandia","Formuła @ Energylandia"],["Karacho\tTripsdrill","Karacho @ Erlebnispark Tripsdrill"],["Raptor\tCedar Point Amusement Park","Raptor @ Cedar Point"]]){
     const g=await m(H+l); ok("close name: "+l.replace("\t"," @ "),/^(ready|check|more|owned):/.test(g)&&g.endsWith(w),g); }
-  await m(H+"Crazy Mouse\tFantasy Island"); const g=await p.$$eval('select[data-f] optgroup',x=>x.map(o=>o.label+" "+o.children.length)); ok("an unknown park offers the rides of parks like it",g.filter(x=>/^Fantasy Island/.test(x)).length>=3&&/^(Elsewhere)/.test(g[g.length-1]),g.join(" | "));
+  await m(H+"Zebra Zoom\tFantasy Island"); const g=await p.$$eval('select[data-f] optgroup',x=>x.map(o=>o.label+" "+o.children.length)); ok("an unknown park offers the rides of parks like it",g.filter(x=>/^Fantasy Island/.test(x)).length>=3&&g.length<9,g.join(" | "));
   for(const l of ["Rampage\tThe Big Sheep","Batman The Ride\tSix Flags","Boomerang\tFun Park","Raptor\tCedar"]){ const g=await m(H+l); console.log("       "+l.replace("\t"," @ ")+" -> "+g); }
 }
+// "Is this list in order?" (Carter, 2026-12-24)
+{ const asked=()=>p.evaluate(()=>!document.getElementById("askrank").hidden), H="Coaster\tPark\n";
+  const L=H+"Steel Vengeance\tCedar Point\nFury 325\tCarowinds\nMaverick\tCedar Point\nTaron\tPhantasialand\nHelix\tLiseberg\nFury 325\tCarowinds\nMontu\tBusch Gardens Tampa";
+  await add(L); ok("a mixed list is asked about",await asked()); await p.click("#rk_yes");
+  const r=await p.evaluate(()=>[rankIds().map(i=>BY_ID[i].name).join(),document.getElementById("save").textContent]); ok("yes ranks it in its own order, a repeat once",r[0]==="Steel Vengeance,Fury 325,Maverick,Taron,Helix,Montu"&&/ranking/.test(r[1]),r.join(" / "));
+  await p.click("#rk_no"); ok("no saves no ranking",!/ranking/.test(await p.textContent("#save")));
+  await p.click("#rk_yes"); await save(); await p.waitForFunction(()=>/ranking of 6/.test(document.getElementById("msg").textContent),null,{timeout:15000}).catch(()=>{});
+  const o=await p.evaluate(async()=>(await (await fetch("/api/rankings/"+document.getElementById("rider").value,{cache:"no-store"})).json()).order.length); ok("...saved, and not asked again",o===6&&!(await asked()),o+" "+await asked());
+  await add("Cedar Point\nRaptor\nGemini\nMaverick\nCarowinds\nFury 325\nAfterburn"); ok("a list set out by park is not",!(await asked()));
+}
+// "Change" on a partial match: pick by park (Carter, 2026-12-24)
+{ await add("Coaster\tPark\nDragon Coaster\tEnergylandia\nRaptor\tCedar Point");
+  await p.click("[data-chg]"); await p.fill("input[data-p]","cedar po"); await p.click('.psug button[data-park="Cedar Point"]');
+  const o=await p.$$eval("select[data-f] > option",x=>x.map(y=>y.textContent)); ok("changing the park offers its rides",o.includes("Magnum XL-200"),o.join());
+  await p.selectOption("select[data-f]",{label:"Magnum XL-200"});
+  const c=()=>p.evaluate(()=>[...plans().map(x=>x.c.name),document.querySelector("#b_check .n").textContent,unresolved()].join());
+  const a1=await c(); await p.evaluate(()=>run()); const a2=await c(); ok("...and the pick stays, checked again too",/Magnum XL-200/.test(a1)&&/,1,0$/.test(a1)&&a1.split(",").sort().join()===a2.split(",").sort().join(),a1+" / "+a2);
+  await add("Coaster\tPark\nZebra Zoom\tFeria Chapultepec"); await p.focus("input[data-p]"); ok("an unknown park suggests ones like it",/Aztl/.test(await p.textContent(".psug")),await p.textContent(".psug")); }
 const free=await p.evaluate(()=>{ const u=new Set(Object.keys(OWNED).map(Number)); const by=Object.keys(BY_PARK).map(k=>[k,BY_PARK[k].filter(c=>!u.has(c.id)&&!c.closed&&(c.yr||9999)<2010&&/^[A-Za-z ]+$/.test(c.name)&&BY_NAME[squash(c.name)].length===1)]).filter(x=>x[1].length>=4&&/^[A-Za-z ]+$/.test(x[0]))[0]; return {park:by[0],names:by[1].map(c=>c.name)}; });
 const [A,Bb,C,D]=free.names, K=free.park; console.log("  using "+K+": "+[A,Bb,C,D].join(", "));
 await add([K,...Array(20).fill(A),Bb+" x7",C].join("\n"));
