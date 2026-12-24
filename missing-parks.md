@@ -453,3 +453,10 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Sould Park (Leganés, Spain): estimated pin, Av. Gran Bretaña (569)
 - Burlington Amusement Park (Burlington, Prince Edward Island, Canada): "Roller Coaster", Allan Herschell Little Dipper, later Swing's Safari Express at Shining Waters (2007-2017). No dates yet (569)
 - Estimated pins (570): Highlands Outpost (Scaly Mountain NC), Track Family Fun Park (Myrtle Beach), Beverland (Maaseik), Cracow Eye (Kraków), Plaza de Juegos (Córdoba, Argentina), Parque Japonés (Buenos Aires)
+
+## Traveling US operators still to add (2026-12-24)
+- Source: rec.roller-coaster "Traveling North America Coasters 2023" (groups.google.com, now allowed). About 50 small operators with one
+  kiddie coaster each, plus rides missing at Deggeller, Reithoffer, Strates and North American Midway. Check each on the operator's own site.
+- Left out of 576 (fan list only): Fernandez's Dragon Coaster and Mini-Coaster, Drew's Orient Express, Murphy Brothers' Dragon Wagon and
+  Sooper Jet, Rockwell's second Orient Express.
+- Maybe duplicates: Helm & Sons "Raptor Coaster" (1197) = Ray Cammack's Raptor (1172)?; Little D at Race World (4963) = Island in Pigeon Forge (4334)?
