@@ -442,12 +442,15 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Celebration Station (Clearwater, Florida), added 2026-12-24: pin estimated.
 - Craig's Cruisers (Wyoming) (Michigan) and Track Family Fun Park (Gulf Shores) (Alabama), added 2026-12-24: pins estimated from the street addresses.
 
-## Travelling shows short of coasters (Zach S, 2026-12-24): need Carter's RCDB screenshots
-- Deggeller Attractions (we have Flitzer, Klondike, RipTide). Coasterpedia also names Mind Bender (L&T Wild Mouse, 2013 to 2023 or earlier,
-  now Primetime Carnival's Wild Mouse, first Pedro's Mouse at Pedroland Park), Orient Express (Wisdom) and Wacky Worm, undated.
-- Reithoffer Shows (we have Galaxy, Racing, Wild Mouse). Bannister names Iron Dragon, Western Mouse and two Orient Expresses.
-- Strates Shows (we have Zyklon). Coasterpedia also names Go Gator and Wacky Worm, undated.
+## Travelling shows (checked 2026-12-24, migration 594)
+- Filled from the operators' own ride lists: Deggeller, Reithoffer, Strates, North American Midway, Powers, Oscar Bruch.
+  Fernandez, Rockwell, Mighty Thomas and Stewart already match theirs.
+- On fan lists only, so not added: NAME's Orient Express, Dragon Wagon and Mad Mouse; Deggeller's Spinning Coaster; Reithoffer's Rampage;
+  Drew's Orient Express; Murphy Brothers' Dragon Wagon and Sooper Jet. No own ride list found: Rainbow, Funtastic, Drew, Murphy.
+- Relocation stops not in the database: Pedroland Park (Dillon SC; Pedro's Mouse 2001-2002, now Primetime's Wild Mouse) and Gorky Park
+  (Moscow; Euro-Star 2008-2011). Oscar Bruch and Fritz Kinzler also shared the first Looping Star (1978).
 - The Track, Gulf Shores: Bannister lists an SBF spinner from 2017 to before the 2020 one, location unclear.
+- RCDB has 44 Chinese "People's Park"s (Carter, 2026-12-24): Carter said not to add the rest yet. We have Shanghai ("People's Park") and "People's Park (Chengdu)" (pin estimated, 595).
 
 - Sports Plus Entertainment Center (Lake Grove, NY): estimated pin, 110 New Moriches Road (567)
 - Sould Park (Leganés, Spain): estimated pin, Av. Gran Bretaña (569)
@@ -458,7 +461,7 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 
 ## Traveling US operators still to add (2026-12-24)
 - Source: rec.roller-coaster "Traveling North America Coasters 2023" (groups.google.com, now allowed). About 50 small operators with one
-  kiddie coaster each, plus rides missing at Deggeller, Reithoffer, Strates and North American Midway. Check each on the operator's own site.
+  kiddie coaster each. Check each on the operator's own site.
 - Left out of 576 (fan list only): Fernandez's Dragon Coaster and Mini-Coaster, Drew's Orient Express, Murphy Brothers' Dragon Wagon and
   Sooper Jet, Rockwell's second Orient Express.
 - Maybe duplicates: Helm & Sons "Raptor Coaster" (1197) = Ray Cammack's Raptor (1172)?; Little D at Race World (4963) = Island in Pigeon Forge (4334)?
@@ -468,6 +471,6 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
   (Saarbrücken), Freizeitpark Bell, Lütge Land, Rømø Lege & Hesteland, Der Wilde Berg (Mautern), Marielyst Familiepark & Aqualand, Nordsjællands
   Sommerpark, Pfiff-Erlebnispark, Salzberger Erlebnispark, Freizeit- und Miniaturpark Allgäu, Funhall Mering, Familienpark Villingen-Schwenningen.
 - Left out, not confirmed: Freizeitzentrum Stubenberg (unnamed, 1990) and Spielpark Leutasch (Pendelbahn, 1989), status unknown since 2011;
-  a second Butterfly at Freizeitpark Lochmühle (1995 or 1998) and a second Adlerflug; Bayern-Park's at LandErlebnis Janßen (still "under construction");
+  Bayern-Park's at LandErlebnis Janßen (still "under construction");
   Ferrari Land and Kinderland Yabadoo (Luna Loop) on coaster.cloud only; Cavallino Matto's after it went to Fantasiland.
 - Status not checked since 2011: Der Wilde Berg (2002). RCDB counts 103.
