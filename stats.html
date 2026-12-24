@@ -208,8 +208,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   var tall=function(l){ return l.sort(function(a,b){ return b.h-a.h || a.id-b.id; }).slice(0,10); };
   D.one=tall(one); D.none=tall(none); D.ones=Object.keys(all).filter(function(k){ return all[k]===1; }).length;
   // Everyone's #1. A list of under five has no favorite worth counting.
-  var picks={}, lists=0, ranked=0;   // ranked: places on everyone's lists, as /admin counts it
-  (r[3]||[]).forEach(function(x){ if(x.slug===TEST) return; var o=(x.order||[]).filter(function(id){ return BY[id]; }); ranked+=o.length; if(o.length<5) return; lists++;
+  var picks={}, lists=0, ranked=0, onlist={};   // ranked: places on everyone's lists, as /admin counts it
+  (r[3]||[]).forEach(function(x){ if(x.slug===TEST) return; var o=(x.order||[]).filter(function(id){ return BY[id]; }); ranked+=o.length; o.forEach(function(id){ onlist[CoasterHub.rideKey(BY[id])]=1; }); if(o.length<5) return; lists++;
     var k=CoasterHub.rideKey(BY[o[0]]); picks[k]=(picks[k]||0)+1; });
   var a=D.T, got=Object.keys(all).length;
   // Everyone signed up, rides logged or not, the test account too (Carter, 2026-12-24: "should be 414").
@@ -224,7 +224,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
     .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div>';
   $('top').innerHTML=coasterRows(top10(picks),function(n){ return '<b>'+nf(n)+'</b> list'+(n===1?'':'s'); })||NONE;
   fold('top');
-  $('s_top').textContent='What '+pl(lists,'rider')+' put at the top of their ranking.';
+  $('s_top').textContent='What '+pl(lists,'rider')+' put at the top of their ranking. '+pl(Object.keys(onlist).length,'different coaster')+' made somebody\u2019s list.';
   draw(); rare();
   $('wait').hidden=true; $('ui').hidden=false;
 }).catch(function(){ $('wait').textContent='Couldn\u2019t load the stats. Try again in a minute.'; });
