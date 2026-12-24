@@ -7205,3 +7205,12 @@ Rehearsed on the practice copy: copy + compare identical, rewind and forward bot
 Carter: "How about 3 until 200 4 until 300 etc". MIN in `globalScores` (app.js) is 2 + floor(lists / 100); it had been 1 + floor(lists / 50),
 which went to 4 when the 150th list arrived on Dec 23. A coaster page short of the bar says "needs N+ for a Global ranking", and
 /how-rankings-work reads the number live. Home's Friends shows 20, then "+20 more".
+
+### 2026-12-24: the skyline is a cutout of a real Cedar Point photo
+Carter sent Peninsula of Thrills' sunset photo, turned down a hand trace ("coaster alignments are kinda crazy. Maybe instead of drawing try to
+just take skyline out and make everything the same color"), then: "Let's send it with light mode/dark mode. Sunset maybe later".
+`skyline-park-day.webp` (#1b5f73) and `skyline-park-night.webp` (#8a93c9), 852x440, are the same alpha in two flat colours: for another colour
+(the sunset idea was #24141f on `#2b2140 0%,#6a3550 40%,#c8604a 72%,#f4a24f 100%`), take the alpha from either. Raptor's lift at the left and
+GateKeeper's drop at the right run past the photo's edges and are drawn on. /about credits the photo. Gone with the drawn skyline: the train that
+ran round it after a new credit (it needed the drawing's track) and the December lights. The old drawings (skyline-paint-*.svg,
+tools/make-skyline.py) are still here to go back to. Every page's phone band draws it at 56px in both themes (light was 72 and touched the words).

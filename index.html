@@ -12,7 +12,7 @@
 <base href="/">
 <title>Coaster Hub — Track your coaster count</title>
 <meta name="description" content="Keep track of your roller coaster count — every credit, every reride, every park — and see it as maps, records and charts.">
-<link rel="stylesheet" href="/style.css?v=20261224a">
+<link rel="stylesheet" href="/style.css?v=20261224b">
 <link rel="stylesheet" href="/lists.css?v=20261223f">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
@@ -119,19 +119,21 @@
      axes, for headlines and big numbers only; body stays the system face. */
   /* The font, the two paints and --display live in style.css now (2026-11-20). */
 
+  /* The skyline is Cedar Point from the lake, cut out of Peninsula of Thrills'
+     photo in one colour (Carter, 2026-12-24; the drawn one is skyline-paint-*.svg). */
   /* The hero: a real sky. Day is late afternoon, blue overhead warming to peach
      at the horizon, the rides painted steel and timber; night is the park lit up. */
   section.hero.home{background-color:#070b22;
-    background-image:url(/skyline-paint-night.svg?v=16),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
-    background-size:auto min(190px,82%,max(64px,calc(36vw - 190px))),100% 100%;
+    background-image:url(/skyline-park-night.webp?v=1),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
+    background-size:auto min(230px,90%,max(84px,calc(40vw - 190px))),100% 100%;
     background-position:right max(20px,calc(50vw - 520px)) bottom 0,0 0;background-repeat:no-repeat}
   :root[data-theme="light"] section.hero.home{background-color:#9fd2f7;
-    background-image:url(/skyline-paint-day.svg?v=16),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
-    background-size:auto min(190px,82%,max(64px,calc(36vw - 190px))),100% 100%;
+    background-image:url(/skyline-park-day.webp?v=1),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
+    background-size:auto min(230px,90%,max(84px,calc(40vw - 190px))),100% 100%;
     background-position:right max(20px,calc(50vw - 520px)) bottom 0,0 0;
     --muted:#33424e;--line:rgba(10,60,90,.22)}
   @media (max-width:640px){
-    section.hero.home,:root[data-theme="light"] section.hero.home{background-size:auto 112px,100% 100%!important;background-position:right 6px bottom 0,0 0!important}
+    section.hero.home,:root[data-theme="light"] section.hero.home{background-size:auto 128px,100% 100%!important;background-position:right 6px bottom 0,0 0!important}
     section.hero.home{padding-bottom:var(--hero-b,4px)}
   }
   .hero.home h1.wide,.hero.home .heroyou h1{font-family:var(--display);font-stretch:118%;font-weight:850;
@@ -151,20 +153,15 @@
      (Carter, 2026-11-27: "make ... more prominent ... something a little more clear"). */
   .hero.home .herojoin:not([hidden]){display:flex;flex-wrap:wrap;gap:12px}
   .hero.home .herojoin .btn{font-size:1.1rem;font-weight:700;padding:15px 28px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+  /* Phones: the skyline stands under the two buttons, not behind them (2026-12-24). */
+  @media (max-width:640px){ html section.hero.home:has(.herojoin:not([hidden])),:root[data-theme="light"] section.hero.home:has(.herojoin:not([hidden])){background-size:auto 92px,100% 100%!important} .hero.home .herojoin:not([hidden]){margin-bottom:82px} }
   @media (max-width:640px){ .hero.home .herojoin .btn{font-size:1.02rem;padding:13px 22px;min-height:48px} }
-  /* The skyline's train run (trainRun): while it runs, the hero shows only its
-     sky, and a copy of the skyline sits exactly where the painted one was. */
-  section.hero.home.trainon{background-image:var(--sky,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:100% 100%!important;background-position:0 0!important}
-  :root[data-theme="light"] section.hero.home.trainon{background-image:var(--sky,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
   /* Seasonal touches (the sky script): on the skyline's own box, and snow over the whole band. */
   section.hero.home .skydeco{position:absolute;bottom:0;right:max(20px,calc(50vw - 520px));height:min(190px,82%,max(64px,calc(36vw - 190px)));aspect-ratio:662/200;pointer-events:none;z-index:0}
   section.hero.home .skydeco svg,section.hero.home .skysnow svg{display:block;width:100%;height:100%}
   section.hero.home .skysnow{position:absolute;inset:0;pointer-events:none;z-index:0}
   @media (max-width:640px){ section.hero.home .skydeco{right:6px;height:112px} }
-  section.hero.home .trainrun{position:absolute;bottom:0;right:max(20px,calc(50vw - 520px));height:min(190px,82%,max(64px,calc(36vw - 190px)));aspect-ratio:662/200;pointer-events:none;z-index:0}
-  section.hero.home .trainrun svg{display:block;width:100%;height:100%}
   section.hero.home > .container{position:relative;z-index:1}
-  @media (max-width:640px){ section.hero.home .trainrun{right:6px;height:112px} }
   /* The split-flap count (Carter, 2026-11-26): each digit a dark tile with
      the seam across its middle; .flip folds the top half down. */
   .hero.home .heroyou h1 .n{display:inline-flex;align-items:stretch;gap:.06em;vertical-align:baseline}
@@ -727,8 +724,7 @@ CoasterHub.me().then(function(acct){
     $('hy_credits').innerHTML = cword(me.credits);
     // When the count has grown since you last saw Home, the changed digits
     // flip through to their new value, right to left, like the board updating
-    // (was a count-up, 2026-11-17). Never for reduced motion. A new credit
-    // also sends the train round the skyline (trainRun, below).
+    // (was a count-up, 2026-11-17). Never for reduced motion.
     (function(){
       var key = 'ch_seen_credits', prev = null;
       try { var o = JSON.parse(localStorage.getItem(key) || 'null'); if (o && o.slug === acct.slug) prev = o.n; } catch (e) {}
@@ -736,7 +732,6 @@ CoasterHub.me().then(function(acct){
       var to = me.credits;
       if (prev == null || !(to > prev)) return;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      window.CH_NEW_CREDIT = true;
       var A = nfx(prev), B = nfx(to), el = $('hy_credits');
       // Same width: pad the old number on the left so digits line up.
       while (A.length < B.length) A = ' ' + A;
@@ -907,7 +902,6 @@ CoasterHub.me().then(function(acct){
     }
     $('hero_h').hidden = true; $('hero_p').hidden = true;
     $('heroyou').hidden = false;
-    if (window.CH_NEW_CREDIT) setTimeout(trainRun, 600);
     // Saved with the FINAL count even while it is still ticking up, so next
     // time opens on the real number.
     try { var hc = $('heroyou').cloneNode(true), hh = hc.querySelector('#hy_credits');
@@ -1210,63 +1204,6 @@ function lower(circle){
   feed(circle ? 'friends' : 'all'); days(circle ? 'friends' : 'all');
 }
 
-// A new credit since your last visit sends the skyline's train round once: up
-// the lift, over the top, down the drop and away (Carter, 2026-11-26). The
-// painted skyline is swapped for a copy of itself without its parked train,
-// the moving one is drawn on the same track, and the picture goes back when
-// the run ends. Skipped for reduced motion (CH_NEW_CREDIT is never set then).
-function trainRun(){
-  var hero = document.querySelector('section.hero.home'); if (!hero || hero.querySelector('.trainrun')) return;
-  var light = document.documentElement.getAttribute('data-theme') === 'light';
-  var skyimg = (hero.style.getPropertyValue('--skyimg') || '').replace(/^url\(|\)$/g, '');
-  fetch(skyimg || (light ? '/skyline-paint-day.svg?v=16' : '/skyline-paint-night.svg?v=16')).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(txt){
-    var doc = new DOMParser().parseFromString(txt, 'image/svg+xml'), svg = doc.documentElement;
-    // Millennium Force's track and its parked train, named by tools/make-skyline.py.
-    var rail = svg.querySelector('[data-k="rail"]'), parked = svg.querySelector('[data-k="train"]');
-    if (!rail || !parked) return;
-    var color = parked.getAttribute('stroke') || '#0a6aa0', op = parked.getAttribute('stroke-opacity') || '1';
-    parked.parentNode.removeChild(parked);
-    var NS = 'http://www.w3.org/2000/svg', g = doc.createElementNS(NS, 'g'), cars = [];
-    for (var c = 0; c < 9; c++) {
-      var ln = doc.createElementNS(NS, 'line');
-      ln.setAttribute('stroke', color); ln.setAttribute('stroke-opacity', op); ln.setAttribute('stroke-width', '2.3'); ln.setAttribute('stroke-linecap', 'butt');
-      g.appendChild(ln); cars.push(ln);
-    }
-    svg.appendChild(g);
-    var box = document.createElement('div'); box.className = 'trainrun'; box.setAttribute('aria-hidden', 'true');
-    box.appendChild(document.importNode(svg, true));
-    hero.appendChild(box);
-    var live = box.querySelector('svg'), railLive = live.querySelector('[data-k="rail"]');
-    var carsLive = live.querySelectorAll('g:last-of-type line');
-    var total = railLive.getTotalLength();
-    // Where the crest is: the highest point along the first half of the rail.
-    var crest = 0, minY = 1e9;
-    for (var L = 0; L < total * 0.6; L += 2) { var q = railLive.getPointAtLength(L); if (q.y < minY) { minY = q.y; crest = L; } }
-    var CAR = 3.3, GAP = 0.8, train = cars.length * (CAR + GAP);
-    hero.classList.add('trainon');
-    var t0 = null, LIFT = 2400, DROP = 1700, start = Math.max(0, crest - 230), end = total + train;
-    function place(head){
-      for (var k = 0; k < carsLive.length; k++) {
-        var a = head - k * (CAR + GAP), b = a - CAR;
-        if (b < 0 || a > total) { carsLive[k].setAttribute('stroke-opacity', '0'); continue; }
-        var p1 = railLive.getPointAtLength(Math.max(0, b)), p2 = railLive.getPointAtLength(Math.min(total, a));
-        carsLive[k].setAttribute('x1', p1.x); carsLive[k].setAttribute('y1', p1.y); carsLive[k].setAttribute('x2', p2.x); carsLive[k].setAttribute('y2', p2.y);
-        carsLive[k].setAttribute('stroke-opacity', op);
-      }
-    }
-    function frame(ts){
-      if (t0 == null) t0 = ts;
-      var t = ts - t0, head;
-      if (t < LIFT) head = start + (crest + train * 0.5 - start) * (t / LIFT);                 // the chain lift: steady
-      else { var k = Math.min(1, (t - LIFT) / DROP); head = crest + train * 0.5 + (end - crest - train * 0.5) * (k * k * (1.6 - 0.6 * k)); }  // gravity
-      place(head);
-      if (t < LIFT + DROP) requestAnimationFrame(frame);
-      else { box.remove(); hero.classList.remove('trainon'); }
-    }
-    requestAnimationFrame(frame);
-  }).catch(function(){});
-}
-
 // The featured card's colour from its photo, aimed at the track (Carter,
 // 2026-11-26: "make it always [the track]"): the big rank number and a thin
 // bar take the track's colour. A wooden coaster keeps the wood colour (its
@@ -1329,13 +1266,13 @@ function photoTone(url, done){
 // in the theme you have on: day mode runs sunrise, day, golden hour and a
 // soft twilight; night mode runs pre-dawn, a deep blue day, dusk with the
 // lights on, and night. October brings bats and a pumpkin (and a fright-night
-// sky at night), December lights up the lift hill, January to March snows.
+// sky at night), January to March snows.
 // Preview any of it: ?sky=sunrise|day|golden|twilight|predawn|deep|dusk|night
-// and ?season=oct|dec|winter|none.
+// and ?season=oct|winter|none.
 (function(){
   var hero = document.querySelector('section.hero.home'); if (!hero) return;
   var Q = new URLSearchParams(location.search);
-  var DAY = '/skyline-paint-day.svg?v=16', NIGHT = '/skyline-paint-night.svg?v=16';
+  var DAY = '/skyline-park-day.webp?v=1', NIGHT = '/skyline-park-night.webp?v=1';
   var SKIES = {
     sunrise:  [DAY,   '#8fb6e3 0%,#f3c7a8 62%,#fde3c3 100%'],
     day:      [DAY,   '#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%'],
@@ -1370,10 +1307,6 @@ function photoTone(url, done){
     if (season === 'oct') {
       h = '<g fill="#140a1c" opacity=".85"><path d="M170 40 q8 -10 16 0 q4 -6 8 0 q8 -10 16 0 q-10 2 -20 10 q-10 -8 -20 -10z"/><path d="M120 70 q5 -6 10 0 q3 -4 6 0 q5 -6 10 0 q-7 1 -13 7 q-6 -6 -13 -7z"/></g>'
         + '<g transform="translate(44,188)"><ellipse rx="12" ry="9" fill="#ff7a1a"/><rect x="-1.5" y="-13" width="3" height="5" fill="#3d6b2a"/><path d="M-6 -2 l3 -3 l3 3z M3 -2 l3 -3 l3 3z M-6 3 q6 4 12 0" fill="#3a1600"/></g>';
-    } else if (season === 'dec') {
-      var col = ['#ff5a5f', '#ffd23f', '#4fd1c5', '#9b8cff'];
-      // Millennium Force's lift: the numbers tools/make-skyline.py prints.
-      for (var i = 0; i <= 20; i++) { var t = i / 20; h += '<circle cx="' + (314.6 + 120.2 * t).toFixed(1) + '" cy="' + (192.7 - 120.3 * t - 3.5).toFixed(1) + '" r="2.2" fill="' + col[i % 4] + '"/>'; }
     }
     if (h) hero.insertAdjacentHTML('beforeend', '<div class="skydeco" aria-hidden="true"><svg viewBox="0 0 662 200">' + h + '</svg></div>');
     if (season === 'winter') {
@@ -1394,8 +1327,6 @@ function photoTone(url, done){
   // later picks up the hour.
   new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) apply(); });
-  // ?train=1 runs the skyline's train once, to see it without logging a credit.
-  if (Q.get('train')) setTimeout(function(){ trainRun(); }, 900);
 })();
 </script>
 </body>

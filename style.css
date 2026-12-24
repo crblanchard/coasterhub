@@ -175,7 +175,7 @@ section.hero br.ph{display:none}
   background-position:right max(24px,calc(50vw - 516px)) bottom 0,0 0}
 :root[data-theme="light"] .hero:has(.herotop){background-image:linear-gradient(180deg,#cfe5f9,#e6f2fc)!important;background-size:100% 100%!important;background-position:0 0!important}
 @media (max-width:640px){
-  :root[data-theme="light"] .hero{background-size:auto 72px,100% 100%!important;background-position:right 12px bottom 0,0 0}
+  :root[data-theme="light"] .hero{background-size:auto 56px,100% 100%!important;background-position:right 12px bottom 0,0 0}
 }
 :root[data-theme="light"] .hero h1{color:var(--fg)}
 :root[data-theme="light"] .hero .segsw a.on{background:#fff;color:#0b3f5a}
@@ -1098,7 +1098,7 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
   /* Every page's band has the small skyline now (Carter, 2026-11-21: one
      design language), not just Explore and Rankings. A band with a line of
      text under the title grows a strip so the rides never sit on the words. */
-  html:not(.pg-riders) .hero{padding-bottom:var(--hero-b,84px);background-size:auto 52px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
+  html:not(.pg-riders) .hero{padding-bottom:var(--hero-b,84px);background-size:auto 56px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
   html:not(.pg-riders) .hero:has(.container > p.wide:not([hidden])){padding-bottom:calc(var(--hero-b,84px) + 40px)}
   html:not(.pg-riders) .hero:has(.container > p:not([hidden]):not(:empty)){padding-bottom:calc(var(--hero-b,84px) + 40px)}
   /* A rider's own header has its buttons where the rides would stand, and
@@ -1343,28 +1343,29 @@ body{background-image:none}
 body{background-image:linear-gradient(180deg,var(--bg) 0%,var(--bgend) 100%);background-repeat:no-repeat}
 /* Every page's band is the sky: night is the park lit up, day is late
    afternoon, blue overhead to peach at the horizon, the rides painted steel
-   and timber (skyline-paint-*.svg, tools/make-skyline.py). Same sizes and
+   and timber (skyline-paint-*.svg, tools/make-skyline.py); since 2026-12-24 the
+   park is Cedar Point cut out of a photo in one colour (skyline-park-*.webp). Same sizes and
    places as before, so the phone rules above still apply. */
 .hero{background-color:#070b22;
-  background-image:url(/skyline-paint-night.svg?v=16),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
+  background-image:url(/skyline-park-night.webp?v=1),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%));
   background-size:auto min(150px,80%,max(58px,calc(30.7vw - 167px))),100% 100%;
   background-position:right max(24px,calc(50vw - 516px)) bottom 0,0 0}
 /* Desktop: the park fills more of the band (Carter, 2026-11-27: "on desktop make
    the skyline bigger for sure"). */
-@media (min-width:900px){ .hero{background-size:auto min(190px,96%,max(58px,calc(30.7vw - 167px))),100% 100%} }
+@media (min-width:900px){ .hero,:root[data-theme="light"] .hero{background-size:auto min(190px,90%,max(58px,calc(30.7vw - 167px))),100% 100%} }
 :root[data-theme="light"] .hero{background-color:#9fd2f7;
-  background-image:url(/skyline-paint-day.svg?v=16),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
+  background-image:url(/skyline-park-day.webp?v=1),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%));
   --muted:#33424e;--line:rgba(10,60,90,.22)}
 .hero:has(.herotop){background-image:var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:100% 100%!important;background-position:0 0!important}
 /* The profile's night band gets the lit park back (Carter, 2026-11-25), small
    and low at the right, under the count; day too since 2026-12-21. Not on a phone,
    where it would sit behind the count and the buttons. */
-@media (min-width:641px){ html.pg-profile:not([data-theme="light"]) .hero:has(.herotop){background-image:url(/skyline-paint-night.svg?v=16),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
+@media (min-width:641px){ html.pg-profile:not([data-theme="light"]) .hero:has(.herotop){background-image:url(/skyline-park-night.webp?v=1),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
 /* The rider badge on the light sky was 3.6:1; a deeper blue reads (critique). */
 :root[data-theme="light"] .hero .badge,:root[data-theme="light"] .hero .profedit .un,:root[data-theme="light"] .hero .profedit button.edit.un{color:#074a75;border-color:rgba(7,74,117,.35)}
 :root[data-theme="light"] .hero:has(.herotop){background-image:var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
 /* And the day band too (Carter, 2026-12-21: "day mode doesnt have skyline but night mode does"). */
-@media (min-width:641px){ html.pg-profile[data-theme="light"] .hero:has(.herotop){background-image:url(/skyline-paint-day.svg?v=16),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
+@media (min-width:641px){ html.pg-profile[data-theme="light"] .hero:has(.herotop){background-image:url(/skyline-park-day.webp?v=1),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
 @media (max-width:640px){
   .hero{background-size:auto 72px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
 }

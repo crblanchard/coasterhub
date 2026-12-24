@@ -440,3 +440,11 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Aerie's Resort and Winery (Grafton, Illinois) and Okemo Mountain Resort (Ludlow, Vermont), added 2026-12-24: pins are the town's and the mountain's.
 - Snowbird (Utah), added 2026-12-24: pin estimated from the resort.
 - Celebration Station (Clearwater, Florida), added 2026-12-24: pin estimated.
+- Craig's Cruisers (Wyoming) (Michigan) and Track Family Fun Park (Gulf Shores) (Alabama), added 2026-12-24: pins estimated from the street addresses.
+
+## Travelling shows short of coasters (Zach S, 2026-12-24): need Carter's RCDB screenshots
+- Deggeller Attractions (we have Flitzer, Klondike, RipTide). Coasterpedia also names Mind Bender (L&T Wild Mouse, 2013 to 2023 or earlier,
+  now Primetime Carnival's Wild Mouse, first Pedro's Mouse at Pedroland Park), Orient Express (Wisdom) and Wacky Worm, undated.
+- Reithoffer Shows (we have Galaxy, Racing, Wild Mouse). Bannister names Iron Dragon, Western Mouse and two Orient Expresses.
+- Strates Shows (we have Zyklon). Coasterpedia also names Go Gator and Wacky Worm, undated.
+- The Track, Gulf Shores: Bannister lists an SBF spinner from 2017 to before the 2020 one, location unclear.
