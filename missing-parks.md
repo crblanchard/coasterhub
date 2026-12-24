@@ -435,3 +435,5 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Motor World (Virginia Beach, VA): pin estimated from 700 South Birdneck Road (2026-12-21, 505).
 - Hull Zoological Gardens (Spring Bank, Hull) and Fairworld Seaton Carew (the village): pins moved to estimates in the right town (2026-12-22, 516). Parque Japonés (Argentina) is pinned in Escobar, but its sources say Buenos Aires.
 - Wonderla Amusement Park Bhubaneswar: pin estimated at Khordha; the park is at Kumbharbasta (2026-12-23).
+
+- Holiday Valley (Ellicottville, New York), added 2026-12-24: pin estimated from the resort.
