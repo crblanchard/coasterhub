@@ -7172,3 +7172,6 @@ D1's Time Travel, which can only rewind a database in place. Safest order: copy 
 table by table, point the site at the COPY, and rewind the old one, which by then serves nobody. Two moments are needed: just
 before the 23:19:51 merge (samueltibbs, coastinwithaj, burgerboy341) and just before the 00:43:30 one (cosplaycoasters,
 moonflwer-gutz, pgp-gamer). Saves pause (SAVES_PAUSED) only while copying. Ask Carter before each step.
+
+Practice copy, 2026-12-24 01:37 UTC (`copy-database.yml` into `coasterhub-practice`): export 10 s, load 18 s, 564,055 rows in 73
+tables all identical, `rides.added` and triggers included. The practice database holds real accounts: delete it once done with.
