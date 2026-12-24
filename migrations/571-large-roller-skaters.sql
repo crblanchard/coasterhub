@@ -1,0 +1,9 @@
+-- 571: the 335 m Vekoma Roller Skaters get their own model and category (Carter, 2026-12-24: "Split out the big ones"),
+-- undoing the mix that 568 made. 22 are 335 m (Mine-Ekspressen is that variant, stretched to 365 m); 31 stay, the 207 m ones,
+-- Superman: Krypton Coaster included (207 m per Coasterpedia). No ride or ranking row is touched.
+-- thetalbothound shows Roller Skaters numbered, so the new category is numbered for them too (nothing changes on their list).
+UPDATE coasters SET model = 'Vekoma Large Roller Skater' WHERE model = 'Vekoma Roller Skater' AND id IN (113,503,553,633,920,965,1410,1418,1479,1526,1641,1872,2048,2134,2237,2365,2464,2525,2690,3034,5530,6529);
+INSERT INTO clone_groups (name, note, created) SELECT 'Vekoma Large Roller Skaters', 'Vekoma Roller Skater, the 335 m version', '2026-12-24' WHERE NOT EXISTS (SELECT 1 FROM clone_groups WHERE name = 'Vekoma Large Roller Skaters');
+UPDATE clone_members SET group_id = (SELECT id FROM clone_groups WHERE name = 'Vekoma Large Roller Skaters') WHERE group_id = (SELECT id FROM clone_groups WHERE name = 'Vekoma Roller Skaters') AND coaster IN (SELECT id FROM coasters WHERE model = 'Vekoma Large Roller Skater');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', 'Vekoma Large Roller Skaters', 22, json_object('made', 1, 'via', '571') WHERE NOT EXISTS (SELECT 1 FROM activity WHERE kind = 'clone_set' AND subject = 'Vekoma Large Roller Skaters');
+UPDATE category_prefs SET prefs = json_insert(prefs, '$.nums[#]', 'c' || (SELECT id FROM clone_groups WHERE name = 'Vekoma Large Roller Skaters')) WHERE EXISTS (SELECT 1 FROM json_each(prefs, '$.nums') WHERE value = 'c12') AND NOT EXISTS (SELECT 1 FROM json_each(prefs, '$.nums') WHERE value = 'c' || (SELECT id FROM clone_groups WHERE name = 'Vekoma Large Roller Skaters'));
