@@ -207,7 +207,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224g"></script>
+<script src="/app.js?v=20261224h"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('count');
@@ -863,7 +863,8 @@ var CreditList=(function(){
         var also=(d.also||[]).map(function(id){ return s.coastersById[id]; }).filter(Boolean);
         return Object.assign({},c,{loc:pk&&pk.region?pk.region:'',rides:d.rides,first:d.first,
                                    status:c.closed?'Defunct':'Operating',
-                                   alsoAt:also.map(function(x){ return x.park; })});
+                                   // Not a stop that hasn't opened yet: nobody has ridden it there.
+                                   alsoAt:also.filter(function(x){ return !x.building; }).map(function(x){ return CoasterHub.parkName(x.park); })});
       });
       var anyFirst=DATA.some(function(c){return c.first;});
       var anyRides=DATA.some(function(c){return c.rides!=null;});
@@ -995,7 +996,7 @@ var CreditList=(function(){
       else if(sortKey==='l') val=c.l!=null?CoasterHub.fmtLen(c.l):'\u2014';
       else if(sortKey==='first') val=c.first?CoasterHub.mdy(c.first):'\u2014';
       return CoasterHub.coasterRow(c, { ctx:'place',
-        more:(c.alsoAt&&c.alsoAt.length)?' \u00b7 also '+c.alsoAt.join(', '):'',
+        more:(c.alsoAt&&c.alsoAt.length)?' \u00b7 also ridden at '+c.alsoAt.join(', '):'',
         end:(c.rides>1?'<span class="lap">\u00d7'+c.rides+'</span>':'')+CoasterHub.lifeTag(c, val)
           +(RM?'<span class="rmx" data-rm="'+c.id+'" role="button" aria-label="Remove '+esc(c.name)+' from your credits">\u00d7</span>':'') });
     }).join('') || '<p class="lead" style="padding:12px 16px;margin:0">No coasters match those filters.</p>';

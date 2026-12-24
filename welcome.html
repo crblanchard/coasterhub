@@ -178,7 +178,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224g"></script>
+<script src="/app.js?v=20261224h"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 var $=function(id){ return document.getElementById(id); };
@@ -515,6 +515,8 @@ function vCoasters(){
     // 2026-12-24: "yes let people uncheck them"). One saved earlier in this run
     // (Next park, then Back) counts too: its check used to go and the credit stay.
     if(!PREVIEW && ((ADD&&OWNED[id]) || S.savedIds[id])){ uncredit(BYID[id]).then(function(ok){ if(ok){ r.classList.remove('on','owned'); tally(); saveDraft(); } }); return; }
+    // Nobody has ridden one that hasn't opened (2026-12-24: a 2028 ride got checked by hand).
+    if(!S.ridden[id] && BYID[id] && BYID[id].building) return;
     if(S.ridden[id]) delete S.ridden[id]; else S.ridden[id]=1;
     r.classList.toggle('on',!!S.ridden[id]); tally(); saveDraft();
   };

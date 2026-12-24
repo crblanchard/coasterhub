@@ -4723,7 +4723,7 @@
     // add a ride with a tap"): an unridden row's tick slot is a faint ring that
     // adds it to YOUR credits — so only where opts.mine is the reader's own.
     var tick = !opts.mine ? '' : got ? '<span class="tick">✓</span>'
-      : opts.add ? '<span class="tick add" data-tick="' + c.id + '" role="button" aria-label="Add to your credits" title="Ridden it? Tap to add it to your credits"></span>'
+      : opts.add && !c.building ? '<span class="tick add" data-tick="' + c.id + '" role="button" aria-label="Add to your credits" title="Ridden it? Tap to add it to your credits"></span>'
       : '<span class="tick"></span>';
     // opts.paint: a steel or wood dot before the name, as on Home's day cards (Carter, 2026-12-23).
     return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + (opts.paint ? (c.type === "Wood" ? ' pwd' : c.type === "Steel" ? ' pst' : '') : '') + (opts.mine ? (got ? ' got' : ' miss') : '') + '" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
