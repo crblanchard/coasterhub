@@ -7276,4 +7276,4 @@ Shipping it to look at was fine ("no shipping it was fine most of the time those
 `stats.html` (Carter: "should we make a public-facing stats page kinda like admin?" -> "Build stats page"). Counted in the browser from
 /api/rides-all and /api/rankings-all, so no Worker route. Never a rider's name, page views or sign-ups; the test account is left out;
 relocated rides are one; fairs are not parks; a list needs 5+ rides for its #1 to count. The year tab shows last year through January.
-Linked from Explore (full-width tile) and the sitemap. If rides-all gets too heavy, move the tally into a cached Worker route.
+Linked from Explore (a small link beside "All riders"; a tile was too loud, Carter same day) and the sitemap. If rides-all gets too heavy, move the tally into a cached Worker route.

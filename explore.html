@@ -98,6 +98,7 @@
   .hub .xgrid a,.hub .xgrid.xbig.x3 a{align-items:center;justify-content:center;text-align:center;min-height:0;gap:2px;padding:11px 10px}
   .hub .xgrid b,.hub .xgrid.xbig.x3 b{font-size:1.1rem;font-weight:800;line-height:1.25}
   .hub .xgrid span,.hub .xgrid.xbig.x3 span{font-size:.77rem;line-height:1.3}
+  .sughead .sgl i{font-style:normal;color:var(--muted);margin:0 8px}
 </style>
 </head>
 <body>
@@ -149,12 +150,9 @@
       <a href="/coasters"><b>Coasters</b><span id="x_coasters">&nbsp;</span></a>
       <a href="/parks"><b>Parks</b><span id="x_parks">&nbsp;</span></a>
     </div>
-    <!-- Carter, 2026-12-24: "Build stats page". -->
-    <div class="xgrid xsmall" style="grid-template-columns:1fr">
-      <a href="/stats"><b>Stats</b><span>Most ridden, favorite #1s and rarest credits</span></a>
-    </div>
   </div>
-  <div class="sughead"><span class="eyebrow">Riders</span><a href="/users">All <span id="x_users">riders</span> &rarr;</a></div>
+  <div class="sughead"><span class="eyebrow">Riders</span><span class="sgl"><a href="/stats">Stats</a><i aria-hidden="true">&middot;</i><a href="/users">All <span id="x_users">riders</span> &rarr;</a></span></div>
+  <!-- Stats was a tile for a few hours (Carter, 2026-12-24: "a more subtle spot"). -->
   <!-- People to follow, two ways (Carter, 2026-12-13: "I like how you see
        five with mutuals but can do more with that as well ... be creative").
        Signed in only; each tab shows five, Show more adds five. -->
