@@ -1038,7 +1038,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224a"></script>
+<script src="/app.js?v=20261224b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1534,7 +1534,7 @@ function factsFor(id){
   // Where it sits on the Global list (Carter, 2026-09-27: "want to see
   // something that says 'global ranking: ' with the number").
   var g=GLOBAL && GLOBAL.by[KEY(id)];
-  var extra=[[ g ? '#'+g.pos+' of '+GLOBAL.of : (GLOBAL ? 'Not on '+(GLOBAL.min||2)+'+ lists yet' : '&hellip;'), 'Global ranking' ]];
+  var extra=[[ g ? '#'+g.pos+' of '+GLOBAL.of : (GLOBAL ? 'Needs '+(GLOBAL.min||2)+'+ lists' : '&hellip;'), 'Global ranking' ]];
   // The same facts the park page opens to (CoasterHub.coasterFacts), with where
   // it sits among this list's rides by the same maker and of the same model
   // ("1 of 10") — counted one per ride, in list order.

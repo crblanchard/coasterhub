@@ -59,6 +59,7 @@
   /* Find friends sits close under it (Carter, 2026-12-21); lists.css gives .suglist 30px. */
   #friends .suglist{margin-bottom:0}
   .findf{margin:0 0 26px;font-size:.9rem}
+  .frmore{display:block;width:100%;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--accent2);background-color:transparent;border:1px dashed var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
   .findf a{color:var(--accent2);font-weight:600;text-decoration:none}
   #list{margin-bottom:12px}
   .hint{color:var(--muted);font-size:.9rem;margin:0 0 34px}
@@ -688,7 +689,7 @@ window.HERO_V = '2026-12-20a';
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224a"></script>
+<script src="/app.js?v=20261224b"></script>
 <script src="/changes-feed.js?v=20261223c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1126,7 +1127,18 @@ CoasterHub.fetchUsers().then(function(){
       var inF = {}; fol.slugs.forEach(function(s){ inF[s] = 1; });
       var mine = rows.filter(function(x){ return inF[x.u.slug] || x.u.slug === fol.me; });
       var anyF = mine.some(function(x){ return x.u.slug !== fol.me; });
-      document.getElementById('friends').innerHTML = html(mine)
+      // Twenty first, then twenty more a tap (Carter, 2026-12-24: "max this
+      // list out at 20 ... then do the +20").
+      var left = function(n){ return n < mine.length ? '<button type="button" class="frmore" data-n="' + n + '">+' + Math.min(20, mine.length - n) + ' more</button>' : ''; };
+      document.getElementById('friends').addEventListener('click', function(e){
+        var b = e.target.closest('.frmore'); if (!b) return;
+        var n = +b.getAttribute('data-n');
+        b.insertAdjacentHTML('beforebegin', html(mine.slice(n, n + 20)));
+        var next = b.previousElementSibling; for (var i = Math.min(20, mine.length - n) - 1; i > 0; i--) next = next.previousElementSibling;
+        b.outerHTML = left(n + 20);
+        if (next && next.focus) next.focus({ preventScroll: true });
+      });
+      document.getElementById('friends').innerHTML = html(mine.slice(0, 20)) + left(20)
         + (anyF ? '' : '<p class="hint">Follow riders to see their stats here.<span id="fsugl" hidden> These riders share your credits:</span></p><div class="suglist" id="fsug" hidden></div>');
       // Following nobody: three suggested riders right here (Carter, 2026-12-02).
       // The lead-in and the box show only once there are some (critique,

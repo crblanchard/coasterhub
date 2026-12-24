@@ -87,6 +87,7 @@
   }
   .rsum{margin:0 0 10px;font-size:.95rem;color:var(--muted)}
   .rsum b{color:var(--fg)}
+  .rsum .need{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
   .chips .av{flex:none;align-self:center;width:22px;height:22px;border-radius:999px;margin:-2px 0 -2px -5px;
              background-color:var(--soft);background-size:cover;background-position:center;background-origin:border-box;
              display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--accent2)}
@@ -337,7 +338,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224a"></script>
+<script src="/app.js?v=20261224b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -622,7 +623,9 @@ function rankings(){
     $('rank_wrap').innerHTML='<div class="sect">Rankings</div><p class="rsum">'
       +(gpos?'<a href="/rankings" style="color:inherit;text-decoration:none">Global <b>#'+gpos+'</b> of '+gof+'</a> · ':'')
       +(gpos?'on':'On')+' <b>'+who.length+'</b> list'+(who.length===1?'':'s')
-      +(gpos?' · score <b>'+CoasterHub.scoreText(mine_g.score)+'</b>':'')+'</p>'
+      +(gpos?' · score <b>'+CoasterHub.scoreText(mine_g.score)+'</b>'
+        // Short of the bar: say what it takes (Carter, 2026-12-24).
+        :GT.min&&who.length<GT.min?' · <a class="need" href="/how-rankings-work">needs '+GT.min+'+ for a Global ranking</a>':'')+'</p>'
       // Grouped by place, the way Global's rows say who put a ride where
       // (Carter, 2026-10-31: fourteen pills "needs to be consolidated ... #1
       // then like 5 people then #2"). You lead your place, in bold.

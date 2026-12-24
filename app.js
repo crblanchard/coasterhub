@@ -4967,7 +4967,9 @@
     // 50 lists, 3 at 50-99, 4 at 100-149, and so on. The lines above are history.
     // Since 2026-12-09 one fewer (Carter, at 102 lists: "should it be 3 now"):
     // 1 plus one per 50 lists, never under 2 — 3 at 100-149, 4 at 150-199.
-    var MIN = Math.max(2, 1 + Math.floor(ws.length / 50));
+    // Since 2026-12-24 (Carter: "3 until 200 4 until 300 etc"): 2 plus one per
+    // 100 lists — 2 under 100, 3 at 100-199, 4 at 200-299.
+    var MIN = 2 + Math.floor(ws.length / 100);
     var cnts = Object.keys(t).map(function (k) { return t[k].n; }).filter(function (n) { return n >= MIN; })
       .sort(function (a, b) { return a - b; });
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;

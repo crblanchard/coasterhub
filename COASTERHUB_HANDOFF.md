@@ -7200,3 +7200,8 @@ Rehearsed on the practice copy: copy + compare identical, rewind and forward bot
    Expected about: coastinwithaj 291, burgerboy341 106, cosplaycoasters 69, moonflwer-gutz 54, samueltibbs 4-6, pgp-gamer 5. Far off: stop.
    Then check nobody else's counts moved.
 6. Afterwards: the database id in CLAUDE.md, a handoff entry, the sync action, a manual run of the backup, tell Carter. Ask before deleting OLD or Practice.
+
+### 2026-12-24: the Global bar is one per 100 lists
+Carter: "How about 3 until 200 4 until 300 etc". MIN in `globalScores` (app.js) is 2 + floor(lists / 100); it had been 1 + floor(lists / 50),
+which went to 4 when the 150th list arrived on Dec 23. A coaster page short of the bar says "needs N+ for a Global ranking", and
+/how-rankings-work reads the number live. Home's Friends shows 20, then "+20 more".
