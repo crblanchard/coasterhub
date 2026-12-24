@@ -446,7 +446,7 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 - Filled from the operators' own ride lists: Deggeller, Reithoffer, Strates, North American Midway, Powers, Oscar Bruch.
   Fernandez, Rockwell, Mighty Thomas and Stewart already match theirs.
 - On fan lists only, so not added: NAME's Orient Express, Dragon Wagon and Mad Mouse; Deggeller's Spinning Coaster; Reithoffer's Rampage;
-  Drew's Orient Express; Murphy Brothers' Dragon Wagon and Sooper Jet. No own ride list found: Rainbow, Funtastic, Drew, Murphy.
+  Drew's Orient Express; Murphy Brothers' Dragon Wagon and Sooper Jet. No own ride list found: Rainbow, Funtastic, Drew, Murphy; they are not on RCDB either (Carter, 2026-12-24), so leave them unless a rider adds one.
 - Relocation stops not in the database: Pedroland Park (Dillon SC; Pedro's Mouse 2001-2002, now Primetime's Wild Mouse) and Gorky Park
   (Moscow; Euro-Star 2008-2011). Oscar Bruch and Fritz Kinzler also shared the first Looping Star (1978).
 - The Track, Gulf Shores: Bannister lists an SBF spinner from 2017 to before the 2020 one, location unclear.
