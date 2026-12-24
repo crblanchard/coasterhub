@@ -1030,6 +1030,70 @@
       q("cr_no").focus();
     });
   }
+  // "Edit undated ride count" (Carter, 2026-12-24): how many rides on this
+  // coaster have no date. Dated ones stay as they are. The count is read live
+  // first, never from a cache. Resolves to the saved answer, or null.
+  function editUndated(c, slug) {
+    return new Promise(function (resolve) {
+      var wrap = document.createElement("div"), was = null, dated = 0, min = 0;
+      wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "eu_t");
+      wrap.className = "chdlg";
+      var step = 'style="font:inherit;font-size:1.3rem;font-weight:600;line-height:1;width:46px;height:46px;flex:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer"';
+      wrap.innerHTML = '<div class="chdlg-box">'
+        + '<b id="eu_t" style="display:block;font-size:1.05rem;line-height:1.3">Undated rides on ' + searchEsc(c.name) + '</b>'
+        + '<span id="eu_sub" style="display:block;color:var(--muted);font-size:.86rem;margin-top:4px">Loading&hellip;</span>'
+        + '<div style="display:flex;align-items:center;gap:10px;margin-top:16px">'
+        + '<button type="button" id="eu_minus" aria-label="One fewer" disabled ' + step + '>\u2212</button>'
+        + '<input id="eu_n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Undated rides" disabled style="flex:1;min-width:0;height:46px;text-align:center;font:inherit;font-size:1.2rem;font-weight:700;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px">'
+        + '<button type="button" id="eu_plus" aria-label="One more" disabled ' + step + '>+</button></div>'
+        + '<p id="eu_msg" role="alert" style="color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em"></p>'
+        + '<div class="chdlg-acts">'
+        + '<button type="button" id="eu_no" style="font:inherit;font-weight:600;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer">Cancel</button>'
+        + '<button type="button" id="eu_yes" disabled style="font:inherit;font-weight:700;background:var(--accentfill);color:var(--onaccent);border:0;border-radius:10px;padding:9px 18px;cursor:pointer">Save</button>'
+        + '</div></div>';
+      document.body.appendChild(wrap);
+      var q = function (id) { return wrap.querySelector("#" + id); };
+      var close = function (v) { document.removeEventListener("keydown", key); wrap.remove(); resolve(v); };
+      var key = function (e) { if (e.key === "Escape") close(null); };
+      document.addEventListener("keydown", key);
+      wrap.addEventListener("click", function (e) { if (e.target === wrap) close(null); });
+      q("eu_no").onclick = function () { close(null); };
+      q("eu_no").focus();
+      var val = function () { var v = q("eu_n").value.trim(); return /^\d+$/.test(v) ? Number(v) : NaN; };
+      var paint = function () {
+        var v = val(), ok = v >= min && v <= 2000;
+        q("eu_minus").disabled = !(v > min); q("eu_plus").disabled = v >= 2000;
+        ["eu_minus", "eu_plus", "eu_yes"].forEach(function (id) { q(id).style.opacity = q(id).disabled ? ".45" : ""; });
+        q("eu_yes").disabled = !ok || v === was;
+        q("eu_yes").style.opacity = q("eu_yes").disabled ? ".45" : "";
+        q("eu_msg").textContent = q("eu_n").value.trim() && !ok ? (v < min ? "To take it off completely, use Remove from my credits." : "Enter a number up to 2,000.") : "";
+      };
+      var bump = function (k) { var v = val(); if (isNaN(v)) v = was; q("eu_n").value = Math.max(min, Math.min(2000, v + k)); paint(); };
+      q("eu_minus").onclick = function () { bump(-1); };
+      q("eu_plus").onclick = function () { bump(1); };
+      q("eu_n").oninput = paint;
+      q("eu_n").onkeydown = function (e) { if (e.key === "Enter" && !q("eu_yes").disabled) q("eu_yes").onclick(); };
+      fetch("/api/rides/" + encodeURIComponent(slug), LIVE)
+        .then(function (r) { if (!r.ok) throw new Error("error " + r.status); return r.json(); })
+        .then(function (j) {
+          var n = 0;
+          j.rides.forEach(function (x) { if (x.c === c.id) { if (x.d == null) n++; else dated++; } });
+          was = n; min = dated ? 0 : 1;
+          q("eu_sub").textContent = dated ? "Your " + dated + " dated ride" + (dated === 1 ? " stays as it is." : "s stay as they are.") : "How many times you\u2019ve ridden it, with no date.";
+          q("eu_n").value = was; q("eu_n").disabled = false; paint();
+        })
+        .catch(function () { q("eu_sub").textContent = ""; q("eu_msg").textContent = "Couldn\u2019t load your rides. Close this and try again."; });
+      q("eu_yes").onclick = function () {
+        var n = val();
+        q("eu_yes").disabled = true; q("eu_msg").textContent = "";
+        fetch("/api/undated", { method: "PUT", credentials: "same-origin", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ user: slug, coaster_id: c.id, was: was, n: n }) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); return j; }); })
+          .then(function (j) { noteWrite(); close(j); })
+          .catch(function (e) { q("eu_yes").disabled = false; q("eu_msg").textContent = "Couldn\u2019t save it: " + (e.message || e); });
+      };
+    });
+  }
   function monthYear(d) {
     var p = String(d).split("-");
     return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][(+p[1] || 1) - 1] + " " + p[0];
@@ -4165,8 +4229,12 @@
         if (opts.remove && opts.remove() && y && y.rides[id]) {
           var go = inner.querySelector("a.go");
           if (go) {
-            go.insertAdjacentHTML("afterend", '<button type="button" class="cxrm">Remove from my credits</button>');
-            inner.querySelector(".cxrm").onclick = function (e) {
+            go.insertAdjacentHTML("afterend", '<button type="button" class="cxrm cxun">Edit undated ride count</button><button type="button" class="cxrm rmv">Remove from my credits</button>');
+            inner.querySelector(".cxun").onclick = function (e) {
+              e.preventDefault(); e.stopPropagation();
+              editUndated(c, y.slug).then(function (ok) { if (ok) location.reload(); });
+            };
+            inner.querySelector(".rmv").onclick = function (e) {
               e.preventDefault(); e.stopPropagation();
               confirmRemove(c, y.slug, y.rides[id].n).then(function (ok) { if (ok) location.reload(); });
             };
@@ -5862,7 +5930,7 @@
 
   var api = { computeStats: computeStats, regionKind: regionKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
-              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, CLOSING_SOON: CLOSING_SOON, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
+              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,

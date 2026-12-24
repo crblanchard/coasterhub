@@ -1038,7 +1038,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224b"></script>
+<script src="/app.js?v=20261224d"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -2080,6 +2080,9 @@ function ownerOf(id){
   return found;
 }
 
+// What tells categories apart. Never g.id: the site's and a rider's own come from
+// two tables and share numbers (Cameron, 2026-12-24: a Boomerang in "Premier
+// Spaghetti Bowls"; Gather even dropped the second one's rides from the list).
 function catKey(g){ return g.key || ('c'+g.id); }
 
 // Racing and dueling pairs as categories, found rather than curated (Carter,
@@ -2203,7 +2206,7 @@ function askGather(){
   var places={}, seenAt={}, first={};
   blocks().forEach(function(b){
     var g=b.g||CLONE[b.ids[0]]; if(!g || g.racing) return;
-    places[g.id]=(places[g.id]||0)+1; if(first[g.id]==null) first[g.id]=b.from+1; seenAt[g.id]=g;
+    places[catKey(g)]=(places[catKey(g)]||0)+1; if(first[catKey(g)]==null) first[catKey(g)]=b.from+1; seenAt[catKey(g)]=g;
   });
   var asked=false;
   Object.keys(places).forEach(function(k){
@@ -2224,8 +2227,8 @@ function scattered(){
   blocks().forEach(function(b){
     var g=b.g||CLONE[b.ids[0]];
     if(!g) return;
-    if(!at[g.id]){ at[g.id]=[]; gs[g.id]=g; order.push(g.id); }
-    at[g.id].push('#'+PF(b.from));
+    if(!at[catKey(g)]){ at[catKey(g)]=[]; gs[catKey(g)]=g; order.push(catKey(g)); }
+    at[catKey(g)].push('#'+PF(b.from));
   });
   var split=order.filter(function(k){ return at[k].length>1; });
   var t=$('gathertext');
@@ -2244,25 +2247,25 @@ function gather(only){
   var best={}, out=[];
   ORDER.forEach(function(id,i){
     var g=CLONE[id]; if(!g || (only && g!==only)) return;
-    if(best[g.id]===undefined) best[g.id]=i;
+    if(best[catKey(g)]===undefined) best[catKey(g)]=i;
   });
   var used={};
   ORDER.forEach(function(id,i){
     var g=CLONE[id];
     if(!g || (only && g!==only)){ out.push(id); return; }
-    if(best[g.id]!==i) return;             // a later member: it comes with the first
-    if(used[g.id]) return;
-    used[g.id]=1;
+    if(best[catKey(g)]!==i) return;             // a later member: it comes with the first
+    if(used[catKey(g)]) return;
+    used[catKey(g)]=1;
     ORDER.forEach(function(x){ if(CLONE[x]===g) out.push(x); });
   });
   var moved={}, seen={};             // the families that were in pieces
   blocks().forEach(function(b){ var g=b.g||CLONE[b.ids[0]]; if(!g || (only && g!==only)) return;
-    if(seen[g.id]) moved[g.id]=g; else seen[g.id]=1; });
+    if(seen[catKey(g)]) moved[catKey(g)]=g; else seen[catKey(g)]=1; });
   ORDER=out; markDirty(); renderRank();
   // Show where they ended up: scroll to the first gathered family and flash it.
   var first=null;
   blocks().forEach(function(b){
-    var g=b.g||CLONE[b.ids[0]]; if(!g || !moved[g.id]) return;
+    var g=b.g||CLONE[b.ids[0]]; if(!g || !moved[catKey(g)]) return;
     var r=document.querySelector('#ranklist [data-rid="'+b.ids[0]+'"]'); if(!r) return;
     if(!first) first=r;
     r.classList.add('gathered'); setTimeout(function(){ r.classList.remove('gathered'); }, 2600);
@@ -3027,7 +3030,7 @@ function joiners(){
   var split=splitCats();
   MINE.forEach(function(id){
     if(inList[id]) return;
-    var g=CLONE[id]; if(!g || !ranked[g.key] || g.racing || split[g.id]) return;
+    var g=CLONE[id]; if(!g || !ranked[g.key] || g.racing || split[catKey(g)]) return;
     out.push({ id:id, g:g, n:ranked[g.key] });
   });
   return out;
@@ -3085,7 +3088,7 @@ function closeJoins(){
 function splitCats(){
   var seen={}, out={};
   blocks().forEach(function(b){ var g=b.g||CLONE[b.ids[0]]; if(!g) return;
-    if(seen[g.id]) out[g.id]=1; else seen[g.id]=1; });
+    if(seen[catKey(g)]) out[catKey(g)]=1; else seen[catKey(g)]=1; });
   return out;
 }
 // After placing a category that was in pieces (Carter, 2026-10-05: "I'll place
@@ -3180,7 +3183,7 @@ function openHH(id, mates, g){
   var regroup=null;
   if(fam && !g && ORDER.some(function(x){ return CLONE[x]===fam; })){
     // In pieces on your list: place it as the category, then ask about the rest.
-    if(splitCats()[fam.id] && !fam.racing){
+    if(splitCats()[catKey(fam)] && !fam.racing){
       regroup=fam; g=fam;
       mates=MINE.filter(function(x){ return x!==id && CLONE[x]===fam && ORDER.indexOf(x)<0; });
     } else if(fam.racing){
@@ -3370,7 +3373,7 @@ function placeHH(at){
 // without a question (openHH does that), so it costs nothing.
 var RQ=null;          // {ids:[...], done, total} while a batch is running
 function unranked(){
-  var inList={}, catIn={}; ORDER.forEach(function(id){ inList[KEY(id)]=1; if(CLONE[id]) catIn[CLONE[id].id]=1; });
+  var inList={}, catIn={}; ORDER.forEach(function(id){ inList[KEY(id)]=1; if(CLONE[id]) catIn[catKey(CLONE[id])]=1; });
   // A category already on your list but in pieces (it was just made, and your
   // rides from it were ranked one by one) is not placed yet either.
   Object.keys(splitCats()).forEach(function(k){ delete catIn[k]; });
@@ -3382,7 +3385,7 @@ function unranked(){
   // (openHH). Real categories ahead of racing pairs.
   var first=[], seen={};
   list.forEach(function(id){ var g=CLONE[id];
-    if(g && !catIn[g.id] && !seen[g.id]){ seen[g.id]=1; first.push(id); } });
+    if(g && !catIn[catKey(g)] && !seen[catKey(g)]){ seen[catKey(g)]=1; first.push(id); } });
   first=first.filter(function(id){ return !CLONE[id].racing; }).concat(first.filter(function(id){ return CLONE[id].racing; }));
   // And, past your first 20, rides other people have ranked (Carter,
   // 2026-10-05: "so they're on lists more quickly ... to show more overall

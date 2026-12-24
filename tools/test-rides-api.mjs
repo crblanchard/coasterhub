@@ -3590,6 +3590,24 @@ async function main() {
     check("the stored ranking is still one place per coaster", JSON.stringify(r.data.order) === "[1,2]", JSON.stringify(r.data.order));
     r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "cole", coaster_id: 2, on: true } });
     check("not for a coaster the rider has not logged", r.status === 400, JSON.stringify(r.data));
+    // Edit undated ride count (PUT /api/undated)
+    {
+      const cnt = (w) => db.prepare("SELECT COUNT(*) AS n FROM rides WHERE " + w).get().n;
+      db.prepare("DELETE FROM rides WHERE user_slug = 'cole' AND coaster_id = 3").run();
+      for (const d of [null, null, null, null, null, "2020-05-01", "2021-05-01"]) db.prepare("INSERT INTO rides (user_slug, coaster_id, d) VALUES ('cole', 3, ?)").run(d);
+      const others = cnt("NOT (user_slug = 'cole' AND coaster_id = 3)");
+      const put = (n, was, tok = PW) => call(db, "PUT", "/api/undated", { token: tok, body: { user: "cole", coaster_id: 3, was, n } });
+      const mine = () => cnt("user_slug = 'cole' AND coaster_id = 3 AND d IS NULL") + "/" + cnt("user_slug = 'cole' AND coaster_id = 3 AND d IS NOT NULL");
+      let u = await put(2, 5); check("undated: 5 down to 2, dated kept", u.status === 200 && mine() === "2/2", mine() + JSON.stringify(u.data));
+      u = await put(9, 2); check("undated: up to 9", u.status === 200 && mine() === "9/2", mine());
+      u = await put(1, 5); check("undated: a stale count changes nothing", u.status === 409 && mine() === "9/2", mine());
+      u = await put(3, 9, ""); check("undated: signed out is refused", u.status === 401 && mine() === "9/2", u.status + " " + mine());
+      for (const bad of [-1, 2.5, "3", 5000, null]) { u = await put(bad, 9); check("undated: refuses " + bad, u.status === 400 && mine() === "9/2", mine()); }
+      u = await put(0, 9); check("undated: none is fine beside dated rides", u.status === 200 && mine() === "0/2", mine());
+      await put(3, 0); db.prepare("DELETE FROM rides WHERE user_slug = 'cole' AND coaster_id = 3 AND d IS NOT NULL").run();
+      u = await put(0, 3); check("undated: the last ride stays", u.status === 400 && mine() === "3/0", mine());
+      check("undated: nobody else's rides move", cnt("NOT (user_slug = 'cole' AND coaster_id = 3)") === others);
+    }
     r = await call(db, "DELETE", "/api/credit", { token: PW, body: { user: "carter", coaster_id: 1 } });
     r = await call(db, "GET", "/api/summary");
     const sc2 = (r.data.users || r.data).find(u => u.slug === "carter");

@@ -7224,3 +7224,11 @@ Also: a ride folded into its category was remembered as skipped in the browser, 
 rejoined. Only rides taken out of the list by hand are remembered now.
 Later that night (Carter: thinner lines, the spike "just a tiny bit bigger than the tower on the right", the whole thing bigger): Top Thrill 2's
 spike is shortened on purpose, lines are thinned, and the picture is 1146x500. Made by `tools/skyline-park.py` from `tools/skyline-park.png`.
+
+### 2026-12-24: Edit undated ride count; categories told apart by key, never id
+- **Edit undated ride count** (Carter): in the ⋯ menu on a coaster's page and in an opened row of your Coaster list. `CoasterHub.editUndated()` →
+  `PUT /api/undated {user, coaster_id, was, n}`. Dated rides are never touched; `was` must match the live count (409 otherwise); the last ride can't go
+  this way (Remove does that).
+- **Site and rider categories share id numbers** (two tables). rankings.html compared `g.id`, so Cameron's own category #N was mixed with the site's #N:
+  a false "are split up" notice, and **Gather dropped the second category's rides from the ranking** (credits untouched). Everything uses `catKey(g)`
+  now ("c5" / "r5").

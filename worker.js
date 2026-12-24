@@ -3473,6 +3473,34 @@ async function editDay(env, b) {
   return { added, removed, moved, onDay: after, coasters: ids.length, ...(await userTotal(env, slug)) };
 }
 
+// "Edit undated ride count" (Carter, 2026-12-24): { user, coaster_id, was, n }
+// makes the rider's undated rows for one coaster number exactly n. Dated rows
+// are never touched. `was` is the count their screen showed: if it has moved
+// since, nothing changes. Never empties the credit; Remove does that, asking.
+async function setUndated(env, b) {
+  const slug = String(b && b.user || "").toLowerCase(), c = Number(b && b.coaster_id);
+  const n = b && b.n, was = b && b.was;
+  if (!slug || !Number.isInteger(c) || c <= 0) return { bad: [400, "need user + coaster_id"] };
+  if (!Number.isInteger(n) || n < 0 || n > 2000 || !Number.isInteger(was)) return { bad: [400, "need a whole number from 0 to 2000"] };
+  const { results } = await env.DB.prepare(
+    "SELECT id, d FROM rides WHERE user_slug = ? AND coaster_id = ? ORDER BY id").bind(slug, c).all();
+  if (!results.length) return { bad: [404, "that coaster isn't in your credits"] };
+  const und = results.filter((x) => x.d == null), dated = results.length - und.length;
+  if (und.length !== was) return { bad: [409, "your count changed since you opened this. Close it and try again"] };
+  if (n === 0 && !dated) return { bad: [400, "keep at least 1, or remove the coaster from your credits"] };
+  if (n < was) {
+    // The newest go first, as in editDay. d IS NULL is in the DELETE itself.
+    await env.DB.prepare(
+      "DELETE FROM rides WHERE d IS NULL AND id IN (SELECT id FROM rides WHERE user_slug = ? AND coaster_id = ? AND d IS NULL ORDER BY id DESC LIMIT ?)"
+    ).bind(slug, c, was - n).run();
+  } else if (n > was) {
+    await env.DB.prepare(
+      "WITH RECURSIVE k(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM k WHERE i < ?) INSERT INTO rides (user_slug, coaster_id, d) SELECT ?, ?, NULL FROM k"
+    ).bind(n - was, slug, c).run();
+  }
+  return { undated: n, dated, ...(await userTotal(env, slug)) };
+}
+
 async function addRides(env, b) {
   let park = null;   // the day's park label, for the followers' notification
   const slug = String(b && b.user || "").toLowerCase();
@@ -5987,6 +6015,13 @@ export default {
           }
         } catch (e) { return err(503, "run migrations/381-mobius-default.sql first"); }
         return afterWrite(ctx, env, request, json({ ok: true, doubles: await doublesOf(env, b.user), ...(await userTotal(env, b.user)) }));
+      }
+      if (request.method === "PUT" && path === "/api/undated") {
+        const b = await request.json();
+        if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
+        const out = await setUndated(env, b);
+        if (out.bad) return err(out.bad[0], out.bad[1]);
+        return afterWrite(ctx, env, request, json({ ok: true, ...out }));
       }
       // Undo a single mis-tapped ride (dated ride log only). The owner is on the
       // row, not in the body, so this reads first and authorizes second.
