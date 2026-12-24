@@ -25,7 +25,7 @@
   .stot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px}
   .stot div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background-color:var(--panel)}
   .stot b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.6rem;line-height:1.1;color:var(--accent2)}
-  .stot span{color:var(--muted);font-size:.82rem}
+  .stot span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.35}
   .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;align-items:start;margin-top:20px}
   .sbox h2{margin:0 0 4px;font-size:1.25rem}
   .sbox .ssub{margin:0 0 10px;color:var(--muted);font-size:.86rem;min-height:1.3em}
@@ -195,7 +195,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   (r[3]||[]).forEach(function(x){ if(x.slug===TEST) return; var o=(x.order||[]).filter(function(id){ return BY[id]; }); if(o.length<5) return; lists++;
     var k=CoasterHub.rideKey(BY[o[0]]); picks[k]=(picks[k]||0)+1; });
   var a=D.T.all, got=Object.keys(all).length;
-  $('tot').innerHTML=[[a.riders,'riders'],[a.rides,'rides logged'],[a.credits,'credits'],[got,'different coasters, '+Math.round(got/known*100)+'% of all']]
+  $('tot').innerHTML=[[a.riders,'riders'],[a.rides,'rides logged'],[a.credits,'credits'],[got,'coasters ridden by someone here <span style="display:inline;white-space:nowrap">('+Math.round(got/known*100)+'% of all)</span>']]
     .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('');
   $('yrb').textContent=YEAR;
   $('top').innerHTML=coasterRows(top10(picks),function(n){ return '<b>'+nf(n)+'</b> list'+(n===1?'':'s'); })||NONE;
