@@ -420,6 +420,17 @@ function pickCols(rows){
 function colName(i){ return i<0?'?':String.fromCharCode(65+i); }
 
 function rankOf(v){ var m=/^#?\s*(\d{1,4})\.?$/.exec(String(v||'').trim()); return m?+m[1]:null; }
+// "Universal Orlando Resort - (14)", "Cedar Point (16)", "Kings Island: 12 coasters":
+// a park heading carrying its own count, which used to become a new park of that
+// name (2026-12-24). Gives the park without the count, or null. A name we don't have
+// counts as a park only with a dash or colon before the number, and never if a
+// coaster goes by it ("Fury 325 - (3)" is three rides).
+function countHead(line,park){
+  var m=/^(.*?\S)\s*([-\u2013\u2014:]?)\s*(?:[(\[]\s*\d{1,3}\s*(?:coasters?|rides?|credits?|creds?)?\s*[)\]]|(?:\s|[-\u2013\u2014:])\d{1,3}(?:\s*(?:coasters?|rides?|credits?|creds?))?)$/i.exec(line);
+  if(!m||findPark(line)||BY_NAME[squash(line)]) return null;
+  if(findPark(m[1])) return m[1];
+  return m[2]&&!findCoaster(m[1],park||'').c&&!findAnywhere(m[1]).list.length?m[1]:null;
+}
 function parseText(text){
   var lines=String(text).replace(/\r\n?/g,'\n').split('\n');
   var out=[], park=null, dflt=null;
@@ -454,7 +465,7 @@ function parseText(text){
   // line, and never one that is a park's or a coaster's exact name.
   var ti=0; while(ti<lines.length&&!lines[ti].trim()) ti++;
   var title=(lines[ti]||'').trim();
-  if(!useTabs&&/\b(coasters|credits?|rankings?|ranked|coaster (list|count|log)|(list|count) of)\b/i.test(title)&&!/^#?\d{1,4}[.)]/.test(title)
+  if(!useTabs&&/\b(coasters|credits?|rankings?|ranked|coaster (list|count|log)|(list|count) of)\b/i.test(countHead(title)||title)&&!/^#?\d{1,4}[.)]/.test(title)
      &&!findPark(title)&&!BY_NAME[squash(title)]) lines.splice(ti,1);
 
   var blockStart=true;
@@ -463,6 +474,7 @@ function parseText(text){
     if(useTabs){
       var cell=raw.split('\t').map(function(s){return s.trim();});
       var a=cell[0]||'', b=cell[1]||'', rk=rankOf(cell[2]||'');
+      a=(a&&countHead(a))||a;
       if(a&&b){ park=a; out.push({park:a,name:b,rank:rk}); return; }
       // A park column filled on the first row of a block and blank after it is
       // the normal spreadsheet shape, so the park carries down. An UNKNOWN name
@@ -482,6 +494,8 @@ function parseText(text){
     var atP=line.split(' @ ');
     if(atP.length===2&&findPark(atP[1].trim())){ out.push({park:atP[1].trim(),name:atP[0].trim(),rank:rk}); return; }
     if(rk==null&&findPark(line)){ park=line; return; }   // a bare park name is a heading
+    var ch=rk==null?countHead(line,park):null;
+    if(ch){ park=ch; return; }
     // A line opening a block that matches NOTHING in the database — not a
     // coaster at the park above, not a coaster anywhere — is far more likely to
     // be a park we don't have than a ride. Carrying it as an unknown park keeps
