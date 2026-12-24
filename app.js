@@ -5189,7 +5189,10 @@
   // if it doesn't (Carter, 2026-12-24: "truly random could be fun even if it's a
   // lower ranked one"). Up to twelve are asked for until one has a photo, then the
   // card goes. On maker, model, category and location pages. Its frame is held meanwhile so the list does not jump.
-  function spotlight(wrap, cs){
+  function spotlight(wrap, cs, opts){
+    // opts.tag / opts.line (/stats): "#1 Most ridden" in place of the Global rank, and
+    // a few words after the park.
+    opts=opts||{};
     if(!wrap) return;
     wrap.innerHTML='<a class="spot"></a><p class="spotcred"></p>';
     var el=wrap.firstChild, esc=searchEsc, seen={}, list=[];
@@ -5222,8 +5225,9 @@
               clearTimeout(timer);
               var my=Y && Y.rank && (Y.rank[c.id]||Y.rank[x.k]);
               el.href=coasterHref(c);
-              el.innerHTML=(x.pos ? '<span class="sno">#'+x.pos+'<small>Global'+(my?' \u00b7 your #'+my:'')+'</small></span>' : '')
-                +'<span class="stx"><b>'+esc(c.name)+'</b><span>'+esc(parkName(c.park))+'</span></span>';
+              el.innerHTML=(opts.tag ? '<span class="sno">#1<small>'+esc(opts.tag)+'</small></span>'
+                : x.pos ? '<span class="sno">#'+x.pos+'<small>Global'+(my?' \u00b7 your #'+my:'')+'</small></span>' : '')
+                +'<span class="stx"><b>'+esc(c.name)+'</b><span>'+esc(parkName(c.park)+(opts.line?' \u00b7 '+opts.line:''))+'</span></span>';
               el.insertBefore(img, el.firstChild);
               wrap.lastChild.innerHTML=photoCredit(p,40);
             };

@@ -22,10 +22,17 @@
 <meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
 <link rel="stylesheet" href="/lists.css?v=20261224e">
 <style>
-  .stot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px}
-  .stot div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background-color:var(--panel)}
-  .stot b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.6rem;line-height:1.1;color:var(--accent2)}
-  .stot span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.35}
+  /* The scoreboard: the site's totals on one card, made to be screenshotted
+     (Carter, 2026-12-24: "something i can screenshot and post on IG"). The same
+     night sky in light and dark mode. background-IMAGE, never the shorthand. */
+  .stot{margin:0 0 16px;padding:20px 22px 18px;border-radius:18px;color:#fff;background-color:#0d1c40;
+        background-image:linear-gradient(160deg,#0a1431 0%,#15326b 58%,#5a3a78 100%)}
+  .stot .big b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:4.2rem;line-height:1;letter-spacing:-.03em;color:#ffd02e;font-variant-numeric:tabular-nums}
+  .stot .big span{display:block;margin-top:6px;font-size:1rem;font-weight:700}
+  .stot .sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+  .stot .sm b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.6rem;line-height:1.1}
+  .stot .sm span{display:block;margin-top:3px;font-size:.84rem;color:rgba(255,255,255,.82)}
+  #spotwrap{margin:16px 0 0}
   .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;align-items:start;margin-top:20px}
   .sbox h2{margin:0 0 4px;font-size:1.25rem}
   .sbox .ssub{margin:0 0 10px;color:var(--muted);font-size:.86rem;min-height:1.3em}
@@ -40,8 +47,9 @@
   .snone{color:var(--muted);padding:16px}
   @media (max-width:760px){
     .sgrid{grid-template-columns:minmax(0,1fr)}
-    .stot{grid-template-columns:1fr 1fr}
-    .stot b{font-size:1.35rem}
+    .stot{padding:18px 18px 16px}
+    .stot .big b{font-size:3.3rem}
+    .stot .sm{grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:16px;padding-top:14px}
     .smon{gap:4px;padding:14px 10px 10px}
     .smon div{font-size:.66rem}
   }
@@ -65,7 +73,7 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">Stats</h1>
-  <p>What everyone on Coaster Hub has been riding.</p>
+  <p>What everyone has been riding.</p>
 </div></section>
 
 <section class="block" style="padding-top:20px"><div class="container">
@@ -73,6 +81,7 @@
   <div id="ui" hidden>
     <div class="stot" id="tot"></div>
     <div class="seg" id="when"><button type="button" data-w="all" class="on">All time</button><button type="button" data-w="yr" id="yrb"></button></div>
+    <div class="spotwrap" id="spotwrap" hidden></div>
     <div class="sgrid">
       <div class="sbox"><h2>Most ridden coasters</h2><p class="ssub" id="s_co"></p><div class="panel" id="co"></div></div>
       <div class="sbox"><h2>Most visited parks</h2><p class="ssub" id="s_pk"></p><div class="panel" id="pk"></div></div>
@@ -94,7 +103,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261224j"></script>
+<script src="/app.js?v=20261224k"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('stats');
@@ -158,6 +167,9 @@ function had(l, test, verb){ if(!YOU || !l.length) return ''; var n=l.filter(fun
   return ' You&rsquo;ve '+verb+' '+(n===l.length?'all '+n+'.':n+' of these '+l.length+'.'); }
 function mine(k){ return !!(BY[k] && CoasterHub.hasAny(YOU.rides, BY[k])); }
 
+// Five a list, the rest a tap away: the page is a set of short boards.
+function fold(id){ CoasterHub.foldList($(id),5); }
+var SPOT=null;
 function draw(){
   var t=D.T[W], when=W==='all'?'':' in '+YEAR;
   var co=top10(t.co), pk=top10(t.pk), been={};
@@ -168,6 +180,11 @@ function draw(){
   $('s_pk').innerHTML='By riders'+when+'.'+had(pk,function(p){ return been[p]; },'been to');
   $('mf').innerHTML=linkRows(top10(t.mf),function(m){ return CoasterHub.makerHref(m); },function(m){ return m; },function(){ return ''; },creds)||NONE;
   $('mo').innerHTML=linkRows(top10(t.mo),function(m){ var a=m.split('|'); return CoasterHub.makerHref(a[0],a[1]); },function(m){ return m.split('|')[1]; },function(){ return ''; },creds)||NONE;
+  ['co','pk','mf','mo'].forEach(fold);
+  // The most ridden coaster, in a photo over its list.
+  var lead=co[0] && BY[co[0][0]];
+  if(!lead) $('spotwrap').hidden=true;
+  else if(SPOT!==lead.id+W){ SPOT=lead.id+W; CoasterHub.spotlight($('spotwrap'), [lead], {tag:'Most ridden'+(W==='all'?'':' in '+YEAR), line:pl(co[0][1],'rider')}); }
   var mx=Math.max.apply(null,t.mon.concat(1)), best=null;
   $('mon').innerHTML=t.mon.map(function(n,i){ return '<div'+(n?'':' class="off"')+'><span>'+nf(n)+'</span><i style="height:'+Math.round(n/mx*120)+'px"></i>'+MONS[i]+'</div>'; }).join('');
   Object.keys(t.days).forEach(function(d){ var z=t.days[d]; if(!best || z.riders>best.riders || (z.riders===best.riders && z.rides>best.rides)) best={d:d, riders:z.riders, rides:z.rides}; });
@@ -177,6 +194,7 @@ function draw(){
 function rare(){
   var l=D[R], word=function(n,c){ return '<b>'+CoasterHub.fmtLen(c.h)+'</b>'; };
   $('rare').innerHTML=l.map(function(c){ return CoasterHub.coasterRow(c,{ctx:'park', mine:YOU?YOU.rides:null, end:word(0,c)}); }).join('')||NONE;
+  fold('rare');
   $('s_rare').innerHTML=R==='one' ? pl(D.ones,'coaster')+' with just one rider here. The tallest:' : 'The tallest running coasters nobody here has logged.';
 }
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(){ return {}; }), CoasterHub.fetchAllRides(), CoasterHub.fetchAllRankings().catch(function(){ return []; }), CoasterHub.you().catch(function(){ return null; })]).then(function(r){
@@ -197,10 +215,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   var a=D.T.all, got=Object.keys(all).length;
   // Everyone signed up, rides logged or not (Carter, 2026-12-24).
   var signed=r[2].filter(function(u){ return u.slug!==TEST; }).length;
-  $('tot').innerHTML=[[signed,'riders'],[a.rides,'rides logged'],[a.credits,'credits'],[got,'coasters ridden by someone here <span style="display:inline;white-space:nowrap">('+Math.round(got/known*100)+'% of all)</span>']]
-    .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('');
+  // Parks and countries somebody has been to: a travelling fair is not a park,
+  // and a cruise ship is not a country.
+  var lands={};
+  Object.keys(all).forEach(function(k){ var g=((PARKS[(BY[k]||{}).park]||{}).region||'').replace(/^.*, US$/,'US'); if(g && g!=='ship') lands[g]=1; });
+  $('tot').innerHTML='<div class="big"><b>'+nf(a.rides)+'</b><span>coaster rides logged</span></div><div class="sm">'
+    +[[signed,'riders'],[got,'coasters ridden'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries']]
+    .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div>';
   $('yrb').textContent=YEAR;
   $('top').innerHTML=coasterRows(top10(picks),function(n){ return '<b>'+nf(n)+'</b> list'+(n===1?'':'s'); })||NONE;
+  fold('top');
   $('s_top').textContent='What '+pl(lists,'rider')+' put at the top of their ranking.';
   draw(); rare();
   $('wait').hidden=true; $('ui').hidden=false;

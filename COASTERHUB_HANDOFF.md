@@ -6,6 +6,13 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 
 ---
 
+## 2026-12-24: /stats has a scoreboard to screenshot
+
+Carter: "something i can screenshot and post on IG to show how the site's doing well". The top
+card (rides, riders, coasters, parks, countries) plus the most ridden coaster's photo fit one
+phone screen. Riders is everyone signed up, not just those with rides (Carter: "413 or whatever
+not 374"). Lists show five, the rest a tap away; the credits total came off.
+
 ## 2026-12-24: a random coaster's photo on maker, model, category and location pages
 
 `CoasterHub.spotlight()` (app.js): a shorter version of Home's featured card under the
