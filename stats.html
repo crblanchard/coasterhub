@@ -219,8 +219,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks().catch(function(
   var lands={};
   Object.keys(all).forEach(function(k){ var g=((PARKS[(BY[k]||{}).park]||{}).region||'').replace(/^.*, US$/,'US'); if(g && g!=='ship') lands[g]=1; });
   $('tot').innerHTML='<div class="big"><b>'+nf(a.rides)+'</b><span>coaster rides logged</span></div><div class="sm">'
-    +[[signed,'riders'],[a.wood+a.steel,'credits logged'],[ranked,'coasters ranked'],
-      [got,'coasters ridden'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries']]
+    +[[signed,'riders'],[Object.keys(a.pk).length,'parks visited'],[Object.keys(lands).length,'countries'],
+      [got,'unique credits'],[a.wood+a.steel,'credits logged'],[ranked,'coasters ranked']]
     .map(function(x){ return '<div><b>'+nf(x[0])+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div>';
   $('top').innerHTML=coasterRows(top10(picks),function(n){ return '<b>'+nf(n)+'</b> list'+(n===1?'':'s'); })||NONE;
   fold('top');
