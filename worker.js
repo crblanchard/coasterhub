@@ -1645,8 +1645,19 @@ function openNear(x, y) {
 }
 const openBlank = v => v == null || v === "";
 
+// The review page's reads. A table or column that is not there yet is an empty
+// list; anything else (the database too busy) is tried once more, then thrown,
+// so the page says it could not load. Every error used to read as "nothing", and
+// "Added by riders: 0, all clear" hid 21 coasters (Carter, 2026-12-24).
+function reviewQuery(env) {
+  const run = (sql, b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results || []);
+  const gone = e => /no such (table|column)/i.test(String(e && e.message || e));
+  return (sql, ...b) => run(sql, b).catch(e => gone(e) ? []
+    : new Promise(ok => setTimeout(ok, 400)).then(() => run(sql, b)));
+}
+
 async function openTables(env) {
-  const q = sql => env.DB.prepare(sql).all().then(r => r.results).catch(() => []);
+  const q = reviewQuery(env);
   const [cs, ps, links, facts, choices] = await Promise.all([
     env.DB.prepare("SELECT id, name, park, " + OPEN_FIELDS.join(", ") + " FROM coasters ORDER BY park, name").all().then(r => r.results),
     env.DB.prepare("SELECT * FROM parks").all().then(r => r.results),
@@ -1722,7 +1733,7 @@ function openMismatchState(field, site, bySrc, choice) {
 // Models always carry over.
 async function getCutover(env) {
   const { cs, fair, linked, open, chose } = await openTables(env);
-  const q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results).catch(() => []);
+  const q = reviewQuery(env);
   const [rides, same, users, sugg, reviews, base, items] = await Promise.all([
     q("SELECT DISTINCT coaster_id, user_slug FROM rides"),
     q("SELECT coaster, ride FROM same_ride"),
@@ -1983,7 +1994,7 @@ async function runCutover(env, acct, dry) {
 // back only if the source changes it.
 async function getPostLaunch(env) {
   const { cs, linked, open } = await openTables(env);
-  const q = (sql, ...b) => env.DB.prepare(sql).bind(...b).all().then(r => r.results).catch(() => []);
+  const q = reviewQuery(env);
   const [srcRows, reviews, adds, rides, same, items, cut] = await Promise.all([
     q("SELECT coaster_id, field, source FROM coaster_sources"),
     q("SELECT kind, source, ref, coaster_id, decision, note FROM open_reviews WHERE kind IN ('value', 'add', 'park')"),
@@ -2067,7 +2078,7 @@ async function getPostLaunch(env) {
   };
   const adds2 = addList.filter(a => notOsmOnly(a.refs)).map(a => ({ ...a, facts: factsOf(a.refs) }));
   const parks2 = newParks.map(p => ({ ...p, coasters: p.coasters.filter(c => notOsmOnly(c.refs)).map(c => ({ ...c, facts: factsOf(c.refs) })) })).filter(p => p.coasters.length);
-  const models = await getModelSuggestions(env, cs, linked, id => riders.get(home.get(id) || id) || 0).catch(() => []);
+  const models = await getModelSuggestions(env, cs, linked, id => riders.get(home.get(id) || id) || 0);
   // Every model each maker on the Models tab already uses, most-used first, to
   // pick from (Carter, 2026-11-26: "show all models that other coasters from
   // that manufacturer use so i can match more easily").
@@ -2075,7 +2086,7 @@ async function getPostLaunch(env) {
   const wantMakers = new Set(models.map(m => m.manu).filter(Boolean));
   for (const c of cs) if (c.manu && c.model && wantMakers.has(c.manu)) { const m = makerModels[c.manu] || (makerModels[c.manu] = {}); m[c.model] = (m[c.model] || 0) + 1; }
   for (const k in makerModels) makerModels[k] = Object.entries(makerModels[k]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([model, n]) => ({ model, n }));
-  const riderAdds = await getRiderAdds(env).catch(() => []);
+  const riderAdds = await getRiderAdds(env, rides);
   const recent = await getRecentAdds(env).catch(() => []);
   return { fields: OPEN_FIELDS, gaps, changed, matches: cut.changes, decided: cut.decided, adds: adds2, nosource, newParks: parks2, models, makerModels, riderAdds, recent,
            counts: { gaps: gaps.length, changed: changed.length, matches: cut.changes.length,
@@ -2105,13 +2116,14 @@ async function getRecentAdds(env) {
 // coaster has no open-source link — every migration and review-page add has
 // one — and is not at a travelling operator (the fair imports). Decisions live
 // in rider_add_reviews; "reject" is recorded after the page deletes the row.
-async function getRiderAdds(env) {
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_add_reviews (coaster_id INTEGER PRIMARY KEY, decision TEXT NOT NULL, by TEXT, at TEXT)").run();
-  let admins = [];
-  try { admins = ((await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results || []).map(r => r.slug); } catch (e) { admins = []; }
-  const rows = (await env.DB.prepare(
-    "SELECT a.at, a.actor, c.id, c.name, c.park, c.type, c.manu, c.model, c.h, c.s, c.l, c.inv, c.opened, c.closed, " +
-    "(SELECT group_concat(DISTINCT r.user_slug) FROM rides r WHERE r.coaster_id = c.id) AS riders " +
+// rides: every {coaster_id, user_slug} pair, which the page has already read (a
+// lookup per coaster here read the whole rides table each time).
+async function getRiderAdds(env, rides) {
+  const q = reviewQuery(env);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_add_reviews (coaster_id INTEGER PRIMARY KEY, decision TEXT NOT NULL, by TEXT, at TEXT)").run().catch(() => {});
+  const admins = (await q("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL")).map(r => r.slug);
+  const rows = await q(
+    "SELECT a.at, a.actor, c.id, c.name, c.park, c.type, c.manu, c.model, c.h, c.s, c.l, c.inv, c.opened, c.closed " +
     "FROM activity a JOIN coasters c ON c.id = json_extract(a.detail, '$.id') " +
     "WHERE a.kind = 'coaster_added' AND a.at >= '2026-11-01' " +
     // Coasters added by a migration (Carter's screenshots) carry detail.via =
@@ -2122,17 +2134,19 @@ async function getRiderAdds(env) {
     // were mostly migrations of Carter's screenshots, already reviewed.
     "AND (a.actor IS NOT NULL OR (a.at >= '2026-12-01T08:00' AND NOT EXISTS (SELECT 1 FROM open_links l WHERE l.coaster_id = c.id) " +
     "AND NOT EXISTS (SELECT 1 FROM parks p WHERE p.name = c.park AND p.travel = 1))) " +
-    "ORDER BY a.at DESC LIMIT 500").all()).results || [];
+    "ORDER BY a.at DESC LIMIT 500");
   const seen = new Set();
   const list = rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id));
+  const had = new Map(list.map(r => [r.id, []]));
+  for (const r of rides) { const l = had.get(r.coaster_id); if (l) l.push(r.user_slug); }
   // The park's other coasters with their former names, for the Merge button's
   // pick list ("Mic doogans motocoaster" is Lost Mine Mayhem's old name).
   const parks = [...new Set(list.map(r => r.park).filter(Boolean))].slice(0, 80), at = {};
-  if (parks.length) for (const c of (await env.DB.prepare(
+  if (parks.length) for (const c of await q(
     "SELECT c.id, c.name, c.park, c.closed, (SELECT group_concat(a.former_name, '|') FROM coaster_aliases a WHERE a.coaster_id = c.id) AS aka " +
-    "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name").bind(...parks).all()).results || [])
+    "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name", ...parks))
     (at[c.park] = at[c.park] || []).push({ id: c.id, name: c.name, closed: c.closed, aka: c.aka ? String(c.aka).split("|") : [] });
-  return list.map(r => ({ ...r, riders: r.riders ? String(r.riders).split(",") : [], same: (at[r.park] || []).filter(c => c.id !== r.id) }));
+  return list.map(r => ({ ...r, riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
 }
 
 // Models to suggest (Carter, 2026-11-25: "what other coasters don't have
@@ -2145,9 +2159,14 @@ async function getRiderAdds(env) {
 // estimate: the model of a coaster by the same maker with the same height and
 // length (within 1.5 ft / 2%). Decided ones (open_reviews kind 'model') stay gone.
 async function getModelSuggestions(env, cs, linked, ridersOf) {
-  const q = (sql) => env.DB.prepare(sql).all().then(r => r.results || []).catch(() => []);
+  const q = reviewQuery(env);
   const [raw, done, mine] = await Promise.all([
-    q("SELECT r.source, r.ref, r.v FROM open_raw r WHERE (r.source = 'coasterpedia' AND r.k = 'product') OR (r.source = 'enwiki' AND r.k = 'model') OR (r.source = 'dewiki' AND r.k = 'modell')"),
+    // Only the records our coasters link to, each looked up by its key (19,000
+    // rows read). Asking open_raw by source and k read most of its ~960,000 rows
+    // on every load of the page, enough to overload the database (2026-12-24).
+    q("SELECT r.source, r.ref, r.v FROM open_links l CROSS JOIN open_raw r ON r.source = l.source AND r.ref = l.ref " +
+      "AND r.k = CASE l.source WHEN 'coasterpedia' THEN 'product' WHEN 'enwiki' THEN 'model' ELSE 'modell' END " +
+      "WHERE l.source IN ('coasterpedia', 'enwiki', 'dewiki')"),
     q("SELECT ref, at FROM open_reviews WHERE kind = 'model'"),
     // Claude's own picks (model_suggestions, 2026-12-04: "update models as you
     // think and list those on the sources review model page ... to make

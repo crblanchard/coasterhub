@@ -409,9 +409,9 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.classList.contains('np-target')) { const card = e.target.closest('.np'); INTO[card.dataset.k] = e.target.value; showHave(card); } });
 function load() {
   // Fixes come from their own admin-only endpoint and ride along on D.
-  const fixes = fetch('/api/fixes', { cache: 'no-store', credentials: 'same-origin' }).then(r => r.ok ? r.json() : { fixes: [] }).catch(() => ({ fixes: [] }));
+  const fixes = fetch('/api/fixes', { cache: 'no-store', credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).catch(() => null);
   return Promise.all([fetch('/api/cutover/review', { cache: 'no-store' }).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j.error || r.status))), fixes])
-    .then(([d, fx]) => { d.fixes = fx.fixes || []; d.counts = Object.assign({}, d.counts, { fixes: d.fixes.length }); return d; });
+    .then(([d, fx]) => { d.fixes = (fx && fx.fixes) || []; d.counts = Object.assign({}, d.counts, { fixes: fx ? d.fixes.length : null }); return d; });
 }
 load().then(d => {
   D = d; $('loading').hidden = true; $('ui').hidden = false;
@@ -425,7 +425,7 @@ load().then(d => {
   $('more').onclick = () => { LIMIT += 100; render(); };
   $('copy').onclick = copy; $('bulk').onclick = bulk;
   go(tab, true);
-}).catch(e => { $('loading').textContent = 'Could not load' + (typeof e === 'string' ? ': ' + e : '.'); });
+}).catch(e => { $('loading').textContent = 'Could not load the lists. The site may be busy: reload in a minute.' + (typeof e === 'string' ? ' (' + e.slice(0, 120) + ')' : ''); });
 
 function go(t, first) {
   tab = t;
@@ -447,7 +447,7 @@ function tracker() {
   // unpinned stay on the list, below a break, but not in the number.
   const C = Object.assign({}, D.counts, { newParks: (D.newParks || []).filter(p => p.lat != null).length });
   $('tracker').innerHTML = Object.keys(TABS).map(k => '<button data-t="' + k + '" class="' + (k === tab ? 'on' : '') + (C[k] ? '' : ' full') + '"><span class="tt">' + TABS[k].t + '</span>'
-    + '<b>' + fmt(C[k]) + '</b><span class="pc">' + (k === 'nosource' ? 'coasters' : C[k] ? 'to review' : 'all clear') + '</span></button>').join('');
+    + '<b>' + (C[k] == null ? '?' : fmt(C[k])) + '</b><span class="pc">' + (C[k] == null ? 'couldn\u2019t load' : k === 'nosource' ? 'coasters' : C[k] ? 'to review' : 'all clear') + '</span></button>').join('');
 }
 function rows() {
   const q = $('q').value.trim().toLowerCase(), f = $('filt').value;

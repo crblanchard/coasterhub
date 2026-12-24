@@ -6,6 +6,16 @@ This file is tracked in git on purpose so it syncs between machines. Commit your
 
 ---
 
+## 2026-12-24: Sources review said "0, all clear" with 21 coasters waiting
+
+"Added by riders" looked up who holds each coaster one coaster at a time, and `rides` has no
+index on coaster_id, so 500 candidates read the whole table 500 times (~30 million rows) on every
+load. That, plus the Models tab reading most of `open_raw`, overloaded D1; the error was caught as
+an empty list. Now: one pass over the rides already read, `open_raw` looked up by key from
+`open_links`, and `reviewQuery()` retries once and then throws, so the page says it could not load.
+Never turn a failed read into an empty list on this page. An index on `rides(coaster_id)` would
+help every coaster page too; hold it until after the database move.
+
 ## 2026-12-24: /stats has a scoreboard to screenshot
 
 Carter: "something i can screenshot and post on IG to show how the site's doing well". The top

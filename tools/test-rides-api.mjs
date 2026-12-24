@@ -639,6 +639,25 @@ async function main() {
     check("...and an undecided one still goes",
       fresh.status === 200 && rows(dbr, "SELECT id FROM coasters WHERE id=3").length === 0, String(fresh.status));
 
+    // Sources review: a rider's add is listed with who has it; a busy database is
+    // an error, never an empty list ("0, all clear" hid 21 of them, 2026-12-24)
+    const dbq = freshDb();
+    dbq.exec("CREATE TABLE IF NOT EXISTS coaster_sources (coaster_id INTEGER, field TEXT, source TEXT)");
+    dbq.exec("ALTER TABLE parks ADD COLUMN travel INTEGER");
+    dbq.exec("CREATE TABLE IF NOT EXISTS open_links (coaster_id INTEGER, source TEXT, ref TEXT, method TEXT, added TEXT)");
+    const who = rows(dbq, "SELECT slug FROM users LIMIT 1")[0].slug;
+    dbq.exec("DELETE FROM rides WHERE coaster_id=3");
+    dbq.exec(`INSERT INTO rides (user_slug,coaster_id,d) VALUES ('${who}',3,NULL),('${who}',3,NULL)`);
+    dbq.exec(`INSERT INTO activity (at,actor,kind,subject,detail) VALUES ('2026-12-24T21:00:00Z','somebody','coaster_added','X','{"id":3}')`);
+    const rev = await call(dbq, "GET", "/api/cutover/review", { token: PW });
+    const mineAdd = (rev.data.riderAdds || []).find(x => x.id === 3);
+    check("sources review lists a rider's add and who has it", !!mineAdd && JSON.stringify(mineAdd.riders) === JSON.stringify([who])
+      && rev.data.counts.riderAdds === rev.data.riderAdds.length, JSON.stringify([rev.status, rev.data.error, mineAdd]));
+    const realPrep = dbq.prepare.bind(dbq);
+    dbq.prepare = (sql) => { if (/FROM activity a JOIN coasters c/.test(sql) && /rider_add_reviews/.test(sql)) throw new Error("D1 DB is overloaded."); return realPrep(sql); };
+    const busyRev = await call(dbq, "GET", "/api/cutover/review", { token: PW });
+    check("...and a busy database is an error there, not an empty list", busyRev.status >= 500, String(busyRev.status));
+
     // delete must not leave an alias pointing at nothing
     const db3 = freshDb();
     db3.exec("INSERT INTO coaster_aliases (coaster_id,former_name) VALUES (3,'Old Blue')");
