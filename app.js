@@ -277,14 +277,13 @@
 
     // ---- Full-activity aggregates (need every dated ride) --------------------
     var ridesByYear = {}, dayCount = {}, dayParks = {},
-        parkRides = {}, visitSet = {}, parkVisitDays = {};
+        visitSet = {}, parkVisitDays = {};
     log.forEach(function (r) {
       var c = byId[r.c];
       var yr = yearOf(r.d); years.add(yr);
       ridesByYear[yr] = (ridesByYear[yr] || 0) + 1;
       dayCount[r.d] = (dayCount[r.d] || 0) + 1;
       (dayParks[r.d] = dayParks[r.d] || {})[c.park] = (dayParks[r.d][c.park] || 0) + 1;
-      parkRides[c.park] = (parkRides[c.park] || 0) + 1;
       var vkey = c.park + "|" + r.d;
       if (!visitSet[vkey]) { visitSet[vkey] = true; parkVisitDays[c.park] = (parkVisitDays[c.park] || 0) + 1; }
     });
@@ -310,11 +309,14 @@
     });
 
     // ---- Ride-count aggregates (need per-credit counts; rerides included) ---
-    var totalRides = 0, distFt = 0, invExp = 0, rideSec = 0;
+    var totalRides = 0, parkTotal = {}, distFt = 0, invExp = 0, rideSec = 0;
     if (hasCounts) {
       Object.keys(placeCount).forEach(function (id) {
         var c = byId[id], n = placeCount[id];
         totalRides += n;
+        // Every ride there, dated or not (Cameron, 2026-12-24: the chart left
+        // undated ones out while the ride total counted them).
+        parkTotal[c.park] = (parkTotal[c.park] || 0) + n;
         // Laps left out until they have a standard (2026-09-28).
         distFt += (c.l || 0) * n;
         invExp += (c.inv || 0) * n;
@@ -359,7 +361,7 @@
       // parks still count toward their region, they just aren't mapped.
       var g = parks[pk]; if (!g || g.lat == null || g.lon == null) return;
       parksGeo.push({ park: pk, lat: g.lat, lon: g.lon, region: g.region,
-        rides: parkRides[pk] || 0, credits: parkCredits[pk] });
+        rides: parkTotal[pk] || 0, credits: parkCredits[pk] });
     });
     parksGeo.sort(function (a, b) { return (b.rides || b.credits) - (a.rides || a.credits); });
 
@@ -378,7 +380,7 @@
     // (Carter, 2026-12-11: the map said 127, Home 129).
     var nParks = Object.keys(parkCredits).filter(function (p) { return p && p !== "undefined"; }).length;
 
-    var topParks = hasFullLog ? topN(parkRides, 12, "park", "val") : topN(parkCredits, 12, "park", "val");
+    var topParks = hasCounts ? topN(parkTotal, 12, "park", "val") : topN(parkCredits, 12, "park", "val");
 
     // First-ridden events with a full (mm-dd) date — powers "on this day".
     var firstRides = Object.keys(firstRidden)
@@ -415,7 +417,7 @@
       cumulative_credits: cumulative,
       biggest_days: biggest,
       top_parks: topParks,
-      top_parks_metric: hasFullLog ? "rides" : "credits",
+      top_parks_metric: hasCounts ? "rides" : "credits",
       top_manufacturers: topN(manu, 10, "name", "credits"),
       top_locations: topN(loc, 12, "loc", "credits"),
       records: {

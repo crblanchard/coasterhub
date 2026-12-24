@@ -689,7 +689,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261223o"></script>
+<script src="/app.js?v=20261224a"></script>
 <script src="/profile-edit.js?v=20261223b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1475,10 +1475,10 @@ function render(s){
   const hide=id=>{var el=document.getElementById(id); if(el) el.style.display='none';};
   if(!has.timeline){ hide('sec_overtime'); }                       // cumulative + new-per-year
   if(!has.activity){ ['sec_activity','panel_days','panel_rides_year'].forEach(hide); } // calendar, biggest days, rides/year
-  const circleMetric=has.activity?'rides':'credits';
+  const circleMetric=s.top_parks_metric;
   var pl=function(n,one,many){ return n+' '+(n===1?one:many); };
   document.getElementById('geo_sub').textContent=pl(k.parks,'park','parks')+' across '+pl(k.states,'U.S. state','U.S. states')+' and '+pl(k.countries,'country','countries')+'. Circle size = '+circleMetric+'.';
-  document.getElementById('parks_title').textContent=has.activity?'Top parks by rides':'Top parks by credits';
+  document.getElementById('parks_title').textContent='Top parks by '+s.top_parks_metric;
   const R=s.records;
   const order=[['tallest','Tallest'],['fastest','Fastest'],['longest','Longest'],['oldest','Oldest'],['most_ridden','Most ridden'],['most_visited_park','Most visited']];
   const fmt=v=>typeof v==='number'?(Number.isInteger(v)?v.toLocaleString():v.toLocaleString(undefined,{maximumFractionDigits:1})):v;
@@ -1753,7 +1753,7 @@ function render(s){
   const pts=[];
   const MARKERS=[];
   s.parksGeo.forEach(p=>{const val=p.rides||p.credits;const r=3+Math.sqrt(val)*0.95;
-    const detail=has.activity?(p.rides+' rides · '+p.credits+' credits'):(p.credits+' credit'+(p.credits>1?'s':''));
+    const detail=(circleMetric==='rides'?pl(p.rides,'ride','rides')+' · ':'')+pl(p.credits,'credit','credits');
     MARKERS.push(L.circleMarker([p.lat,p.lon],{radius:r,weight:1,fillOpacity:.65}).addTo(map)
      .bindPopup('<div class="pp"><b><a href="'+esc(CoasterHub.parkHref(p.park))+'">'+esc(p.park)+' &rarr;</a></b><br><small>'+esc(p.region||'')+'</small><br>'+detail+'</div>'));   // the park opens its page (Carter, 2026-12-02)
     pts.push([p.lat,p.lon]);});
