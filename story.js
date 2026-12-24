@@ -78,7 +78,8 @@
 
   // The Passport as the site's own tickets (Carter, 2026-12-24: "use the same ticket
   // kinda thing we have on the site"): the rider on the big one, then a ticket
-  // for each park visited most, the days on its stub (lists.css .visit.tk).
+  // for each park visited most, the days on its stub (lists.css .visit.tk), and
+  // one of the coasters ridden most with how much of their top ten they rode.
   function ticket(x, L, l, t, w, h, sw, n) {
     var r = 26, path = function () {
       x.beginPath(); x.moveTo(l + r, t); x.lineTo(l + sw - n, t); x.arc(l + sw, t, n, Math.PI, 0, true);
@@ -91,8 +92,8 @@
     x.save(); x.strokeStyle = L.line; x.lineWidth = 4; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(l + sw, t + n + 8); x.lineTo(l + sw, t + h - n - 4); x.stroke(); x.restore();
   }
   function drawPassport(x, d, L, pic) {
-    var l = 70, w = 940, top = 356, st = d.stamps.slice(0, 5), k = st.length, gap = 14;
-    var th = k > 4 ? 124 : k > 3 ? 150 : 164, all = top + (k ? 24 : 0) + k * th + Math.max(0, k - 1) * gap;
+    var l = 70, w = 940, top = 356, tp = (d.tops || []).slice(0, 3), st = d.stamps.slice(0, tp.length ? 3 : 5), k = st.length, gap = 14;
+    var bh = tp.length ? 72 + tp.length * 64 : 0, th = k > 4 || tp.length ? 124 : k > 3 ? 150 : 164, all = top + (k ? 24 : 0) + k * th + Math.max(0, k - 1) * gap + (bh ? bh + gap : 0);
     var t = 434 + Math.max(0, (1056 - all) * .4);   // few parks: the set sits in the middle
     var sw = 270, cx = l + sw / 2;
     ticket(x, L, l, t, w, top, sw, 24);
@@ -120,6 +121,23 @@
       if (p.loc) say(x, fit(x, p.loc, function (q) { return body(q, 500); }, 27, nw, 24), nl, m + 40, L.muted);
       y += th + gap;
     });
+    if (bh) {
+      var c = l + ps / 2, m = y + bh / 2, nl = l + ps + 34;
+      ticket(x, L, l, y, w, bh, ps, 18);
+      // None of the top ten this year is not worth a line.
+      if (d.ten && d.ten[0]) {
+        say(x, fit(x, d.ten[0] + '/' + d.ten[1], disp, 50, 128, 36), c, m, L.big, 'center');
+        caps(x, 'My top ' + d.ten[1], c, m + 36, 19, L.muted, 'center'); caps(x, 'ridden', c, m + 62, 19, L.muted, 'center');
+      } else { caps(x, 'Top', c, m - 26, 22, L.muted, 'center'); x.font = disp(66); say(x, String(tp.length), c, m + 38, L.fg, 'center'); }
+      caps(x, d.topTitle, nl, y + 46, 22, L.muted);
+      tp.forEach(function (q, i) {
+        var b = y + 98 + i * 64, e = l + w - 38, nw = e - nl;
+        if (q.n) { x.font = disp(38); var t2 = '\u00d7' + nf(q.n); nw -= x.measureText(t2).width + 24; say(x, t2, e, b, L.big, 'right'); }
+        var nm = fit(x, q.name, disp, 38, nw, 28); say(x, nm, nl, b, L.fg);
+        var used = x.measureText(nm).width + 16; x.font = body(25, 500);
+        if (nw - used > 130) say(x, fit(x, q.park, function (z) { return body(z, 500); }, 25, nw - used, 25), nl + used, b, L.muted);
+      });
+    }
     address(x, d, L, 1564);
   }
 

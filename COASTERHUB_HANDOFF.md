@@ -7135,5 +7135,6 @@ a message instead of gibberish. The list's own title line is dropped (`title` in
 
 ### The Passport story is tickets (2026-12-24)
 Carter: "clean up the passport. use the same ticket kinda thing we have on the site and make the logo a lot bigger." Replaces the
-open passport with stamps (2026-12-23): one big ticket for the rider and their figures, then up to five park tickets, most days first
+open passport with stamps (2026-12-23): one big ticket for the rider and their figures, then three park tickets, most days first, and one with the three
+coasters ridden most and "7/10 my top 10 ridden" on the stub ("Top 3" when they rode none of it or have no ranking) (five parks if there are no coasters to list)
 (`ticket` / `drawPassport` in story.js). The logo is 150px tall there and still 78 on the profile picture.
