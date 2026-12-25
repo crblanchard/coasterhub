@@ -7396,3 +7396,11 @@ Now `fair_events` drives it, in the pages only: a fair that is ALSO a park row (
 operators' coasters on Log and Add credits, and its park page links the operators; typing any other fair on Log finds who runs it. The ride is still the
 operator's row. It lists all of an operator's coasters, not only the ones that have been there. The Hyde Park row stays (Santa's Spinning Coaster went to Buwalda's Spinning Christmas Coaster, Carter's call, 615): Runaway
 Train and Scenic Railway Roller Coaster have no known owner yet. Spinning Racer (2026) is Lightwater Valley's, so it is not in the fair's list.
+
+### 2026-12-25: what imports could not match (618), more fair operators (619), and a source for Asia
+**Imports.** Carter: "6 yes please". Import sends the lines it could not match, and the ones a rider matched by hand, to `import_misses` (once the list has
+sat 8 s, and on save). Admin > "Not found in imports" lists them; Done clears a line for everyone and touches nobody's list. A line drops off by itself once a
+coaster by that name is at that park. Account deletion and username changes cover the table; the privacy page says so.
+**Asia.** Carter: "we're missing a LOT in China/Asia". Nino's comparison was coaster-count.com: its terms forbid scraping, bulk copying and republishing, and part of it is
+RCDB's. Do not copy it. Wikidata and Coasterpedia are spent. OpenStreetMap (ODbL, needs a credit) is the usable one: about 120 mapped coasters in China and 31 in
+Japan sit over 2 km from any park here, many with no name. Overpass refused requests that day, so park names are still to look up. Nothing imported; ask Carter first.

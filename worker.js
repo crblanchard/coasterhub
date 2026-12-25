@@ -1503,7 +1503,7 @@ const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", 
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
   ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
-  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"]];
+  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["import_misses", "user_slug"]];
 
 // A copy of everyone about to be touched, kept BEFORE a merge or a delete that
 // takes rides (Carter, 2026-12-24: "in every instance we address new coasters
@@ -5445,6 +5445,34 @@ export default {
         return json(out);
       }
 
+      // ---- what an import could not match (618) ----
+      // Carter, 2026-12-25: an admin list of coasters riders couldn't match. The
+      // page sends the lines left with no ride, and the ones a rider had to pick by
+      // hand (with what they picked), which is how the matcher's misses show up.
+      // One row per rider and line, so reading the same list again adds nothing.
+      if (request.method === "POST" && path === "/api/import-misses") {
+        if (!(acct && acct.slug)) return err(401, "sign in first");
+        const b = await request.json().catch(() => ({}));
+        const clean = (v) => String(v == null ? "" : v).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, 120);
+        const seen = new Set(), at = new Date().toISOString(), out = [];
+        for (const l of Array.isArray(b && b.lines) ? b.lines.slice(0, 300) : []) {
+          const name = clean(l && l.n), park = clean(l && l.p), k = name.toLowerCase() + "|" + park.toLowerCase();
+          if (name.length < 2 || seen.has(k)) continue;
+          seen.add(k);
+          const c = Number.isInteger(l.c) && l.c > 0 ? l.c : null;
+          out.push(env.DB.prepare("INSERT INTO import_misses (user_slug, k, name, park, coaster_id, at) VALUES (?,?,?,?,?,?) " +
+            "ON CONFLICT(user_slug, k) DO UPDATE SET coaster_id = excluded.coaster_id, at = excluded.at").bind(acct.slug, k, name, park, c, at));
+        }
+        try {
+          if (out.length) {
+            const had = await env.DB.prepare("SELECT COUNT(*) n FROM import_misses WHERE user_slug = ?").bind(acct.slug).first();
+            if (had && had.n > 3000) return json({ ok: true, kept: 0 });
+            await env.DB.batch(out);
+          }
+        } catch (e) { return err(503, "run migrations/618-import-misses.sql first"); }
+        return json({ ok: true, kept: out.length });
+      }
+
       // ---- suggest a fix (494) ----
       // Whether the form can be offered at all: the link stays hidden until
       // the migration has run, rather than showing a form that can only fail.
@@ -6094,6 +6122,7 @@ export default {
           q("DELETE FROM push_tokens WHERE slug = ?", slug),
           q("DELETE FROM recaps WHERE slug = ?", slug),
           q("DELETE FROM rider_archive WHERE user_slug = ?", slug),
+          q("DELETE FROM import_misses WHERE user_slug = ?", slug),
           q("DELETE FROM reports WHERE target = ?", slug),
           q("UPDATE reports SET reporter = NULL WHERE reporter = ?", slug),
           q("DELETE FROM invites WHERE slug = ?", slug),
@@ -6261,6 +6290,29 @@ export default {
       if (request.method === "GET" && path === "/api/admin/visits") {
         try { return json(await adminVisits(env)); }
         catch (e) { return err(503, "Couldn't read the latest visits: " + e.message); }
+      }
+      // Lines riders' imports could not match (618), grouped by ride and park; a
+      // ride added since, by that name at that park, drops off by itself.
+      if (request.method === "GET" && path === "/api/admin/import-misses") {
+        try {
+          const rows = (await env.DB.prepare(
+            "SELECT m.k, MIN(m.name) name, MIN(m.park) park, m.coaster_id, c.name picked, c.park pickedPark, COUNT(*) n, MAX(m.at) at, "
+            + "json_group_array(json_array(m.user_slug, COALESCE(u.name, m.user_slug))) who "
+            + "FROM import_misses m LEFT JOIN coasters c ON c.id = m.coaster_id LEFT JOIN users u ON u.slug = m.user_slug "
+            + "WHERE m.done IS NULL AND (m.coaster_id IS NULL OR c.id IS NOT NULL) "
+            + "AND (m.coaster_id IS NOT NULL OR NOT EXISTS (SELECT 1 FROM coasters x WHERE x.park = m.park COLLATE NOCASE AND x.name = m.name COLLATE NOCASE)) "
+            + "GROUP BY m.k, m.coaster_id ORDER BY n DESC, at DESC LIMIT 1000").all()).results || [];
+          return json({ ok: true, rows: rows.map((r) => ({ ...r, who: JSON.parse(r.who) })) });
+        } catch (e) { return err(503, "run migrations/618-import-misses.sql first"); }
+      }
+      // Done with a line, for every rider who had it. Nobody's list is touched.
+      if (request.method === "POST" && path === "/api/admin/import-misses") {
+        const b = await request.json().catch(() => ({}));
+        const k = String(b && b.k || ""), c = Number.isInteger(b && b.c) ? b.c : null;
+        if (!k) return err(400, "which line?");
+        await env.DB.prepare("UPDATE import_misses SET done = ? WHERE k = ? AND coaster_id IS ?")
+          .bind(b.undo ? null : new Date().toISOString(), k, c).run();
+        return json({ ok: true });
       }
       // Page views from Cloudflare's own traffic analytics (adminTraffic).
       if (request.method === "GET" && path === "/api/admin/traffic") {

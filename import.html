@@ -1618,6 +1618,7 @@ function run(){
   $('askrank').hidden=ORDER==='done'||!couldRank(parsed);
   $('askq').textContent=NUMBERED?'This list is numbered. Is that your ranking?':'Is this list in order, favorite first?';
   renderReview();
+  clearTimeout(MISS_T); MISS_T=setTimeout(noteMisses,8000);
   $('review').style.display='block';
   fold(true);
   askOrder();
@@ -1922,7 +1923,21 @@ function tally(){
   $('save').textContent=sm.rides||!rk?(rk?'Add to count and save ranking':'Add to count'):'Save ranking';
 }
 
+// Tell the site which lines it could not match, and which a rider had to match by
+// hand, so they show on Admin (Carter, 2026-12-25). Sent once the list has sat
+// for a bit, and again on save, when it has changed; a failure costs nothing.
+var MISS_SENT='', MISS_T=0;
+function noteMisses(){
+  if(!ME) return;
+  var lines=(ROWS.fix||[]).filter(function(r){ return !r.dup&&r.src&&r.src.name; }).map(function(r){
+    return {n:r.src.name, p:r.park&&!r.c?r.park:(r.src.park||r.typed||''), c:r.c?r.c.id:null}; }).slice(0,300);
+  var s=JSON.stringify(lines);
+  if(!lines.length||s===MISS_SENT) return;
+  MISS_SENT=s;
+  api('POST','/api/import-misses',{lines:lines}).catch(function(){});
+}
 function save(){
+  noteMisses();
   var rider=$('rider').value, rk=ORDER==='yes'?rankIds():[];
   if(!rk.length) return saveCredits();
   // Their ranking now, to ask before replacing it.

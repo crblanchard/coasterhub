@@ -74,6 +74,9 @@
   .admrow .when.fresh{color:var(--accent2);font-weight:600}
   .admrow .meta{grid-column:1 / -1;color:var(--muted);font-size:.82rem}
   .admrow.noacct .when{color:var(--muted)}
+  .msdone{padding:5px 11px;border:1px solid var(--line);border-radius:8px;background-color:transparent;color:var(--fg);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+  .msdone:hover{border-color:var(--accent2)}
+  .admrow .meta .link{color:var(--accent2);text-decoration:none}
   .gate{color:var(--muted)}
   .adnt{width:100%;border-collapse:collapse;font-size:.88rem}
   .adnt th{text-align:left;color:var(--muted);font-weight:600;font-size:.78rem;padding:6px 8px;border-bottom:1px solid var(--line)}
@@ -180,6 +183,13 @@
       <div class="adgbig" id="gbig"></div>
       <div id="gchart"></div>
     </div>
+    <!-- Lines riders' imports could not match (Carter, 2026-12-25). -->
+    <div class="adhead adgh">
+      <h2>Not found in imports</h2>
+      <div class="seg" id="mstab"><button data-m="none" class="on">Not found</button><button data-m="hand">Matched by hand</button></div>
+    </div>
+    <p class="adsub" id="mssub"></p>
+    <div class="adwho" id="misses"><div class="pvmsg">Loading&hellip;</div></div>
     <!-- Page views (Carter, 2026-12-21: "can you build cloudflare stats into
          /admin?"). Cloudflare's own count of page loads; never who. -->
     <div class="adhead adgh">
@@ -356,7 +366,7 @@ fetch('/api/admin/overview', { credentials: 'same-origin' })
   .then(function(x){
     if (x.status === 401) { $('gate').innerHTML = 'Admins only. <a href="/account" style="color:var(--accent2)">Sign in</a> with an admin account to see this.'; return; }
     if (!x.d || !x.d.ok) { $('gate').textContent = (x.d && x.d.error) || 'Couldn\u2019t load the dashboard.'; return; }
-    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7); visits();
+    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7); visits(); misses();
   })
   .catch(function(){ $('gate').textContent = 'Couldn\u2019t load the dashboard.'; });
 // Page views: Cloudflare's count by page (worker adminTraffic).
@@ -394,6 +404,38 @@ document.querySelectorAll('[data-note]').forEach(function(b){ b.onclick = functi
       : d.sent ? 'Sent to ' + d.sent + (d.sent === 1 ? ' phone.' : ' phones.') : 'It did not go through to any phone.'; })
     .catch(function(e){ m.textContent = e.message; }).then(function(){ b.disabled = false; });
 }; });
+// Lines riders' imports could not match (618). Done clears a line for everyone who
+// had it; it touches nobody's list.
+var MISS = null, MTAB = 'none';
+function missRow(r){
+  var who = r.who.slice(0, 3).map(function(w){ return '<a class="link" href="/user/' + encodeURIComponent(w[0]) + '">' + esc(w[1]) + '</a>'; }).join(', ') + (r.n > 3 ? ' +' + nf(r.n - 3) : '');
+  return '<div class="admrow"><span class="nm">' + esc(r.name) + (r.park ? '<small>' + esc(r.park) + '</small>' : '') + '</span>'
+    + '<button type="button" class="msdone" data-k="' + esc(r.k) + '" data-c="' + (r.coaster_id || '') + '">Done</button>'
+    + '<span class="meta">' + (r.picked ? '&rarr; <a class="link" href="' + esc(CoasterHub.parkHref(r.pickedPark)) + '">' + esc(r.picked) + ', ' + esc(r.pickedPark) + '</a> &middot; ' : '') + who + ' &middot; ' + ago(when(r.at)) + '</span></div>';
+}
+function drawMisses(){
+  var L = MISS.filter(function(r){ return MTAB === 'hand' ? r.coaster_id : !r.coaster_id; });
+  $('mssub').textContent = MTAB === 'hand' ? 'Lines a rider had to match themselves: what they wrote, and the coaster they picked.'
+    : 'Lines from riders\u2019 imports that still have no coaster. Most riders first.';
+  KEEP.misses = { title: MTAB === 'hand' ? 'Matched by hand' : 'Not found in imports', html: '<div class="adwho">' + L.map(missRow).join('') + '</div>' };
+  $('misses').innerHTML = L.length ? L.slice(0, 10).map(missRow).join('') + (L.length > 10 ? '<button type="button" class="admmore" data-pop="misses">+' + nf(L.length - 10) + ' more</button>' : '')
+    : '<div class="pvmsg">Nothing yet. Lines show up here as riders import lists.</div>';
+}
+function misses(){
+  fetch('/api/admin/import-misses', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    if (!d.ok) throw new Error(d.error || ''); MISS = d.rows; drawMisses();
+  }).catch(function(e){ $('misses').innerHTML = '<div class="pvmsg">' + esc((e && e.message) || 'Couldn\u2019t load these.') + '</div>'; });
+}
+$('mstab').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !MISS) return; MTAB = b.dataset.m;
+  this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); drawMisses(); });
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.msdone'); if (!b) return;
+  var k = b.dataset.k, c = b.dataset.c ? +b.dataset.c : null; b.disabled = true;
+  fetch('/api/admin/import-misses', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k: k, c: c }) })
+    .then(function(r){ if (!r.ok) throw 0; MISS = MISS.filter(function(r){ return !(r.k === k && (r.coaster_id || null) === c); });
+      var row = b.closest('.admrow'); if (row) row.remove(); drawMisses(); })
+    .catch(function(){ b.disabled = false; b.textContent = 'Try again'; });
+});
 // Everyone's latest park days as visit tickets (worker adminVisits).
 function visits(){
   Promise.all([fetch('/api/admin/visits', { credentials: 'same-origin' }).then(function(r){ return r.json(); }),
