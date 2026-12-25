@@ -213,6 +213,7 @@ delete them as "duplicates".
 - **Categories:** after any batch of new coasters, re-run `migrations/216-categories-catch-up.sql`
   (both statements). It adds every coaster whose model IS a category and writes the `clone_set`
   rows. Batman clones, Blue Fire clones (518) and Superman flyers are hand-picked, so add those by hand.
+  A category's `note` shows to riders: maker and model only (613).
   `clone_members (coaster, group_id)` by `clone_groups.name`:
   Vekoma Boomerangs, Vekoma SLCs, Vekoma SFCs, Zierer Tivolis, Schwarzkopf Jet
   Stars, SDC Galaxis, Wacky Worms, Dragon Wagons (Wisdom), Go Gators, RES Roller
