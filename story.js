@@ -52,7 +52,7 @@
       x.globalAlpha = .15 + (n % 50) / 100; x.fillStyle = '#fff'; x.beginPath(); x.arc(a, b, 1 + n % 3 * .7, 0, 7); x.fill();
     }
     x.globalAlpha = 1;
-    if (art) { var aw = 690, ah = aw * art.naturalHeight / art.naturalWidth; x.drawImage(art, W - aw - 10, H - ah, aw, ah); }
+    if (art) { var aw = 630, ah = aw * art.naturalHeight / art.naturalWidth; x.drawImage(art, W - aw - 10, H - ah, aw, ah); }
     if (logo) { var lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, ly, lw, lh); }
   }
   function face(x, d, pic, cx, cy, r) {
@@ -86,18 +86,17 @@
   function drawPassport(x, d, L, pic, logo, shot, art) {
     var lists = d.lists.filter(function (q) { return q.rows.length; }), rh = 82;
     var h = lists.length ? 84 + rh * Math.max.apply(null, lists.map(function (q) { return q.rows.length; })) : 0;
-    var l = 70, w = 940, ph = shot ? 586 : 440, sh = 176, r = 34, n = 24;
-    var t = 246 + Math.max(0, (1318 - (150 + ph + sh + (h ? 22 + h : 0) + 60)) * .4);   // less to show: the set sits lower
+    var l = 70, w = 940, ph = shot ? 530 : 420, sh = 176, r = 34, n = 24;
+    var t = 246 + Math.max(0, (1318 - (150 + ph + sh + (h ? 22 + h : 0) + 150)) * .4);   // less to show: the set sits lower
     // Who and which year.
-    var lh = 60, lw = logo ? lh * logo.naturalWidth / logo.naturalHeight : 0, tl = l + 150;
+    var tl = l + 150;
     face(x, d, pic, l + 62, t + 58, 62);
     // A long name goes to the first word of it, so the year is never what is cut.
-    var room = w - 150 - lw - 36, end = '\u2019s ' + d.year, who = d.name; x.font = disp(40);
+    var room = w - 160, end = '\u2019s ' + d.year, who = d.name; x.font = disp(40);
     if (x.measureText(who + end).width > room) who = who.split(' ')[0];
     if (x.measureText(who + end).width > room) who = fit(x, who, disp, 40, room - x.measureText(end).width, 40);
-    say(x, fit(x, who + end, disp, 62, room, 38), tl, t + 62, L.fg);
+    say(x, fit(x, who + end, disp, 70, room, 38), tl, t + 62, L.fg);
     caps(x, d.done ? 'My year in coasters' : 'Coaster passport', tl, t + 102, 25, L.muted);
-    if (logo) x.drawImage(logo, l + w - lw, t + 28, lw, lh);
     t += 150; var mid = t + ph, b = d.best;
     function path() {
       x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + ph, r); x.lineTo(l + w, mid - n); x.arc(l + w, mid, n, -Math.PI / 2, Math.PI / 2, true);
@@ -140,7 +139,11 @@
         two(x, z[0], disp, 29, gw - 58 - nw).forEach(function (v, e, all) { x.font = disp(29); say(x, v, a + 30, m + (all.length > 1 ? (e ? 26 : -7) : 10), L.fg); });
       });
     });
-    address(x, d, L, y + (h ? h + 58 : 40));
+    // The logo signs it off, the address small beneath (Carter, 2026-12-25: "Make
+    // the url more subtle and make the logo bigger").
+    y += h ? h + 26 : 10;
+    if (logo) { var lh = 100, lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh; }
+    x.font = body(24, 500); say(x, fit(x, 'coasterhub.org/user/' + d.slug, function (p) { return body(p, 500); }, 24, 700), W / 2, y + 30, L.muted, 'center');
   }
 
   // The first photo of a coaster that this page may draw: straight from where it
