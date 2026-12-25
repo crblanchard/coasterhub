@@ -7413,3 +7413,7 @@ Second pass the same day ("Add whatever else you can to China"): 200-221 are new
 (park name + "过山车 名称 项目"). Did not help: coaster.cloud (barely any China), Theme Park Review (parks we have). Yinji Animal Kingdom = our Enjoy Animal Kingdom; Liuzhou's Visionland is not our Visionland (Changde).
 Carter marks it on a private artifact, "China parks to check" (slug 1752dbd6-6b3a-4c95-a9b7-34452d09a5c7): read their answers with `db_list`, collection `marks`,
 doc id `i` + the list number (`i79`, `iR3`, `iQ2`), fields `v` ('add', 'skip' or '') and `note`. Nothing goes into D1 until Carter says they are done.
+**Added from the list (620, 2026-12-25):** 1, 4, 12, 15, 17, 21, 25, 27, 28, 29, 30, 31, 221. Carter would rather go park by park in chat than use the artifact, and "really want[s] to reduce
+reliance on rcdb as much as possible": so add from trip reports, park and news pages first, and ask for a screenshot only where those run out. Carter's screenshot of the Fantawild name list also showed these, not
+added yet: Oriental Heritage (Zhengzhou; likely 方特东方欲晓, being built), Fantawild Adventure (Jingzhou; nothing found), Fantawild Sci-Fi (Chongqing, 28 April 2006 to 31 August 2020, coaster unnamed), Heze Boonie Bears (no sign it
+opened), and Shangqiu, Kunming, Shiyan, Luoyang and Xinjiang (probably planned). Qingdao also has a new Boonie Bears park (due June 2026, a coaster in the news). R1-R6 and R8 are missing rides at Fantawild parks we have.
