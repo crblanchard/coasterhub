@@ -2234,6 +2234,67 @@
     });
   }
 
+  // The states or countries behind a rider's credits, most credits first; each opens
+  // their credits there (Carter, 2026-12-25: "How can I see list of countries with
+  // credits can you let me click"). kind: "state" or "country"; cs: coasters ridden.
+  function placesSheet(kind, slug, cs, parks) {
+    var by = {}, list = [];
+    cs.forEach(function (c) {
+      var reg = parks[c.park] && parks[c.park].region; if (!reg) return;
+      var kv = regionKind(reg), us = kv[0] === "state";
+      if (kind === "state" && !us) return;
+      var n = kind === "country" && us ? "United States" : kv[1], g = by[n];
+      if (!g) list.push(g = by[n] = { n: n, loc: n === "United States" ? "*US" : reg, k: {}, p: {}, nc: 0, np: 0 });
+      var key = rideKey(c); if (!g.k[key]) { g.k[key] = 1; g.nc++; }
+      if (!g.p[c.park]) { g.p[c.park] = 1; g.np++; }
+    });
+    list.sort(function (a, b) { return b.nc - a.nc || a.n.localeCompare(b.n); });
+    var pl = function (n, w) { return n.toLocaleString() + " " + w + (n === 1 ? "" : "s"); };
+    placesList(list.length === 1 ? pl(1, kind) : list.length + (kind === "state" ? " states" : " countries"), list.map(function (g) {
+      return { n: g.n, flag: kind === "country", href: userPageHref(slug, "count") + "?view=parks&loc=" + encodeURIComponent(g.loc), note: pl(g.nc, "credit") + " \u00b7 " + pl(g.np, "park") };
+    }));
+  }
+  // Everyone's credits by country, for /stats and /admin (Carter, 2026-12-25: "not
+  // just for my list for the global stats"). riders: fetchAllRides; the test account
+  // is left out, a cruise ship is not a country, and the US is one.
+  function countryTally(riders, coasters, parks) {
+    var byId = {}, by = {};
+    coasters.forEach(function (c) { byId[c.id] = c; });
+    riders.forEach(function (u) {
+      if (u.slug === "coasterhubofficial") return;
+      var got = {}, been = {};
+      (u.rides || []).forEach(function (x) { var c = byId[x.c]; if (c) got[rideKey(c)] = c; });
+      Object.keys(got).forEach(function (k) {
+        var c = byId[k] || got[k], reg = (parks[c.park] || {}).region || ""; if (!reg || reg === "ship") return;
+        var n = /(^|, )US$/.test(reg) ? "United States" : reg, g = by[n] || (by[n] = { n: n, credits: 0, riders: 0 });
+        g.credits++; if (!been[n]) { been[n] = 1; g.riders++; }
+      });
+    });
+    return Object.keys(by).map(function (n) { return by[n]; }).sort(function (a, b) { return b.credits - a.credits || a.n.localeCompare(b.n); });
+  }
+  function countriesSheet(list) {
+    var pl = function (n, w) { return n.toLocaleString() + " " + w + (n === 1 ? "" : "s"); };
+    placesList(list.length + (list.length === 1 ? " country" : " countries") + " with credits", list.map(function (g) {
+      return { n: g.n, flag: true, href: g.n === "United States" ? "/location/us" : locationHref(g.n), note: pl(g.credits, "credit") + " \u00b7 " + pl(g.riders, "rider") };
+    }));
+  }
+  // rows: {n, flag, href, note}, in the .chdlg shell.
+  function placesList(title, rows) {
+    var wrap = document.createElement("div");
+    wrap.className = "chdlg"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", title);
+    wrap.innerHTML = '<div class="chdlg-box plsheet" tabindex="-1"><b class="plhd">' + searchEsc(title) + '</b><div class="pllist">'
+      + rows.map(function (g) {
+          return '<a href="' + searchEsc(g.href) + '">' + (g.flag ? flagImg(g.n) || '<i class="cflag"></i>' : "") + '<b>' + searchEsc(g.n) + '</b><span>' + searchEsc(g.note) + '</span></a>'; }).join("")
+      + '</div><button type="button" class="sheetitem cancel">Close</button></div>';
+    var back = document.activeElement;
+    document.body.appendChild(wrap);
+    var close = function () { document.removeEventListener("keydown", key); wrap.remove(); if (back && back.focus) back.focus({ preventScroll: true }); };
+    var key = function (e) { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", key);
+    wrap.addEventListener("click", function (e) { if (e.target === wrap || e.target.closest(".sheetitem")) close(); });
+    wrap.firstChild.focus({ preventScroll: true });
+  }
+
   // What the top bar calls a page once its big title scrolls away (Carter,
   // 2026-10-30, with screenshots: the profile's and credits' headlines are stat
   // lines, "610 coasters.2,466 rides.61…"). Whose-page pages get "Your Profile"
@@ -6036,7 +6097,7 @@
 
   var api = { computeStats: computeStats, regionKind: regionKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
-              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
+              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, placesSheet: placesSheet, countryTally: countryTally, countriesSheet: countriesSheet, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,

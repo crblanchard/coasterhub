@@ -7346,3 +7346,8 @@ linked open records: 614 not found before, about 275 after, wrong picks no highe
 Riders filling in old visits saved them as today, nearly all within minutes of joining. In the first 24 hours of an account (`newHere`, off
 `created` in /api/users) /log asks once per page when Today is only the default; not at the park, not once a day was chosen. Carter: only
 "a day-you-register kinda thing". The three answers look equal on purpose.
+
+### Places lists (2026-12-25)
+Home's "129 parks, 26 states, 12 countries" opens your parks, or a sheet of states or countries (`placesSheet`), each row going to
+/credits?view=parks&loc=<region> (`*US` for all states). /stats' "countries" and an /admin tile open everyone's (`countryTally`,
+`countriesSheet`): credits and riders per country, each linking to its location page. The profile's own Oldest record counts years run.
