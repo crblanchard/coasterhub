@@ -689,7 +689,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261225d"></script>
+<script src="/app.js?v=20261225e"></script>
 <script src="/profile-edit.js?v=20261223b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1461,11 +1461,11 @@ function render(s){
 
   // Distance tile: total (with rerides) when counts exist, else unique track.
   if(has.rideCounts){
-    document.getElementById('k_miles').textContent=nf(k.miles)+' mi';
+    document.getElementById('k_miles').textContent=CoasterHub.fmtDist(k.miles);
     document.getElementById('k_miles_lbl').textContent='Distance ridden';
-    document.getElementById('k_inv').textContent=nf(k.miles_unique)+' mi unique track · '+nf(k.inversions)+' inversions';
+    document.getElementById('k_inv').textContent=CoasterHub.fmtDist(k.miles_unique)+' unique track · '+nf(k.inversions)+' inversions';
   } else {
-    document.getElementById('k_miles').textContent=nf(k.miles_unique)+' mi';
+    document.getElementById('k_miles').textContent=CoasterHub.fmtDist(k.miles_unique);
     document.getElementById('k_miles_lbl').textContent='Unique track ridden';
     document.getElementById('k_inv').textContent=nf(k.inversions_unique)+' inversions';
   }

@@ -4655,6 +4655,13 @@
   function spdVal(mph) { return mph == null || mph === "" ? null : Math.round(metric() ? +mph * 1.609344 : +mph); }
   function fmtLen(ft) { var v = lenVal(ft); return v == null ? "" : v.toLocaleString() + " " + lenUnit(); }
   function fmtSpd(mph) { var v = spdVal(mph); return v == null ? "" : v.toLocaleString() + " " + spdUnit(); }
+  // A distance on the map or on the track, from miles: "4.2 mi", "1,204 km"
+  // (Carter, 2026-12-25: "Does the trip planner also convert to km").
+  function fmtDist(mi) {
+    if (mi == null || mi === "" || isNaN(mi)) return "";
+    var v = metric() ? +mi * 1.609344 : +mi;
+    return (v > 0 && v < 9.95 ? String(Math.round(v * 10) / 10) : Math.round(v).toLocaleString()) + (metric() ? " km" : " mi");
+  }
   // The switch itself, as a little "ft · m" pair: the footer and the Account menu.
   function unitsSwitch(cls) {
     var u = units();
@@ -5977,7 +5984,7 @@
             var p = parks[n]; if (!p || p.lat == null || p.lon == null) return null;
             return { t: n, sub: placeLine(p), mi: milesBetween(here.lat, here.lon, p.lat, p.lon), h: parkHref(n), k: "park" };
           }).filter(Boolean).sort(function (a, b) { return a.mi - b.mi; }).slice(0, 3).map(function (x) {
-            x.sub = (x.sub ? x.sub + " \u00b7 " : "") + (x.mi < 10 ? Math.round(x.mi * 10) / 10 : Math.round(x.mi)) + " mi"; return x;
+            x.sub = (x.sub ? x.sub + " \u00b7 " : "") + fmtDist(x.mi); return x;
           });
         }).catch(function () { return []; });
         return near.then(function (nr) {
@@ -6107,7 +6114,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
+              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);

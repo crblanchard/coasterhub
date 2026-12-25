@@ -297,7 +297,7 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
 
 - **Show a height, length or speed through the units helpers** (2026-12-01):
   `CoasterHub.fmtLen(ft)` / `fmtSpd(mph)` for "94 m", or `lenVal`/`spdVal` plus
-  `lenUnit()`/`spdUnit()` for a number and its label. The data stays in feet
+  `lenUnit()`/`spdUnit()` for a number and its label. Map and track distances: `fmtDist(miles)`. The data stays in feet
   and mph; riders pick ft or m in the footer or Account menu (default: metres
   outside the US). A bare `Math.round(c.h)+' ft'` shows feet to a metric rider.
 

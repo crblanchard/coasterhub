@@ -623,7 +623,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261225d"></script>
+<script src="/app.js?v=20261225e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -1031,7 +1031,7 @@ function parkMiles(name){
   if(!HERE||!g||g.lat==null||g.lon==null) return null;
   return miBetween(HERE.lat,HERE.lon,g.lat,g.lon);
 }
-function showMiles(mi){ return mi<10 ? (Math.round(mi*10)/10)+' mi' : Math.round(mi)+' mi'; }
+function showMiles(mi){ return CoasterHub.fmtDist(mi); }
 
 function readHere(){
   try{

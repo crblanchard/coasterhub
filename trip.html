@@ -472,7 +472,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261225d"></script>
+<script src="/app.js?v=20261225e"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('trip');
@@ -486,7 +486,8 @@ function miles(a,b){
   var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)*Math.sin(dLon/2);
   return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
 }
-function mi(n){ return n<10 ? n.toFixed(1) : Math.round(n).toLocaleString(); }
+// Miles in, "120 mi" or "193 km" out (app.js fmtDist).
+function mi(n){ return CoasterHub.fmtDist(n); }
 // Opened from a trip link (/trip/<name>), the Worker hands the trip over as
 // window.TRIP_QS and the address stays short (Carter, 2026-11-25).
 var Q=new URLSearchParams(window.TRIP_QS!=null ? window.TRIP_QS : location.search);
@@ -650,7 +651,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       if(any || !RIDERS.length) heads.push(c);
     }); });
     var dist=0; STOPS.forEach(function(n,i){ var a=P[STOPS[i-1]], b=P[n]; if(a && a.lat!=null && b.lat!=null) dist+=miles(a,b); });
-    var h='<div class="hd"><b>After this trip</b><span>'+STOPS.length+' park'+(STOPS.length===1?'':'s')+(STOPS.length>1?' · '+mi(dist)+' mi':'')+'</span></div>';
+    var h='<div class="hd"><b>After this trip</b><span>'+STOPS.length+' park'+(STOPS.length===1?'':'s')+(STOPS.length>1?' · '+mi(dist):'')+'</span></div>';
     h+=RIDERS.map(function(R,i){
       var now=R.n, then=now+add[i], step=now<100?25:100;
       var hit=Math.floor(then/step)>Math.floor(now/step) ? Math.floor(then/step)*step : 0;
@@ -689,13 +690,13 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     }
     if(!last){
       var nx=P[STOPS[i+1]];
-      if(p.lat!=null && nx.lat!=null) h+='<li class="leg"><span><i>'+mi(miles(p,nx))+' mi</i></span></li>';
+      if(p.lat!=null && nx.lat!=null) h+='<li class="leg"><span><i>'+mi(miles(p,nx))+'</i></span></li>';
     }
     return h;
   }
   function drawStops(){
     var hd=0; STOPS.forEach(function(n,i){ var a=P[STOPS[i-1]], b=P[n]; if(a && a.lat!=null && b.lat!=null) hd+=miles(a,b); });
-    HEROSUM=STOPS.length ? STOPS.length+' park'+(STOPS.length===1?'':'s')+(hd?' &middot; '+mi(hd)+' mi':'') : 'No parks yet.';
+    HEROSUM=STOPS.length ? STOPS.length+' park'+(STOPS.length===1?'':'s')+(hd?' &middot; '+mi(hd):'') : 'No parks yet.';
     if($('hp_sum')) $('hp_sum').innerHTML=HEROSUM;
     var el=$('stopwrap');
     if(!STOPS.length){
@@ -787,11 +788,11 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     $('near_top').hidden=!cand.some(function(x){ return x.t.length; });
     $('near_h').textContent=from[0].here && !STOPS.length ? 'Parks near you' : 'Worth adding nearby';
     $('near').innerHTML=cand.length ? cand.map(function(x){
-      var dist=seq.length>1 ? mi(x.d)+' mi detour' : mi(x.d)+' mi away';
+      var dist=seq.length>1 ? mi(x.d)+' detour' : mi(x.d)+' away';
       return '<div class="row"><span class="two"><a href="'+esc(CoasterHub.parkHref(x.p.name))+'"><b>'+esc(x.p.name)+'</b></a><small><b>'+esc(dist)+'</b></small>'+(x.t.length?'<small class="gt">Global #'+x.t[0].n+' '+esc(x.t[0].c.name)+(x.t.length>1?' + '+(x.t.length-1)+' more':'')+'</small>':'')+(x.where?'<small>'+esc(x.where)+'</small>':'')+(solo()?'':'<small>'+countLine(x.k)+'</small>')+highlights(x.p)+'</span>'
         +(solo() ? bigTag(RIDERS.length?x.k[0]:x.p.open.length, RIDERS.length?'new':'coasters') : '')
         +'<button type="button" class="add" data-add="'+esc(x.p.name)+'" data-at="'+x.at+'">Add</button></div>';
-    }).join('') : '<div class="row"><span class="two"><small>'+(NEARBY.min>1?'No park within 200 miles has '+NEARBY.min+'+'+(RIDERS.length?' new':' coasters')+'.':'Nothing new within 200 miles.')+'</small></span></div>';
+    }).join('') : '<div class="row"><span class="two"><small>'+(NEARBY.min>1?'No park within '+mi(200)+' has '+NEARBY.min+'+'+(RIDERS.length?' new':' coasters')+'.':'Nothing new within '+mi(200)+'.')+'</small></span></div>';
   }
 
   // ---- the map -----------------------------------------------------------------
@@ -1125,7 +1126,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
       P[n].open.forEach(function(c){ var k=CoasterHub.rideKey(c); if(seen[k]) return; seen[k]=1;
         RIDERS.forEach(function(R,j){ if(isNew(R,c)) add[j]++; }); }); });
     $('bh_sub').textContent = STOPS.length
-      ? STOPS.length+(STOPS.length===1?' park':' parks')+(STOPS.length>1?' · '+mi(dist)+' mi':'')
+      ? STOPS.length+(STOPS.length===1?' park':' parks')+(STOPS.length>1?' · '+mi(dist):'')
       : (HOVER ? 'Tap parks on the map to add them' : 'Tap a park on the map to see it and add it');
     var few=RIDERS.length>1 && PEEPSHUT;
     if(RIDERS.length>1){
@@ -1158,7 +1159,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
     var word = RIDERS.length ? ' new' : '';
     $('bp_list').innerHTML = STOPS.map(function(n,i){
       var p=P[n], nx=P[STOPS[i+1]], k=newHere(p);
-      var leg = nx && p.lat!=null && nx.lat!=null ? mi(miles(p,nx))+' mi to next' : esc(p.region||'');
+      var leg = nx && p.lat!=null && nx.lat!=null ? mi(miles(p,nx))+' to next' : esc(p.region||'');
       return '<li data-i="'+i+'" class="'+(BPD&&BPD.at===i?'drag':'')+(BPOPEN===n?' open':'')+'"><span class="g" data-bpgrip="'+i+'" title="Drag to reorder" aria-label="Drag to reorder">&#8942;&#8942;</span>'
         +'<span class="n">'+(i+1)+'</span><span class="nm" data-bpopen="'+esc(n)+'" role="button" tabindex="0"><b>'+esc(n)+'<svg class="cv" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></b><small>'+leg+'</small></span>'
         +'<span class="k'+(k?'':' z')+'" data-bpopen="'+esc(n)+'">'+k+word+'</span>'
