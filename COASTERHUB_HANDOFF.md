@@ -7372,3 +7372,12 @@ checked. No row differs between the two. Cause: most likely old copies of the Wo
 also what /api/status says if reading db_marker fails, so that is not certain). Before another try: make /api/status tell those two apart, and
 wait until many answers in a row agree for about 2 minutes before comparing. NEW (07f434f1) is no longer empty: `copy` needs a fresh empty database.
 The scheduled retry is off; do not try again unless Carter asks.
+
+### 2026-12-25: the database move is DONE. Live = `coasterhub-live3`, f9fa05d4-c39f-434b-bccd-b5c5c0fd2ec2
+Carter: "Try again now?", "keep going". Saving was paused 08:25:56-08:34:40 UTC (under 9 minutes). Copy and compare: ALL THE SAME, 73 tables, 603,593
+rows. What made it work: after each deploy, wait until /api/status answers agree for ~2 minutes (the pause itself read 5 of 6 at first), so the
+earlier failure was deploy lag. /api/status now says "unknown" when it cannot read db_marker.
+OLD (d4742d82) was rewound twice, read, and brought forward again: it is a full copy of the site at the moment of the move and takes no writes.
+**Never point the site back at it**: everything saved since is only in the new one. 611 put back 477 undated rides for five riders (archive 'before
+611 ride counts put back'); moonflwer-gutz had re-entered theirs. crpillon had no ranking yet at either time, so nothing to read there.
+Still in the account, not used: OLD, the practice copy (a32e95cc), `coasterhub-live2` (07f434f1, tonight's first try). Ask Carter before deleting any.
