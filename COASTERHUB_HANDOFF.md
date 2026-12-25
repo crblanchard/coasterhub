@@ -7351,3 +7351,15 @@ Riders filling in old visits saved them as today, nearly all within minutes of j
 Home's "129 parks, 26 states, 12 countries" opens your parks, or a sheet of states or countries (`placesSheet`), each row going to
 /credits?view=parks&loc=<region> (`*US` for all states). An /admin tile opens everyone's (Carter: not linked on /stats) (`countryTally`,
 `countriesSheet`): credits and riders per country, each linking to its location page. The profile's own Oldest record counts years run.
+
+### /import, cleaned up (2026-12-25; Carter: "yes please update import")
+Five things they said yes to: (1) a ride whose name matches to the letter at the ONE park that fits goes to Ready even when the park is spelled
+differently (`matchLine().easy`); still asked about when the line names two parks ("A; B") or a park we have that lacks the ride. On the 5,949-line
+benchmark partials went 892 -> 232. (2) Order is Not found, Partial match, Ready. (3) The paste box folds to one line with "Edit list" once read
+(`fold()`). (4) One short row per match: our name, our park, "You wrote ..." only when it differed; the inner scroll boxes and the per-row ride
+drop-down are gone ("Change" does that job). (5) `.addbar` is sticky, above the tab bar on phones. Also: `norm()` gave every Korean/Chinese/Cyrillic
+name the same empty key, so any such park matched one random park; those now keep their own letters.
+
+**Racing Unit E.R.S. (7408, "Babylon Park", Israel) is NOT merged.** Carter thought it was London's Energy Recovery System (3311). Babylon Park is an
+Israeli chain, and a web search shows "Racing Unit E.R.S." (SBF Visa, 2021) listed for the Tel Aviv branch; jacob holds both. 608 had merged his first
+entry (7399) and he added it again. Waiting on Carter.

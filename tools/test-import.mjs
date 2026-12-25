@@ -48,7 +48,7 @@ ok("a day in the future is not read",await p.evaluate(()=>dateOf("7/4/2060")===n
     t([ln(0,"Cedar Point"),ln(50,"1) Raptor"),ln(100,"2) Gemini"),ln(150,"Kings Island"),ln(200,"3) The Beast")])]; });
   ok("LogRide screenshot: counts on the right, park below",g[0]==="Xcelerator @ Knott's Berry Farm x6 | Fury 325 @ Carowinds x12 | GhostRider @ Knott's Berry Farm x5",g[0]);
   ok("a numbered list under park headings is not LogRide",g[1]===null,g[1]); }
-const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); p.popup=!!(await p.$(".chdlg")); if(p.popup) await p.keyboard.press("Escape"); };
+const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; fold(false); }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); p.popup=!!(await p.$(".chdlg")); if(p.popup) await p.keyboard.press("Escape"); };
 const save=async()=>{ if(await p.isDisabled("#save")) return "nothing to add"; await p.click("#save"); await p.waitForFunction(()=>/Added|Saved|Could|not/.test(document.getElementById("msg").textContent),null,{timeout:15000}); return p.textContent("#msg"); };
 const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.name===n&&c.park===k); const j=await (await fetch("/api/rides/"+document.getElementById("rider").value,{cache:"no-store"})).json(); const r=j.rides.filter(r=>r.c===c.id); return r.length+"/"+r.filter(x=>x.d).map(x=>x.d).sort().join(","); },[name,park]);
 // names that aren't letter for letter (Carter, 2026-12-24: La Feria; Energylandia's Dragon Coaster)
@@ -78,6 +78,12 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
 }
 { await add("Coaster\tPark\nSOS Blahblah\tParc Asterix"); const g=await p.evaluate(()=>[document.querySelector("select[data-f]").options[1].textContent,document.querySelector("[data-fix] .why").textContent,chosen().length].join(" / "));
   ok("a shared word is suggested, not taken",/^SOS Tournevis.* \/ .*maybe SOS Tournevis\? \/ 0$/.test(g),g); }
+// The clean-up of 2026-12-25: easy ones are not asked about, what needs a hand comes first, the box folds away
+{ await p.evaluate(()=>{ OWNED={}; HAVE={}; });
+  await add("Coaster\tPark\nTalon\tDorney Park & Wildwater Kingdom\nZebra Zoom\tCedar Point\nDragon Coaster\tEnergylandia\nThe Beast\t\ubbf8\uad6d \uc624\ud558\uc774\uc624\uc8fc \uba54\uc774\uc2a8; \ud0b9\uc2a4 \uc544\uc77c\ub79c\ub4dc");
+  const g=await p.evaluate(()=>[ROWS.ready.map(r=>r.c.name).join(),[...document.querySelectorAll(".bucket")].map(x=>x.id).join(),document.getElementById("go").offsetParent===null,ROWS.fix.map(r=>r.src.name+":"+r.park).join()].join(" / "));
+  ok("exact ride at the one park that fits is ready; not found first; box folded; Korean park is not a random one",g==="Talon / b_fix,b_check,b_ready / true / Zebra Zoom:Cedar Point,The Beast:Kings Island",g);
+  await p.click("#edit"); ok("Edit list opens the box again",await p.isVisible("#src")&&await p.isVisible("#go"),""); }
 // "Change" on a partial match: pick by park (Carter, 2026-12-24)
 { await p.evaluate(()=>{ OWNED={}; HAVE={}; });
   await add("Coaster\tPark\nDragon Coaster\tEnergylandia\nRaptor\tCedar Point");

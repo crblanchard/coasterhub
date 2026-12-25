@@ -55,30 +55,44 @@
   .drop b{color:var(--accent2);cursor:pointer;text-decoration:underline}
   /* review buckets */
   .bucket{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .bhead{display:flex;align-items:center;gap:10px;padding:12px 15px;background:var(--panel);cursor:pointer}
+  :root{--ask:#ffc45a} :root[data-theme="light"]{--ask:#8a5a0c}
+  .bhead{display:flex;width:100%;align-items:center;gap:10px;padding:12px 15px;border:0;color:var(--fg);font-family:inherit;font-size:1rem;text-align:left;background-color:var(--panel);cursor:pointer}
   .bhead .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent2);min-width:2.4em}
   .bhead .t{font-weight:600;font-size:.94rem}
   .bhead .d{color:var(--muted);font-size:.82rem;margin-left:auto;text-align:right}
-  .bucket.warn .bhead .n{color:#ffc45a}
+  .bucket.warn .bhead .n{color:var(--ask)}
   .bucket.bad .bhead .n{color:var(--bad)}
-  .blist{max-height:44vh;overflow-y:auto;border-top:1px solid var(--line);display:none}
+  .blist{border-top:1px solid var(--line);display:none}
   .bucket.open .blist{display:block}
-  .irow{display:flex;align-items:center;gap:10px;padding:9px 15px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem}
+  .irow{display:flex;align-items:center;gap:10px;padding:9px 15px;border-bottom:1px solid var(--line);font-size:.92rem}
   .irow:last-child{border-bottom:0}
   .irow input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--accent2)}
   .irow .src{min-width:0;flex:1}
   .irow .src b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .irow .src span{color:var(--muted);font-size:.78rem}
-  .irow .to{flex:1;min-width:0;color:var(--accent2);font-size:.83rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .irow .src span{display:block;color:var(--muted);font-size:.82rem;line-height:1.35}
+  .irow .src .bonus{display:inline-block}
   .irow select{flex:1;min-width:0;max-width:46%;padding:7px 9px;font-size:.83rem}
-  .irow .why{color:#ffc45a;font-size:.76rem;flex:none}
+  .irow .src .why{color:var(--ask)}
   /* rows you fix by hand: park box + ride box, side by side */
   .irow input[type=text]{flex:1;min-width:0;max-width:30%;padding:7px 9px;font-size:.83rem}
   .irow.fix select{max-width:34%}
-  .irow.fix .why{max-width:26%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .irow.fix.done .why{color:var(--accent2)}
+  .irow.fix.done .src .why{color:var(--accent2)}
   .irow.fix{flex-wrap:wrap}
-  .irow .chg{flex:none;padding:5px 11px;font-size:.78rem}
+  .irow .chg{flex:none;padding:7px 12px;font-size:.82rem}
+  /* Once a list is read, the box it came from folds to one line (Carter, 2026-12-25). */
+  .panel{scroll-margin-top:84px}
+  .panel.folded{padding:10px 16px}
+  .panel.folded>:not(.tot),.panel.folded #go,.panel.folded #clear{display:none}
+  .panel.folded .tot{margin:0;justify-content:space-between;flex-wrap:nowrap}
+  .panel.folded .msg{margin:0;order:-1}
+  .panel:not(.folded) #edit{display:none}
+  #edit{flex:none;padding:7px 12px;font-size:.84rem}
+  /* Add stays on screen however long the list is. */
+  .addbar{position:sticky;z-index:9;bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px;background-color:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .addbar .big{flex:1;min-width:0;font-weight:700;font-size:.98rem;line-height:1.3}
+  .addbar .primary{flex:none;min-height:44px}
+  .addbar .msg{flex-basis:100%;margin:0} .addbar .msg:empty{display:none}
+  .opts{margin:0 0 14px} .opts .rankopt{margin:0 0 8px}
   .psug{flex-basis:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background-color:var(--card)}
   .psug[hidden]{display:none}
   .psug button{display:block;width:100%;text-align:left;font-family:inherit;font-size:.88rem;color:var(--fg);background-color:transparent;border:0;border-top:1px solid var(--line);padding:9px 12px;cursor:pointer}
@@ -87,7 +101,7 @@
   .psug small{color:var(--muted);font-size:.78rem;margin-left:6px}
   .irow input[type=text].unknown{border-color:var(--bad)}
   .fixbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 15px;
-    border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);font-size:.82rem}
+    border-bottom:1px solid var(--line);color:var(--muted);font-size:.84rem}
   .fixbar button{padding:6px 11px;font-size:.8rem}
   .fixbar a{color:var(--accent2)}
   .miniform{display:none;gap:8px;flex-wrap:wrap;align-items:flex-end;
@@ -113,7 +127,6 @@
   .irow .rn{flex:none;color:var(--muted);font-size:.78rem}
   .irow .rn:empty{display:none}
   .rankopt i{font-style:normal;color:var(--muted);font-weight:400}
-  .tot .big{font-weight:800;font-size:1.05rem}
   /* On a phone a fix row is four controls deep, so every part gets its own line
      rather than three truncated boxes fighting over 350px. */
   @media (max-width:680px){
@@ -122,13 +135,9 @@
     .kinds b{grid-area:1/1} .kinds span{grid-area:2/1} .kinds code{grid-area:1/2/3/3;margin:0}
     .dropword{display:none}
     #src{font-size:16px}
-    .irow{flex-wrap:wrap}
-    .irow select,.irow .to,.irow input[type=text]{max-width:none;flex-basis:100%}
-    .irow .src{flex-basis:calc(100% - 28px)}
-    .irow .chg{margin-left:auto}
-    .irow .chg~.why{order:1}
-    .irow.fix select,.irow.fix .why{max-width:none}
-    .irow.fix .why{flex-basis:100%;white-space:normal;padding-left:28px}
+    .addbar{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+    .bhead .d{display:none}
+    .irow.fix select,.irow.fix input[type=text]{max-width:none;flex-basis:100%;font-size:16px}
   }
 </style>
 </head>
@@ -185,7 +194,7 @@
   <!-- One list of parks shared by every fix-up row below, so a page with 200
        unresolved lines carries 247 options rather than 247 x 200. -->
 
-  <div class="panel">
+  <div class="panel" id="paste">
     <!-- What a list can be, spelled out (Carter, 2026-12-24: "say specifically you
          can import credit list, ranked list, and/or number of rides per coaster"). -->
     <ul class="kinds">
@@ -208,6 +217,7 @@
     <div class="tot">
       <button class="primary" id="go">Check the list</button>
       <button class="ghost" id="clear">Clear</button>
+      <button class="ghost" id="edit" type="button">Edit list</button>
       <span class="msg" id="parse_msg"></span>
     </div>
   </div>
@@ -219,12 +229,14 @@
       <div><b id="askq"></b><span id="rankn"></span></div>
       <div class="yn"><button type="button" class="ghost" id="rk_yes" aria-pressed="false">Yes, save as my ranking</button><button type="button" class="ghost" id="rk_no" aria-pressed="false">No</button></div>
     </div>
-    <div id="buckets"></div>
+    <div class="opts">
     <!-- Ride counts and dates found in the list (2026-12-24). -->
     <label class="rankopt" id="cntopt" hidden><input type="checkbox" id="usecnt" checked><span>Use the ride counts</span></label>
     <div class="rankopt" id="dateopt" hidden><label><input type="checkbox" id="usedate" checked><span>Use the dates <i id="daten"></i></span></label>
       <button class="ghost" id="dswap" type="button" hidden></button></div>
-    <div class="tot">
+    </div>
+    <div id="buckets"></div>
+    <div class="addbar">
       <span class="big" id="chosen">0 selected</span>
       <button class="primary" id="save" disabled>Add to count</button>
       <span class="msg" id="msg"></span>
@@ -307,6 +319,9 @@ function norm(s){
     .replace(/,\s*(the|a)\s*(?=$|[(\[\-–:])/,' ')
     .replace(/^\s*(the|a)\s+/,'')
     .replace(/[^a-z0-9]+/g,' ').trim();
+  // Korean, Chinese, Cyrillic: nothing left above, so its own letters are the key. Without it
+  // every such park was the same empty name (Kings Island in Korean read as a park in Alabama).
+  if(!k) k=s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   NORMS.set(s,k); return k;
 }
 // The words that tell one name from another: "Dragon Coaster" and "Dragon Roller Coaster"
@@ -355,7 +370,7 @@ function byName(a,b){ return a.name.localeCompare(b.name)||String(a.park).locale
 // "Disneyland" is a prefix of "Disneyland Park (Paris)" and they are 5,500 miles
 // apart — a loose rule here silently credits the wrong continent. Coaster names
 // may be matched loosely, but only WITHIN an already-resolved park.
-function findPark(name){ return PARK_EXACT[squash(name)]||null; }
+function findPark(name){ var k=squash(name); return k&&PARK_EXACT[k]||null; }
 
 // Near misses we are sure enough of to offer ticked, under "Partial match",
 // rather than leave for the rider to pick (Carter, 2026-10-04: "If some are
@@ -505,20 +520,23 @@ function findCoaster(name,park){
 }
 // One line of a list: the park it means, the coaster at it, and how sure we are.
 function matchLine(p){
-  var park=p.park?findPark(p.park):null, near='', hit=park?findCoaster(p.name,park):null, np;
+  var park=p.park?findPark(p.park):null, near='', easy=false, hit=park?findCoaster(p.name,park):null, np;
   if(p.park&&!park){
     // Several parks of that name with this ride ("Malibu Jack's"): ask.
     if(sureAt(placesLike(p.park),p.name).length>1) return {park:null,near:'',hit:null};
     np=nearPark(p.park); var nh=np&&findCoaster(p.name,np);
     if(!nh||!nh.sure) np=wordPark(p.park,p.name)||(nh&&nh.c?np:null);
   } else if(park&&hit.how==='none'&&core(p.name,RIDEWORDS).length) np=wordPark(p.park,p.name);   // another park of that name has it
-  if(np&&np!==park){ park=np; near='park “'+np+'” · '; hit=findCoaster(p.name,np); }
+  // The ride's name to the letter, at the one park that fits: nothing to ask. Not when it
+  // names two parks ("Magic Kingdom; Shanghai Disneyland"), or when the
+  // list named a park we do have and the ride turned out to be at another.
+  if(np&&np!==park){ easy=!park&&!/;/.test(p.park); park=np; near='park “'+np+'” · '; hit=findCoaster(p.name,np); }
   if(!park) return {park:null,near:'',hit:null};
   if(!hit.c&&hit.how==='ambiguous'&&!hit.sure){
     var one=nearCoaster(p.name,hit.opts);
     if(one) hit={c:one,how:'close match',opts:hit.opts};
   }
-  return {park:park,near:near,hit:hit};
+  return {park:park,near:near,hit:hit,easy:easy&&hit.how==='exact'};
 }
 
 // Candidates for a name with NO usable park. The whole database is in scope, so
@@ -1047,7 +1065,8 @@ function boot(){
   $('go').onclick=run;
   // A Google Sheets link pasted on its own is read at once, no button press.
   $('src').addEventListener('paste',function(){ var t=this; setTimeout(function(){ var v=t.value.trim(); if(SHEET_RE.test(v)&&!/\s/.test(v)) run(); },0); });
-  $('clear').onclick=function(){ $('src').value=''; $('review').style.display='none';
+  $('edit').onclick=function(){ fold(false); $('src').focus(); };
+  $('clear').onclick=function(){ fold(false); $('src').value=''; $('review').style.display='none';
     FIXES={}; DSWAP=null; $('parse_msg').textContent=''; $('msg').textContent=''; };
   $('save').onclick=save;
   $('rk_yes').onclick=function(){ answerOrder(ORDER==='yes'?null:'yes'); };
@@ -1514,7 +1533,7 @@ function run(){
     parsed.forEach(function(p){ if(p.park&&under[p.park]>2&&!findPark(p.park)&&!nearPark(p.park)&&!wordPark(p.park,p.name)) p.park=null; });
   }
   var m=$('parse_msg');
-  if(!parsed.length){ m.className='msg bad'; m.textContent='Nothing to read there yet.'; $('review').style.display='none'; return; }
+  if(!parsed.length){ m.className='msg bad'; m.textContent='Nothing to read there yet.'; $('review').style.display='none'; fold(false); return; }
 
   var seen={}, dupN={}, ready=[], check=[], owned=[], fix=[], skipped=[], dupes=0;
   var skipMode=noParkMode()==='__skip__';
@@ -1559,7 +1578,7 @@ function run(){
     if(OWNED[hit.c.id]){ owned.push(p.row=seen[hit.c.id]={src:p,c:hit.c,own:true,lines:[p]}); return; }
     var rec={src:p,park:park,c:hit.c,how:near+hit.how,opts:hit.opts||[],pick:true,lines:[p]};
     p.row=seen[hit.c.id]=rec;
-    if(!near&&(hit.how==='exact'||hit.how.indexOf('former name')===0)) ready.push(rec); else check.push(rec);
+    if(ml.easy||(!near&&(hit.how==='exact'||hit.how.indexOf('former name')===0))) ready.push(rec); else check.push(rec);
   });
 
   // The same unmatched line twenty times is one thing to fix, not twenty.
@@ -1600,13 +1619,23 @@ function run(){
   $('askq').textContent=NUMBERED?'This list is numbered. Is that your ranking?':'Is this list in order, favorite first?';
   renderReview();
   $('review').style.display='block';
+  fold(true);
   askOrder();
+}
+// The paste box, folded to "149 coasters read [Edit list]" so the results are what you see.
+function fold(on){
+  var b=$('paste'); if(b.classList.contains('folded')===on) return;
+  var was=document.activeElement, gone=on&&b.contains(was);
+  b.classList.toggle('folded',on);
+  if(!on) return;
+  if(gone) $('edit').focus({preventScroll:true});
+  if(b.getBoundingClientRect().top<70) b.scrollIntoView({behavior:'instant',block:'start'});
 }
 
 function bucket(id,cls,n,title,detail,body,open){
   return '<div class="bucket '+cls+(open?' open':'')+'" id="'+id+'">'
-    +'<div class="bhead" data-b="'+id+'"><span class="n">'+n+'</span><span class="t">'+title+'</span>'
-    +'<span class="d">'+detail+'</span></div><div class="blist">'+body+'</div></div>';
+    +'<button type="button" class="bhead" data-b="'+id+'" aria-expanded="'+!!open+'"><span class="n">'+n+'</span><span class="t">'+title+'</span>'
+    +'<span class="d">'+detail+'</span></button><div class="blist">'+body+'</div></div>';
 }
 // "Change" on a partial match (Carter, 2026-12-24: "let me pick by park to match it"): the
 // row becomes the same park box and ride list a "Not found" line has, where it stands.
@@ -1638,22 +1667,14 @@ function parkSearch(t){
 }
 function rowHtml(r,i,kind){
   if(r.moved!=null) return fixHtml(ROWS.fix[r.moved],r.moved);
-  var pick='<input type="checkbox" data-k="'+kind+'" data-i="'+i+'"'+(r.pick?' checked':'')+'>';
-  var src='<span class="src"><b>'+esc(r.src.name)+'</b><span>'+esc(r.src.park||'—')+'</span></span>';
-  if(kind==='skipped')
-    return '<div class="irow"><span style="width:18px;flex:none"></span>'+src
-      +'<span class="to" style="color:var(--muted)">'+esc(r.why)+'</span></div>';
-  if(kind==='owned')
-    return '<div class="irow"><span style="width:18px;flex:none"></span>'+src
-      +'<span class="to" style="color:var(--muted)">already yours — '+esc(r.c.name)+CoasterHub.bonusTag(r.c)+'</span></div>';
-  var chg=kind==='check'?'<button type="button" class="ghost chg" data-chg="'+i+'">Change</button>':'';
-  if(kind==='check'&&r.opts&&r.opts.length>1){
-    var opts=r.opts.map(function(o){return '<option value="'+o.id+'"'+(o.id===r.c.id?' selected':'')+'>'+esc(o.name)+'</option>';}).join('');
-    return '<div class="irow">'+pick+src+'<select data-i="'+i+'">'+opts+'</select><span class="rn">'+esc(planText(r))+'</span>'+chg
-      +'<span class="why">'+esc(r.how)+'</span></div>';
-  }
-  return '<div class="irow">'+pick+src+'<span class="to">&rarr; '+esc(r.c.name)+CoasterHub.bonusTag(r.c)+'</span>'
-    +'<span class="rn">'+esc(planText(r))+'</span>'+chg+(kind==='check'?'<span class="why">'+esc(r.how)+'</span>':'')+'</div>';
+  // One short row: the coaster we took it for, its park, and what the list said if that
+  // was not the same (Carter, 2026-12-25).
+  if(kind==='skipped') return '<div class="irow"><span class="src"><b>'+esc(r.src.name)+'</b><span>'+esc(r.why)+'</span></span></div>';
+  var own=kind==='owned', wrote=[squash(r.src.name)!==squash(r.c.name)?r.src.name:'',r.src.park&&squash(r.src.park)!==squash(r.c.park)?r.src.park:''].filter(Boolean).join(', ');
+  return '<div class="irow">'+(own?'':'<input type="checkbox" aria-label="'+esc(r.c.name)+'" data-k="'+kind+'" data-i="'+i+'"'+(r.pick?' checked':'')+'>')
+    +'<span class="src"><b>'+esc(r.c.name)+CoasterHub.bonusTag(r.c)+'</b><span>'+esc(r.c.park)+'</span>'+(wrote?'<span class="wrote">You wrote \u201c'+esc(wrote)+'\u201d</span>':kind==='check'?'<span class="why">'+(r.opts.length>1?'More than one with that name here':'Close, not exact')+'</span>':'')+'</span>'
+    +(own?'':'<span class="rn">'+esc(planText(r))+'</span>')
+    +(kind==='check'?'<button type="button" class="ghost chg" data-chg="'+i+'">Change</button>':'')+'</div>';
 }
 
 // The rides on offer for a fix row: everything at the park in its box, plus
@@ -1692,11 +1713,10 @@ function fixHtml(r,i){
   var done=!!r.c;
   return '<div class="irow fix'+(done?' done':'')+'" data-fix="'+i+'">'
     +'<input type="checkbox" data-k="fix" data-i="'+i+'"'+(done&&r.pick?' checked':'')+(done?'':' disabled')+'>'
-    +'<span class="src"><b>'+esc(r.src.name)+'</b><span>'+esc(r.src.park||'no park on that line')+'</span></span>'
+    +'<span class="src"><b>'+esc(r.src.name)+'</b><span>'+(r.dup||r.c&&r.src.park&&squash(r.src.park)!==squash(r.park)?esc(r.src.park||''):'')+'</span><span class="why">'+esc(whyOf(r))+'</span></span>'
     +'<input type="text" aria-label="Park" data-p="'+i+'" placeholder="Park" autocomplete="off" '
       +'value="'+esc(r.park||r.src.park||'')+'"'+((r.park||!(r.src.park))?'':' class="unknown"')+'>'
-    +'<div class="psug" hidden></div><select aria-label="Ride" data-f="'+i+'">'+fixOptions(r)+'</select>'
-    +'<span class="why">'+esc(whyOf(r))+'</span></div>';
+    +'<div class="psug" hidden></div><select aria-label="Ride" data-f="'+i+'">'+fixOptions(r)+'</select></div>';
 }
 function whyOf(r){ return [planText(r),r.why].filter(Boolean).join(' \u00b7 '); }
 // Repaint one fix row in place. A full re-render would collapse the buckets and
@@ -1718,19 +1738,20 @@ function refreshFix(i){
 }
 function renderReview(){
   var R=ROWS, h='';
-  h+=bucket('b_ready','',R.ready.length,'Ready to add','matched exactly',
-      R.ready.map(function(r,i){return rowHtml(r,i,'ready');}).join('')||'<div class="irow">Nothing.</div>',
-      R.check.length===0&&!R.fix.some(function(r){ return !r.dup&&!r.from; }));
-  if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','close, not exact — change any that are wrong',
-      R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
-  if(R.more.length) h+=bucket('b_more','',R.more.length,'More rides','already credits, with rides your count doesn\u2019t have',
-      R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), true);
+  // What needs a hand comes first (Carter, 2026-12-25: 1-5 of the clean-up).
   var nf=R.fix.filter(function(r){ return !r.dup&&!r.from; }).length, nd=R.fix.filter(function(r){ return r.dup; }).length;
   if(nf) h+=bucket('b_fix','warn',nf,'Not found','pick the park, then the ride',
       '<div class="fixbar">Nothing here goes in until you pick a ride. Not on the site at all? '
       +'Type its park, then choose “+ Add” at the bottom of the ride list.'
       +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
       +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
+  if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','change any that are wrong',
+      R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
+  if(R.ready.length||!(R.check.length+R.fix.length+R.more.length+R.owned.length)) h+=bucket('b_ready','',R.ready.length,'Ready to add','matched',
+      R.ready.map(function(r,i){return rowHtml(r,i,'ready');}).join('')||'<div class="irow">Nothing.</div>',
+      R.check.length===0&&!R.fix.some(function(r){ return !r.dup&&!r.from; }));
+  if(R.more.length) h+=bucket('b_more','',R.more.length,'More rides','already credits, with rides your count doesn\u2019t have',
+      R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), true);
   if(nd) h+=bucket('b_dup','',nd,'Skipped','repeats of a line above — open to pick a different ride',
       R.fix.map(function(r,i){return r.dup?fixHtml(r,i):'';}).join(''), false);
   if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Already in the count','skipped',
@@ -1739,16 +1760,10 @@ function renderReview(){
       R.skipped.map(function(r,i){return rowHtml(r,i,'skipped');}).join(''), false);
   $('buckets').innerHTML=h;
   $('buckets').querySelectorAll('.bhead').forEach(function(b){
-    b.onclick=function(){ $(b.dataset.b).classList.toggle('open'); };
+    b.onclick=function(){ b.setAttribute('aria-expanded',$(b.dataset.b).classList.toggle('open')); };
   });
   $('buckets').querySelectorAll('input[type=checkbox]').forEach(function(cb){
     cb.onchange=function(){ ROWS[cb.dataset.k][+cb.dataset.i].pick=cb.checked; tally(); };
-  });
-  $('buckets').querySelectorAll('select[data-i]').forEach(function(sel){
-    sel.onchange=function(){
-      var r=ROWS.check[+sel.dataset.i];
-      for(var i=0;i<r.opts.length;i++) if(r.opts[i].id===+sel.value) r.c=r.opts[i];
-    };
   });
   $('buckets').querySelectorAll('[data-chg]').forEach(function(b){ b.onclick=function(){ changeRow(+b.dataset.chg,b); }; });
   wireFix($('buckets'));
