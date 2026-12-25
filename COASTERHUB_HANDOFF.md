@@ -7380,7 +7380,7 @@ earlier failure was deploy lag. /api/status now says "unknown" when it cannot re
 OLD (d4742d82) was rewound twice, read, and brought forward again: it is a full copy of the site at the moment of the move and takes no writes.
 **Never point the site back at it**: everything saved since is only in the new one. 611 put back 477 undated rides for five riders (archive 'before
 611 ride counts put back'); moonflwer-gutz had re-entered theirs. crpillon had no ranking yet at either time, so nothing to read there.
-Still in the account, not used: OLD, the practice copy (a32e95cc), `coasterhub-live2` (07f434f1, tonight's first try). Ask Carter before deleting any.
+OLD, the practice copy (a32e95cc) and `coasterhub-live2` (07f434f1) were deleted later that day (Carter: "Yes delete old copies"), after checking live had every table and more of everything.
 
 ### 2026-12-25: the Passport picture, redone
 Carter: "It's okayyyyy but idk", then "Yes" to a mockup. One big ticket: "Top new coaster" with its photo, picked by the rider's own ranking and never by laps (highest ranked new one; else highest ranked
@@ -7404,3 +7404,8 @@ coaster by that name is at that park. Account deletion and username changes cove
 **Asia.** Carter: "we're missing a LOT in China/Asia". Nino's comparison was coaster-count.com: its terms forbid scraping, bulk copying and republishing, and part of it is
 RCDB's. Do not copy it. Wikidata and Coasterpedia are spent. OpenStreetMap (ODbL, needs a credit) is the usable one: about 120 mapped coasters in China and 31 in
 Japan sit over 2 km from any park here, many with no name. Overpass refused requests that day, so park names are still to look up. Nothing imported; ask Carter first.
+
+### 2026-12-25: China list for Carter to check
+Carter: "do all of China through osm to find parks/rough ride list ... I can verify against rcdb/other sources". `research/china-to-check.md` (and `.html`, the copy sent) is numbered: Carter answers by
+number; nothing on it is in the database. Do not renumber it. Sources: OSM through Overture Maps' public files on Amazon (Overpass was down; read the parquet by range request),
+Heartline Coaster's 89 China posts (its WordPress API; host allowed by Carter that day), Chinese guide pages by web search. Adding OSM-derived pins to the site needs an "OpenStreetMap contributors" credit. Japan is next.
