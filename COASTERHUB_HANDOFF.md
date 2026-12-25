@@ -7383,8 +7383,8 @@ OLD (d4742d82) was rewound twice, read, and brought forward again: it is a full 
 Still in the account, not used: OLD, the practice copy (a32e95cc), `coasterhub-live2` (07f434f1, tonight's first try). Ask Carter before deleting any.
 
 ### 2026-12-25: the Passport picture, redone
-Carter: "It's okayyyyy but idk", then "Yes" to a mockup. One big ticket: best new coaster of the year with its photo (best ranked new one; else most ridden
-new, tallest on a tie; else the year's favorite), then new credits, rides, park visits, parks; top parks by rides and most ridden below. Park visits =
+Carter: "It's okayyyyy but idk", then "Yes" to a mockup. One big ticket: "Top new coaster" with its photo, picked by the rider's own ranking and never by laps (highest ranked new one; else highest ranked
+ridden this year; nothing ranked: the tallest new one), then new credits, rides, park visits, parks; top parks by rides and most ridden below. Park visits =
 one park on one day, so two parks in a day are two ("so multiple in one day are separate"); the profile's Passport section says the same. Gone: "1/10 my top
 10 ridden", the park tickets. Photos are drawn on a canvas, so the ones whose site does not allow that come through `/api/photo-file`
 (only photos already listed for that coaster). No-derivatives (ND) photos are skipped. No credit on the picture (Carter, same day: "Remove the photo credit"; told most CC photos ask for one). The coaster's page still credits its photo. Both story

@@ -1617,13 +1617,16 @@ function render(s){
         var byLaps=function(x,y){ return laps[y]-laps[x] || at(x)-at(y) || (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };
         var byRank=function(x,y){ return at(x)-at(y); };
         var all=Object.keys(laps), fresh=all.filter(function(k){ return first[k].slice(0,4)===Y && !murky[k]; }), ranked=function(k){ return at(k)<1e9; };
-        // Best ranked new one; nothing new ranked: the one ridden most (the
-        // tallest on a tie); nothing new at all: the favorite of the year.
+        // By their own ranking, never by laps (Carter, 2026-12-25: "Call it top new
+        // coaster ... With your number not most ridden"): the highest ranked new
+        // one, else the highest ranked they rode this year. Nothing ranked: the
+        // tallest new one, or the tallest of the year.
+        var tall=function(x,y){ return (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };
         var k, title;
-        if((k=fresh.filter(ranked).sort(byRank)[0])) title='Best new coaster';
-        else if((k=fresh.sort(byLaps)[0])) title=laps[k]>1?'Most ridden new coaster':'New this year';
-        else if((k=all.filter(ranked).sort(byRank)[0])) title='My favorite this year';
-        else { k=all.sort(byLaps)[0]; title='Most ridden this year'; }
+        if((k=fresh.filter(ranked).sort(byRank)[0])) title='Top new coaster';
+        else if((k=all.filter(ranked).sort(byRank)[0])) title='Top coaster this year';
+        else if((k=fresh.sort(tall)[0])) title='New this year';
+        else { k=all.sort(tall)[0]; title='Ridden this year'; }
         var c=row[k], most=has.activity && all.some(function(x){ return laps[x]>1; });
         var tops=all.filter(function(x){ return most || ranked(x); }).sort(most?byLaps:byRank).slice(0,3);
         var pr={}; cur.forEach(function(r){ var p=by[r.c].park; pr[p]=(pr[p]||0)+1; });
