@@ -1,0 +1,12 @@
+-- 608: Carter, 2026-12-25: "Yes" to merging E.R.S into London's, merging the three duplicates, and deleting Wacky Shack.
+-- 7399 Racing Unit E.R.S (Babylon Park, "Tel Aviv") -> 3311; jacob's one undated ride moves over (he already had one there).
+-- 7405 -> 282, 7406 -> 294, 7407 -> 297: dacalob's import copies. dacalob had taken the copies off again by now; originals kept.
+-- 7402 Wacky Shack at Waldameer is a dark ride: deleted, with jacob's one undated ride. jacob archived first.
+-- The blank Babylon Park row goes once empty. All five ids are now deleted ids: never reuse (597's id expression).
+INSERT INTO rider_archive (at, why, user_slug, rides, rankings) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'before 608 merges and Wacky Shack', u.s, (SELECT json_group_array(json_array(id, coaster_id, d, added)) FROM rides WHERE user_slug = u.s), (SELECT json_group_array(json_array(coaster_id, pos)) FROM rankings WHERE user_slug = u.s) FROM (SELECT user_slug s FROM rides WHERE coaster_id IN (7399, 7402, 7405, 7406, 7407) UNION SELECT user_slug FROM rankings WHERE coaster_id IN (7399, 7402, 7405, 7406, 7407)) u WHERE NOT EXISTS (SELECT 1 FROM rider_archive WHERE why = 'before 608 merges and Wacky Shack');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_merged', t.name, NULL, json_object('from', f.id, 'to', t.id, 'fromName', f.name, 'park', t.park, 'via', 'sql') FROM (VALUES (7399, 3311), (7405, 282), (7406, 294), (7407, 297)) m JOIN coasters f ON f.id = m.column1 JOIN coasters t ON t.id = m.column2;
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_deleted', name, NULL, json_object('id', id, 'park', park, 'via', 'sql') FROM coasters WHERE id = 7402 AND name = 'Wacky Shack';
+UPDATE rides SET coaster_id = CASE coaster_id WHEN 7399 THEN 3311 WHEN 7405 THEN 282 WHEN 7406 THEN 294 WHEN 7407 THEN 297 END WHERE coaster_id IN (7399, 7405, 7406, 7407);
+DELETE FROM rides WHERE coaster_id = 7402 AND user_slug = 'jacob' AND d IS NULL;
+DELETE FROM coasters WHERE id IN (7399, 7402, 7405, 7406, 7407) AND name IN ('Racing Unit E.R.S', 'Wacky Shack', 'Hollyhock & Roll', 'Racer, The (Blue Track)', 'Bat, The') AND id NOT IN (SELECT coaster_id FROM rides) AND id NOT IN (SELECT coaster_id FROM rankings);
+DELETE FROM parks WHERE name = 'Babylon Park' AND region = 'Tel Aviv, Israel' AND name NOT IN (SELECT park FROM coasters WHERE park IS NOT NULL);
