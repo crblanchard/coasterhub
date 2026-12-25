@@ -7313,6 +7313,8 @@ relocated rides are one; fairs are not parks; a list needs 5+ rides for its #1 t
 Linked from Explore (a small link beside "All riders"; a tile was too loud, Carter same day) and the sitemap. If rides-all gets too heavy, move the tally into a cached Worker route.
 
 ### Optional credits (2026-12-24, migration 590)
+Riders see the word "Bonus" (Carter, 2026-12-25), as a small tag beside the name everywhere it is listed
+(`CoasterHub.bonusTag(c)`), and counted normally: "say I had it I'd say 611 not 610+1".
 Carter on Dudley Do-Right's Ripsaw Falls: "make it a special category where when you say you've ridden everything it doesn't select it ... most
 people don't count it as a credit but if people want to they can", then "track it as a normal credit but put a flag on it so it shows at the
 bottom". `coasters.optional = 1`: its own Optional list under Operating on Add past credits, skipped by Check all, last among a park's open

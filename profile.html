@@ -12,7 +12,7 @@
 <base href="/">
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
-<link rel="stylesheet" href="/style.css?v=20261225a">
+<link rel="stylesheet" href="/style.css?v=20261225b">
 <link rel="stylesheet" href="/lists.css?v=20261224e">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -689,7 +689,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261225a"></script>
+<script src="/app.js?v=20261225b"></script>
 <script src="/profile-edit.js?v=20261223b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1545,7 +1545,7 @@ function render(s){
         var v=visits[k], age=cy-parseInt(v.y,10);
         var list=v.ids.map(function(id){ return v.by[id]; }).sort(function(a,b){ return b.n-a.n||a.c.name.localeCompare(b.c.name); });
         var nNew=list.filter(function(x){ return x.isNew; }).length;
-        var names=list.slice(0,MAXN).map(function(x){ return '<a href="'+esc(CoasterHub.coasterHref(x.c))+'">'+esc(x.c.name)+'</a>'+(has.activity&&x.n>1?' \u00d7'+x.n:'')+(has.activity&&x.isNew?' <span class="new">new</span>':''); });
+        var names=list.slice(0,MAXN).map(function(x){ return '<a href="'+esc(CoasterHub.coasterHref(x.c))+'">'+esc(x.c.name)+'</a>'+CoasterHub.bonusTag(x.c)+(has.activity&&x.n>1?' \u00d7'+x.n:'')+(has.activity&&x.isNew?' <span class="new">new</span>':''); });
         if(list.length>MAXN) names.push('& '+(list.length-MAXN)+' more');
         var tail=has.activity?(v.n+' ride'+(v.n>1?'s':'')+(nNew?' \u00b7 '+nNew+' new':'')):(list.length+' credit'+(list.length>1?'s':''));
         // The count sits under the park, not in a right-hand column: on a phone
@@ -1677,7 +1677,7 @@ function render(s){
     var row=function(x){
       var c=x.c;
       // "Closed 2025" whether it closed or moved on (Carter, 2026-11-24).
-      return '<div class="lr"><div class="ln"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a></div>'
+      return '<div class="lr"><div class="ln"><a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'+CoasterHub.bonusTag(c)+'</div>'
         +'<div class="lw">'+(c.closed==='?'?'Closed, date unknown':'Closed '+yr(c.closed))
         // A ride that moved on still says where it went (Carter, 2026-11-24).
         +(x.moved?'<a class="now" href="'+esc(CoasterHub.coasterHref(x.moved))+'">now at '+esc(x.moved.park)+'</a>':'')+'</div></div>';

@@ -1647,3 +1647,4 @@ footer.site .storebadge img{height:30px}
 .cxwho .who .rest{display:contents}
 .cxwho .who .rest[hidden]{display:none}
 .cxwho .who button.more{font-family:inherit;font-size:.9rem;font-weight:600;color:var(--accent2);background-color:transparent;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.bonus,.srchrow .st b .bonus{color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}

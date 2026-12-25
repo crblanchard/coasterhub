@@ -338,7 +338,13 @@
     var tallest = maxBy(creditList, function (c) { return c.h; });
     var fastest = maxBy(creditList, function (c) { return c.s; });
     var longest = maxBy(creditList, function (c) { return c.l; });
-    var oldest = maxBy(creditList, function (c) { return c.yr ? -c.yr : null; });
+    // The longest-serving: a defunct coaster is as old as the years it ran, not the
+    // years since it opened (Carter, 2026-12-25). Closed on an unknown date: left out.
+    function yearsRun(c) {
+      var end = c.closed ? parseInt(c.closed, 10) : curYear;
+      return c.yr && end ? end - c.yr : null;
+    }
+    var oldest = maxBy(creditList, yearsRun);
     var mostRiddenId = hasCounts
       ? Object.keys(creditCount).sort(function (a, b) { return creditCount[b] - creditCount[a]; })[0]
       : null;
@@ -425,7 +431,7 @@
         tallest: tallest && { name: tallest.name, park: tallest.park, val: lenVal(tallest.h), unit: lenUnit() },
         fastest: fastest && { name: fastest.name, park: fastest.park, val: metric() ? spdVal(fastest.s) : fastest.s, unit: spdUnit() },
         longest: longest && { name: longest.name, park: longest.park, val: lenVal(longest.l), unit: lenUnit() },
-        oldest: oldest && { name: oldest.name, park: oldest.park, val: curYear - oldest.yr, unit: "yrs" },
+        oldest: oldest && { name: oldest.name, park: oldest.park, val: yearsRun(oldest), unit: "yrs" },
         most_ridden: mostRiddenId && { name: byId[rep[mostRiddenId]].name, park: byId[rep[mostRiddenId]].park, val: creditCount[mostRiddenId], unit: "rides" },
         most_visited_park: mostVisitedPark && { name: mostVisitedPark, val: parkVisitDays[mostVisitedPark], unit: "visits" }
       },
@@ -597,7 +603,12 @@
   }
   // The last list fetched, for the "Formerly ..." line in an opened row.
   var COASTERS_SEEN = [];
-  function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) COASTERS_SEEN = l.coasters; return l; }); }
+  // A bonus credit (coasters.optional; Dudley Do-Right's) says so beside its name
+  // wherever it is listed, and counts like any other (Carter, 2026-12-25: "I'd say
+  // 611 not 610+1"). By id, because several pages build their own copy of a coaster.
+  var BONUS = {};
+  function bonusTag(c) { return c && (c.optional || BONUS[c.id != null ? c.id : c.c]) ? ' <span class="bonus">Bonus</span>' : ''; }
+  function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) { COASTERS_SEEN = l.coasters; l.coasters.forEach(function (c) { if (c.optional) BONUS[c.id] = 1; }); } return l; }); }
   // "Closing soon" in red, for any status spot (see markClosing).
   var CLOSING_SOON = '<span class="stat soon" style="color:var(--bad)">Closing soon</span>';
   // And yellow for one not open yet (see markClosing).
@@ -4725,7 +4736,7 @@
         + '<span class="tick else" title="' + E(at) + '">*</span>'
         // "Rode it at ..." waits until the row is opened, on a line of its own
         // under the name (Carter, 2026-12-14: on a phone it cut off "so quick").
-        + '<span class="two"><span class="cn">' + E(c.name) + '</span>'
+        + '<span class="two"><span class="cn">' + E(c.name) + bonusTag(c) + '</span>'
         + (opts.ctx || opts.beside ? '<span class="pk">' + (opts.ctx ? (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') : '') + (opts.beside ? ' ' + opts.beside : '') + '</span>' : '')
         + '<span class="elsel">*' + E(at) + '</span></span>'
         + '<span class="end">' + (opts.end != null ? opts.end : lifeTag(c, opts.val)) + '</span></a>';
@@ -4739,7 +4750,7 @@
     // opts.paint: a steel or wood dot before the name, as on Home's day cards (Carter, 2026-12-23).
     return '<a class="crow std' + (c.closed || noStatus(c) ? ' gone' : '') + (opts.paint ? (c.type === "Wood" ? ' pwd' : c.type === "Steel" ? ' pst' : '') : '') + (opts.mine ? (got ? ' got' : ' miss') : '') + '" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '">'
       + tick
-      + '<span class="two"><span class="cn">' + E(c.name) + '</span>' + (opts.ctx ? '<span class="pk">' + (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') + (opts.beside ? ' ' + opts.beside : '') + '</span>' : '') + '</span>'
+      + '<span class="two"><span class="cn">' + E(c.name) + bonusTag(c) + '</span>' + (opts.ctx ? '<span class="pk">' + (opts.ctx === "place" || opts.ctx === "park" || opts.ctx === "model" ? ctxLinks(c, opts.ctx) : E(opts.ctx)) + (opts.more ? E(opts.more) : '') + (opts.beside ? ' ' + opts.beside : '') + '</span>' : '') + '</span>'
       + '<span class="end">' + (opts.end != null ? opts.end : lifeTag(c, opts.val)) + '</span></a>';
   }
 
@@ -5320,7 +5331,7 @@
       if (st.view === "mine") {
         body = mine.length ? '<div class="panel">' + cut(mine).map(function (c) {
           return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
-            + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
+            + '<span class="two"><span class="cn">' + E(c.name) + bonusTag(c) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The maker when there is no model (Carter, 2026-12-02).
             + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
             + '<span class="gmeta" data-g="' + c.id + '">' + globPlace(c.id) + '</span></a>';
@@ -5351,7 +5362,7 @@
         body = (rows.length ? '<div class="panel">' + cut(rows).map(function (r, i) {
           var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
           return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn' + (r.g.to ? ' rng' : '') + '">' + r.pos + (r.g.to ? '&ndash;' + r.g.to : '') + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
-            + '<span class="two"><span class="cn">' + E((r.g.sides && r.g.sides.length > 1 && r.g.race) || c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
+            + '<span class="two"><span class="cn">' + E((r.g.sides && r.g.sides.length > 1 && r.g.race) || c.name) + bonusTag(c) + '</span><span class="pk">' + ctxLinks(c, "place") + (opts.sign ? signStats(c) : '') + '</span></span>'
             // The model too, as /rankings' Global list shows it (2026-09-28).
             // The maker when there is no model (Carter, 2026-12-02).
             + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
@@ -5382,7 +5393,7 @@
               // Opens in place like the ranked rows above (Carter, 2026-12-10).
               var c = r.c, me = R && R[c.id]; st.rows[c.id] = r;
               return '<a class="crow g" data-gid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">&ndash;</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
-                + '<span class="two"><span class="cn">' + E(c.name) + '</span><span class="pk">' + ctxLinks(c, "place") + '</span></span>'
+                + '<span class="two"><span class="cn">' + E(c.name) + bonusTag(c) + '</span><span class="pk">' + ctxLinks(c, "place") + '</span></span>'
                 + (opts.model !== false && maker(c) ? '<span class="md">' + E(maker(c)) + '</span>' : '')
                 + '<span class="gmeta"><b></b>' + (me ? '<span class="gy">your #' + me + '</span>' : r.n + (r.n === 1 ? ' list' : ' lists')) + '</span>' + chev + '</a>';
             }).join("") + '</div>'
@@ -5610,7 +5621,7 @@
       // flags" finds Joker at Six Flags Mexico (Carter, 2026-09-26).
       var out = [], add = function (k, t, sub, href, extra) {
         var n = norm(t);
-        out.push({ k: k, t: t, sub: sub, h: href, n: n, ini: initials(n), gone: !!(extra && extra.gone),
+        out.push({ k: k, t: t, sub: sub, h: href, n: n, ini: initials(n), gone: !!(extra && extra.gone), bonus: !!(extra && extra.bonus),
                    was: (extra && extra.was) || null, moved: (extra && extra.moved) || null,
                    w: words(t, extra && extra.ctx).concat(extra && extra.city ? norm(extra.city).split(" ") : []),
                    city: extra && extra.city ? norm(extra.city) : "" });
@@ -5634,7 +5645,7 @@
         // where the ride is now.
         var home = c.same && c.same !== c.id ? byId[c.same] : null;
         add("coaster", c.name, c.park || "", coasterHref(home || c),
-            { gone: !!c.closed, moved: home ? (home.name !== c.name ? home.name + " at " : "") + home.park : null,
+            { gone: !!c.closed, bonus: !!c.optional, moved: home ? (home.name !== c.name ? home.name + " at " : "") + home.park : null,
               ctx: c.park || "" });
       });
       // Former names find the coaster under its current name, labelled with
@@ -5646,7 +5657,7 @@
         // Every alias still FINDS the coaster (an import spelling is how
         // somebody may type it); only a real past name gets the label.
         out.push({ k: "coaster", t: c.name, sub: c.park || "", h: coasterHref(c), n: norm(a.n),
-                   ini: initials(norm(a.n)), gone: !!c.closed,
+                   ini: initials(norm(a.n)), gone: !!c.closed, bonus: !!c.optional,
                    was: !a.s && isPastName(a.n, c.name) ? a.n : null, moved: null,
                    w: words(a.n, c.park) });
       });
@@ -5917,7 +5928,7 @@
       var row = function (h, i) {
         return '<a class="srchrow' + (h.gone ? " gone" : "") + '" role="option" href="' + searchEsc(h.h) + '"'
           + ' data-t="' + searchEsc(h.t) + '" data-sub="' + searchEsc(h.sub || "") + '" data-k="' + searchEsc(h.k) + '">'
-          + '<span class="st"><b>' + searchEsc(h.t) + '</b><span>' + searchEsc(h.sub)
+          + '<span class="st"><b>' + searchEsc(h.t) + (h.bonus ? ' <span class="bonus">Bonus</span>' : '') + '</b><span>' + searchEsc(h.sub)
           + (h.was ? ' <i class="srchtag">formerly ' + searchEsc(h.was) + '</i>' : '')
           + (h.runs ? ' <i class="srchtag">operates ' + searchEsc(h.runs) + '</i>' : '')
           + (h.moved ? ' <i class="srchtag">now ' + searchEsc(h.moved) + '</i>' : '')
@@ -6025,7 +6036,7 @@
 
   var api = { computeStats: computeStats, regionKind: regionKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
-              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
+              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
