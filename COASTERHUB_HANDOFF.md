@@ -7362,7 +7362,7 @@ name the same empty key, so any such park matched one random park; those now kee
 
 **Racing Unit E.R.S. (7408, "Babylon Park", Israel) is NOT merged.** Carter thought it was London's Energy Recovery System (3311). Babylon Park is an
 Israeli chain, and a web search shows "Racing Unit E.R.S." (SBF Visa, 2021) listed for the Tel Aviv branch; jacob holds both. 608 had merged his first
-entry (7399) and he added it again. Waiting on Carter.
+entry (7399) and it was added again. Carter, 2026-12-25: "Yes", keep it (612): now at "Babylon Park (Tel Aviv)". Do not merge.
 
 ### 2026-12-25, 12:14 am Pacific: the database move was tried and put back
 Carter: "Do the thing rn", "Just run it now don't need 10 min gap", then "Revert if you're having any issues please". Saving was paused about 6

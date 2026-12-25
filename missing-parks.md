@@ -454,6 +454,7 @@ Nothing left on that list: Mundo Aventura (Bogotá) went in 2026-12-21 (508).
 
 - Sports Plus Entertainment Center (Lake Grove, NY): estimated pin, 110 New Moriches Road (567)
 - Sould Park (Leganés, Spain): estimated pin, Av. Gran Bretaña (569)
+- Babylon Park (Tel Aviv): estimated pin, Tel Aviv Port (612)
 - Burlington Amusement Park (Burlington, Prince Edward Island, Canada): "Roller Coaster", Allan Herschell Little Dipper, later Swing's Safari Express at Shining Waters (2007-2017). No dates yet (569)
 - Estimated pins (570): Highlands Outpost (Scaly Mountain NC), Track Family Fun Park (Myrtle Beach), Beverland (Maaseik), Cracow Eye (Kraków), Plaza de Juegos (Córdoba, Argentina), Parque Japonés (Buenos Aires)
 - Estimated pins (583): Geming Park (Xi'an), Huashan Scenic Spot (Huayin), People's Park (Shanghai). No pin at all: Qicai Amusement Park (Tianhe, Guangzhou)
