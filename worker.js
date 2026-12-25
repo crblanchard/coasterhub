@@ -4441,7 +4441,10 @@ export default {
     // /api/status says which database this Worker is really talking to
     // (db_marker exists only in one the site was moved to).
     if (path === "/api/status" && request.method === "GET") {
-      const m = await env.DB.prepare("SELECT name FROM db_marker LIMIT 1").first().catch(() => null);
+      // "original" only when the table really is not there; "unknown" when it could
+      // not be read, which used to look the same (2026-12-25).
+      const m = await env.DB.prepare("SELECT name FROM db_marker LIMIT 1").first()
+        .catch(e => ({ name: /no such table/i.test(String(e && e.message || e)) ? "original" : "unknown" }));
       return json({ db: m ? m.name : "original", paused: savesPaused(env) });
     }
     if (savesPaused(env) && path.startsWith("/api/") && request.method !== "GET" && request.method !== "HEAD") {
