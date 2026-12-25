@@ -115,10 +115,6 @@
     }
     var g = x.createLinearGradient(0, mid - 330, 0, mid); g.addColorStop(0, 'rgba(6,10,24,0)'); g.addColorStop(.55, 'rgba(6,10,24,.55)'); g.addColorStop(1, 'rgba(6,10,24,.86)');
     x.fillStyle = g; x.fillRect(l, mid - 330, w, 330);
-    if (shot && shot.credit) {
-      x.font = body(20, 500); x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 8;
-      say(x, fit(x, shot.credit, function (p) { return body(p, 500); }, 20, w - 60, 20), l + w - 28, t + 38, '#fff', 'right'); x.shadowBlur = 0; x.shadowColor = 'transparent';
-    }
     x.restore();
     x.save(); x.strokeStyle = L.line; x.lineWidth = 4; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(l + n + 10, mid); x.lineTo(l + w - n - 8, mid); x.stroke(); x.restore();
     caps(x, b.title, l + 40, mid - 164, 28, '#ffcc1f');
@@ -172,8 +168,7 @@
         var src = CoasterHub.photoSize(p.thumb || p.url, 1280);
         return get(src).then(function (c) { return c || (/^https/.test(p.thumb || p.url) ? get('/api/photo-file?id=' + b.id + '&u=' + encodeURIComponent(p.thumb || p.url)) : null); }).then(function (c) {
           if (!c) return next();
-          var own = String(p.author || '').toLowerCase() === '@' + slug, tmp = document.createElement('i'); tmp.innerHTML = CoasterHub.photoCredit(p, 40);
-          return { pic: c, credit: own ? '' : 'Photo: ' + tmp.textContent.replace(/\.$/, '') };
+          return { pic: c };
         });
       })();
     }).catch(function () { return null; });
