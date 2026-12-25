@@ -7409,3 +7409,5 @@ Japan sit over 2 km from any park here, many with no name. Overpass refused requ
 Carter: "do all of China through osm to find parks/rough ride list ... I can verify against rcdb/other sources". `research/china-to-check.md` (and `.html`, the copy sent) is numbered: Carter answers by
 number; nothing on it is in the database. Do not renumber it. Sources: OSM through Overture Maps' public files on Amazon (Overpass was down; read the parquet by range request),
 Heartline Coaster's 89 China posts (its WordPress API; host allowed by Carter that day), Chinese guide pages by web search. Adding OSM-derived pins to the site needs an "OpenStreetMap contributors" credit. Japan is next.
+Second pass the same day ("Add whatever else you can to China"): 200-221 are new, dozens of others got ride names and a source link; next free number is 222. What worked: one web search per park in Chinese
+(park name + "过山车 名称 项目"). Did not help: coaster.cloud (barely any China), Theme Park Review (parks we have). Yinji Animal Kingdom = our Enjoy Animal Kingdom; Liuzhou's Visionland is not our Visionland (Changde).
