@@ -7363,3 +7363,12 @@ name the same empty key, so any such park matched one random park; those now kee
 **Racing Unit E.R.S. (7408, "Babylon Park", Israel) is NOT merged.** Carter thought it was London's Energy Recovery System (3311). Babylon Park is an
 Israeli chain, and a web search shows "Racing Unit E.R.S." (SBF Visa, 2021) listed for the Tel Aviv branch; jacob holds both. 608 had merged his first
 entry (7399) and he added it again. Waiting on Carter.
+
+### 2026-12-25, 12:14 am Pacific: the database move was tried and put back
+Carter: "Do the thing rn", "Just run it now don't need 10 min gap", then "Revert if you're having any issues please". Saving was paused about 6
+minutes (08:14:28-08:20:40 UTC). Copy: ALL THE SAME, 73 tables, 603,594 rows. After the switch, `compare` stopped twice (08:18:3x, 08:19:0x): one
+/api/status answer said live2, the next original. A minute later six of six said live2, but it was reverted as asked: OLD is live, saving open,
+checked. No row differs between the two. Cause: most likely old copies of the Worker still answering for up to ~90 s after a deploy ("original" is
+also what /api/status says if reading db_marker fails, so that is not certain). Before another try: make /api/status tell those two apart, and
+wait until many answers in a row agree for about 2 minutes before comparing. NEW (07f434f1) is no longer empty: `copy` needs a fresh empty database.
+The scheduled retry is off; do not try again unless Carter asks.
