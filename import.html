@@ -295,20 +295,30 @@ function api(method,path,body){
 // Identical rules to /add, and for the same reasons: accents folded before the
 // a-z filter, every apostrophe lookalike stripped, and a squashed form so
 // "SandSerpent" meets "Sand Serpent".
+var NORMS=new Map();
 function norm(s){
-  return String(s==null?'':s).toLowerCase()
+  s=String(s==null?'':s); var k=NORMS.get(s); if(k!=null) return k;
+  k=s.toLowerCase()
     .replace(/[‘’ʼ`´']/g,'')
-    .normalize('NFD').replace(/[̀-ͯ]/g,'')
-    .replace(/ł/g,'l').replace(/ø/g,'o').replace(/ß/g,'ss').replace(/æ/g,'ae')
-    .replace(/^(the|a)\s+/,'')
+    .normalize('NFKD').replace(/[̀-ͯ]/g,'')
+    .replace(/ł/g,'l').replace(/ø/g,'o').replace(/ß/g,'ss').replace(/æ/g,'ae').replace(/đ/g,'d')
+    .replace(/[&＆]|\bn(?=[\s\-.]|$)/g,' and ')
+    // "Bat, The" and "Racer, The (Blue Track)" are how some lists sort their names
+    .replace(/,\s*(the|a)\s*(?=$|[(\[\-–:])/,' ')
+    .replace(/^\s*(the|a)\s+/,'')
     .replace(/[^a-z0-9]+/g,' ').trim();
+  NORMS.set(s,k); return k;
 }
 // The words that tell one name from another: "Dragon Coaster" and "Dragon Roller Coaster"
 // are both "dragon", "La Feria de Chapultepec" is "chapultepec feria" (Carter, 2026-12-24:
 // "I feel like it should know").
-var RIDEWORDS=/^(the|roller|coaster|rollercoaster|ride)$/, PARKWORDS=/^(the|a|an|at|and|of|de|del|la|las|le|les|el|los|der|die|das|park|parks|parc|parque|parco|amusement|amusements|theme|themepark|attractions|resort)$/;
-function core(s,drop){ return norm(s).split(' ').filter(function(w,i,a){ return w&&!drop.test(w)&&a.indexOf(w)===i; }).sort(); }
+var RIDEWORDS=/^(the|a|an|at|on|of|and|und|et|roller|coaster|coasters|rollercoaster|ride|track|side)$/, PARKWORDS=/^(the|a|an|at|and|of|de|del|la|las|le|les|el|los|der|die|das|park|parks|parc|parque|parco|amusement|amusements|theme|themepark|attractions|resort)$/;
+// Words a park's name may carry in one list and not in another.
+var PARKEXTRA=/^(family|adventure|adventures|water|waterpark|wildwater|kingdom|fun|funfair|funpark|entertainment|center|centre|company|co|inc|uk|usa|us|germany|france|summer|zoo|pier|world|complex|leisure|freizeitpark|pretpark|attractiepark|familypark|luna|lunapark|tivoli|country|city|safari|gardens|and)$/;
+function words(s,drop){ return norm(s).split(' ').filter(function(w){ return w&&!drop.test(w); }); }
+function core(s,drop){ return words(s,drop).filter(function(w,i,a){ return a.indexOf(w)===i; }).sort(); }
 function squash(s){ return norm(s).replace(/ /g,''); }
+function bare(s){ return String(s||'').replace(/\s*[(\[][^)\]]*[)\]]\s*/g,' ').trim(); }
 function sim(a,b){
   if(a===b) return 1;
   if(!a.length||!b.length) return 0;
@@ -324,7 +334,7 @@ function sim(a,b){
 
 var PARK_EXACT={}, BY_PARK={}, ALIAS_BY_ID={}, BY_ID={}, BY_NAME={};
 function indexData(){
-  PARK_EXACT={}; BY_PARK={}; ALIAS_BY_ID={}; BY_ID={}; BY_NAME={};
+  PARK_EXACT={}; BY_PARK={}; ALIAS_BY_ID={}; BY_ID={}; BY_NAME={}; PLACES=null; WEIGHT=null; NEAR={}; LIKE={};
   COASTERS.forEach(function(c){
     BY_ID[c.id]=c;
     if(!c.park) return;
@@ -357,7 +367,7 @@ function findPark(name){ return PARK_EXACT[squash(name)]||null; }
 function bestBySim(q, names){
   var best=null, r1=0, r2=0;
   names.forEach(function(n){
-    var s=squash(n), r=sim(q,s);
+    var s=squash(n), r=Math.min(q.length,s.length)<0.6*Math.max(q.length,s.length)?0:sim(q,s);
     // a name that holds the other whole, at a similar length, is as good as a typo
     if(r<0.85&&q.length>=5&&s.length>=5&&(s.indexOf(q)>=0||q.indexOf(s)>=0)
        &&Math.min(s.length,q.length)/Math.max(s.length,q.length)>=0.6) r=0.85;
@@ -365,7 +375,9 @@ function bestBySim(q, names){
   });
   return best&&r1>=0.85&&r1-r2>=0.05?best:null;
 }
-function nearPark(name){
+var NEAR={};
+function nearPark(name){ return name in NEAR?NEAR[name]:(NEAR[name]=nearPark1(name)); }
+function nearPark1(name){
   var q=squash(name); if(q.length<4) return null;
   var p=bestBySim(q, Object.keys(PARK_EXACT).map(function(k){ return PARK_EXACT[k]; })
     .filter(function(v,i,a){ return a.indexOf(v)===i; }));
@@ -380,8 +392,38 @@ function parksLike(name){
   PALIAS.forEach(function(a){ look(a.n,a.p); });
   return Object.keys(at).sort();
 }
+// Parks a loosely written name could be: one of several of that name ("Adventureland"), a
+// name with more or fewer words than ours ("Dorney Park & Wildwater Kingdom", "Dreamland
+// Margate"), or just the town ("Kaatsheuvel"). A list to look for the ride in, never an answer.
+var PLACES=null, LIKE={};
+function placesLike(name){ return LIKE[name]||(LIKE[name]=placesLike1(name)); }
+function placesLike1(name){
+  var out=[]; out.wide=[];
+  if(!PLACES) PLACES=Object.keys(BY_PARK).map(function(p){
+    var k=PARKS[p]||{}, ns=[p].concat(PALIAS.filter(function(a){ return a.p===p; }).map(function(a){ return a.n; }));
+    return {p:p, names:ns.map(function(n){ return {base:squash(bare(n)),w:core(n,PARKWORDS),own:core(bare(n),PARKWORDS)}; }),
+      city:squash(k.city), area:core([k.city,k.region,p].join(' '),PARKWORDS)}; });
+  var q=squash(bare(name)), qs=squash(name), w=core(name,PARKWORDS), has=function(list){ return function(x){ return list.indexOf(x)>=0; }; };
+  if(q.length<4) return out;
+  var qc=squash(String(name).split(',')[0]);   // "Thorpe Park, Velk\u00e1 Brit\u00e1nie"
+  PLACES.forEach(function(P){ var wide=false; if((function(){
+    if(P.city&&(P.city===q||P.city===qs)) return true;
+    return P.names.some(function(n){
+      if(n.base===q||(qc.length>=4&&n.base===qc)) return true;
+      if(w.length&&w.join('').length>=4&&w.every(has(n.w))) return true;
+      return n.own.length&&n.own.join('').length>=4&&n.own.every(has(w))
+        &&(wide=true)&&w.every(function(x){ return n.own.indexOf(x)>=0||P.area.indexOf(x)>=0||PARKEXTRA.test(x); });
+    });
+  })()) out.push(P.p); else if(wide) out.wide.push(P.p); });
+  return out;
+}
+// The one such park that has this ride, by its name and not by a guess at it. A park whose
+// name only shares words with the line's ("Nickelodeon Universe Mall of America") is taken
+// for a ride no other coaster is named after.
+function sureAt(list,ride){ return list.filter(function(p){ return findCoaster(ride,p).sure; }); }
 function wordPark(name,ride){
-  var has=parksLike(name).filter(function(p){ var h=findCoaster(ride,p); return h&&(h.c||h.how==='ambiguous'); });
+  var L=placesLike(name), has=sureAt(L,ride);
+  if(!has.length&&L.wide.length&&core(ride,RIDEWORDS).length&&(BY_NAME[squash(ride)]||[]).length===1) has=sureAt(L.wide,ride);
   return has.length===1&&findCoaster(ride,has[0]).c?has[0]:null;
 }
 function nearCoaster(name, list){
@@ -392,24 +434,91 @@ function nearCoaster(name, list){
   return n&&byN[n].length===1?byN[n][0]:null;
 }
 
+// `sure`: the name itself (or a former one) matched, give or take small words. Without it
+// the coaster is the nearest thing at that park, and is only offered as a partial match.
+function running(list){ var on=list.filter(function(c){ return !c.closed; }); return on.length===1?on[0]:null; }
+var WEIGHT=null;
+function weight(w){
+  if(!WEIGHT){ WEIGHT={}; COASTERS.forEach(function(c){ core(c.name,RIDEWORDS).forEach(function(x){ WEIGHT[x]=(WEIGHT[x]||0)+1; }); }); }
+  return Math.log(COASTERS.length/(1+(WEIGHT[w]||0)))+0.1;
+}
+// How much of two names is the same, by their telling words: a rare word counts for more
+// than "express", and a slip of the finger in a long word still counts.
+function alike(a,b){
+  var both=0, all=0, left=b.slice();
+  a.forEach(function(x){
+    var k=left.indexOf(x), v=weight(x);
+    if(k<0&&x.length>=5) left.some(function(y,i){ if(y.length>=5&&sim(x,y)>=0.8){ k=i; v=Math.min(v,weight(y))*0.9; return true; } });
+    all+=weight(x); if(k>=0){ both+=v; left.splice(k,1); }
+  });
+  left.forEach(function(y){ all+=weight(y); });
+  return all?both/all:0;
+}
 function findCoaster(name,park){
   var q=squash(name), cands=BY_PARK[park]||[], i, k;
-  for(i=0;i<cands.length;i++) if(squash(cands[i].name)===q) return {c:cands[i],how:'exact'};
+  if(!q||!cands.length) return {c:null,how:'none'};
+  var names=function(c){ return [c.name].concat(ALIAS_BY_ID[c.id]||[]); };
+  var ex=cands.filter(function(c){ return squash(c.name)===q; });
+  // "Bat" and "The Bat" are two rides at one park: the one still running, and say so.
+  if(ex.length>1){ var now=running(ex)||ex[0]; return {c:now,how:'close match',sure:true,opts:ex,twins:ex}; }
+  if(ex.length) return {c:ex[0],how:'exact',sure:true};
   for(i=0;i<cands.length;i++){
     var al=ALIAS_BY_ID[cands[i].id]||[];
-    for(k=0;k<al.length;k++) if(squash(al[k])===q) return {c:cands[i],how:'former name “'+al[k]+'”'};
+    for(k=0;k<al.length;k++) if(squash(al[k])===q){
+      var sides=cands.filter(function(c){ return squash(bare(c.name))===squash(bare(cands[i].name)); });
+      if(sides.length>1&&squash(bare(cands[i].name))===squash(al[k].replace(/^(le|la|el|der|die|das)\s+/i,''))) return {c:null,how:'ambiguous',opts:sides,sure:true};
+      return {c:cands[i],how:'former name “'+al[k]+'”',sure:true}; }
   }
-  var w=core(name,RIDEWORDS).join(' '), same=w?cands.filter(function(c){
-    return [c.name].concat(ALIAS_BY_ID[c.id]||[]).some(function(n){ return core(n,RIDEWORDS).join(' ')===w; }); }):[];
-  if(same.length===1) return {c:same[0],how:'close match'};
-  var part=cands.filter(function(c){ var s=squash(c.name); return q&&(q.indexOf(s)>=0||s.indexOf(q)>=0); });
-  if(part.length===1) return {c:part[0],how:'close match'};
+  var tell=function(n){ return words(n,RIDEWORDS).join(''); }, w=core(name,RIDEWORDS), wj=w.join(' '), wt=tell(name);
+  var same=w.length?cands.filter(function(c){ return names(c).some(function(n){ return core(n,RIDEWORDS).join(' ')===wj||tell(n)===wt; }); }):[];
+  if(same.length===1) return {c:same[0],how:'close match',sure:true};
+  if(same.length>1) return {c:null,how:'ambiguous',opts:same,sure:true};
+  var yr=/\b(1[89]\d\d|20\d\d)\b/.exec(name), old=yr&&cands.filter(function(c){ return String(c.yr)===yr[1]&&squash(bare(c.name))===squash(bare(name)); });
+  if(old&&old.length===1) return {c:old[0],how:'close match',sure:true};
+  // "Nemesis (Alton Towers)", "Fury 325 [2015]": the name without its brackets
+  var b=bare(name);
+  if(b&&squash(b)!==q){ var un=findCoaster(b,park); if(un.sure) return un.c?{c:un.c,how:'close match',sure:true,opts:un.opts,twins:un.twins}:un; }
+  // both sides of a racing ride, or one of several of a name: ask which
+  var split=cands.filter(function(c){ return squash(bare(c.name))===q; });
+  if(split.length===1) return {c:split[0],how:'close match',sure:true};
+  if(split.length>1) return {c:null,how:'ambiguous',opts:split,sure:true};
+  var score=cands.map(function(c){ return {c:c,
+    r:Math.max.apply(null,names(c).map(function(n){ return sim(q,squash(n)); })),
+    a:w.length?Math.max.apply(null,names(c).map(function(n){ return alike(w,core(n,RIDEWORDS)); })):0}; });
+  var byR=score.slice().sort(function(x,y){ return y.r-x.r; }), byA=score.slice().sort(function(x,y){ return y.a-x.a; });
+  // Two sides of one ride ("Monstre (Left)", "(Right)") are never told apart by a guess.
+  var pickOne=function(c,how){ var sib=cands.filter(function(x){ return squash(bare(x.name))===squash(bare(c.name)); });
+    return sib.length>1?{c:null,how:'ambiguous',opts:sib}:{c:c,how:how,opts:cands}; };
+  if(byR[0].r>=0.88) return pickOne(byR[0].c,'looks like a typo');
+  // A name inside the other, unless the shorter one says nothing ("Coaster").
+  var part=w.length?cands.filter(function(c){ var s=squash(c.name); return core(c.name,RIDEWORDS).length&&(q.indexOf(s)>=0||s.indexOf(q)>=0); }):[];
+  if(part.length===1&&(alike(w,core(part[0].name,RIDEWORDS))>=0.3||(squash(part[0].name).length>=5&&q.indexOf(squash(part[0].name))===0))) return {c:part[0],how:'close match'};
   if(part.length>1) return {c:null,how:'ambiguous',opts:part};
-  var best=null,score=0;
-  cands.forEach(function(c){ [c.name].concat(ALIAS_BY_ID[c.id]||[]).forEach(function(n){
-    var r=sim(q,squash(n)); if(r>score&&r>=0.82){ score=r; best=c; } }); });
-  if(best) return {c:best,how:'looks like a typo',opts:cands};
+  if(byR[0].r>=0.82) return pickOne(byR[0].c,'looks like a typo');
+  // "Crystal Beach Cyclone" at Crystal Beach Park
+  var pk=core(park,PARKWORDS), own=words(name,/^$/).filter(function(x){ return pk.indexOf(x)<0; }).join(' ');
+  if(core(own,RIDEWORDS).length&&core(own,RIDEWORDS).length<w.length){ var ow=findCoaster(own,park); if(ow.sure) return {c:ow.c,how:ow.c?'close match':'ambiguous',opts:ow.opts}; }
+  if(byA[0].a>=0.5&&(!byA[1]||byA[0].a-byA[1].a>=0.15)) return pickOne(byA[0].c,'close match');
+  // "The Coaster at Goats on the Roof": nothing in the name but the park's, and one coaster there.
+  if(cands.length===1){ var pw=core(park,/^$/); if(words(name,RIDEWORDS).every(function(x){ return pw.indexOf(x)>=0||/^(alpine|mountain)$/.test(x); })) return {c:cands[0],how:'the coaster there'}; }
   return {c:null,how:'none'};
+}
+// One line of a list: the park it means, the coaster at it, and how sure we are.
+function matchLine(p){
+  var park=p.park?findPark(p.park):null, near='', hit=park?findCoaster(p.name,park):null, np;
+  if(p.park&&!park){
+    // Several parks of that name with this ride ("Malibu Jack's"): ask.
+    if(sureAt(placesLike(p.park),p.name).length>1) return {park:null,near:'',hit:null};
+    np=nearPark(p.park); var nh=np&&findCoaster(p.name,np);
+    if(!nh||!nh.sure) np=wordPark(p.park,p.name)||(nh&&nh.c?np:null);
+  } else if(park&&hit.how==='none'&&core(p.name,RIDEWORDS).length) np=wordPark(p.park,p.name);   // another park of that name has it
+  if(np&&np!==park){ park=np; near='park “'+np+'” · '; hit=findCoaster(p.name,np); }
+  if(!park) return {park:null,near:'',hit:null};
+  if(!hit.c&&hit.how==='ambiguous'&&!hit.sure){
+    var one=nearCoaster(p.name,hit.opts);
+    if(one) hit={c:one,how:'close match',opts:hit.opts};
+  }
+  return {park:park,near:near,hit:hit};
 }
 
 // Candidates for a name with NO usable park. The whole database is in scope, so
@@ -1283,6 +1392,7 @@ function fixRow(p,why){
   var key=(p.park||'')+'\u0000'+p.name;   // NUL: no park or ride name contains one
   var r={src:p,lines:[p],park:null,c:null,alts:[],why:why||'',pick:false,key:key};
 
+  var like=p.park?placesLike(p.park):[], first=function(l){ var at=function(c){ return like.indexOf(c.park)>=0?0:1; }; return l.slice().sort(function(a,b){ return at(a)-at(b); }); };
   // A choice already made by hand outranks any guess, and survives re-checking
   // the list, saving, or reloading the database.
   var memo=FIXES[key]!=null?BY_ID[FIXES[key]]:null;
@@ -1293,13 +1403,13 @@ function fixRow(p,why){
     r.park=park;
     // Same name at another park is the usual cause of a line landing here: a
     // heading that names the wrong park, or a coaster that has since moved.
-    r.alts=findAnywhere(p.name).list.filter(function(c){ return c.park!==park; });
+    r.alts=first(findAnywhere(p.name).list.filter(function(c){ return c.park!==park; }));
     var mates=wordMates(p.name,park);
     if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'not in the list';
     return r;
   }
   var g=findAnywhere(p.name);
-  r.alts=g.list;
+  r.alts=first(g.list);
   if(g.how==='exact'&&g.list.length===1){
     // The only coaster of that name anywhere. Anything looser is a suggestion.
     r.c=g.list[0]; r.park=g.list[0].park; r.pick=true; r.why='found at '+g.list[0].park;
@@ -1411,12 +1521,8 @@ function run(){
   parsed.forEach(function(p){
     var ck=(p.park||'')+'\u0000'+p.name;
     if(CHANGED[ck]&&BY_ID[FIXES[ck]]){ fix.push(p.row=fixRow(p,'')); p.row.from='check'; return; }
-    var park=p.park?findPark(p.park):null, near='', hit=null;
-    if(!park&&p.park&&FIXES[(p.park||'')+'\u0000'+p.name]==null){
-      var np=nearPark(p.park);
-      if(!np||!findCoaster(p.name,np).c) np=wordPark(p.park,p.name);
-      if(np){ park=np; near='park “'+np+'” · '; }
-    }
+    if(FIXES[ck]!=null&&BY_ID[FIXES[ck]]){ fix.push(p.row=fixRow(p,'')); return; }   // picked by hand
+    var ml=matchLine(p), park=ml.park, near=ml.near, hit=ml.hit;
     if(!park){
       if(skipMode&&!p.park){ skipped.push({src:p,why:'no park'}); return; }
       var fr=fixRow(p,'');
@@ -1427,11 +1533,9 @@ function run(){
       if(only){ park=only.park; hit={c:only,how:'found at '+only.park}; }
       else { fix.push(fr); p.row=fr; return; }
     }
-    if(!hit) hit=findCoaster(p.name,park);
-    if(!hit.c&&hit.how==='ambiguous'){
-      var one=nearCoaster(p.name,hit.opts);
-      if(one) hit={c:one,how:'close match',opts:hit.opts};
-    }
+    // "Bat" and "The Bat" both on the list: the second line is the other ride.
+    if(hit.c&&hit.twins&&seen[hit.c.id]&&seen[hit.c.id].src.name.toLowerCase()!==p.name.toLowerCase()){
+      var tw=hit.twins.filter(function(c){ return !seen[c.id]; })[0]; if(tw) hit={c:tw,how:'close match',opts:hit.twins}; }
     if(!hit.c){ fix.push(p.row=fixRow(p,hit.how==='ambiguous'?'more than one match':'')); return; }
     // The same line again, or the same ride on another day: more rides on it (Carter,
     // 2026-12-24: "a list of the same coaster 20 times"). Not in a ranked list, and a
@@ -1566,7 +1670,7 @@ function fixOptions(r){
   mates.concat(here.filter(function(c){ return mates.indexOf(c)<0; })).forEach(function(c){ seen[c.id]=1; h+=lbl(c,false); });
   // No park by that exact name, but some with it in theirs: their rides come first
   // (Carter, 2026-12-24: "I want to see rides at fantasy island too").
-  if(!here.length){ var t=newParkFor(r), np=t&&nearPark(t), like=t?parksLike(t):[];
+  if(!here.length){ var t=newParkFor(r), np=t&&nearPark(t), like=t?parksLike(t):[]; if(t&&!like.length) like=placesLike(t).slice().sort();
     if(np&&BY_PARK[np]&&like.indexOf(np)<0) like.unshift(np);
     if(like.length<=8) like.forEach(function(p){ h+='<optgroup label="'+esc(p)+'">'
       +BY_PARK[p].slice().sort(byName).map(function(c){ seen[c.id]=1; return lbl(c,false); }).join('')+'</optgroup>'; }); }

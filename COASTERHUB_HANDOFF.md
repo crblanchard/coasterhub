@@ -7330,3 +7330,17 @@ better if they have dates import it as dated". In import.html each parsed line c
 - `planOf` tops up and never doubles: the live count is read again just before saving, so importing the same list twice adds nothing.
   Coasters already in the count with rides missing are the "More rides" group. An old undated credit is left as it is.
 - The Worker takes each entry's own `d` in a bulk call (about 800 rides a call). `node tools/test-import.mjs` drives the page.
+
+### Import matching, measured (2026-12-25)
+Carter: "/import still has some trouble ... not finding matches that it should". Tested against 5,949 real (ride, park) spellings from the
+linked open records: 614 not found before, about 275 after, wrong picks no higher (~42, mostly errors in those records). In import.html:
+- `norm`: "&" and "n" are "and"; ", The" at the end is dropped. `alike` compares telling words, a rare word counting for more.
+- `findCoaster` answers with `sure` when the name itself matched. Only a sure match may move a line to another park.
+- `placesLike`: parks sharing a name ("Adventureland"), extra words ("Dorney Park & Wildwater Kingdom"), a town ("Kaatsheuvel"). One such
+  park with the ride: partial match. Several: ask. A line whose own park has something close is never moved (Tokyo's Big Thunder Mountain).
+- Two sides ("Gemini", "Monstre") are always asked, never guessed. "Bat"/"The Bat": the running one, or the year in brackets.
+
+### "Did you ride these today?" (2026-12-25)
+Riders filling in old visits saved them as today, nearly all within minutes of joining. In the first 24 hours of an account (`newHere`, off
+`created` in /api/users) /log asks once per page when Today is only the default; not at the park, not once a day was chosen. Carter: only
+"a day-you-register kinda thing". The three answers look equal on purpose.

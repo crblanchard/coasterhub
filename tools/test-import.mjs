@@ -49,14 +49,21 @@ ok("a day in the future is not read",await p.evaluate(()=>dateOf("7/4/2060")===n
   ok("LogRide screenshot: counts on the right, park below",g[0]==="Xcelerator @ Knott's Berry Farm x6 | Fury 325 @ Carowinds x12 | GhostRider @ Knott's Berry Farm x5",g[0]);
   ok("a numbered list under park headings is not LogRide",g[1]===null,g[1]); }
 const add=async(t)=>{ await p.evaluate(()=>{ FIXES={}; DSWAP=null; }); await p.fill("#src",t); await p.click("#go"); await p.waitForTimeout(150); p.popup=!!(await p.$(".chdlg")); if(p.popup) await p.keyboard.press("Escape"); };
-const save=async()=>{ if(await p.isDisabled("#save")) return "nothing to add"; await p.click("#save"); await p.waitForFunction(()=>/Added|Could|not/.test(document.getElementById("msg").textContent),null,{timeout:15000}); return p.textContent("#msg"); };
+const save=async()=>{ if(await p.isDisabled("#save")) return "nothing to add"; await p.click("#save"); await p.waitForFunction(()=>/Added|Saved|Could|not/.test(document.getElementById("msg").textContent),null,{timeout:15000}); return p.textContent("#msg"); };
 const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.name===n&&c.park===k); const j=await (await fetch("/api/rides/"+document.getElementById("rider").value,{cache:"no-store"})).json(); const r=j.rides.filter(r=>r.c===c.id); return r.length+"/"+r.filter(x=>x.d).map(x=>x.d).sort().join(","); },[name,park]);
 // names that aren't letter for letter (Carter, 2026-12-24: La Feria; Energylandia's Dragon Coaster)
 { const m=async(line)=>{ await add(line); return p.evaluate(()=>{ const f=(k)=>(ROWS[k]||[]).map(r=>k+":"+(r.c?r.c.name+" @ "+r.c.park:"-")); return [...f("ready"),...f("check"),...f("more"),...f("owned"),...f("fix")].join(" | "); }); };
   const H="Coaster\tPark\n";
-  for(const [l,w] of [["Montana Rusa\tLa Feria de Chapultepec","Montaña Rusa @ Aztlán Parque Urbano"],["Dragon Coaster\tEnergylandia","Dragon Roller Coaster @ Energylandia"],["Mayan\tEnergylandia","Roller Coaster Mayan @ Energylandia"],["Formula\tEnergylandia","Formuła @ Energylandia"],["Karacho\tTripsdrill","Karacho @ Erlebnispark Tripsdrill"],["Tonerre de Zeuss\tParc Asterix","Tonnerre 2 Zeus @ Parc Astérix"],["Raptor\tCedar Point Amusement Park","Raptor @ Cedar Point"]]){
+  for(const [l,w] of [["Bat, The\tKings Island","Bat @ Kings Island"],["The Bat (1981)\tKings Island","The Bat @ Kings Island"],["Racer, The (Blue Track)\tKings Island","The Racer (Blue) @ Kings Island"],["Racer, The (Red Track)\tKings Island","The Racer (Red) @ Kings Island"],
+    ["Hollyhock & Roll\tKentucky Kingdom","Hollyhock and Roll @ Kentucky Kingdom"],["Coaster at Goats on the Roof, The\tGoats on the Roof of the Smokies","Goat Coaster @ Goats on the Roof of the Smokies"],["Electro\tMega parc","Électro @ Méga Parc"],
+    ["Hagrid’s Motorbike Adventure\tIslands of Adventure","Hagrid's Magical Creatures Motorbike Adventure @ Islands of Adventure"],["Escape from Gringotts\tUniversal Studios Florida","Harry Potter and the Escape from Gringotts @ Universal Studios Florida"],["Spongebob Rock Bottom Plunge\tNickelodeon Universe","SpongeBob SquarePants Rock Bottom Plunge @ Nickelodeon Universe"],
+    ["Santa Monica West Coast Coaster\tPacific Park","Santa Monica West Coaster @ Pacific Park"],["Lady Bug\tCarousel Gardens Amusement Park","Ladybug Roller Coaster @ Carousel Gardens Amusement Park"],["Big Thunder Mountain\tTokyo Disneyland","Big Thunder Mountain Railroad @ Tokyo Disneyland"],
+    ["Monster\tAdventureland","Monster @ Adventureland (Iowa)"],["Talon\tDorney Park & Wildwater Kingdom","Talon @ Dorney Park"],["Scenic Railway\tDreamland Margate","Scenic Railway @ Dreamland"],["Python\tKaatsheuvel","Python @ Efteling"],["Stealth\tThorpe Park, United Kingdom","Stealth @ Thorpe Park"],
+    ["Medusa: Stel Coaster\tSix Flags Mexico","Medusa: Steel Coaster @ Six Flags Mexico"],["Montana Rusa\tLa Feria de Chapultepec","Montaña Rusa @ Aztlán Parque Urbano"],["Dragon Coaster\tEnergylandia","Dragon Roller Coaster @ Energylandia"],["Mayan\tEnergylandia","Roller Coaster Mayan @ Energylandia"],["Formula\tEnergylandia","Formuła @ Energylandia"],["Karacho\tTripsdrill","Karacho @ Erlebnispark Tripsdrill"],["Tonerre de Zeuss\tParc Asterix","Tonnerre 2 Zeus @ Parc Astérix"],["Raptor\tCedar Point Amusement Park","Raptor @ Cedar Point"]]){
     const g=await m(H+l); ok("close name: "+l.replace("\t"," @ "),/^(ready|check|more|owned):/.test(g)&&g.endsWith(w),g); }
   await m(H+"Zebra Zoom\tFantasy Island"); const g=await p.$$eval('select[data-f] optgroup',x=>x.map(o=>o.label+" "+o.children.length)); ok("an unknown park offers the rides of parks like it",g.filter(x=>/^Fantasy Island/.test(x)).length>=3&&g.length<9,g.join(" | "));
+  for(const l of ["Gemini\tCedar Point","Rampage\tZebra Meadows","Batman The Ride\tSix Flags","Python Pit\tJeepers!","Monstre\tLa Ronde"]){ const g=await m(H+l); ok("asks: "+l.replace("\t"," @ "),/^fix:-$/.test(g),g); }
+  { const g=await m(H+"The Bat\tKings Island\nBat\tKings Island"); ok("both Bats on one list are two rides",/: ?Bat @ Kings|:Bat @/.test(g)&&g.includes(":The Bat @ Kings Island"),g); }
   for(const l of ["Rampage\tThe Big Sheep","Batman The Ride\tSix Flags","Boomerang\tFun Park","Raptor\tCedar"]){ const g=await m(H+l); console.log("       "+l.replace("\t"," @ ")+" -> "+g); }
 }
 // "Is this list in order?" (Carter, 2026-12-24)
@@ -72,7 +79,8 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
 { await add("Coaster\tPark\nSOS Blahblah\tParc Asterix"); const g=await p.evaluate(()=>[document.querySelector("select[data-f]").options[1].textContent,document.querySelector("[data-fix] .why").textContent,chosen().length].join(" / "));
   ok("a shared word is suggested, not taken",/^SOS Tournevis.* \/ .*maybe SOS Tournevis\? \/ 0$/.test(g),g); }
 // "Change" on a partial match: pick by park (Carter, 2026-12-24)
-{ await add("Coaster\tPark\nDragon Coaster\tEnergylandia\nRaptor\tCedar Point");
+{ await p.evaluate(()=>{ OWNED={}; HAVE={}; });
+  await add("Coaster\tPark\nDragon Coaster\tEnergylandia\nRaptor\tCedar Point");
   await p.click("[data-chg]"); await p.fill("input[data-p]","cedar po"); await p.click('.psug button[data-park="Cedar Point"]');
   const o=await p.$$eval("select[data-f] > option",x=>x.map(y=>y.textContent)); ok("changing the park offers its rides",o.includes("Magnum XL-200"),o.join());
   await p.selectOption("select[data-f]",{label:"Magnum XL-200"});
