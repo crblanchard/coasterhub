@@ -7411,3 +7411,5 @@ number; nothing on it is in the database. Do not renumber it. Sources: OSM throu
 Heartline Coaster's 89 China posts (its WordPress API; host allowed by Carter that day), Chinese guide pages by web search. Adding OSM-derived pins to the site needs an "OpenStreetMap contributors" credit. Japan is next.
 Second pass the same day ("Add whatever else you can to China"): 200-221 are new, dozens of others got ride names and a source link; next free number is 222. What worked: one web search per park in Chinese
 (park name + "过山车 名称 项目"). Did not help: coaster.cloud (barely any China), Theme Park Review (parks we have). Yinji Animal Kingdom = our Enjoy Animal Kingdom; Liuzhou's Visionland is not our Visionland (Changde).
+Carter marks it on a private artifact, "China parks to check" (slug 1752dbd6-6b3a-4c95-a9b7-34452d09a5c7): read their answers with `db_list`, collection `marks`,
+doc id `i` + the list number (`i79`, `iR3`, `iQ2`), fields `v` ('add', 'skip' or '') and `note`. Nothing goes into D1 until Carter says they are done.
