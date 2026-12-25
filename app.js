@@ -4512,10 +4512,12 @@
     // rides underneath (Carter, 2026-10-31; it used to put credits in the big
     // number when nothing was ranked, so one row read differently).
     var big = [ranked || 0, "ranked"];
-    var line = nf(credits) + " credits" + (showRides ? " / " + nf(rides) + " rides" : "");
+    // A dot between every stat, and a stat never breaks in two (Carter,
+    // 2026-12-25). The dot leads each .st; the first on a line is clipped.
+    var line = '<span class="sts"><span class="st">' + nf(credits) + ' credits</span>' + (showRides ? '<span class="st">' + nf(rides) + ' rides</span>' : '') + '</span>';
     return '<a class="riderrow" href="' + userPageHref(u.slug, "profile") + '">' + pic
       + '<span class="who"><b class="nm">' + E(u.name) + '</b>'
-      + '<span class="un">@' + E(u.slug) + '</span>' + (line ? '<span class="sub">' + line + '</span>' : '') + '</span>'
+      + '<span class="un">@' + E(u.slug) + '</span>' + '<span class="sub">' + line + '</span>' + '</span>'
       + '<span class="nums"><b>' + nf(big[0]) + '</b><span>' + big[1] + '</span></span></a>';
   }
   // A rider with no picture gets a colour of their own behind their initial

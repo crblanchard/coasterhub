@@ -419,6 +419,9 @@ body{background-image:
 .riderlist .riderrow .nm{font-weight:800;font-size:1.15rem;line-height:1.25}
 .riderlist .riderrow .un{color:var(--accent2);font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem}
 .riderlist .riderrow .sub::before{content:none}
+.riderrow .sts{display:flex;flex-wrap:wrap;margin-left:-13px}
+.riderrow .st{position:relative;padding-left:13px;white-space:nowrap}
+.riderrow .st::before{content:"\00b7";position:absolute;left:5px}
 .riderlist .riderrow .nums{flex-direction:column;align-items:flex-end;gap:0}
 .riderlist .riderrow .nums b{font-size:1.3rem;font-weight:800;line-height:1.2}
 .riderlist .riderrow .nums span{font-size:.8rem;}

@@ -12,7 +12,7 @@
 <base href="/">
 <title>Riders — Coaster Hub</title>
 <meta name="description" content="Everyone on Coaster Hub, their counts and their rankings.">
-<link rel="stylesheet" href="/style.css?v=20261224c">
+<link rel="stylesheet" href="/style.css?v=20261225a">
 <link rel="stylesheet" href="/lists.css?v=20261224e">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -105,7 +105,7 @@
   @media (max-width:560px){ #list .sugrow .riderrow .nums{display:none} #list .rk{display:inline} }
   #list .sugf{min-width:84px;min-height:38px;padding:6px 12px;font-size:.85rem;margin:0 12px 0 0}
 </style>
-<script src="/app.js?v=20261224n"></script>
+<script src="/app.js?v=20261225a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('users');
@@ -180,7 +180,7 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
     var w=u.slug===me?'':why(u);
     // A phone has no room for the ranked number beside the button: it moves
     // into the credits line there (.rk, shown only on narrow screens).
-    html=html.replace(/(<span class="sub">)([^<]*)/,'$1$2<span class="rk"> &middot; '+nf(x.ranked||0)+' ranked</span>');
+    html=html.replace('</span></span></span><span class="nums">','<span class="st rk">'+nf(x.ranked||0)+' ranked</span></span></span></span><span class="nums">');
     if(w) html=html.replace('</span><span class="nums">','<span class="sub why">'+w+'</span></span><span class="nums">');
     var btn=u.slug===me||!u.claimed ? '' : '<button type="button" class="sugf'+(mine[u.slug]?' on':'')+'" data-slug="'+esc(u.slug)+'">'
       +(mine[u.slug]?'Following':fans[u.slug]?'Follow back':'Follow')+'</button>';
