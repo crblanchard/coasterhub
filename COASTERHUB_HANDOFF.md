@@ -7389,3 +7389,10 @@ one park on one day, so two parks in a day are two ("so multiple in one day are 
 10 ridden", the park tickets. Photos are drawn on a canvas, so the ones whose site does not allow that come through `/api/photo-file`
 (only photos already listed for that coaster). No-derivatives (ND) photos are skipped. The credit is on the photo, tiny and faint ("keep it very small very subtle"); Coaster Hub uploads too, your own included (Carter: "do them for coaster hub users too"). Both story
 pictures use the site's new skyline.
+
+### 2026-12-25: a fair can be picked like a park (614)
+dex added 14 coasters at Hyde Park Winter Wonderland because Log's park box did not know fairs. Eleven were the operators' own rides and were merged.
+Now `fair_events` drives it, in the pages only: a fair that is ALSO a park row (Hyde Park, Oktoberfest, CNE, Washington State, South Florida) lists its
+operators' coasters on Log and Add credits, and its park page links the operators; typing any other fair on Log finds who runs it. The ride is still the
+operator's row. It lists all of an operator's coasters, not only the ones that have been there. The Hyde Park row stays: Santa's Spinning Coaster, Runaway
+Train and Scenic Railway Roller Coaster have no known owner yet. Spinning Racer (2026) is Lightwater Valley's, so it is not in the fair's list.

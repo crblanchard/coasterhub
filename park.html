@@ -148,6 +148,8 @@
     <!-- A fair operator's fairs (Carter, 2026-12-01: "want it to say on
          butler that they operate SM"). No page for a fair; search finds the
          operator by any of these. -->
+    <!-- A fair: who brings the coasters, each with their own page (Carter, 2026-12-25). -->
+    <div id="ops_wrap" hidden><div class="sect">Fair operators here</div><p class="fairlist" id="oplist"></p></div>
     <div id="fairs_wrap" hidden><div class="sect morehd"><span>Fairs</span><a href="/fairs">All fairs &rarr;</a></div><p class="fairlist" id="fairlist"></p></div>
     <!-- Rankings, as every database page has them (critique, 2026-10-02). -->
     <div id="ranked"></div>
@@ -258,6 +260,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
       var b=$('fairmore'); if(b) b.onclick=function(){ drawFairs(!all); }; };
     drawFairs(false); $('fairs_wrap').hidden=false;
   }
+  var ops=((LIST&&LIST.fairs)||[]).filter(function(a){ return a.f===PARK && a.p!==PARK && parks[a.p]; }).map(function(a){ return a.p; }).sort(function(a,b){ return a.localeCompare(b); });
+  if(ops.length){ $('oplist').innerHTML=ops.map(function(o){ return '<a style="color:var(--accent2);text-decoration:none" href="'+esc(CoasterHub.parkHref(o))+'">'+esc(o)+'</a>'; }).join('<i> &middot; </i>'); $('ops_wrap').hidden=false; }
   CoasterHub.crumbs($('crumb'), CoasterHub.placeTrail(meta.region).concat([[PARK]]));
   // A park known to have photos holds their place while they load (parks' ph
   // flag; Carter, 2026-11-26: the list jumped down when they arrived).

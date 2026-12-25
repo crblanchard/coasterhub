@@ -283,6 +283,7 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Zhoukou Dino Park (China)
 - Ô Parc (France)
 
+- Wilderness Run Alpine Coaster (Banner Elk NC, from the address next door) and Hyde Park Winter Wonderland, 2026-12-25.
 - Open-source sweep (2026-12-10, migration 406), pins estimated from the town or area: Fun World (Alam Sutera),
   JungleLand (Sentul), Bao Son Paradise Park, Alpsee Bergwelt, ErlebnisBocksBerg, Erlebnis-Arena Ruhla,
   Zemplén Kalandpark, Bobrovy Log. Migration 407 (African Thunder's earlier homes): Kota Fantasi

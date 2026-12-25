@@ -317,7 +317,9 @@ function findParks(q){
     seen[p.name]=1; out.push(p); if(it.was||it.runs) WAS[p.name]=it.was ? 'Formerly '+it.was : 'Operates '+it.runs;
   });
   plain.forEach(function(p){ if(!seen[p.name]){ seen[p.name]=1; out.push(p); } });
-  return out;
+  // A fair with its own list goes ahead of the operators it was found through.
+  var top=out.filter(function(p){ return p.fair && plain.indexOf(p)>=0; });
+  return top.concat(out.filter(function(p){ return top.indexOf(p)<0; }));
 }
 function parkRow(p){
   var on=S.parks.indexOf(p)>=0;
@@ -463,7 +465,7 @@ function vCoasters(){
   var run=p.coasters.filter(function(c){ return !c.gone && !c.moved; }), open=run.filter(function(c){ return !c.optional; }), opt=run.filter(function(c){ return c.optional; }), gone=p.coasters.filter(function(c){ return c.gone || c.moved; });
   var row=function(c){ var own=ADD&&OWNED[c.id];
     return '<button type="button" class="item'+(S.ridden[c.id]||own?' on':'')+(own?' owned':'')+(c.gone||c.moved?' gone':'')+'"'+' data-c="'+c.id+'"'+'><span class="tick"></span>'
-      +'<span class="tx"><b>'+esc(c.name)+'</b><span>'+esc([c.model?CoasterHub.maker(c):'', c.h?CoasterHub.fmtLen(c.h):'', years(c)].filter(Boolean).join(' · '))+'</span></span>'
+      +'<span class="tx"><b>'+esc(c.name)+'</b><span>'+esc([c.park!==p?c.park.name:'', c.model?CoasterHub.maker(c):'', c.h?CoasterHub.fmtLen(c.h):'', years(c)].filter(Boolean).join(' · '))+'</span></span>'
       +(c.moved?'<span class="tag">Relocated</span>':c.gone?'<span class="tag">Defunct</span>':c.building?'<span class="tag" style="color:var(--accent)">Under construction</span>':c.soon?'<span class="tag" style="color:var(--bad)">Closing soon</span>':'')+'</button>'; };
   var last = S.pi===S.parks.length-1;
   $('view').innerHTML =
@@ -573,7 +575,9 @@ function saveList(cs){
   if(PREVIEW || !cs.length) return Promise.resolve();
   var byDay={}, undated=[];
   cs.forEach(function(c){
-    var d=(S.split[c.park.i] ? S.cd[c.id] : S.pdate[c.park.i]) || '';
+    // Checked at a fair, its date is the one given there.
+    var at=S.parks.filter(function(p){ return p.fair && p.coasters.indexOf(c)>=0; })[0] || c.park;
+    var d=(S.split[at.i] ? S.cd[c.id] : S.pdate[at.i]) || '';
     if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) d='';
     var n=S.counts ? Math.max(1, Math.min(500, Math.round(+S.cn[c.id]||1))) : 1;
     if(d) (byDay[d]=byDay[d]||[]).push({c:c.id, n:1});
@@ -734,6 +738,9 @@ Promise.all([
             key:CoasterHub.rideKey(c), moved:!!(c.same && c.same!==c.id) };
     p.coasters.push(o); CO.push(o); BYID[c.id]=o;
   });
+  // A fair with a page here lists its operators' coasters too (Carter, 2026-12-25).
+  (list.fairs||[]).forEach(function(a){ var f=byName[a.f], op=byName[a.p]; if(!f || !op || f===op) return;
+    f.fair=1; op.coasters.forEach(function(o){ if(f.coasters.indexOf(o)<0) f.coasters.push(o); }); });
   PARKS=Object.keys(byName).map(function(k){ return byName[k]; }).sort(function(a,b){ return a.name.localeCompare(b.name); });
   // Parks list the coasters still running (Carter, 2026-09-27: "make the
   // numbers say operating coasters only").
@@ -755,6 +762,7 @@ Promise.all([
     if(ADD){
       Object.keys((y&&y.rides)||{}).forEach(function(id){ var c=BYID[id]; if(!c) return;
         OWNED[id]=y.rides[id].n||1; OWNKEY[c.key]=1; c.park.have=(c.park.have||0)+1; });
+      PARKS.forEach(function(p){ if(p.fair) p.have=p.coasters.filter(function(c){ return OWNED[c.id]; }).length; });
       document.title='Add credits — Coaster Hub';
     }
     PREVIEW = !ADD && (HAD>0 || qs.get('preview')==='1');

@@ -631,6 +631,8 @@ CoasterHub.initNav('log');
 
 var TOKEN='', COASTERS=[], BYID={}, PARKS={}, basket={};   // basket: coasterId -> laps
 var PCOUNT={};   // park name -> how many coasters, for the dropdown labels
+var FAIR={};     // a fair that is also a park here -> {coaster id: 1}, its operators' rides
+var OPFAIR={};   // operator -> the other fairs it works
 var POPEN={};    // park name -> how many still operating (2026-11-21)
 // Which locations the park list is narrowed to. Empty means all of them, which
 // is not the same as none ticked-and-saved: see readRegions().
@@ -741,6 +743,15 @@ function boot(){
     COASTERS.forEach(function(c){BYID[c.id]=c;});
     PCOUNT={}; COASTERS.forEach(function(c){ if(c.park) PCOUNT[c.park]=(PCOUNT[c.park]||0)+1; });
     POPEN={}; COASTERS.forEach(function(c){ if(c.park && !c.closed) POPEN[c.park]=(POPEN[c.park]||0)+1; });
+    // A fair's rides live with the operators who own them. Picking the fair
+    // lists theirs too, and typing any other fair finds who runs it (Carter,
+    // 2026-12-25: "Hyde park winter wonderland search should pull the operators").
+    FAIR={}; OPFAIR={};
+    (res[0].fairs||[]).forEach(function(a){ if(!a || !a.p || !a.f) return;
+      if(!PARKS[a.f]){ (OPFAIR[a.p]=OPFAIR[a.p]||[]).push(a.f); return; }
+      var s=FAIR[a.f]=FAIR[a.f]||{};
+      COASTERS.forEach(function(c){ if(c.park!==a.p || s[c.id]) return; s[c.id]=1;
+        PCOUNT[a.f]=(PCOUNT[a.f]||0)+1; if(!c.closed) POPEN[a.f]=(POPEN[a.f]||0)+1; }); });
     // Parks with no coasters yet still belong in the list — that is the whole
     // point of being able to add one before logging its first ride.
     Object.keys(PARKS).forEach(function(p){ if(PCOUNT[p]==null) PCOUNT[p]=0; });
@@ -1364,7 +1375,8 @@ function parkPop(open){
   var names=Object.keys(PCOUNT).filter(function(p){ return parkPasses(p,true)||p===cur; });
   // A city finds its parks too (Carter, 2026-12-22).
   var inCity=function(p){ return t && p.toLowerCase().indexOf(t)<0 && CoasterHub.cityHit((PARKS[p]||{}).city, t); };
-  if(t) names=names.filter(function(p){ return p.toLowerCase().indexOf(t)>=0 || inCity(p); });
+  var runs=function(p){ return t.length>2 && p.toLowerCase().indexOf(t)<0 && (OPFAIR[p]||[]).filter(function(f){ return f.toLowerCase().indexOf(t)>=0; })[0] || ''; };
+  if(t) names=names.filter(function(p){ return p.toLowerCase().indexOf(t)>=0 || inCity(p) || runs(p); });
   else names=names.filter(function(p){ return !parkShut(p) || p===cur; });
   // Names that START with what you typed first: "six" should reach the Six
   // Flags parks before "Mystic Six".
@@ -1373,7 +1385,7 @@ function parkPop(open){
     return a.localeCompare(b);
   });
   var row=function(p,mi){
-    var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+(inCity(p)?esc(PARKS[p].city)+' · ':'')+(parkShut(p)?'Closed · ':'')+n+(n===1?' coaster':' coasters');
+    var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+(inCity(p)?esc(PARKS[p].city)+' · ':'')+(runs(p)?esc(runs(p))+' · ':'')+(parkShut(p)?'Closed · ':'')+n+(n===1?' coaster':' coasters');
     return '<button type="button" class="pp'+(p===cur?' on':'')+'" role="option" data-p="'+esc(p)+'">'
       +'<span>'+esc(p)+'</span><span class="m">'+meta+'</span></button>';
   };
@@ -1603,7 +1615,7 @@ function wireAdders(){
     if(!park) return void($('nc_err').textContent='Pick a park first.');
     if(!name) return void($('nc_err').textContent='Give the coaster a name.');
     var clash=COASTERS.some(function(c){
-      return c.park===park && c.name.toLowerCase()===name.toLowerCase(); });
+      return (c.park===park || (FAIR[park]&&FAIR[park][c.id])) && c.name.toLowerCase()===name.toLowerCase(); });
     if(clash) return void($('nc_err').textContent='That park already has a coaster with that name.');
     // One question, two sentences. The paragraph that used to follow explained
     // merge-versus-delete and /edit — true, and none of it is a decision the
@@ -1649,7 +1661,7 @@ function currentList(){
     }).sort(byLife).slice(0,200);
   }
   if(park){
-    var list=COASTERS.filter(function(c){return c.park===park;}).sort(byLife);
+    var list=COASTERS.filter(function(c){return c.park===park || (FAIR[park]&&FAIR[park][c.id]);}).sort(byLife);
     // In list mode float what you have NOT got to the top. A park you have
     // mostly done otherwise buries the two or three you came to tick under a
     // screenful of rows you cannot act on. Outside the defunct sink, not
@@ -1747,7 +1759,7 @@ function renderList(){
   // top of the panel (Carter, 2026-09-17).
   function sub(c,searching){
     var bits=[];
-    if(searching && c.park) bits.push(c.park);
+    if((searching || c.park!==park) && c.park) bits.push(c.park);
     var mk=CoasterHub.maker(c); if(mk) bits.push(mk);
     // A closed ride says when (Carter, 2026-11-22).
     if(c.closed) bits.push(c.closed==='?' ? 'Closed, date unknown' : 'Closed '+String(c.closed).slice(0,4));
