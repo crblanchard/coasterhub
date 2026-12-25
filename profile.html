@@ -1087,7 +1087,7 @@ var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261224c'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261225a'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
@@ -1561,7 +1561,7 @@ function render(s){
   })();
 
   // The season (Carter, 2026-11-17): this year's dated riding — credits new
-  // this year, rides, park days, parks — then the best day and the park
+  // this year, rides, park visits, parks — then the best day and the park
   // visited most. In the first two months of a year with nothing logged yet it
   // shows last year instead, as "<year> in review". A credit with an undated
   // ride never counts as new (it may have come first), the same rule as the
@@ -1584,7 +1584,8 @@ function render(s){
       parks[c.park]=1; (parkDays[c.park]=parkDays[c.park]||{})[r.d]=1; });
     var newCred=Object.keys(first).filter(function(k){ return first[k].slice(0,4)===Y && !murky[k]; }).length;
     var newParks=Object.keys(parks).filter(function(p){ return firstPark[p].slice(0,4)===Y && !parkUndated[p]; }).length;
-    var nDays=Object.keys(days).length, nParks=Object.keys(parks).length;
+    // A visit is one park on one day, so two parks in a day are two (Carter, 2026-12-25).
+    var nVisits=Object.keys(parkDays).reduce(function(n,p){ return n+Object.keys(parkDays[p]).length; },0), nParks=Object.keys(parks).length;
     var best=Object.keys(days).sort(function(a,b){ return days[b].n-days[a].n || b.localeCompare(a); })[0];
     var top=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || a.localeCompare(b); })[0];
     var nf2=function(n){ return Number(n).toLocaleString(); };
@@ -1592,7 +1593,7 @@ function render(s){
     var plink=function(p){ return '<a href="'+esc(CoasterHub.parkHref(p))+'">'+esc(CoasterHub.parkName(p))+'</a>'; };
     // No ride counts kept (every credit once): "credits ridden" would just repeat
     // New credits, so it goes (Carter, 2026-11-25).
-    var figs=[[newCred,'New credits','New credit']].concat(has.activity?[[cur.length,'Rides','Ride']]:[]).concat([[nDays,'Park days','Park day'],[nParks,'Parks','Park']]);
+    var figs=[[newCred,'New credits','New credit']].concat(has.activity?[[cur.length,'Rides','Ride']]:[]).concat([[nVisits,'Park visits','Park visit'],[nParks,'Parks','Park']]);
     var lines=[];
     if(best && days[best].n>1) lines.push('Biggest day: <b>'+fmt(best)+'</b> at '+Object.keys(days[best].parks).map(plink).join(' & ')+' &middot; '+days[best].n+' rides');
     if(top && Object.keys(parkDays[top]).length>1) lines.push('Most visited in '+Y+': '+plink(top)+' &middot; '+Object.keys(parkDays[top]).length+' days');
@@ -1603,29 +1604,36 @@ function render(s){
       +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1])+'</span></div>'; }).join('')+'</div>'
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
     document.getElementById('sec_season').hidden=false;
-    // The story picture: these figures, and the parks visited most, a ticket each.
+    // The story picture (story.js drawPassport): these figures, the best new
+    // coaster of the year, the top parks and the most ridden.
     STORY.passport=function(){
-      var ps=Object.keys(parkDays).sort(function(a,b){ return Object.keys(parkDays[b]).length-Object.keys(parkDays[a]).length || Object.keys(parkDays[b]).sort().pop().localeCompare(Object.keys(parkDays[a]).sort().pop()); });
-      return Promise.all([CoasterHub.fetchParks().catch(function(){ return {}; }), CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; })]).then(function(a){
-        var P=a[0]||{}, laps={}, row={}, seen={};
+      return CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; }).then(function(rk){
+        var laps={}, row={}, seen={};
         cur.forEach(function(r){ var c=by[r.c], k=CoasterHub.rideKey(c); laps[k]=(laps[k]||0)+1; row[k]=c; });
-        // Their ranking, a relocated ride once; how much of its top ten this year
-        // had (Carter, 2026-12-24).
-        var order=((a[1]&&a[1].order)||[]).map(function(id){ return by[id]&&CoasterHub.rideKey(by[id]); }).filter(function(k){ return k && !seen[k] && (seen[k]=1); });
-        var ten=order.slice(0,10), at=function(k){ var i=order.indexOf(k); return i<0?1e9:i; };
-        // Most ridden, the better ranked first on a tie. No ride counts kept: best ranked.
-        var most=has.activity && Object.keys(laps).some(function(k){ return laps[k]>1; });
-        var tops=Object.keys(laps).map(function(k){ return isNaN(k)?k:+k; }).filter(function(k){ return most || at(k)<1e9; })
-          .sort(function(x,y){ return (most?laps[y]-laps[x]:0) || at(x)-at(y) || row[x].name.localeCompare(row[y].name); }).slice(0,3);
-        return { name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs,
-          topTitle:most?'Most ridden':'My favorites this year',
-          tops:tops.map(function(k){ return { name:row[k].name, park:CoasterHub.parkName(row[k].park), n:most?laps[k]:0 }; }),
-          ten:ten.length>=3?[ten.filter(function(k){ return laps[k]; }).length, ten.length]:null,
-          stamps:ps.slice(0,5).map(function(p){
-        var ds=Object.keys(parkDays[p]).sort(), q=ds[0].split('-');
-        // The ticket's stub: [5, 'days'], or a lone day as ['Oct', '25', 1].
-        return { name:CoasterHub.parkName(p), loc:(P[p]||{}).region||'', rides:has.activity?cur.filter(function(r){ return by[r.c].park===p; }).length:0,
-          stub:ds.length>1?[ds.length,'days']:[new Date(Date.UTC(+q[0],+q[1]-1,+q[2])).toLocaleDateString(undefined,{timeZone:'UTC',month:'short'}),String(+q[2]),1] }; }) }; });
+        // Their ranking, a relocated ride once.
+        var order=((rk&&rk.order)||[]).map(function(id){ return by[id]&&String(CoasterHub.rideKey(by[id])); }).filter(function(k){ return k && !seen[k] && (seen[k]=1); });
+        var at=function(k){ var i=order.indexOf(String(k)); return i<0?1e9:i; };
+        var pn=function(c){ return CoasterHub.parkName(c.park); };
+        var byLaps=function(x,y){ return laps[y]-laps[x] || at(x)-at(y) || (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };
+        var byRank=function(x,y){ return at(x)-at(y); };
+        var all=Object.keys(laps), fresh=all.filter(function(k){ return first[k].slice(0,4)===Y && !murky[k]; }), ranked=function(k){ return at(k)<1e9; };
+        // Best ranked new one; nothing new ranked: the one ridden most (the
+        // tallest on a tie); nothing new at all: the favorite of the year.
+        var k, title;
+        if((k=fresh.filter(ranked).sort(byRank)[0])) title='Best new coaster';
+        else if((k=fresh.sort(byLaps)[0])) title=laps[k]>1?'Most ridden new coaster':'New this year';
+        else if((k=all.filter(ranked).sort(byRank)[0])) title='My favorite this year';
+        else { k=all.sort(byLaps)[0]; title='Most ridden this year'; }
+        var c=row[k], most=has.activity && all.some(function(x){ return laps[x]>1; });
+        var tops=all.filter(function(x){ return most || ranked(x); }).sort(most?byLaps:byRank).slice(0,3);
+        var pr={}; cur.forEach(function(r){ var p=by[r.c].park; pr[p]=(pr[p]||0)+1; });
+        var visits=function(p){ return Object.keys(parkDays[p]).length; };
+        var ps=Object.keys(pr).sort(function(a,b){ return (has.activity?pr[b]-pr[a]:0) || visits(b)-visits(a) || a.localeCompare(b); }).slice(0,3);
+        return { name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs.filter(function(f){ return f[0]>0; }),
+          best:{ id:c.id, title:title, name:c.name, line:pn(c)+(ranked(k)?' \u00b7 #'+(at(k)+1)+' on my list':'') },
+          lists:[{ title:has.activity?'Top parks by rides':'Most visited', rows:ps.map(function(p){ return [CoasterHub.parkName(p), nf2(has.activity?pr[p]:visits(p))]; }) },
+                 { title:most?'Most ridden':'My favorites this year', rows:tops.map(function(x){ return [row[x].name, most?'\u00d7'+nf2(laps[x]):'']; }) }] };
+      });
     };
     // Your own page only: render() has drawn this before it knows who you are.
     CoasterHub.me().then(function(a){

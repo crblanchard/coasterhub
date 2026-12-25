@@ -14,18 +14,12 @@
   var W = 1080, H = 1920;
   var LOOK = {
     dark: { sky: ['#070b22', '#0d1233', '#241c50'], fg: '#f3f4f6', muted: '#a9b4c8', big: '#ffcc1f', panel: '#131d38', stub: '#1d2a4d', line: '#3b4a72',
-      art: '/skyline-paint-night.svg?v=16', logo: '/logo-word-dark.png?v=20261210a', stars: true },
+      art: '/skyline-park-night.webp?v=2', logo: '/logo-word-dark.png?v=20261210a', stars: true },
     light: { sky: ['#86c6f2', '#c4e4fa', '#fbe3c4'], fg: '#16181b', muted: '#4d5a68', big: '#0a5f92', panel: '#ffffff', stub: '#e6f0f7', line: '#c3d2de',
-      art: '/skyline-paint-day.svg?v=16', logo: '/logo-word.png?v=20261210a' }
+      art: '/skyline-park-day.webp?v=2', logo: '/logo-word.png?v=20261210a' }
   };
   function load(src) {
     return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; });
-  }
-  // The drawing has no size of its own, which some browsers paint as nothing.
-  function loadArt(src) {
-    return fetch(src).then(function (r) { return r.text(); }).then(function (t) {
-      return load('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.replace('<svg ', "<svg width='1986' height='600' ")));
-    }).catch(function () { return null; });
   }
   function disp(px) { return '800 semi-expanded ' + px + 'px Archivo, system-ui, sans-serif'; }
   function body(px, w) { return (w || 600) + ' ' + px + 'px Archivo, system-ui, sans-serif'; }
@@ -58,7 +52,7 @@
       x.globalAlpha = .15 + (n % 50) / 100; x.fillStyle = '#fff'; x.beginPath(); x.arc(a, b, 1 + n % 3 * .7, 0, 7); x.fill();
     }
     x.globalAlpha = 1;
-    if (art) x.drawImage(art, 0, H - 326, W, 326);
+    if (art) { var aw = 690, ah = aw * art.naturalHeight / art.naturalWidth; x.drawImage(art, W - aw - 10, H - ah, aw, ah); }
     if (logo) { var lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, ly, lw, lh); }
   }
   function face(x, d, pic, cx, cy, r) {
@@ -76,69 +70,110 @@
     x.font = body(36, 700); say(x, fit(x, 'coasterhub.org/user/' + d.slug, function (p) { return body(p, 700); }, 36, 900), W / 2, y, L.fg, 'center');
   }
 
-  // The Passport as the site's own tickets (Carter, 2026-12-24: "use the same ticket
-  // kinda thing we have on the site"): the rider on the big one, then a ticket
-  // for each park visited most, the days on its stub (lists.css .visit.tk), and
-  // one of the coasters ridden most with how much of their top ten they rode.
-  function ticket(x, L, l, t, w, h, sw, n) {
-    var r = 26, path = function () {
-      x.beginPath(); x.moveTo(l + r, t); x.lineTo(l + sw - n, t); x.arc(l + sw, t, n, Math.PI, 0, true);
-      x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r);
-      x.lineTo(l + sw + n, t + h); x.arc(l + sw, t + h, n, 0, Math.PI, true);
-      x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
-    };
-    x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 30; x.shadowOffsetY = 10; path(); x.fillStyle = L.panel; x.fill(); x.restore();
-    x.save(); path(); x.clip(); x.fillStyle = L.stub; x.fillRect(l, t, sw, h); x.restore();
-    x.save(); x.strokeStyle = L.line; x.lineWidth = 4; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(l + sw, t + n + 8); x.lineTo(l + sw, t + h - n - 4); x.stroke(); x.restore();
+  // The Passport (Carter, 2026-12-25, from a mockup): their best new coaster of
+  // the year with its photo, on one big ticket torn along the year's numbers,
+  // then their top parks and most ridden side by side.
+  // Up to two lines of a name, smaller before it is cut.
+  function two(x, t, font, px, max) {
+    x.font = font(px); if (x.measureText(t).width <= max) return [t];
+    var ws = t.split(' '), a = '';
+    while (ws.length && x.measureText((a + ' ' + ws[0]).trim()).width <= max) a = (a + ' ' + ws.shift()).trim();
+    return a ? [a, fit(x, ws.join(' '), font, px, max, px)] : [fit(x, t, font, px, max, px)];
   }
-  function drawPassport(x, d, L, pic) {
-    var l = 70, w = 940, top = 356, tp = (d.tops || []).slice(0, 3), st = d.stamps.slice(0, tp.length ? 3 : 5), k = st.length, gap = 14;
-    var bh = tp.length ? 72 + tp.length * 64 : 0, th = k > 4 || tp.length ? 124 : k > 3 ? 150 : 164, all = top + (k ? 24 : 0) + k * th + Math.max(0, k - 1) * gap + (bh ? bh + gap : 0);
-    var t = 434 + Math.max(0, (1056 - all) * .4);   // few parks: the set sits in the middle
-    var sw = 270, cx = l + sw / 2;
-    ticket(x, L, l, t, w, top, sw, 24);
-    face(x, d, pic, cx, t + 132, 88);
-    x.font = disp(66); say(x, d.year, cx, t + 304, L.big, 'center');
-    var fl = l + sw + 44, fw = w - sw - 80;
-    caps(x, d.done ? 'My year in coasters' : 'Coaster passport', fl, t + 62, 25, L.muted);
-    say(x, fit(x, d.name, disp, 58, fw, 34), fl, t + 122, L.fg);
-    d.figs.slice(0, 4).forEach(function (f, i) {
-      var fx = fl + (i % 2) * (fw / 2), fy = t + 204 + Math.floor(i / 2) * 94;
-      x.font = disp(56); var n = nf(f[0]); say(x, n, fx, fy, L.fg);
-      caps(x, f[0] === 1 ? f[2] : f[1], fx, fy + 30, 21, L.muted);
-    });
-    var y = t + top + 24, ps = 168;
-    st.forEach(function (p) {
-      var c = l + ps / 2, m = y + th / 2, u = String(p.stub[0]);
-      ticket(x, L, l, y, w, th, ps, 18);
-      // "Oct" over 25, or 5 over "days".
-      if (p.stub[2]) { caps(x, u, c, m - 24, 22, L.muted, 'center'); x.font = disp(62); say(x, p.stub[1], c, m + 38, L.fg, 'center'); }
-      else { x.font = disp(62); say(x, u, c, m + 12, L.fg, 'center'); caps(x, p.stub[1], c, m + 44, 22, L.muted, 'center'); }
-      var nl = l + ps + 34, right = 0;
-      if (p.rides) { x.font = disp(44); right = 130; say(x, nf(p.rides), l + w - 80, m + 8, L.big, 'center'); caps(x, p.rides === 1 ? 'Ride' : 'Rides', l + w - 80, m + 38, 20, L.muted, 'center'); }
-      var nw = w - ps - 34 - 24 - right;
-      say(x, fit(x, p.name, disp, 40, nw, 28), nl, p.loc ? m + 2 : m + 14, L.fg);
-      if (p.loc) say(x, fit(x, p.loc, function (q) { return body(q, 500); }, 27, nw, 24), nl, m + 40, L.muted);
-      y += th + gap;
-    });
-    if (bh) {
-      var c = l + ps / 2, m = y + bh / 2, nl = l + ps + 34;
-      ticket(x, L, l, y, w, bh, ps, 18);
-      // None of the top ten this year is not worth a line.
-      if (d.ten && d.ten[0]) {
-        say(x, fit(x, d.ten[0] + '/' + d.ten[1], disp, 50, 128, 36), c, m, L.big, 'center');
-        caps(x, 'My top ' + d.ten[1], c, m + 36, 19, L.muted, 'center'); caps(x, 'ridden', c, m + 62, 19, L.muted, 'center');
-      } else { caps(x, 'Top', c, m - 26, 22, L.muted, 'center'); x.font = disp(66); say(x, String(tp.length), c, m + 38, L.fg, 'center'); }
-      caps(x, d.topTitle, nl, y + 46, 22, L.muted);
-      tp.forEach(function (q, i) {
-        var b = y + 98 + i * 64, e = l + w - 38, nw = e - nl;
-        if (q.n) { x.font = disp(38); var t2 = '\u00d7' + nf(q.n); nw -= x.measureText(t2).width + 24; say(x, t2, e, b, L.big, 'right'); }
-        var nm = fit(x, q.name, disp, 38, nw, 28); say(x, nm, nl, b, L.fg);
-        var used = x.measureText(nm).width + 16; x.font = body(25, 500);
-        if (nw - used > 130) say(x, fit(x, q.park, function (z) { return body(z, 500); }, 25, nw - used, 25), nl + used, b, L.muted);
-      });
+  function box(x, L, l, t, w, h, r) {
+    x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 30; x.shadowOffsetY = 10; round(x, l, t, w, h, r); x.fillStyle = L.panel; x.fill(); x.restore();
+  }
+  function drawPassport(x, d, L, pic, logo, shot, art) {
+    var lists = d.lists.filter(function (q) { return q.rows.length; }), rh = 82;
+    var h = lists.length ? 84 + rh * Math.max.apply(null, lists.map(function (q) { return q.rows.length; })) : 0;
+    var l = 70, w = 940, ph = shot ? 586 : 440, sh = 176, r = 34, n = 24;
+    var t = 246 + Math.max(0, (1318 - (150 + ph + sh + (h ? 22 + h : 0) + 60)) * .4);   // less to show: the set sits lower
+    // Who and which year.
+    var lh = 60, lw = logo ? lh * logo.naturalWidth / logo.naturalHeight : 0, tl = l + 150;
+    face(x, d, pic, l + 62, t + 58, 62);
+    // A long name goes to the first word of it, so the year is never what is cut.
+    var room = w - 150 - lw - 36, end = '\u2019s ' + d.year, who = d.name; x.font = disp(40);
+    if (x.measureText(who + end).width > room) who = who.split(' ')[0];
+    if (x.measureText(who + end).width > room) who = fit(x, who, disp, 40, room - x.measureText(end).width, 40);
+    say(x, fit(x, who + end, disp, 62, room, 38), tl, t + 62, L.fg);
+    caps(x, d.done ? 'My year in coasters' : 'Coaster passport', tl, t + 102, 25, L.muted);
+    if (logo) x.drawImage(logo, l + w - lw, t + 28, lw, lh);
+    t += 150; var mid = t + ph, b = d.best;
+    function path() {
+      x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + ph, r); x.lineTo(l + w, mid - n); x.arc(l + w, mid, n, -Math.PI / 2, Math.PI / 2, true);
+      x.lineTo(l + w, mid + sh - r); x.arcTo(l + w, mid + sh, l, mid + sh, r); x.arcTo(l, mid + sh, l, t, r);
+      x.lineTo(l, mid + n); x.arc(l, mid, n, Math.PI / 2, -Math.PI / 2, true); x.arcTo(l, t, l + w, t, r); x.closePath();
     }
-    address(x, d, L, 1564);
+    x.save(); x.shadowColor = 'rgba(0,0,0,.34)'; x.shadowBlur = 40; x.shadowOffsetY = 14; path(); x.fillStyle = L.panel; x.fill(); x.restore();
+    x.save(); path(); x.clip();
+    if (shot) {
+      var iw = shot.pic.width, ih = shot.pic.height, k = Math.max(w / iw, ph / ih);
+      x.drawImage(shot.pic, (iw - w / k) / 2, (ih - ph / k) * .45, w / k, ph / k, l, t, w, ph);
+    } else {
+      // No photo of it to be had: the skyline on blue.
+      var c0 = x.createLinearGradient(l, t, l + w, mid); c0.addColorStop(0, '#0a6aa0'); c0.addColorStop(1, '#123a6b'); x.fillStyle = c0; x.fillRect(l, t, w, ph);
+      if (art) { x.globalAlpha = .55; x.drawImage(art, l + w - 780, mid - 400, 760, 760 * art.naturalHeight / art.naturalWidth); x.globalAlpha = 1; }
+    }
+    var g = x.createLinearGradient(0, mid - 330, 0, mid); g.addColorStop(0, 'rgba(6,10,24,0)'); g.addColorStop(.55, 'rgba(6,10,24,.55)'); g.addColorStop(1, 'rgba(6,10,24,.86)');
+    x.fillStyle = g; x.fillRect(l, mid - 330, w, 330);
+    if (shot && shot.credit) {
+      x.font = body(20, 500); x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 8;
+      say(x, fit(x, shot.credit, function (p) { return body(p, 500); }, 20, w - 60, 20), l + w - 28, t + 38, '#fff', 'right'); x.shadowBlur = 0; x.shadowColor = 'transparent';
+    }
+    x.restore();
+    x.save(); x.strokeStyle = L.line; x.lineWidth = 4; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(l + n + 10, mid); x.lineTo(l + w - n - 8, mid); x.stroke(); x.restore();
+    caps(x, b.title, l + 40, mid - 164, 28, '#ffcc1f');
+    say(x, fit(x, b.name, disp, 92, w - 80, 46), l + 37, mid - 70, '#fff');
+    say(x, fit(x, b.line, function (p) { return body(p, 600); }, 34, w - 80, 26), l + 40, mid - 24, '#e7ebf3');
+    var cw = (w - 40) / d.figs.length;
+    d.figs.forEach(function (f, i) {
+      var c = l + 20 + cw * (i + .5);
+      x.font = disp(68); say(x, nf(f[0]), c, mid + 98, i ? L.fg : L.big, 'center'); caps(x, f[0] === 1 ? f[2] : f[1], c, mid + 136, 22, L.muted, 'center');
+    });
+    var y = mid + sh + 22, gw = lists.length > 1 ? (w - 22) / 2 : w;
+    lists.forEach(function (q, i) {
+      var a = l + i * (gw + 22);
+      box(x, L, a, y, gw, h, 26); caps(x, q.title, a + 30, y + 48, 22, L.muted);
+      q.rows.forEach(function (z, j) {
+        var m = y + 74 + rh * (j + .5), num = z[1] ? String(z[1]) : '', nw = 0;
+        if (num) { x.font = disp(36); nw = x.measureText(num).width + 20; say(x, num, a + gw - 28, m + 12, L.big, 'right'); }
+        two(x, z[0], disp, 29, gw - 58 - nw).forEach(function (v, e, all) { x.font = disp(29); say(x, v, a + 30, m + (all.length > 1 ? (e ? 26 : -7) : 10), L.fg); });
+      });
+    });
+    address(x, d, L, y + (h ? h + 58 : 40));
+  }
+
+  // The first photo of a coaster that this page may draw: straight from where it
+  // is kept if that site allows it, else through /api/photo-file. Drawn to a
+  // canvas first, so a turned phone photo crops the right way up. One that may
+  // not be changed (ND) is skipped: this crops it and writes on it.
+  function shotOf(b, slug) {
+    if (!b || !b.id) return Promise.resolve(null);
+    var get = function (src) {
+      return new Promise(function (ok) {
+        var i = new Image(), end = function (v) { clearTimeout(tm); ok(v); }, tm = setTimeout(function () { ok(null); }, 9000);
+        i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer';
+        i.onload = function () {
+          try {
+            var k = Math.min(1, 1600 / i.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
+            var q = c.getContext('2d'); q.drawImage(i, 0, 0, c.width, c.height); q.getImageData(0, 0, 1, 1); end(c);
+          } catch (e) { end(null); }
+        };
+        i.onerror = function () { end(null); }; i.src = src;
+      });
+    };
+    return fetch('/api/coaster-photo?many=1&id=' + b.id).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var list = ((j && j.photos) || []).filter(function (p) { return !/-nd|nd/i.test(p.license || ''); }).slice(0, 3), n = 0;
+      return (function next() {
+        var p = list[n++]; if (!p) return null;
+        var src = CoasterHub.photoSize(p.thumb || p.url, 1280);
+        return get(src).then(function (c) { return c || (/^https/.test(p.thumb || p.url) ? get('/api/photo-file?id=' + b.id + '&u=' + encodeURIComponent(p.thumb || p.url)) : null); }).then(function (c) {
+          if (!c) return next();
+          var own = String(p.author || '').toLowerCase() === '@' + slug, tmp = document.createElement('i'); tmp.innerHTML = CoasterHub.photoCredit(p, 40);
+          return { pic: c, credit: own ? '' : 'Photo: ' + tmp.textContent.replace(/\.$/, '') };
+        });
+      })();
+    }).catch(function () { return null; });
   }
 
   function drawProfile(x, d, L, pic) {
@@ -173,9 +208,11 @@
     var L = LOOK[theme] || LOOK.dark, cv = document.createElement('canvas'), x = cv.getContext('2d');
     cv.width = W; cv.height = H;
     var fonts = document.fonts && document.fonts.load ? Promise.all([disp(40), body(40), body(40, 500), body(40, 700)].map(function (f) { return document.fonts.load(f, 'Aa09é'); })).catch(function () {}) : Promise.resolve();
-    return Promise.all([loadArt(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts]).then(function (r) {
-      backdrop(x, L, r[0], r[1], kind === 'passport' ? 150 : 78, kind === 'passport' ? 222 : 258);
-      (kind === 'passport' ? drawPassport : drawProfile)(x, d, L, r[2]);
+    var pass = kind === 'passport';
+    if (pass && d.shot === undefined) d.shot = shotOf(d.best, d.slug);   // once for both looks
+    return Promise.all([load(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts, pass ? d.shot : null, pass ? load(LOOK.dark.art) : null]).then(function (r) {
+      backdrop(x, L, r[0], pass ? null : r[1], 78, 258);
+      if (pass) drawPassport(x, d, L, r[2], r[1], r[4], r[5]); else drawProfile(x, d, L, r[2]);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { if (b) ok(b); else no(new Error('no picture')); }, 'image/png'); });
     });
   }

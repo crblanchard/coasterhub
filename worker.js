@@ -4758,6 +4758,21 @@ export default {
         // and keep the list themselves, so speed comes from that instead.
         return json({ photo: photos[0] || null, photos, picked });
       }
+      // One of a coaster's photos from this address, for the story picture
+      // (story.js, 2026-12-25): a canvas can only be saved if the site keeping
+      // the photo allows it, and not all do. Only a photo the site already
+      // lists for that coaster, so it fetches nothing else for anybody.
+      if (request.method === "GET" && path === "/api/photo-file") {
+        const id = +(url.searchParams.get("id") || 0), want = String(url.searchParams.get("u") || "");
+        if (!id || !/^https:\/\//.test(want)) return err(400, "need ?id= and ?u=");
+        const p = (await coasterPhotos(env, id, false, false, 24)).find((x) => (x.thumb || x.url) === want);
+        if (!p) return err(404, "not one of this coaster's photos");
+        let r = null;
+        try { r = await fetch(want, { headers: { "user-agent": "CoasterHub/1.0 (+https://coasterhub.org)" }, signal: AbortSignal.timeout(8000) }); } catch (e) { r = null; }
+        const type = r && r.ok ? String(r.headers.get("content-type") || "").split(";")[0].toLowerCase() : "";
+        if (!/^image\/(jpeg|png|webp|avif)$/.test(type) || +(r.headers.get("content-length") || 0) > 15e6) return err(502, "that photo did not load");
+        return new Response(r.body, { headers: { "content-type": type, "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });
+      }
       // A trip's link (see /trip/<code> above): {url, name?} -> {code, short}.
       // Only a trip planner address on this site, so it can't dress up a link
       // elsewhere. With a name, the link is that name ("Ohio run" ->
