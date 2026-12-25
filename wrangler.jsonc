@@ -9,7 +9,7 @@
   "keep_vars": true,
   // "1" pauses saving on the whole site. Turn it off with "0", never by
   // deleting the line: keep_vars would keep the "1".
-  "vars": { "SAVES_PAUSED": "2026-12-25T08:28:31Z" },
+  "vars": { "SAVES_PAUSED": "0" },
   "observability": { "enabled": true },
   // The morning recap of friends' park days (worker.js dailyRecap): every 15
   // minutes, each rider's sent once between 8 and 9 am Pacific.
@@ -31,7 +31,7 @@
     {
       "binding": "DB",
       "database_name": "coasterhub",
-      "database_id": "07f434f1-8f92-471e-8f7b-5f760d03c735"
+      "database_id": "d4742d82-f606-498a-8520-bcbfec7dcf91"
     }
   ]
 }
