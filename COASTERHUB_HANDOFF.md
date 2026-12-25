@@ -7405,6 +7405,14 @@ coaster by that name is at that park. Account deletion and username changes cove
 RCDB's. Do not copy it. Wikidata and Coasterpedia are spent. OpenStreetMap (ODbL, needs a credit) is the usable one: about 120 mapped coasters in China and 31 in
 Japan sit over 2 km from any park here, many with no name. Overpass refused requests that day, so park names are still to look up. Nothing imported; ask Carter first.
 
+### 2026-12-25: the check list goes worldwide
+Carter: "keep searching addl entries ... also include non-china parks, whatever else is pending from previous chats or already active parks that you think may be incomplete".
+`research/world-to-check.md` (W numbers) joins `research/china-to-check.md`; both are on the private page "Parks to check" (was "China parks to check"), with a China / Rest of the world
+switch. Never renumber either; the page's own JSON (`#d`) holds every entry, so rebuild from that. Nothing on it is in the database. Carter answers with RCDB screenshots park by park.
+Where the W entries came from: Coasterpedia parks we lack; en/de Wikipedia pages of 1,452 Wikidata parks not near ours; mapped coasters over 1.5 km from any park (Overpass); web search;
+okiraku-goraku.com's 2017 Japanese list through search summaries (that site and namu.wiki are not on the allowlist; opening them would give the full Japan and Korea lists).
+"Parks I would expect to see" is from general knowledge only, not looked up. Pins that look wrong compare our pin with the same-named mapped coaster.
+
 ### 2026-12-25: China list for Carter to check
 Carter: "do all of China through osm to find parks/rough ride list ... I can verify against rcdb/other sources". `research/china-to-check.md` (and `.html`, the copy sent) is numbered: Carter answers by
 number; nothing on it is in the database. Do not renumber it. Sources: OSM through Overture Maps' public files on Amazon (Overpass was down; read the parquet by range request),

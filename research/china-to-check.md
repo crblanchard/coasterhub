@@ -1,6 +1,5 @@
-# China: parks to check (2026-12-25, third pass)
-Carter confirms these against RCDB over a couple of weeks, by screenshots in chat or on the private artifact. Never renumber; new parks from 232. Already added and removed from here: 1, 4, 12, 15, 17, 21, 25, 27, 28, 29, 30, 31, 221.
-Sources: OpenStreetMap contributors (ODbL) through Overture Maps, Heartline Coaster trip reports, Chinese news, park and guide pages, and a company filing. No RCDB or Coaster-Count data. Ring counts and sizes are what the pages claim. English names in front of Chinese ones are mostly my translations.
+# China: parks to check (2026-12-25, fourth pass)
+Carter confirms these against RCDB, by screenshots in chat or on the private artifact. Never renumber. New parks from 242.
 
 ## Missing parks, rides known
 111. 池州欢乐世界 | Chizhou, Anhui | Gliding Dragon type (滑行龙) | 30.65297,117.50788 | visitor report 2025 | https://club.m.autohome.com.cn/bbs/thread/9e8cc12623d81b1a/111747872-1.html
@@ -56,18 +55,24 @@ Sources: OpenStreetMap contributors (ODbL) through Overture Maps, Heartline Coas
 56. Mianyang Happy World 绵阳欢乐世界 | Mianyang, Sichuan | Suspended coaster; Four Ring Coaster (680 m long, about 34 m high) | 31.5802,104.6893 | guide page + map | https://m.my.bendibao.com/tour/7713.shtm
 57. Daqian Happy World 大千欢乐世界主题乐园 | Neijiang, Sichuan | Six Ring Coaster (六环过山车); family coaster | 29.5401,105.0781 | guide page + map | https://www.dahepiao.com/lvyounews1/20241119495636.html
 106. Yibin Park (likely) 宜宾乐园 | Yibin, Sichuan | Four Ring Coaster (四环过山车) | 28.7582,104.7505 | guide page + map | https://yibin.cncn.com/jingdian/yibinyouleyuan/
-200. Alamlong Fantasy Park 阿唛龙幻想乐园 | Urumqi, Xinjiang | Da Vinci Code (达芬奇密码, indoor launch); Pterosaur Crossing (翼龙穿越, flying coaster); maybe a third, outdoor. Opened June 2021 | 43.83025,87.42015 | news + guide page | http://www.urumqi.gov.cn/sy/jrsf/472885.htm
+200. Alamlong Fantasy Park 阿唛龙幻想乐园 | Urumqi, Xinjiang | Da Vinci Code (达芬奇密码, indoor launch); Pterosaur Crossing (翼龙穿越, flying coaster); maybe a third, outdoor. Opened June 2021 since 2021 | 43.83025,87.42015 | news + guide page | http://www.urumqi.gov.cn/sy/jrsf/472885.htm
 218. Qujing 218 Happy World 曲靖218欢乐世界 | Qujing, Yunnan | One coaster (33 m high, 350 m long) | guide page | https://www.aiyoutravel.com/location/detail/7218c8f3d9ddb36f36de5249ce525d2d
 59. Zhezhong Park 浙中乐园 | Bailongqiao, Zhejiang | Three Ring Coaster (三环过山车) | 29.0865,119.5639 | guide page + map | https://m.cncn.com/jingdian/38042
 198. The Dream Valley 梦幻谷 | Hengdian, Zhejiang | One coaster (云霄飞车) | 29.14021,120.31346 | guide page | https://baike.baidu.com/item/梦幻谷/8290385
 203. Wenzhou Paradise 温州乐园 | Wenzhou, Zhejiang | Crazy Coaster (疯狂过山车, 436 m long) | 27.90988,120.68151 | guide page | https://www.meet99.com/jingdian-wenzhouleyuan-35826.html
+232. Boonie Bears Paradise (Huai'an) 淮安熊出没乐园 | Huai'an, Jiangsu | 部落飞车 (Tribal Coaster), a family coaster. Opened 28 September 2025 | Fantawild news | https://fantawild.com/newslist/show/19263.htm
+233. Boonie Bears Paradise (Yichun) 宜春熊出没乐园 | Yichun, Jiangxi | 部落飞车 (Tribal Coaster), plus 柯基跑跑车 (Puppy Coaster) by one review. Opened 6 July 2024 | Ctrip guide | https://gs.ctrip.com/html5/you/travels/743/4145548.html
+234. Boonie Bears Adventure Park (Linhai) 临海熊出没探险乐园 | Linhai, Zhejiang | 奇迹滑车 (Miracle Coaster), a spinning coaster. Opened 12 February 2024 | Fantawild news | https://fantawild.com/newslist/show/19152.htm
+235. Hengda Happy World (Wuhan) 武汉恒达欢乐世界 | Wuhan, Hubei | One coaster in phase one, opened 1 June 2025. A family coaster was planned for phase two | Wuhan guide | http://m.hanyang.app.dawuhanapp.com/p/4528.html
+236. Water Park Happy World (Urumqi) 乌鲁木齐水上乐园欢乐世界 | Urumqi, Xinjiang | A family coaster since March 2024, and a 100 m dragon coaster planned in 2025 | Tianshan news | https://news.qq.com/rain/a/20240331A07A3600
+237. OCT Harbour Magic Time Park (Zhongshan) 中山欢乐海岸奇遇时光乐园 | Zhongshan, Guangdong | 矿山车, a Jinma mine train. Opened 28 December 2024. Same place as 70? | Zhongshan news | https://www.zsnews.cn/news/index/view/cateid/35/id/743711.html
 
 ## Fantawild parks still missing
 222. Oriental Heritage (Zhengzhou) 方特东方欲晓 | Zhengzhou, Henan | Is it open, and which coasters? My sources say it is still being built | your name list
 223. Fantawild Adventure (Jingzhou) | Shashi, Jingzhou, Hubei | Found nothing on this one | your name list
 224. Fantawild Sci-Fi Theme Park 重庆方特科幻公园 | Jiangbei, Chongqing | Open 28 April 2006 to 31 August 2020. Coaster names not found | your name list
-225. Heze Fantawild Boonie Bears Theme Park 菏泽方特熊出没主题乐园 | Heze, Shandong | No sign that it has opened | your name list
-226. Boonie Bears park, Qingdao Fantawild 青岛方特熊出没乐园 | Chengyang, Qingdao, Shandong | A second park next to Fantawild Dream Kingdom, due to open June 2026 with a coaster | news
+225. Heze Fantawild Boonie Bears Theme Park 菏泽方特熊出没主题乐园 | Heze, Shandong | Building began in 2020 for a 2022 opening. I still find no sign that it opened | your name list
+226. Boonie Bears park, Qingdao Fantawild 青岛方特熊出没乐园 | Chengyang, Qingdao, Shandong | The coaster was installed by May 2025 and the park was due to open in spring 2026. I found no report that it did | news
 227. Fantawild (Shangqiu) 商丘方特动漫主题乐园 | Shangqiu, Henan | Probably planned. Any coasters listed? Same place as 142 | your name list
 228. Fantawild (Kunming) | Yiliang, Kunming, Yunnan | Probably planned. Any coasters listed? | your name list
 229. Fantawild (Shiyan) | Yunyang, Shiyan, Hubei | Probably planned. Any coasters listed? | your name list
@@ -112,6 +117,11 @@ N8. Fantawild Adventure (Tianjin), (Datong) and (Jiayuguan) | Flare Meteor and M
 108. Xiangfei Lake Amusement Park (maybe) 香妃湖游乐园 | Shule, Xinjiang | Three track pieces mapped; ride names not found | 39.4527,76.0674 | map + park listing
 110. Liangjiang Park / Yujing Dream World (likely) 两江公园 御景梦幻世界 | Qujing, Yunnan | One coaster, name not found | 25.4856,103.8148 | guide page + map | http://www.wenlvnews.com/p/574399.html
 60. 半山青少年宫游乐场 | Banshan, Zhejiang | A youth centre park that moved to 杭钢公园 in October 2025, 13 outdoor rides; coaster name not found | 30.3592,120.1695 | news + map | https://cbgc.scol.com.cn/news/6902053
+238. Maomao Town Music Forest 毛毛镇音乐森林主题乐园 | Shuangcheng, Harbin, Heilongjiang | An indoor kiddie coaster. Opened 25 April 2025 | news | http://www.wenlvpai.com/80267.html
+239. Huaifu Dinosaur Park 怀府恐龙园 | Jiaozuo, Henan | One coaster, unnamed. Opened January 2025 | Sohu roundup | https://www.sohu.com/a/975500101_121124422
+240. Xile Island Amusement Park 墨玉县嘻乐岛游乐园 | Moyu, Hotan, Xinjiang | One coaster, unnamed. Due to open May 2025; I found no word that it did | Hotan Daily | https://htrb.xjmty.com/html/2025-04/17/content_110_216948.htm
+241. Lidu Happy World 张家口丽都欢乐世界 | Zhangjiakou, Hebei | Being built for 2027, with a suspended coaster | The Paper | https://www.thepaper.cn/newsDetail_forward_34148801
+242. Foreigners' Street 洋人街 | Nan'an, Chongqing | A number of roller coasters. Closed | Wikipedia | https://en.wikipedia.org/wiki/Foreigners%27_Street
 
 ## Parks we have, rides missing
 R1. Fantawild Adventure (Tai'an) | Flare Meteor
@@ -132,6 +142,8 @@ R15. Happy Valley (Wuhan) | Dauling Dragon is two sides; we have one row
 R16. Jin Jiang Action Park | Space Switchback (2017; may be our Roller Coaster)
 R17. Nanhu Amusement Park (Guangzhou) | Reopened in January 2025 as 星纪世界·南湖乐园 with Photon Voyage (光子奇航, launched shuttle, 36.8 m high)
 R18. Dinosaur Dream Factory (Huangshi) | Mine Dragon (矿龙飞车); may be one we have under another name
+R19. Shijingshan Amusement Park | China | Its Shenzhou coaster was rebuilt and reopened in 2025 as 星际过山车 (Interstellar Coaster). New name, or a new ride? | park and news | https://news.qq.com/rain/a/20250316A01L7G00
+R20. Chimelong Paradise | China | 10 Inversion Roller Coaster or the dive-style 垂直过山车: the park closed the 垂直过山车 on 21 December 2025 to take it down and rebuild it. Which one is it on the site? | park and news | https://www.chimelong.com/gz/news/3003.html
 
 ## Possible duplicates and names
 Q1. | Oriental Heritage Hunan and Oriental Heritage (Changsha) look like one park: the trip report has Puppy Coaster, Celestial Gauntlet and Big Top together.
@@ -171,7 +183,7 @@ G26. Jin Jiang Action Park | Shanghai, China | Need maker: Inertia Coaster
 G27. Oriental Heritage (Jingzhou) | Jingzhou, China | Need maker: Puppy Coaster, The Grand Showman
 G28. Oriental Heritage (Mianyang) | Mianyang, China | Need maker: Puppy Coaster, The Grand Showman
 G29. Oriental Heritage (Yingtan) | Yingtan, China | Need maker: Pine Tree Rocket, Puppy Coaster, The Grand Showman
-G30. Oriental Neverland - Coldplay Kingdom | Shaoxing, China | Need maker: Magic Ring Speed Racing, Mine Adventure, Twin Dragon
+G30. Oriental Neverland - Coldplay Kingdom | Shaoxing, China | Need maker: Magic Ring Speed Racing, Mine Adventure, Twin Dragon. Found: Twin Dragon is by Beijing Shibaolai, 2020 (41 m high, 831 m long). Mine Adventure is 22 m high and 461 m long
 G31. White Sand Gate Park | Haikou, China | Need maker: Fruit Worm Coaster, Happy Roller Coaster, Jungle Flying Squirrel, Spinning Coaster
 G32. Wuhan Zhongshan Park | Wuhan, China | Need maker: Flying Saucer, Little Yellow Duck Coaster
 G33. Chimelong Qingyuan International Forest Resort | Qingyuan, China | Need maker: Gold Mine Coaster
