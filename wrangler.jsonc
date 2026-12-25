@@ -9,7 +9,7 @@
   "keep_vars": true,
   // "1" pauses saving on the whole site. Turn it off with "0", never by
   // deleting the line: keep_vars would keep the "1".
-  "vars": { "SAVES_PAUSED": "2026-12-25T08:40:02Z" },
+  "vars": { "SAVES_PAUSED": "0" },
   "observability": { "enabled": true },
   // The morning recap of friends' park days (worker.js dailyRecap): every 15
   // minutes, each rider's sent once between 8 and 9 am Pacific.
