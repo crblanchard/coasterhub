@@ -1041,7 +1041,7 @@
       q("cr_no").focus();
     });
   }
-  // "Edit undated ride count" (Carter, 2026-12-24): how many rides on this
+  // "Change ride count" (Carter, 2026-12-25: "Edit undated language isn't great"): how many rides on this
   // coaster have no date. Dated ones stay as they are. The count is read live
   // first, never from a cache. Resolves to the saved answer, or null.
   function editUndated(c, slug) {
@@ -1051,11 +1051,11 @@
       wrap.className = "chdlg";
       var step = 'style="font:inherit;font-size:1.3rem;font-weight:600;line-height:1;width:46px;height:46px;flex:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer"';
       wrap.innerHTML = '<div class="chdlg-box">'
-        + '<b id="eu_t" style="display:block;font-size:1.05rem;line-height:1.3">Undated rides on ' + searchEsc(c.name) + '</b>'
+        + '<b id="eu_t" style="display:block;font-size:1.05rem;line-height:1.3">How many times have you ridden ' + searchEsc(c.name) + '?</b>'
         + '<span id="eu_sub" style="display:block;color:var(--muted);font-size:.86rem;margin-top:4px">Loading&hellip;</span>'
         + '<div style="display:flex;align-items:center;gap:10px;margin-top:16px">'
         + '<button type="button" id="eu_minus" aria-label="One fewer" disabled ' + step + '>\u2212</button>'
-        + '<input id="eu_n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Undated rides" disabled style="flex:1;min-width:0;height:46px;text-align:center;font:inherit;font-size:1.2rem;font-weight:700;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px">'
+        + '<input id="eu_n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Number of rides" disabled style="flex:1;min-width:0;height:46px;text-align:center;font:inherit;font-size:1.2rem;font-weight:700;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px">'
         + '<button type="button" id="eu_plus" aria-label="One more" disabled ' + step + '>+</button></div>'
         + '<p id="eu_msg" role="alert" style="color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em"></p>'
         + '<div class="chdlg-acts">'
@@ -1090,7 +1090,9 @@
           var n = 0;
           j.rides.forEach(function (x) { if (x.c === c.id) { if (x.d == null) n++; else dated++; } });
           was = n; min = dated ? 0 : 1;
-          q("eu_sub").textContent = dated ? "Your " + dated + " dated ride" + (dated === 1 ? " stays as it is." : "s stay as they are.") : "How many times you\u2019ve ridden it, with no date.";
+          // With dated rides, this number is only the ones on top of them.
+          if (dated) q("eu_t").textContent = "How many more times have you ridden " + c.name + "?";
+          q("eu_sub").textContent = dated ? "On top of the " + dated + " ride" + (dated === 1 ? "" : "s") + " you logged with a date." : "Your best guess is fine.";
           q("eu_n").value = was; q("eu_n").disabled = false; paint();
         })
         .catch(function () { q("eu_sub").textContent = ""; q("eu_msg").textContent = "Couldn\u2019t load your rides. Close this and try again."; });
@@ -4303,7 +4305,7 @@
         if (opts.remove && opts.remove() && y && y.rides[id]) {
           var go = inner.querySelector("a.go");
           if (go) {
-            go.insertAdjacentHTML("afterend", '<button type="button" class="cxrm cxun">Edit undated ride count</button><button type="button" class="cxrm rmv">Remove from my credits</button>');
+            go.insertAdjacentHTML("afterend", '<button type="button" class="cxrm cxun">Change ride count</button><button type="button" class="cxrm rmv">Remove from my credits</button>');
             inner.querySelector(".cxun").onclick = function (e) {
               e.preventDefault(); e.stopPropagation();
               editUndated(c, y.slug).then(function (ok) { if (ok) location.reload(); });

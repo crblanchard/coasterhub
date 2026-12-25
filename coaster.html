@@ -342,7 +342,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261225e"></script>
+<script src="/app.js?v=20261225f"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -851,13 +851,13 @@ function riders(){
     $('who_wrap').querySelectorAll('button.dots').forEach(function(b){
       var id=+b.getAttribute('data-row'), row=ROWS.filter(function(x){ return x.id===id; })[0]||C;
       var menu=document.createElement('div'); menu.className='mymenu'; menu.hidden=true;
-      menu.innerHTML='<button type="button" class="plus">Add ride</button><button type="button" class="und">Edit undated ride count</button><button type="button" class="rm">Remove from my credits</button>';
+      menu.innerHTML='<button type="button" class="plus">Add ride</button><button type="button" class="und">Change ride count</button><button type="button" class="rm">Remove from my credits</button>';
       b.closest('.chips').insertAdjacentElement('afterend', menu);
       // A phone gets the two choices as a sheet up from the bottom (2026-10-30).
       b.onclick=function(){
         if(CoasterHub.isPhone()) return CoasterHub.actionSheet(row.name, [
           {label:'Add ride', run:function(){ menu.querySelector('.plus').onclick(); }},
-          {label:'Edit undated ride count', run:function(){ menu.querySelector('.und').onclick(); }},
+          {label:'Change ride count', run:function(){ menu.querySelector('.und').onclick(); }},
           {label:'Remove from my credits', danger:true, run:function(){ menu.querySelector('.rm').onclick(); }}
         ]);
         menu.hidden=!menu.hidden;

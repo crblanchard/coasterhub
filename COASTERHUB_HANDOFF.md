@@ -7260,7 +7260,7 @@ Later that night (Carter: thinner lines, the spike "just a tiny bit bigger than 
 spike is shortened on purpose, lines are thinned, and the picture is 1146x500. Made by `tools/skyline-park.py` from `tools/skyline-park.png`.
 
 ### 2026-12-24: Edit undated ride count; categories told apart by key, never id
-- **Edit undated ride count** (Carter): in the ⋯ menu on a coaster's page and in an opened row of your Coaster list. `CoasterHub.editUndated()` →
+- **Change ride count** (Carter; called "Edit undated ride count" until 2026-12-25): in the ⋯ menu on a coaster's page and in an opened row of your Coaster list. `CoasterHub.editUndated()` →
   `PUT /api/undated {user, coaster_id, was, n}`. Dated rides are never touched; `was` must match the live count (409 otherwise); the last ride can't go
   this way (Remove does that).
 - **Site and rider categories share id numbers** (two tables). rankings.html compared `g.id`, so Cameron's own category #N was mixed with the site's #N:
