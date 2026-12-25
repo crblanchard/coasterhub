@@ -1087,7 +1087,7 @@ var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261225c'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261225d'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
@@ -1607,7 +1607,8 @@ function render(s){
     // The story picture (story.js drawPassport): these figures, the best new
     // coaster of the year, the top parks and the most ridden.
     STORY.passport=function(){
-      return CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; }).then(function(rk){
+      return Promise.all([CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; }), CoasterHub.globalTally().catch(function(){ return {}; })]).then(function(two){
+        var rk=two[0], GT=two[1]||{};
         var laps={}, row={}, seen={};
         cur.forEach(function(r){ var c=by[r.c], k=CoasterHub.rideKey(c); laps[k]=(laps[k]||0)+1; row[k]=c; });
         // Their ranking, a relocated ride once.
@@ -1620,13 +1621,15 @@ function render(s){
         // By their own ranking, never by laps (Carter, 2026-12-25: "Call it top new
         // coaster ... With your number not most ridden"): the highest ranked new
         // one, else the highest ranked they rode this year. Nothing ranked: the
-        // tallest new one, or the tallest of the year.
-        var tall=function(x,y){ return (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };
+        // new one highest on Global, without a number (Carter: "show global highest
+        // ranking not tallest. And no number"); the tallest only if none is on it.
+        var gp=function(x){ var g=GT[x]||GT[row[x].id]; return g&&g.pos||1e9; };
+        var glob=function(x,y){ return gp(x)-gp(y) || (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };
         var k, title;
         if((k=fresh.filter(ranked).sort(byRank)[0])) title='Top new coaster';
         else if((k=all.filter(ranked).sort(byRank)[0])) title='Top coaster this year';
-        else if((k=fresh.sort(tall)[0])) title='New this year';
-        else { k=all.sort(tall)[0]; title='Ridden this year'; }
+        else if((k=fresh.sort(glob)[0])) title='New this year';
+        else { k=all.sort(glob)[0]; title='Ridden this year'; }
         var c=row[k], most=has.activity && all.some(function(x){ return laps[x]>1; });
         var tops=all.filter(function(x){ return most || ranked(x); }).sort(most?byLaps:byRank).slice(0,3);
         var pr={}; cur.forEach(function(r){ var p=by[r.c].park; pr[p]=(pr[p]||0)+1; });

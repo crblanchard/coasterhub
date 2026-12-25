@@ -115,6 +115,9 @@
     }
     var g = x.createLinearGradient(0, mid - 330, 0, mid); g.addColorStop(0, 'rgba(6,10,24,0)'); g.addColorStop(.55, 'rgba(6,10,24,.55)'); g.addColorStop(1, 'rgba(6,10,24,.86)');
     x.fillStyle = g; x.fillRect(l, mid - 330, w, 330);
+    // Tiny and faint, but there: most of these photos are free to use only with a
+    // credit (Carter, 2026-12-25: "keep it very small very subtle").
+    if (shot && shot.credit) { x.globalAlpha = .6; say(x, fit(x, shot.credit, function (p) { return body(p, 500); }, 15, 420, 15), l + w - 26, t + 30, '#fff', 'right'); x.globalAlpha = 1; }
     x.restore();
     x.save(); x.strokeStyle = L.line; x.lineWidth = 4; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(l + n + 10, mid); x.lineTo(l + w - n - 8, mid); x.stroke(); x.restore();
     caps(x, b.title, l + 40, mid - 164, 28, '#ffcc1f');
@@ -168,7 +171,8 @@
         var src = CoasterHub.photoSize(p.thumb || p.url, 1280);
         return get(src).then(function (c) { return c || (/^https/.test(p.thumb || p.url) ? get('/api/photo-file?id=' + b.id + '&u=' + encodeURIComponent(p.thumb || p.url)) : null); }).then(function (c) {
           if (!c) return next();
-          return { pic: c };
+          var own = String(p.author || '').toLowerCase() === '@' + slug, tmp = document.createElement('i'); tmp.innerHTML = CoasterHub.photoCredit(p, 40);
+          return { pic: c, credit: own ? '' : tmp.textContent.replace(/\.$/, '') };
         });
       })();
     }).catch(function () { return null; });
