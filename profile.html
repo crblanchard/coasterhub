@@ -1635,7 +1635,10 @@ function render(s){
         var pr={}; cur.forEach(function(r){ var p=by[r.c].park; pr[p]=(pr[p]||0)+1; });
         var visits=function(p){ return Object.keys(parkDays[p]).length; };
         var ps=Object.keys(pr).sort(function(a,b){ return (has.activity?pr[b]-pr[a]:0) || visits(b)-visits(a) || a.localeCompare(b); }).slice(0,3);
-        return { name:s.userName, avatar:s.avatar||'', year:Y, done:done, figs:figs.filter(function(f){ return f[0]>0; }),
+        return { name:s.userName, avatar:s.avatar||'', year:Y, done:done, 
+          // Total credits in, park visits out, on the picture only (Carter, 2026-12-25);
+          // the section above keeps visits, the page's own count being right there.
+          figs:[figs[0],[s.kpi.credits,'Total credits','Total credit']].concat(figs.slice(1).filter(function(f){ return f[1]!=='Park visits'; })).filter(function(f){ return f[0]>0; }),
           best:{ id:c.id, title:title, name:c.name, line:pn(c)+(ranked(k)?' \u00b7 #'+(at(k)+1)+' on my list':'') },
           lists:[{ title:has.activity?'Top parks by rides':'Most visited', rows:ps.map(function(p){ return [CoasterHub.parkName(p), nf2(has.activity?pr[p]:visits(p))]; }) },
                  { title:most?'Most ridden':'My favorites this year', rows:tops.map(function(x){ return [row[x].name, most?'\u00d7'+nf2(laps[x]):'']; }) }] };
