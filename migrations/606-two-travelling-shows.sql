@@ -1,0 +1,9 @@
+-- 606: two travelling shows a rider added (Carter, 2026-12-24: "check if the fairs need to be merged with any others?"). They don't:
+-- Skelly's Amusements (Williamstown, New Jersey) and Houghton Enterprises (Cochranville, Pennsylvania) are their own companies, each
+-- listing a Dragon Wagon on its own site. Both came in with a blank parks row and no maker or model. Dragon Wagon is Wisdom's model, as at the
+-- other shows here. Categories: 216's statements for this model only. No activity rows for filled-in details.
+INSERT OR IGNORE INTO parks (name, region, travel) VALUES ('Skelly''s Amusements Inc.', 'New Jersey, US', 1), ('Houghton Enterprises, Inc.', 'Pennsylvania, US', 1);
+UPDATE parks SET travel = 1, region = CASE name WHEN 'Houghton Enterprises, Inc.' THEN 'Pennsylvania, US' ELSE 'New Jersey, US' END WHERE name IN ('Skelly''s Amusements Inc.', 'Houghton Enterprises, Inc.') AND region IS NULL;
+UPDATE coasters SET manu = 'Wisdom Rides', model = 'Wisdom Dragon Wagon', inv = 0 WHERE name = 'Dragon Wagon' AND park IN ('Skelly''s Amusements Inc.', 'Houghton Enterprises, Inc.') AND model IS NULL;
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', g.name, COUNT(*), json_object('made', 0, 'via', '216') FROM clone_groups g JOIN coasters c ON c.model = 'Wisdom Dragon Wagon' WHERE g.name = 'Dragon Wagons' AND NOT EXISTS (SELECT 1 FROM clone_members m WHERE m.coaster = c.id) AND NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id) GROUP BY g.name;
+INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM clone_groups g JOIN coasters c ON c.model = 'Wisdom Dragon Wagon' WHERE g.name = 'Dragon Wagons' AND NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id);
