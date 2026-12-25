@@ -88,7 +88,7 @@ path runs in Carter's browser, not here.
 
 **But D1 is READABLE from 2026-09-20**, through the Cloudflare connector Carter
 added (`mcp__Cloudflare_Developer_Platform__d1_database_query`, database
-`coasterhub`, id `d4742d82-f606-498a-8520-bcbfec7dcf91`). Use it: checking the
+`coasterhub`, id `f9fa05d4-c39f-434b-bccd-b5c5c0fd2ec2`). Use it: checking the
 live row beats guessing from a snapshot, and it is how the Chupacabra mess was
 finally diagnosed.
 
@@ -164,7 +164,7 @@ The routine job: Carter sends RCDB screenshots (he takes them; **you never open
 rcdb.com**) and you add what's missing. Migrations 121-169 are worked examples;
 copy 167 (`167-six-flags-new-orleans.sql`) for the full pattern. Carter has
 authorised running these on D1 yourself (the Cloudflare D1 MCP tool, database
-`d4742d82-f606-498a-8520-bcbfec7dcf91`), so the paste-into-console path above is
+`f9fa05d4-c39f-434b-bccd-b5c5c0fd2ec2`), so the paste-into-console path above is
 no longer needed.
 
 **Steps, every time:**

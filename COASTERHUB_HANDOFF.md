@@ -66,7 +66,7 @@ with a filled value as a question, not a correction.
 
 - **What it is:** static site (HTML/CSS/vanilla JS) visualising roller-coaster counts for
   several riders. Live at **coasterhub.org** (also `coasterhub.carter-r-blanchard.workers.dev`).
-- **Backend:** Cloudflare **D1** (`coasterhub`, id `d4742d82-f606-498a-8520-bcbfec7dcf91`) is
+- **Backend:** Cloudflare **D1** (`coasterhub`, id `f9fa05d4-c39f-434b-bccd-b5c5c0fd2ec2`) is
   the source of truth — tables `coasters` / `parks` / `rides` (**everyone**) / `users` /
   `rankings`. `worker.js` serves the API; `app.js` reads it with a **static-JSON fallback**,
   so the `.json` files in the repo stay as seed + safety net. If D1 is unbound every
@@ -962,12 +962,12 @@ that becomes `/user/<you>`, and the hint under it said so while the label did no
 ## Getting to the D1 console
 
 Asked twice now, never written down. The database is named **`coasterhub`**, id
-**`d4742d82-f606-498a-8520-bcbfec7dcf91`** (both from `wrangler.jsonc`).
+**`f9fa05d4-c39f-434b-bccd-b5c5c0fd2ec2`** (both from `wrangler.jsonc`).
 
 Straight there, without picking the account first:
 
 ```
-https://dash.cloudflare.com/?to=/:account/workers/d1/databases/d4742d82-f606-498a-8520-bcbfec7dcf91
+https://dash.cloudflare.com/?to=/:account/workers/d1/databases/f9fa05d4-c39f-434b-bccd-b5c5c0fd2ec2
 ```
 
 The `?to=/:account/...` form lets the dashboard fill in the account id itself. Then the
