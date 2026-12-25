@@ -62,7 +62,7 @@
     <!-- Sort the riders (Carter, 2026-12-01: "make all users sortable by
          name/username/number of credits/number ranked"). -->
     <div class="usort"><span>Sort by</span><div class="seg" id="usort">
-      <button type="button" data-s="slug">Username</button><button type="button" data-s="mutual" hidden>Mutuals</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button>
+      <button type="button" data-s="slug">Username</button><button type="button" data-s="newest">New</button><button type="button" data-s="mutual" hidden>Mutuals</button><button type="button" data-s="credits">Credits</button><button type="button" data-s="ranked">Ranked</button>
     </div></div>
     <input type="search" id="uq" class="uq" placeholder="Search name or @username" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p class="ucount" id="ucount"></p>
@@ -87,6 +87,7 @@
   .usort div.seg{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
   .usort div.seg > button{white-space:nowrap;flex:1 1 0;padding-left:4px;padding-right:4px;text-align:center}
   .usort div.seg > button[hidden]{display:none}
+  @media (max-width:350px){ .usort div.seg > button{flex:1 1 auto;padding-left:2px;padding-right:2px;font-size:.74rem} }
   @media (min-width:600px){ .usort div.seg{flex-wrap:nowrap;width:auto} .usort div.seg > button{flex:none;padding-left:14px;padding-right:14px} }
   .uq{display:block;width:100%;max-width:420px;margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;
     background-color:var(--panel);color:var(--fg);font-family:inherit;font-size:1rem}
@@ -141,6 +142,8 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   // or most ranked first. The choice is remembered on this device.
   var SORTS={
     slug:function(a,b){ return String(a.slug).localeCompare(String(b.slug)); },
+    // Newest first (Carter, 2026-12-25).
+    newest:function(a,b){ return String(b.created||'').localeCompare(String(a.created||'')) || SORTS.slug(a,b); },
     credits:function(a,b){ return ((by[b.slug]||{}).credits||0)-((by[a.slug]||{}).credits||0) || SORTS.slug(a,b); },
     ranked:function(a,b){ return ((by[b.slug]||{}).ranked||0)-((by[a.slug]||{}).ranked||0) || SORTS.slug(a,b); }
   };

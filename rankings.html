@@ -3646,6 +3646,9 @@ function doneEditing(){
   $('mine').classList.add('readonly');
   $('hero_p').textContent='';
   closeHH();
+  // Always back to the list: Save pressed on Add coasters left the add list up
+  // with its tabs gone (a rider, 2026-12-25: "save the list, edit, then cancel").
+  setView('rank');
 }
 function save(then){
   $('save').disabled=true;
