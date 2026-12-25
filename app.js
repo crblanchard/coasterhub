@@ -2262,11 +2262,13 @@
     coasters.forEach(function (c) { byId[c.id] = c; });
     riders.forEach(function (u) {
       if (u.slug === "coasterhubofficial") return;
+      // Where it was RIDDEN, not where it stands now: Cedar Point's Jumbo Jet is in
+      // Belarus today, and nobody here has been (Carter, 2026-12-25: 51 against 47).
       var got = {}, been = {};
-      (u.rides || []).forEach(function (x) { var c = byId[x.c]; if (c) got[rideKey(c)] = c; });
-      Object.keys(got).forEach(function (k) {
-        var c = byId[k] || got[k], reg = (parks[c.park] || {}).region || ""; if (!reg || reg === "ship") return;
-        var n = /(^|, )US$/.test(reg) ? "United States" : reg, g = by[n] || (by[n] = { n: n, credits: 0, riders: 0 });
+      (u.rides || []).forEach(function (x) {
+        var c = byId[x.c], reg = c && (parks[c.park] || {}).region; if (!reg || reg === "ship") return;
+        var n = /(^|, )US$/.test(reg) ? "United States" : reg, k = n + "|" + rideKey(c); if (got[k]) return;
+        got[k] = 1; var g = by[n] || (by[n] = { n: n, credits: 0, riders: 0 });
         g.credits++; if (!been[n]) { been[n] = 1; g.riders++; }
       });
     });

@@ -7349,5 +7349,5 @@ Riders filling in old visits saved them as today, nearly all within minutes of j
 
 ### Places lists (2026-12-25)
 Home's "129 parks, 26 states, 12 countries" opens your parks, or a sheet of states or countries (`placesSheet`), each row going to
-/credits?view=parks&loc=<region> (`*US` for all states). /stats' "countries" and an /admin tile open everyone's (`countryTally`,
+/credits?view=parks&loc=<region> (`*US` for all states). An /admin tile opens everyone's (Carter: not linked on /stats) (`countryTally`,
 `countriesSheet`): credits and riders per country, each linking to its location page. The profile's own Oldest record counts years run.
