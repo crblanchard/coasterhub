@@ -149,7 +149,7 @@
   // is kept if that site allows it, else through /api/photo-file. Drawn to a
   // canvas first, so a turned phone photo crops the right way up. One that may
   // not be changed (ND) is skipped: this crops it and writes on it.
-  function shotOf(b, slug) {
+  function shotOf(b) {
     if (!b || !b.id) return Promise.resolve(null);
     var get = function (src) {
       return new Promise(function (ok) {
@@ -171,8 +171,8 @@
         var src = CoasterHub.photoSize(p.thumb || p.url, 1280);
         return get(src).then(function (c) { return c || (/^https/.test(p.thumb || p.url) ? get('/api/photo-file?id=' + b.id + '&u=' + encodeURIComponent(p.thumb || p.url)) : null); }).then(function (c) {
           if (!c) return next();
-          var own = String(p.author || '').toLowerCase() === '@' + slug, tmp = document.createElement('i'); tmp.innerHTML = CoasterHub.photoCredit(p, 40);
-          return { pic: c, credit: own ? '' : tmp.textContent.replace(/\.$/, '') };
+          var tmp = document.createElement('i'); tmp.innerHTML = CoasterHub.photoCredit(p, 40);
+          return { pic: c, credit: tmp.textContent.replace(/\.$/, '') };
         });
       })();
     }).catch(function () { return null; });
@@ -211,7 +211,7 @@
     cv.width = W; cv.height = H;
     var fonts = document.fonts && document.fonts.load ? Promise.all([disp(40), body(40), body(40, 500), body(40, 700)].map(function (f) { return document.fonts.load(f, 'Aa09é'); })).catch(function () {}) : Promise.resolve();
     var pass = kind === 'passport';
-    if (pass && d.shot === undefined) d.shot = shotOf(d.best, d.slug);   // once for both looks
+    if (pass && d.shot === undefined) d.shot = shotOf(d.best);   // once for both looks
     return Promise.all([load(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts, pass ? d.shot : null, pass ? load(LOOK.dark.art) : null]).then(function (r) {
       backdrop(x, L, r[0], pass ? null : r[1], 78, 258);
       if (pass) drawPassport(x, d, L, r[2], r[1], r[4], r[5]); else drawProfile(x, d, L, r[2]);

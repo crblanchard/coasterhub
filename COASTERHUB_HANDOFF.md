@@ -7387,5 +7387,5 @@ Carter: "It's okayyyyy but idk", then "Yes" to a mockup. One big ticket: "Top ne
 ridden this year; nothing ranked: the new one highest on Global, no number), then new credits, total credits, rides, parks (visits only in the profile's section); top parks by rides and most ridden below. Park visits =
 one park on one day, so two parks in a day are two ("so multiple in one day are separate"); the profile's Passport section says the same. Gone: "1/10 my top
 10 ridden", the park tickets. Photos are drawn on a canvas, so the ones whose site does not allow that come through `/api/photo-file`
-(only photos already listed for that coaster). No-derivatives (ND) photos are skipped. The credit is on the photo, tiny and faint ("keep it very small very subtle"); a rider's own photo has none. Both story
+(only photos already listed for that coaster). No-derivatives (ND) photos are skipped. The credit is on the photo, tiny and faint ("keep it very small very subtle"); Coaster Hub uploads too, your own included (Carter: "do them for coaster hub users too"). Both story
 pictures use the site's new skyline.
