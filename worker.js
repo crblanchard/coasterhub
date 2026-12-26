@@ -1506,7 +1506,7 @@ const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", 
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
   ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
-  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["import_misses", "user_slug"]];
+  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"]];
 
 // A copy of everyone about to be touched, kept BEFORE a merge or a delete that
 // takes rides (Carter, 2026-12-24: "in every instance we address new coasters
@@ -6132,6 +6132,7 @@ export default {
           q("DELETE FROM recaps WHERE slug = ?", slug),
           q("DELETE FROM rider_archive WHERE user_slug = ?", slug),
           q("DELETE FROM import_misses WHERE user_slug = ?", slug),
+          q("DELETE FROM import_lists WHERE user_slug = ?", slug),
           q("DELETE FROM reports WHERE target = ?", slug),
           q("UPDATE reports SET reporter = NULL WHERE reporter = ?", slug),
           q("DELETE FROM invites WHERE slug = ?", slug),

@@ -214,6 +214,10 @@
       <input id="file" type="file" accept=".xlsx,.docx,.csv,.tsv,.txt,image/*" multiple>
       <div style="margin-top:5px;font-size:.79rem">Excel, Word, .csv, .tsv, .txt or pictures of a list</div>
     </div>
+    <div class="askrank" id="kept" role="group" aria-labelledby="kept_t" hidden>
+      <div><b id="kept_t"></b><span id="kept_d"></span></div>
+      <div class="yn"><button type="button" class="primary" id="kept_open">Open it</button><button type="button" class="ghost" id="kept_no">Discard</button></div>
+    </div>
     <div class="tot">
       <button class="primary" id="go">Check the list</button>
       <button class="ghost" id="clear">Clear</button>
@@ -297,7 +301,7 @@ function api(method,path,body){
   return fetch(path,{method:method,credentials:'same-origin',
                      headers:{'x-admin-token':TOKEN,'content-type':'application/json'},
                      body:body?JSON.stringify(body):undefined})
-    .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var er=new Error(j.error||('HTTP '+r.status)); er.status=r.status; throw er; }
       // A write: this browser reads the lists fresh for a while (app.js noteWrite).
       if(method!=='GET') CoasterHub.noteWrite();
       return j; }); });
@@ -1056,6 +1060,7 @@ function boot(){
     indexData();
    
     loadOwned();
+    offerKept();
   });
 
   $('rider').addEventListener('change',function(){
@@ -1067,7 +1072,7 @@ function boot(){
   $('src').addEventListener('paste',function(){ var t=this; setTimeout(function(){ var v=t.value.trim(); if(SHEET_RE.test(v)&&!/\s/.test(v)) run(); },0); });
   $('edit').onclick=function(){ fold(false); $('src').focus(); };
   $('clear').onclick=function(){ fold(false); $('src').value=''; $('review').style.display='none';
-    FIXES={}; DSWAP=null; $('parse_msg').textContent=''; $('msg').textContent=''; };
+    FIXES={}; DSWAP=null; KEPT={id:null}; $('parse_msg').textContent=''; $('msg').textContent=''; };
   $('save').onclick=save;
   $('rk_yes').onclick=function(){ answerOrder(ORDER==='yes'?null:'yes'); };
   $('rk_no').onclick=function(){ answerOrder('no'); };
@@ -1621,6 +1626,7 @@ function run(){
   renderReview();
   clearTimeout(MISS_T); MISS_T=setTimeout(noteMisses,8000);
   $('review').style.display='block';
+  $('kept').hidden=true; keepList();
   fold(true);
   askOrder();
 }
@@ -1924,6 +1930,7 @@ function unresolved(){
   return (ROWS.fix||[]).filter(function(r){ return !r.c&&!r.dup; }).length;
 }
 function tally(){
+  keepSoon();
   var n=chosen().length, left=unresolved(), sm=sumOf(plans());
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
@@ -1940,6 +1947,40 @@ function tally(){
 // hand, so they show on Admin (Carter, 2026-12-25). Sent once the list has sat
 // for a bit, and again on save, when it has changed; a failure costs nothing.
 var MISS_SENT='', MISS_T=0;
+// The list itself, kept on the site from the moment it is read (Carter, 2026-12-26: "save an
+// import as soon as it is uploaded so if something fails we still have the data"), with the
+// rides matched by hand. One row a list; done once it is on the count (worker.js, 650).
+var KEPT={id:null,sig:'',done:false}, KEEPING=Promise.resolve(), KEEP_T=0;
+function keepList(state,more){
+  var text=$('src').value, rider=$('rider').value, sig=rider+'\u0000'+text+'\u0000'+JSON.stringify(FIXES);
+  if(!rider||!text.trim()||(!state&&(sig===KEPT.sig||KEPT.done&&!chosen().length))) return KEEPING;
+  if(KEPT.rider!==rider||KEPT.done&&KEPT.text!==text) KEPT={id:null};
+  KEPT.sig=sig; KEPT.text=text; KEPT.rider=rider; KEPT.done=state==='done';
+  var row=KEPT, body=Object.assign({user:rider,text:text,picks:FIXES,lines:PARSED.length,chosen:chosen().length,state:state||'read'},more||{});
+  return KEEPING=KEEPING.then(function(){
+    body.id=row.id;
+    return api('POST','/api/import-list',body).then(function(r){ row.id=r.id; },function(){ row.sig=''; });
+  });
+}
+function keepSoon(){ clearTimeout(KEEP_T); KEEP_T=setTimeout(function(){ keepList(); },1200); }
+// A list read here before that never got onto the count: offered again.
+function offerKept(){
+  var rider=$('rider').value, box=$('kept'); box.hidden=true;
+  if(!rider) return;
+  fetch('/api/import-list?user='+encodeURIComponent(rider),{cache:'no-store',credentials:'same-origin'})
+    .then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      var l=j&&j.list; if(!l||$('rider').value!==rider||$('src').value.trim()) return;
+      $('kept_t').textContent=(l.state==='read'?'Your last list wasn\u2019t added':'Your last list didn\u2019t finish saving');
+      $('kept_d').textContent=(l.lines||0).toLocaleString()+' line'+(l.lines===1?'':'s')+' from '+new Date(l.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})
+        +(l.state==='read'?'.':'. Open it and press Add to count. Nothing doubles.');
+      $('kept_open').onclick=function(){
+        box.hidden=true; FIXES=l.picks||{}; $('src').value=l.text;
+        KEPT={id:l.id,rider:rider,text:l.text,done:false,sig:rider+'\u0000'+l.text+'\u0000'+JSON.stringify(FIXES)}; run();
+      };
+      $('kept_no').onclick=function(){ box.hidden=true; api('DELETE','/api/import-list',{user:rider,id:l.id}).catch(function(){}); };
+      box.hidden=false;
+    }).catch(function(){});
+}
 function noteMisses(){
   if(!ME) return;
   var lines=(ROWS.fix||[]).filter(function(r){ return !r.dup&&r.src&&r.src.name; }).map(function(r){
@@ -1984,9 +2025,18 @@ function saveCredits(after, asked){
       (left?('\n\n'+left+' line'+(left===1?'':'s')+' still have no ride picked and will NOT go in. '
              +'They stay on screen — nothing is lost if you cancel and finish them first.'):''))) return;
   $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Adding…';
-  var added=0, last=null;
+  clearTimeout(KEEP_T); keepList('saving');
+  var added=0, last=null, tries=0;
+  // Again by itself, twice, when it was the connection or the site and not the list. It
+  // reads the count first every time, so what did go in is never added twice.
+  var go=function(){ return addAll().catch(function(e){
+    if(tries>=2||(e&&e.status&&e.status<500)) throw e;
+    tries++; $('msg').textContent='That didn\u2019t go through. Trying again…';
+    return new Promise(function(r){ setTimeout(r,tries*2500); }).then(go);
+  }); };
+  var addAll=function(){
   // The count as it stands this second, then what the list has that it doesn't.
-  loadHave(rider).then(function(){
+  return loadHave(rider).then(function(){
     var dated=[], bare=[];
     plans().forEach(function(x){
       Object.keys(x.p.days).forEach(function(d){ dated.push({c:x.c.id,d:d,n:x.p.days[d]}); });
@@ -2003,13 +2053,16 @@ function saveCredits(after, asked){
       if(parts.length>1) $('msg').textContent='Adding… '+Math.round(i/parts.length*100)+'%';
       return api('POST','/api/rides',{user:rider,d:null,bulk:true,entries:es}).then(function(r){ added+=r.added; last=r; });
     }); },Promise.resolve());
-  }).then(function(){
+  }); };
+  go().then(function(){
+    keepList('done',{added:added});
     $('msg').className='msg ok';
     $('msg').innerHTML='Added '+(added>n||!n?pl(added,'ride')+(n?' on '+pl(n,'new coaster'):''):pl(n,'coaster'))+'. '+(last?'Now on <b>'+
       last.credits.toLocaleString()+'</b> credits. ':'')+'<a href="/user/'+encodeURIComponent(rider)+'/credits">See the list →</a>';
     return loadHave(rider).catch(function(){}).then(function(){ if(after) return after(); run(); });
   }).catch(function(e){
-    var m=String(e.message||e)+(added?' '+pl(added,'ride')+' went in; press Add again and only the rest is added.':'');
+    keepList('failed',{error:String(e&&e.message||e),added:added});
+    var m='Couldn\u2019t save: '+String(e.message||e)+' Your list is kept, so press Add to count again, now or later.'+(added?' '+pl(added,'ride')+' went in; press Add again and only the rest is added.':'');
     return loadHave(rider).catch(function(){}).then(function(){ run(); $('msg').className='msg bad'; $('msg').textContent=m; });
   });
 }

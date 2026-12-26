@@ -190,6 +190,10 @@
     </div>
     <p class="adsub" id="mssub"></p>
     <div class="adwho" id="misses"><div class="pvmsg">Loading&hellip;</div></div>
+    <!-- Lists read on Import that never got onto a count (Carter, 2026-12-26). -->
+    <div class="adhead adgh"><h2>Unfinished imports</h2></div>
+    <p class="adsub">Lists riders read on Import that haven&rsquo;t gone onto their count. Newest first.</p>
+    <div class="adwho" id="ilists"><div class="pvmsg">Loading&hellip;</div></div>
     <!-- Page views (Carter, 2026-12-21: "can you build cloudflare stats into
          /admin?"). Cloudflare's own count of page loads; never who. -->
     <div class="adhead adgh">
@@ -366,7 +370,7 @@ fetch('/api/admin/overview', { credentials: 'same-origin' })
   .then(function(x){
     if (x.status === 401) { $('gate').innerHTML = 'Admins only. <a href="/account" style="color:var(--accent2)">Sign in</a> with an admin account to see this.'; return; }
     if (!x.d || !x.d.ok) { $('gate').textContent = (x.d && x.d.error) || 'Couldn\u2019t load the dashboard.'; return; }
-    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7); visits(); misses();
+    DATA = x.d; $('gate').hidden = true; $('dash').hidden = false; draw(); growth(); pageViews(7); visits(); misses(); lists();
   })
   .catch(function(){ $('gate').textContent = 'Couldn\u2019t load the dashboard.'; });
 // Page views: Cloudflare's count by page (worker adminTraffic).
@@ -426,10 +430,32 @@ function misses(){
     if (!d.ok) throw new Error(d.error || ''); MISS = d.rows; drawMisses();
   }).catch(function(e){ $('misses').innerHTML = '<div class="pvmsg">' + esc((e && e.message) || 'Couldn\u2019t load these.') + '</div>'; });
 }
+function lists(){
+  fetch('/api/admin/import-lists', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    if (!d.ok) throw new Error(d.error || '');
+    var row = function(r){
+      return '<div class="admrow"><a class="nm" href="/user/' + encodeURIComponent(r.user_slug) + '">' + esc(r.name) + '<small>' + nf(r.lines || 0) + ' lines</small></a>'
+        + '<button type="button" class="msdone" data-list="' + r.id + '">See list</button>'
+        + '<span class="meta">' + (r.state === 'read' ? 'Never pressed Add' : 'Save failed' + (r.error ? ': ' + esc(r.error) : '')) + ' &middot; ' + ago(when(r.at)) + '</span></div>';
+    };
+    KEEP.ilists = { title: 'Unfinished imports', html: '<div class="adwho">' + d.rows.map(row).join('') + '</div>' };
+    $('ilists').innerHTML = d.rows.length ? d.rows.slice(0, 10).map(row).join('') + (d.rows.length > 10 ? '<button type="button" class="admmore" data-pop="ilists">+' + nf(d.rows.length - 10) + ' more</button>' : '')
+      : '<div class="pvmsg">None. Every list went in.</div>';
+  }).catch(function(e){ $('ilists').innerHTML = '<div class="pvmsg">' + esc((e && e.message) || 'Couldn\u2019t load these.') + '</div>'; });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-list]'); if (!b) return;
+  b.disabled = true;
+  fetch('/api/admin/import-lists?id=' + b.dataset.list, { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    if (!d.ok) throw new Error(d.error || '');
+    KEEP.ilist = { title: d.name + '\u2019s list', html: '<pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px 14px;font-size:.85rem">' + esc(d.text) + '</pre>' };
+    openPop('ilist');
+  }).catch(function(){}).then(function(){ b.disabled = false; });
+});
 $('mstab').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !MISS) return; MTAB = b.dataset.m;
   this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); drawMisses(); });
 document.addEventListener('click', function(e){
-  var b = e.target.closest && e.target.closest('.msdone'); if (!b) return;
+  var b = e.target.closest && e.target.closest('.msdone[data-k]'); if (!b) return;
   var k = b.dataset.k, c = b.dataset.c ? +b.dataset.c : null; b.disabled = true;
   fetch('/api/admin/import-misses', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k: k, c: c }) })
     .then(function(r){ if (!r.ok) throw 0; MISS = MISS.filter(function(r){ return !(r.k === k && (r.coaster_id || null) === c); });
