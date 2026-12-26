@@ -11,6 +11,11 @@
 "qid": "Q798461"
 },
 {
+"coaster_id": 453,
+"method": "name+coords",
+"qid": "Q1147558"
+},
+{
 "coaster_id": 1264,
 "method": "name+coords",
 "qid": "Q1509287"
@@ -24,6 +29,21 @@
 "coaster_id": 5212,
 "method": "name+park",
 "qid": "Q38252218"
+},
+{
+"coaster_id": 7570,
+"method": "name+park",
+"qid": "Q2177877"
+},
+{
+"coaster_id": 7571,
+"method": "name+park",
+"qid": "Q2177877"
+},
+{
+"coaster_id": 7572,
+"method": "name+park",
+"qid": "Q2177877"
 },
 {
 "coaster_id": 5358,
@@ -1018,7 +1038,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -1442,7 +1462,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Morgan"
 },
 "type": {
 "cites_rcdb": false,
@@ -2802,7 +2822,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -5202,6 +5222,25 @@
 "osm": null,
 "qid": "Q7825974"
 },
+"352": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Custom Coasters International"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Outlaw",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7112112"
+},
 "354": {
 "captainCoaster": null,
 "facts": {
@@ -5926,7 +5965,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -6382,20 +6421,6 @@
 "osm": null,
 "qid": "Q2327873"
 },
-"453": {
-"captainCoaster": null,
-"facts": {
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Wood"
-}
-},
-"label": "Thunderbolt",
-"method": "name+coords",
-"osm": null,
-"qid": "Q1127968"
-},
 "454": {
 "captainCoaster": null,
 "facts": {
@@ -6543,13 +6568,18 @@
 "460": {
 "captainCoaster": null,
 "facts": {
+"dur": {
+"cites_rcdb": false,
+"prec": null,
+"v": 89
+},
 "h": {
-"cites_rcdb": true,
+"cites_rcdb": false,
 "prec": null,
 "v": 116.5
 },
 "l": {
-"cites_rcdb": true,
+"cites_rcdb": false,
 "prec": null,
 "v": 935.0
 },
@@ -6560,24 +6590,19 @@
 },
 "opened": {
 "cites_rcdb": false,
-"prec": "day",
-"v": "2000-04-22"
+"prec": "year",
+"v": "1988"
 },
 "s": {
-"cites_rcdb": true,
-"prec": null,
-"v": 47.0
-},
-"type": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Steel"
+"v": 47.0
 }
 },
-"label": "Speed of Sound",
-"method": "name+park",
+"label": "Boomerang",
+"method": "approved",
 "osm": null,
-"qid": "Q2584850"
+"qid": "Q30742297"
 },
 "461": {
 "captainCoaster": null,
@@ -8699,6 +8724,25 @@
 "osm": null,
 "qid": "Q86664303"
 },
+"551": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Bolliger & Mabillard"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Diavlo",
+"method": "name+coords",
+"osm": null,
+"qid": "Q3026440"
+},
 "552": {
 "captainCoaster": null,
 "facts": {
@@ -9307,7 +9351,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -10947,6 +10991,14 @@
 "osm": null,
 "qid": "Q1602595"
 },
+"771": {
+"captainCoaster": null,
+"facts": {},
+"label": "Project X",
+"method": "name+park",
+"osm": null,
+"qid": "Q23663063"
+},
 "774": {
 "captainCoaster": null,
 "facts": {
@@ -11004,6 +11056,20 @@
 "osm": null,
 "qid": "Q574000"
 },
+"788": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Great Coasters International"
+}
+},
+"label": "Texas Stingray",
+"method": "name+coords",
+"osm": null,
+"qid": "Q81772169"
+},
 "792": {
 "captainCoaster": null,
 "facts": {},
@@ -11011,6 +11077,25 @@
 "method": "approved",
 "osm": null,
 "qid": "Q112659284"
+},
+"794": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Chance Rides"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Big Dipper",
+"method": "name+park",
+"osm": null,
+"qid": "Q4905579"
 },
 "795": {
 "captainCoaster": null,
@@ -12107,12 +12192,12 @@
 "qid": "Q466829"
 },
 "894": {
-"captainCoaster": null,
+"captainCoaster": "20",
 "facts": {
-"dur": {
+"closed": {
 "cites_rcdb": false,
-"prec": null,
-"v": 200
+"prec": "day",
+"v": "2017-11-05"
 },
 "h": {
 "cites_rcdb": false,
@@ -12132,7 +12217,7 @@
 "opened": {
 "cites_rcdb": false,
 "prec": "day",
-"v": "2018-09-13"
+"v": "1989-08-05"
 },
 "s": {
 "cites_rcdb": false,
@@ -12145,10 +12230,10 @@
 "v": "Steel"
 }
 },
-"label": "Eurosat - CanCan Coaster",
+"label": "Eurosat",
 "method": "name+park",
-"osm": "221049331",
-"qid": "Q63196746"
+"osm": null,
+"qid": "Q874877"
 },
 "895": {
 "captainCoaster": "177",
@@ -12487,7 +12572,7 @@
 },
 "label": "Big Loop",
 "method": "name+park",
-"osm": null,
+"osm": "129220891",
 "qid": "Q859001"
 },
 "905": {
@@ -12501,7 +12586,7 @@
 },
 "label": "Schweizer Bobbahn",
 "method": "approved",
-"osm": null,
+"osm": "306152180",
 "qid": "Q636491"
 },
 "906": {
@@ -12515,7 +12600,7 @@
 },
 "label": "Desert Race",
 "method": "name+park",
-"osm": null,
+"osm": "129220893",
 "qid": "Q833115"
 },
 "907": {
@@ -12534,7 +12619,7 @@
 },
 "label": "Flug der D\u00e4monen",
 "method": "name+park",
-"osm": null,
+"osm": "583342802",
 "qid": "Q15047841"
 },
 "908": {
@@ -12556,7 +12641,7 @@
 "facts": {},
 "label": "Indy-Blitz",
 "method": "name+park",
-"osm": null,
+"osm": "280441698",
 "qid": "Q1385523"
 },
 "910": {
@@ -12570,7 +12655,7 @@
 },
 "label": "Krake",
 "method": "name+park",
-"osm": null,
+"osm": "2252820574",
 "qid": "Q291124"
 },
 "911": {
@@ -12589,7 +12674,7 @@
 },
 "label": "Limit",
 "method": "name+park",
-"osm": null,
+"osm": "10917549056",
 "qid": "Q2202814"
 },
 "914": {
@@ -12779,17 +12864,11 @@
 },
 "927": {
 "captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Intamin"
-}
-},
+"facts": {},
 "label": "Speed",
 "method": "name+park",
 "osm": null,
-"qid": "Q137556851"
+"qid": "Q28840930"
 },
 "929": {
 "captainCoaster": null,
@@ -14045,6 +14124,20 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q689345"
+},
+"1020": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+}
+},
+"label": "Boomerang",
+"method": "name+park",
+"osm": null,
+"qid": "Q4943492"
 },
 "1022": {
 "captainCoaster": null,
@@ -17725,7 +17818,7 @@
 },
 "label": "Colossos - Kampf der Giganten",
 "method": "name+park",
-"osm": null,
+"osm": "129108250",
 "qid": "Q449936"
 },
 "1596": {
@@ -18062,6 +18155,14 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q113499145"
+},
+"1620": {
+"captainCoaster": null,
+"facts": {},
+"label": "Barracuda Strike",
+"method": "name+coords",
+"osm": null,
+"qid": "Q139073042"
 },
 "1623": {
 "captainCoaster": null,
@@ -19324,7 +19425,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "opened": {
 "cites_rcdb": true,
@@ -19744,25 +19845,6 @@
 "method": "name+park",
 "osm": "9830054979",
 "qid": "Q546991"
-},
-"1851": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Chance Rides"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Big Dipper",
-"method": "name+park",
-"osm": null,
-"qid": "Q4905579"
 },
 "1856": {
 "captainCoaster": null,
@@ -20374,6 +20456,25 @@
 "method": "name+park",
 "osm": "2875931547",
 "qid": "Q42307228"
+},
+"1983": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Vekoma"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Mayan Mindbender",
+"method": "name+coords",
+"osm": "6508657491",
+"qid": "Q2112754"
 },
 "1985": {
 "captainCoaster": null,
@@ -21277,16 +21378,16 @@
 "2344": {
 "captainCoaster": null,
 "facts": {
-"manu": {
+"type": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Vekoma"
+"v": "Steel"
 }
 },
-"label": "Balagos \u2013 Flying Flame",
+"label": "Tornado",
 "method": "name+park",
 "osm": null,
-"qid": "Q137557115"
+"qid": "Q2522445"
 },
 "2345": {
 "captainCoaster": null,
@@ -21474,6 +21575,20 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q601002"
+},
+"2550": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "MACK Rides"
+}
+},
+"label": "Zmey Gorynych",
+"method": "name+park",
+"osm": null,
+"qid": "Q98934637"
 },
 "2579": {
 "captainCoaster": null,
@@ -22025,7 +22140,7 @@
 }
 },
 "label": "Havana Spinning Adventure",
-"method": "name+coords",
+"method": "name+park",
 "osm": null,
 "qid": "Q122460559"
 },
@@ -22288,7 +22403,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -22557,20 +22672,6 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q7958638"
-},
-"3756": {
-"captainCoaster": null,
-"facts": {
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Wood"
-}
-},
-"label": "Cyclone",
-"method": "name+park",
-"osm": null,
-"qid": "Q30609857"
 },
 "3773": {
 "captainCoaster": null,
@@ -22940,25 +23041,6 @@
 "osm": null,
 "qid": "Q6726029"
 },
-"4084": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Great Coasters International"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Wood"
-}
-},
-"label": "Wood Coaster (Mountain Flyer)",
-"method": "name+coords",
-"osm": null,
-"qid": "Q15047501"
-},
 "4114": {
 "captainCoaster": null,
 "facts": {
@@ -23087,20 +23169,6 @@
 "osm": null,
 "qid": "Q26272007"
 },
-"4162": {
-"captainCoaster": null,
-"facts": {
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Tornado",
-"method": "name+park",
-"osm": null,
-"qid": "Q2522445"
-},
 "4183": {
 "captainCoaster": null,
 "facts": {},
@@ -23220,7 +23288,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 }
 },
 "label": "Star Jet",
@@ -23652,14 +23720,6 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q21037241"
-},
-"4312": {
-"captainCoaster": null,
-"facts": {},
-"label": "Rasender Roland",
-"method": "name+park",
-"osm": "748170122",
-"qid": "Q2131867"
 },
 "4316": {
 "captainCoaster": null,
@@ -24583,20 +24643,6 @@
 "osm": null,
 "qid": "Q1427260"
 },
-"4567": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Vekoma"
-}
-},
-"label": "Boomerang",
-"method": "name+park",
-"osm": null,
-"qid": "Q4943492"
-},
 "4571": {
 "captainCoaster": null,
 "facts": {
@@ -24618,20 +24664,6 @@
 "method": "name+park",
 "osm": null,
 "qid": "Q98933691"
-},
-"4580": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "MACK Rides"
-}
-},
-"label": "Zmey Gorynych",
-"method": "name+park",
-"osm": null,
-"qid": "Q98934637"
 },
 "4581": {
 "captainCoaster": null,
@@ -24688,21 +24720,16 @@
 "4587": {
 "captainCoaster": null,
 "facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Zamperla"
-},
 "type": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Steel"
+"v": "Wood"
 }
 },
 "label": "Thunderbolt",
 "method": "approved",
-"osm": "405891528",
-"qid": "Q17033480"
+"osm": null,
+"qid": "Q1500904"
 },
 "4592": {
 "captainCoaster": null,
@@ -24924,64 +24951,6 @@
 "osm": null,
 "qid": "Q1516621"
 },
-"4634": {
-"captainCoaster": null,
-"facts": {
-"dur": {
-"cites_rcdb": false,
-"prec": null,
-"v": 89
-},
-"h": {
-"cites_rcdb": false,
-"prec": null,
-"v": 116.5
-},
-"l": {
-"cites_rcdb": false,
-"prec": null,
-"v": 935.0
-},
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Vekoma"
-},
-"opened": {
-"cites_rcdb": false,
-"prec": "year",
-"v": "1988"
-},
-"s": {
-"cites_rcdb": false,
-"prec": null,
-"v": 47.0
-}
-},
-"label": "Boomerang",
-"method": "approved",
-"osm": null,
-"qid": "Q30742297"
-},
-"4640": {
-"captainCoaster": null,
-"facts": {
-"manu": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Vekoma"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Steel"
-}
-},
-"label": "Mayan Mindbender",
-"method": "name+coords",
-"osm": "6508657491",
-"qid": "Q2112754"
-},
 "4649": {
 "captainCoaster": null,
 "facts": {
@@ -25036,7 +25005,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -25295,6 +25264,235 @@
 "method": "approved",
 "osm": null,
 "qid": "Q1774843"
+},
+"7118": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Rock n' Roller Coaster",
+"method": "name+coords",
+"osm": null,
+"qid": "Q7354832"
+},
+"7168": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Rolling Thunder",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1139712"
+},
+"7170": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Arrow Development"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Lightnin' Loops",
+"method": "name+coords",
+"osm": null,
+"qid": "Q1959921"
+},
+"7174": {
+"captainCoaster": null,
+"facts": {
+"h": {
+"cites_rcdb": false,
+"prec": null,
+"v": 179.0
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 73.0
+}
+},
+"label": "The Rattler",
+"method": "name+park",
+"osm": null,
+"qid": "Q18631696"
+},
+"7175": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "2009-11-01"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Dinn Corporation"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "day",
+"v": "1990-03-17"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Texas Giant",
+"method": "name+park",
+"osm": null,
+"qid": "Q141251805"
+},
+"7176": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Custom Coasters International"
+},
+"opened": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2014"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Medusa",
+"method": "name+park",
+"osm": null,
+"qid": "Q6807346"
+},
+"7246": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Batman & Robin: The Chiller",
+"method": "name+coords",
+"osm": null,
+"qid": "Q167509"
+},
+"7285": {
+"captainCoaster": null,
+"facts": {
+"h": {
+"cites_rcdb": true,
+"prec": null,
+"v": 20.0
+},
+"l": {
+"cites_rcdb": false,
+"prec": null,
+"v": 32.8
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Sunkid"
+},
+"opened": {
+"cites_rcdb": true,
+"prec": "month",
+"v": "2006-04"
+},
+"s": {
+"cites_rcdb": false,
+"prec": null,
+"v": 24.9
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Butterfly",
+"method": "name+park",
+"osm": null,
+"qid": "Q141638415"
+},
+"7500": {
+"captainCoaster": null,
+"facts": {
+"closed": {
+"cites_rcdb": false,
+"prec": "year",
+"v": "2011"
+},
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Eurostar",
+"method": "name+park",
+"osm": null,
+"qid": "Q1374491"
+},
+"7569": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "B. A. Schiff & Associates"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Steel"
+}
+},
+"label": "Mini-Comet",
+"method": "name+park",
+"osm": null,
+"qid": "Q15047526"
+},
+"7588": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Cyclone",
+"method": "name+park",
+"osm": null,
+"qid": "Q30609857"
 }
 },
 "records": {
@@ -29974,7 +30172,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "TOGO"
+"v": "Roller Coaster Corporation of America"
 },
 "type": {
 "cites_rcdb": false,
@@ -32860,7 +33058,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -35859,7 +36057,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 }
 },
 "Q30644596": {
@@ -39620,7 +39818,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -39957,7 +40155,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Arrow Dynamics"
+"v": "Morgan"
 },
 "type": {
 "cites_rcdb": false,
@@ -39969,7 +40167,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -40061,7 +40259,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -40685,7 +40883,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "type": {
 "cites_rcdb": false,
@@ -41922,7 +42120,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "E&F Miler Industries"
+"v": "E&F Miler"
 },
 "opened": {
 "cites_rcdb": true,
@@ -43669,5 +43867,5 @@
 }
 }
 },
-"retrieved": "2026-12-20"
+"retrieved": "2026-12-26"
 }

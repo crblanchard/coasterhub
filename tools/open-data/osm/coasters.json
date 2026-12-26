@@ -5215,14 +5215,14 @@
 },
 {
 "id": 9040056561,
-"lat": 48.2636314,
-"lon": 7.7241075,
+"lat": 48.2636434,
+"lon": 7.7241282,
 "tags": {
 "attraction": "roller_coaster",
-"manufacturer": "MACK Rides",
+"indoor": "yes",
 "min_height": "1",
 "name": "Arthur",
-"tourism": "attraction",
+"roller_coaster": "station",
 "website:de": "https://www.europapark.de/de/freizeitpark/attraktionen/arthur",
 "wheelchair": "yes",
 "wikidata": "Q14475699",
@@ -11156,12 +11156,30 @@
 "lat": 48.2637537,
 "lon": 7.7239998,
 "tags": {
+"alt_name": "ARTHUR",
 "attraction": "roller_coaster",
+"capacity": "12",
+"duration": "00:04:30",
+"length": "505",
+"manufacturer": "Mack Rides GmbH & Co KG",
+"manufacturer:wikidata": "Q566832",
+"maxspeed": "31",
+"min_age": "4",
+"min_height": "1",
 "name": "Arthur",
+"name:etymology:wikipedia": "de:Arthur und die Minimoys",
+"name:etymology:wikipedia:fr": "fr:Arthur et les Minimoys (film)",
 "roller_coaster:type": "powered_coaster",
-"type": "site",
+"start_date": "2014-07-30",
+"tourism": "attraction",
+"type": "route",
 "website:de": "https://www.europapark.de/de/freizeitpark/attraktionen/arthur",
-"wikidata": "Q14475699"
+"wheelchair": "yes",
+"wikidata": "Q14475699",
+"wikimedia_commons": "Category:Arthur (Europa-Park)",
+"wikipedia": "de:Arthur_(Europa-Park)",
+"wikipedia:fr": "fr:Arthur (Europa-Park)",
+"year_of_construction": "2012-11-13..2014-06-17"
 },
 "type": "relation"
 },
@@ -11644,7 +11662,7 @@
 },
 {
 "id": 22754616,
-"lat": 49.1329487,
+"lat": 49.1329491,
 "lon": 2.5737773,
 "tags": {
 "attraction": "roller_coaster",
@@ -14037,7 +14055,7 @@
 "name": "Wild Thing",
 "roller_coaster": "station",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/wild-thing",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/wild-thing/",
 "wikidata": "Q1714470",
 "wikipedia": "en:Wild Thing (Valleyfair)"
 },
@@ -18402,29 +18420,6 @@
 "attraction": "roller_coaster",
 "name": "Iron Shark",
 "tourism": "attraction"
-},
-"type": "way"
-},
-{
-"id": 472671743,
-"lat": 34.4215603,
-"lon": -118.5933954,
-"tags": {
-"attraction": "roller_coaster",
-"building": "yes",
-"building:use": "auditorium",
-"ele": "369.9",
-"height": "11.7",
-"lacounty:ain": "2826007016",
-"lacounty:bld_id": "382708976349",
-"name": "X2",
-"operator": "Six Flags",
-"operator:wikidata": "Q824278",
-"start_date": "1970",
-"tourism": "attraction",
-"website": "https://www.sixflags.com/magicmountain/attractions/x2-coaster",
-"wikidata": "Q290976",
-"wikipedia": "en:X2 (roller coaster)"
 },
 "type": "way"
 },
@@ -25445,7 +25440,7 @@
 "name": "High Roller",
 "roller_coaster": "station",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/high-roller",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/high-roller/",
 "wikidata": "Q1617834",
 "wikipedia": "en:High Roller (Valleyfair)"
 },
@@ -25462,7 +25457,7 @@
 "name": "Corkscrew",
 "roller_coaster": "station",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/corkscrew",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/corkscrew/",
 "wikidata": "Q570734",
 "wikipedia": "en:Corkscrew (Valleyfair)"
 },
@@ -25480,7 +25475,7 @@
 "name": "Steel Venom",
 "roller_coaster": "station",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/steel-venom",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/steel-venom/",
 "wikidata": "Q2335791",
 "wikipedia": "en:Steel Venom (Valleyfair)"
 },
@@ -25497,7 +25492,7 @@
 "name": "Renegade",
 "roller_coaster": "station",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/renegade",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/renegade/",
 "wikidata": "Q1760009",
 "wikipedia": "en:Renegade (roller coaster)"
 },
@@ -25514,7 +25509,7 @@
 "name": "Excalibur",
 "roller_coaster": "station",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/excalibur",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/excalibur/",
 "wikidata": "Q1383424",
 "wikipedia": "en:Excalibur (Valleyfair)"
 },
@@ -25571,7 +25566,7 @@
 "barrier": "fence",
 "name": "Cosmic Coaster",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/cosmic-coaster",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/cosmic-coaster/",
 "wikidata": "Q5174058",
 "wikipedia": "en:Cosmic Coaster (Valleyfair)"
 },
@@ -25586,7 +25581,7 @@
 "minimum_height_requirement": "44\"",
 "name": "Mad Mouse",
 "tourism": "attraction",
-"website": "https://www.valleyfair.com/play/rides/mad-mouse",
+"website": "https://valleyfair.enchantedparks.com/rides-and-experiences/attractions/mad-mouse/",
 "wikidata": "Q28458584",
 "wikipedia": "en:Mad Mouse (Valleyfair)"
 },
