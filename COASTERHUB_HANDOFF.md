@@ -7526,4 +7526,5 @@ total for now ("keep it for now please"); taking them out was only wondered abou
 
 **Credits tab (Carter, 2026-12-26).** The rider's three numbers are one per line on phones too, under the name. Most ridden,
 most visited and biggest day sit above the search and filters at every size: slim strips, stacked on a phone, no sideways
-scroll. They stay put in all three views and while filtering, because hiding them would move the search box mid-typing.
+scroll. They stay put in all three views and while filtering, because hiding them would move the search box mid-typing. No
+photo credit on them, Carter's call knowing the licences ask for one ("for now it's fine"); the coaster and park pages carry it.

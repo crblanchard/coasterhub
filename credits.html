@@ -110,12 +110,11 @@
   .tops b{font-family:var(--display);font-weight:850;font-stretch:115%;font-size:1.12rem;line-height:1.2;letter-spacing:-.02em;margin:1px 0 2px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tops .v{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tops .by{position:absolute!important;top:6px;right:10px;max-width:50%;font-size:.6rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* Light mode: a pale fade and dark text, so they don't sit there as three dark slabs (Carter, 2026-12-26). */
   :root[data-theme="light"] .tops button{background-color:#dcebf6;color:var(--fg)}
   :root[data-theme="light"] .tops button::after{background-image:linear-gradient(to right,rgba(246,250,253,.95),rgba(246,250,253,.82) 50%,rgba(246,250,253,.4))}
   :root[data-theme="light"] .tops button > span,:root[data-theme="light"] .tops button > b{text-shadow:0 0 4px rgba(255,255,255,.9)}
-  :root[data-theme="light"] .tops .k,:root[data-theme="light"] .tops .by{opacity:1}
+  :root[data-theme="light"] .tops .k{opacity:1}
   .tops button:hover{border-color:var(--accent2)}
   @media (max-width:680px){
     .tops{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -722,8 +721,8 @@ function drawTops(){
       var steps=[CoasterHub.photoSize(f.thumb||f.url,500), f.thumb, f.url].filter(function(v,n,a){ return v && a.indexOf(v)===n; });
       var img=new Image(); img.alt=''; img.referrerPolicy='no-referrer';
       img.onload=function(){ b.insertBefore(img,b.firstChild); requestAnimationFrame(function(){ img.className='in'; });
-        // The photo's licence asks for its name.
-        if(f.author){ var s=document.createElement('span'); s.className='by'; s.textContent='Photo: '+f.author; b.appendChild(s); } };
+        // No name on the strip (Carter, 2026-12-26); it is on the coaster's or park's page, and on hover here.
+        if(f.author) b.title='Photo: '+f.author; };
       img.onerror=function(){ steps.shift(); if(steps[0]) img.src=steps[0]; };
       img.src=steps[0];
     }).catch(function(){});
