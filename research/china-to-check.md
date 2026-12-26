@@ -43,7 +43,7 @@ Carter confirms these against RCDB, by screenshots in chat or on the private art
 205. Shenyang Forest Park (Expo Garden) 沈阳森林乐园 | Shenyang, Liaoning | Suspended coaster (800 m long, 32 m high, 80 km/h), opened 2009 | news + guide page | https://news.sina.com.cn/c/2009-08-04/144716065192s.shtml
 206. Wanquan Amusement Park 沈阳万泉游乐场 | Shenyang, Liaoning | Three Ring Coaster (3环成人过山车) | guide page | https://gs.ctrip.com/html5/you/sight/shenyang155/1410537.html
 51. Ankang Happy World 欢乐世界 | Ankang, Shaanxi | Six Ring Coaster (六环过山车) | 32.7115,108.9692 | guide page + map | https://www.elanyun.cn/jingqujieshao/13968.html
-19. Qinling Happy World 秦岭欢乐世界 | Xi'an, Shaanxi | Four Ring Coaster (33.5 m high, 688 m long, 75 km/h); spinning coaster; family coaster | 34.049,108.8536 | guide page + map
+19. **ADDED (639)** Qinling Happy World 秦岭欢乐世界 | Xi'an, Shaanxi | Four Ring Coaster (33.5 m high, 688 m long, 75 km/h); spinning coaster; family coaster | 34.049,108.8536 | guide page + map
 53. Garden Expo Happy World 园博园欢乐世界 | Changqing, Jinan, Shandong | Six Ring Coaster (蓝魔战龙极速六环过山车, 720 m, 80 km/h) | 36.541,116.8072 | guide page + map | https://m.dahepiao.com/jingqulvyou1/20220422243518.html
 101. Dezhou Amusement Park 德州游乐园 | Dezhou, Shandong | One coaster, opened 2004, taken down in 2024 | 37.4469,116.2963 | guide page + map | https://baike.baidu.com/item/德州游乐园/7382097
 20. **ADDED (638)** Penglai Euro Park Dreamland 蓬莱欧乐堡梦幻世界 | Penglai, Shandong | Tornado (龙卷风, the biggest); Galaxy Coaster (星空, indoor); White Horse Coaster (白马); Mine Coaster (矿山小镇); Children Coaster | 37.81442,120.78536 | guide page | https://yantai.dzwww.com/lvyou/202208/t20220826_10724573.htm
