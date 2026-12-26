@@ -5782,7 +5782,8 @@
         out.push({ k: k, t: t, sub: sub, c: (extra && extra.c) || null, h: href, n: n, ini: initials(n), gone: !!(extra && extra.gone), bonus: !!(extra && extra.bonus),
                    was: (extra && extra.was) || null, moved: (extra && extra.moved) || null,
                    w: words(t, extra && extra.ctx).concat(extra && extra.city ? norm(extra.city).split(" ") : []),
-                   city: extra && extra.city ? norm(extra.city) : "" });
+                   city: extra && extra.city ? norm(extra.city) : "",
+                   slug: extra && extra.slug ? norm(extra.slug).replace(/ /g, "") : "" });
       };
       // ...and the place's initials, which is how people write parks: "sfdk".
       function words(t, ctx) {
@@ -5848,7 +5849,7 @@
       Object.keys(makers).forEach(function (m) { add("maker", m, makers[m] + " coaster" + (makers[m] === 1 ? "" : "s"), makerHref(m)); });
       Object.keys(models).forEach(function (k) { var x = models[k]; add("model", x.mo, x.m + " \u00b7 " + x.n, makerHref(x.m, x.mo), { ctx: x.m }); });
       Object.keys(locs).forEach(function (r) { add("loc", r, locs[r] + " park" + (locs[r] === 1 ? "" : "s"), locationHref(r)); });
-      users.forEach(function (u) { if (u && u.slug) add("rider", u.name || u.slug, "@" + u.slug, userPageHref(u.slug, "profile")); });
+      users.forEach(function (u) { if (u && u.slug) add("rider", u.name || u.slug, "@" + u.slug, userPageHref(u.slug, "profile"), { slug: u.slug }); });
       return out;
     });
     return searchIndex;
@@ -5962,6 +5963,11 @@
       if (it.city && (sc < 0 || sc > 2.2)) {
         if (it.city === nq) sc = 2.2;
         else if (cityHit(it.city, nq)) sc = sc < 0 ? 2.8 : Math.min(sc, 2.8);
+      }
+      // A rider by their @handle too (Carter, 2026-12-26: "minnesota" missed Mason, @minnesotacoast...).
+      if (it.slug && cq.length >= 2 && (sc < 0 || sc > 1)) {
+        var at = it.slug.indexOf(cq), hs = it.slug === cq ? 0 : at === 0 ? 1.2 : at > 0 && cq.length >= 3 ? 4 : -1;
+        if (hs >= 0) sc = sc < 0 ? hs : Math.min(sc, hs);
       }
       if (sc >= 0) { hits.push({ it: it, sc: sc }); seenH[it.h] = 1; }
     });
