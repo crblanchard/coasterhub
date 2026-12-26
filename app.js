@@ -1886,6 +1886,12 @@
         if (!j) return;
         WAITING = j;
         document.querySelectorAll(".acctlink.on").forEach(drawWaiting);
+        // The same numbers on the Account menu's review buttons (profile-edit.js).
+        document.querySelectorAll("[data-wait]").forEach(function (b) {
+          var k = b.getAttribute("data-wait"), n = j[k], was = b.querySelector(".wbn");
+          if (was) was.remove();
+          if (n) b.insertAdjacentHTML("beforeend", '<span class="wbn ' + (k === "photos" ? "ph" : "co") + '">' + (n > 99 ? "99+" : n) + "</span>");
+        });
       }).catch(function () {});
     }, 300);
   }

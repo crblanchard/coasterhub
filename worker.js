@@ -1179,7 +1179,8 @@ async function fcmAuth(env) {
 
 // To every phone of every rider in `slugs`. `url` is a path on the site the
 // app opens when the notification is tapped.
-async function sendPush(env, slugs, { title, body, url }) {
+// `thread`: notifications sharing one stack together on an iPhone.
+async function sendPush(env, slugs, { title, body, url, thread }) {
   if (!env.FCM_SERVICE_ACCOUNT || !slugs.length) return { sent: 0 };
   let rows = [];
   try {
@@ -1199,7 +1200,7 @@ async function sendPush(env, slugs, { title, body, url }) {
       method: "POST",
       headers: { authorization: "Bearer " + auth.token, "content-type": "application/json" },
       body: JSON.stringify({ message: { token: r.token, notification: { title, body },
-        data: { url: url || "/" }, apns: { payload: { aps: { sound: "default" } } } } }),
+        data: { url: url || "/" }, apns: { payload: { aps: thread ? { sound: "default", "thread-id": thread } : { sound: "default" } } } } }),
     });
     if (res.ok) { sent++; continue; }
     console.error("FCM send failed", res.status, await res.clone().text().catch(() => ""));
@@ -1359,6 +1360,10 @@ async function pushAdmins(env, kind, actor, subject, n, skip, detail) {
   let admins = [];
   try { admins = (await env.DB.prepare("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL").all()).results.map(r => r.slug); }
   catch (e) { return; }
+  // Something to act on (Carter, 2026-12-26: "separate these 'important' ones"):
+  // named for its page, opening it, in a stack of its own. An admin's own adds
+  // never reach the review, so those stay ordinary activity.
+  const todo = admins.includes(actor) ? null : ADMIN_TODO[kind];
   // Carter only (2026-12-09: "i just don't want him getting so much keep them
   // to me"): the other admins keep their admin rights, not the activity pushes.
   const to = env.ADMIN_PUSH_TO ? String(env.ADMIN_PUSH_TO).split(",") : ADMIN_PUSH_TO;   // env: the test harness
@@ -1370,10 +1375,13 @@ async function pushAdmins(env, kind, actor, subject, n, skip, detail) {
   const words = ADMIN_WORDS[kind] ? ADMIN_WORDS[kind](n, subject, actor) : kind.replace(/_/g, " ") + (subject ? ": " + subject : "");
   let body = "";
   try { body = await adminPushBody(env, kind, actor, detail); } catch (e) {}
-  await sendPush(env, admins, { title: who + " " + words, body: String(body || "Tap to see it").slice(0, 160), url: ADMIN_URLS[kind] || (actor ? "/user/" + actor : "/updates") });
+  await sendPush(env, admins, { title: (todo ? todo[0] + ": " : "") + who + " " + words, body: String(body || "Tap to see it").slice(0, 160),
+    url: (todo && todo[1]) || (actor ? "/user/" + actor : "/updates"), thread: todo ? "review" : "activity" });
 }
-// Where a tapped admin push opens, when it is not the rider's profile.
-const ADMIN_URLS = { fix: "/sources/review#fixes", photo: "/photo-review" };
+// The admin pushes that need something done: what the title opens with, and
+// where a tap goes (null: the rider's profile).
+const ADMIN_TODO = { photo: ["Photo review", "/photo-review"], coaster_added: ["Data review", "/sources/review#riderAdds"],
+  fix: ["Data review", "/sources/review#fixes"], report: ["Report", null] };
 
 // ---- Suggest a fix (494; Carter, 2026-12-17) --------------------------------
 // A rider flags wrong data on a coaster or park page; it lands on the Fixes tab

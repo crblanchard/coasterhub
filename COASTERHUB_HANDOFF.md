@@ -7492,3 +7492,7 @@ picture, from `/api/admin/waiting`; the coaster count is the Added by riders lis
 
 **"10 photos approved"** (Carter, 2026-12-26: "make it send after ~30 sec of no photo activity"): one push per rider, sent 25 seconds after the last approve or reject by anyone (Workers ends
 leftover work at 30), opening the coaster, or their page when it covers several. `photo_uploads.told` (664) marks what has been told; the 15-minute cron sends anything missed. Nothing for a rejection or your own photo.
+
+**Data review and the pushes that need doing** (Carter, 2026-12-26): "Sources review" is now "Data review" in everything read (the address is still /sources/review). In the Account menu admins get Admin, Data review,
+Photo review (with the waiting numbers), Change password, Sign out. Carter's phone: photo, coaster_added, fix and report pushes open with "Photo review:" / "Data review:" / "Report:", go to that page and
+stack apart from everyday activity (iOS thread-id `review` / `activity`; `ADMIN_TODO`). Still only to ADMIN_PUSH_TO, not Keltan. No app build needed.

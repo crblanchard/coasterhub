@@ -586,6 +586,10 @@ button,input,select,textarea{font-family:inherit}
   font-variant-numeric:tabular-nums;letter-spacing:0;box-shadow:0 0 0 2px var(--bg)}
 .acctlink .wb.co{right:-8px;background-color:#e0202e;color:#fff}
 .acctlink .wb.ph{top:auto;bottom:-7px;right:-8px;background-color:#ffcc1f;color:#16181b}
+.wbn{float:right;box-sizing:border-box;min-width:22px;height:20px;margin:-1px 0 -2px 12px;padding:0 6px;border-radius:999px;text-align:center;
+  font-size:.76rem;font-weight:800;line-height:20px;font-variant-numeric:tabular-nums}
+.wbn.co{background-color:#e0202e;color:#fff}
+.wbn.ph{background-color:#ffcc1f;color:#16181b}
 .themetoggle:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .themetoggle svg{width:17px;height:17px;display:block}
 /* One button, two glyphs: show the theme you'd switch TO, so the icon reads as

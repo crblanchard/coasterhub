@@ -3397,6 +3397,12 @@ async function main() {
     r = await pushCall("POST", "/api/auth/login", { body: { login: a, password: "riding-things" } });
     check("...but never the admin's own", !r.sent.some(m => m.token === "t-ann"), JSON.stringify(r.sent));
 
+    // The ones to act on say so and stack apart from the rest (2026-12-26).
+    r = await pushCall("POST", "/api/coaster", { cookie: bob, body: { name: "Todo Coaster", park: "Push Park", type: "Steel" } });
+    const todo = r.sent.filter(m => m.token === "t-ann");
+    check("push: a rider's new coaster comes as Data review, opening it, in its own stack", todo.length === 1 && /^Data review: /.test(todo[0].notification.title)
+      && todo[0].data.url === "/sources/review#riderAdds" && todo[0].apns.payload.aps["thread-id"] === "review", JSON.stringify([r.status, r.sent]));
+
     // Milestones: Bob at 99 credits logs one more. Followers are NOT told any
     // more (Carter, 2026-12-08: "Remove these notifs").
     const ins = db.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,NULL)");

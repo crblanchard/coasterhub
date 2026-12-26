@@ -424,12 +424,16 @@
     // app" — the app has no address bar, and nothing linked to /admin).
     if (window.CoasterHub && CoasterHub.me) CoasterHub.me().then(function (a) {
       if (!a || !a.admin || !el.signout || root.querySelector("[data-el=admin]")) return;
-      var ad = document.createElement("button");   // a button, so it wears the menu's own button style
-      ad.type = "button"; ad.className = "ghost"; ad.setAttribute("data-el", "admin"); ad.textContent = "Admin";
-      ad.onclick = function () { location.href = "/admin"; };
-      el.signout.parentNode.insertBefore(ad, el.signout);
-      // Sources review is reached from /admin (Carter, 2026-12-20: "it's easy
-      // enough to get to through admin"); it was here beside Admin from 2026-12-06.
+      // Admin, Data review, Photo review, Change password, Sign out (Carter,
+      // 2026-12-26), the reviews with what is waiting: red coasters, yellow photos.
+      [["admin", "Admin", "/admin"], ["srcrev", "Data review", "/sources/review", "coasters"], ["phrev", "Photo review", "/photo-review", "photos"]].forEach(function (t) {
+        var ad = document.createElement("button");
+        ad.type = "button"; ad.className = "ghost"; ad.setAttribute("data-el", t[0]); ad.textContent = t[1];
+        if (t[3]) ad.setAttribute("data-wait", t[3]);
+        ad.onclick = function () { location.href = t[2] + (t[3] === "coasters" && ad.querySelector(".wbn") ? "#riderAdds" : ""); };
+        el.pwbtn.parentNode.insertBefore(ad, el.pwbtn);
+      });
+      CoasterHub.waitBubbles();
     }).catch(function () {});
     el.signout.addEventListener("click", function () {
       el.signout.disabled = true;
