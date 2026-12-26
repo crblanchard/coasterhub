@@ -3196,6 +3196,8 @@
       el.innerHTML = '<a class="rh" href="' + userPageHref(slug, "profile") + '">' + pic
         + '<span class="rh-who"><b>' + E(nm) + '</b><span>@' + E(slug) + '</span></span></a>'
         + (sm ? '<p class="rh-count"><a href="' + userPageHref(slug, "count") + '">' + Number(sm.credits || 0).toLocaleString() + ' credits.</a> '
+              // Rides too, when they are more than the credits (Carter, 2026-12-26: "shoudlnt we have ride count here too?").
+              + (sm.rides > sm.credits ? '<a href="' + userPageHref(slug, "count") + '">' + Number(sm.rides).toLocaleString() + ' rides.</a> ' : '')
               + '<a href="' + userPageHref(slug, "rankings") + '">' + Number(sm.ranked || 0).toLocaleString() + ' ranked.</a></p>' : '');
     });
   }

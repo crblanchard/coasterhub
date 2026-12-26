@@ -7482,3 +7482,7 @@ Photo Korea (data.go.kr 15101914, about 100,000 photos, KOGL Type 1, needs a fre
 
 **Map zoomed out** (2026-12-26): at zoom 6 and under, `cull()` leaves off a disc within 7px of a bigger park's (it was hidden under it).
 Europe went from 789 discs to 289 and about twice the frame rate on a slowed phone. Next step if it is still slow: draw the discs on one canvas.
+
+**Credits, top of Visits** (Carter, 2026-12-26: "shoudlnt we have ride count here too? and something else on top it's sooo plain"): the rider's head says
+rides beside credits and ranked when there are more of them (`riderHead`, so Map too), and three photo tiles sit over the days (`drawTops`: most ridden,
+most visited, biggest day). Not the totals and rides-by-year bar Carter had removed the same day. Hidden while filtering or with fewer than two tiles to show.
