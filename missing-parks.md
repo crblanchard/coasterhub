@@ -478,6 +478,7 @@ Also estimated (2026-12-26, migration 621): Seto Ohashi Expo '88 (its Okayama si
 Also estimated (2026-12-26, migrations 623-624): SEVEN Yanbu, SEVEN Madinah, SEVEN Abha, SEVEN Tabuk, SEVEN Al Hamra, Spring Grove Park, Old Orchard Beach, Seccaium Park, Fyns Tivoli,
 Wonderland Amusement Park (Singapore), Butlin's Clacton, Pleasure Pier (Port Arthur), Central Park (Allentown), Grizzly Jack's Enchanted Forest, Fun 'N Wheels, Carter Lake Kiddieland, Kiddieland (Loves Park), Kiddieland (Phoenix).
 Relocation stop not on the site: Dragon Legend (Yanji Dinosaur Kingdom) ran unnamed at "Victory Park" before 2022 (RCDB screenshot, 2026-12-25; which Victory Park is unknown).
+Relocation stop not on the site: Express Station (Harbin Cultural Park) came from Jiangwan Sports Center as Triple Looping Coaster, before 1993 (RCDB screenshot, 2026-12-26).
 Pins ESTIMATED 2026-12-25: Comfaventura (Pasto, Colombia), Parc Magique (Teresópolis, Brazil), Animália Park (Cotia, Brazil), Happy City (Envigado) and Happy City (Soledad), Colombia.
 Chance Toboggans (RCDB's list of 40, 2026-12-25; category 43): still need the park page for Great Adventure Amusement Park, Parque de Diversiones Anita Nueva Aventura (Mexico?), Huaycha Centro Recreativo (Peru), Familyland. Check which Playland Park (ours says Rye NY). Lakemont's was "relocated": where to?
 Pins ESTIMATED 2026-12-25: Stewart Beach Park, Shaheen's Fun-O-Rama Park, Central Pier Arcade & Speedway, Parque Zonal Huiracocha.
