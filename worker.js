@@ -1179,8 +1179,9 @@ async function fcmAuth(env) {
 
 // To every phone of every rider in `slugs`. `url` is a path on the site the
 // app opens when the notification is tapped.
-// `thread`: notifications sharing one stack together on an iPhone.
-async function sendPush(env, slugs, { title, body, url, thread }) {
+// `thread`: notifications sharing one stack together on an iPhone. `silent`:
+// it shows there, without a sound.
+async function sendPush(env, slugs, { title, body, url, thread, silent }) {
   if (!env.FCM_SERVICE_ACCOUNT || !slugs.length) return { sent: 0 };
   let rows = [];
   try {
@@ -1200,7 +1201,7 @@ async function sendPush(env, slugs, { title, body, url, thread }) {
       method: "POST",
       headers: { authorization: "Bearer " + auth.token, "content-type": "application/json" },
       body: JSON.stringify({ message: { token: r.token, notification: { title, body },
-        data: { url: url || "/" }, apns: { payload: { aps: thread ? { sound: "default", "thread-id": thread } : { sound: "default" } } } } }),
+        data: { url: url || "/" }, apns: { payload: { aps: Object.assign({}, silent ? {} : { sound: "default" }, thread ? { "thread-id": thread } : {}) } } } }),
     });
     if (res.ok) { sent++; continue; }
     console.error("FCM send failed", res.status, await res.clone().text().catch(() => ""));
@@ -1376,7 +1377,7 @@ async function pushAdmins(env, kind, actor, subject, n, skip, detail) {
   let body = "";
   try { body = await adminPushBody(env, kind, actor, detail); } catch (e) {}
   await sendPush(env, admins, { title: (todo ? todo[0] + ": " : "") + who + " " + words, body: String(body || "Tap to see it").slice(0, 160),
-    url: (todo && todo[1]) || (actor ? "/user/" + actor : "/updates"), thread: todo ? "review" : "activity" });
+    url: (todo && todo[1]) || (actor ? "/user/" + actor : "/updates"), thread: todo ? "review" : "activity", silent: !todo });   // only what needs doing makes a sound (Carter, 2026-12-26)
 }
 // The admin pushes that need something done: what the title opens with, and
 // where a tap goes (null: the rider's profile).

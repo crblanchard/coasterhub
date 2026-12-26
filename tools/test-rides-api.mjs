@@ -3403,6 +3403,12 @@ async function main() {
     check("push: a rider's new coaster comes as Data review, opening it, in its own stack", todo.length === 1 && /^Data review: /.test(todo[0].notification.title)
       && todo[0].data.url === "/sources/review#riderAdds" && todo[0].apns.payload.aps["thread-id"] === "review", JSON.stringify([r.status, r.sent]));
 
+    check("push: ...with a sound", todo[0].apns.payload.aps.sound === "default", JSON.stringify(todo));
+    r = await pushCall("POST", "/api/rides", { cookie: bob, body: { user: b, d: today, entries: [{ c: 995, n: 1 }] } });
+    const quiet = r.sent.filter(m => m.token === "t-ann");
+    check("push: everyday activity reaches the admin silently, in the other stack", quiet.length === 1 && !("sound" in quiet[0].apns.payload.aps)
+      && quiet[0].apns.payload.aps["thread-id"] === "activity", JSON.stringify([r.status, r.sent]));
+
     // Milestones: Bob at 99 credits logs one more. Followers are NOT told any
     // more (Carter, 2026-12-08: "Remove these notifs").
     const ins = db.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,NULL)");

@@ -7496,3 +7496,4 @@ leftover work at 30), opening the coaster, or their page when it covers several.
 **Data review and the pushes that need doing** (Carter, 2026-12-26): "Sources review" is now "Data review" in everything read (the address is still /sources/review). In the Account menu admins get Admin, Data review,
 Photo review (with the waiting numbers), Change password, Sign out. Carter's phone: photo, coaster_added, fix and report pushes open with "Photo review:" / "Data review:" / "Report:", go to that page and
 stack apart from everyday activity (iOS thread-id `review` / `activity`; `ADMIN_TODO`). Still only to ADMIN_PUSH_TO, not Keltan. No app build needed.
+Everyday activity pushes are silent (Carter, 2026-12-26: "Silence activity"): they still show, only the review ones make a sound. Riders' own notifications keep theirs.
