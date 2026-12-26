@@ -1,5 +1,11 @@
 # Coasterpedia entries with no match here (2026-12-26)
 
+**Done 2026-12-26 (migration 624): 106 of these are in.** The rest stay out on purpose: already here under another name
+(mostly fair rides under their owner), alpine slides and summer toboggans, water rides, cancelled / in storage / never opened
+(Kid's World at Long Branch, the Rotterdam Wildcat), travelling visits to the Prater, no named park, backyard and film props.
+Dreamland's 1999-2000 Pinfari Looping Star is not added. The list below is as it was before.
+
+
 Coasterpedia (CC BY-SA 4.0) has 6,116 entries counting park tables; 5,604 link to our coasters. Most of the rest are second copies, alpine slides, storage or never built.
 Raw leftovers, name-matched against our names and former names. Still holds travelling, cancelled and duplicate rows: check each against the site before adding.
 

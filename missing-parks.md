@@ -485,3 +485,6 @@ The switch removed coasters with no open source that nobody had ridden. 596 and 
 Estimated pins: Habtoorland, Qingdao International Beer City, Sommerland Syd.
 Also estimated (2026-12-25, migration 620): Yinshang Legend (Anyang), Oriental Neverland - Mountain Kingdom (its sister park next door is mapped).
 Also estimated (2026-12-26, migration 621): Seto Ohashi Expo '88 (its Okayama site, beside Kojima Station, Kurashiki).
+Also estimated (2026-12-26, migrations 623-624): SEVEN Yanbu, SEVEN Madinah, SEVEN Abha, SEVEN Tabuk, SEVEN Al Hamra, Spring Grove Park, Old Orchard Beach, Seccaium Park, Fyns Tivoli,
+Wonderland Amusement Park (Singapore), Butlin's Clacton, Pleasure Pier (Port Arthur), Central Park (Allentown), Grizzly Jack's Enchanted Forest, Fun 'N Wheels, Carter Lake Kiddieland, Kiddieland (Loves Park), Kiddieland (Phoenix).
+SBF Visa Big Airs still missing (on Carter's RCDB list, no ride page seen yet): Animália Park (Brazil) and Happy City (Montaña Rusa, opened 8 November 2025).

@@ -7430,3 +7430,11 @@ opened), and Shangqiu, Kunming, Shiyan, Luoyang and Xinjiang (probably planned).
 **Third pass, same day.** Carter: "I can confirm all of them against rcdb so make a list of parks you want to double check/dont have any info on ... okay if this list is hundreds of parks long we can update it over next couple
 weeks ... as much of an open source baseline as available". The list (313 entries, .md only now, plus the artifact, whose buttons are now Confirm / Skip) adds 222-231 (Fantawild), N1-N8 (questions on what 620 added) and
 G1-G63 (blanks in Chinese parks we have). Next free number 232. Looked again for a China-specific database: only top-ten listicles; coasteratlas.app cites RCDB for its specs, so don't use it; no public register of rides found.
+
+### 2026-12-26: Big Airs, SEVEN, and the last of Coasterpedia (623-625)
+- **SBF Visa Big Airs** is its own category, split from SBF Visa Spinners by Carter's RCDB list; 216 knows the model. New model string `S&S Axis`. SEVEN's five Saudi parks came from Carter's screenshots.
+- **624** added the 106 real leftovers. "alpine slides belong out too right" (Carter): yes, out like summer toboggans; alpine coasters on rails count. The loose name matcher had hidden rebuilds at one park
+  (Tivoli 1843/1887/1902, Kennywood's 1910 Racer), so check rebuilds by opening year, not name.
+- **Wonderland Eurasia**: "call the wonderland eurasia coasters as closed 2019 ... 2019-2019 for a bunch is okay" (625).
+- Casino Pier has three Wild Mouses. Two riders hold the 1965-only one undated and may mean the 1999-2012 one; not moved ("dont move peoples rides").
+- Global rankings with a 3-list minimum instead of 4: 1,095 ranked would be 1,275, highest newcomer Manta (SeaWorld Abu Dhabi) near 42. Nothing changed.

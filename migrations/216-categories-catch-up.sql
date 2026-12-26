@@ -14,7 +14,7 @@ SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', g.name, COUNT(*)
 FROM (VALUES
   ('Cloud Coasters','Extreme Engineering Cloud Coaster'),('Butterflies','Heege Butterfly'),('Butterflies','Sunkid Butterfly'),('Dragon Wagons','Wisdom Dragon Wagon'),('Go Gators','Wisdom Go Gator'),('Miner Mikes','Wisdom Miner Mike'),
   ('Orient Expresses','Wisdom Orient Express'),('RES Roller Balls','RES Roller Ball'),('S&S FreeSpins','S&S FreeSpin'),
-  ('SBF Visa Spinners','SBF Visa Spinner'),('SDC Galaxis','SDC Galaxi'),('Schwarzkopf Jet Stars','Schwarzkopf Jet Star'),
+  ('SBF Visa Big Airs','SBF Visa Big Air'),('SBF Visa Spinners','SBF Visa Spinner'),('SDC Galaxis','SDC Galaxi'),('Schwarzkopf Jet Stars','Schwarzkopf Jet Star'),
   ('Sky Rocket IIs','Premier Sky Rocket II'),('Vekoma Boomerangs','Vekoma Boomerang'),('TOGO Ultra Twisters','TOGO Ultra Twister'),('Intamin FreeFalls','Intamin FreeFall'),
   ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),('Vekoma Roller Skaters (207m)','Vekoma Roller Skater (207m)'),('Vekoma Roller Skaters (335m)','Vekoma Roller Skater (335m)'),
   ('Vekoma SFCs','Vekoma Suspended Family Coaster'),('Vekoma SLCs','Vekoma Suspended Looping Coaster'),
@@ -30,7 +30,7 @@ INSERT OR IGNORE INTO clone_members (coaster, group_id)
 SELECT c.id, g.id FROM (VALUES
   ('Cloud Coasters','Extreme Engineering Cloud Coaster'),('Butterflies','Heege Butterfly'),('Butterflies','Sunkid Butterfly'),('Dragon Wagons','Wisdom Dragon Wagon'),('Go Gators','Wisdom Go Gator'),('Miner Mikes','Wisdom Miner Mike'),
   ('Orient Expresses','Wisdom Orient Express'),('RES Roller Balls','RES Roller Ball'),('S&S FreeSpins','S&S FreeSpin'),
-  ('SBF Visa Spinners','SBF Visa Spinner'),('SDC Galaxis','SDC Galaxi'),('Schwarzkopf Jet Stars','Schwarzkopf Jet Star'),
+  ('SBF Visa Big Airs','SBF Visa Big Air'),('SBF Visa Spinners','SBF Visa Spinner'),('SDC Galaxis','SDC Galaxi'),('Schwarzkopf Jet Stars','Schwarzkopf Jet Star'),
   ('Sky Rocket IIs','Premier Sky Rocket II'),('Vekoma Boomerangs','Vekoma Boomerang'),('TOGO Ultra Twisters','TOGO Ultra Twister'),('Intamin FreeFalls','Intamin FreeFall'),
   ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),('Vekoma Roller Skaters (207m)','Vekoma Roller Skater (207m)'),('Vekoma Roller Skaters (335m)','Vekoma Roller Skater (335m)'),
   ('Vekoma SFCs','Vekoma Suspended Family Coaster'),('Vekoma SLCs','Vekoma Suspended Looping Coaster'),
