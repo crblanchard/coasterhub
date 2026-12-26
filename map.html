@@ -50,23 +50,14 @@
      small enough that where parks overlap at a wide zoom you can see that
      they do, and it sits centred on the park rather than hanging off its
      corner. The fill is a red ramp by the count, pale for one coaster and
-     deep for the busiest park; JS sets it per marker so the legend and the
-     discs come from the same function. The ring is a thin white line so the
+     deep for the busiest park. All of it is painted by lookOf() and stamp()
+     in the script, on one canvas. The ring is a thin white line so the
      fill reads over any basemap. A park with nothing operating is a muted
      ring; one the rider has ridden out is ringed in the site's teal. */
-  .leaflet-div-icon.pk{background:none;border:0}
-  .pk span{display:flex;align-items:center;justify-content:center;
-    min-width:20px;height:20px;padding:0 4px;border-radius:999px;box-sizing:border-box;
-    transform:translate(-50%,-50%);
-    background-color:var(--accent);color:#fff;
-    border-width:1.5px;border-style:solid;border-color:rgba(255,255,255,.85);
-    font-weight:800;font-size:.68rem;line-height:1;font-variant-numeric:tabular-nums;
-    box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
-  .pk.none span{background-color:var(--panel);color:var(--muted);border-color:var(--muted);font-weight:700}
-  .pk.mine span{border-color:var(--accent2);border-width:2px}
   /* The ramp's legend, in the note bottom-left: a short bar from the palest
      fill to the deepest, with the count at each end. */
   .ctl .ramp{display:inline-block;vertical-align:middle;width:54px;height:8px;border-radius:4px;margin:0 3px 2px}
+  .ctl .ramp[hidden]{display:none}
   /* The popup: the park as a link, then its operating coasters as links. A big
      park is a long list, so it scrolls inside the popup rather than off the map. */
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
@@ -142,7 +133,7 @@
   .ctl.filt small{color:var(--muted);font-variant-numeric:tabular-nums}
   /* Each box's ramp, so the boxes are the legend. */
   .ctl.filt .sw{flex:none;width:22px;height:8px;border-radius:4px}
-  .ctl.filt .sw.dead{background-color:var(--muted);opacity:.55}
+  .ctl.filt .sw.dead{background-color:#8b939e;width:9px;height:9px;margin:0 6px 0 7px}
   /* The box folds away behind an arrow (Carter, 2026-11-22: "the tab is too big for
      map on mobile ... an arrow for it to pop down and open"). Closed, it is one
      small pill; open on a desktop, closed on a phone until you ask. */
@@ -425,7 +416,9 @@ Promise.all([
     red:   {stops:[[255,158,170],[255,90,95],[140,10,30]],  ink:'#3a0810'},
     // The site's yellow (Launch Yellow, 2026-09-24). White digits cannot be
     // read on it until it is deep, so it keeps dark digits much longer (dark).
-    yellow:{stops:[[255,238,168],[255,204,31],[168,112,0]],  ink:'#2e2200', dark:.8},
+    // The deep end is orange, not brown, and the pale end a real yellow (Carter,
+    // 2026-12-26: "coloring is weird?"), dark digits throughout.
+    yellow:{stops:[[255,228,122],[255,200,24],[244,130,14]],  ink:'#2e2200', dark:2},
     blue:  {stops:[[196,222,255],[74,144,255],[14,46,140]], ink:'#0a1f4a'},
     amber: {stops:[[255,228,170],[240,160,30],[140,78,0]],  ink:'#3a2400'},
     // "Both of you" was purple until Carter, 2026-09-24: "the purple feels
@@ -461,14 +454,55 @@ Promise.all([
   function riddenAt(p){ return p.open.concat(p.closed).filter(function(c){ return CoasterHub.hasAny(MINE, c); }).length; }
   // A park placed before its coasters are in (2026-12-26): "?", not a 0 that reads as none.
   function empty(p){ return !p.open.length && !p.closed.length && !p.soon.length; }
-  function iconFor(p){
+  // How a park's disc looks: its text, fill, ink and ring. A park with nothing
+  // left running is a small grey dot (blue if you were there), as the Closed
+  // parks box shows it, not a 0 (Carter, 2026-12-26: "coloring is weird?").
+  function lookOf(p){
     var own=ownOnly(), n=own ? riddenAt(p) : p.open.length;
+    if(!n && gone(p)) return { t:'', bg:p.been||theyBeen(p) ? rampT(.5,KIND[kind(p)].R) : '#8b939e' };
     var full = log && p.open.length && p.open.every(function(c){ return c.optional || CoasterHub.hasAny(MINE, c); });
     var col = n ? ramp(n, KIND[kind(p)].R, own ? MAXR : MAX) : null;
-    return L.divIcon({className:'pk'+(n?'':' none')+(full?' mine':''),
-      html:'<span'+(col ? ' style="background-color:'+col.bg+';color:'+col.fg+'"' : '')+'>'+(empty(p)?'?':n)+'</span>',
-      iconSize:null, popupAnchor:[0,-10]});
+    return { t:empty(p)?'?':String(n), bg:col && col.bg, fg:col && col.fg, full:!!full };
   }
+  // Every disc is painted on one canvas (2026-12-26: "it's still so slow"): as
+  // 500 page elements with a shadow each they took most of every frame while
+  // dragging. Each distinct look is drawn once and stamped wherever it is needed.
+  var STAMPS={}, INK=null;
+  function stamp(k){
+    var key=[k.t,k.bg,k.fg,k.full].join('|'); if(STAMPS[key]) return STAMPS[key];
+    if(!INK){ var cs=getComputedStyle(document.documentElement), v=function(n,d){ return cs.getPropertyValue(n).trim()||d; };
+      INK={ panel:v('--panel','#fff'), muted:v('--muted','#667'), ring:v('--accent2','#0a6ba8') }; }
+    var c=document.createElement('canvas'), x=c.getContext('2d'), font='800 10.9px Inter,system-ui,sans-serif';
+    x.font=font;
+    var h=k.t?20:11, w=k.t?Math.max(20, Math.ceil(x.measureText(k.t).width)+11):11, pad=4, bw=k.t?(k.full?2:1.5):1.25;
+    c.width=(w+pad*2)*2; c.height=(h+pad*2)*2; x.scale(2,2); x.translate(pad,pad);
+    var pill=function(g){ var q=h/2-g; x.beginPath(); x.arc(h/2,h/2,q,Math.PI/2,Math.PI*1.5); x.arc(w-h/2,h/2,q,-Math.PI/2,Math.PI/2); x.closePath(); };
+    pill(0); x.save(); x.shadowColor='rgba(0,0,0,.4)'; x.shadowBlur=5; x.shadowOffsetY=2;
+    x.fillStyle=k.bg||INK.panel; x.fill(); x.restore();
+    pill(bw/2); x.lineWidth=bw; x.strokeStyle=k.full ? INK.ring : k.t && !k.bg ? INK.muted : 'rgba(255,255,255,.85)'; x.stroke();
+    if(k.t){ x.font=font; x.fillStyle=k.fg||INK.muted; x.textAlign='center'; x.textBaseline='alphabetic';
+      var m=x.measureText('0'); x.fillText(k.t, w/2, h/2+(m.actualBoundingBoxAscent||8)/2); }
+    return STAMPS[key]={ c:c, w:w+pad*2, h:h+pad*2 };
+  }
+  map.createPane('discs'); map.getPane('discs').style.zIndex=600;
+  var discs=L.canvas({ pane:'discs', padding:.2, tolerance:PHONE?5:1 });
+  var Disc=L.CircleMarker.extend({
+    options:{ pane:'discs', renderer:discs, radius:10, weight:0, bubblingMouseEvents:false },
+    setLook:function(k){ this._look=k; return this.redraw(); },
+    _updatePath:function(){
+      var r=this._renderer; if(!r._drawing || this._empty()) return;
+      var k=stamp(this._look), q=this._point; r._ctx.drawImage(k.c, q.x-k.w/2, q.y-k.h/2, k.w, k.h);
+    },
+    // The card hangs from the disc's middle, not from where it was tapped, and a second tap closes it.
+    _getPopupAnchor:function(){ return [0,-10]; },
+    _openPopup:function(e){
+      if(!this._popup || !this._map) return;
+      L.DomEvent.stop(e);
+      // Leaflet shuts the open card just before this runs, so a card shut by this very tap stays shut.
+      if(Date.now()-(this._shut||0)<60) return;
+      this.openPopup(this.getLatLng());
+    }
+  });
   // Bigger on a desktop, so the years fit on the right; a phone keeps the
   // narrower, shorter card that scrolls inside itself.
   var wide=window.innerWidth>640;
@@ -514,8 +548,9 @@ Promise.all([
     // Where discs overlap, the bigger park is on top: the one worth clicking
     // is the one you can see. The popup is built when it opens, so it always
     // reflects the comparison as it stands.
-    p.marker=L.marker([p.lat,p.lon],{icon:iconFor(p), title:p.name, zIndexOffset:p.open.length*10})
-      .bindPopup(function(){ return popup(p); }, POPUP);
+    p.marker=new Disc([p.lat,p.lon]).setLook(lookOf(p)).bindPopup(function(){ return popup(p); }, POPUP)
+      .on('popupclose',function(){ this._shut=Date.now(); })
+      .on('mouseover',function(){ map.getContainer().title=p.name; }).on('mouseout',function(){ map.getContainer().title=''; });
   });
   map.addLayer(group);
 
@@ -526,7 +561,7 @@ Promise.all([
   var SHOW={all:true, been:true, not:!(log && (log.rides||[]).length), both:true, me:true, them:true, neither:true};
   // The discs were drawn before SHOW existed; a rider's map opens on
   // Visited only, so it shows their counts from the start.
-  if(ownOnly()) placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
+  if(ownOnly()) placed.forEach(function(p){ p.marker.setLook(lookOf(p)); });
   // Parks whose coasters are all closed are off until asked for (Carter,
   // 2026-11-20: "make the map default to hiding parks with no defunct
   // coasters but add a toggle"): hundreds of long-gone parks came in from
@@ -570,8 +605,14 @@ Promise.all([
     inb.forEach(function(p){ keep.add(p.marker); });
     group.eachLayer(function(m){ if(!keep.has(m)) group.removeLayer(m); });
     keep.forEach(function(m){ if(!group.hasLayer(m)) group.addLayer(m); });
+    // Painted in this order: the bigger the park, the later, so it is on top.
+    inb.slice().sort(function(x,y){ return x.open.length-y.open.length; }).forEach(function(p){ p.marker.bringToFront(); });
   }
   map.on('moveend', cull);
+  // The stamps hold the theme's colours and the page's font: made again when either arrives.
+  function restamp(){ STAMPS={}; INK=null; group.eachLayer(function(m){ m.redraw(); }); }
+  document.documentElement.addEventListener('ch:themechange', restamp);
+  if(document.fonts && document.fonts.load) document.fonts.load('800 11px Inter').then(restamp).catch(function(){});
   function refresh(){
     var vis=VIS=placed.filter(shown);
     cull();
@@ -584,6 +625,7 @@ Promise.all([
     var ncl=document.getElementById('ncl'), nmax=document.getElementById('nmax');
     if(ncl) ncl.textContent=own ? 'ridden' : 'operating coasters';
     if(nmax) nmax.textContent=own ? MAXR : MAX;
+    var nr=document.getElementById('nramp'); if(nr) nr.hidden=own;
     drawCities();
   }
 
@@ -750,7 +792,7 @@ Promise.all([
       el.onchange=function(){
         var was=ownOnly(), k=this.getAttribute('data-k'); SHOW[k]=this.checked;
         if(k===parent && ct){ ct.disabled=!this.checked; ct.parentNode.classList.toggle('off',!this.checked); }
-        if(ownOnly()!==was) placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
+        if(ownOnly()!==was) placed.forEach(function(p){ p.marker.setLook(lookOf(p)); });
         refresh();
       };
     });
@@ -781,7 +823,7 @@ Promise.all([
   }
   function redraw(){
     map.closePopup();
-    placed.forEach(function(p){ p.marker.setIcon(iconFor(p)); });
+    placed.forEach(function(p){ p.marker.setLook(lookOf(p)); });
     drawFilt(); refresh();
   }
   drawFilt();
@@ -811,7 +853,8 @@ Promise.all([
     var d=L.DomUtil.create('div','ctl');
     var tot=placed.reduce(function(a,p){ return a+p.open.length; },0);
     d.innerHTML='<b id="np">'+placed.length+'</b> parks · <b id="nc">'+tot.toLocaleString()+'</b> <span id="ncl">operating coasters</span>'
-      +' · 1 <span class="ramp" title="Operating coasters, fewest to most" style="background-image:'+grad(log?RAMPS.blue:RAMPS.yellow)+'"></span> <span id="nmax">'+MAX+'</span>';
+      +' · 1 <span class="ramp" title="Operating coasters, fewest to most" style="background-image:'+grad(log?RAMPS.blue:RAMPS.yellow)+'"></span>'
+      +(log ? '<span class="ramp" id="nramp" title="Operating coasters, fewest to most" style="background-image:'+grad(RAMPS.yellow)+'"></span>' : '')+' <span id="nmax">'+MAX+'</span>';
     L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     return d;
   };

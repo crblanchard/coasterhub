@@ -7501,3 +7501,11 @@ Everyday activity pushes are silent (Carter, 2026-12-26: "Silence activity"): th
 **/users: "Friends" is anyone you follow** (Carter, 2026-12-26, about a rider who doesn't follow back: "just so it feels like friends to someone on my side"), as on Home. It used to need both ways. Only the follower sees it; nothing is written to `follows`.
 
 **Ranked by lists: you and your friends, then one count** (Carter, 2026-12-26: "do we even still need these ... really busy with a lot of people"): `whoByPlace` names you and riders you follow, then "+80 more riders" opens the whole list with every name (Show fewer closes it). Signed out it is just the count. Five or fewer in all are shown outright.
+
+### Map discs on one canvas (2026-12-26)
+
+Carter: "coloring is weird? it's still so slow". Each park was a page element with a shadow; at a
+Europe zoom the browser was moving about 600 layers a frame, now 80. `Disc` in map.html is an
+L.CircleMarker that stamps a pre-drawn picture (`lookOf` + `stamp`) on a canvas in the `discs` pane;
+taps and cards are Leaflet's own. Colours: not-visited runs yellow to orange (the brown end is gone),
+closed parks are small grey dots matching their box, and the bar shows both ramps while both boxes are on.
