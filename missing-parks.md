@@ -486,6 +486,7 @@ Pins ESTIMATED 2026-12-25: Stewart Beach Park, Shaheen's Fun-O-Rama Park, Centra
 ## Added 2026-12-26, pins ESTIMATED
 
 - Closed parks (migration 665): Freizeitpark Kirchhorst (Isernhagen), Golden Palm Resort (Chapel St Leonards).
+- Wonder Land (Fukui) (Mikuni, Sakai, Fukui; migration 666): address known (Kado 7), pin is the district.
 - Rider-added parks (migration 647): Spirit Mountain (Duluth), Oklahoma City's Incredible Pizza Company, Playcenter Family (Aricanduva).
 
 ## Asian parks placed without coasters (653, 2026-12-26)
