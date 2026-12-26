@@ -34,10 +34,7 @@
   html,body{height:100%}
   body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   #map{flex:1 1 auto;min-height:60vh;z-index:1}
-  /* A rider's own map wears the profile header (profile-head.js), so the page scrolls: the
-     body grows past the screen, or the bar at the top would stop sticking half way down. */
-  body:has(> section.hero){height:auto}
-  body > section.hero,body > .metabs{flex:none}
+  body > .metabs{flex:none}
   footer.site{margin-top:0;padding-top:18px;padding-bottom:18px}
   /* Phones: the map stops at the tab bar instead of running under it, so the
      summary card at its bottom is not hidden (Carter, 2026-10-31). The body's
@@ -207,8 +204,6 @@
   <div class="people" id="people"></div>
 </div></header>
 
-<!-- A rider's own map: the same header as Overview and Credits. Writes nothing on bare /map. -->
-<script src="/profile-head.js?v=20261226a"></script>
 <div id="err"><strong>Couldn&rsquo;t load the data.</strong> This page reads the park and ride data, so it needs to be served over the web.</div>
 <div id="map" role="application" aria-label="Map of every park"></div>
 
@@ -217,8 +212,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226t"></script>
-<script src="/profile-edit.js?v=20261226c"></script>
+<script src="/app.js?v=20261226u"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('map');
@@ -289,8 +283,7 @@ who.onAdd=function(){
   L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   return d;
 };
-// On a rider's map the switcher is in the header, as on Overview and Credits.
-if(!slug) who.addTo(map);
+who.addTo(map);
 CoasterHub.riderBadge(document.getElementById('hero_badge'),'map',slug);
 
 // A rider whose log cannot be read gets the everyone map rather than a map
@@ -298,9 +291,6 @@ CoasterHub.riderBadge(document.getElementById('hero_badge'),'map',slug);
 // asked either way now: it decides whose friends the compare list offers, and
 // whether this is somebody ELSE's map (which opens on their visited parks).
 var acctP = CoasterHub.me().catch(function(){ return null; });
-if(slug) CoasterHub.loadUser().then(function(s){ CHHead.fill(s,{page:'map'}); }).catch(function(e){
-  console.error(e); var h=document.querySelector('section.hero'); if(h && e && e.missing) h.style.display='none';
-});
 // Bare /map is the everyone map, signed in or not — the badge says Global, so
 // it must not quietly be yours (Carter, 2026-09-25). Yours is /user/<you>/map,
 // which is where the badge and Profile's "View your map" go.

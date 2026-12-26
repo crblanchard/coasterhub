@@ -3193,12 +3193,14 @@
   };
   // Overview · Credits · Map under a rider's hero (2026-10-02): Credits left
   // the tab bar for Me, so a profile and its count are two tabs of one place.
-  // Only for a named rider — /credits with nobody is the everyone view. All three
-  // wear the same header (profile-head.js); bare /map has none.
+  // Only for a named rider — /credits with nobody is the everyone view. Overview
+  // and Credits wear the same header (profile-head.js); a map has none.
   function meTabs(page, slug) {
     if (!slug || (page !== "profile" && page !== "count" && page !== "map")) return;
     if (Array.prototype.some.call(document.querySelectorAll(".metabs"), function (n) { return !n.closest(".snapcopy"); })) return;
     var hero = document.querySelector("section.hero");
+    // A rider's map is full screen: the tabs sit right under the bar, no header (Carter, 2026-12-26).
+    if (page === "map") hero = document.querySelector("header.nav");
     if (!hero) return;
     var nav = document.createElement("nav");
     nav.className = "metabs";

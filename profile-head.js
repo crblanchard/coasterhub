@@ -1,5 +1,5 @@
 /* The profile header: picture, name, bio, follows, the three numbers, the buttons, Share,
-   Account and the report menu. ONE header for Overview, Credits and Map (Carter, 2026-12-26:
+   Account and the report menu. ONE header for Overview and Credits (Carter, 2026-12-26:
    "just keep the same as this -- no reason to have it changing within subpages on the
    profile"). Lived in profile.html until then.
 
@@ -8,9 +8,11 @@
      CHHead.fill(s, {page:'count', onMe:function(acct, mine){}, onOrder:function(ids){}})
    with s from CoasterHub.loadUser(). Needs profile-edit.js. Its look is at the end of style.css. */
 (function(){
-// A map or credits page with nobody in the address has no rider to head it.
+// A credits page with nobody in the address has no rider to head it.
 if(!/^\/(user\/|profile)/.test(location.pathname)) return;
-document.currentScript.insertAdjacentHTML('afterend', '<section class="hero" style="--hero-t:28px;--hero-b:24px"><div class="container"><div class="herotop" id="herotop"><div><span class="badge" id="hero_badge">Profile</span><div id="profilehead" style="display:none"></div></div><div class="herocount" id="herocount"><div class="statrow"><h1 id="hero_h" style="max-width:20ch" data-loading>Loading&hellip;</h1><div class="profedit ownslot" id="ownslot"></div></div><div class="heroacts" id="hero_acts"><a class="btn own" href="/log" hidden>Log a day</a><button class="btn" id="hero_follow" type="button" hidden>Follow</button><a class="btn alt" data-nav="rankings" id="hero_rank" href="/rankings">Update your rankings</a></div></div></div></div></section>');
+// On Credits your second button is Add credits, not Rankings: held back until fill() knows whose page it is.
+var CREDITS=/\/credits\/?$/.test(location.pathname);
+document.currentScript.insertAdjacentHTML('afterend', '<section class="hero" style="--hero-t:28px;--hero-b:24px"><div class="container"><div class="herotop" id="herotop"><div><span class="badge" id="hero_badge">Profile</span><div id="profilehead" style="display:none"></div></div><div class="herocount" id="herocount"><div class="statrow"><h1 id="hero_h" style="max-width:20ch" data-loading>Loading&hellip;</h1><div class="profedit ownslot" id="ownslot"></div></div><div class="heroacts" id="hero_acts"><a class="btn own" href="/log" hidden>Log a day</a><button class="btn" id="hero_follow" type="button" hidden>Follow</button><a class="btn alt" data-nav="rankings" id="hero_rank" href="/rankings"'+(CREDITS?' hidden':'')+'>Update your rankings</a></div></div></div></div></section>');
 var nf=function(n){ return n==null?'—':n.toLocaleString(); };
 var esc=function(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
 
@@ -322,7 +324,12 @@ function fill(s, opts){
     // long one wrapped onto two lines (design check, 2026-12-17).
     document.getElementById('hero_rank').innerHTML =
       mine ? '<span class="rk-long">Update your rankings</span><span class="rk-short">Rankings</span>' : 'Rankings';
-    if (mine && !k.credits) document.getElementById('hero_rank').hidden = true;
+    var hr = document.getElementById('hero_rank');
+    hr.hidden = mine && !k.credits;
+    if (mine && opts.page === 'count') {
+      hr.textContent = 'Add credits'; hr.href = k.credits ? '/welcome?add=1' : '/welcome'; hr.hidden = false;
+      hr.removeAttribute('data-nav');
+    }
     CoasterHubProfile.mount(host,
       mine ? acct : { name:s.userName, slug:CoasterHub.currentUser(), bio:s.bio, avatar:s.avatar },
       { editable: !!mine,

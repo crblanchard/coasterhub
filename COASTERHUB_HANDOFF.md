@@ -7532,7 +7532,7 @@ photo credit on them, Carter's call knowing the licences ask for one ("for now i
 ### One profile header (2026-12-26)
 
 Carter: "just keep the same as this -- no reason to have it changing within subpages on the profile ... the fewer display
-options the better". Overview, Credits and Map all wear Overview's header, from one file: `profile-head.js` (markup,
-follows, share, report/block, numbers) with its CSS at the end of `style.css`. The small `riderHead` is gone, and with it
-Credits' own Log a day / Add missing credits row; adding old credits is on /log ("Add past credits"). A rider's map now
-scrolls under the header instead of filling the phone; bare /map is still full screen. Never give one tab its own version.
+options the better". Overview and Credits wear Overview's header from one file: `profile-head.js` (markup, follows, share,
+report/block, numbers), CSS at the end of `style.css`. The one difference: your own second button is Rankings on Overview
+and Add credits on Credits (his ask). The Map tab has no header at all, only the tabs, then the full-screen map ("map opens
+fullscreen like normal so no header"). The small `riderHead` is gone.
