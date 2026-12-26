@@ -489,4 +489,4 @@ Pins ESTIMATED 2026-12-25: Stewart Beach Park, Shaheen's Fun-O-Rama Park, Centra
 
 ## Asian parks placed without coasters (653, 2026-12-26)
 110 parks are on the map waiting for their coasters; `SELECT name FROM parks p WHERE NOT EXISTS (SELECT 1 FROM coasters c WHERE c.park = p.name)` lists them.
-Held back because they look closed: Foreigners' Street (Chongqing), Takakonuma Greenland, Kashiikaen Sylvanian Garden, Bugok Hawaii, Kishkinta, Dezhou Amusement Park. Name unsure: Xiangfei Lake Amusement Park (39.4527, 76.0674).
+Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement Park, Takakonuma Greenland, Kashiikaen Sylvanian Garden, Bugok Hawaii, Kishkinta. Not placed, name unsure: Xiangfei Lake Amusement Park (39.4527, 76.0674).
