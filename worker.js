@@ -487,7 +487,7 @@ async function riderPreview(path, env) {
   const n = await env.DB.prepare(
     // A relocated ride is one credit, as app.js rideKey counts it.
     "SELECT COUNT(DISTINCT COALESCE((SELECT s.ride FROM same_ride s WHERE s.coaster = r.coaster_id), r.coaster_id)) AS credits, COUNT(DISTINCT c.park) AS parks, " +
-    "COUNT(DISTINCT CASE WHEN p.travel = 1 THEN NULL WHEN p.region LIKE '%, US' THEN 'US' ELSE p.region END) AS countries " +
+    "COUNT(DISTINCT CASE WHEN p.travel > 0 THEN NULL WHEN p.region LIKE '%, US' THEN 'US' ELSE p.region END) AS countries " +
     "FROM rides r JOIN coasters c ON c.id = r.coaster_id LEFT JOIN parks p ON p.name = c.park WHERE r.user_slug = ?").bind(u.slug).first();
   let top = null;
   try {
@@ -518,7 +518,8 @@ async function pagePreview(path, env) {
   if (!park) return null;
   const parkUrl = SITE + "/park/" + pageSlug(park.name);
   const us = /,\s*US$/.test(park.region || "");
-  const where = park.travel ? "a travelling showman" + (park.region ? " in " + park.region : "") : (park.region || "");
+  const ship = +park.travel === 2;   // a cruise ship (636)
+  const where = ship ? "a cruise ship" : park.travel ? "a travelling showman" + (park.region ? " in " + park.region : "") : (park.region || "");
   const geo = park.lat != null && park.lon != null ? { "@type": "GeoCoordinates", latitude: park.lat, longitude: park.lon } : undefined;
   const addr = regionParts(park.region);
   if (addr && park.city) addr.addressLocality = park.city;
@@ -558,7 +559,7 @@ async function pagePreview(path, env) {
   const kind = [c.type, "roller coaster"].filter(Boolean).join(" ").replace(/^./, x => x.toUpperCase());
   // "By Intamin (Intamin Giga)": the model strings mostly carry the maker already.
   const maker = /^in-house$/i.test(c.manu || "") ? "the park itself" : c.manu ? c.manu + (c.model && c.model !== c.manu && !/^(wood|steel|kiddie)$/i.test(c.model) ? " (" + c.model + ")" : "") : null;
-  const at = park.travel ? " run by " + park.name + (where ? ", " + where : "") : " at " + park.name + (where ? ", " + where : "");
+  const at = ship ? " on " + park.name + ", " + where : park.travel ? " run by " + park.name + (where ? ", " + where : "") : " at " + park.name + (where ? ", " + where : "");
   const stats = [c.h ? len(c.h) + " tall" : null, c.s ? spd(c.s) : null, c.l ? len(c.l) + " long" : null,
                  c.inv ? c.inv + " inversion" + (c.inv === 1 ? "" : "s") : null].filter(Boolean).join(", ");
   const desc = [kind + at + (opened && !(Number(opened) > nowYear) ? ", opened " + opened : "") + ".",
@@ -944,7 +945,8 @@ async function getParks(env) {
   // the column exists, so app.js can fall back to the old rule until then.
   for (const p of results) {
     out[p.name] = { lat: p.lat, lon: p.lon, region: p.region };
-    if (p.travel !== undefined) out[p.name].travel = p.travel ? 1 : 0;
+    // 2 is a cruise ship (636): no fixed place either, but labelled as a ship.
+    if (p.travel !== undefined) out[p.name].travel = +p.travel || 0;
     // `city` (migration 515): a label for the park and coaster pages only.
     // Region stays what every filter, count and location page works from.
     if (p.city) out[p.name].city = p.city;
@@ -1699,7 +1701,7 @@ async function openTables(env) {
     q("SELECT coaster_id, field, value, source, cites_rcdb FROM open_facts"),
     q("SELECT coaster_id, field, source, value FROM open_choices"),
   ]);
-  const fair = new Set(ps.filter(p => +p.travel === 1).map(p => p.name));
+  const fair = new Set(ps.filter(p => +p.travel > 0).map(p => p.name));
   const linked = new Map();      // id -> {source: ref}
   for (const l of links) {
     if (!linked.has(l.coaster_id)) linked.set(l.coaster_id, {});
@@ -2080,7 +2082,7 @@ async function getPostLaunch(env) {
   const here = new Set(cs.map(c => openSquash(c.name) + "|" + c.park));
   const item = new Map(items.map(i => [i.source + "|" + i.ref, i.name]));
   // Travelling fairs are flagged: Carter brings traditional parks in first.
-  const fairPark = new Set((await q("SELECT name FROM parks WHERE travel = 1")).map(p => p.name));
+  const fairPark = new Set((await q("SELECT name FROM parks WHERE travel > 0")).map(p => p.name));
   const addList = adds.map(a => ({ ...a, fair: fairPark.has(a.park) ? 1 : 0, refs: JSON.parse(a.refs || "[]").map(r => ({ ...r, name: item.get(r.source + "|" + r.ref) || null })) }))
     .filter(a => a.refs.length && // Trailing "#"s dropped on both sides: an empty table cell made the same row's
     // ref grow or lose them between refreshes, so a reject never stuck ("Ride Name
@@ -2167,7 +2169,7 @@ async function getRiderAdds(env, rides) {
     // Unnamed adds only from 1 December (Pacific): before that, unnamed adds
     // were mostly migrations of Carter's screenshots, already reviewed.
     "AND (a.actor IS NOT NULL OR (a.at >= '2026-12-01T08:00' AND NOT EXISTS (SELECT 1 FROM open_links l WHERE l.coaster_id = c.id) " +
-    "AND NOT EXISTS (SELECT 1 FROM parks p WHERE p.name = c.park AND p.travel = 1))) " +
+    "AND NOT EXISTS (SELECT 1 FROM parks p WHERE p.name = c.park AND p.travel > 0))) " +
     "ORDER BY a.at DESC LIMIT 500");
   const seen = new Set();
   const list = rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id));

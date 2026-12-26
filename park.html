@@ -172,7 +172,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226c"></script>
+<script src="/app.js?v=20261226d"></script>
 <script>
 // Picker thumbnails: bigger thumbnail, then the original, never hidden (2026-12-10).
 function CPIMG(im){
@@ -236,7 +236,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   document.title=PARK+' — Coaster Hub';
   // "Park · Ohio, US", the region a link to its location page; "Fair
   // operator · Germany" for a fair with no fixed place.
-  CoasterHub.kindLine($('hero_sub'), CoasterHub.traveling(parks[PARK]) ? 'Fair operator' : 'Park', meta.region||null, meta.region ? CoasterHub.locationHref(meta.region) : null);
+  CoasterHub.kindLine($('hero_sub'), CoasterHub.placeKind(parks[PARK]), meta.region||null, meta.region ? CoasterHub.locationHref(meta.region) : null);
   // The country's flag beside the location (Carter, 2026-11-30: "put the flag
   // next to the location at the top of the park page").
   if(meta.region){ var rg=String(meta.region), cn=/, US$/.test(rg)||rg==='US' ? 'United States' : rg;

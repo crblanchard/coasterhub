@@ -207,7 +207,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226c"></script>
+<script src="/app.js?v=20261226d"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('count');
@@ -777,7 +777,7 @@ function renderParks(rows){
     // visits in grey, your ridden / its coasters (defunct ones included — a
     // credit on a torn-down ride is still a credit), a chevron.
     // A travelling show says so first (Carter, 2026-12-01), as on /parks.
-    var sub=[CoasterHub.traveling(PARKS_MAP[park]||{})?'Fair operator':'', (all[0]&&all[0].loc)||list[0].loc||''].concat((days.length && !COMBINED) ? [days.length+' visit'+(days.length===1?'':'s')] : []).filter(Boolean).join(' \u00b7 ');
+    var sub=[CoasterHub.traveling(PARKS_MAP[park]||{})?CoasterHub.placeKind(PARKS_MAP[park]):'', (all[0]&&all[0].loc)||list[0].loc||''].concat((days.length && !COMBINED) ? [days.length+' visit'+(days.length===1?'':'s')] : []).filter(Boolean).join(' \u00b7 ');
     // The body is deliberately EMPTY here. Every park at once means 247 rows,
     // and filling each one costs its whole coaster list — parkBody() fills one
     // when it is opened.

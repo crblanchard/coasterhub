@@ -3369,6 +3369,9 @@
     if (g.travel !== undefined) return !!g.travel;
     return g.lat == null || g.lon == null;
   }
+  // travel 2 is a cruise ship (636; Carter, 2026-12-26: "treat it like a fair"):
+  // no pin and no country, like a fair, under its own name.
+  function placeKind(g) { return !traveling(g) ? "Park" : +g.travel === 2 ? "Cruise ship" : "Fair operator"; }
 
   // The line under a database page's name: what kind of page it is, then its
   // parent as a link — "Park · Ohio, US", "Model · Bolliger & Mabillard",
@@ -4774,7 +4777,7 @@
   // that lists the park"). Only for display: links and lookups keep the bare
   // name. Needs fetchParks() to have run; before that it is the bare name.
   function parkName(p) {
-    return p && traveling(PARKS_SEEN[p]) ? p + " (Fair)" : (p || "");
+    return p && traveling(PARKS_SEEN[p]) ? p + (+PARKS_SEEN[p].travel === 2 ? " (Ship)" : " (Fair)") : (p || "");
   }
   function ctxLinks(c, kind) {
     var E = searchEsc, parts = [];
@@ -5751,7 +5754,7 @@
       (((res[0] && res[0].parkAliases) || [])).forEach(function (a) {
         if (!a || !a.p || !a.n || !parks[a.p] || norm(a.n) === norm(a.p)) return;
         var r = (parks[a.p] && parks[a.p].region) || "";
-        out.push({ k: traveling(parks[a.p] || {}) ? "fair" : "park", t: a.p, sub: placeLine(parks[a.p]), h: parkHref(a.p), n: norm(a.n),
+        out.push({ k: placeKind(parks[a.p] || {}) === "Fair operator" ? "fair" : "park", t: a.p, sub: placeLine(parks[a.p]), h: parkHref(a.p), n: norm(a.n),
                    ini: initials(norm(a.n)), gone: false, was: parkPastName(a.n, a.p) ? a.n : null, moved: null, w: words(a.n, r) });
       });
       // A fair finds the operators who work it, labelled with the fair (Carter,
@@ -5769,7 +5772,7 @@
         // A travelling show is labelled as one (Carter, 2026-11-30: "fair operator instead of park").
         // The city too (Carter, 2026-12-22: "search for cities too"): "Sandusky"
         // finds Cedar Point, and the row says where it is.
-        add(traveling(parks[p] || {}) ? "fair" : "park", p, (r && placeLine(parks[p])) || ((pn[p] || 0) + " coasters"), parkHref(p), { ctx: r, city: (parks[p] || {}).city });
+        add(placeKind(parks[p] || {}) === "Fair operator" ? "fair" : "park", p, (r && placeLine(parks[p])) || (+(parks[p] || {}).travel === 2 ? "Cruise ship" : (pn[p] || 0) + " coasters"), parkHref(p), { ctx: r, city: (parks[p] || {}).city });
       });
       Object.keys(makers).forEach(function (m) { add("maker", m, makers[m] + " coaster" + (makers[m] === 1 ? "" : "s"), makerHref(m)); });
       Object.keys(models).forEach(function (k) { var x = models[k]; add("model", x.mo, x.m + " \u00b7 " + x.n, makerHref(x.m, x.mo), { ctx: x.m }); });
@@ -6118,7 +6121,7 @@
     }, { passive: false });
   }
 
-  var api = { computeStats: computeStats, regionKind: regionKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
+  var api = { computeStats: computeStats, regionKind: regionKind, placeKind: placeKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
               slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, placesSheet: placesSheet, countryTally: countryTally, countriesSheet: countriesSheet, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,
