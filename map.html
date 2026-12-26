@@ -392,12 +392,12 @@ Promise.all([
       +'<small>'+esc(p.region)+'</small>'
       // Into the trip planner (2026-10-17), which keeps whatever trip you had.
       +(p.open.length ? ' <a class="tripadd" href="/trip?add='+esc(CoasterHub.slugify(p.name))+'">+ Add to trip</a>' : '')
-      +'<div class="n">'+(p.open.length ? p.open.length+' operating' : 'No operating coasters');
+      +'<div class="n">'+(p.open.length ? p.open.length+' operating' : empty(p) ? 'Coasters not added yet' : 'No operating coasters');
     if(CMP){
       var th=both.filter(function(c){ return CoasterHub.hasAny(CMP.has, c); }).length;
       h+=' · <span class="k1">✓ '+esc(YOU.toLowerCase()==='you'?'you':YOU)+' '+ridden+'</span>'
         +' · <span class="k2">✓ '+esc(CMP.name)+' '+th+'</span>';
-    } else if(log) h+=' · '+ridden+' ridden';
+    } else if(log && !empty(p)) h+=' · '+ridden+' ridden';
     h+='</div>';
     if(p.open.length) h+='<ul>'+p.open.map(row).join('')+'</ul>';
     if(p.soon.length) h+='<div class="n dead">'+p.soon.length+' under construction</div><ul class="dead">'+p.soon.map(row).join('')+'</ul>';
@@ -459,12 +459,14 @@ Promise.all([
   // of its own. Ticking Not visited back on brings back operating coasters.
   function ownOnly(){ return !!(log && !CMP && SHOW && SHOW.been && !SHOW.not); }
   function riddenAt(p){ return p.open.concat(p.closed).filter(function(c){ return CoasterHub.hasAny(MINE, c); }).length; }
+  // A park placed before its coasters are in (2026-12-26): "?", not a 0 that reads as none.
+  function empty(p){ return !p.open.length && !p.closed.length && !p.soon.length; }
   function iconFor(p){
     var own=ownOnly(), n=own ? riddenAt(p) : p.open.length;
     var full = log && p.open.length && p.open.every(function(c){ return c.optional || CoasterHub.hasAny(MINE, c); });
     var col = n ? ramp(n, KIND[kind(p)].R, own ? MAXR : MAX) : null;
     return L.divIcon({className:'pk'+(n?'':' none')+(full?' mine':''),
-      html:'<span'+(col ? ' style="background-color:'+col.bg+';color:'+col.fg+'"' : '')+'>'+n+'</span>',
+      html:'<span'+(col ? ' style="background-color:'+col.bg+';color:'+col.fg+'"' : '')+'>'+(empty(p)?'?':n)+'</span>',
       iconSize:null, popupAnchor:[0,-10]});
   }
   // Bigger on a desktop, so the years fit on the right; a phone keeps the
