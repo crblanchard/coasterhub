@@ -7479,3 +7479,6 @@ or soft-opened, so it can still be logged by hand (Check all skips it).
 Commons/Openverse searches use the English name only, so searching Chinese/Japanese/Korean names is the first thing to try.
 Photo Korea (data.go.kr 15101914, about 100,000 photos, KOGL Type 1, needs a free key) and Taiwan's media.taiwan.net.tw
 (CC BY 4.0 compatible) are official; Photock and PAKUTASO (Japan) are free without credit, hand-picking only.
+
+**Map zoomed out** (2026-12-26): at zoom 6 and under, `cull()` leaves off a disc within 7px of a bigger park's (it was hidden under it).
+Europe went from 789 discs to 289 and about twice the frame rate on a slowed phone. Next step if it is still slow: draw the discs on one canvas.

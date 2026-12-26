@@ -548,7 +548,26 @@ Promise.all([
   function cull(){
     var b=map.getBounds().pad(0.5), keep=new Set();
     if(PIN) keep.add(PIN.marker);   // the park a link asked for, even when a filter hides it
-    VIS.forEach(function(p){ if(b.contains([p.lat,p.lon])) keep.add(p.marker); });
+    var inb=VIS.filter(function(p){ return b.contains([p.lat,p.lon]); });
+    // Zoomed out, hundreds of discs lie almost exactly under a bigger one:
+    // nobody can read or tap them, and the phone still moves every one
+    // (Carter, 2026-12-26: "still loads kinda slowly when youre zoomed out").
+    // A disc whose middle is within 7px of a bigger park's is left off until
+    // you zoom in; the biggest is on top either way, so the map looks the same.
+    var z=map.getZoom();
+    if(z<=6){
+      var grid={}, R=7;
+      inb.sort(function(x,y){ return y.open.length-x.open.length || (x.name<y.name ? -1 : 1); });
+      inb=inb.filter(function(p){
+        var q=map.project([p.lat,p.lon],z), gx=Math.floor(q.x/R), gy=Math.floor(q.y/R);
+        for(var i=-1;i<=1;i++) for(var j=-1;j<=1;j++){
+          var hit=(grid[(gx+i)+','+(gy+j)]||[]).some(function(o){ var dx=o.x-q.x, dy=o.y-q.y; return dx*dx+dy*dy<R*R; });
+          if(hit) return false;
+        }
+        (grid[gx+','+gy]=grid[gx+','+gy]||[]).push(q); return true;
+      });
+    }
+    inb.forEach(function(p){ keep.add(p.marker); });
     group.eachLayer(function(m){ if(!keep.has(m)) group.removeLayer(m); });
     keep.forEach(function(m){ if(!group.hasLayer(m)) group.addLayer(m); });
   }
@@ -624,7 +643,7 @@ Promise.all([
       n++;
     }
   }
-  map.on('zoomend moveend', drawCities);
+  map.on('moveend', drawCities);   // a zoom ends in a moveend too; both drew every name twice
   fetch('/map-cities.json').then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){ CITIES=j; drawCities(); }).catch(function(){ /* no names: still a map */ });
   map.attributionControl.addAttribution('Cities: <a href="https://www.geonames.org/">GeoNames</a>');
