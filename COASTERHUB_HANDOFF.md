@@ -7499,3 +7499,5 @@ stack apart from everyday activity (iOS thread-id `review` / `activity`; `ADMIN_
 Everyday activity pushes are silent (Carter, 2026-12-26: "Silence activity"): they still show, only the review ones make a sound. Riders' own notifications keep theirs.
 
 **/users: "Friends" is anyone you follow** (Carter, 2026-12-26, about a rider who doesn't follow back: "just so it feels like friends to someone on my side"), as on Home. It used to need both ways. Only the follower sees it; nothing is written to `follows`.
+
+**Ranked by lists: you and your friends, then one count** (Carter, 2026-12-26: "do we even still need these ... really busy with a lot of people"): `whoByPlace` names you and riders you follow, then "+80 more riders" opens the whole list with every name (Show fewer closes it). Signed out it is just the count. Five or fewer in all are shown outright.

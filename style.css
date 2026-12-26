@@ -1588,9 +1588,10 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 #err{animation:cherrin 0s linear 1.2s both}
 @keyframes cherrin{from{visibility:hidden}to{visibility:visible}}
 
-/* A place in "Ranked by" held by more than three riders: a count you tap for the names (app.js whoByPlace). */
-.wpl .wmore{padding:0;border-style:none;background-color:transparent;font-family:inherit;font-size:inherit;font-weight:400;color:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--line);text-underline-offset:3px}
-.wpl .wmore[hidden],.wpl .wall[hidden]{display:none}
+/* Under "Ranked by": everyone past you and your friends, a count you tap for the whole list (app.js whoByPlace). */
+.wrest{margin:-4px 0 12px;font-size:.88rem}
+.wrest .wmore{padding:4px 0;border-style:none;background-color:transparent;font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);cursor:pointer}
+.wplaces[hidden]{display:none!important}
 
 /* An opened row's other stops, for a relocated ride (app.js coasterFacts). */
 .facts .fwas{grid-column:1/-1;margin:2px 0 0;color:var(--muted);font-size:.84rem;line-height:1.45}

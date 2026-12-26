@@ -5593,12 +5593,13 @@
   // Tyler" (Carter, 2026-10-04: fourteen chips were a wall now that so many
   // riders rank). Each name goes to that rider's list; you are in bold.
   if (typeof document !== "undefined") document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".wpl .wmore");
+    var b = e.target.closest && e.target.closest(".wrest .wmore");
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    var all = b.nextElementSibling; if (all) { all.hidden = false; b.hidden = true; }
-    // The space before "+1 rider" goes with it, or "Patrick , Hilte" (2026-12-04).
-    var sp = b.previousSibling; if (sp && sp.nodeType === 3) sp.nodeValue = sp.nodeValue.replace(/\s+$/, "");
+    // "+80 more riders": the whole list in place of the short one, and back.
+    var open = b.getAttribute("aria-expanded") !== "true", g = b.closest(".wbox").querySelectorAll(".wplaces");
+    g[g.length - 1].hidden = !open; if (g.length > 1) g[0].hidden = open;
+    b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Show fewer" : b.getAttribute("data-t");
   }, true);
   // Who you follow, for the Ranked by lists below: loaded once per page as
   // soon as app.js knows who is signed in (and waited for by globalTally, which
@@ -5612,33 +5613,41 @@
     }).catch(function () {});
     return friendsP;
   }
-  // One line per place: you (bold) and the riders you follow by name, everyone
-  // else as a count you can tap open — "Cole +1 rider", "1 rider" (Carter,
+  // One line per place, you (bold) and the riders you follow by name (Carter,
   // 2026-12-01: "always show your friends but no other riders").
   function whoByPlace(who, meSlug) {
     var E = searchEsc, by = {};
     (who || []).forEach(function (w) { (by[w.pos] = by[w.pos] || []).push(w); });
-    var lines = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
-      var list = by[p].sort(function (a, b) {
-        return (b.slug === meSlug) - (a.slug === meSlug) || String(a.name).localeCompare(String(b.name)); });
-      var link = function (w) {
-        return '<a href="' + E(userPageHref(w.slug, "rankings")) + '"' + (w.slug === meSlug ? ' class="me"' : '') + '>'
-          + (w.slug === meSlug ? 'You' : E(w.name || w.slug)) + '</a>';
-      };
-      var named = list.filter(function (w) { return w.slug === meSlug || FRIEND_SET[w.slug]; });
-      var rest = list.filter(function (w) { return !(w.slug === meSlug || FRIEND_SET[w.slug]); });
-      var names = named.map(link).join(', ');
-      if (rest.length) names += (named.length ? ' ' : '') + '<button type="button" class="wmore">' + (named.length ? '+' : '')
-        + rest.length + ' rider' + (rest.length === 1 ? '' : 's') + '</button>'
-        + '<span class="wall" hidden>' + (named.length ? ', ' : '') + rest.map(link).join(', ') + '</span>';
-      return '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>';
-    });
-    // Columns only once the list is long, as the follower lists do (Carter,
+    var link = function (w) {
+      return '<a href="' + E(userPageHref(w.slug, "rankings")) + '"' + (w.slug === meSlug ? ' class="me"' : '') + '>'
+        + (w.slug === meSlug ? 'You' : E(w.name || w.slug)) + '</a>';
+    };
+    var mine = function (w) { return w.slug === meSlug || !!FRIEND_SET[w.slug]; };
+    // Each place with the riders who gave it, you first, then friends.
+    var places = function (keep) {
+      return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
+        var list = by[p].filter(keep).sort(function (a, b) {
+          return (b.slug === meSlug) - (a.slug === meSlug) || mine(b) - mine(a) || String(a.name).localeCompare(String(b.name)); });
+        return list.length ? '<div class="wpl"><b>#' + p + '</b><span>' + list.map(link).join(', ') + '</span></div>' : '';
+      }).filter(Boolean);
+    };
+    // You and your friends, then everyone else as one count that opens the whole
+    // list (Carter, 2026-12-26: "it's getting really busy with a lot of people on
+    // the site"). Five or fewer in all are simply shown.
+    var all = places(function () { return true; }), rest = (who || []).filter(function (w) { return !mine(w); }).length;
+    if (!rest || (who || []).length <= 5) return whoGrid(all, false);
+    var short = places(mine), t = (short.length ? '+' + rest + ' more' : rest) + ' rider' + (rest === 1 ? '' : 's');
+    return '<div class="wbox">' + (short.length ? whoGrid(short, false) : '') + whoGrid(all, true)
+      + '<p class="wrest"><button type="button" class="wmore" aria-expanded="false" data-t="' + t + '">' + t + '</button></p></div>';
+  }
+  function whoGrid(lines, hidden) {
+    // Columns only once the list is long (two at most for the opened one, which
+    // names everyone), as the follower lists do (Carter,
     // 2026-12-02): up to 8 places one column, 9-16 two, 17+ three.
-    var n = lines.length, cols = n > 16 ? ' cols3' : n > 8 ? ' cols2' : '';
+    var n = lines.length, cols = n > 16 && !hidden ? ' cols3' : n > 8 ? ' cols2' : '';
     // Down each column, then the next (Carter, 2026-12-02); the rows for two
     // and three columns both, since CSS picks two in a narrow spot.
-    return '<div class="wplaces' + cols + '" style="--r2:' + Math.ceil(n / 2) + ';--r3:' + Math.ceil(n / 3) + '">' + lines.join('') + '</div>';
+    return '<div class="wplaces' + cols + '"' + (hidden ? ' hidden' : '') + ' style="--r2:' + Math.ceil(n / 2) + ';--r3:' + Math.ceil(n / 3) + '">' + lines.join('') + '</div>';
   }
 
   // The footer's contributor links: Add new for anyone signed in (adding a
