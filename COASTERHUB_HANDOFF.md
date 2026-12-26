@@ -7519,3 +7519,7 @@ Typed counts, estimates saved beside a dated ride, and rides since the tick stay
 estimates). An import sends `swap` per entry, because it knows when the list has another undated ride. Every tick taken out
 is in `swapped_rides`; `untick()` puts it back when the dated ride is removed and nothing else is left. Archive:
 'before 667 undated swap'.
+
+**Order of a rider's numbers, everywhere: credits, ranked, rides.** Carter, 2026-12-26: ranking every credit is "a 'goal' kind
+of", so credits and ranked sit side by side and match once somebody's list is complete. Undated rides stay in the ride
+total for now ("keep it for now please"); taking them out was only wondered about.
