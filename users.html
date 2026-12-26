@@ -171,7 +171,8 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
   // FILTERS stays for showF, which is now always '' (everyone).
   function why(u){
     var bits=[], m=mut[u.slug]||0;
-    if(mine[u.slug]&&fans[u.slug]) bits.push('<b>Friends</b>');
+    // Anyone you follow, followed back or not (Carter, 2026-12-26): what Home's Friends means too.
+    if(mine[u.slug]) bits.push('<b>Friends</b>');
     else if(fans[u.slug]) bits.push('<b>Follows you</b>');
     if(m) bits.push((bits.length?'':'<b>')+m+' mutual friend'+(m>1?'s':'')+(bits.length?'':'</b>'));
     return bits.join(' &middot; ');
