@@ -58,6 +58,23 @@
     border:1px solid rgba(255,255,255,.3);border-radius:12px;background-color:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
   .season .sstory:hover{background-color:rgba(255,255,255,.16)}
   #seasonspot{margin:16px 0 0}
+  /* Desktop: numbers left, parks right, the photo beside the card (Carter, 2026-12-26:
+     "restructure so it's not as tall"). No photo and the card takes the row. */
+  @media (min-width:761px){
+    .season .scols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+    .season .sright{display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.2);padding-left:28px}
+    .season .sright:empty{display:none}
+    .season .slines{margin:0;padding:0;border-top:0}
+    .season .sstory{margin-top:auto}
+    .season .slines{padding-bottom:14px}
+  }
+  @media (min-width:1000px){
+    #sec_season .container:has(#seasonspot:not([hidden])){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px}
+    #seasonspot{margin:0}
+    #seasonspot:not([hidden]){display:flex;flex-direction:column}
+    #seasonspot .spot{flex:1 1 auto;aspect-ratio:auto;max-height:none;min-height:200px}
+    #seasonspot .stx b{font-size:1.35rem}
+  }
   @media (max-width:760px){
     .season{padding:18px 18px 16px}
     .season .big b{font-size:3.3rem}
@@ -1080,9 +1097,9 @@ function render(s){
       +'<span>'+(done?'':'Last day '+fmt(last))+'</span></div>'
       // Rides lead, as on /stats; new credits when no ride counts are kept.
       +(function(){ var lead=has.activity?1:0, w=figs[lead], cell=function(f){ return '<b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1]).toLowerCase()+'</span>'; };
-        return '<div class="big"><b>'+nf2(w[0])+'</b><span>'+(w[0]===1?w[2]:w[1]).toLowerCase()+' in '+Y+'</span></div><div class="sfig">'
-          +figs.filter(function(f,n){ return n!==lead; }).map(function(f){ return '<div>'+cell(f)+'</div>'; }).join('')+'</div>'; })()
-      +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
+        return '<div class="scols"><div><div class="big"><b>'+nf2(w[0])+'</b><span>'+(w[0]===1?w[2]:w[1]).toLowerCase()+' in '+Y+'</span></div><div class="sfig">'
+          +figs.filter(function(f,n){ return n!==lead; }).map(function(f){ return '<div>'+cell(f)+'</div>'; }).join('')+'</div></div><div class="sright">'; })()
+      +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'')+'</div></div>';
     document.getElementById('sec_season').hidden=false;
     // The story picture (story.js drawPassport): these figures, the best new
     // coaster of the year, the top parks and the most ridden.
@@ -1134,7 +1151,7 @@ function render(s){
       var sb=document.createElement('button'); sb.type='button'; sb.className='sstory';
       sb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Share to Instagram story';
       sb.onclick=function(){ story('passport'); };
-      document.getElementById('season').appendChild(sb);
+      document.querySelector('#season .sright').appendChild(sb);
     }).catch(function(){});
   })();
 
