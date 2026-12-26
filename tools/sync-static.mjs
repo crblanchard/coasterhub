@@ -28,10 +28,23 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // deployment that predates that endpoint.
 const FALLBACK_SLUGS = ["crblanchard", "cole", "keltan", "max", "sean"];
 
+// The live site answers one request in several hundred with a 500, and a single
+// one used to fail the whole run and email Carter (2026-12-26). Ask again, a
+// little later each time; a 404 is a real answer and is not asked twice.
+const WAITS = [1000, 3000, 8000, 15000];
 async function getJSON(path) {
-  const res = await fetch(BASE + path);
-  if (!res.ok) throw new Error(`GET ${path} -> ${res.status}`);
-  return res.json();
+  for (let i = 0; ; i++) {
+    let status = 0;
+    try {
+      const res = await fetch(BASE + path, { signal: AbortSignal.timeout(30000) });
+      if (res.ok) return await res.json();
+      status = res.status;
+    } catch (e) { status = e.message; }
+    if (i >= WAITS.length || status === 404) {
+      const err = new Error(`GET ${path} -> ${status}`); err.status = status; throw err;
+    }
+    await new Promise((r) => setTimeout(r, WAITS[i]));
+  }
 }
 // Compact, no spaces — matches the committed files (keeps diffs meaningful).
 const compact = (obj) => JSON.stringify(obj);
@@ -55,7 +68,18 @@ async function main() {
     console.log("  (no /api/users — falling back to the built-in rider list)");
   }
 
-  for (const slug of slugs) {
+  // Four at a time: one by one took 3-4 minutes, long enough for main to move
+  // before the push. A rider who will not load keeps the file they have; more
+  // than a few means something is really wrong, and that still fails the run.
+  const queue = slugs.slice(), skipped = [];
+  const worker = async () => {
+    for (let slug; (slug = queue.shift());) {
+      try { await syncRider(slug); }
+      catch (e) { skipped.push(slug); console.log(`  ${slug}: skipped (${e.message})`); }
+      if (skipped.length > 5) throw new Error("too many riders would not load: " + skipped.join(", "));
+    }
+  };
+  async function syncRider(slug) {
     const user = await getJSON("/api/user/" + slug); // { user, rides|credits }
     // NOT the avatar. The key names an R2 object, and the upload path deletes
     // the previous object every time a rider replaces their picture — so a key
@@ -69,6 +93,7 @@ async function main() {
     await writeFile(join(ROOT, slug + ".json"), compact(user));
     console.log(`  ${slug}.json`.padEnd(17) + `<- ${n} ${user.rides ? "rides" : "credits"}`);
   }
+  await Promise.all([worker(), worker(), worker(), worker()]);
 
   // A rider who renames (claiming picks a new username) gets a new file, and
   // the old one used to sit here frozen for ever — four of them did until

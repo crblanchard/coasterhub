@@ -43,7 +43,9 @@ jobs:
       # queued. The run before this one has usually pushed new data files since,
       # and replaying an old copy on top of them conflicted: every second run
       # failed and emailed Carter (2026-12-24). If main moves again before the
-      # push, throw the try away and take the data afresh.
+      # push, put this commit on top of it and push again (where both changed a
+      # file, the data just read wins); only if that cannot be done, throw the
+      # try away and take the data afresh.
       - name: Pull the latest data and commit it if it changed
         run: |
           git config user.name "coasterhub-sync[bot]"
@@ -60,7 +62,12 @@ jobs:
             git add -- '*.json'
             if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
             git commit -q -m "chore: sync static JSON from D1"
-            if git push -q origin main; then echo "Synced and pushed."; exit 0; fi
+            for j in 1 2 3 4 5; do
+              if git push -q origin main; then echo "Synced and pushed."; exit 0; fi
+              sleep 2
+              git fetch -q origin main
+              if ! git rebase -q -X theirs origin/main; then git rebase --abort || true; break; fi
+            done
             sleep 5
           done
           exit 1
