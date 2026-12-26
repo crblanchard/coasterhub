@@ -7536,3 +7536,8 @@ options the better". Overview and Credits wear Overview's header from one file: 
 report/block, numbers), CSS at the end of `style.css`. The one difference: your own second button is Rankings on Overview
 and Add credits on Credits (his ask). The Map tab has no header at all, only the tabs, then the full-screen map ("map opens
 fullscreen like normal so no header"). The small `riderHead` is gone.
+
+**Updates: a sitting of logged days is one line (Carter, 2026-12-26).** "Harris logged 512 rides at 24 parks over 36 days", when
+one rider logs 3+ parks or 3+ dates, each save within two hours of the next (`foldDays`). It opens to the days. The worker sends
+`detail.at` for a day across parks so "2 parks" is never counted as a park. Home leaves out logged days (tickets show them)
+except these 3+ day sittings, which are old days being filled in and have no ticket.

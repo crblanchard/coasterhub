@@ -3894,6 +3894,16 @@ async function main() {
     check("the review reads them out", r.data.fixes.some(x => x.kindLabel === "Name, Dates"), JSON.stringify(r.data));
   }
 
+  console.log("\nA day across parks tells the feed which");
+  {
+    const db = freshDb();
+    db.exec("INSERT INTO coasters (id,name,park,type) VALUES (81,'A','Kings Island','Steel'),(82,'B','Kings Dominion','Steel')");
+    await call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", d: "2020-05-01", entries: [{ c: 81, n: 2 }, { c: 82, n: 1 }] } });
+    const r = await call(db, "GET", "/api/activity?riders=1&actor=cole");
+    const e = r.data.events.filter(x => x.kind === "rides")[0];
+    check("detail.at names each park and its rides", e.subject === "2 parks" && JSON.stringify(e.detail.at.sort((a, b) => b.rides - a.rides)) === '[{"park":"Kings Island","rides":2},{"park":"Kings Dominion","rides":1}]', JSON.stringify(e));
+  }
+
   console.log("\nDating a ride replaces the undated credit (667)");
   {
     const db = freshDb();

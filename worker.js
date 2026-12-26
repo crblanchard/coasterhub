@@ -4254,6 +4254,22 @@ async function trimLoggedDays(env, events) {
     if (e.detail.coasters != null && e.detail.coasters > day.c) e.detail.coasters = day.c;
     if (e.detail.newCredits != null && e.detail.newCredits > day.c) e.detail.newCredits = day.c;
   }
+  // A day across parks says "2 parks", not which: the feed's grouped line ("logged
+  // 500 rides at 24 parks over 36 days") needs their names to count each park once.
+  const multi = events.filter(e => e.kind === "rides" && e.actor && /^\d+ parks$/.test(e.subject || "") && e.detail && e.detail.date);
+  const asked = [...new Set(multi.map(e => e.actor + "|" + e.detail.date))], at = {};
+  for (let i = 0; i < asked.length; i += SQL_VARS) {
+    const part = asked.slice(i, i + SQL_VARS);
+    const { results } = await env.DB.prepare(
+      "SELECT r.user_slug AS s, r.d AS d, c.park AS park, COUNT(*) AS n FROM rides r JOIN coasters c ON c.id = r.coaster_id " +
+      "WHERE r.d IN (" + part.map(() => "?").join(",") + ") GROUP BY r.user_slug, r.d, c.park"
+    ).bind(...part.map(k => k.split("|")[1])).all();
+    for (const r of results) { const k = r.s + "|" + r.d; (at[k] = at[k] || {})[r.park] = r.n; }
+  }
+  for (const e of multi) {
+    const t = at[e.actor + "|" + e.detail.date];
+    if (t) e.detail.at = Object.keys(t).map(p => ({ park: p, rides: t[p] }));
+  }
 }
 
 // The park a batch of coasters belongs to, for "logged 5 rides at Kings Island".
