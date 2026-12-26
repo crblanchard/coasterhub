@@ -46,7 +46,7 @@ Carter confirms these against RCDB, by screenshots in chat or on the private art
 19. Qinling Happy World 秦岭欢乐世界 | Xi'an, Shaanxi | Four Ring Coaster (33.5 m high, 688 m long, 75 km/h); spinning coaster; family coaster | 34.049,108.8536 | guide page + map
 53. Garden Expo Happy World 园博园欢乐世界 | Changqing, Jinan, Shandong | Six Ring Coaster (蓝魔战龙极速六环过山车, 720 m, 80 km/h) | 36.541,116.8072 | guide page + map | https://m.dahepiao.com/jingqulvyou1/20220422243518.html
 101. Dezhou Amusement Park 德州游乐园 | Dezhou, Shandong | One coaster, opened 2004, taken down in 2024 | 37.4469,116.2963 | guide page + map | https://baike.baidu.com/item/德州游乐园/7382097
-20. Penglai Euro Park Dreamland 蓬莱欧乐堡梦幻世界 | Penglai, Shandong | Tornado (龙卷风, the biggest); Galaxy Coaster (星空, indoor); White Horse Coaster (白马); Mine Coaster (矿山小镇); Children Coaster | 37.81442,120.78536 | guide page | https://yantai.dzwww.com/lvyou/202208/t20220826_10724573.htm
+20. **ADDED (638)** Penglai Euro Park Dreamland 蓬莱欧乐堡梦幻世界 | Penglai, Shandong | Tornado (龙卷风, the biggest); Galaxy Coaster (星空, indoor); White Horse Coaster (白马); Mine Coaster (矿山小镇); Children Coaster | 37.81442,120.78536 | guide page | https://yantai.dzwww.com/lvyou/202208/t20220826_10724573.htm
 22. Qingdao Sunac Land (and Movie Park) 青岛融创乐园 | Qingdao, Shandong | Laoshan Flying Dragon (Jinma suspended); Free Tackle (spinner); a Jinma dark ride coaster in the Movie Park, shut in 2024 | trip report 2024
 24. Sun Tribe 太阳部落 | Tai'an, Shandong | Bull Fight in the Sky (高空斗牛, motorbike-style) | 36.0385,117.118 | trip report 2024 + map
 204. Jinbao Amusement Park 潍坊金宝乐园 | Weifang, Shandong | Flying Dragon (飞龙在天, 800 m long, 32 m drop, 70 km/h). Park opened 1996 | 36.65615,119.11843 | guide page | https://baike.baidu.com/item/潍坊金宝乐园/9114963
