@@ -2,6 +2,8 @@
 
 ## Parks placed on an ESTIMATED location
 
+**2026-12-26 (646):** 49 parks named in these lists now have OpenStreetMap's exact pin; the migration names them. Ignore them below.
+
 Carter, 2026-11-05: "place them all based on estimates but keep a list so I'll
 give you real coords for all of them eventually." Colorado and Hong Kong got
 Carter's own coordinates (134); 16 more were looked up from Wikipedia / USGS
@@ -89,7 +91,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Boomers (Upland) (California, US)
 - Boys Land (Saudi Arabia)
 - Buckeye Lake Amusement Park (Ohio, US)
-- Butlin's Bognor Regis (United Kingdom)
 - Butlin's Filey (United Kingdom)
 - Cacau Show Megastore Itapevi (Brazil)
 - Carnival Celebration (ship)
@@ -97,10 +98,8 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Carnival Jubilee (ship)
 - Casino de la Arrabassada (Spain)
 - Casper's Scare School (Kuwait)
-- Castle Fun Center (New York, US)
 - Chakazoolu Indoor Theme Park (Bahrain)
 - Chester Park (Ohio, US)
-- Chimelong Qingyuan International Forest Resort (China)
 - China Hiin City (China)
 - Chipperfield's Amusement Park (United Kingdom)
 - Chistyakovskaya Roshcha (Russia)
@@ -119,7 +118,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Dreamwood (Ukraine)
 - Durban Amusement Park (South Africa)
 - Edgewater Park (Michigan, US)
-- El Mundo de los Niños (Spain)
 - Episodia Gliwice (Poland)
 - Escape Theme Park (Singapore)
 - Expo '35 (Belgium)
@@ -179,7 +177,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Lunapark Riccione (Italy)
 - Lunapark Riccione (Turin) (Italy)
 - MOİ Park (Turkey)
-- Magic City (Uzbekistan)
 - Mainstay Farm (Texas, US)
 - Malibu Jack's (Lafayette) (Indiana, US)
 - Malibu Jack's (Louisville) (Kentucky, US)
@@ -193,7 +190,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Millsprings Amusement Park (Kentucky, US)
 - Moku Sphere (China)
 - Moon Toon (Saudi Arabia)
-- Movieland Park (Italy)
 - Myrtle Beach Grand Prix (South Carolina, US)
 - Natural World Amusement Park (Myanmar)
 - Nickel's Midway Pier (New Jersey, US)
@@ -203,11 +199,8 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Onederland (Pakistan)
 - Oyama Yuenchi (Japan)
 - Paradise of Dreams (Algeria)
-- Parc d'attractions Odet Loisirs (France)
 - Parc de Procé (France)
-- Parc des Dunes (France)
 - Parco Giochi Mondobimbo (Italy)
-- Parco Giochi Santa Fe (Italy)
 - Park Rozrywki Kyrnica Morska (Poland)
 - Parque Acuatico Rey Park (Ecuador)
 - Paul Boyton's Sea Lion Park (New York, US)
@@ -252,7 +245,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Speelstad Oranje (Netherlands)
 - Sportland Pier (New Jersey, US)
 - Springfield Fun Park (United Kingdom)
-- Starland Sportsplex & Fun Park (Massachusetts, US)
 - Stratosphere Tower (Nevada, US)
 - Summit Beach Park (Ohio, US)
 - Syndicat Mixte des Monts Jura (France)
@@ -267,7 +259,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Utah Fun Dome (Utah, US)
 - Vertical Endeavors (Minnesota, US)
 - Village Theme Park (Kuwait)
-- VinWonders Grand Park (Vietnam)
 - Vollmar's Park (Ohio, US)
 - West End Amusement Park (United Kingdom)
 - West Point Park (Pennsylvania, US)
@@ -281,7 +272,6 @@ No source placed these parks; each is pinned at its town (tools/open-data/park-p
 - Xiaoyaojin Park (China)
 - Yakutov Park (Russia)
 - Zhoukou Dino Park (China)
-- Ô Parc (France)
 
 - Wilderness Run Alpine Coaster (Banner Elk NC, from the address next door) and Hyde Park Winter Wonderland, 2026-12-25.
 - Open-source sweep (2026-12-10, migration 406), pins estimated from the town or area: Fun World (Alam Sutera),
