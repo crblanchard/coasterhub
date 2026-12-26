@@ -1332,6 +1332,13 @@ html.edgeswiping,html.edgeswiping body{overflow-x:clip}
   --display:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 :root[data-theme="light"]{--steel:#0e7480;--wood:#b05a1e;--steel-tint:rgba(14,116,128,.12);--wood-tint:rgba(176,90,30,.12)}
 ::selection{background-color:var(--steel-tint)}
+/* Windows has no country flags and draws 🇺🇸 as the letters "us" (Zach S's bio,
+   Carter, 2026-12-26). app.js adds .winflags there only, and the font (Twemoji,
+   CC BY 4.0, fonts/TWEMOJI-FLAGS-LICENSE.txt) loads only on a page with a flag. */
+@font-face{font-family:'CH Flags';font-display:swap;src:url(/fonts/twemoji-flags.woff2) format('woff2');
+  unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E0063,U+E0065,U+E0067,U+E006C,U+E006E,U+E0073-E0074,U+E0077,U+E007F}
+:root.winflags{--display:'CH Flags','Archivo',system-ui,'Segoe UI',Roboto,sans-serif}
+:root.winflags body{font-family:'CH Flags',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
 /* The faint washes under the band read as dirt once the band itself has colour. */
 body{background-image:none}
 /* The page brightens a little from top to bottom (Carter, 2026-12-14: "a slight
@@ -1588,6 +1595,10 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .unitsw button:hover:not(.on){color:var(--fg)}
 .unitsw i{font-style:normal;color:var(--muted)}
 .footunits{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.iglink{display:inline-flex;align-items:center;gap:6px;margin-left:14px;vertical-align:middle;color:var(--muted);text-decoration:none}
+.iglink:hover{color:var(--fg)}
+.fbabout .iglink{display:none}
+@media(max-width:680px){.fbabout .iglink{display:flex;width:max-content;margin:4px 0 0;padding:6px 0}}
 /* Store badges (footer, /welcome) and the one-time app popup on phones, 2026-12-21. */
 .storebadges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 footer.site .storebadges{margin-top:0;gap:8px}

@@ -25,6 +25,8 @@
   // off again whenever a page is shown from the back/forward cache, so Back
   // lands in place instead of gliding there (Carter, 2026-11-26).
   if (typeof document !== "undefined" && typeof window !== "undefined") {
+    // Country flags on Windows: style.css .winflags.
+    if (/Windows/.test(navigator.userAgent)) document.documentElement.classList.add("winflags");
     var smoothOn = function () { setTimeout(function () { document.documentElement.classList.add("smoothok"); }, 700); };
     if (document.readyState === "complete") smoothOn(); else window.addEventListener("load", smoothOn);
     window.addEventListener("pageshow", function (e) { if (e.persisted) { document.documentElement.classList.remove("smoothok"); smoothOn(); } });
@@ -3075,6 +3077,7 @@
     // footerContrib();
     footerUnits();
     footerStores();
+    socialLinks();
     storePopup(page);
     loadFriends();
   }
@@ -5626,6 +5629,18 @@
     if (inApp()) return;
     var fi = document.querySelector("footer.site .foot-inner");
     if (fi && !fi.querySelector(".storebadges")) fi.insertAdjacentHTML("beforeend", storeBadges());
+  }
+  // Instagram, by the copyright line of every footer (Carter, 2026-12-26). Phones
+  // hide the footer, so Home carries it by "Learn about Coaster Hub" as well.
+  function igLink() {
+    return '<a class="iglink" href="https://www.instagram.com/coasterhub/" rel="noopener" target="_blank" aria-label="Coaster Hub on Instagram">'
+      + '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@coasterhub</a>';
+  }
+  function socialLinks() {
+    var c = document.querySelector("footer.site .foot-inner > div");
+    if (c && !c.querySelector(".iglink")) c.insertAdjacentHTML("beforeend", igLink());
+    var h = document.querySelector(".fbabout");
+    if (h && !h.querySelector(".iglink")) h.insertAdjacentHTML("beforeend", igLink());
   }
   function storePopup(page) {
     if (inApp() || page === "welcome") return;
