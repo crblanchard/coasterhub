@@ -1,0 +1,158 @@
+# Coasterpedia entries with no match here (2026-12-26)
+
+Coasterpedia (CC BY-SA 4.0) has 6,116 entries counting park tables; 5,604 link to our coasters. Most of the rest are second copies, alpine slides, storage or never built.
+Raw leftovers, name-matched against our names and former names. Still holds travelling, cancelled and duplicate rows: check each against the site before adding.
+
+## Left out under migration 222's old 'no closing date' rule (reversed 2026-11-25), never added since
+- Alpen Blitz | Gorky Park
+- Bobsled | Samford Grass Ski Park
+- Deep Dip Racer | Meyer's Lake Park
+- Devil's Backbone | Rose Island Amusement Park
+- Dragon | Beihai Park
+- Jungle Mouse | Beihai Park
+- Dragon | Tir Prince Fun Park
+- Figure Eight | Spring Grove Park
+- Figure of Eight | Blackpool New Fairground Company
+- Loop And Screw Coaster | Big Heihe Island Amusement Park
+- Ottovolante | Greenland
+- Peck's Prancing Ponies | Old Orchard Beach
+- Pippin | Seccaium Park
+- Rutchebanen | Fyns Tivoli
+- Toboggan | Bendix Woods County Park
+- Toboggan | Bracknell Ski Centre
+- Toboggan | Harcourt Sands
+- Toboggan | Kinkuna Country Fun Park and Zoo
+- Toboggan | Windsor Safari Park
+- Toboggan Track | Lakeside Leisure Park
+- Unknown | Asian Paradise
+- Unknown | Kid's World
+- Wildcat | Spelen bij Beelen
+- Unknown | Wonderland Amusement Park Singapore
+- 4D Free Spin | Ocean Flower Island Fairyland
+- Wild Bill | Kamper Park
+- Wild Mouse | Funway
+- Wild Wind | Motor World
+
+## New pages since the last pull
+- Roller Coaster Express | Vallée Kids Park, Mauritius
+- Familienachterbahn | Rügen Park (Zamperla, 2010)
+
+## Never reviewed
+- Achterbahn (Prater) | Prater | defunct
+- Alpina Bahn | no park given | operating
+- American Flyer (Dominican Republic) | Traveling | operating
+- Big Apple (Axels Nöjesfält; yellow track) | no park given | operating
+- Blitzer | no park given | operating
+- Blue Flash (All the Bright Places) | Standalone | defunct
+- Bobsleigh (Oakwood Theme Park) | Oakwood Theme Park | standing but not operating
+- Calafell Slide | Standalone | operating
+- Candy Cane Coaster (Santa's Workshop) | no park given | None
+- Comet (Pleasure Pier) | Pleasure Pier | defunct
+- Comet (State Fair of Texas) | State Fair of Texas | defunct
+- Curry's Fun Park Salthill#Fun Mouse | Curry's Fun Park | Closed
+- Curry's Fun Park Salthill#Go-Gator | Curry's Fun Park | Closed
+- Curry's Fun Park Salthill#Magic Mouse | Curry's Fun Park | Closed
+- Curry's Fun Park Salthill#Wild Mouse | Curry's Fun Park | Closed
+- Curry's Fun Park Salthill#Wild Mouse# | Curry's Fun Park | Closed
+- Cyber Space (Richard & Michael Jennings) | Richard & Michael Jennings (UK) | defunct
+- Dark Tides | Family Kingdom | under construction
+- Dongqian Lake Water Park#Gliding Dragon | Dongqian Lake Water Park | Closed
+- Dragon Wagon (Wade Shows, Inc.) | no park given | operating
+- Drayton Manor Resort#Roller Coaster | Drayton Manor Resort | Closed
+- Einschienenbahn (Prater) | Prater | defunct
+- Figure 8 (Seabreeze Amusement Park) | Seabreeze Amusement Park | defunct
+- Figure 8 (State Fair of Texas) | State Fair of Texas | defunct
+- Figure Eight (Coogee) | no park given | defunct
+- Flambards Theme Park#Dragon | Flambards Theme Park | Closed
+- Florida State Fair#Comet II | Florida State Fair | Operating
+- Florida State Fair#Super Cyclone | Florida State Fair | Operating
+- Flugbahn | Prater | defunct
+- Fun 'N Wheels (Orlando)#Black Hole | Fun 'N Wheels | Closed
+- Go Gator (Ottaway Amusements) | Ottaway Amusements | defunct
+- Gorky Park (Moscow)#Euro-Star | Gorky Park | Closed
+- Gorky Park (Moscow)#Fiesta Express | Gorky Park | Closed
+- Gorky Park (Moscow)#Jet Star 2 | Gorky Park | Closed
+- Gorky Park (Moscow)#Roller Coaster | Gorky Park | Closed
+- Gorky Park (Moscow)#Silber Mine | Gorky Park | Closed
+- Gorky Park (Moscow)#Super-8-Bahn | Gorky Park | Closed
+- Gorky Park (Moscow)#Twister Coaster | Gorky Park | Closed
+- Gorky Park (Moscow)#Wacky Worm | Gorky Park | Closed
+- Grand Prix (Helm and Sons Amusements) | no park given | operating
+- Grizzly Jack's Enchanted Forest#Boa Squeeze | Grizzly Jack's Enchanted Forest | Closed
+- Grünbergflitzer | Grünbergflitzer Gmunden | operating
+- Happy Caterpillar (Warren Taylor) | Warren Taylor | operating
+- Horská Dráha | Jaroslav Štaubert (Czech Republic) | in storage
+- Iron Snake | Taman Festival Bali | cancelled
+- Kansas City Express | Thierry Montaletang | in storage
+- Katapult (Morey's Piers) | no park given | defunct
+- King (Foire du Trône) | no park given | operating
+- Lightning (State Fair of Texas) | State Fair of Texas | defunct
+- Little Dipper (Ray Cammack Shows) | no park given | operating
+- Looping Star (Rand Show) | Rand Show | defunct
+- Loopingbahn (Hilmar Gropengiesser) | no park given | defunct
+- Luge d'été (Monte-Dore) | Standalone | operating
+- Mighty Mouse (Wade Shows, Inc.) | no park given | operating
+- Niagara Amusement Park and Splash World#Crazy Mouse | Niagara Amusement Park and Splash World | Closed
+- Niagara Amusement Park and Splash World#Max's Doggy Dog Coaster | Niagara Amusement Park and Splash World | Closed
+- Niagara Amusement Park and Splash World#Wildcat | Niagara Amusement Park and Splash World | Closed
+- Niagara-Wasserbahn | Prater | defunct
+- Nordmann (Sela Group) | Sela Group | operating
+- Nostalgische Achterbahn | Norbert Witte | in storage
+- Oklahoma Land Run | no park given | defunct
+- Outlaw (North American Midway Entertainment) | no park given | operating
+- O’Fun Park#Mine Discovery | O’Fun Park | Under construction
+- Prater#Düsenspirale | Prater | Closed
+- Prater#Euro Coaster | Prater | Closed
+- Prater#Galaxia | Prater | Closed
+- Prater#Olympia Looping | Prater | Closed
+- Prater#Rodelbahn | Prater | Closed
+- Puppy Express (Prime Pacific) | Prime Pacific Entertainment | operating
+- RC-48 | no park given | defunct
+- Racing Coaster (Dreamland Margate) | Dreamland Margate | defunct
+- Raptor (Fred Grubb) | Standalone | cancelled
+- Reaper, Drop ride to doom! | Solidum Staalbouw | in storage
+- Roller Coaster (Butlin's Clacton) | Butlin's Clacton | defunct
+- Roller Coaster (Drayton Manor Park) | Drayton Manor Park | defunct
+- Runaway Train (Monty Hammond) | Monty Hammond | in storage
+- Seabreeze Amusement Park#"Stahley's Roller Coaster" | Seabreeze Amusement Park | Closed
+- Seabreeze Amusement Park#Bunny Rabbit | Seabreeze Amusement Park | Closed
+- Seabreeze Amusement Park#Greyhound | Seabreeze Amusement Park | Closed
+- Seabreeze Amusement Park#Jr. Coaster | Seabreeze Amusement Park | Closed
+- Seabreeze Amusement Park#Kiddie Coaster | Seabreeze Amusement Park | Closed
+- Seabreeze Amusement Park#Quantum Loop | Seabreeze Amusement Park | Closed
+- Seabreeze Amusement Park#The Dips | Seabreeze Amusement Park | Closed
+- Six Flags Great Adventure#Relocated to Frontier City (bottom track) | Great Adventure | Closed
+- Skyclone | Central Park | defunct
+- Skyrocket (State Fair of Texas) | State Fair of Texas | defunct
+- SpaceChaser | Kyle Beach (UK) | defunct
+- Speedy Maouse | no park given | operating
+- Spinning Coaster (Butler Amusements) | no park given | unknown
+- Starliner (Miracle Strip Pier Park) | Miracle Strip Pier Park | cancelled
+- State Fair of Texas#Comet II | State Fair of Texas | Closed
+- State Fair of Texas#Looping Star | State Fair of Texas | Closed
+- Switchback Railway (Aberdeen) | no park given | defunct
+- Switchback Railway (Margate) | no park given | defunct
+- TL*3 Coaster | Adventurers Park | operating
+- Taipan | Shorts Amusements | unknown
+- Tattoo (Lapere & Roopers) | Lapere & Roopers | operating
+- Tattoo / Infinity Coaster | Lapère & Bufkens | operating
+- Teststrecke | Sela | operating
+- The Clown | Prater | defunct
+- The STRAT SkyPod#High Roller | The STRAT SkyPod | Closed
+- Thriller (Butlin's Clacton) | Butlin's Clacton | defunct
+- Toboggan (Landgraf) | no park given | unknown
+- Tobu Zoo Park#Mount Rocky Coaster | Tobu Zoo Park | Closed
+- Triple Racing Coaster | State Fair of Texas | defunct
+- Unknown (CJ Barrymore's Family Entertainment Center Coaster) | CJ Barrymore's Family Entertainment Center | under construction
+- Unknown Vekoma Firestorm (Ocean Flower Island Fairyland) | Ocean Flower Island Fairyland | standing but not operating
+- Virginia Reel (Seabreeze Amusement Park) | Seabreeze Amusement Park | defunct
+- Wacky Worm (North American Midway Entertainment; manufactured 2008) | no park given | operating
+- Wasserrutschbahn | Prater | defunct
+- Whirlwind Racer (Dreamland Margate) | Dreamland Margate | defunct
+- Wild Hog | Magic Springs | defunct
+- Wild Mouse (Butlin's Clacton) | Butlin's Clacton | defunct
+- Wild Mouse (Russell Perks) | Russell Perks (Ireland) | defunct
+- Wildcat (Seabreeze Amusement Park) | Seabreeze Amusement Park | defunct
+- Wyandot Lake#Sea Dragon | Zoo Park | Repurposed for Jungle Jack's Landing
+- Zaturn | Golden City | in storage
+- Zoosafari Fasanolandia#Eurofighter | Zoosafari Fasalondia | Operating
