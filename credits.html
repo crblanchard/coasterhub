@@ -95,6 +95,29 @@
      the tabs (Carter, 2026-12-09): the same gap above and below them. */
   .hero.withrh #rides_act{margin-top:22px}
   .hero.withrh:has(#rides_act:not([hidden])){padding-bottom:22px}
+  /* The count at a glance over the visits: four numbers and rides by year. Tap a
+     year to see only that one, again for all. Follows the filters. */
+  .sumy{background-color:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:14px 36px;align-items:end}
+  .sumy[hidden]{display:none}
+  .sumy .nums{display:grid;grid-template-columns:auto auto;gap:12px 28px;padding-bottom:6px}
+  .sumy .nums b{display:block;font-family:var(--display);font-weight:850;font-stretch:115%;font-size:1.6rem;line-height:1.05;letter-spacing:-.03em;color:var(--fg);font-variant-numeric:tabular-nums}
+  .sumy .nums span{color:var(--muted);font-size:.8rem}
+  .sumy .yb{display:flex;align-items:flex-end;gap:5px;min-width:0;justify-content:flex-end}
+  .sumy .yb button{flex:1 1 0;max-width:58px;min-width:0;background-color:transparent;border-style:none;padding:0;cursor:pointer;font-family:inherit;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px}
+  .sumy .yb i{display:block;width:100%;border-radius:5px 5px 2px 2px;background-color:var(--accent2);opacity:.75}
+  .sumy .yb em{font-style:normal;font-size:.68rem;font-variant-numeric:tabular-nums}
+  .sumy .yb small{font-size:.7rem;font-weight:600}
+  .sumy .yb button:hover i,.sumy .yb button.on i{opacity:1}
+  .sumy .yb.sel button:not(.on) i{opacity:.28}
+  .sumy .yb button.on small{color:var(--fg)}
+  @media (max-width:680px){ .sumy{grid-template-columns:1fr;padding:14px 14px 10px;gap:14px} .sumy .nums{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;padding:0} .sumy .nums b{font-size:1.3rem} .sumy .nums span{font-size:.74rem} .sumy .yb{gap:3px} .sumy .yb em{display:none} .sumy .yb small{font-size:.62rem} }
+  .yhead{display:flex;align-items:baseline;gap:12px;margin:26px 2px 10px}
+  .yhead:first-child{margin-top:4px}
+  .yhead b{font-family:var(--display);font-weight:850;font-stretch:115%;font-size:1.35rem;letter-spacing:-.02em}
+  .yhead span{color:var(--muted);font-size:.85rem}
+  #dayview .vmore{color:var(--fg);opacity:.85}
+  #dayview .vnew{color:var(--accent2)}
+  @media (max-width:680px){ #dayview .vmore{display:none} }
 </style>
 </head>
 <body>
@@ -155,6 +178,7 @@
       </label>
       <button id="reset">Clear filters</button>
     </div>
+    <div class="sumy" id="sumy" hidden></div>
     <div class="count" id="count"></div>
     <div id="dayview" class="mlist vlist"></div>
     <!-- Every park in the count, A-Z, each one opening the way a day does. -->
@@ -207,7 +231,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226g"></script>
+<script src="/app.js?v=20261226h"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('count');
@@ -632,9 +656,27 @@ function render(){
   var rows=filtered();
   document.getElementById('dayview').style.display = view==='day'?'block':'none';
   document.getElementById('parkview').style.display = view==='parks'?'block':'none';
+  if(view!=='day') document.getElementById('sumy').hidden=true;
   if(view==='parks') renderParks(rows); else renderDays(rows);
   // Only while something is filtered (Carter, 2026-12-02: "what does reset do").
   document.getElementById('reset').style.display = view==='day' && ['q','f_rider','f_year','f_park','f_loc'].some(function(id){ return document.getElementById(id).value; }) ? '' : 'none';
+}
+function drawSummary(rows,days){
+  var el=document.getElementById('sumy');
+  if(COMBINED || RIDE || !rows.length || !rows[0].rep){ el.hidden=true; return; }
+  var ysel=document.getElementById('f_year'), keep=ysel.value; ysel.value='';
+  var all=filtered().filter(function(r){ return r.d; }); ysel.value=keep;
+  var by={}; all.forEach(function(r){ var y=+r.d.slice(0,4); by[y]=(by[y]||0)+1; });
+  var L=Object.keys(by).map(Number).sort(function(a,b){return a-b;}), yrs=[];
+  if(L.length){ for(var y=Math.max(L[0],L[L.length-1]-14);y<=L[L.length-1];y++) yrs.push(y); }
+  var mx=Math.max.apply(null,yrs.map(function(y){return by[y]||0;}).concat(1));
+  var uniq=function(f){ return new Set(rows.map(f)).size; }, news=new Set(rows.filter(isNew).map(function(r){return r.k;})).size;
+  var num=function(n,w){ return '<div><b>'+n.toLocaleString()+'</b><span>'+w+'</span></div>'; };
+  el.innerHTML='<div class="nums">'+num(days,'park days')+num(rows.length,'rides')+num(uniq(function(r){return r.park;}),'parks')+num(news,'new credits')+'</div>'
+    +(yrs.length>1 ? '<div class="yb'+(keep?' sel':'')+'">'+yrs.map(function(y){ var n=by[y]||0;
+      return '<button type="button" data-y="'+y+'"'+(keep===String(y)?' class="on"':'')+(n?'':' disabled')+' aria-label="'+y+', '+n+' rides"><em>'+(n?n.toLocaleString():'')+'</em><i style="height:'+(n?Math.max(4,Math.round(n/mx*74)):2)+'px"></i><small>\u2019'+String(y).slice(2)+'</small></button>'; }).join('')+'</div>' : '');
+  el.hidden=false;
+  el.querySelectorAll('[data-y]').forEach(function(b){ b.onclick=function(){ ysel.value=ysel.value===b.dataset.y?'':b.dataset.y; page=0; render(); }; });
 }
 function renderDays(rows){
   // A day out belongs to one person, so in the combined view key the cards by
@@ -658,7 +700,15 @@ function renderDays(rows){
     var dated=rows.length, one=function(n,w){ return '<b>'+n.toLocaleString()+'</b> '+w+(n===1?'':'s'); };
     document.getElementById('count').innerHTML=one(dated+undated,'ride')+' &middot; '+one(total,'day')+(undated?' &middot; '+undated.toLocaleString()+' without a date':'');
   }
+  drawSummary(rows,total);
+  // A heading where the year turns, with that year's totals.
+  var ys={}, lastY='', heads=!COMBINED && !RIDE;
+  if(heads) keys.forEach(function(k){ var y=k.slice(0,4), t=ys[y]||(ys[y]={d:0,r:0,n:0}); t.d++; t.r+=byDay[k].length; });
+  if(heads) rows.forEach(function(r){ if(isNew(r)){ var t=ys[r.d.slice(0,4)]; (t.s=t.s||{})[r.k]=1; } });
   document.getElementById('dayview').innerHTML=slice.map(function(k){
+    var yh='', y=k.slice(0,4);
+    if(heads && y!==lastY){ lastY=y; var t=ys[y], nn=Object.keys(t.s||{}).length, pl=function(n,w){ return n.toLocaleString()+' '+w+(n===1?'':'s'); };
+      yh='<div class="yhead"><b>'+esc(y)+'</b><span>'+pl(t.d,'day')+' &middot; '+pl(t.r,'ride')+(nn?' &middot; '+pl(nn,'new credit'):'')+'</span></div>'; }
     var list=byDay[k], d=k.split('|')[0];
     var laps={}; list.forEach(function(r){ laps[r.c]=(laps[r.c]||0)+1; });
     var seen={}, uniqRows=[];
@@ -679,11 +729,15 @@ function renderDays(rows){
     // Carter 2026-09-28): the park, the date, how much, opening to the day's
     // coasters — each the site's one coaster row, its model beside it (its
     // park instead, on a day at two parks).
-    return CoasterHub.visitRow({
+    // The day's coasters on the ticket, most laps first (computers only; the
+    // phone's ticket has no room and opens in one tap).
+    var tops=uniqRows.slice().sort(function(a,b){ return laps[b.c]-laps[a.c]; });
+    return yh+CoasterHub.visitRow({
       title: pk.join(' & '), parts: pk, iso: (COMBINED||d==='\u2014') ? null : d,
       loc: pk.map(function(p){ return (PARKS_MAP[p]||{}).region||''; }).filter(function(r,i,all){ return r && all.indexOf(r)===i; }).join(' \u00b7 '),
       date: (COMBINED ? (list[0].rider||'')+' \u00b7 ' : '')+fmtDate(d==='\u2014'?null:d),
-      right: RIDE ? list.length+' ride'+(list.length===1?'':'s') : isRides ? list.length+' ride'+(list.length===1?'':'s')+' \u00b7 '+uniqRows.length+' coaster'+(uniqRows.length===1?'':'s')
+      more: (RIDE || COMBINED) ? '' : tops.slice(0,5).map(function(r){ return r.name+(laps[r.c]>1?' \u00d7'+laps[r.c]:''); }).join(', ')+(tops.length>5?' +'+(tops.length-5)+' more':''),
+      right: RIDE ? list.length+' ride'+(list.length===1?'':'s') : isRides ? list.length+' ride'+(list.length===1?'':'s')+' \u00b7 '+uniqRows.length+' coaster'+(uniqRows.length===1?'':'s')+(nNew && !COMBINED ? ' \u00b7 '+nNew+' new' : '')
                      : uniqRows.length+' new credit'+(uniqRows.length===1?'':'s'),
       rows: uniqRows.map(function(r){
         return { c:{ id:r.c, name:r.name, park:r.park, manu:r.manu, model:r.model, opened:r.op, closed:r.cl, closing:r.soon },

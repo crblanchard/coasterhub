@@ -4941,7 +4941,8 @@
       // Whose day it was, when the list is everyone's (/admin, 2026-12-22).
       + (o.people && o.people.length > 1 ? togetherLine(o.people) : o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a></span>' : '')
       // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
-      + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '') + '</span>'
+      + (o.loc ? '<span class="vloc">' + E(o.loc) + '</span>' : '')
+      + (o.more ? '<span class="vloc vmore">' + E(o.more) + '</span>' : '') + '</span>'
       // "15 rides · 13 coasters": one line here, stacked on a phone so the park keeps its width.
       + '<span class="ct vct">' + String(o.right || "").split(" \u00b7 ").map(function (x) { return '<span' + (/^[\d,.]+ new$/.test(x) ? ' class="vnew"' : '') + '>' + E(x) + '</span>'; }).join('<i> \u00b7 </i>') + '</span>' + chev + '</summary>'
       // Park by park on a day with two (Carter, 2026-10-23: Rocky Top Mountain
