@@ -484,3 +484,4 @@ The switch removed coasters with no open source that nobody had ridden. 596 and 
 (New York)'s Roller Coaster were here already too, as Shark Bay and Little Dipper (599). Nothing left over.
 Estimated pins: Habtoorland, Qingdao International Beer City, Sommerland Syd.
 Also estimated (2026-12-25, migration 620): Yinshang Legend (Anyang), Oriental Neverland - Mountain Kingdom (its sister park next door is mapped).
+Also estimated (2026-12-26, migration 621): Seto Ohashi Expo '88 (its Okayama site, beside Kojima Station, Kurashiki).
