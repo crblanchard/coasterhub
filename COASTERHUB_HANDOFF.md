@@ -7523,3 +7523,7 @@ is in `swapped_rides`; `untick()` puts it back when the dated ride is removed an
 **Order of a rider's numbers, everywhere: credits, ranked, rides.** Carter, 2026-12-26: ranking every credit is "a 'goal' kind
 of", so credits and ranked sit side by side and match once somebody's list is complete. Undated rides stay in the ride
 total for now ("keep it for now please"); taking them out was only wondered about.
+
+**Credits tab (Carter, 2026-12-26).** The rider's three numbers are one per line on phones too, under the name. Most ridden,
+most visited and biggest day sit above the search and filters at every size: slim strips, stacked on a phone, no sideways
+scroll. They stay put in all three views and while filtering, because hiding them would move the search box mid-typing.

@@ -12,7 +12,7 @@
 <base href="/">
 <title>Credits — Coaster Hub</title>
 <meta name="description" content="Every ride, by day or as one flat list — Coaster Hub.">
-<link rel="stylesheet" href="/style.css?v=20261226h">
+<link rel="stylesheet" href="/style.css?v=20261226i">
 <link rel="stylesheet" href="/lists.css?v=20261224e">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -95,27 +95,32 @@
      the tabs (Carter, 2026-12-09): the same gap above and below them. */
   .hero.withrh #rides_act{margin-top:22px}
   .hero.withrh:has(#rides_act:not([hidden])){padding-bottom:22px}
-  /* Three photo tiles over the visits (Carter, 2026-12-26: "something else on top it's
-     sooo plain"): most ridden, most visited park, biggest day. Swiped on a phone. */
-  .tops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+  /* Three photo strips above the search and filters: most ridden, most visited park, biggest
+     day. Side by side on a wide screen, stacked and slim on a phone (Carter, 2026-12-26:
+     "stacked instead of scroll ... above search/filters and skinnier not as tall"). */
+  .tops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
   .tops[hidden]{display:none}
-  .tops button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;height:152px;padding:14px 16px;overflow:hidden;
+  .tops button{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;height:96px;padding:0 16px;overflow:hidden;
     border:1px solid var(--line);border-radius:14px;background-color:#16323f;color:#fff;text-align:left;font-family:inherit;cursor:pointer}
   .tops img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
   .tops img.in{opacity:1}
-  .tops button::after{content:"";position:absolute;inset:0;background-image:linear-gradient(to top,rgba(4,10,20,.86),rgba(4,10,20,.42) 55%,rgba(4,10,20,.08))}
-  .tops button > span,.tops button > b{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-  .tops .k{font-size:.78rem;font-weight:600;opacity:.92}
-  .tops b{font-family:var(--display);font-weight:850;font-stretch:115%;font-size:1.2rem;line-height:1.15;letter-spacing:-.02em;margin:2px 0 3px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tops .v{font-size:.85rem}
-  .tops .by{position:absolute!important;top:8px;right:10px;max-width:70%;font-size:.62rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tops button::after{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(4,10,20,.86),rgba(4,10,20,.6) 55%,rgba(4,10,20,.3))}
+  .tops button > span,.tops button > b{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .tops .k{font-size:.75rem;font-weight:600;opacity:.92}
+  .tops b{font-family:var(--display);font-weight:850;font-stretch:115%;font-size:1.12rem;line-height:1.2;letter-spacing:-.02em;margin:1px 0 2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tops .v{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tops .by{position:absolute!important;top:6px;right:10px;max-width:50%;font-size:.6rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* Light mode: a pale fade and dark text, so they don't sit there as three dark slabs (Carter, 2026-12-26). */
+  :root[data-theme="light"] .tops button{background-color:#dcebf6;color:var(--fg)}
+  :root[data-theme="light"] .tops button::after{background-image:linear-gradient(to right,rgba(246,250,253,.95),rgba(246,250,253,.82) 50%,rgba(246,250,253,.4))}
+  :root[data-theme="light"] .tops button > span,:root[data-theme="light"] .tops button > b{text-shadow:0 0 4px rgba(255,255,255,.9)}
+  :root[data-theme="light"] .tops .k,:root[data-theme="light"] .tops .by{opacity:1}
   .tops button:hover{border-color:var(--accent2)}
   @media (max-width:680px){
-    .tops{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px;scroll-padding:0 16px}
-    .tops::-webkit-scrollbar{display:none}
-    .tops button{flex:0 0 66%;height:132px;scroll-snap-align:start}
-    .tops b{font-size:1.08rem}
+    .tops{grid-template-columns:minmax(0,1fr);gap:8px}
+    .tops button{height:72px;padding:0 14px}
+    .tops b{font-size:1.05rem}
   }
   .yhead{display:flex;align-items:baseline;gap:12px;margin:26px 2px 10px}
   .yhead:first-child{margin-top:4px}
@@ -162,6 +167,7 @@
   <div id="loading">Loading rides&hellip;</div>
   <div id="ui" style="display:none">
     <div class="onlyride" id="onlyride" hidden></div>
+    <div class="tops" id="tops" hidden></div>
     <div class="controls" id="maincontrols">
       <div class="seg" id="seg">
         <!-- Rides, parks, coasters — Carter's order, 2026-09-20, back from the
@@ -184,7 +190,6 @@
       </label>
       <button id="reset">Clear filters</button>
     </div>
-    <div class="tops" id="tops" hidden></div>
     <div class="count" id="count"></div>
     <div id="dayview" class="mlist vlist"></div>
     <!-- Every park in the count, A-Z, each one opening the way a day does. -->
@@ -604,7 +609,7 @@ function setView(v){
   document.getElementById('pager').style.display = listing ? 'none' : '';
   document.getElementById('listview').style.display = listing ? 'block' : 'none';
   if(listing){
-    document.getElementById('tops').hidden=true;
+    drawTops();
     // render() is what normally hides these, and it isn't running here.
     document.getElementById('dayview').style.display='none';
     document.getElementById('parkview').style.display='none';
@@ -669,12 +674,17 @@ function render(){
   document.getElementById('reset').style.display = view==='day' && ['q','f_rider','f_year','f_park','f_loc'].some(function(id){ return document.getElementById(id).value; }) ? '' : 'none';
 }
 // Most ridden, most visited park, biggest day: from the whole log, once, so the
-// photos do not jump about. Stepped aside while something is filtered.
+// photos do not jump about. They sit above the search box, so they stay put in every
+// view and while filtering: hiding them would move the box under your finger.
 var TOPS=null;
 function drawTops(){
   var el=document.getElementById('tops');
-  var narrowed=['q','f_year','f_park','f_loc'].some(function(id){ return document.getElementById(id).value; });
-  if(COMBINED || RIDE || view!=='day' || narrowed || page>0){ el.hidden=true; return; }
+  if(COMBINED || RIDE){ el.hidden=true; return; }
+  // A strip opens in Visits, with only its own filter on.
+  var visits=function(park){
+    ['q','f_year','f_loc'].forEach(function(id){ document.getElementById(id).value=''; });
+    document.getElementById('f_park').value=park||''; setView('day');
+  };
   if(TOPS){ el.hidden=TOPS.length<2; return; }
   var by={}, parks={}, days={}, pl=function(n,w){ return n.toLocaleString()+' '+w+(n===1?'':'s'); };
   LOG.forEach(function(r){
@@ -690,14 +700,14 @@ function drawTops(){
     go:function(){ location.href=CoasterHub.userPageHref(slug,'count')+'?ride='+Object.keys(c.ids).join(','); }});
   var nd=function(x){ return Object.keys(x).length; }, p=best(parks,nd);
   if(p && nd(parks[p])>1) TOPS.push({k:'Most visited', t:CoasterHub.parkName(p), v:pl(nd(parks[p]),'day'), park:p,
-    go:function(){ document.getElementById('f_park').value=p; page=0; render(); }});
+    go:function(){ visits(p); document.getElementById('maincontrols').scrollIntoView({block:'start'}); }});
   var d=best(days,function(x){ return x.length; });
   if(d && Object.keys(days).length>1){
     var laps={}; days[d].forEach(function(r){ if(r.k!==ck) laps[r.c]=(laps[r.c]||0)+1; });
     var face=best(laps,function(n){ return n; }) || days[d][0].c, L=days[d];
     TOPS.push({k:'Biggest day', t:fmtDate(d), v:pl(L.length, L[0].rep?'ride':'credit')+' \u00b7 '+CoasterHub.parkName(L[0].park), photo:'id='+face,
       go:function(){
-        page=Math.floor(Object.keys(days).sort().reverse().indexOf(d)/DAYS); render();
+        visits(); page=Math.floor(Object.keys(days).sort().reverse().indexOf(d)/DAYS); render();
         var i=Object.keys(days).sort().reverse().indexOf(d)%DAYS, card=document.querySelectorAll('#dayview details.visit')[i];
         if(card){ card.open=true; card.scrollIntoView({block:'center'}); }
       }});
