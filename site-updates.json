@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2026-12-26T16:33:23Z",
+      "text": "The Coaster Hub logo that opens the app is crisp now, with every letter drawn whole."
+    },
+    {
       "at": "2026-12-26T04:16:11Z",
       "text": "Global rankings now takes a coaster once it is on 3 lists instead of 4, adding about 180. Also: search results show models and years, and cruise ships are labelled as ships."
     },
