@@ -7452,3 +7452,5 @@ with no feed line. It now writes at most three `json_each` statements in one D1 
 again as it changes. Add marks it saving, then done or failed with the error; a connection or 5xx failure retries
 twice, rereading the count first. Next visit, a list never added is offered with Open it / Discard. Admin has
 Unfinished imports. Kept 30 days once added, 90 if not, 20 a rider; deleting an account deletes them; on /privacy.
+
+(2026-12-26, later: Carter had the totals and rides-by-year card taken off the top of Credits > Visits: "pull the bar off the top of visits". The year headings stay.)
