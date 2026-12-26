@@ -36,39 +36,34 @@
   .kpi .num{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
   .kpi .lbl{color:var(--muted);font-size:.8rem;margin-top:6px}
   .kpi .sub{color:var(--accent2);font-size:.76rem;margin-top:4px}
-  /* The season so far (Carter, 2026-11-17: "I love 6 such a good idea"): this
-     year's riding as one card, which reads as a year in review once the year
-     is over. Figures across the top like the coaster page's band, then the
-     two lines worth telling a friend. */
-  .season{background-color:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .season .shd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 18px 0}
-  .season .shd h2{margin:0;font-size:1.25rem}
-  .season .shd span{color:var(--muted);font-size:.82rem;font-weight:600;white-space:nowrap}
-  .season .sfig{display:flex;flex-wrap:wrap;margin:12px 0 0;padding:10px 0;background-color:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .season .sfig div{flex:1 1 0;min-width:96px;padding:4px 18px;border-left:1px solid var(--line)}
-  .season .sfig div:first-child{border-left:0}
-  .season .sfig b{display:block;font-size:1.5rem;font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums;line-height:1.1}
-  .season .sfig span{display:block;color:var(--muted);font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
-  .season .sstory{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:10px 14px;border:0;border-top:1px solid var(--line);background-color:transparent;color:var(--fg);font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
-  .season .sstory:hover{background-color:var(--soft)}
-  .season .slines{margin:0;padding:12px 18px 14px;list-style:none}
-  /* A season pass (Carter, 2026-11-22: "season yes"): the figures are the tear-off
-     strip — a dashed perforation under the title with a notch cut at each end,
-     steel-tinted like a ticket stub. */
-  .season .sfig{position:relative;background-color:var(--steel-tint);border-top:2px dashed var(--line)}
-  .season .sfig::before,.season .sfig::after{content:"";position:absolute;top:-11px;width:18px;height:18px;border-radius:50%;
-    background-color:var(--bg);border:1px solid var(--line);box-sizing:border-box}
-  .season .sfig::before{left:-9px}
-  .season .sfig::after{right:-9px}
-  .season .slines li{padding:3px 0;font-size:.92rem;color:var(--muted)}
-  .season .slines li b{color:var(--fg);font-weight:600}
-  .season .slines a{color:var(--accent2);text-decoration:none}
-  @media (max-width:560px){
-    .season .sfig{display:grid;grid-template-columns:1fr 1fr;padding:4px 0}
-    .season .sfig div{border-left:0;border-top:1px solid var(--line);padding:9px 14px}
-    .season .sfig div:nth-child(-n+2){border-top:0}
-    .season .sfig div:nth-child(2n){border-left:1px solid var(--line)}
-    .season .shd,.season .slines{padding-left:14px;padding-right:14px}
+  /* The Passport (this year's riding, a year in review once it is over) in the look of the
+     scoreboard on /stats (Carter, 2026-12-26: "I like the style of the stats a lot"): one night-sky
+     card in light and dark mode, a big yellow number, the rest under a line, then the year's
+     top coaster as a photo. background-IMAGE, never the shorthand. */
+  .season{padding:20px 22px 18px;border-radius:18px;color:#fff;background-color:#0d1c40;
+    background-image:linear-gradient(160deg,#0a1431 0%,#15326b 58%,#5a3a78 100%)}
+  .season .shd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+  #content .season .shd h2{margin:0;font-size:1.1rem;color:#fff}
+  .season .shd span{color:rgba(255,255,255,.82);font-size:.82rem;font-weight:600;white-space:nowrap}
+  .season .big b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:4.2rem;line-height:1;letter-spacing:-.03em;color:#ffd02e;font-variant-numeric:tabular-nums}
+  .season .big span{display:block;margin-top:6px;font-size:1rem;font-weight:700}
+  .season .sfig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+  .season .sfig b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .season .sfig span{display:block;margin-top:3px;font-size:.84rem;color:rgba(255,255,255,.82)}
+  .season .slines{margin:16px 0 0;padding:12px 0 0;list-style:none;border-top:1px solid rgba(255,255,255,.2)}
+  .season .slines li{padding:3px 0;font-size:.92rem;color:rgba(255,255,255,.82)}
+  .season .slines li b,.season .slines a{color:#fff;font-weight:600;text-decoration:none}
+  .season .slines a:hover{text-decoration:underline}
+  .season .sstory{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:16px;padding:10px 14px;
+    border:1px solid rgba(255,255,255,.3);border-radius:12px;background-color:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  .season .sstory:hover{background-color:rgba(255,255,255,.16)}
+  #seasonspot{margin:16px 0 0}
+  @media (max-width:760px){
+    .season{padding:18px 18px 16px}
+    .season .big b{font-size:3.3rem}
+    .season .sfig{margin-top:16px;padding-top:14px;gap:10px}
+    .season .sfig b{font-size:1.4rem}
+    .season .sfig span{font-size:.76rem;white-space:nowrap}
   }
   /* A standing note about a rider's own data — something known to be missing or
      unresolved, kept visible so it doesn't get forgotten. See RIDER_NOTES. */
@@ -469,6 +464,7 @@
 
 <section class="block" id="sec_season" hidden><div class="container">
   <div class="season" id="season"></div>
+  <div class="spotwrap" id="seasonspot" hidden></div>
 </div></section>
 
 <!-- The last five days this rider logged, in the activity feed's form —
@@ -554,7 +550,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261226u"></script>
+<script src="/app.js?v=20261226v"></script>
 <script src="/profile-edit.js?v=20261226c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1082,7 +1078,10 @@ function render(s){
     var last=Object.keys(days).sort().pop();
     document.getElementById('season').innerHTML='<div class="shd"><h2>'+(done?Y+' in review':'Your '+Y+' Passport').replace('Your ',mine?'Your ':esc(s.userName||'Their')+'\u2019s ')+'</h2>'
       +'<span>'+(done?'':'Last day '+fmt(last))+'</span></div>'
-      +'<div class="sfig">'+figs.map(function(f){ return '<div><b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1])+'</span></div>'; }).join('')+'</div>'
+      // Rides lead, as on /stats; new credits when no ride counts are kept.
+      +(function(){ var lead=has.activity?1:0, w=figs[lead], cell=function(f){ return '<b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1]).toLowerCase()+'</span>'; };
+        return '<div class="big"><b>'+nf2(w[0])+'</b><span>'+(w[0]===1?w[2]:w[1]).toLowerCase()+' in '+Y+'</span></div><div class="sfig">'
+          +figs.filter(function(f,n){ return n!==lead; }).map(function(f){ return '<div>'+cell(f)+'</div>'; }).join('')+'</div>'; })()
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'');
     document.getElementById('sec_season').hidden=false;
     // The story picture (story.js drawPassport): these figures, the best new
@@ -1120,11 +1119,15 @@ function render(s){
           // Total credits in, park visits out, on the picture only (Carter, 2026-12-25);
           // the section above keeps visits, the page's own count being right there.
           figs:[figs[0],[s.kpi.credits,'Total credits','Total credit']].concat(figs.slice(1).filter(function(f){ return f[1]!=='Park visits'; })).filter(function(f){ return f[0]>0; }),
-          best:{ id:c.id, title:title, name:c.name, line:pn(c)+(ranked(k)?' \u00b7 #'+(at(k)+1)+' on my list':'') },
+          best:{ id:c.id, rank:ranked(k)?at(k)+1:null, title:title, name:c.name, line:pn(c)+(ranked(k)?' \u00b7 #'+(at(k)+1)+' on my list':'') },
           lists:[{ title:has.activity?'Top parks by rides':'Most visited', rows:ps.map(function(p){ return [CoasterHub.parkName(p), nf2(has.activity?pr[p]:visits(p))]; }) },
                  { title:most?'Most ridden':'My favorites this year', rows:tops.map(function(x){ return [row[x].name, most?'\u00d7'+nf2(laps[x]):'']; }) }] };
       });
     };
+    // The year's top coaster as a photo, the one the story picture leads with.
+    STORY.passport().then(function(p){
+      CoasterHub.spotlight(document.getElementById('seasonspot'), [by[p.best.id]], { tag:p.best.title, n:p.best.rank });
+    }).catch(function(){});
     // Your own page only: render() has drawn this before it knows who you are.
     CoasterHub.me().then(function(a){
       if(!a || !a.slug || a.slug!==CoasterHub.currentUser()) return;

@@ -7541,3 +7541,8 @@ fullscreen like normal so no header"). The small `riderHead` is gone.
 one rider logs 3+ parks or 3+ dates, each save within two hours of the next (`foldDays`). It opens to the days. The worker sends
 `detail.at` for a day across parks so "2 parks" is never counted as a park. Home leaves out logged days (tickets show them)
 except these 3+ day sittings, which are old days being filled in and have no ticket.
+
+**The profile's Passport looks like /stats (Carter, 2026-12-26: "I like the style of the stats a lot").** One night-sky card in both
+themes: rides in yellow (new credits when no ride counts are kept), the other figures under a line, then the lines and the share
+button. Below it the year's top coaster as a photo (`CoasterHub.spotlight`, the same coaster the Instagram picture leads with; no
+photo, no card). It replaces the season-pass look with the dashed tear-off. The Instagram picture itself is unchanged.
