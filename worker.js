@@ -1344,9 +1344,10 @@ async function adminPushBody(env, kind, actor, detail) {
     return "Rider number " + num(u.n);
   }
   if (actor) {
-    if (kind === "ranking") out.push(num(d.total || 0) + " ranked total");
+    // No "total" after either (Carter, 2026-12-25: "remove 'total' from these notifs").
+    if (kind === "ranking") out.push(num(d.total || 0) + " ranked");
     const t = await userTotal(env, actor);
-    if (t && t.rides) { out.push(count(t.credits, "credit") + (out.length ? " total" : "")); if (out.length === 1 && t.rides > t.credits) out.push(count(t.rides, "ride")); }
+    if (t && t.rides) { out.push(count(t.credits, "credit")); if (out.length === 1 && t.rides > t.credits) out.push(count(t.rides, "ride")); }
     else if (!out.length) out.push("No credits yet");
   }
   return out.join(" \u00b7 ");
