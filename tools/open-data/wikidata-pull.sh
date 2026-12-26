@@ -20,12 +20,15 @@ out=tools/open-data/wikidata; mkdir -p "$out"
 # Wikidata answers a busy moment with an error page instead of CSV (seen from
 # GitHub's runners). Each query is retried, and an answer that is not CSV, or
 # is suspiciously short, fails the run rather than replacing good data.
+# A query that times out part way ends in an error message or half a row, still
+# under a good header: 2026-12-20's run died on one. Every row must be complete.
+whole(){ python3 -I -c 'import csv,sys; r = csv.reader(open(sys.argv[1], newline="")); n = len(next(r)); sys.exit(any(len(x) != n for x in r))' "$1"; }
 q(){
   local tmp; tmp=$(mktemp)
   for try in 1 2 3 4 5; do
     if curl -sS -m 300 -G "https://query.wikidata.org/sparql" -H "Accept: text/csv" \
          -H "User-Agent: coaster-open-dataset/0.1 (open data build)" --data-urlencode "query=$1" -o "$tmp" \
-       && head -1 "$tmp" | grep -qE '^[a-zA-Z]+(,[a-zA-Z]+)*\s*$' && [ "$(wc -l < "$tmp")" -gt 100 ]; then
+       && head -1 "$tmp" | grep -qE '^[a-zA-Z]+(,[a-zA-Z]+)*\s*$' && [ "$(wc -l < "$tmp")" -gt 100 ] && whole "$tmp"; then
       # Sorted, so an unchanged answer is an unchanged file (row order varies).
       { head -1 "$tmp"; tail -n +2 "$tmp" | LC_ALL=C sort; }; rm -f "$tmp"; return 0
     fi
