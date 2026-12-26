@@ -5772,7 +5772,7 @@
         // A travelling show is labelled as one (Carter, 2026-11-30: "fair operator instead of park").
         // The city too (Carter, 2026-12-22: "search for cities too"): "Sandusky"
         // finds Cedar Point, and the row says where it is.
-        add(placeKind(parks[p] || {}) === "Fair operator" ? "fair" : "park", p, (r && placeLine(parks[p])) || (+(parks[p] || {}).travel === 2 ? "Cruise ship" : (pn[p] || 0) + " coasters"), parkHref(p), { ctx: r, city: (parks[p] || {}).city });
+        add(placeKind(parks[p] || {}) === "Fair operator" ? "fair" : "park", p, (+(parks[p] || {}).travel === 2 ? ["Cruise ship", placeLine(parks[p])].filter(Boolean).join(" \u00b7 ") : r && placeLine(parks[p])) || ((pn[p] || 0) + " coasters"), parkHref(p), { ctx: r, city: (parks[p] || {}).city });
       });
       Object.keys(makers).forEach(function (m) { add("maker", m, makers[m] + " coaster" + (makers[m] === 1 ? "" : "s"), makerHref(m)); });
       Object.keys(models).forEach(function (k) { var x = models[k]; add("model", x.mo, x.m + " \u00b7 " + x.n, makerHref(x.m, x.mo), { ctx: x.m }); });

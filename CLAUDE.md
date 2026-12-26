@@ -192,7 +192,7 @@ delete them as "duplicates".
 **What each migration does, in order:**
 - **Park:** `INSERT INTO parks (name, lat, lon, region, travel, city)`. Region is
   `"State, US"` for the US, the country name elsewhere (`"Germany"`, `"Kuwait"`,
-  `"United Kingdom"`). `travel` = 1 for a travelling fair/showman, else 0.
+  `"United Kingdom"`). `travel` = 1 for a travelling fair/showman, 2 for a cruise ship (no pin; region and city are its home port, 636), else 0.
   Also `city` (migration 515): the town as plain English text, NULL for travelling shows
   or when unsure. It is a label on park and coaster pages; nothing filters or counts by it.
 - **Coasters:** one `INSERT ... SELECT (SELECT MAX(id) FROM coasters) + ROW_NUMBER()
