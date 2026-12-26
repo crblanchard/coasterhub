@@ -7454,3 +7454,12 @@ twice, rereading the count first. Next visit, a list never added is offered with
 Unfinished imports. Kept 30 days once added, 90 if not, 20 a rider; deleting an account deletes them; on /privacy.
 
 (2026-12-26, later: Carter had the totals and rides-by-year card taken off the top of Credits > Visits: "pull the bar off the top of visits". The year headings stay.)
+
+## 2026-12-26: /import "Sent to Coaster Hub", shorter partial matches; /sources without models
+
+Not found is now "Sent to Coaster Hub" (Carter: "just say 'added to the database' rather than skipped than i can sort through them with
+you"; it says sent, because nothing is added until someone sorts it). Lines with no park go to Admin too, up to 900 a list. A miss is keyed by
+the park AS WRITTEN (`t`), so a match made on a second read clears the first; before, "Racer, King's Island" stayed in Not found after Mika had it.
+Matching: a side named in brackets ("(Pulsar)" for "(Pulsar/Green)"), a typo at the one park that fits, "indoor" ignored in park names.
+Partial matches are three short lines on a phone (ride, park, "what was written"), one on a wide screen.
+Migration 655 credited jens (20) and ethank25 (5) from the old lines. /sources leaves model and steel/wood out of every total and the table.

@@ -5464,13 +5464,13 @@ export default {
         const b = await request.json().catch(() => ({}));
         const clean = (v) => String(v == null ? "" : v).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, 120);
         const seen = new Set(), at = new Date().toISOString(), out = [];
-        for (const l of Array.isArray(b && b.lines) ? b.lines.slice(0, 300) : []) {
-          const name = clean(l && l.n), park = clean(l && l.p), k = name.toLowerCase() + "|" + park.toLowerCase();
+        for (const l of Array.isArray(b && b.lines) ? b.lines.slice(0, 900) : []) {
+          const name = clean(l && l.n), park = clean(l && l.p), k = name.toLowerCase() + "|" + clean(l && l.t || park).toLowerCase();
           if (name.length < 2 || seen.has(k)) continue;
           seen.add(k);
           const c = Number.isInteger(l.c) && l.c > 0 ? l.c : null;
           out.push(env.DB.prepare("INSERT INTO import_misses (user_slug, k, name, park, coaster_id, at) VALUES (?,?,?,?,?,?) " +
-            "ON CONFLICT(user_slug, k) DO UPDATE SET coaster_id = excluded.coaster_id, at = excluded.at").bind(acct.slug, k, name, park, c, at));
+            "ON CONFLICT(user_slug, k) DO UPDATE SET coaster_id = excluded.coaster_id, park = excluded.park, at = excluded.at").bind(acct.slug, k, name, park, c, at));
         }
         try {
           if (out.length) {
@@ -5696,7 +5696,7 @@ export default {
             "INSERT INTO follows (follower,followee,at) VALUES (?,?,?) ON CONFLICT DO NOTHING")
             .bind(acct.slug, slug, new Date().toISOString()).run();
           if (fresh && fresh.meta && fresh.meta.changes) {
-            ctx.waitUntil(sendPush(env, [slug], { title: (acct.name || acct.slug) + " followed you",
+            ctx.waitUntil(sendPush(env, [slug], { title: (acct.name || acct.slug) + " followed you!",
               body: "See their count and follow them back.", url: "/user/" + acct.slug }).catch(() => {}));
             // Every follow, to the admins too (Carter, 2026-12-01: "Do I get
             // notifications if anyone follows anyone else ... Just me"). An

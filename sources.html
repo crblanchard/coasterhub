@@ -80,7 +80,7 @@
 </div></section>
 
 <section class="block" style="padding-top:22px"><div class="container src">
-  <p>Every coaster stat on Coaster Hub (height, speed, length, inversions, ride time, manufacturer, model, opening and closing dates) comes from open data that anyone can reuse, or was entered by hand. Each value records which source it came from. The open sources are checked again every week, so new and corrected information arrives on its own.</p>
+  <p>Every coaster stat on Coaster Hub (height, speed, length, inversions, ride time, manufacturer, opening and closing dates) comes from open data that anyone can reuse, or was entered by hand. Each value records which source it came from. The open sources are checked again every week, so new and corrected information arrives on its own.</p>
   <p>Some park locations are from <a href="https://www.openstreetmap.org/copyright" style="color:var(--accent2)">&copy; OpenStreetMap contributors</a>, under the Open Database License.</p>
   <p>On Windows, country flags are drawn with <a href="https://github.com/twitter/twemoji" style="color:var(--accent2)">Twemoji</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--accent2)">CC BY 4.0</a>.</p>
 
@@ -98,7 +98,7 @@
     <div class="cards" id="cards"></div>
 
     <h2>Stat by stat</h2>
-    <p class="muted">How many coasters have each stat, and where those values came from.</p>
+    <p class="muted">How many coasters have each stat, and where those values came from. Model and steel or wood aren&rsquo;t counted on this page: Coaster Hub mostly sets those itself.</p>
     <div class="tbl-wrap"><table>
       <thead><tr id="fhead"></tr></thead>
       <tbody id="fbody"></tbody>
@@ -148,12 +148,15 @@ const S = [
   { k: 'fair', name: 'Travelling fairs', color: 'var(--line)', lic: 'entered by hand',
     about: 'Coasters that tour with fairs and showmen, entered by hand from the fairs&rsquo; own listings.' },
   { k: 'manual', name: 'Entered by hand', color: 'var(--accent)', lic: 'manual',
-    about: 'Values kept from before the open data, or typed in by hand where no open source has them yet: mostly models, steel or wood, and closing dates. Each one will be linked to the park&rsquo;s official page or a similar source.' },
+    about: 'Values kept from before the open data, or typed in by hand where no open source has them yet. Each one will be linked to the park&rsquo;s official page or a similar source.' },
 ];
 fetch('/api/sources').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
   $('loading').hidden = true; $('ui').hidden = false;
   // The other Wikipedias (frwiki, nlwiki, ...) count as one card.
   const fold = o => { if (!o) return; Object.keys(o).forEach(k => { if (/^(fr|nl|pl|it|es|sv|fi|pt|ja|ko|zh)wiki$/.test(k)) { o.otherwiki = (o.otherwiki || 0) + o[k]; delete o[k]; } }); };
+  // Models and steel/wood are mostly set by us, in bulk, and drowned out the rest (Carter, 2026-12-26).
+  d.fieldOrder = d.fieldOrder.filter(f => f !== 'model' && f !== 'type');
+  d.bySource = {}; d.fieldOrder.forEach(f => Object.entries(d.fields[f].bySource).forEach(([k, n]) => { d.bySource[k] = (d.bySource[k] || 0) + n; }));
   fold(d.bySource); fold(d.linked); Object.values(d.fields || {}).forEach(x => fold(x.bySource));
   const total = Object.values(d.bySource).reduce((a, b) => a + b, 0);
   const openN = ['coasterpedia', 'enwiki', 'dewiki', 'otherwiki', 'wikidata', 'osm'].reduce((n, k) => n + (d.bySource[k] || 0), 0);

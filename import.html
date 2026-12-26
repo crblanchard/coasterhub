@@ -78,6 +78,14 @@
   .irow.fix select{max-width:34%}
   .irow.fix.done .src .why{color:var(--accent2)}
   .irow.fix{flex-wrap:wrap}
+  /* Partial matches, short enough to run down (Carter, 2026-12-26: "the lines are so tall"):
+     single lines: ride, park, what the list said. On a wide screen, all three side by side. */
+  .irow.near{padding-top:5px;padding-bottom:5px}
+  .irow.near .src b,.irow.near .src .match,.irow.near .src .match>span,.irow.near .src .wrote,.irow.near .src .why{display:block;font-size:.78rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .irow.near .src b{font-size:.9rem;color:var(--fg)}
+  .irow.near .chg{padding:6px 4px;border-color:transparent;background-color:transparent;color:var(--accent2)}
+  @media (min-width:900px){ .irow.near .src{display:grid;grid-template-columns:3fr 2fr;grid-template-areas:"m w";column-gap:16px;align-items:baseline}
+    .irow.near .src .match{grid-area:m} .irow.near .src .match b,.irow.near .src .match>span{display:inline;margin-right:7px} .irow.near .src .wrote,.irow.near .src .why{grid-area:w} }
   .irow .chg{flex:none;padding:7px 12px;font-size:.82rem}
   /* Once a list is read, the box it came from folds to one line (Carter, 2026-12-25). */
   .panel{scroll-margin-top:84px}
@@ -331,7 +339,7 @@ function norm(s){
 // The words that tell one name from another: "Dragon Coaster" and "Dragon Roller Coaster"
 // are both "dragon", "La Feria de Chapultepec" is "chapultepec feria" (Carter, 2026-12-24:
 // "I feel like it should know").
-var RIDEWORDS=/^(the|a|an|at|on|of|and|und|et|roller|coaster|coasters|rollercoaster|ride|track|side)$/, PARKWORDS=/^(the|a|an|at|and|of|de|del|la|las|le|les|el|los|der|die|das|park|parks|parc|parque|parco|amusement|amusements|theme|themepark|attractions|resort)$/;
+var RIDEWORDS=/^(the|a|an|at|on|of|and|und|et|roller|coaster|coasters|rollercoaster|ride|track|side)$/, PARKWORDS=/^(indoor|the|a|an|at|and|of|de|del|la|las|le|les|el|los|der|die|das|park|parks|parc|parque|parco|amusement|amusements|theme|themepark|attractions|resort)$/;
 // Words a park's name may carry in one list and not in another.
 var PARKEXTRA=/^(family|adventure|adventures|water|waterpark|wildwater|kingdom|fun|funfair|funpark|entertainment|center|centre|company|co|inc|uk|usa|us|germany|france|summer|zoo|pier|world|complex|leisure|freizeitpark|pretpark|attractiepark|familypark|luna|lunapark|tivoli|country|city|safari|gardens|and)$/;
 function words(s,drop){ return norm(s).split(' ').filter(function(w){ return w&&!drop.test(w); }); }
@@ -443,6 +451,8 @@ function sureAt(list,ride){ return list.filter(function(p){ return findCoaster(r
 function wordPark(name,ride){
   var L=placesLike(name), has=sureAt(L,ride);
   if(!has.length&&L.wide.length&&core(ride,RIDEWORDS).length&&(BY_NAME[squash(ride)]||[]).length===1) has=sureAt(L.wide,ride);
+  // one park it could be, and a slip in the ride's name ("Nopuko" at "Lost Island")
+  if(!has.length&&L.length===1&&findCoaster(ride,L[0]).how==='looks like a typo') return L[0];
   return has.length===1&&findCoaster(ride,has[0]).c?has[0]:null;
 }
 function nearCoaster(name, list){
@@ -496,7 +506,11 @@ function findCoaster(name,park){
   if(old&&old.length===1) return {c:old[0],how:'close match',sure:true};
   // "Nemesis (Alton Towers)", "Fury 325 [2015]": the name without its brackets
   var b=bare(name);
-  if(b&&squash(b)!==q){ var un=findCoaster(b,park); if(un.sure) return un.c?{c:un.c,how:'close match',sure:true,opts:un.opts,twins:un.twins}:un; }
+  if(b&&squash(b)!==q){ var un=findCoaster(b,park);
+    // "Stardust Racers (Pulsar)" is our "(Pulsar/Green)": the side the brackets name
+    if(un.sure&&!un.c){ var bw=core(b,RIDEWORDS), sw=w.filter(function(x){ return bw.indexOf(x)<0; }), sd=sw.length?un.opts.filter(function(c){ var cw=core(c.name,RIDEWORDS); return sw.every(function(x){ return cw.indexOf(x)>=0; }); }):[];
+      if(sd.length===1) return {c:sd[0],how:'close match',sure:true,opts:un.opts}; }
+    if(un.sure) return un.c?{c:un.c,how:'close match',sure:true,opts:un.opts,twins:un.twins}:un; }
   // both sides of a racing ride, or one of several of a name: ask which
   var split=cands.filter(function(c){ return squash(bare(c.name))===q; });
   if(split.length===1) return {c:split[0],how:'close match',sure:true};
@@ -1679,8 +1693,8 @@ function rowHtml(r,i,kind){
   // was not the same (Carter, 2026-12-25).
   if(kind==='skipped') return '<div class="irow"><span class="src"><b>'+esc(r.src.name)+'</b><span>'+esc(r.why)+'</span></span></div>';
   var own=kind==='owned', wrote=[squash(r.src.name)!==squash(r.c.name)?r.src.name:'',r.src.park&&squash(r.src.park)!==squash(r.c.park)?r.src.park:''].filter(Boolean).join(', ');
-  return '<div class="irow">'+(own?'':'<input type="checkbox" aria-label="'+esc(r.c.name)+'" data-k="'+kind+'" data-i="'+i+'"'+(r.pick?' checked':'')+'>')
-    +'<span class="src"><b>'+esc(r.c.name)+CoasterHub.bonusTag(r.c)+'</b><span>'+esc(r.c.park)+'</span>'+(wrote?'<span class="wrote">You wrote \u201c'+esc(wrote)+'\u201d</span>':kind==='check'?'<span class="why">'+(r.opts.length>1?'More than one with that name here':'Close, not exact')+'</span>':'')+'</span>'
+  return '<div class="irow'+(kind==='check'?' near':'')+'">'+(own?'':'<input type="checkbox" aria-label="'+esc(r.c.name)+'" data-k="'+kind+'" data-i="'+i+'"'+(r.pick?' checked':'')+'>')
+    +'<span class="src">'+(kind==='check'?'<span class="match">':'')+'<b>'+esc(r.c.name)+CoasterHub.bonusTag(r.c)+'</b><span>'+esc(r.c.park)+'</span>'+(kind==='check'?'</span>':'')+(wrote?'<span class="wrote" title="You wrote">'+(kind==='check'?'':'You wrote ')+'\u201c'+esc(wrote)+'\u201d</span>':kind==='check'?'<span class="why">'+(r.opts.length>1?'More than one with that name here':'Close, not exact')+'</span>':'')+'</span>'
     +(own?'':'<span class="rn">'+esc(planText(r))+'</span>')
     +(kind==='check'?'<button type="button" class="ghost chg" data-chg="'+i+'">Change</button>':'')+'</div>';
 }
@@ -1748,23 +1762,23 @@ function renderReview(){
   var R=ROWS, h='';
   // What needs a hand comes first (Carter, 2026-12-25: 1-5 of the clean-up).
   var nf=R.fix.filter(function(r){ return !r.dup&&!r.from; }).length, nd=R.fix.filter(function(r){ return r.dup; }).length;
-  if(nf) h+=bucket('b_fix','warn',nf,'Not found','pick the park, then the ride',
-      '<div class="fixbar">Nothing here goes in until you pick a ride. Not on the site at all? '
-      +'Type its park, then choose “+ Add” at the bottom of the ride list.'
+  if(nf) h+=bucket('b_fix','warn',nf,'Sent to Coaster Hub','to add or match; pick yours if you see it',
+      '<div class="fixbar">We\u2019ll look through these and add what\u2019s missing. If you can see yours, pick it and it goes in now. '
+      +'Not listed? Type its park, then choose “+ Add” at the bottom of the ride list.'
       +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
       +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
-  if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','change any that are wrong',
+  if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','what you wrote is in quotes',
       R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
   if(R.ready.length||!(R.check.length+R.fix.length+R.more.length+R.owned.length)) h+=bucket('b_ready','',R.ready.length,'Ready to add','matched',
       R.ready.map(function(r,i){return rowHtml(r,i,'ready');}).join('')||'<div class="irow">Nothing.</div>',
       R.check.length===0&&!R.fix.some(function(r){ return !r.dup&&!r.from; }));
   if(R.more.length) h+=bucket('b_more','',R.more.length,'More rides','already credits, with rides your count doesn\u2019t have',
       R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), true);
-  if(nd) h+=bucket('b_dup','',nd,'Skipped','repeats of a line above — open to pick a different ride',
+  if(nd) h+=bucket('b_dup','',nd,'Repeats','the same ride as a line above — open to pick a different one',
       R.fix.map(function(r,i){return r.dup?fixHtml(r,i):'';}).join(''), false);
-  if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Already in the count','skipped',
+  if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Already in the count','nothing to add',
       R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''), false);
-  if(R.skipped.length) h+=bucket('b_skip','bad',R.skipped.length,'Skipped','no park, and you asked to skip those',
+  if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','left out, and sent to Coaster Hub to look through',
       R.skipped.map(function(r,i){return rowHtml(r,i,'skipped');}).join(''), false);
   $('buckets').innerHTML=h;
   $('buckets').querySelectorAll('.bhead').forEach(function(b){
@@ -1935,7 +1949,7 @@ function tally(){
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=ORDER==='yes'?rankIds().length:0;
-  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' not found'):'');
+  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' sent to us'):'');
   $('rk_yes').setAttribute('aria-pressed',ORDER==='yes'); $('rk_no').setAttribute('aria-pressed',ORDER==='no');
   $('rankn').textContent=ORDER==='yes'?rk+' ride'+(rk===1?'':'s')+' will be ranked in this order':'It can be saved as your ranking too.';
   $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
@@ -1984,8 +1998,8 @@ function offerKept(){
 }
 function noteMisses(){
   if(!ME) return;
-  var lines=(ROWS.fix||[]).filter(function(r){ return !r.dup&&r.src&&r.src.name; }).map(function(r){
-    return {n:r.src.name, p:r.park&&!r.c?r.park:(r.src.park||r.typed||''), c:r.c?r.c.id:null}; }).slice(0,300);
+  var lines=(ROWS.fix||[]).concat(ROWS.skipped||[]).filter(function(r){ return !r.dup&&r.src&&r.src.name; }).map(function(r){
+    return {n:r.src.name, p:r.park&&!r.c?r.park:(r.src.park||r.typed||''), c:r.c?r.c.id:null, t:r.src.park||''}; }).slice(0,900);   // t: the park as written, so a match made later lands on the same row
   var s=JSON.stringify(lines);
   if(!lines.length||s===MISS_SENT) return;
   MISS_SENT=s;
@@ -2023,7 +2037,7 @@ function saveCredits(after, asked){
       (ME?'your':$('rider').options[$('rider').selectedIndex].text+"'s")+" count?\n\n"+
       (!sm.dated?'They go in without dates, which is right for a list built from memory.'
         :und?pl(sm.dated,'ride')+' with a date, '+und.toLocaleString()+' without.':'All with their dates.')+
-      (left?('\n\n'+left+' line'+(left===1?'':'s')+' still have no ride picked and will NOT go in. '
+      (left?('\n\n'+left+' line'+(left===1?'':'s')+' with no ride picked won\u2019t go in yet. We have them to look through. '
              +'They stay on screen — nothing is lost if you cancel and finish them first.'):''))) return;
   $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Adding…';
   clearTimeout(KEEP_T); keepList('saving');
