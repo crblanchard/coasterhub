@@ -557,7 +557,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261226w"></script>
+<script src="/app.js?v=20261226x"></script>
 <script src="/profile-edit.js?v=20261226c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -786,7 +786,7 @@ function render(s){
   document.title=name+' — Coaster Hub';
 
   // The header: the same one Credits and Map wear (profile-head.js).
-  CHHead.fill(s, { page:'profile', onOrder:renderTop, onMe:function(acct, mine){
+  CHHead.fill(s, { page:'profile', onOrder:function(ids){ renderTop(ids); fillRanked(ids); }, onMe:function(acct, mine){
     document.getElementById('geo_h').textContent = mine ? 'Everywhere you’ve ridden' : 'Everywhere ' + (s.userName || 'they') + ' has ridden';
     mountAmong(CoasterHub.currentUser(), s.userName, mine);
   } });
@@ -1044,6 +1044,33 @@ function render(s){
     document.getElementById('otd').innerHTML=html;
   })();
 
+  // Nothing dated this year: the same card for all of it (Carter, 2026-12-26: "yes add
+  // the all-time card"), so every rider has one. Four in five riders have no dates at
+  // all. Total credits lead; no share button, the story picture being about a year.
+  function allTime(rides){
+    if(!k.credits) return;
+    var pl=function(n,one,many){ return '<b>'+nf(n)+'</b><span>'+(n===1?one:many)+'</span>'; };
+    var plink=function(p){ return '<a href="'+esc(CoasterHub.parkHref(p))+'">'+esc(CoasterHub.parkName(p))+'</a>'; };
+    var lines=[], days={}, by=s.coastersById||{};
+    rides.forEach(function(r){ var d=days[r.d]||(days[r.d]={n:0,parks:{}}); d.n++; d.parks[by[r.c].park]=1; });
+    var best=has.activity && Object.keys(days).sort(function(a,b){ return days[b].n-days[a].n || b.localeCompare(a); })[0];
+    if(best && days[best].n>1) lines.push('Biggest day: <b>'+CoasterHub.mdy(best)+'</b> at '+Object.keys(days[best].parks).map(plink).join(' & ')+' &middot;&nbsp;'+days[best].n+'&nbsp;rides');
+    var top=s.top_credit_park;
+    if(top && top.park && top.credits>1) lines.push('Most credits: '+plink(top.park)+' &middot;&nbsp;'+nf(top.credits)+'&nbsp;credits');
+    var m=(s.top_manufacturers||[])[0];
+    if(m && m.name && m.credits>1) lines.push('Top manufacturer: <b>'+esc(m.name)+'</b> &middot;&nbsp;'+nf(m.credits)+'&nbsp;credits');
+    document.getElementById('season').innerHTML='<div class="shd"><h2>'+esc(s.userName||'Their')+(s.userName?'\u2019s':'')+' all-time stats</h2></div>'
+      +'<div class="scols"><div><div class="big">'+pl(k.credits,'credit','credits')+'</div><div class="sfig"><div>'+pl(k.parks,'park','parks')+'</div><div>'
+      +pl(k.countries,'country','countries')+'</div><div id="at_ranked"></div></div></div><div class="sright">'
+      +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'')+'</div></div>';
+    document.getElementById('sec_season').hidden=false;
+  }
+  // Their ranking lands after the count does (profile-head.js); none ranked, no figure.
+  function fillRanked(ids){
+    var el=document.getElementById('at_ranked'), n=ids.length+(s.doubles||[]).filter(function(id){ return ids.indexOf(id)>=0; }).length;
+    if(el && n) el.innerHTML='<b>'+nf(n)+'</b><span>ranked</span>';
+  }
+
   // The season (Carter, 2026-11-17): this year's dated riding — credits new
   // this year, rides, park visits, parks — then the best day and the park
   // visited most. In the first two months of a year with nothing logged yet it
@@ -1052,12 +1079,11 @@ function render(s){
   // New marks above.
   (function(){
     var by=s.coastersById||{}, rides=(s.rides||[]).filter(function(r){ return r.d && r.d.length>=10 && by[r.c]; });
-    if(!rides.length) return;
     var now=new Date(), Y=String(now.getFullYear());
     var inY=function(y){ return rides.filter(function(r){ return r.d.slice(0,4)===y; }); };
     var cur=inY(Y), done=false;
     if(!cur.length && now.getMonth()<2){ Y=String(now.getFullYear()-1); cur=inY(Y); done=true; }
-    if(!cur.length) return;
+    if(!cur.length){ allTime(rides); return; }
     var murky=CoasterHub.undatedKeys(s), first={}, firstPark={}, parkUndated={};
     (s.rides||[]).forEach(function(r){ var c=by[r.c]; if(c && !r.d) parkUndated[c.park]=1; });
     rides.forEach(function(r){ var c=by[r.c], k=CoasterHub.rideKey(c);

@@ -425,6 +425,7 @@
       cumulative_credits: cumulative,
       biggest_days: biggest,
       top_parks: topParks,
+      top_credit_park: topN(parkCredits, 1, "park", "credits")[0] || null,
       top_parks_metric: hasCounts ? "rides" : "credits",
       top_manufacturers: topN(manu, 10, "name", "credits"),
       top_locations: topN(loc, 12, "loc", "credits"),

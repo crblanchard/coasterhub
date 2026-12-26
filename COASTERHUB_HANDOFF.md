@@ -7548,3 +7548,6 @@ button. A photo of the year's top coaster sat below it for an hour
 and went (Carter: "take out the new this year photo on the website we don't need it. Don't change the IG card"). It replaces the season-pass look with the dashed tear-off. The Instagram picture itself is unchanged.
 On desktop (Carter, same day: "restructure so it's not as tall ... parks on the right numbers on the left") the card is two columns,
 numbers then park lines and the share button; phones keep the stack.
+**A rider with nothing dated this year gets the same card for all time (Carter, same day: "yes add the all-time card").** `allTime` in
+profile.html: credits in yellow; parks, countries, ranked; biggest day (when dated), park with most credits, top manufacturer. No
+share button. It was hidden before, for about four riders in five (402 of 485 that day).
