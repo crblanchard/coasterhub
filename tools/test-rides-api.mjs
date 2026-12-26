@@ -1217,6 +1217,35 @@ async function main() {
     db.exec("DELETE FROM rides WHERE user_slug IN ('rider','boss')");
     for (const [u, c, d] of [["rider", ca, "'2026-05-01'"], ["rider", ca, "'2026-05-02'"], ["rider", ca, "'2026-05-02'"], ["rider", cb, "'2026-05-02'"], ["boss", ca, "NULL"], ["boss", ca, "'2026-06-01'"], ["boss", cb, "'2999-01-01'"]])
       db.exec("INSERT INTO rides (user_slug, coaster_id, d) VALUES ('" + u + "', " + c + ", " + d + ")");
+    // Imported lists, kept until they are on the count (650).
+    {
+      const L = (method, cookie, body, q) => callNoPassword(db, method, "/api/import-list" + (q || ""), { cookie, body });
+      r = await L("POST", rider, { user: "rider", text: "Raptor" });
+      check("with no table, keeping a list answers 503 and names the file", r.status === 503 && /650/.test(r.data.error));
+      db.exec(readFileSync(join(ROOT, "migrations", "650-import-lists.sql"), "utf8"));
+      r = await L("POST", rider, { user: "rider", text: "Raptor - Cedar Point", picks: { "a\u0000b": 5 }, lines: 1, chosen: 1 });
+      const id = r.data.id;
+      check("a list is kept the moment it is read", r.status === 200 && id > 0, JSON.stringify(r.data));
+      r = await L("GET", rider, undefined, "?user=rider");
+      check("...and handed back with its picks", r.data.list && r.data.list.text === "Raptor - Cedar Point" && r.data.list.picks["a\u0000b"] === 5, JSON.stringify(r.data));
+      check("...but never to someone signed out", (await callNoPassword(db, "GET", "/api/import-list?user=rider", {})).status === 401);
+      check("...nor another rider's", (await L("GET", rider, undefined, "?user=boss")).status === 401 && (await L("POST", rider, { user: "boss", text: "x" })).status === 401);
+      r = await L("POST", rider, { user: "rider", id, text: "Raptor - Cedar Point", lines: 1, state: "failed", error: "HTTP 500" });
+      check("a failed save updates the same row", r.data.id === id && rows(db, "SELECT * FROM import_lists").length === 1);
+      check("the admin list is admin only", (await callNoPassword(db, "GET", "/api/admin/import-lists", { cookie: rider })).status === 401);
+      r = await callNoPassword(db, "GET", "/api/admin/import-lists", { cookie: boss });
+      check("...and shows it, with the error", r.data.rows.length === 1 && r.data.rows[0].error === "HTTP 500", JSON.stringify(r.data));
+      r = await callNoPassword(db, "GET", "/api/admin/import-lists?id=" + id, { cookie: boss });
+      check("...and its text", r.data.text === "Raptor - Cedar Point");
+      await L("POST", rider, { user: "rider", id, text: "Raptor - Cedar Point", state: "done", added: 1 });
+      check("once added it is not offered again", (await L("GET", rider, undefined, "?user=rider")).data.list === null
+        && (await callNoPassword(db, "GET", "/api/admin/import-lists", { cookie: boss })).data.rows.length === 0);
+      db.exec("UPDATE import_lists SET at = '2020-01-01T00:00:00.000Z'");
+      r = await L("POST", rider, { user: "rider", text: "Gemini" });
+      check("old lists are cleared out", rows(db, "SELECT text FROM import_lists").map(x => x.text).join() === "Gemini");
+      await L("DELETE", rider, { user: "rider", id: r.data.id });
+      check("a rider can discard one", rows(db, "SELECT * FROM import_lists").length === 0);
+    }
     r = await callNoPassword(db, "GET", "/api/admin/visits", { cookie: rider });
     check("the latest visits are admin only", r.status === 401);
     r = await callNoPassword(db, "GET", "/api/admin/visits", { cookie: boss });

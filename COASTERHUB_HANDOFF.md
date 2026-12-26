@@ -7445,3 +7445,10 @@ G1-G63 (blanks in Chinese parks we have). Next free number 232. Looked again for
 with no feed line. It now writes at most three `json_each` statements in one D1 batch (a transaction), and
 /import sends parts of 5,000. A coaster added from /import with no days or numbers goes on the count at once
 (`/api/credit`); Log's list mode does the same, a day still needs Save day. Migration 648 put Mason's 59 back.
+
+## 2026-12-26: an imported list is kept until it is on the count (650)
+
+/import posts the list to `/api/import-list` the moment it is read (`keepList`), with the hand-picked rides, and
+again as it changes. Add marks it saving, then done or failed with the error; a connection or 5xx failure retries
+twice, rereading the count first. Next visit, a list never added is offered with Open it / Discard. Admin has
+Unfinished imports. Kept 30 days once added, 90 if not, 20 a rider; deleting an account deletes them; on /privacy.

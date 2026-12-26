@@ -413,6 +413,9 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
   push actually deployed (the commit's "Workers Builds" check), and test with
   `npx wrangler deploy --dry-run --outdir /tmp/x` — it reports what the real
   build would choke on.
+- **Playwright's `page.route` hides `cache:"no-store"` from sw.js**, so routed tests read
+  saved copies that real browsers don't. `?fresh=1` on a GET skips the service worker; use
+  it for any read a write is worked out from (/import's `loadHave`, 2026-12-26).
 - **No `--` inside an XML comment** (Android `res/*.xml`): Gradle's resource merger
   rejects it, and a `--bg` in splash_colors.xml failed every Android build for a day
   (2026-12-08) without anyone noticing. Push emails were the only sign.

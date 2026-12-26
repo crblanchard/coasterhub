@@ -5482,6 +5482,51 @@ export default {
         return json({ ok: true, kept: out.length });
       }
 
+      // ---- the lists riders import, kept until they are on the count (650) ----
+      // Carter, 2026-12-26: "save an import as soon as it is uploaded so if something
+      // fails we still have the data". Private: the rider and the admins.
+      if (path === "/api/import-list") {
+        const b = request.method === "GET" ? { user: url.searchParams.get("user") } : await request.json().catch(() => ({}));
+        const slug = String(b && b.user || "").toLowerCase();
+        if (!slug || !mayWriteRider(request, env, slug, acct)) return err(401, "sign in first");
+        try {
+          if (request.method === "GET") {
+            // Only the newest list: one read since, or already added, settles it.
+            const l = await env.DB.prepare("SELECT id, at, text, picks, lines, state FROM import_lists WHERE user_slug = ? ORDER BY at DESC, id DESC LIMIT 1").bind(slug).first();
+            if (!l || l.state === "done") return json({ ok: true, list: null });
+            let picks = {}; try { picks = JSON.parse(l.picks) || {}; } catch (e) {}
+            return json({ ok: true, list: { ...l, picks } });
+          }
+          if (request.method === "DELETE") {
+            await env.DB.prepare("DELETE FROM import_lists WHERE id = ? AND user_slug = ?").bind(Number(b.id) || 0, slug).run();
+            return json({ ok: true });
+          }
+          if (request.method === "POST") {
+            // D1 holds 2 MB a row; a list of every coaster there is comes to under 300 KB.
+            const text = String(b.text == null ? "" : b.text).slice(0, 400000);
+            if (!text.trim()) return err(400, "no list");
+            const count = (v) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 0 ? n : null; };
+            let picks = JSON.stringify(b.picks && typeof b.picks === "object" ? b.picks : {}); if (picks.length > 200000) picks = "{}";
+            const state = ["read", "saving", "failed", "done"].includes(b.state) ? b.state : "read", now = new Date().toISOString();
+            const vals = [now, text, picks, count(b.lines), count(b.chosen), state, state === "failed" ? String(b.error || "").slice(0, 300) : null, count(b.added)];
+            const old = Number(b.id) ? await env.DB.prepare(
+              "UPDATE import_lists SET at = ?, text = ?, picks = ?, lines = ?, chosen = ?, state = ?, error = ?, added = ? WHERE id = ? AND user_slug = ? RETURNING id")
+              .bind(...vals, Number(b.id), slug).first() : null;
+            if (old) return json({ ok: true, id: old.id });
+            const ago = (d) => new Date(Date.now() - d * 864e5).toISOString();
+            await env.DB.prepare("DELETE FROM import_lists WHERE at < ? OR (state = 'done' AND at < ?)").bind(ago(90), ago(30)).run();
+            // At most 20 a rider, oldest out first.
+            await env.DB.prepare("DELETE FROM import_lists WHERE user_slug = ? AND id NOT IN (SELECT id FROM import_lists WHERE user_slug = ? ORDER BY id DESC LIMIT 19)").bind(slug, slug).run();
+            const made = await env.DB.prepare(
+              "INSERT INTO import_lists (at, text, picks, lines, chosen, state, error, added, user_slug) VALUES (?,?,?,?,?,?,?,?,?) RETURNING id").bind(...vals, slug).first();
+            return json({ ok: true, id: made.id });
+          }
+        } catch (e) {
+          if (/no such table/i.test(String(e && e.message || e))) return err(503, "run migrations/650-import-lists.sql first");
+          throw e;
+        }
+      }
+
       // ---- suggest a fix (494) ----
       // Whether the form can be offered at all: the link stays hidden until
       // the migration has run, rather than showing a form that can only fail.
@@ -6314,6 +6359,23 @@ export default {
             + "GROUP BY m.k, m.coaster_id ORDER BY n DESC, at DESC LIMIT 1000").all()).results || [];
           return json({ ok: true, rows: rows.map((r) => ({ ...r, who: JSON.parse(r.who) })) });
         } catch (e) { return err(503, "run migrations/618-import-misses.sql first"); }
+      }
+      // Each rider's newest list, when it never got onto their count (650). Ones read in
+      // the last few minutes are still being worked on.
+      if (request.method === "GET" && path === "/api/admin/import-lists") {
+        try {
+          const id = Number(url.searchParams.get("id"));
+          if (id) {
+            const l = await env.DB.prepare("SELECT l.text, COALESCE(u.name, l.user_slug) name FROM import_lists l LEFT JOIN users u ON u.slug = l.user_slug WHERE l.id = ?").bind(id).first();
+            return l ? json({ ok: true, ...l }) : err(404, "no such list");
+          }
+          const rows = (await env.DB.prepare(
+            "SELECT l.id, l.user_slug, COALESCE(u.name, l.user_slug) name, l.at, l.lines, l.chosen, l.state, l.error, l.added FROM import_lists l "
+            + "LEFT JOIN users u ON u.slug = l.user_slug WHERE l.state <> 'done' AND (l.state = 'failed' OR l.at < ?) "
+            + "AND NOT EXISTS (SELECT 1 FROM import_lists n WHERE n.user_slug = l.user_slug AND n.id > l.id) ORDER BY l.at DESC LIMIT 200")
+            .bind(new Date(Date.now() - 5 * 60e3).toISOString()).all()).results || [];
+          return json({ ok: true, rows });
+        } catch (e) { return err(503, "run migrations/650-import-lists.sql first"); }
       }
       // Done with a line, for every rider who had it. Nobody's list is touched.
       if (request.method === "POST" && path === "/api/admin/import-misses") {

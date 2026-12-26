@@ -30,6 +30,9 @@ function keep(req) {
   var u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== self.location.origin) return false;
   if (u.pathname === "/sw.js") return false;
+  // ?fresh=1: the network or nothing. /import adds on top of this answer, so an old
+  // copy after a slow or lost save would add the same rides twice (2026-12-26).
+  if (u.searchParams.has("fresh")) return false;
   if (u.pathname.indexOf("/api/") === 0) return !/^\/api\/(admin|auth\/(?!me$))/.test(u.pathname);
   return true;
 }

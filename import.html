@@ -1158,7 +1158,7 @@ function loadOwned(){
 // How many rides, and on which days: straight from the count itself. The saved copy
 // OWNED can fall back to is not good enough to add on top of.
 function loadHave(slug){
-  return fetch('/api/rides/'+encodeURIComponent(slug),{cache:'no-store',credentials:'same-origin'})
+  return fetch('/api/rides/'+encodeURIComponent(slug)+'?fresh=1',{cache:'no-store',credentials:'same-origin'})
     .then(function(r){ if(!r.ok) throw new Error('Could not read the current count. Try again.'); return r.json(); })
     .then(function(j){
       if($('rider').value!==slug) return;
@@ -1956,7 +1956,8 @@ function keepList(state,more){
   if(!rider||!text.trim()||(!state&&(sig===KEPT.sig||KEPT.done&&!chosen().length))) return KEEPING;
   if(KEPT.rider!==rider||KEPT.done&&KEPT.text!==text) KEPT={id:null};
   KEPT.sig=sig; KEPT.text=text; KEPT.rider=rider; KEPT.done=state==='done';
-  var row=KEPT, body=Object.assign({user:rider,text:text,picks:FIXES,lines:PARSED.length,chosen:chosen().length,state:state||'read'},more||{});
+  var row=KEPT, body=Object.assign({user:rider,text:text,picks:FIXES,lines:PARSED.length,chosen:chosen().length,state:state||(plans().length||unresolved()?'read':'done')},more||{});
+  if(body.state==='done') KEPT.done=true;
   return KEEPING=KEEPING.then(function(){
     body.id=row.id;
     return api('POST','/api/import-list',body).then(function(r){ row.id=r.id; },function(){ row.sig=''; });
