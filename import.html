@@ -197,6 +197,10 @@
   <div class="panel" id="paste">
     <!-- What a list can be, spelled out (Carter, 2026-12-24: "say specifically you
          can import credit list, ranked list, and/or number of rides per coaster"). -->
+    <div class="askrank" id="kept" role="group" aria-labelledby="kept_t" hidden>
+      <div><b id="kept_t"></b><span id="kept_d"></span></div>
+      <div class="yn"><button type="button" class="primary" id="kept_open">Open it</button><button type="button" class="ghost" id="kept_no">Discard</button></div>
+    </div>
     <ul class="kinds">
       <li><b>Credit list</b><span>What you&rsquo;ve ridden</span><code>Steel Vengeance</code></li>
       <li><b>Ranked list</b><span>Best first</span><code>1. Steel Vengeance</code></li>
@@ -213,10 +217,6 @@
       <b id="pick">Add a file or screenshots</b><span class="dropword"> or drop them here</span>
       <input id="file" type="file" accept=".xlsx,.docx,.csv,.tsv,.txt,image/*" multiple>
       <div style="margin-top:5px;font-size:.79rem">Excel, Word, .csv, .tsv, .txt or pictures of a list</div>
-    </div>
-    <div class="askrank" id="kept" role="group" aria-labelledby="kept_t" hidden>
-      <div><b id="kept_t"></b><span id="kept_d"></span></div>
-      <div class="yn"><button type="button" class="primary" id="kept_open">Open it</button><button type="button" class="ghost" id="kept_no">Discard</button></div>
     </div>
     <div class="tot">
       <button class="primary" id="go">Check the list</button>
