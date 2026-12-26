@@ -1081,7 +1081,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226i"></script>
+<script src="/app.js?v=20261226j"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -2766,6 +2766,7 @@ function rankable(){
   var taken={};
   MINE.concat(ORDER).forEach(function(id){ taken[KEY(id)]=id; });
   return Object.keys(BYID).map(Number).filter(function(id){
+    if(CoasterHub.notOpen(BYID[id])) return false;
     var t=taken[KEY(id)]; return !t || t===id;
   });
 }

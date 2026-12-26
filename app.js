@@ -4725,6 +4725,9 @@
   // Running now: not closed and not still being built (Carter, 2026-12-09:
   // Magic Mountain said 18 operating with two rides not open yet).
   function isLive(c) { return !c.closed && !c.building; }
+  // Can't have been ridden: no year announced, or one after this (the server's
+  // unopenedIds). One due this year may have opened early, so it can be logged.
+  function notOpen(c) { return !!(c && c.building && !(+String(c.opened || c.yr || 9999).slice(0, 4) <= new Date().getFullYear())); }
   // What an "x of y ridden" is out of: what still runs (everything, when none
   // does), less an OPTIONAL credit (migrations/590, Carter 2026-12-24: most
   // people don't count Dudley Do-Right's) unless this rider does count it.
@@ -6147,7 +6150,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;

@@ -623,7 +623,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226i"></script>
+<script src="/app.js?v=20261226j"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -1794,7 +1794,7 @@ function renderList(){
     if(MODE!=='day' || EDITING || !OWNED_READY) return '';
     var n=onDay && onDay[c.id];
     if(n) return '<span class="tday">\u00d7'+n+' '+(dd===TODAY?'today':'that day')+'</span>';
-    return OWNED[c.id] || c.closed ? '' : '<span class="tnew">New</span>';
+    return OWNED[c.id] || c.closed || CoasterHub.notOpen(c) ? '' : '<span class="tnew">New</span>';
   }
   function under(c,searching){
     var t=sub(c,searching), f=flag(c), g=tags(c)+CoasterHub.bonusTag(c);   // under the name: beside a long one it was cut off
@@ -1806,8 +1806,9 @@ function renderList(){
     // Day mode: a stepper, because you can reride something you already have.
     // List mode: a tick, and coasters already counted are shown but inert —
     // there is nothing to add, and hiding them would look like missing data.
-    var ctrl;
-    if(MODE==='list'){
+    var ctrl, shut=!n && CoasterHub.notOpen(c);   // nobody has ridden one that hasn't opened
+    if(shut) ctrl='';
+    else if(MODE==='list'){
       ctrl = owned
         ? '<span class="have">in your count</span>'
         : '<span class="tick'+(n?' on':'')+'"><svg viewBox="0 0 24 24" width="15" height="15" '
@@ -1820,9 +1821,9 @@ function renderList(){
         +'<button data-act="inc" aria-label="Add a ride on '+esc(c.name)+'">+</button>'
       +'</span>';
     }
-    var cls='crow'+(MODE==='list'&&!owned?' pick':'')+(MODE==='list'&&owned?' owned':'')+(onDay&&onDay[c.id]?' done':'');
+    var cls='crow'+(MODE==='list'&&!owned&&!shut?' pick':'')+(MODE==='list'&&owned?' owned':'')+(onDay&&onDay[c.id]?' done':'');
     return '<div class="'+cls+'" data-id="'+c.id+'"'
-      +(MODE==='list'&&!owned?' role="checkbox" tabindex="0" aria-checked="'+(n?'true':'false')+'"':'')+'>'
+      +(MODE==='list'&&!owned&&!shut?' role="checkbox" tabindex="0" aria-checked="'+(n?'true':'false')+'"':'')+'>'
       +'<span class="nm"><b>'+esc(c.name)+'</b>'+under(c,searching)+'</span>'
       +ctrl+'</div>';
   }

@@ -3417,6 +3417,19 @@ async function knownCoasterIds(env, ids) {
   return known;
 }
 
+// The ones nobody can have ridden: announced with no year, or opening in a later
+// year (Carter, 2026-12-26: a rider had Magic Kingdom's unbuilt one). One due this
+// year may have opened early or soft-opened, so it is let through.
+async function unopenedIds(env, ids) {
+  if (!ids.length) return new Set();
+  const { results } = await env.DB.prepare(
+    "SELECT id FROM coasters WHERE id IN (SELECT value FROM json_each(?)) AND closed IS NULL AND (" +
+    "(opened IS NULL AND yr IS NULL AND openedPrec = 'soon') OR CAST(substr(COALESCE(opened, yr), 1, 4) AS INTEGER) > ?)"
+  ).bind(JSON.stringify(ids), new Date().getUTCFullYear()).all();
+  return new Set(results.map(r => r.id));
+}
+const NOT_OPEN = "that coaster hasn't opened yet";
+
 // A coaster merged away while somebody had a page open (Carter, 2026-12-23: a
 // rider's typo merged while they were still logging it): the id they send is
 // gone, and the merge's activity row says where it went. Map(old id -> living
@@ -3522,6 +3535,8 @@ async function editDay(env, b) {
   if (!have.length) return { bad: [404, "no rides on that day"] };
   const held = new Map();                        // coaster -> [row ids], oldest first
   for (const r of have) { if (!held.has(r.coaster_id)) held.set(r.coaster_id, []); held.get(r.coaster_id).push(r.id); }
+
+  if ((await unopenedIds(env, ids.filter(i => !held.has(i)))).size) return { bad: [400, NOT_OPEN] };
 
   const batch = [];
   let added = 0, removed = 0;
@@ -3658,6 +3673,12 @@ async function addRides(env, b) {
   const known = await knownCoasterIds(env, ids);
   const unknown = ids.filter(i => !known.has(i));
   if (unknown.length) return { bad: [400, "unknown coaster id(s): " + unknown.join(", ")] };
+  // One that hasn't opened is left out and the rest still saves.
+  const early = await unopenedIds(env, ids);
+  if (early.size) {
+    norm.splice(0, norm.length, ...norm.filter(e => !early.has(e.c)));
+    if (!norm.length && !b.bulk) return { bad: [400, NOT_OPEN] };
+  }
 
   // All of it or none of it (2026-12-26): this went in as batches of 90 inserts,
   // and one rider's import stopped at exactly 90 when the second batch failed,
@@ -4235,6 +4256,9 @@ async function putRankings(env, slug, body) {
     const known = await knownCoasterIds(env, order);
     const unknown = order.filter(i => !known.has(i));
     if (unknown.length) return { bad: [400, "unknown coaster id(s): " + unknown.join(", ")] };
+    // Ranking gives a credit, so one that hasn't opened can't be ranked either.
+    const early = await unopenedIds(env, order);
+    for (const id of early) { order.splice(order.indexOf(id), 1); seen.delete(id); }
   }
 
   // Read the old order BEFORE replacing it. A PUT carries the whole list, so
@@ -6225,6 +6249,7 @@ export default {
         const b = await request.json();
         if (!b.user || !b.coaster_id) return err(400, "need user + coaster_id");
         if (!mayWriteRider(request, env, b.user, acct)) return err(401, "unauthorized");
+        if ((await unopenedIds(env, [Number(b.coaster_id)])).size) return err(400, NOT_OPEN);
         await env.DB.prepare(
           "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?,?,? WHERE NOT EXISTS " +
           "(SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ?)"

@@ -7463,3 +7463,12 @@ the park AS WRITTEN (`t`), so a match made on a second read clears the first; be
 Matching: a side named in brackets ("(Pulsar)" for "(Pulsar/Green)"), a typo at the one park that fits, "indoor" ignored in park names.
 Partial matches are three short lines on a phone (ride, park, "what was written"), one on a wide screen.
 Migration 655 credited jens (20) and ethank25 (5) from the old lines. /sources leaves model and steel/wood out of every total and the table.
+
+## 2026-12-26: nobody can log a coaster that hasn't opened
+
+A rider had Magic Kingdom's unbuilt "Unknown" (3119, deleted in 656). /welcome's Check all had
+skipped unopened rides since 2026-12-09 and tapping one by hand since the 24th, hours after they
+did it, but /log, /import, rankings and the API still took one. Now the Worker's `unopenedIds`
+drops or refuses them on every ride write, and `CoasterHub.notOpen(c)` hides the controls. The rule
+is "no year announced, or a later year", not `building`: a ride due THIS year may have opened early
+or soft-opened, so it can still be logged by hand (Check all skips it).

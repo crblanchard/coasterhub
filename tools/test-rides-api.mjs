@@ -328,6 +328,22 @@ async function main() {
     check("unknown rider -> 400", r.status === 400);
     r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "carter", d: "2026-07-28", entries: [{ c: 1, n: 1 }, { c: 9999, n: 1 }] } });
     check("unknown coaster id -> 400", r.status === 400);
+    {
+      const y = new Date().getUTCFullYear(), d9 = freshDb();
+      d9.exec("INSERT INTO coasters (id,name,park,type,yr,opened,openedPrec) VALUES (801,'Soon','P','Steel',NULL,NULL,'soon'),(802,'Next','P','Steel'," + (y + 1) + ",'" + (y + 1) + "','year'),(803,'Now','P','Steel'," + y + ",'" + y + "','year')");
+      const has = () => rows(d9, "SELECT coaster_id c FROM rides WHERE user_slug='carter' AND coaster_id > 800 ORDER BY 1").map(x => x.c).join();
+      const put = (m, p, body) => call(d9, m, p, { token: PW, body: { user: "carter", ...body } });
+      let q = await put("POST", "/api/rides", { d: null, entries: [{ c: 801 }] });
+      check("a coaster that hasn't opened can't be added", q.status === 400 && has() === "", JSON.stringify(q.data));
+      q = await put("POST", "/api/rides", { d: null, bulk: true, entries: [{ c: 801 }, { c: 802 }] });
+      check("...an import of only those adds nothing and doesn't fail", q.status === 200 && q.data.added === 0 && has() === "", JSON.stringify(q.data));
+      q = await put("POST", "/api/credit", { coaster_id: 802 });
+      check("...nor as one credit", q.status === 400 && has() === "");
+      q = await put("POST", "/api/rides", { d: null, entries: [{ c: 801 }, { c: 802 }, { c: 803 }] });
+      check("...and is left out of a list, while one due this year saves", q.status === 200 && has() === "803", JSON.stringify(q.data) + has());
+      q = await put("PUT", "/api/rankings/carter", { order: [801, 803] });
+      check("...nor ranked", rows(d9, "SELECT * FROM rankings WHERE coaster_id = 801").length === 0 && has() === "803", JSON.stringify(q.data));
+    }
     check("...and the whole batch wrote NOTHING", rows(db, "SELECT * FROM rides").length === before,
       "rides went " + before + " -> " + rows(db, "SELECT * FROM rides").length);
   }
