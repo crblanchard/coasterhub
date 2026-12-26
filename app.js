@@ -5133,10 +5133,12 @@
     // 100 lists — 2 under 100, 3 at 100-199, 4 at 200-299.
     // Later that day, at 258 lists (Carter: "Make it 3 now then when we're 300+
     // go to 4"): 3 until 300, then one more per 100 — 4 at 300-399, 5 at 400.
+    // Since 2026-12-26, at 336 lists (Carter: "Lower it to 3"): 3 until 400, then one
+    // more per 100 — 4 at 400-499, 5 at 500.
     // m is HALF of that since 2026-12-24 (Carter: "push falcons flight higher
     // maybe adjust the formulas a tiny bit", then "let's do half"): three lists,
     // all #1, sat at #38; now #21. Eejanaika (13 lists) passes VelociCoaster.
-    var MIN = ws.length < 100 ? 2 : Math.max(3, 1 + Math.floor(ws.length / 100));
+    var MIN = ws.length < 100 ? 2 : Math.max(3, Math.floor(ws.length / 100));
     var cnts = Object.keys(t).map(function (k) { return t[k].n; }).filter(function (n) { return n >= MIN; })
       .sort(function (a, b) { return a - b; });
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;

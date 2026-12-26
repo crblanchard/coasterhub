@@ -7437,4 +7437,4 @@ G1-G63 (blanks in Chinese parks we have). Next free number 232. Looked again for
   (Tivoli 1843/1887/1902, Kennywood's 1910 Racer), so check rebuilds by opening year, not name.
 - **Wonderland Eurasia**: "call the wonderland eurasia coasters as closed 2019 ... 2019-2019 for a bunch is okay" (625).
 - Casino Pier has three Wild Mouses. Two riders hold the 1965-only one undated and may mean the 1999-2012 one; not moved ("dont move peoples rides").
-- Global rankings with a 3-list minimum instead of 4: 1,095 ranked would be 1,275, highest newcomer Manta (SeaWorld Abu Dhabi) near 42. Nothing changed.
+- Global rankings with a 3-list minimum instead of 4: 1,095 ranked would be 1,275, highest newcomer Manta (SeaWorld Abu Dhabi) near 42. Carter: "Lower it to 3" — so 3 until 400 lists, 4 at 400-499, 5 at 500.
