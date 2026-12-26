@@ -38,6 +38,7 @@ P1448,official name,http://wikiba.se/ontology#Monolingualtext
 P14749,"Apple Maps ""place-id"" identifier",http://wikiba.se/ontology#ExternalId
 P1476,title,http://wikiba.se/ontology#Monolingualtext
 P149,architectural style,http://wikiba.se/ontology#WikibaseItem
+P15156,Hatena Blog tag ID,http://wikiba.se/ontology#ExternalId
 P154,logo image,http://wikiba.se/ontology#CommonsMedia
 P155,follows,http://wikiba.se/ontology#WikibaseItem
 P156,followed by,http://wikiba.se/ontology#WikibaseItem

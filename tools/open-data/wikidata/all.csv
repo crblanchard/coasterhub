@@ -3184,6 +3184,7 @@ http://www.wikidata.org/entity/Q1385492,P2671,/g/1233lkgj,,,,,http://wikiba.se/o
 http://www.wikidata.org/entity/Q1385492,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1385492,P373,Extreme Rusher,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1385492,P625,Point(116.489545 39.865245),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q1385523,P10689,280441698,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1385523,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1385523,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q1385523,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Heidepark-Indy-Blitz.JPG,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -4484,6 +4485,7 @@ http://www.wikidata.org/entity/Q15047794,P31,http://www.wikidata.org/entity/Q238
 http://www.wikidata.org/entity/Q15047794,P625,Point(-4.36886 55.6104),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15047794,P646,/m/027t2yv,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15047794,P7959,http://www.wikidata.org/entity/Q793283,Ayrshire,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q15047841,P10689,583342802,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15047841,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15047841,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q15047841,P176,http://www.wikidata.org/entity/Q667822,Bolliger & Mabillard,,,,http://wikiba.se/ontology#NormalRank,false
@@ -7194,6 +7196,7 @@ http://www.wikidata.org/entity/Q2201269,P31,http://www.wikidata.org/entity/Q2389
 http://www.wikidata.org/entity/Q2201269,P373,Wile E. Coyote's Canyon Blaster,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2201269,P625,Point(-97.0692 32.7558),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2201269,P646,/m/0fqm86,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q2202814,P11693,10917549056,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2202814,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2202814,P1448,Limit,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q2202814,P1448,Limit,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -9297,6 +9300,10 @@ http://www.wikidata.org/entity/Q28549673,P495,http://www.wikidata.org/entity/Q31
 http://www.wikidata.org/entity/Q28549673,P495,http://www.wikidata.org/entity/Q31,Belgium,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q28549673,P625,Point(2.947401 50.847474),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q28549673,P625,Point(2.947401 50.847474),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q28549673,P625,Point(2.947524 50.848335),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q28549673,P625,Point(2.947524 50.848335),,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q28549673,P856,https://www.bellewaerde.be/nl/dawson-duel,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q28549673,P856,https://www.bellewaerde.be/nl/dawson-duel,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q28549977,P17,http://www.wikidata.org/entity/Q30,United States,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q28549977,P31,http://www.wikidata.org/entity/Q204832,roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q28549977,P361,http://www.wikidata.org/entity/Q369789,Kentucky Kingdom,,,,http://wikiba.se/ontology#NormalRank,false
@@ -9515,6 +9522,8 @@ http://www.wikidata.org/entity/Q290976,P31,http://www.wikidata.org/entity/Q23897
 http://www.wikidata.org/entity/Q290976,P373,X² (roller coaster),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q290976,P625,Point(-118.593 34.421),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q290976,P646,/m/07qmbc,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q291124,P11693,2252820574,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q291124,P11693,2252820574,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q291124,P12086,Krake,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q291124,P12086,Krake,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q291124,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
@@ -11260,6 +11269,7 @@ http://www.wikidata.org/entity/Q449158,P361,http://www.wikidata.org/entity/Q1413
 http://www.wikidata.org/entity/Q449158,P373,Balder (roller coaster),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q449158,P625,Point(11.996111 57.693333),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q449158,P646,/m/0chp7l,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q449936,P10689,129108250,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q449936,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q449936,P1411,http://www.wikidata.org/entity/Q131357078,Best Roller Coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q449936,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
@@ -13147,6 +13157,7 @@ http://www.wikidata.org/entity/Q636333,P921,http://www.wikidata.org/entity/Q3925
 http://www.wikidata.org/entity/Q636333,P973,https://coasterpedia.net/wiki/De_Vliegende_Hollander,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q636333,P973,https://www.efteling.com/de/park/attraktionen/de-vliegende-hollander,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q636333,P973,https://www.freizeitpark-welt.de/freizeitparks/efteling/attraktionen/de-vliegende-hollander-w121,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q636491,P11693,306152180,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q636491,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q636491,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q636491,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Schweizer%20Bobbahn%20Heidepark.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -15318,6 +15329,8 @@ http://www.wikidata.org/entity/Q788077,P1000,http://www.wikidata.org/entity/Q110
 http://www.wikidata.org/entity/Q788077,P1000,http://www.wikidata.org/entity/Q110923701,world record for highest closed circuit steel roller coaster,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q788077,P131,http://www.wikidata.org/entity/Q647508,Fujiyoshida,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q788077,P131,http://www.wikidata.org/entity/Q647508,Fujiyoshida,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q788077,P15156,フジヤマ,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q788077,P15156,フジヤマ,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q788077,P154,http://commons.wikimedia.org/wiki/Special:FilePath/Fuji-Q%20FUJIYAMA%20logo.svg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q788077,P154,http://commons.wikimedia.org/wiki/Special:FilePath/Fuji-Q%20FUJIYAMA%20logo.svg,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q788077,P17,http://www.wikidata.org/entity/Q17,Japan,,,,http://wikiba.se/ontology#NormalRank,false
@@ -15830,6 +15843,7 @@ http://www.wikidata.org/entity/Q830458,P910,http://www.wikidata.org/entity/Q5532
 http://www.wikidata.org/entity/Q830458,P935,Kingda Ka,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q830458,P935,Kingda Ka,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q830458,P935,Kingda Ka,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q833115,P10689,129220893,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q833115,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q833115,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q833115,P18,http://commons.wikimedia.org/wiki/Special:FilePath/Desert%20Race%20Heide-Park%20Soltau.jpg,,,,,http://wikiba.se/ontology#NormalRank,false
@@ -16104,6 +16118,7 @@ http://www.wikidata.org/entity/Q858766,P576,2016-10-17T00:00:00Z,,,,11,http://wi
 http://www.wikidata.org/entity/Q858766,P580,1925-01-01T00:00:00Z,,,,9,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q858766,P625,Point(-81.378 41.3491),,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q858766,P646,/m/0fnss2,,,,,http://wikiba.se/ontology#NormalRank,false
+http://www.wikidata.org/entity/Q859001,P10689,129220891,,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q859001,P131,http://www.wikidata.org/entity/Q504754,Soltau,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q859001,P17,http://www.wikidata.org/entity/Q183,Germany,,,,http://wikiba.se/ontology#NormalRank,false
 http://www.wikidata.org/entity/Q859001,P18,http://commons.wikimedia.org/wiki/Special:FilePath/HePaBigLooploop.jpg,,,,,http://wikiba.se/ontology#NormalRank,false

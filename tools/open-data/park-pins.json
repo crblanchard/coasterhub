@@ -999,6 +999,14 @@
 "lon": 116.43691,
 "state": null
 },
+"Craig's Cruisers Family Fun Center|Wyoming": {
+"at": "2026-12-26",
+"country": "United States",
+"how": "town",
+"lat": 43.17003,
+"lon": -107.56853,
+"state": "Wyoming"
+},
 "Cranmore Mountain Adventure Park|North Conway": {
 "at": "2026-11-19",
 "country": "United States",
@@ -1631,6 +1639,14 @@
 "lon": -73.87859,
 "state": "New York"
 },
+"Freizeitpark Kirchhorst|Isernhagen, Lower Saxony": {
+"at": "2026-12-26",
+"country": "Germany",
+"how": "wikidata Q19962434",
+"lat": 52.45,
+"lon": 9.925,
+"state": "Lower Saxony"
+},
 "Freizeitpark Lochmühle|Wehrheim, Hesse": {
 "at": "2026-11-19",
 "country": "Germany",
@@ -1982,6 +1998,14 @@
 "lat": null,
 "lon": null,
 "state": null
+},
+"Golden Palm Resort|Chapel St. Leonards, Lincolnshire, England": {
+"at": "2026-12-26",
+"country": "United Kingdom",
+"how": "town",
+"lat": 53.22856,
+"lon": 0.33103,
+"state": "England"
 },
 "Goldrush Junction|Pigeon Forge": {
 "at": "2026-11-19",
