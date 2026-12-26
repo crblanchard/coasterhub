@@ -67,7 +67,7 @@
     <input type="search" id="uq" class="uq" placeholder="Search name or @username" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p class="ucount" id="ucount"></p>
     <div class="riderlist" id="list"></div>
-    <button type="button" class="btn ghost umore" id="umore" style="display:none">Show 50 more</button>
+    <button type="button" class="btn ghost umore" id="umore" style="display:none">Show all</button>
   </div>
 </div></section>
 
@@ -200,10 +200,10 @@ Promise.all([CoasterHub.fetchUsers(), CoasterHub.fetchSummary(), CoasterHub.fetc
     $('list').innerHTML=list.length ? list.slice(0,LIMIT).map(row).join('') : '<p class="muted" style="padding:14px 16px">'+(showF==='mutual'?'Nobody new yet: follow a few riders and the people they follow show up here.':'Nobody here.')+'</p>';
     var left=list.length-LIMIT;
     $('umore').style.display=left>0?'':'none';
-    if(left>0) $('umore').textContent='Show '+Math.min(50,left)+' more';
+    if(left>0) $('umore').textContent='Show all '+list.length;
   }
   var LIMIT=10, LKEY=null;
-  $('umore').onclick=function(){ LIMIT+=50; drawList(); };
+  $('umore').onclick=function(){ LIMIT=Infinity; drawList(); };
   $('usort').onclick=function(e){ var b=e.target.closest('button'); if(!b) return;
     sortBy=b.getAttribute('data-s'); try{ localStorage.setItem('ch_usort', sortBy); }catch(x){} drawList(); };
   $('uq').oninput=drawList;
