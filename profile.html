@@ -38,8 +38,7 @@
   .kpi .sub{color:var(--accent2);font-size:.76rem;margin-top:4px}
   /* The Passport (this year's riding, a year in review once it is over) in the look of the
      scoreboard on /stats (Carter, 2026-12-26: "I like the style of the stats a lot"): one night-sky
-     card in light and dark mode, a big yellow number, the rest under a line, then the year's
-     top coaster as a photo. background-IMAGE, never the shorthand. */
+     card in light and dark mode, a big yellow number, the rest under a line. background-IMAGE, never the shorthand. */
   .season{padding:20px 22px 18px;border-radius:18px;color:#fff;background-color:#0d1c40;
     background-image:linear-gradient(160deg,#0a1431 0%,#15326b 58%,#5a3a78 100%)}
   .season .shd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
@@ -57,9 +56,8 @@
   .season .sstory{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:16px;padding:10px 14px;
     border:1px solid rgba(255,255,255,.3);border-radius:12px;background-color:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
   .season .sstory:hover{background-color:rgba(255,255,255,.16)}
-  #seasonspot{margin:16px 0 0}
-  /* Desktop: numbers left, parks right, the photo beside the card (Carter, 2026-12-26:
-     "restructure so it's not as tall"). No photo and the card takes the row. */
+  /* Desktop: numbers left, parks right (Carter, 2026-12-26:
+     "restructure so it's not as tall"). */
   @media (min-width:761px){
     .season .scols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
     .season .sright{display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.2);padding-left:28px}
@@ -67,13 +65,6 @@
     .season .slines{margin:0;padding:0;border-top:0}
     .season .sstory{margin-top:auto}
     .season .slines{padding-bottom:14px}
-  }
-  @media (min-width:1000px){
-    #sec_season .container:has(#seasonspot:not([hidden])){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px}
-    #seasonspot{margin:0}
-    #seasonspot:not([hidden]){display:flex;flex-direction:column}
-    #seasonspot .spot{flex:1 1 auto;aspect-ratio:auto;max-height:none;min-height:200px}
-    #seasonspot .stx b{font-size:1.35rem}
   }
   @media (max-width:760px){
     .season{padding:18px 18px 16px}
@@ -481,7 +472,6 @@
 
 <section class="block" id="sec_season" hidden><div class="container">
   <div class="season" id="season"></div>
-  <div class="spotwrap" id="seasonspot" hidden></div>
 </div></section>
 
 <!-- The last five days this rider logged, in the activity feed's form —
@@ -567,7 +557,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261226v"></script>
+<script src="/app.js?v=20261226w"></script>
 <script src="/profile-edit.js?v=20261226c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -1136,15 +1126,11 @@ function render(s){
           // Total credits in, park visits out, on the picture only (Carter, 2026-12-25);
           // the section above keeps visits, the page's own count being right there.
           figs:[figs[0],[s.kpi.credits,'Total credits','Total credit']].concat(figs.slice(1).filter(function(f){ return f[1]!=='Park visits'; })).filter(function(f){ return f[0]>0; }),
-          best:{ id:c.id, rank:ranked(k)?at(k)+1:null, title:title, name:c.name, line:pn(c)+(ranked(k)?' \u00b7 #'+(at(k)+1)+' on my list':'') },
+          best:{ id:c.id, title:title, name:c.name, line:pn(c)+(ranked(k)?' \u00b7 #'+(at(k)+1)+' on my list':'') },
           lists:[{ title:has.activity?'Top parks by rides':'Most visited', rows:ps.map(function(p){ return [CoasterHub.parkName(p), nf2(has.activity?pr[p]:visits(p))]; }) },
                  { title:most?'Most ridden':'My favorites this year', rows:tops.map(function(x){ return [row[x].name, most?'\u00d7'+nf2(laps[x]):'']; }) }] };
       });
     };
-    // The year's top coaster as a photo, the one the story picture leads with.
-    STORY.passport().then(function(p){
-      CoasterHub.spotlight(document.getElementById('seasonspot'), [by[p.best.id]], { tag:p.best.title, n:p.best.rank });
-    }).catch(function(){});
     // Your own page only: render() has drawn this before it knows who you are.
     CoasterHub.me().then(function(a){
       if(!a || !a.slug || a.slug!==CoasterHub.currentUser()) return;

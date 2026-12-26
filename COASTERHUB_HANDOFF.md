@@ -7544,7 +7544,7 @@ except these 3+ day sittings, which are old days being filled in and have no tic
 
 **The profile's Passport looks like /stats (Carter, 2026-12-26: "I like the style of the stats a lot").** One night-sky card in both
 themes: rides in yellow (new credits when no ride counts are kept), the other figures under a line, then the lines and the share
-button. Below it the year's top coaster as a photo (`CoasterHub.spotlight`, the same coaster the Instagram picture leads with; no
-photo, no card). It replaces the season-pass look with the dashed tear-off. The Instagram picture itself is unchanged.
+button. A photo of the year's top coaster sat below it for an hour
+and went (Carter: "take out the new this year photo on the website we don't need it. Don't change the IG card"). It replaces the season-pass look with the dashed tear-off. The Instagram picture itself is unchanged.
 On desktop (Carter, same day: "restructure so it's not as tall ... parks on the right numbers on the left") the card is two columns,
-numbers then park lines and the share button, with the photo beside it from 1000px; phones keep the stack.
+numbers then park lines and the share button; phones keep the stack.
