@@ -54,33 +54,31 @@ W47. Gwangju Family Land | Gwangju, South Korea | 청룡열차 (Blue Dragon Trai
 W48. Geumo Land | Gumi, South Korea | Spinning Coaster and Dragon Coaster. Opened 1993 | Namuwiki | https://namu.wiki/w/%EA%B8%88%EC%98%A4%EB%9E%9C%EB%93%9C
 W49. Wolmi Theme Park | Incheon, South Korea | Spin Coaster (SBF Visa) | Korean fan forum | https://gall.dcinside.com/board/view/?id=amusementpark&no=50250
 W50. Gokseong Train Village Dream Land | Gokseong, South Korea | 비룡열차 (Flying Dragon Train), maker unknown | Korean fan forum | https://gall.dcinside.com/board/view/?id=amusementpark&no=50250
-W51. Dream Land (Seoul) | Seoul, South Korea | Several coasters. Closed | Namuwiki
+W51. Dream Land (Seoul) | Seoul, South Korea | Atomic Coaster (80 km/h), 비룡열차 (Flying Dragon Train) and 젯트열차 (Jet Train). Closed and removed | Korean fan forum | https://m.dcinside.com/board/amusementpark/50250
 W52. Tokushima Family Land | Tokushima, Japan | Roller Coaster and Mad Mouse | park website and map | https://tokushima-fl.jp/
-W53. Kezoji Park Amusement Park | Isesaki, Japan | Cosmic Express | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W53. Kezoji Park Amusement Park | Isesaki, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W54. Kono Park Children's Amusement Park | Saga, Japan | Mini Jet Coaster | family guide
-W55. Akashi Park | Hekinan, Japan | A jet coaster | family guide
-W56. Hachinohe Park Kodomonokuni | Hachinohe, Japan | A coaster, mapped | Japanese coaster list, 2017 and map | https://okiraku-goraku.com/coaster/database.php
-W57. Omoriyama Amusement Park Anipa | Akita, Japan | Roller Coaster | Japanese coaster list, 2017 and map | https://okiraku-goraku.com/coaster/database.php
-W58. Iwayama Park Land | Morioka, Japan | Dragon Coaster and Pop Spin Coaster | Japanese coaster list, 2017 and map | https://okiraku-goraku.com/coaster/database.php
-W59. Kitami Family Land | Kitami, Japan | A coaster, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W60. Family Airando YOU | Hokkaido, Japan | A coaster, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W61. Koriyama Culture Park | Koriyama, Japan | A coaster, unnamed. We have Koriyama Dreamland: same place? | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W62. Iwaki Kairyu no Sato Center | Iwaki, Japan | A coaster, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W63. Hasunuma Seaside Park | Sammu, Chiba, Japan | Mountain Coaster Beluga | Japanese coaster list, 2017 | https://okiraku-goraku.com/2013/04/post-991.php
-W64. Suntopia World | Agano, Niigata, Japan | Coasters, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W65. Shirakaba Resort Family Land | Tateshina, Nagano, Japan | Coasters, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W66. Toyama Family Park | Toyama, Japan | A coaster, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W67. Tedori Fish Land | Nomi, Ishikawa, Japan | Coasters, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W68. Japan Cycle Sports Center | Izu, Japan | Coasters, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W69. Izu Animal Kingdom | Higashiizu, Japan | A coaster, listed as stopped | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W70. Kobe Otogi no Kuni | Kobe, Japan | A coaster, unnamed. Same as Kobe Fruit and Flower Park? | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W71. Ikoma Sanjo Amusement Park | Ikoma, Japan | Listed among stopped coasters | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W72. Omocha Okoku (Tamano) | Tamano, Okayama, Japan | A coaster, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W73. Hiruzen Highland Center Joyful Park | Maniwa, Okayama, Japan | Coasters, unnamed | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W74. Greenpia Setouchi | Kure, Japan | A coaster, unnamed. We have Kure Portopialand: same place? | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W75. Marina Hop | Hiroshima, Japan | A coaster, unnamed. We have Marina Circus: same place? | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W76. Kashiikaen Sylvanian Garden | Fukuoka, Japan | Coasters, unnamed. Closed 2021 | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W77. Umi no Nakamichi Wonder World | Fukuoka, Japan | A jet coaster, stopped | Japanese coaster list, 2017 | https://okiraku-goraku.com/2008/01/0712291.php
+W55. Akashi Park | Hekinan, Japan | Kids Coaster "Kujira no Ku-chan" (whale) | family guide | https://okiraku-goraku.com/coaster/database.php
+W56. Hachinohe Park Kodomonokuni | Hachinohe, Japan | Rides named on the private page | Japanese coaster list, 2017 and map | https://okiraku-goraku.com/coaster/database.php
+W57. Omoriyama Amusement Park Anipa | Akita, Japan | Rides named on the private page | Japanese coaster list, 2017 and map | https://okiraku-goraku.com/coaster/database.php
+W58. Iwayama Park Land | Morioka, Japan | Rides named on the private page | Japanese coaster list, 2017 and map | https://okiraku-goraku.com/coaster/database.php
+W59. Kitami Family Land | Kitami, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W60. Family Airando YOU | Hokkaido, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W61. Koriyama Culture Park | Koriyama, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W62. Iwaki Kairyu no Sato Center | Iwaki, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W63. Hasunuma Seaside Park | Sammu, Chiba, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/2013/04/post-991.php
+W64. Suntopia World | Agano, Niigata, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W65. Shirakaba Resort Family Land | Tateshina, Nagano, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W66. Toyama Family Park | Toyama, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W67. Tedori Fish Land | Nomi, Ishikawa, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W68. Japan Cycle Sports Center | Izu, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W69. Izu Animal Kingdom | Higashiizu, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W71. Ikoma Sanjo Amusement Park | Ikoma, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W72. Omocha Okoku (Tamano) | Tamano, Okayama, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W73. Hiruzen Highland Center Joyful Park | Maniwa, Okayama, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W74. Greenpia Setouchi | Kure, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W76. Kashiikaen Sylvanian Garden | Fukuoka, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W77. Umi no Nakamichi Wonder World | Fukuoka, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/2008/01/0712291.php
 W78. Familywald | Austria | Fly-Line, 2017 | Wikipedia (German)
 W79. Freizeitpark Kirchhorst | Isernhagen, Germany | Looping Star, and a Zierer Tivoli ladybird | Wikipedia (German) | https://de.wikipedia.org/wiki/Freizeitpark_Kirchhorst
 W80. Fränkisches Wunderland | Plech, Germany | A coaster from 1993. Closed | Wikipedia (German) | https://de.wikipedia.org/wiki/Fr%C3%A4nkisches_Wunderland
@@ -147,6 +145,17 @@ W140. Dreamworld Africana | Lagos, Nigeria | A roller coaster | Wikipedia | http
 W141. Trans Wonderland | Ibadan, Nigeria | Roller coasters, unnamed | Wikipedia | https://en.wikipedia.org/wiki/Trans_Wonderland
 W142. Cidade da Criança | São Bernardo do Campo, Brazil | Minhocão | Wikipedia | https://en.wikipedia.org/wiki/Cidade_da_Criança
 W143. Bø Sommarland | Bø, Norway | Mot i Brøstet, a coaster in a water park, 1997 | Wikipedia | https://en.wikipedia.org/wiki/Bø_Sommarland
+W896. Runa Park (Lunapark) | Maebashi, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W897. Mother Farm | Futtsu, Chiba, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W898. Kisarazu Kanransha Park Kisarapia | Kisarazu, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W899. Mori no Yuenchi | Funabashi, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W900. Musashi no Mura | Kazo, Saitama, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W901. Oji Zoo | Kobe, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W902. Miyazaki City Phoenix Zoo | Miyazaki, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W903. Mosaic Garden | Kobe, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W904. Bugok Hawaii | Changnyeong, South Korea | Grand Canyon (a shuttle coaster), Wild Wind (a looping wild mouse, gone by the early 2000s) and Magic Space. Closed 2017 | Namuwiki, from a search summary | https://namu.wiki/w/%EB%B6%80%EA%B3%A1%ED%95%98%EC%99%80%EC%9D%B4
+W905. Gaya Land | Gimhae, South Korea | 청룡열차 (Blue Dragon Train, a Zamperla powered coaster) and 은하철도 (Galaxy Railway, not running) | Korean fan forum | https://m.dcinside.com/board/amusementpark/50250
+W906. Jangjae Resort | South Korea | Camelback Coaster, removed | Korean fan forum | https://m.dcinside.com/board/amusementpark/50250
 
 ## Parks we have, maybe missing a ride
 W448. Kamine Park | Hitachi, Japan | Dragon Coaster is on the map and in a Japanese list. We have See Through Coaster and Dream Coaster | map and our notes
@@ -181,6 +190,14 @@ W476. Tusenfryd | Vinterbro, Norway | Wikipedia counts 8 coasters. We have 7 ope
 W477. Arnolds Park | Arnolds Park, Iowa, US | Wikipedia counts 3 coasters. We have 2 open | Wikipedia | https://en.wikipedia.org/wiki/Arnolds_Park_(amusement_park)
 W478. Happy Valley (Wuhan) | Wuhan, China | Wikipedia counts 5 coasters. We have 4 open | Wikipedia | https://en.wikipedia.org/wiki/Happy_Valley_Wuhan
 W479. Parc du Petit Prince | Ungersheim, France | Wikipedia counts 3 coasters. We have 2 open | Wikipedia | https://en.wikipedia.org/wiki/Parc_du_Petit_Prince
+W907. Fuji-Q Highland | Fujiyoshida, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W908. Tobu Zoo | Miyashiro, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W909. Seibuen Yuenchi | Tokorozawa, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W910. Brazilian Park Washuzan Highland | Kurashiki, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W911. Yomiuriland | Inagi, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W912. Tokyo Joypolis | Tokyo, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W913. Lagunasia | Gamagori, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W914. Tegarayama Yuen | Himeji, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 
 ## Possible duplicates and odd dates
 W522. | Crazy Mouse at Wood Entertainment Company and Crazy Mouse at S.J. Entertainment: one ride that changed hands?
@@ -617,12 +634,12 @@ W316. Name unknown | Santa Giustina, Italy | 1 coaster shape mapped, no name. Lu
 W318. Name unknown | Villaggio del Sole, Italy | 1 coaster shape mapped, no name | 45.59126,9.10685 | map
 W319. Name unknown | Fujikawaguchiko, Japan | 3 coaster shapes mapped, no name | 35.41552,138.65115 | map
 W320. Name unknown | Fujisawa, Japan | 1 coaster shape mapped, no name | 35.32179,139.44552 | map
-W321. Name unknown | Kawaguchi, Japan | On the map: ファミリーコースター. Sweets Hotel Ikebukuro is 5 km away: the same place, or another? | 35.7539,139.75809 | map
+W321. Arakawa Yuen, Tokyo (not Kawaguchi) | Kawaguchi, Japan | Family Coaster | 35.7539,139.75809 | map
 W322. 宮崎市清武総合運動公園 | Miyazaki-shi, Japan | 1 coaster shape mapped, no name. The park name is the nearest on the map, so it may be wrong | 31.84839,131.37515 | map
 W323. Name unknown | Nishiwaki, Japan | On the map: ローラーコースター | 35.07826,134.92228 | map
 W324. Name unknown | Toyooka, Japan | On the map: ローラーコースター | 35.31296,134.87313 | map
 W325. Flower park Ibaraki / 茨城県フラワーパーク | Tsukuba, Japan | On the map: スカイサイクル | 36.21343,140.16955 | map
-W326. 武雄・嬉野メルヘン村 | Ureshinomachi-shimojuku, Japan | 1 coaster shape mapped, no name | 33.12934,129.97572 | map
+W326. 武雄・嬉野メルヘン村 | Ureshinomachi-shimojuku, Japan | Rides named on the private page | 33.12934,129.97572 | Japanese coaster list, 2017 and map
 W327. Name unknown | Almaty, Kazakhstan | On the map: Велосипед. Almaty Central Park is 5 km away: the same place, or another? | 43.26538,76.97171 | map
 W328. Рогатка | Almaty, Kazakhstan | 2 coaster shapes mapped, no name. Almaty Central Park is 5 km away: the same place, or another? | 43.23117,76.97637 | map
 W329. Name unknown | Atyrau, Kazakhstan | 1 coaster shape mapped, no name | 47.09401,51.88939 | map
@@ -671,7 +688,7 @@ W386. Name unknown | Yoshkar-Ola, Russia | 1 coaster shape mapped, no name | 56.
 W387. Name unknown | Yuzhno-Sakhalinsk, Russia | On the map: Гусеница, Циклон. Gagarin Park is 2 km away: the same place, or another? | 46.96313,142.75236 | map
 W388. Комсомольский сквер | Zelenogorsk, Russia | On the map: Гусеница. The park name is the nearest on the map, so it may be wrong | 60.19161,29.7005 | map
 W389. Name unknown | Zlatibor, Serbia | On the map: Caterpillar, Waltz shell | 43.7278,19.70504 | map
-W393. Name unknown | Daejeon, South Korea | On the map: 와일드스톰 | 36.28771,127.39942 | map
+W393. O-World | Daejeon, South Korea | 와일드스톰 is Wild Storm at O-World, which we have. Confirm means move the O-World pin here | 36.28771,127.39942 | map
 W394. Pyeonghwa Land / 평화랜드 | Munsan, South Korea | On the map: Lightning Train | 37.88977,126.74227 | map
 W396. Jeonju Dream Land | Jeonju, South Korea | 1 coaster shape mapped, no name | 35.85791,127.14396 | map
 W403. Name unknown | Idlib, Syria | 1 coaster shape mapped, no name | 35.92598,36.61515 | map
@@ -794,6 +811,10 @@ W445. Sun World Ba Na Hills | Da Nang, Vietnam | 15 coaster shapes mapped, no na
 W447. Alpine Coaster Sapa | Sa Pa, Vietnam | 22.32229,103.86656 | map
 W518. Gunstock Mountain Resort | Gilford, New Hampshire | Gunstock Mountain Coaster | map
 W519. Catrina Rodelbahn | Disentis, Switzerland | map
+W915. Mureung Byeolyucheonji | Donghae, South Korea | An alpine coaster, 1.5 km | city website | https://www.dh.go.kr/mubu/index.do
+W916. Daegwallyeong Coaster (Alpensia) | Pyeongchang, South Korea | Renamed after a rebuild in May 2025 | visitor blog
+W917. High1 Resort Alpine Coaster | Jeongseon, South Korea | 2.2 km, open since 2008 | resort website | https://www.high1.com/www/tnbsshmanage/bsshDetail.do?key=603&bsshCode=670
+W918. Mona Yongpyong | Pyeongchang, South Korea | A mountain coaster | Namuwiki, from a search summary
 
 ## Pins that look wrong
 W480. FortFun Abenteuerland | Germany | The map puts Marienkäferbahn 4 km from our pin. Confirm means move the pin there | 51.31247,8.43775 | map
@@ -868,9 +889,8 @@ W170. Kyrlay Park | Kazan, Russia
 W171. Izmailovo Park | Moscow, Russia
 W172. Baku Boulevard Luna Park | Baku, Azerbaijan
 W173. Tokiwa Park | Ube, Japan
-W174. Karuizawa Toy Kingdom | Tsumagoi, Japan
+W174. Karuizawa Toy Kingdom | Tsumagoi, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W175. Awaji World Park Onokoro | Awaji, Japan
-W176. Arakawa Yuen | Tokyo, Japan
 W177. Kagetsuen | Yokohama, Japan (closed)
 W178. Iwate Family Land | Iwate, Japan (closed)
 W179. Hiroshima Nataly | Hatsukaichi, Japan (closed)

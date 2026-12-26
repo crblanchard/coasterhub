@@ -7410,7 +7410,9 @@ Carter: "keep searching addl entries ... also include non-china parks, whatever 
 `research/world-to-check.md` (W numbers) joins `research/china-to-check.md`; both are on the private page "Parks to check" (was "China parks to check"), with a China / Rest of the world
 switch. Never renumber either; the page's own JSON (`#d`) holds every entry, so rebuild from that. Nothing on it is in the database. Carter answers with RCDB screenshots park by park.
 Where the W entries came from: Coasterpedia parks we lack; en/de Wikipedia pages of 1,452 Wikidata parks not near ours; mapped coasters over 1.5 km from any park (Overpass); web search;
-okiraku-goraku.com's 2017 Japanese list through search summaries (that site and namu.wiki are not on the allowlist; opening them would give the full Japan and Korea lists).
+okiraku-goraku.com's 2017 Japanese list through search summaries (Carter opened both hosts 2026-12-26.
+The Japanese list reads fine and all 111 parks on it are compared; its policy allows personal use but no redistribution, so its ride names stay on the private page, not in this public repo. namu.wiki shows
+automated readers a browser check (403): do not work around it, use web search).
 "Parks I would expect to see" is from general knowledge only, not looked up. Pins that look wrong compare our pin with the same-named mapped coaster.
 
 ### 2026-12-25: China list for Carter to check
