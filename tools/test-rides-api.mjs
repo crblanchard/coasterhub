@@ -3291,7 +3291,7 @@ async function main() {
       };
       try {
         const req = new Request("https://coasterhub.org" + path, { method, headers: { cookie: opts.cookie, "content-type": "application/json" }, body: JSON.stringify(opts.body) });
-        const res = await worker.fetch(req, { DB: new FakeD1(db), ADMIN_PASSWORD: PW, FCM_SERVICE_ACCOUNT: SA, ADMIN_PUSH_TO: a }, ctx);
+        const res = await worker.fetch(req, { DB: new FakeD1(db), ADMIN_PASSWORD: PW, FCM_SERVICE_ACCOUNT: SA, ADMIN_PUSH_TO: a, PHOTO_QUIET_MS: 0 }, ctx);
         await Promise.all(pending);
         return { status: res.status, sent };
       } finally { globalThis.fetch = realFetch; ctx.waitUntil = realWait; }
@@ -3404,6 +3404,29 @@ async function main() {
     db.exec("UPDATE accounts SET is_admin = 0");
     r = await pushCall("POST", "/api/rides", { cookie: bob, body: { user: b, d: today, entries: [{ c: 996, n: 1 }] } });
     check("milestone: reaching 100 credits sends followers nothing", r.status === 200 && !r.sent.some(m => /hit \d+ credits/.test(m.notification.title)), JSON.stringify(r.sent));
+    // Approving photos tells the rider once things go quiet, with a count (2026-12-26).
+    db.exec("UPDATE accounts SET is_admin = 1 WHERE slug = '" + a + "'");
+    for (const m of ["389-photo-uploads.sql", "431-park-photo-uploads.sql", "664-photo-told.sql"]) db.exec(readFileSync(join(ROOT, "migrations", m), "utf8"));
+    const pic = (slug, c, park) => Number(db.prepare("INSERT INTO photo_uploads (coaster_id, slug, key, status, at, park) VALUES (?, ?, 'k', 'pending', '2026-12-26T00:00:00Z', ?)").run(c, slug, park).lastInsertRowid);
+    const rev = (id, action) => pushCall("POST", "/api/photo-upload-review", { cookie: ann, body: { id, action } });
+    r = await rev(pic(b, 996, null), "reject");
+    check("photo: a rejected one says nothing", r.status === 200 && !r.sent.length, JSON.stringify(r.sent));
+    r = await rev(pic(b, 995, null), "approve");
+    check("photo: approving one tells the rider, opening the coaster", r.sent.length === 1 && r.sent[0].token === "t-bob" && r.sent[0].notification.title === "Your photo was approved"
+      && r.sent[0].data.url === "/park/push-park/p", JSON.stringify(r.sent));
+    r = await rev(pic(a, 995, null), "approve");
+    check("photo: never for your own", r.status === 200 && !r.sent.length, JSON.stringify(r.sent));
+    // Three approved, with a later review in: nothing yet. Then things go quiet.
+    for (const id of [pic(b, 995, null), pic(b, 996, null), pic(b, 0, "Push Park")])
+      db.prepare("UPDATE photo_uploads SET status = 'approved', reviewed_by = ?, reviewed_at = '2099-01-01T00:00:00.000Z' WHERE id = ?").run(a, id);
+    r = await rev(pic(b, 996, null), "reject");
+    check("photo: nothing goes out while a later review is in", r.status === 200 && !r.sent.length, JSON.stringify(r.sent));
+    db.exec("UPDATE photo_uploads SET reviewed_at = '2026-01-01T00:00:01.000Z' WHERE reviewed_at LIKE '2099%'");
+    r = await rev(pic(b, 995, null), "reject");
+    check("photo: a batch is one notification with its count, even ending on a rejection", r.sent.length === 1 && r.sent[0].notification.title === "3 photos approved"
+      && /and 1 more/.test(r.sent[0].notification.body) && r.sent[0].data.url === "/user/" + b, JSON.stringify(r.sent));
+    r = await rev(pic(b, 996, null), "reject");
+    check("photo: ...and never told twice", !r.sent.length, JSON.stringify(r.sent));
     r = await call(db, "DELETE", "/api/push/token", { body: { token: "t-ann" } });
     check("push: signing out removes the phone", r.status === 200 && rows(db, "SELECT 1 FROM push_tokens WHERE token='t-ann'").length === 0);
   }

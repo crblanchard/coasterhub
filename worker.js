@@ -2792,6 +2792,35 @@ async function coasterPhotos(env, id, all, skipPick, max) {
   }
   return all ? list : list.slice(0, max || 6);
 }
+// "10 photos approved": one push per rider for everything approved since they
+// were last told (Carter, 2026-12-26: "make it send after ~30 sec of no photo
+// activity so if i approve ten in a row they don't get 10 notifications"). Each
+// review calls this 25 seconds later with its own time; if another review came
+// after it, that one's call does the telling. photo_uploads.told (664) marks a
+// row in the same statement that reads it, so none is ever told twice. Your own
+// photos are not news. Before 664 it does nothing.
+async function tellApproved(env, asOf) {
+  if (!env.FCM_SERVICE_ACCOUNT) return;
+  const last = await env.DB.prepare("SELECT MAX(reviewed_at) AS t FROM photo_uploads").first();
+  if (!last || !last.t || last.t > asOf) return;
+  const got = (await env.DB.prepare("UPDATE photo_uploads SET told = ? WHERE told IS NULL AND status = 'approved' AND COALESCE(reviewed_by, '') <> slug RETURNING slug, coaster_id, park")
+    .bind(new Date().toISOString()).all()).results || [];
+  const by = {};
+  for (const p of got) (by[p.slug] = by[p.slug] || []).push(p);
+  for (const slug of Object.keys(by)) {
+    const ps = by[slug], n = ps.length, of = new Map();
+    for (const p of ps) {
+      const k = p.coaster_id || p.park; if (!k || of.has(k)) continue;
+      const c = p.coaster_id ? await env.DB.prepare("SELECT name, park FROM coasters WHERE id = ?").bind(p.coaster_id).first() : null;
+      if (c) of.set(k, { name: c.name, url: "/park/" + pageSlug(c.park) + "/" + pageSlug(c.name) });
+      else if (p.park) of.set(k, { name: p.park, url: "/park/" + pageSlug(p.park) });
+    }
+    const l = [...of.values()], names = l.slice(0, 2).map(x => x.name).join(l.length === 2 ? " and " : ", ") + (l.length > 2 ? " and " + (l.length - 2) + " more" : "");
+    await sendPush(env, [slug], { title: n === 1 ? "Your photo was approved" : n + " photos approved",
+      body: (n === 1 ? "Your photo" : "Your photos") + (names ? " of " + names : "") + (n === 1 ? " is" : " are") + " now on Coaster Hub. Thanks!",
+      url: l.length === 1 ? l[0].url : "/user/" + slug }).catch(() => {});
+  }
+}
 // A rider's photo, just approved, becomes the featured one (Carter, 2026-12-20:
 // "when people upload photos pick a landscape one as new featured photo using
 // the same system you normally do"). The same rule the automatic choice uses:
@@ -4450,6 +4479,7 @@ export default {
     const t = event && event.scheduledTime || Date.now();
     ctx.waitUntil(weeklyRankSnapshot(env, t).catch(() => {}));
     ctx.waitUntil(adminDaily(env, t).catch(() => {}));
+    ctx.waitUntil(tellApproved(env, new Date(Date.now() - 60e3).toISOString()).catch(() => {}));   // any the review itself didn't get to
   },
 
   async fetch(request, env, ctx) {
@@ -5076,7 +5106,7 @@ export default {
         const bytes = await request.arrayBuffer();
         if (!bytes.byteLength) return err(400, "that image is empty");
         if (bytes.byteLength > 6 * 1024 * 1024) return err(413, "that image is too big");
-        await env.DB.prepare("CREATE TABLE IF NOT EXISTS photo_uploads (id INTEGER PRIMARY KEY AUTOINCREMENT, coaster_id INTEGER NOT NULL, slug TEXT NOT NULL, key TEXT NOT NULL, width INTEGER, height INTEGER, status TEXT NOT NULL DEFAULT 'pending', at TEXT NOT NULL, reviewed_by TEXT, reviewed_at TEXT, park TEXT, taken TEXT)").run();
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS photo_uploads (id INTEGER PRIMARY KEY AUTOINCREMENT, coaster_id INTEGER NOT NULL, slug TEXT NOT NULL, key TEXT NOT NULL, width INTEGER, height INTEGER, status TEXT NOT NULL DEFAULT 'pending', at TEXT NOT NULL, reviewed_by TEXT, reviewed_at TEXT, park TEXT, taken TEXT, told TEXT)").run();
         // 200 waiting at once (Carter, 2026-12-20: "20 isn't much"; it was 20).
         const waiting = await env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE slug = ? AND status = 'pending'").bind(acct.slug).first();
         if (waiting && waiting.n >= 200) return err(429, "you have 200 photos waiting for review already");
@@ -5149,11 +5179,16 @@ export default {
         if (!id || (act !== "approve" && act !== "reject")) return err(400, "id and action (approve or reject) required");
         let row; try { row = await env.DB.prepare("SELECT * FROM photo_uploads WHERE id = ?").bind(id).first(); } catch (e) { row = null; }
         if (!row) return err(404, "no such photo");
+        const reviewedAt = new Date().toISOString();
         await env.DB.prepare("UPDATE photo_uploads SET status = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ?")
-          .bind(act === "approve" ? "approved" : "rejected", (acct && acct.slug) || null, new Date().toISOString(), id).run();
+          .bind(act === "approve" ? "approved" : "rejected", (acct && acct.slug) || null, reviewedAt, id).run();
         if (act === "reject" && env.AVATARS) { try { await env.AVATARS.delete("photos/" + row.key); } catch (e) {} }
         let featured = false;
         if (act === "approve") { try { featured = await featureUpload(env, row, acct); } catch (e) { featured = false; } }
+        // Once the reviewing goes quiet, tell the riders (tellApproved). 25 seconds:
+        // Workers stops work left running 30 seconds after the answer.
+        if (env.FCM_SERVICE_ACCOUNT) ctx.waitUntil(new Promise(r => setTimeout(r, env.PHOTO_QUIET_MS != null ? +env.PHOTO_QUIET_MS : 25000))   // env: the test harness
+          .then(() => tellApproved(env, reviewedAt)).catch(() => {}));
         return json({ ok: true, featured });
       }
       if (request.method === "GET" && path === "/api/park-riders") {

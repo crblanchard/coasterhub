@@ -7489,3 +7489,6 @@ most visited, biggest day). Not the totals and rides-by-year bar Carter had remo
 
 **Waiting bubbles** (Carter, 2026-12-26: "yellow for photos and red for new coasters. you know like iphone notification bubbles"): admins only, on the header
 picture, from `/api/admin/waiting`; the coaster count is the Added by riders list (`riderAddRows`). 99+ past 99. Two corners, so two 99+ never overlap. Tapping one opens its queue.
+
+**"10 photos approved"** (Carter, 2026-12-26: "make it send after ~30 sec of no photo activity"): one push per rider, sent 25 seconds after the last approve or reject by anyone (Workers ends
+leftover work at 30), opening the coaster, or their page when it covers several. `photo_uploads.told` (664) marks what has been told; the 15-minute cron sends anything missed. Nothing for a rejection or your own photo.

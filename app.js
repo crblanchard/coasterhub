@@ -4058,7 +4058,7 @@
           var live = n && ok.every(function (s) { return s.live; });
           w.querySelector(".upbox").innerHTML = '<b style="display:block;font-size:1.05rem">Thanks!</b><p class="upnote">'
             + (live ? (n === 1 ? "Your photo is up." : "Your " + n + " photos are up.") + " Reload the page to see " + (n === 1 ? "it." : "them.")
-              : (n === 1 ? "Your photo is" : "Your " + n + " photos are") + ' waiting for review. ' + (n === 1 ? "It shows" : "They show") + ' on this page once approved.') + '</p>'
+              : (n === 1 ? "Your photo is" : "Your " + n + " photos are") + ' waiting for review. ' + (n === 1 ? "It shows" : "They show") + ' on this page once approved, and we\u2019ll send you a notification in the app.') + '</p>'
             + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="up_done">Done</button></div>';
           q("up_done").onclick = close;
           return;
