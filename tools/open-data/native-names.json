@@ -822,16 +822,21 @@
 "欢笑天地"
 ],
 "Asahiyama Zoo": [
-"旭山動物園"
+"旭山動物園",
+"旭川市旭山動物園"
 ],
 "Beihai Park": [
 "北海公园"
 ],
 "Beijing Shijingshan Amusement Park": [
-"北京石景山游乐园"
+"北京石景山游乐园",
+"石景山游乐园"
 ],
 "Benyland": [
 "八木山ベニーランド"
+],
+"Brazilian Park Washuzan Highland": [
+"ブラジリアンパーク 鷲羽山ハイランド"
 ],
 "Canal Paradise": [
 "克拉嗨谷"
@@ -842,6 +847,9 @@
 "Children's Grand Park": [
 "서울어린이대공원",
 "어린이대공원 놀이동산"
+],
+"Chimelong Ocean Kingdom": [
+"珠海长隆海洋王国"
 ],
 "Chimelong Paradise": [
 "长隆欢乐世界"
@@ -870,6 +878,10 @@
 "Dazaifu Amusement Park": [
 "だざいふ遊園地"
 ],
+"E-DA Theme Park": [
+"義大遊樂世界",
+"义大游乐世界"
+],
 "E-World": [
 "이월드"
 ],
@@ -879,8 +891,14 @@
 "Enjoy Animal Kingdom": [
 "银基动物王国"
 ],
+"Everland": [
+"에버랜드"
+],
 "Expo '90": [
 "国際花と緑の博覧会"
+],
+"Expoland": [
+"エキスポランド"
 ],
 "Fancy City": [
 "梦幻之城"
@@ -895,13 +913,17 @@
 "方特乐园"
 ],
 "Farglory Ocean Park": [
-"遠雄海洋公園"
+"遠雄海洋公園",
+"远雄海洋公园"
 ],
 "Fenghuang Paradise": [
 "凤煌乐园"
 ],
 "Festivalgate": [
 "フェスティバルゲート"
+],
+"Formosa Fun Coast": [
+"八仙海岸"
 ],
 "Formosan Aboriginal Culture Village": [
 "九族文化村"
@@ -912,8 +934,14 @@
 "Funabashi Health Center": [
 "船橋ヘルスセンター"
 ],
+"Fushimi Momoyama Castle Land": [
+"伏見桃山城キャッスルランド"
+],
 "Great Xingdong Tourist World": [
 "大兴东旅游世界"
+],
+"GrinPa": [
+"ぐりんぱ"
 ],
 "Guangzhou Joypolis": [
 "广州华夏世嘉都市乐园"
@@ -925,7 +953,8 @@
 "경주월드"
 ],
 "Haikara't Yokocho": [
-"はい！からっと横丁"
+"はい！からっと横丁",
+"はい!からっと横丁"
 ],
 "Hamanako Pal Pal": [
 "浜名湖パルパル"
@@ -933,14 +962,19 @@
 "Hanayashiki": [
 "浅草花やしき"
 ],
+"Hangzhou Paradise": [
+"杭州乐园"
+],
 "Happiness Expert": [
 "快乐专"
 ],
 "Happy Valley (Beijing)": [
-"欢乐谷"
+"欢乐谷",
+"北京欢乐谷"
 ],
 "Happy Valley (Chengdu)": [
-"欢乐谷"
+"欢乐谷",
+"歡樂谷"
 ],
 "Happy Valley (Chongqing)": [
 "欢乐谷"
@@ -949,19 +983,26 @@
 "欢乐谷"
 ],
 "Happy Valley (Shanghai)": [
-"欢乐谷"
+"欢乐谷",
+"上海欢乐谷",
+"上海歡樂谷"
 ],
 "Happy Valley (Shenzhen)": [
-"欢乐谷"
+"欢乐谷",
+"深圳欢乐谷"
 ],
 "Happy Valley (Tianjin)": [
 "欢乐谷"
 ],
 "Happy Valley (Wuhan)": [
-"欢乐谷"
+"欢乐谷",
+"武汉欢乐谷"
 ],
 "Harbin Sunac Land": [
 "哈尔滨融创置地"
+],
+"Harmonyland": [
+"ハーモニーランド"
 ],
 "Hefei Sunac Land": [
 "合肥融创乐园"
@@ -969,8 +1010,15 @@
 "Himeji Central Park": [
 "姫路セントラルパーク"
 ],
+"Hirakata Park": [
+"ひらかたパーク"
+],
+"Hokkaido Greenland": [
+"北海道グリーンランド"
+],
 "Hong Kong Disneyland": [
-"香港迪士尼樂園"
+"香港迪士尼樂園",
+"香港迪士尼乐园"
 ],
 "Hot Go Dreamworld": [
 "热高梦幻世界"
@@ -984,22 +1032,39 @@
 "Huis Ten Bosch": [
 "ハウステンボス"
 ],
+"Ikoma Skyland": [
+"生駒山上遊園地"
+],
+"Janfusun Fancyworld": [
+"劍湖山世界"
+],
+"Japan Monkey Park": [
+"日本モンキーパーク"
+],
 "Jin Jiang Action Park": [
-"锦江乐园"
+"锦江乐园",
+"錦江樂園"
 ],
 "Jinling Happy World": [
 "金领欢乐世界"
+],
+"Joyland": [
+"环球动漫嬉戏谷"
 ],
 "Joypolis H. Factory": [
 "ジョイポリス",
 "ファクトリー",
 "ヨコハマ"
 ],
+"Kijima Kogen": [
+"城島高原パーク"
+],
 "Kobe Fruit and Flower Park": [
 "神戸おとぎの国"
 ],
 "Kobe Portopialand": [
-"神戸ポートピアランド"
+"神戸ポートピアランド",
+"神戸どうぶつ王国"
 ],
 "Kumdori Land": [
 "꿈돌이랜드"
@@ -1010,6 +1075,9 @@
 "Kure Portopialand": [
 "呉ポートピアパーク"
 ],
+"Lagunasia": [
+"ラグナシア"
+],
 "Legoland Japan": [
 "レゴランド・ジャパン・リゾート"
 ],
@@ -1017,7 +1085,11 @@
 "레고랜드 코리아 리조트"
 ],
 "Legoland Shanghai": [
-"上海乐高乐园"
+"上海乐高乐园",
+"上海樂高樂園"
+],
+"Leofoo Village Theme Park": [
+"六福村主題遊樂園"
 ],
 "Lewa Adventure": [
 "乐华欢乐世界"
@@ -1028,14 +1100,44 @@
 "Lina World": [
 "リナワールド"
 ],
+"Lotte World Adventure": [
+"롯데월드"
+],
+"Lotte World Adventure Busan - Magic Forest": [
+"롯데월드 어드벤처 부산"
+],
 "Lu Xun Park": [
 "鲁迅公园"
+],
+"Misaki Park": [
+"みさき公園"
+],
+"Nagashima Spaland": [
+"ナガシマスパーランド"
+],
+"Nagoya Higashiyama Zoo": [
+"名古屋市東山動物園北園"
+],
+"Nanhu Amusement Park": [
+"南湖游乐园",
+"南湖遊樂園"
+],
+"Nara Dreamland": [
+"奈良ドリームランド"
+],
+"Nasu Highland Park": [
+"那須ハイランドパーク"
 ],
 "Neo Geo World Tokyo Bayside": [
 "ネオジオワールド東京ベイサイド"
 ],
 "Ocean Park": [
-"海洋公園"
+"海洋公園",
+"香港海洋公园",
+"香港海洋公園"
+],
+"Odakyu Mukogaoka Yuen": [
+"向ヶ丘遊園"
 ],
 "Okpo Land": [
 "옥포랜드"
@@ -1043,11 +1145,20 @@
 "Otaru Dynalecx": [
 "小樽ダイナレックス"
 ],
+"Parque Espana-Shima Spain Village": [
+"志摩スペイン村"
+],
 "Pokémon The Park 2005": [
 "ポケモンザパーク 2005"
 ],
+"Porto Europa": [
+"ポルトヨーロッパ"
+],
 "Qingdao Joypolis": [
 "青岛世嘉都市乐园"
+],
+"Rakutenchi": [
+"ラクテンチ"
 ],
 "Robotland": [
 "로봇랜드",
@@ -1055,6 +1166,19 @@
 ],
 "Rusutsu Resort": [
 "ルスツリゾート"
+],
+"Sea Paradise": [
+"横浜・八景島シーパラダイス"
+],
+"Seibuen Yuenchi": [
+"西武園ゆうえんち"
+],
+"Seoul Land": [
+"서울랜드"
+],
+"Shanghai Disneyland": [
+"上海迪士尼樂園",
+"上海迪士尼乐园"
 ],
 "Shanghai Haichang Ocean Park": [
 "上海海昌海洋公园"
@@ -1066,11 +1190,17 @@
 "ShenZhen Children's Park": [
 "深圳市儿童乐园"
 ],
+"Space World": [
+"スペースワールド"
+],
 "Sunac Land Chengdu": [
 "成都融创乐园"
 ],
 "Suzhou Amusement Land Forest World": [
 "苏州乐园森林世界"
+],
+"Taipei Children's Amusement Park": [
+"臺北市立兒童新樂園"
 ],
 "Takarazuka Garden Fields": [
 "宝塚ガーデンフィールズ"
@@ -1081,26 +1211,55 @@
 "Tangxia Guanguang Park": [
 "塘廈观光公园"
 ],
+"Tobu Zoo": [
+"東武動物公園"
+],
+"Tochinoki Family Land": [
+"とちのきファミリーランド"
+],
 "Tojoko Toy Kingdom": [
 "東条湖おもちゃ王国"
+],
+"Tokyo DisneySea": [
+"東京ディズニーシー"
+],
+"Tokyo Disneyland": [
+"ディズニーランド"
 ],
 "Tokyo Dome City": [
 "東京ドームシティ"
 ],
+"Tokyo German Village": [
+"東京ドイツ村"
+],
 "Tokyo Joypolis": [
-"東京ジョイポリス"
+"東京ジョイポリス",
+"ジョイポリス"
+],
+"Tokyo Summerland": [
+"東京サマーランド"
+],
+"Toshimaen": [
+"としまえん"
 ],
 "Tsukuba Expo '85": [
 "国際科学技術博覧会"
 ],
 "Universal Studios Beijing": [
-"北京环球度假区"
+"北京环球度假区",
+"北京环球影城"
 ],
 "Universal Studios Japan": [
 "ユニバーサル・スタジオ・ジャパン"
 ],
+"Utsunomiya Zoo": [
+"宇都宮動物園"
+],
 "White Sand Gate Park": [
 "白沙门公园"
+],
+"Window on China Theme Park": [
+"小人國主題樂園"
 ],
 "Wowstock Happy Island": [
 "哇斯托克欢乐岛"
@@ -1112,7 +1271,8 @@
 "秀全公园"
 ],
 "Yokohama Cosmoworld": [
-"よこはまコスモワールド"
+"よこはまコスモワールド",
+"横浜市"
 ],
 "Yokohama Dreamland": [
 "横浜ドリームランド"

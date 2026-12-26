@@ -1,0 +1,9339 @@
+{
+"all": [
+{
+"id": 231,
+"cp": "Thunder Dolphin"
+},
+{
+"id": 516,
+"cp": "Surf Coaster Leviathan"
+},
+{
+"id": 517,
+"cp": "Diving coaster “Vanish!”"
+},
+{
+"id": 518,
+"cp": "Family Banana Coaster (Yokohama Cosmoworld)"
+},
+{
+"id": 519,
+"cp": "Gekion Live Coaster"
+},
+{
+"id": 520,
+"cp": "Bandit (Yomiuriland)"
+},
+{
+"id": 521,
+"cp": "Wan Wan Coaster Wandit"
+},
+{
+"id": 522,
+"cp": "DinoRunner"
+},
+{
+"id": 523,
+"cp": "Lipovitan Rocket☆Luna"
+},
+{
+"id": 524,
+"cp": "Spin Runway"
+},
+{
+"id": 525,
+"cp": "Panic Coaster - Back!? Daaan!!"
+},
+{
+"id": 526,
+"cp": "Roller Coaster (Hanayashiki)"
+},
+{
+"id": 527,
+"cp": "Flounder's Flying Fish Coaster"
+},
+{
+"id": 528,
+"cp": "Big Thunder Mountain (Tokyo Disneyland)"
+},
+{
+"id": 529,
+"cp": "Raging Spirits"
+},
+{
+"id": 530,
+"cp": "Eejanaika"
+},
+{
+"id": 531,
+"cp": "Fujiyama"
+},
+{
+"id": 532,
+"cp": "Takabisha"
+},
+{
+"id": 533,
+"cp": "Nia and Animal Coaster"
+},
+{
+"id": 534,
+"cp": "Zokkon"
+},
+{
+"id": 535,
+"cp": "Arashi"
+},
+{
+"id": 536,
+"cp": "Wild Mouse (Nagashima Spa Land)"
+},
+{
+"id": 537,
+"cp": "Free Fall (Nagashima Spa Land)"
+},
+{
+"id": 538,
+"cp": "Ultra Twister (Nagashima Spa Land)"
+},
+{
+"id": 539,
+"cp": "Acrobat (Nagashima Spa Land)"
+},
+{
+"id": 540,
+"cp": "Corkscrew (Nagashima Spa Land)"
+},
+{
+"id": 541,
+"cp": "Looping Star (Nagashima Spa Land)"
+},
+{
+"id": 542,
+"cp": "Steel Dragon 2000"
+},
+{
+"id": 543,
+"cp": "Jet Coaster (Nagashima Spa Land)"
+},
+{
+"id": 544,
+"cp": "Shuttle Loop (Nagashima Spa Land)"
+},
+{
+"id": 545,
+"cp": "Children Coaster (Nagashima Spa Land)"
+},
+{
+"id": 546,
+"cp": "Nagashima Spa Land#Peter Rabbit Coaster"
+},
+{
+"id": 547,
+"cp": "Hakugei"
+},
+{
+"id": 548,
+"cp": "Imorinth"
+},
+{
+"id": 549,
+"cp": "Venus GP"
+},
+{
+"id": 550,
+"cp": "Hurricane (Himeji Central Park)"
+},
+{
+"id": 551,
+"cp": "Diavlo"
+},
+{
+"id": 552,
+"cp": "Space Fantasy – The Ride"
+},
+{
+"id": 553,
+"cp": "Flight of the Hippogriff (Universal Studios Japan)"
+},
+{
+"id": 554,
+"cp": "Snoopy's Flying Ace Adventure"
+},
+{
+"id": 555,
+"cp": "Mine Cart Madness (Universal Studios Japan)"
+},
+{
+"id": 556,
+"cp": "The Flying Dinosaur"
+},
+{
+"id": 557,
+"cp": "Hollywood Dream: The Ride"
+},
+{
+"id": 558,
+"cp": "Regina Ⅱ"
+},
+{
+"id": 559,
+"cp": "Tentomushi"
+},
+{
+"id": 560,
+"cp": "Kawasemi"
+},
+{
+"id": 825,
+"cp": "Dinoconda"
+},
+{
+"id": 826,
+"cp": "Dinosaur Mountain"
+},
+{
+"id": 827,
+"cp": "Diving Coaster (Happy Valley Shanghai)"
+},
+{
+"id": 828,
+"cp": "Family Inverted Coaster (Happy Valley Shanghai)"
+},
+{
+"id": 829,
+"cp": "Mega-Lite (Happy Valley Shanghai)"
+},
+{
+"id": 830,
+"cp": "Mine Train Coaster (Happy Valley Shanghai)"
+},
+{
+"id": 831,
+"cp": "Clouds of Fairyland"
+},
+{
+"id": 832,
+"cp": "Dragon Roaring Heaven"
+},
+{
+"id": 833,
+"cp": "Sky Scrapper"
+},
+{
+"id": 834,
+"cp": "Coaster Through the Clouds"
+},
+{
+"id": 835,
+"cp": "Creep Caterpillar"
+},
+{
+"id": 836,
+"cp": "Seven Dwarfs Mine Train (Shanghai Disneyland)"
+},
+{
+"id": 837,
+"cp": "Tron Lightcycle Power Run (Shanghai Disneyland)"
+},
+{
+"id": 838,
+"cp": "Broken Rail Roller Coaster (Suzhou Amusement Land Forest World)"
+},
+{
+"id": 839,
+"cp": "Roller Coaster (Suzhou Amusement Land Forest World)"
+},
+{
+"id": 840,
+"cp": "Dream Factory (Wuxi Sunac Land)"
+},
+{
+"id": 841,
+"cp": "Falcon (Wuxi Sunac Land)"
+},
+{
+"id": 842,
+"cp": "Steam Racers"
+},
+{
+"id": 1269,
+"cp": "Super Roller Coaster (China Dinosaurs Park)"
+},
+{
+"id": 1764,
+"cp": "Wild Mouse (Nagashima Spa Land)"
+},
+{
+"id": 1862,
+"cp": "Voyage Dans Le Ciel"
+},
+{
+"id": 1863,
+"cp": "Unknown (Fuji-Q Highland Coaster)"
+},
+{
+"id": 1940,
+"cp": "Dragon Coaster (Everland)"
+},
+{
+"id": 1941,
+"cp": "Herky & Timmy's Racing Coaster"
+},
+{
+"id": 1942,
+"cp": "Monimo RUSH"
+},
+{
+"id": 1943,
+"cp": "Rolling X-Train"
+},
+{
+"id": 1944,
+"cp": "Eagle Fortress"
+},
+{
+"id": 1945,
+"cp": "Jet Coaster (Everland)"
+},
+{
+"id": 1946,
+"cp": "Atlantis Adventure"
+},
+{
+"id": 1947,
+"cp": "Comet Express"
+},
+{
+"id": 1948,
+"cp": "French Revolution"
+},
+{
+"id": 1950,
+"cp": "Stone Express"
+},
+{
+"id": 1951,
+"cp": "Draken (Gyeongju World)"
+},
+{
+"id": 1952,
+"cp": "Phaethon"
+},
+{
+"id": 1953,
+"cp": "Sköll & Hati"
+},
+{
+"id": 1954,
+"cp": "Valkyrie (Gyeongju World)"
+},
+{
+"id": 1955,
+"cp": "Wizard Race"
+},
+{
+"id": 1956,
+"cp": "Big Grizzly Mountain Runaway Mine Cars"
+},
+{
+"id": 1957,
+"cp": "Hyperspace Mountain (Hong Kong Disneyland)"
+},
+{
+"id": 1958,
+"cp": "RC Racer (Hong Kong Disneyland)"
+},
+{
+"id": 1959,
+"cp": "Wandering Oaken's Sliding Sleighs"
+},
+{
+"id": 1960,
+"cp": "Arctic Blast (Ocean Park)"
+},
+{
+"id": 1961,
+"cp": "Hair Raiser (Ocean Park)"
+},
+{
+"id": 1962,
+"cp": "Dragon (Ocean Park)"
+},
+{
+"id": 1963,
+"cp": "Wild West Mine Train (Ocean Park)"
+},
+{
+"id": 2026,
+"cp": "Decepticoaster"
+},
+{
+"id": 2027,
+"cp": "Flight of the Hippogriff (Universal Studios Beijing)"
+},
+{
+"id": 2028,
+"cp": "Jurassic Flyers"
+},
+{
+"id": 2029,
+"cp": "Loop-Dee-Doop-Dee"
+},
+{
+"id": 2136,
+"cp": "Camel Back"
+},
+{
+"id": 2137,
+"cp": "Hurricane (E-World)"
+},
+{
+"id": 2138,
+"cp": "Magic Castle"
+},
+{
+"id": 2139,
+"cp": "Boomerang (E-World)"
+},
+{
+"id": 2161,
+"cp": null
+},
+{
+"id": 2220,
+"cp": "Gao"
+},
+{
+"id": 2221,
+"cp": "Grampus Jet"
+},
+{
+"id": 2222,
+"cp": "Ladybird (Greenland)"
+},
+{
+"id": 2223,
+"cp": "Milky Way"
+},
+{
+"id": 2224,
+"cp": "Nio"
+},
+{
+"id": 2225,
+"cp": "Spin Mouse"
+},
+{
+"id": 2226,
+"cp": "Wadatsumi"
+},
+{
+"id": 2227,
+"cp": "Atomic"
+},
+{
+"id": 2228,
+"cp": "Ultra Twister Megaton"
+},
+{
+"id": 2229,
+"cp": "Crazy Mining Cart"
+},
+{
+"id": 2230,
+"cp": "Dinosaur's Spine"
+},
+{
+"id": 2231,
+"cp": "Flash (Lewa Adventure)"
+},
+{
+"id": 2232,
+"cp": "Happy Chew Chew Train"
+},
+{
+"id": 2233,
+"cp": "Motor Rider"
+},
+{
+"id": 2234,
+"cp": "Tortoise and the Hare"
+},
+{
+"id": 2235,
+"cp": "White Horse Coaster"
+},
+{
+"id": 2243,
+"cp": "Batflyer (Nasu Highland Park)"
+},
+{
+"id": 2244,
+"cp": "Big Boom (Nasu Highland Park)"
+},
+{
+"id": 2245,
+"cp": "Camel Coaster Goku"
+},
+{
+"id": 2246,
+"cp": "F² Fright Flight"
+},
+{
+"id": 2247,
+"cp": "Shinpi"
+},
+{
+"id": 2248,
+"cp": "Spin Turn"
+},
+{
+"id": 2249,
+"cp": "Woopy Coaster"
+},
+{
+"id": 2268,
+"cp": "Corkscrew (Rusutsu Resort)"
+},
+{
+"id": 2269,
+"cp": "Hurricane (Rusutsu Resort)"
+},
+{
+"id": 2270,
+"cp": "Loop the Loop (Rusutsu Resort)"
+},
+{
+"id": 2271,
+"cp": "Mountain Jet Coaster"
+},
+{
+"id": 2272,
+"cp": "Standing Coaster"
+},
+{
+"id": 2273,
+"cp": "Ultra Twister (Rusutsu Resort)"
+},
+{
+"id": 2279,
+"cp": "Crazy Skateboard (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 2280,
+"cp": "Cupid Roller Coaster"
+},
+{
+"id": 2281,
+"cp": "Fast Speed"
+},
+{
+"id": 2282,
+"cp": "Space Pulley"
+},
+{
+"id": 2283,
+"cp": "Space Roller Coaster"
+},
+{
+"id": 2284,
+"cp": "Jungle Coaster (Chimelong Ocean Kingdom)"
+},
+{
+"id": 2285,
+"cp": "Parrot Coaster"
+},
+{
+"id": 2286,
+"cp": "Penguin Coaster"
+},
+{
+"id": 2287,
+"cp": "Polar Explorer"
+},
+{
+"id": 2288,
+"cp": "Walrus Splash"
+},
+{
+"id": 2289,
+"cp": "Circus Roller Coaster"
+},
+{
+"id": 2290,
+"cp": "Launch Coaster (Chimelong Paradise)"
+},
+{
+"id": 2291,
+"cp": "Sky Rocket (Chimelong Paradise)"
+},
+{
+"id": 2292,
+"cp": null
+},
+{
+"id": 2293,
+"cp": "Young Star Coaster"
+},
+{
+"id": 2299,
+"cp": "Crazy Mouse (Hirakata Park)"
+},
+{
+"id": 2300,
+"cp": "Elf"
+},
+{
+"id": 2301,
+"cp": "Fantastic Coaster Rowdy"
+},
+{
+"id": 2302,
+"cp": "Korottruck"
+},
+{
+"id": 2303,
+"cp": "Red Falcon"
+},
+{
+"id": 2314,
+"cp": "Dragon (Kijima Kogen)"
+},
+{
+"id": 2315,
+"cp": "Gold Rush (Kijima Kogen)"
+},
+{
+"id": 2316,
+"cp": "Jupiter (Kijima Kogen)"
+},
+{
+"id": 2317,
+"cp": "Roller Skater (Kijima Kogen)"
+},
+{
+"id": 2318,
+"cp": "Super L&S Coaster"
+},
+{
+"id": 2319,
+"cp": "Big Top"
+},
+{
+"id": 2320,
+"cp": "Celestial Gauntlet (Oriental Heritage Hunan)"
+},
+{
+"id": 2321,
+"cp": "Galaxy Express (Oriental Heritage Xiamen)"
+},
+{
+"id": 2322,
+"cp": "Jungle Trailblazer (Oriental Heritage Xiamen)"
+},
+{
+"id": 2323,
+"cp": "Stress Express (Oriental Heritage Zhejiang)"
+},
+{
+"id": 2352,
+"cp": "Launch Coaster (Colourful Yunnan Paradise)"
+},
+{
+"id": 2353,
+"cp": "Mine Train (Colourful Yunnan Paradise)"
+},
+{
+"id": 2354,
+"cp": "Tiger Leaping Gorge"
+},
+{
+"id": 2355,
+"cp": "Wing Coaster (Colourful Yunnan Paradise)"
+},
+{
+"id": 2368,
+"cp": "Big Air (E-DA Theme Park)"
+},
+{
+"id": 2369,
+"cp": "Dark Ride (E-DA Theme Park)"
+},
+{
+"id": 2370,
+"cp": "Flume Ride (E-DA Theme Park)"
+},
+{
+"id": 2371,
+"cp": "Roof Junior Coaster"
+},
+{
+"id": 2416,
+"cp": "Black Hole 2000"
+},
+{
+"id": 2417,
+"cp": "Columbia Double Loop Coaster"
+},
+{
+"id": 2418,
+"cp": "Crazy Mouse (Seoul Land)"
+},
+{
+"id": 2420,
+"cp": "Aurora Flying Coaster"
+},
+{
+"id": 2421,
+"cp": "Inverse Time and Space Roller Coaster"
+},
+{
+"id": 2422,
+"cp": "Kunlun Mine Train"
+},
+{
+"id": 2423,
+"cp": "Super Odyssey Coaster"
+},
+{
+"id": 2447,
+"cp": "Jungle Squirrels"
+},
+{
+"id": 2448,
+"cp": "Longfeng Roller Coaster"
+},
+{
+"id": 2449,
+"cp": "Self-Spinning Pulley"
+},
+{
+"id": 2459,
+"cp": "Crazy Cobra"
+},
+{
+"id": 2460,
+"cp": "Dizzy Love & Whirling Passion"
+},
+{
+"id": 2461,
+"cp": "Thunderchariot"
+},
+{
+"id": 2471,
+"cp": "Camel Coaster (Enakyo Wonderland)"
+},
+{
+"id": 2472,
+"cp": "Cycle Coaster (Enakyo Wonderland)"
+},
+{
+"id": 2473,
+"cp": "Jungle Coaster (Enakyo Wonderland)"
+},
+{
+"id": 2480,
+"cp": "Jungle Trailblazer (Fantawild Asian Legend)"
+},
+{
+"id": 2481,
+"cp": "Puppy Coaster (Fantawild Asian Legend)"
+},
+{
+"id": 2482,
+"cp": "The Stress Express"
+},
+{
+"id": 2483,
+"cp": "Cloud Shuttle (Fantawild Land)"
+},
+{
+"id": 2484,
+"cp": "Invincible Warriors"
+},
+{
+"id": 2485,
+"cp": "Puppy Coaster (Fantawild Land Taizhou)"
+},
+{
+"id": 2489,
+"cp": "Armada Invencible"
+},
+{
+"id": 2490,
+"cp": "Mayan Adventure"
+},
+{
+"id": 2491,
+"cp": "Space Mountain VR"
+},
+{
+"id": 2498,
+"cp": "Fighter Jet (Glorious Orient Jining)"
+},
+{
+"id": 2499,
+"cp": "Frontline Charge (Glorious Orient Jining)"
+},
+{
+"id": 2500,
+"cp": "Puppy Coaster (Glorious Orient Jining)"
+},
+{
+"id": 2510,
+"cp": "Go! Go! Banana Coaster"
+},
+{
+"id": 2511,
+"cp": "Highway Coaster"
+},
+{
+"id": 2512,
+"cp": "Monkey Coaster"
+},
+{
+"id": 2519,
+"cp": "Dragon (Legoland Japan)"
+},
+{
+"id": 2520,
+"cp": "Dragon's Apprentice (Legoland Japan)"
+},
+{
+"id": 2521,
+"cp": "Masters of Spinjitzu (Legoland Japan)"
+},
+{
+"id": 2525,
+"cp": "Little Rattler"
+},
+{
+"id": 2526,
+"cp": "Sahara Twist"
+},
+{
+"id": 2527,
+"cp": "Screaming Condor"
+},
+{
+"id": 2528,
+"cp": "Crazy Coaster (Loca Joy Holiday Theme Park)"
+},
+{
+"id": 2529,
+"cp": "Family Roller Coaster (Loca Joy Holiday Theme Park)"
+},
+{
+"id": 2530,
+"cp": "Toucan Roller Coaster"
+},
+{
+"id": 2540,
+"cp": "Gran Montserrat"
+},
+{
+"id": 2541,
+"cp": "Pyrenees"
+},
+{
+"id": 2542,
+"cp": "Steam Coaster Iron Bull"
+},
+{
+"id": 2555,
+"cp": "Heaven's Wing"
+},
+{
+"id": 2556,
+"cp": "Inflaming Beatles"
+},
+{
+"id": 2557,
+"cp": "Let's Go Nailoong"
+},
+{
+"id": 2558,
+"cp": "Adventure Drive"
+},
+{
+"id": 2559,
+"cp": "GP Racers"
+},
+{
+"id": 2560,
+"cp": "Rocky Coaster"
+},
+{
+"id": 2605,
+"cp": "Cork Screw"
+},
+{
+"id": 2606,
+"cp": "Yagiyama Cyclone"
+},
+{
+"id": 2607,
+"cp": "Chupy Coaster"
+},
+{
+"id": 2608,
+"cp": "Ultra Twister (Brazilian Park Washuzan Highland)"
+},
+{
+"id": 2611,
+"cp": "Legendary Twin Dragon"
+},
+{
+"id": 2612,
+"cp": "Osprey Mine Train"
+},
+{
+"id": 2635,
+"cp": "Canal Peak"
+},
+{
+"id": 2636,
+"cp": "Coaster Rider"
+},
+{
+"id": 2637,
+"cp": "Fighter Jet (Fanta Park Glorious Orient Ganzhou)"
+},
+{
+"id": 2638,
+"cp": "Frontline Charge (Fanta Park Glorious Orient Ganzhou)"
+},
+{
+"id": 2639,
+"cp": "DaVinci Ride"
+},
+{
+"id": 2640,
+"cp": "Mad Racers"
+},
+{
+"id": 2641,
+"cp": "Cloud Shuttle (Fantawild Wonderland)"
+},
+{
+"id": 2642,
+"cp": "Pine Tree Rocket (Fantawild Wonderland)"
+},
+{
+"id": 2647,
+"cp": "Bullet Train (Gingko Lake Amusement Park)"
+},
+{
+"id": 2648,
+"cp": "Cho-Cho Car"
+},
+{
+"id": 2649,
+"cp": "Children's Coaster (Happy World)"
+},
+{
+"id": 2650,
+"cp": "Motorbike Roller Coaster (Happy World)"
+},
+{
+"id": 2651,
+"cp": "Hello Kitty Angel Coaster (Harmonyland)"
+},
+{
+"id": 2652,
+"cp": "Rhythmical Coaster"
+},
+{
+"id": 2655,
+"cp": "Soaring with Dragon"
+},
+{
+"id": 2656,
+"cp": "Worm Coaster (Hefei Sunac Land)"
+},
+{
+"id": 2657,
+"cp": "Dragon Race (Huachang Dragon Valley)"
+},
+{
+"id": 2658,
+"cp": "Dragon in the Jungle"
+},
+{
+"id": 2665,
+"cp": "Diving Machine G5"
+},
+{
+"id": 2666,
+"cp": "Insane Speed"
+},
+{
+"id": 2675,
+"cp": "Hurry Coaster"
+},
+{
+"id": 2676,
+"cp": "Jet Coaster (Kobe Fruit and Flower Park)"
+},
+{
+"id": 2685,
+"cp": "Dragon (Legoland Korea)"
+},
+{
+"id": 2686,
+"cp": "Masters of Spinjitzu"
+},
+{
+"id": 2689,
+"cp": "Gravity Max"
+},
+{
+"id": 2690,
+"cp": "Mine Express (Lihpao Land)"
+},
+{
+"id": 2721,
+"cp": "Battle of Blue Fire"
+},
+{
+"id": 2722,
+"cp": "Twister (Euro Park)"
+},
+{
+"id": 2727,
+"cp": "Dragon Legend"
+},
+{
+"id": 2728,
+"cp": "Euro Express"
+},
+{
+"id": 2747,
+"cp": "Hill Billy Rail Road Texas Bronco"
+},
+{
+"id": 2748,
+"cp": "Waku Waku Coaster"
+},
+{
+"id": 2761,
+"cp": "Laser Blaster"
+},
+{
+"id": 2762,
+"cp": "Mini Mine Train (Window on China Theme Park)"
+},
+{
+"id": 2794,
+"cp": "Roller Coaster (Beihai Garden Expo)"
+},
+{
+"id": 2800,
+"cp": "Pink Typhoon Standing Coaster"
+},
+{
+"id": 2811,
+"cp": "Family Coaster (Children's Grand Park)"
+},
+{
+"id": 2827,
+"cp": "4 Ring Roller Coaster (Daguan Park)"
+},
+{
+"id": 2828,
+"cp": "Train Coaster (Dazaifu Amusement Park)"
+},
+{
+"id": 2842,
+"cp": "Stress Express (Fantawild Adventure)"
+},
+{
+"id": 2845,
+"cp": "Boomerang (Floraland Continent Park)"
+},
+{
+"id": 2848,
+"cp": "Whale Breaking the Sky Roller Coaster"
+},
+{
+"id": 2858,
+"cp": "Family Banana Coaster (Haikara't Yokocho)"
+},
+{
+"id": 2859,
+"cp": "Mega Coaster “Four Dimensions”"
+},
+{
+"id": 2867,
+"cp": "Wood Land Jet Coaster"
+},
+{
+"id": 2868,
+"cp": "Dragon King"
+},
+{
+"id": 2869,
+"cp": "Time Travel"
+},
+{
+"id": 2870,
+"cp": "Roller Coaster (Hotel Atlantis Ikutama)"
+},
+{
+"id": 2871,
+"cp": "Panorama Rush"
+},
+{
+"id": 2873,
+"cp": "Spinning Coaster (Ikoma Skyland)"
+},
+{
+"id": 2876,
+"cp": "Kids Coaster (Izu Granpal Park)"
+},
+{
+"id": 2879,
+"cp": "Wooden Dragons Roller Coaster"
+},
+{
+"id": 2885,
+"cp": "See Through Coaster"
+},
+{
+"id": 2897,
+"cp": "Aqua Wind"
+},
+{
+"id": 2904,
+"cp": "Hello Kitty Angel Coaster (Lina World)"
+},
+{
+"id": 2927,
+"cp": "Music Coaster"
+},
+{
+"id": 2935,
+"cp": "Skycar"
+},
+{
+"id": 2937,
+"cp": "Slope Shooter"
+},
+{
+"id": 2950,
+"cp": "Flying Dragon (Oriental Legend)"
+},
+{
+"id": 2969,
+"cp": "Pinestar"
+},
+{
+"id": 2972,
+"cp": "Jet Coaster (Rakutenchi)"
+},
+{
+"id": 2985,
+"cp": "Shark Coaster (Sanya Haichang Fantasy Town)"
+},
+{
+"id": 2986,
+"cp": "Rush Out of Coconut Grove Village"
+},
+{
+"id": 2989,
+"cp": "Astro Boy Lunar Tours"
+},
+{
+"id": 2993,
+"cp": "Pirates Island Typhoon"
+},
+{
+"id": 2994,
+"cp": "Navel Coaster"
+},
+{
+"id": 2995,
+"cp": "Spinning Coaster (Shimizu Marina Circus)"
+},
+{
+"id": 2996,
+"cp": "Dancing Oscar"
+},
+{
+"id": 3006,
+"cp": "Family Thriller"
+},
+{
+"id": 3013,
+"cp": "Mini Coaster (Sweets Hotel Ikebukuro)"
+},
+{
+"id": 3017,
+"cp": "4 Ring Roller Coaster (Taolin Happy World)"
+},
+{
+"id": 3026,
+"cp": "Jet Coaster (Tochinoki Family Land)"
+},
+{
+"id": 3027,
+"cp": "Butaten Kids Coaster"
+},
+{
+"id": 3039,
+"cp": "Jet Coaster (Utsunomiya Zoo)"
+},
+{
+"id": 3050,
+"cp": "Boomerang (Wuhan Zhongshan Park)"
+},
+{
+"id": 3051,
+"cp": "Buddhism Boundless"
+},
+{
+"id": 3052,
+"cp": "Bravest Warrior Roller Coaster"
+},
+{
+"id": 3053,
+"cp": "Speed Roller Coaster"
+},
+{
+"id": 3057,
+"cp": "Fire Mountain"
+},
+{
+"id": 3061,
+"cp": "Jungle Trailblazer (Oriental Heritage Shandong)"
+},
+{
+"id": 3062,
+"cp": "Stress Express (Oriental Heritage Shandong)"
+},
+{
+"id": 3063,
+"cp": "Jungle Trailblazer (Oriental Heritage Zhejiang)"
+},
+{
+"id": 3064,
+"cp": "Jungle Trailblazer (Oriental Heritage Anhui)"
+},
+{
+"id": 3065,
+"cp": "Stress Express (Oriental Heritage Anhui)"
+},
+{
+"id": 3066,
+"cp": "Terror Twister (Fantawild Adventure Zhengzhou)"
+},
+{
+"id": 3067,
+"cp": "Vesuvio Volcano (Fantawild Adventure Shandong)"
+},
+{
+"id": 3085,
+"cp": "Flying Dragon (Discoveryland, opened 2006)"
+},
+{
+"id": 3093,
+"cp": "Flare Meteor (Fantawild Adventure Hunan)"
+},
+{
+"id": 3094,
+"cp": "Jungle Trailblazer (Fantawild Dreamland Shifeng)"
+},
+{
+"id": 3100,
+"cp": "Coastal Ant"
+},
+{
+"id": 3103,
+"cp": "Coaster Adventures"
+},
+{
+"id": 3104,
+"cp": "Crazy Bird"
+},
+{
+"id": 3105,
+"cp": "Expedition of Volcano"
+},
+{
+"id": 3106,
+"cp": "Hidden Anaconda"
+},
+{
+"id": 3107,
+"cp": "Mini Coaster (Happy Valley)"
+},
+{
+"id": 3108,
+"cp": "Power Splash (Happy Valley Shenzhen)"
+},
+{
+"id": 3109,
+"cp": "Unnamed Surf Coaster"
+},
+{
+"id": 3110,
+"cp": "Wilderness Escape"
+},
+{
+"id": 3111,
+"cp": "Labyrinth"
+},
+{
+"id": 3127,
+"cp": "Python in Bamboo Forest"
+},
+{
+"id": 3128,
+"cp": "Soaring Dragon & Dancing Phoenix"
+},
+{
+"id": 3131,
+"cp": "Fighter Jet (Fanta Park Glorious Orient Ningbo)"
+},
+{
+"id": 3132,
+"cp": "Worm Around (Fantawild Dreamland Xiamen)"
+},
+{
+"id": 3149,
+"cp": "Rex's Racer"
+},
+{
+"id": 3150,
+"cp": "Unknown Spider-Man Roller Coaster (Shanghai Disneyland)"
+},
+{
+"id": 3161,
+"cp": "Beyond the cloud"
+},
+{
+"id": 3162,
+"cp": "Twist Coaster"
+},
+{
+"id": 3164,
+"cp": "Space Mountain: Earthrise"
+},
+{
+"id": 3169,
+"cp": "Surf's Up! Duck Duck Goose"
+},
+{
+"id": 3170,
+"cp": "Spinning Coaster (Yokohama Cosmoworld)"
+},
+{
+"id": 3172,
+"cp": "Puppy Coaster (Fantawild Land Hubei)"
+},
+{
+"id": 3173,
+"cp": "Dragon in Clouds"
+},
+{
+"id": 3174,
+"cp": "Dragon in Snowfield"
+},
+{
+"id": 3175,
+"cp": "Fly Over Mediterranean"
+},
+{
+"id": 3176,
+"cp": "Flying Apsaras in Western Region"
+},
+{
+"id": 3177,
+"cp": "Great Desert-Rally"
+},
+{
+"id": 3178,
+"cp": "Magic Carpet"
+},
+{
+"id": 3184,
+"cp": "Crystal Wing"
+},
+{
+"id": 3185,
+"cp": "Family Inverted Coaster (Happy Valley Beijing)"
+},
+{
+"id": 3186,
+"cp": "Flight of the Himalayan Eagle Music Roller Coaster"
+},
+{
+"id": 3187,
+"cp": "Golden Wings in Snowfield"
+},
+{
+"id": 3188,
+"cp": "Extreme Rusher"
+},
+{
+"id": 3189,
+"cp": "Jungle Racing (Happy Valley)"
+},
+{
+"id": 3190,
+"cp": "Family Coaster (Happy Valley Chongqing)"
+},
+{
+"id": 3191,
+"cp": "Flying Wing Coaster"
+},
+{
+"id": 3192,
+"cp": "Jerome's Wooden Dragon"
+},
+{
+"id": 3193,
+"cp": "Monte Carlo Track"
+},
+{
+"id": 3198,
+"cp": "Giant Digger"
+},
+{
+"id": 3199,
+"cp": "Giant Revolution"
+},
+{
+"id": 3200,
+"cp": "Giant Splash (Lotte World Adventure Busan - Magic Forest)"
+},
+{
+"id": 3201,
+"cp": "Mysterious Cookie Train"
+},
+{
+"id": 3207,
+"cp": "Unknown (Moku Sphere Straddle Coaster)"
+},
+{
+"id": 3213,
+"cp": "Big Adventure Coaster"
+},
+{
+"id": 3214,
+"cp": "Dolphin Coaster (Wakayama Adventure World)"
+},
+{
+"id": 3215,
+"cp": "Little Adventure"
+},
+{
+"id": 3216,
+"cp": "Pandafull Coaster"
+},
+{
+"id": 3223,
+"cp": "Dragon (Legoland Shanghai)"
+},
+{
+"id": 3224,
+"cp": "Dragon's Apprentice Coaster (Legoland Shanghai)"
+},
+{
+"id": 3225,
+"cp": "The Big Lego Coaster (Legoland Shanghai)"
+},
+{
+"id": 3232,
+"cp": "Forest Adventure"
+},
+{
+"id": 3233,
+"cp": "Splash Chute Ride"
+},
+{
+"id": 3234,
+"cp": "Thunderbolt (Robotland)"
+},
+{
+"id": 3240,
+"cp": "Bush Express"
+},
+{
+"id": 3241,
+"cp": "Gold Mine Coaster (Chimelong Qingyuan International Forest Resort)"
+},
+{
+"id": 3248,
+"cp": "Stress Express (Fantawild Dreamland Fujian)"
+},
+{
+"id": 3249,
+"cp": "Terror Twister (Fantawild Dreamland)"
+},
+{
+"id": 3255,
+"cp": "Crazy Waves"
+},
+{
+"id": 3256,
+"cp": "Garden Fantasy"
+},
+{
+"id": 3266,
+"cp": "Big LEGO Coaster (Legoland Shenzhen)"
+},
+{
+"id": 3267,
+"cp": "Unknown Wing Coaster (Legoland Shenzhen)"
+},
+{
+"id": 3300,
+"cp": "Crazy Skaters"
+},
+{
+"id": 3301,
+"cp": "Sky Roller Coaster"
+},
+{
+"id": 3336,
+"cp": "Running Into The Sky"
+},
+{
+"id": 3342,
+"cp": "Cool Roller Coaster"
+},
+{
+"id": 3354,
+"cp": "Wally Whales Deep Dive Adventure"
+},
+{
+"id": 3367,
+"cp": "Shockwave Riders"
+},
+{
+"id": 3368,
+"cp": "Dragon Flight (Happiness Expert)"
+},
+{
+"id": 3450,
+"cp": "Steel Dolphin"
+},
+{
+"id": 3472,
+"cp": "Tilt Track Coaster (Wowstock Happy Island)"
+},
+{
+"id": 3474,
+"cp": "Jungle Flying Mouse"
+},
+{
+"id": 3475,
+"cp": "Pterosaur Flying"
+},
+{
+"id": 3488,
+"cp": "Flying Coaster (Amazing World)"
+},
+{
+"id": 3489,
+"cp": "Happy Trip (Amazing World)"
+},
+{
+"id": 3490,
+"cp": "Roller Coaster (Amazing World)"
+},
+{
+"id": 3491,
+"cp": "Speed Mouse (Amazing World)"
+},
+{
+"id": 3496,
+"cp": "Galaxy Express 999"
+},
+{
+"id": 3497,
+"cp": "Jet Screw Coaster"
+},
+{
+"id": 3512,
+"cp": "Dragon Coaster (Biwako Tower)"
+},
+{
+"id": 3513,
+"cp": "Jet Coaster (Biwako Tower)"
+},
+{
+"id": 3540,
+"cp": "Unknown (Chongqing Amusement Park)"
+},
+{
+"id": 3558,
+"cp": "Jungle Flying Squirrel (Country Garden Farm)"
+},
+{
+"id": 3559,
+"cp": "Outer Space Flying Car (Country Garden Farm)"
+},
+{
+"id": 3560,
+"cp": "Spinning Yacht (Crab Island Children's Theme Park)"
+},
+{
+"id": 3573,
+"cp": "Sounding Roller Coaster (Double Stream Park)"
+},
+{
+"id": 3594,
+"cp": "Daidarasaurus"
+},
+{
+"id": 3595,
+"cp": "Fujin Raijin II"
+},
+{
+"id": 3596,
+"cp": "Rotary Jungle Mouse"
+},
+{
+"id": 3597,
+"cp": "Space Salamander"
+},
+{
+"id": 3605,
+"cp": "Jungle Trailblazer (Fantawild Dreamland Zhengzhou)"
+},
+{
+"id": 3609,
+"cp": "Stingray (Ferris Wheel Park)"
+},
+{
+"id": 3617,
+"cp": "Spiral"
+},
+{
+"id": 3635,
+"cp": "Jet Sleigh (Fushimi Momoyama Castle Land)"
+},
+{
+"id": 3644,
+"cp": "Broken Roller Coaster"
+},
+{
+"id": 3646,
+"cp": "Fruitworm Pulley"
+},
+{
+"id": 3647,
+"cp": "Suspended Coaster (Hangzhou Paradise)"
+},
+{
+"id": 3650,
+"cp": "Flight of the Phoenix"
+},
+{
+"id": 3656,
+"cp": "Over Water Roller Coaster"
+},
+{
+"id": 3658,
+"cp": "Fruit Worm Coaster (Huagudeng Carnival)"
+},
+{
+"id": 3673,
+"cp": "Giant Inverted Boomerang (Jin Jiang Action Park)"
+},
+{
+"id": 3674,
+"cp": "Seven Ring Suspended Looping Coaster"
+},
+{
+"id": 3675,
+"cp": "Surfing Boat"
+},
+{
+"id": 3679,
+"cp": "Rail Chase: The Ride (Joypolis H. Factory)"
+},
+{
+"id": 3681,
+"cp": "Loop Coaster (Kappapia)"
+},
+{
+"id": 3682,
+"cp": "Wild Mouse (Kariya-shi Kotsu Jido Yuen)"
+},
+{
+"id": 3691,
+"cp": "Rocky"
+},
+{
+"id": 3693,
+"cp": null
+},
+{
+"id": 3695,
+"cp": "Double Loop (Kobe Portopialand)"
+},
+{
+"id": 3696,
+"cp": "Munich Autobahn"
+},
+{
+"id": 3697,
+"cp": "Black Hole Express"
+},
+{
+"id": 3721,
+"cp": "Diving Coaster (Me World)"
+},
+{
+"id": 3725,
+"cp": "Sea Dragon Coaster (Minamichita Beach Land & Minamichita Toy Kingdom)"
+},
+{
+"id": 3728,
+"cp": "Dolphin"
+},
+{
+"id": 3729,
+"cp": "New Wild Mouse Coaster"
+},
+{
+"id": 3732,
+"cp": "Jet Coaster (Nango Fisheries Center)"
+},
+{
+"id": 3733,
+"cp": "Crazy Roller Coaster (Nanhu Amusement Park)"
+},
+{
+"id": 3734,
+"cp": "Terror Twister (Nantong Adventure Land)"
+},
+{
+"id": 3735,
+"cp": "Aska"
+},
+{
+"id": 3736,
+"cp": "Bobsleigh (Nara Dreamland)"
+},
+{
+"id": 3737,
+"cp": "Kid's Coaster"
+},
+{
+"id": 3738,
+"cp": "Screw Coaster"
+},
+{
+"id": 3743,
+"cp": null
+},
+{
+"id": 3744,
+"cp": "Adventure Coaster"
+},
+{
+"id": 3745,
+"cp": "Super Roller Coaster DIOS"
+},
+{
+"id": 3754,
+"cp": "W Face Coaster"
+},
+{
+"id": 3778,
+"cp": "Roller Coaster (Phoenix Island Playground)"
+},
+{
+"id": 3860,
+"cp": "Hurricane Coaster"
+},
+{
+"id": 3861,
+"cp": "Mad Mouse (Sendai Highland)"
+},
+{
+"id": 3863,
+"cp": "Music Coaster feat. Violet"
+},
+{
+"id": 3876,
+"cp": "Sky Train (Sky Fantasia)"
+},
+{
+"id": 3878,
+"cp": "Black Hole Scramble"
+},
+{
+"id": 3879,
+"cp": "Boogie-woogie Space Coaster"
+},
+{
+"id": 3880,
+"cp": "Clipper (Space World)"
+},
+{
+"id": 3881,
+"cp": "Titan MAX"
+},
+{
+"id": 3897,
+"cp": "Fruit Worm Coaster (Sun Park)"
+},
+{
+"id": 3898,
+"cp": "Roller Coaster (Sun Park)"
+},
+{
+"id": 3899,
+"cp": "Launch Roller Coaster"
+},
+{
+"id": 3901,
+"cp": "Big One (Takarazuka Garden Fields)"
+},
+{
+"id": 3902,
+"cp": "Space Coaster (Takarazuka Garden Fields)"
+},
+{
+"id": 3903,
+"cp": "Wave Coaster"
+},
+{
+"id": 3904,
+"cp": "Canadian Jet Rider"
+},
+{
+"id": 3906,
+"cp": "Slope Car"
+},
+{
+"id": 3907,
+"cp": "Summer Coaster"
+},
+{
+"id": 3910,
+"cp": "Jungle Mouse (Tianjin Amusement Park)"
+},
+{
+"id": 3911,
+"cp": "Roller Coaster (Tianjin Shuishang Park)"
+},
+{
+"id": 3914,
+"cp": "Hayabusa"
+},
+{
+"id": 3915,
+"cp": "Tornado (Tokyo Summerland)"
+},
+{
+"id": 3917,
+"cp": "Fantasia Special"
+},
+{
+"id": 3918,
+"cp": "Blauer Enzian (Toshimaen)"
+},
+{
+"id": 3919,
+"cp": "Corkscrew (Toshimaen)"
+},
+{
+"id": 3920,
+"cp": "Cyclone (Toshimaen)"
+},
+{
+"id": 3921,
+"cp": "Mini Cyclone (Toshimaen)"
+},
+{
+"id": 3922,
+"cp": "Shuttle Loop (Toshimaen)"
+},
+{
+"id": 3923,
+"cp": "Coaster (Toyohashi Non Hoi Park)"
+},
+{
+"id": 3935,
+"cp": "U-shaped Roller Coaster"
+},
+{
+"id": 3952,
+"cp": "Big Coaster (White Sand Gate Park)"
+},
+{
+"id": 3972,
+"cp": "Harpy"
+},
+{
+"id": 3973,
+"cp": "Hydro Racer (Xishuangbanna Sunac Land)"
+},
+{
+"id": 3976,
+"cp": "Shuttle Loop (Yokohama Dreamland)"
+},
+{
+"id": 3977,
+"cp": "Camel Back (Yoshinogawa Yuenchi)"
+},
+{
+"id": 3978,
+"cp": "Sounding Roller Coaster (Yuncheng Shundi Mausoleum Scenic Area)"
+},
+{
+"id": 3981,
+"cp": "Stress Express (Fantawild Dreamland Hunan)"
+},
+{
+"id": 3982,
+"cp": "FamilyBoomerang RollerCoaster"
+},
+{
+"id": 3983,
+"cp": "Forest Predator"
+},
+{
+"id": 3984,
+"cp": "Light of Revenge"
+},
+{
+"id": 3985,
+"cp": null
+},
+{
+"id": 3986,
+"cp": "Wooden Coaster - Fireball"
+},
+{
+"id": 3987,
+"cp": "Crazy Elves"
+},
+{
+"id": 3988,
+"cp": "Phantom Moto"
+},
+{
+"id": 3989,
+"cp": "Fjord Flying Dragon"
+},
+{
+"id": 3990,
+"cp": "Crazy Scooter"
+},
+{
+"id": 3991,
+"cp": "Star Trek"
+},
+{
+"id": 3992,
+"cp": "Gadget's Go Coaster (Tokyo Disneyland)"
+},
+{
+"id": 4039,
+"cp": "Half Pipe (Don Quijote)"
+},
+{
+"id": 4043,
+"cp": "Flare Meteor (Fantawild Adventure Anhui)"
+},
+{
+"id": 4044,
+"cp": "Hanging Pulley (Fantawild Adventure Anhui)"
+},
+{
+"id": 4067,
+"cp": "Boomerang (Tokyo Dome City)"
+},
+{
+"id": 4082,
+"cp": "New York Getaway"
+},
+{
+"id": 4084,
+"cp": "Wood Coaster"
+},
+{
+"id": 4109,
+"cp": "Gliding Dragon (Water Garden)"
+},
+{
+"id": 4167,
+"cp": "Atomic Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4168,
+"cp": "Crazy Mouse (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4169,
+"cp": "Family Roller Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4170,
+"cp": "Feng Shen Coaster"
+},
+{
+"id": 4171,
+"cp": "Fruit Worm Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4172,
+"cp": "Jurassic Adventure"
+},
+{
+"id": 4173,
+"cp": "Mine Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4174,
+"cp": "Shenzhou Coaster"
+},
+{
+"id": 4175,
+"cp": "Space Trip (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4176,
+"cp": "Spinning Batman"
+},
+{
+"id": 4177,
+"cp": "Spinning Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4178,
+"cp": "Stacked Roller Coaster"
+},
+{
+"id": 4179,
+"cp": "Worm Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4218,
+"cp": "88 Train (Children's Grand Park)"
+},
+{
+"id": 4219,
+"cp": "Blue Dragon Train"
+},
+{
+"id": 4220,
+"cp": "Crazy Mouse (Children's Grand Park)"
+},
+{
+"id": 4221,
+"cp": "10 Inversion Roller Coaster"
+},
+{
+"id": 4223,
+"cp": "Twister Coaster (Chimelong Paradise)"
+},
+{
+"id": 4224,
+"cp": "Whirling Dinosaur Car"
+},
+{
+"id": 4226,
+"cp": "Spinning Surfboat"
+},
+{
+"id": 4264,
+"cp": "Jet Coaster (Enakyo Wonderland)"
+},
+{
+"id": 4265,
+"cp": "Space Coaster (Enakyo Wonderland)"
+},
+{
+"id": 4272,
+"cp": "Jungle Mouse (Everland)"
+},
+{
+"id": 4289,
+"cp": "Do-Dodonpa"
+},
+{
+"id": 4290,
+"cp": "Moonsault Scramble"
+},
+{
+"id": 4291,
+"cp": "Giant Coaster (Fuji-Q Highland)"
+},
+{
+"id": 4292,
+"cp": "Double Loop (Fuji-Q Highland)"
+},
+{
+"id": 4293,
+"cp": "Mad Mouse (Fuji-Q Highland)"
+},
+{
+"id": 4294,
+"cp": "Zola 7"
+},
+{
+"id": 4303,
+"cp": "Vertical Roller Coaster"
+},
+{
+"id": 4307,
+"cp": "Dragon 2 Loop Coaster"
+},
+{
+"id": 4308,
+"cp": "Space Tour (Gyeongju World)"
+},
+{
+"id": 4309,
+"cp": "Space 2000"
+},
+{
+"id": 4310,
+"cp": "Jungle Mouse (Hamanako Pal Pal)"
+},
+{
+"id": 4311,
+"cp": "Western Loop"
+},
+{
+"id": 4313,
+"cp": "Bullet Coaster (Happy Valley Shenzhen)"
+},
+{
+"id": 4314,
+"cp": "Mine Coaster (Happy Valley Shenzhen)"
+},
+{
+"id": 4315,
+"cp": "Snow Mountain Flying Dragon (Happy Valley Shenzhen)"
+},
+{
+"id": 4316,
+"cp": "Happy Valley (Wuhan)#Dauling Dragon"
+},
+{
+"id": 4317,
+"cp": "OCT Thrust SSC1000"
+},
+{
+"id": 4319,
+"cp": "Guangzhou Sunac Land#Dueling Dragons"
+},
+{
+"id": 4320,
+"cp": "Guangzhou Sunac Land#Dueling Dragons"
+},
+{
+"id": 4321,
+"cp": "Crazy Jars"
+},
+{
+"id": 4326,
+"cp": "Delphis the Coaster"
+},
+{
+"id": 4327,
+"cp": "Through the Ring"
+},
+{
+"id": 4329,
+"cp": "Sky Loop (Ikoma Skyland)"
+},
+{
+"id": 4339,
+"cp": "Atomic Coaster (Japan Monkey Park)"
+},
+{
+"id": 4340,
+"cp": "Jet Coaster"
+},
+{
+"id": 4343,
+"cp": "Journey to the Stars"
+},
+{
+"id": 4399,
+"cp": null
+},
+{
+"id": 4400,
+"cp": "Scream Valley Train"
+},
+{
+"id": 4401,
+"cp": "Sky Swirl"
+},
+{
+"id": 4402,
+"cp": null
+},
+{
+"id": 4446,
+"cp": "Man-O-War"
+},
+{
+"id": 4447,
+"cp": "White Cyclone"
+},
+{
+"id": 4450,
+"cp": "Dragon (Nasu Highland Park)"
+},
+{
+"id": 4451,
+"cp": "High Loop Coaster"
+},
+{
+"id": 4452,
+"cp": "Lightning Coaster (Nasu Highland Park)"
+},
+{
+"id": 4453,
+"cp": "Panic Drive"
+},
+{
+"id": 4454,
+"cp": "Speed Bobsleigh"
+},
+{
+"id": 4455,
+"cp": "Thunder Coaster (Nasu Highland Park)"
+},
+{
+"id": 4527,
+"cp": "Mad Mouse (Rusutsu Resort)"
+},
+{
+"id": 4537,
+"cp": "Dolphin Coaster (Sea Paradise)"
+},
+{
+"id": 4539,
+"cp": "Junior Roller Coaster (Seibuen Yuenchi)"
+},
+{
+"id": 4540,
+"cp": "Loop Screw Coaster"
+},
+{
+"id": 4581,
+"cp": "Space World#Venus GP"
+},
+{
+"id": 4582,
+"cp": "Space World#Zaturn"
+},
+{
+"id": 4591,
+"cp": "All Speeds"
+},
+{
+"id": 4608,
+"cp": "Crazy Mouse (Tobu Zoo Park)"
+},
+{
+"id": 4609,
+"cp": "Loop Coaster (Tojoko Toy Kingdom)"
+},
+{
+"id": 4610,
+"cp": "2 Way Coaster"
+},
+{
+"id": 4611,
+"cp": "Geopanic"
+},
+{
+"id": 4612,
+"cp": "Linear Gale"
+},
+{
+"id": 4613,
+"cp": "Ultra Twister (Tokyo Dome City)"
+},
+{
+"id": 4614,
+"cp": "Spin Bullet"
+},
+{
+"id": 4625,
+"cp": "Snoopy's Great Race"
+},
+{
+"id": 4647,
+"cp": "Roller Coaster (Wuhan Zhongshan Park)"
+},
+{
+"id": 4649,
+"cp": "Momonga Standing and Loop Coaster"
+},
+{
+"id": 4650,
+"cp": "Twist Coaster Robin"
+},
+{
+"id": 4651,
+"cp": "White Canyon"
+},
+{
+"id": 4652,
+"cp": "SL Coaster (Yomiuriland)"
+},
+{
+"id": 4655,
+"cp": null
+},
+{
+"id": 4656,
+"cp": null
+},
+{
+"id": 4657,
+"cp": null
+},
+{
+"id": 4658,
+"cp": null
+},
+{
+"id": 4659,
+"cp": "Unknown B&M Wing Coaster (Hot Go Dreamworld)"
+},
+{
+"id": 4660,
+"cp": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)"
+},
+{
+"id": 4661,
+"cp": null
+},
+{
+"id": 4702,
+"cp": "Roller Coaster (Okinawa Island Park)"
+},
+{
+"id": 4728,
+"cp": "Tobu Zoo Park#Diggy & Daggy's Tram Coaster"
+},
+{
+"id": 4779,
+"cp": "Chimelong Paradise#Family Gravity Coaster"
+},
+{
+"id": 4798,
+"cp": "Dazaifu Amusement Park#Wave Coaster"
+},
+{
+"id": 4808,
+"cp": "Expoland#Family Coaster"
+},
+{
+"id": 4809,
+"cp": "Expoland#Mini Coaster"
+},
+{
+"id": 4810,
+"cp": "Expoland#Orochi"
+},
+{
+"id": 4818,
+"cp": "Fantawild Adventure (Anhui)#Space Vehicle"
+},
+{
+"id": 4819,
+"cp": "Fantawild Land (Taizhou)#Pine Tree Rocket"
+},
+{
+"id": 4820,
+"cp": "Fantawild Land (Hubei)#Turbo Dino"
+},
+{
+"id": 4821,
+"cp": "Fantawild Wonderland#Puppy Coaster"
+},
+{
+"id": 4843,
+"cp": "Great Xingdong Tourist World#Eleven Ring Roller Coaster"
+},
+{
+"id": 4844,
+"cp": "Great Xingdong Tourist World#Family Roller Coaster"
+},
+{
+"id": 4845,
+"cp": "Great Xingdong Tourist World#Hanging Roller Coaster"
+},
+{
+"id": 4846,
+"cp": "Great Xingdong Tourist World#Mine Roller Coaster"
+},
+{
+"id": 4847,
+"cp": "Great Xingdong Tourist World#Motorcycle Roller Coaster"
+},
+{
+"id": 4848,
+"cp": "Great Xingdong Tourist World#Super Roller Coaster"
+},
+{
+"id": 4849,
+"cp": "Great Xingdong Tourist World#Train Spin Type Trochlear"
+},
+{
+"id": 4851,
+"cp": "Hamanako Pal Pal#Mini Coaster"
+},
+{
+"id": 4852,
+"cp": "Happy Valley (Beijing)#Harvest Time"
+},
+{
+"id": 4853,
+"cp": "Happy Valley (Shenzhen)#Baby Coaster"
+},
+{
+"id": 4854,
+"cp": "Happy Valley (Shenzhen)#Gold Mine Train"
+},
+{
+"id": 4855,
+"cp": "Window of the World (Guangdong)#Machu Picchu Maze City"
+},
+{
+"id": 4857,
+"cp": "Happy Valley (Shenzhen)#Unknown Launch Coaster"
+},
+{
+"id": 4858,
+"cp": "Happy Valley (Shenzhen)#Wild Elfin"
+},
+{
+"id": 4859,
+"cp": "Hefei Sunac Land#Battle of Jungle King"
+},
+{
+"id": 4860,
+"cp": "Himeji Central Park#Camelback Jetcoaster"
+},
+{
+"id": 4863,
+"cp": "Huis Ten Bosch#Sky Rail Coaster ~Gale~"
+},
+{
+"id": 4871,
+"cp": "Kijima Kogen#Mini Coaster"
+},
+{
+"id": 4892,
+"cp": "Me World#Fiesta Express"
+},
+{
+"id": 4896,
+"cp": "Misaki Park#Child Coaster"
+},
+{
+"id": 4897,
+"cp": "Misaki Park#Jet Coaster"
+},
+{
+"id": 4898,
+"cp": "Misaki Park#Mad Mouse"
+},
+{
+"id": 4906,
+"cp": "Nara Dreamland#Convoy Race"
+},
+{
+"id": 4907,
+"cp": "Nara Dreamland#Fantasy Coaster"
+},
+{
+"id": 4908,
+"cp": "Nara Dreamland#Jungle Mouse"
+},
+{
+"id": 4924,
+"cp": "Fanta Park Glorious Orient (Ningbo)#Parent-Child Roller Coaster"
+},
+{
+"id": 4955,
+"cp": "Quancheng Euro Park#Children Coaster"
+},
+{
+"id": 4956,
+"cp": "Quancheng Euro Park#Crazy Snow Board"
+},
+{
+"id": 4957,
+"cp": "Quancheng Euro Park#Galaxy Coaster"
+},
+{
+"id": 4958,
+"cp": "Quancheng Euro Park#Mine Coaster"
+},
+{
+"id": 4959,
+"cp": "Quancheng Euro Park#Motor Coaster"
+},
+{
+"id": 4960,
+"cp": "Quancheng Euro Park#Spinning Coaster"
+},
+{
+"id": 4961,
+"cp": "Quancheng Euro Park#White Horse Coaster"
+},
+{
+"id": 4993,
+"cp": "Seoul Land#Tikitoc Train"
+},
+{
+"id": 4994,
+"cp": "Shanghai Haichang Ocean Park#Family Coaster"
+},
+{
+"id": 5023,
+"cp": "Tama Tech Motopia#Crazy Loop"
+},
+{
+"id": 5026,
+"cp": "Tokyo Dome City#Jet Coaster"
+},
+{
+"id": 5041,
+"cp": "Wakayama Adventure World#Tropical Coaster"
+},
+{
+"id": 5061,
+"cp": "Xishuangbanna Sunac Land#Storm Rider"
+},
+{
+"id": 5063,
+"cp": "Yokohama Dreamland#Bobsled"
+},
+{
+"id": 5064,
+"cp": "Nanhu Park (Shenyang)#Fruit Worm Pulley"
+},
+{
+"id": 5065,
+"cp": "Nanhu Park (Shenyang)#Golden Dragon Roller Coaster"
+},
+{
+"id": 5066,
+"cp": "Nanhu Park (Shenyang)#Jungle Mouse"
+},
+{
+"id": 5067,
+"cp": "Nanhu Park (Shenyang)#Jungle Squirrel"
+},
+{
+"id": 5068,
+"cp": "Nanhu Park (Shenyang)#Roller Coaster"
+},
+{
+"id": 5069,
+"cp": "Nanhu Park (Shenyang)#Powered Coaster"
+},
+{
+"id": 5070,
+"cp": "Nanhu Park (Shenyang)#Spinning Coaster"
+},
+{
+"id": 5071,
+"cp": "Thrill Valley#Kiddy Shuttle"
+},
+{
+"id": 5072,
+"cp": "Thrill Valley#Mad Classic"
+},
+{
+"id": 5073,
+"cp": "Thrill Valley#Merry Dolphin"
+},
+{
+"id": 5074,
+"cp": "Thrill Valley#SL Coaster"
+},
+{
+"id": 5075,
+"cp": "Thrill Valley#Servo Clipper"
+},
+{
+"id": 5076,
+"cp": "Harbin Sunac Land#Fruitworm Train"
+},
+{
+"id": 5077,
+"cp": "Harbin Sunac Land#Happy Angel"
+},
+{
+"id": 5078,
+"cp": "Harbin Sunac Land#Snow Mountain Racer"
+},
+{
+"id": 5079,
+"cp": "Harbin Sunac Land#Viper Adventure"
+},
+{
+"id": 5080,
+"cp": null
+},
+{
+"id": 5081,
+"cp": null
+},
+{
+"id": 5082,
+"cp": null
+},
+{
+"id": 5083,
+"cp": "Sunac Cultural Tourism City#Unknown###"
+},
+{
+"id": 5084,
+"cp": "Colorful World#Hanging Roller Coaster"
+},
+{
+"id": 5085,
+"cp": "Colorful World#Motor Roller Coaster"
+},
+{
+"id": 5086,
+"cp": "Colorful World#Spinning Coaster"
+},
+{
+"id": 5087,
+"cp": "Air Launch Coaster (Colorful World)"
+},
+{
+"id": 5106,
+"cp": "Visionland (Hunan)#Flame Dragon"
+},
+{
+"id": 5107,
+"cp": "Visionland (Hunan)#Visionland Coaster"
+},
+{
+"id": 5108,
+"cp": "Visionland (Hunan)#Speedy Crossing"
+},
+{
+"id": 5110,
+"cp": "Chimelong Safari Park#Panda Express"
+},
+{
+"id": 5111,
+"cp": "Fenghuang Paradise#Family Roller Coaster"
+},
+{
+"id": 5121,
+"cp": "Lu Xun Park#Gliding Dragon"
+},
+{
+"id": 5126,
+"cp": "Nanchang Star Amusement Park#Roller Coaster"
+},
+{
+"id": 5133,
+"cp": "Suseong Park Land#Rudolph Coaster"
+},
+{
+"id": 5143,
+"cp": "Beijing Amusement Park#Roller Coaster"
+},
+{
+"id": 5144,
+"cp": "Beijing Amusement Park#Superspeed Cool-Cool Bear"
+},
+{
+"id": 5156,
+"cp": "Canal Paradise#Family Coaster"
+},
+{
+"id": 5157,
+"cp": "Canal Paradise#Roaring Dragon"
+},
+{
+"id": 5158,
+"cp": "Canal Paradise#Spinning Coaster"
+},
+{
+"id": 5163,
+"cp": "Chuangyi Future City Amusement Park#Jungle Mouse"
+},
+{
+"id": 5183,
+"cp": "Festivalgate#Dragon"
+},
+{
+"id": 5189,
+"cp": "Funabashi Health Center#Jet Coaster"
+},
+{
+"id": 5190,
+"cp": "Funabashi Health Center#Mite Mouse"
+},
+{
+"id": 5191,
+"cp": "Straight Roller Coaster"
+},
+{
+"id": 5203,
+"cp": "GrinPa#Jungle Adventure"
+},
+{
+"id": 5204,
+"cp": "GrinPa#Ultra Seven Coaster Mach 7"
+},
+{
+"id": 5205,
+"cp": "GrinPa#Diving Coaster"
+},
+{
+"id": 5226,
+"cp": null
+},
+{
+"id": 5237,
+"cp": "Maruyama KidLand#Dragon Coaster"
+},
+{
+"id": 5238,
+"cp": "Maruyama KidLand#Loop & Cork"
+},
+{
+"id": 5257,
+"cp": "Okpo Land#Fantasy Express"
+},
+{
+"id": 5279,
+"cp": "Qingdao Joypolis#Sega Lightning Knight"
+},
+{
+"id": 5285,
+"cp": "ShenZhen Children's Park#Children Coaster"
+},
+{
+"id": 5286,
+"cp": "ShenZhen Children's Park#Unknown Kiddie Coaster"
+},
+{
+"id": 5290,
+"cp": "Dragon Roller Coaster (Tangxia Guanguang Park)"
+},
+{
+"id": 5291,
+"cp": "Tangxia Guanguang Park#Forest Squirrel"
+},
+{
+"id": 5292,
+"cp": "Tangxia Guanguang Park#Unknown"
+},
+{
+"id": 5308,
+"cp": "Xiangchenwan Amusement Park#Unknown Looping Coaster"
+},
+{
+"id": 5309,
+"cp": "Xiuquan Park#Flying Squirrel"
+},
+{
+"id": 5310,
+"cp": "Xiuquan Park#Fruit Worm Coaster"
+},
+{
+"id": 5311,
+"cp": "Xiuquan Park#Railcar"
+},
+{
+"id": 5313,
+"cp": "Rinku Papara#Roller Coaster"
+},
+{
+"id": 5314,
+"cp": "Motorbike Launch Coaster"
+},
+{
+"id": 5315,
+"cp": "Chimelong Paradise#Half Pipe"
+},
+{
+"id": 5390,
+"cp": "Expoland#Wild Mouse"
+},
+{
+"id": 5419,
+"cp": "Hamanako Pal Pal#Batflyer"
+},
+{
+"id": 5444,
+"cp": "Kobe Portopialand#BMRX"
+},
+{
+"id": 5445,
+"cp": "Kumdori Land#Kumdori Coaster"
+},
+{
+"id": 5446,
+"cp": "Kumdori Land#Space Adventure"
+},
+{
+"id": 5575,
+"cp": "Suzuka Circuit#Blackout"
+},
+{
+"id": 5576,
+"cp": "Suzuka Circuit#Mad Cobra"
+},
+{
+"id": 5580,
+"cp": "Tokyo Dome City#Spinning Coaster Maihime"
+},
+{
+"id": 5594,
+"cp": "Yokohama Dreamland#Kids Coaster"
+},
+{
+"id": 5596,
+"cp": "Thrill Valley#Dangai"
+},
+{
+"id": 5597,
+"cp": "Thrill Valley#Gambit"
+},
+{
+"id": 5635,
+"cp": "Takarazuka Garden Fields#Panic Drive"
+},
+{
+"id": 5652,
+"cp": "Chiba Zoological Park#Go Go Coaster"
+},
+{
+"id": 5658,
+"cp": "Expo '90#Fujin Raijin"
+},
+{
+"id": 5677,
+"cp": "Kure Portopialand#Lady Bird"
+},
+{
+"id": 5680,
+"cp": "Otaru Dynalecx#Dyna Coaster"
+},
+{
+"id": 5687,
+"cp": "Pokémon The Park 2005#Twister: Fury in the Sky"
+},
+{
+"id": 5692,
+"cp": "Arte Suseong Land#Crazy Mouse"
+},
+{
+"id": 5696,
+"cp": "Fantasia (South Korea)#Crazy Mouse"
+},
+{
+"id": 5703,
+"cp": "Tsukuba Expo '85#Space Plasma"
+},
+{
+"id": 5704,
+"cp": "Tsukuba Expo '85#Star Jet"
+},
+{
+"id": 5705,
+"cp": "Greenland (Japan)#Black Hole Coaster"
+},
+{
+"id": 5706,
+"cp": "Milky Way"
+},
+{
+"id": 5707,
+"cp": "Expo '90#Fujin Raijin"
+},
+{
+"id": 5768,
+"cp": "Enjoy Animal Kingdom#Dragon Valley Roller Coaster"
+},
+{
+"id": 5769,
+"cp": "Enjoy Animal Kingdom#Hare and Tortoise Roller Coaster"
+},
+{
+"id": 5770,
+"cp": "Enjoy Animal Kingdom#Water Coaster"
+},
+{
+"id": 5792,
+"cp": "Oriental Heritage (Hunan)#Puppy Coaster"
+},
+{
+"id": 5795,
+"cp": "Sagamiko Resort#Totsugeki! Paddington Expedition"
+},
+{
+"id": 5796,
+"cp": "Taipei Children's Amusment Park#Roller Coaster"
+},
+{
+"id": 5798,
+"cp": "Cloud Lake Park#Gliding Dragon"
+},
+{
+"id": 5799,
+"cp": "Cloud Lake Park#Jungle Flying Squirrel"
+},
+{
+"id": 5800,
+"cp": "Cloud Lake Park#Roller Coaster"
+},
+{
+"id": 5859,
+"cp": "Unknown Shuttle Coaster (Chimelong Paradise)"
+},
+{
+"id": 5861,
+"cp": "Jungle Mouse (Chuanlord Holiday Manor)"
+},
+{
+"id": 5862,
+"cp": "Jungle Pulley (Chuanlord Holiday Manor)"
+},
+{
+"id": 5863,
+"cp": "Magic Ring Vertical Coaster"
+},
+{
+"id": 5864,
+"cp": "Shenzhou Surfing"
+},
+{
+"id": 5865,
+"cp": "Chuanlord Holiday Manor#Sliding Dragon"
+},
+{
+"id": 5866,
+"cp": "Chuanlord Holiday Manor#Spinning Coaster"
+},
+{
+"id": 5867,
+"cp": "Chuanlord Holiday Manor#Universe Coaster"
+},
+{
+"id": 5918,
+"cp": "Ice Peak Ride"
+},
+{
+"id": 5919,
+"cp": "Fantawild Adventure (Shandong)#Climbing Train"
+},
+{
+"id": 5920,
+"cp": "Fantawild Adventure (Shandong)#Puppy Coaster"
+},
+{
+"id": 5947,
+"cp": "Greenland (Japan)#Sphinx"
+},
+{
+"id": 6001,
+"cp": "Hitachi Seaside Park#Banana Coaster"
+},
+{
+"id": 6002,
+"cp": "Hitachi Seaside Park#Mad Mouse"
+},
+{
+"id": 6003,
+"cp": "Hokkaido Greenland#GO-ON"
+},
+{
+"id": 6004,
+"cp": "Hokkaido Greenland#Torokko Coaster"
+},
+{
+"id": 6005,
+"cp": "Hokkaido Greenland#Wani Wani Coaster"
+},
+{
+"id": 6006,
+"cp": "Ikoma Skyland#Ultra Twister"
+},
+{
+"id": 6007,
+"cp": "Janfusun Fancyworld#KuKu Coaster"
+},
+{
+"id": 6008,
+"cp": "Jin Jiang Action Park#Flying Raiders"
+},
+{
+"id": 6009,
+"cp": "Jin Jiang Action Park#Inertia Coaster"
+},
+{
+"id": 6010,
+"cp": "Jin Jiang Action Park#Karst Cave Coaster"
+},
+{
+"id": 6011,
+"cp": "Jin Jiang Action Park#Moto Coaster"
+},
+{
+"id": 6012,
+"cp": "Jin Jiang Action Park#Roller Coaster"
+},
+{
+"id": 6013,
+"cp": "Jin Jiang Action Park#Spinning Coaster"
+},
+{
+"id": 6030,
+"cp": "Kurashiki Tivoli Park#Tivoli Railroad"
+},
+{
+"id": 6044,
+"cp": "Loca Joy Holiday Theme Park#Fruit Worm Coaster"
+},
+{
+"id": 6045,
+"cp": "Loca Joy Holiday Theme Park#Suspended Roller Coaster"
+},
+{
+"id": 6091,
+"cp": "Nanchang Sunac Land#Flying Dragon Adventure"
+},
+{
+"id": 6092,
+"cp": "Nanchang Sunac Land#Roller Coaster"
+},
+{
+"id": 6093,
+"cp": "Nanchang Sunac Land#Spinning Porcelain"
+},
+{
+"id": 6105,
+"cp": "Oriental Heritage (Zhejiang)#Night Rescue"
+},
+{
+"id": 6111,
+"cp": "Parque Espana-Shima Spain Village#Kiddy Montserrat"
+},
+{
+"id": 6129,
+"cp": "Rusutsu Resort#Go Go Sneaker"
+},
+{
+"id": 6130,
+"cp": "Shengming Universal City#Children's Coaster"
+},
+{
+"id": 6131,
+"cp": "Shengming Universal City#Stunning Roller Coaster"
+},
+{
+"id": 6173,
+"cp": "White Sand Gate Park#Family Roller Coaster"
+},
+{
+"id": 6174,
+"cp": "White Sand Gate Park#Fruit Worm Coaster"
+},
+{
+"id": 6175,
+"cp": "White Sand Gate Park#Happy Roller Coaster"
+},
+{
+"id": 6176,
+"cp": "White Sand Gate Park#Jungle Flying Squirrel"
+},
+{
+"id": 6177,
+"cp": "White Sand Gate Park#Spinning Coaster"
+},
+{
+"id": 6235,
+"cp": "Cosmic Coaster (Fantawild Oriental Legend)"
+},
+{
+"id": 6257,
+"cp": "Double Dash"
+},
+{
+"id": 6365,
+"cp": "Puppy Coaster (Fantawild Oriental Legend)"
+},
+{
+"id": 6412,
+"cp": null
+},
+{
+"id": 6434,
+"cp": "Triumph in the Skies"
+},
+{
+"id": 6490,
+"cp": "Ark Venture"
+},
+{
+"id": 6497,
+"cp": "Space Mountain (Tokyo Disneyland)"
+},
+{
+"id": 6499,
+"cp": "GP Racers"
+},
+{
+"id": 6500,
+"cp": null
+},
+{
+"id": 6501,
+"cp": null
+},
+{
+"id": 6502,
+"cp": null
+},
+{
+"id": 6503,
+"cp": null
+},
+{
+"id": 6504,
+"cp": null
+},
+{
+"id": 6505,
+"cp": null
+},
+{
+"id": 6512,
+"cp": null
+},
+{
+"id": 6513,
+"cp": null
+},
+{
+"id": 6514,
+"cp": null
+},
+{
+"id": 6515,
+"cp": null
+},
+{
+"id": 6516,
+"cp": null
+},
+{
+"id": 6517,
+"cp": null
+},
+{
+"id": 6518,
+"cp": null
+},
+{
+"id": 6519,
+"cp": null
+},
+{
+"id": 6520,
+"cp": null
+},
+{
+"id": 6521,
+"cp": "Aero 5"
+},
+{
+"id": 6522,
+"cp": "Mini Cyclone"
+},
+{
+"id": 6523,
+"cp": "Jet Coaster (Benyland)"
+},
+{
+"id": 6524,
+"cp": null
+},
+{
+"id": 6525,
+"cp": null
+},
+{
+"id": 6526,
+"cp": null
+},
+{
+"id": 6527,
+"cp": null
+},
+{
+"id": 6528,
+"cp": null
+},
+{
+"id": 6529,
+"cp": null
+},
+{
+"id": 6530,
+"cp": null
+},
+{
+"id": 6531,
+"cp": null
+},
+{
+"id": 6532,
+"cp": "Fanta Park Glorious Orient (Ningbo)#Sky Track"
+},
+{
+"id": 6574,
+"cp": null
+},
+{
+"id": 6575,
+"cp": null
+},
+{
+"id": 6576,
+"cp": "Pedal Coaster (Caterpillar Family Amusement Park)"
+},
+{
+"id": 6582,
+"cp": null
+},
+{
+"id": 6628,
+"cp": "Driving Terror"
+},
+{
+"id": 6629,
+"cp": null
+},
+{
+"id": 6630,
+"cp": null
+},
+{
+"id": 6631,
+"cp": null
+},
+{
+"id": 6632,
+"cp": null
+},
+{
+"id": 6633,
+"cp": null
+},
+{
+"id": 6634,
+"cp": null
+},
+{
+"id": 6635,
+"cp": null
+},
+{
+"id": 6636,
+"cp": null
+},
+{
+"id": 6637,
+"cp": null
+},
+{
+"id": 6655,
+"cp": null
+},
+{
+"id": 6656,
+"cp": null
+},
+{
+"id": 6661,
+"cp": null
+},
+{
+"id": 6673,
+"cp": null
+},
+{
+"id": 6674,
+"cp": null
+},
+{
+"id": 6675,
+"cp": null
+},
+{
+"id": 6676,
+"cp": null
+},
+{
+"id": 6677,
+"cp": null
+},
+{
+"id": 6696,
+"cp": null
+},
+{
+"id": 6703,
+"cp": null
+},
+{
+"id": 6704,
+"cp": null
+},
+{
+"id": 6705,
+"cp": "Kurashiki Tivoli Park#Bullet Train"
+},
+{
+"id": 6709,
+"cp": null
+},
+{
+"id": 6710,
+"cp": null
+},
+{
+"id": 6711,
+"cp": null
+},
+{
+"id": 6720,
+"cp": null
+},
+{
+"id": 6721,
+"cp": null
+},
+{
+"id": 6723,
+"cp": null
+},
+{
+"id": 6727,
+"cp": null
+},
+{
+"id": 6730,
+"cp": null
+},
+{
+"id": 6736,
+"cp": null
+},
+{
+"id": 6737,
+"cp": null
+},
+{
+"id": 6738,
+"cp": "Tobot Train"
+},
+{
+"id": 6741,
+"cp": null
+},
+{
+"id": 6742,
+"cp": null
+},
+{
+"id": 6743,
+"cp": null
+},
+{
+"id": 6744,
+"cp": null
+},
+{
+"id": 6745,
+"cp": null
+},
+{
+"id": 6746,
+"cp": null
+},
+{
+"id": 6747,
+"cp": null
+},
+{
+"id": 6748,
+"cp": null
+},
+{
+"id": 6749,
+"cp": null
+},
+{
+"id": 6752,
+"cp": null
+},
+{
+"id": 6754,
+"cp": null
+},
+{
+"id": 6755,
+"cp": "Spinning Coaster (Victory Kingdom)"
+},
+{
+"id": 6756,
+"cp": null
+},
+{
+"id": 6762,
+"cp": null
+},
+{
+"id": 6822,
+"cp": null
+},
+{
+"id": 6823,
+"cp": null
+},
+{
+"id": 6824,
+"cp": null
+},
+{
+"id": 6825,
+"cp": null
+},
+{
+"id": 6826,
+"cp": null
+},
+{
+"id": 6827,
+"cp": null
+},
+{
+"id": 6828,
+"cp": null
+},
+{
+"id": 6854,
+"cp": null
+},
+{
+"id": 6855,
+"cp": null
+},
+{
+"id": 6856,
+"cp": null
+},
+{
+"id": 6857,
+"cp": "Window of the World (Guangdong)#Underground Exploration"
+},
+{
+"id": 6860,
+"cp": null
+},
+{
+"id": 6861,
+"cp": null
+},
+{
+"id": 6862,
+"cp": null
+},
+{
+"id": 6864,
+"cp": null
+},
+{
+"id": 6865,
+"cp": null
+},
+{
+"id": 6866,
+"cp": null
+},
+{
+"id": 6867,
+"cp": null
+},
+{
+"id": 6868,
+"cp": null
+},
+{
+"id": 6885,
+"cp": null
+},
+{
+"id": 6886,
+"cp": null
+},
+{
+"id": 6892,
+"cp": null
+},
+{
+"id": 6893,
+"cp": null
+},
+{
+"id": 6917,
+"cp": null
+},
+{
+"id": 6918,
+"cp": null
+},
+{
+"id": 6919,
+"cp": null
+},
+{
+"id": 6920,
+"cp": null
+},
+{
+"id": 6921,
+"cp": null
+},
+{
+"id": 6922,
+"cp": null
+},
+{
+"id": 6923,
+"cp": null
+},
+{
+"id": 7000,
+"cp": null
+},
+{
+"id": 7001,
+"cp": null
+},
+{
+"id": 7002,
+"cp": null
+},
+{
+"id": 7006,
+"cp": null
+},
+{
+"id": 7007,
+"cp": null
+},
+{
+"id": 7008,
+"cp": null
+},
+{
+"id": 7009,
+"cp": null
+},
+{
+"id": 7010,
+"cp": "Suspended Looping Coaster (Suzhou Amusement Land)"
+},
+{
+"id": 7011,
+"cp": null
+},
+{
+"id": 7012,
+"cp": null
+},
+{
+"id": 7013,
+"cp": null
+},
+{
+"id": 7014,
+"cp": null
+},
+{
+"id": 7015,
+"cp": null
+},
+{
+"id": 7016,
+"cp": null
+},
+{
+"id": 7017,
+"cp": null
+},
+{
+"id": 7018,
+"cp": null
+},
+{
+"id": 7019,
+"cp": null
+},
+{
+"id": 7024,
+"cp": "Free Fall (Space World)"
+},
+{
+"id": 7025,
+"cp": "Freefall (Rusutsu Resort)"
+},
+{
+"id": 7034,
+"cp": null
+},
+{
+"id": 7035,
+"cp": null
+},
+{
+"id": 7036,
+"cp": null
+},
+{
+"id": 7037,
+"cp": null
+},
+{
+"id": 7041,
+"cp": "Happy Family Roller Coaster"
+},
+{
+"id": 7042,
+"cp": "Jurassic Roller Coaster"
+},
+{
+"id": 7065,
+"cp": null
+},
+{
+"id": 7086,
+"cp": null
+},
+{
+"id": 7096,
+"cp": null
+},
+{
+"id": 7113,
+"cp": null
+},
+{
+"id": 7116,
+"cp": null
+},
+{
+"id": 7119,
+"cp": null
+},
+{
+"id": 7161,
+"cp": null
+},
+{
+"id": 7315,
+"cp": null
+},
+{
+"id": 7324,
+"cp": null
+},
+{
+"id": 7325,
+"cp": null
+},
+{
+"id": 7326,
+"cp": null
+},
+{
+"id": 7327,
+"cp": null
+},
+{
+"id": 7328,
+"cp": null
+},
+{
+"id": 7330,
+"cp": null
+},
+{
+"id": 7331,
+"cp": null
+},
+{
+"id": 7334,
+"cp": null
+},
+{
+"id": 7337,
+"cp": null
+},
+{
+"id": 7338,
+"cp": null
+},
+{
+"id": 7339,
+"cp": null
+},
+{
+"id": 7363,
+"cp": null
+},
+{
+"id": 7364,
+"cp": null
+},
+{
+"id": 7365,
+"cp": null
+},
+{
+"id": 7373,
+"cp": null
+},
+{
+"id": 7389,
+"cp": null
+},
+{
+"id": 7390,
+"cp": null
+},
+{
+"id": 7409,
+"cp": null
+},
+{
+"id": 7410,
+"cp": null
+},
+{
+"id": 7411,
+"cp": null
+},
+{
+"id": 7412,
+"cp": null
+},
+{
+"id": 7455,
+"cp": null
+},
+{
+"id": 7456,
+"cp": null
+},
+{
+"id": 7457,
+"cp": null
+},
+{
+"id": 7458,
+"cp": null
+},
+{
+"id": 7459,
+"cp": null
+},
+{
+"id": 7460,
+"cp": null
+},
+{
+"id": 7461,
+"cp": null
+},
+{
+"id": 7462,
+"cp": null
+},
+{
+"id": 7463,
+"cp": null
+},
+{
+"id": 7464,
+"cp": null
+},
+{
+"id": 7465,
+"cp": null
+},
+{
+"id": 7466,
+"cp": null
+},
+{
+"id": 7467,
+"cp": null
+},
+{
+"id": 7468,
+"cp": null
+},
+{
+"id": 7469,
+"cp": null
+},
+{
+"id": 7470,
+"cp": null
+},
+{
+"id": 7471,
+"cp": null
+},
+{
+"id": 7472,
+"cp": null
+},
+{
+"id": 7473,
+"cp": null
+},
+{
+"id": 7474,
+"cp": null
+},
+{
+"id": 7475,
+"cp": null
+},
+{
+"id": 7476,
+"cp": null
+},
+{
+"id": 7477,
+"cp": null
+},
+{
+"id": 7478,
+"cp": null
+},
+{
+"id": 7479,
+"cp": null
+},
+{
+"id": 7480,
+"cp": null
+},
+{
+"id": 7481,
+"cp": null
+},
+{
+"id": 7482,
+"cp": null
+},
+{
+"id": 7483,
+"cp": null
+},
+{
+"id": 7484,
+"cp": null
+},
+{
+"id": 7485,
+"cp": null
+},
+{
+"id": 7486,
+"cp": null
+},
+{
+"id": 7487,
+"cp": null
+},
+{
+"id": 7488,
+"cp": null
+},
+{
+"id": 7489,
+"cp": null
+},
+{
+"id": 7490,
+"cp": null
+},
+{
+"id": 7491,
+"cp": null
+},
+{
+"id": 7492,
+"cp": null
+},
+{
+"id": 7517,
+"cp": "Dragon (Beihai Park)"
+},
+{
+"id": 7518,
+"cp": "Jungle Mouse (Beihai Park)"
+},
+{
+"id": 7520,
+"cp": "Loop And Screw Coaster (Big Heihe Island Amusement Park)"
+},
+{
+"id": 7525,
+"cp": "Unknown (Asian Paradise)"
+},
+{
+"id": 7543,
+"cp": "Tobu Zoo Park#Mount Rocky Coaster"
+},
+{
+"id": 7596,
+"cp": "Fanta Park Glorious Orient (Ganzhou)#Sky Track"
+},
+{
+"id": 7605,
+"cp": null
+},
+{
+"id": 7606,
+"cp": null
+},
+{
+"id": 7607,
+"cp": null
+},
+{
+"id": 7632,
+"cp": null
+},
+{
+"id": 7633,
+"cp": null
+},
+{
+"id": 7634,
+"cp": null
+},
+{
+"id": 7635,
+"cp": null
+},
+{
+"id": 7636,
+"cp": null
+},
+{
+"id": 7637,
+"cp": null
+},
+{
+"id": 7638,
+"cp": null
+},
+{
+"id": 7639,
+"cp": null
+},
+{
+"id": 7640,
+"cp": null
+},
+{
+"id": 7641,
+"cp": null
+},
+{
+"id": 7642,
+"cp": null
+},
+{
+"id": 7643,
+"cp": null
+},
+{
+"id": 7644,
+"cp": null
+},
+{
+"id": 7645,
+"cp": null
+},
+{
+"id": 7646,
+"cp": null
+},
+{
+"id": 7647,
+"cp": null
+},
+{
+"id": 7648,
+"cp": null
+},
+{
+"id": 7649,
+"cp": null
+},
+{
+"id": 7650,
+"cp": null
+},
+{
+"id": 7651,
+"cp": null
+},
+{
+"id": 7652,
+"cp": null
+},
+{
+"id": 7653,
+"cp": null
+},
+{
+"id": 7654,
+"cp": null
+},
+{
+"id": 7655,
+"cp": null
+},
+{
+"id": 7656,
+"cp": null
+},
+{
+"id": 7657,
+"cp": null
+},
+{
+"id": 7658,
+"cp": null
+},
+{
+"id": 7659,
+"cp": null
+},
+{
+"id": 7660,
+"cp": null
+},
+{
+"id": 7661,
+"cp": null
+},
+{
+"id": 7662,
+"cp": null
+},
+{
+"id": 7663,
+"cp": null
+},
+{
+"id": 7664,
+"cp": null
+},
+{
+"id": 7665,
+"cp": null
+},
+{
+"id": 7666,
+"cp": null
+},
+{
+"id": 7667,
+"cp": null
+},
+{
+"id": 7668,
+"cp": null
+},
+{
+"id": 7669,
+"cp": null
+},
+{
+"id": 7670,
+"cp": null
+},
+{
+"id": 7671,
+"cp": null
+},
+{
+"id": 7672,
+"cp": null
+}
+],
+"coasters": [
+{
+"id": 518,
+"name": "Family Banana Coaster",
+"park": "Yokohama Cosmoworld",
+"cp": "Family Banana Coaster (Yokohama Cosmoworld)"
+},
+{
+"id": 522,
+"name": "DinoRunner",
+"park": "Yomiuriland",
+"cp": "DinoRunner"
+},
+{
+"id": 525,
+"name": "Panic Coaster - Back Daaan",
+"park": "Tokyo Dome City",
+"cp": "Panic Coaster - Back!? Daaan!!"
+},
+{
+"id": 546,
+"name": "Peter Rabbit Coaster",
+"park": "Nagashima Spaland",
+"cp": "Nagashima Spa Land#Peter Rabbit Coaster"
+},
+{
+"id": 548,
+"name": "Imorinth",
+"park": "Himeji Central Park",
+"cp": "Imorinth"
+},
+{
+"id": 550,
+"name": "Hurricane",
+"park": "Himeji Central Park",
+"cp": "Hurricane (Himeji Central Park)"
+},
+{
+"id": 553,
+"name": "Flight of the Hippogriff",
+"park": "Universal Studios Japan",
+"cp": "Flight of the Hippogriff (Universal Studios Japan)"
+},
+{
+"id": 554,
+"name": "Snoopy's Flying Ace Adventure",
+"park": "Universal Studios Japan",
+"cp": "Snoopy's Flying Ace Adventure"
+},
+{
+"id": 826,
+"name": "Dinosaur Mountain",
+"park": "China Dinosaurs Park",
+"cp": "Dinosaur Mountain"
+},
+{
+"id": 835,
+"name": "Creep Caterpillar",
+"park": "Nanchang Sunac Land",
+"cp": "Creep Caterpillar"
+},
+{
+"id": 839,
+"name": "Roller Coaster",
+"park": "Suzhou Amusement Land Forest World",
+"cp": "Roller Coaster (Suzhou Amusement Land Forest World)"
+},
+{
+"id": 1269,
+"name": "Super Roller Coaster",
+"park": "China Dinosaurs Park",
+"cp": "Super Roller Coaster (China Dinosaurs Park)"
+},
+{
+"id": 1863,
+"name": "Unknown",
+"park": "Fuji-Q Highland",
+"cp": "Unknown (Fuji-Q Highland Coaster)"
+},
+{
+"id": 1940,
+"name": "Dragon Coaster",
+"park": "Everland",
+"cp": "Dragon Coaster (Everland)"
+},
+{
+"id": 1945,
+"name": "Jet Coaster",
+"park": "Everland",
+"cp": "Jet Coaster (Everland)"
+},
+{
+"id": 1950,
+"name": "Stone Express",
+"park": "Lotte World Adventure",
+"cp": "Stone Express"
+},
+{
+"id": 1954,
+"name": "Valkyrie",
+"park": "Gyeongju World",
+"cp": "Valkyrie (Gyeongju World)"
+},
+{
+"id": 1955,
+"name": "Wizard Race",
+"park": "Gyeongju World",
+"cp": "Wizard Race"
+},
+{
+"id": 2136,
+"name": "Camel Back",
+"park": "E-World",
+"cp": "Camel Back"
+},
+{
+"id": 2161,
+"name": "Boomerang",
+"park": "Star Lake Amusement Park",
+"cp": null
+},
+{
+"id": 2222,
+"name": "Ladybird",
+"park": "Greenland",
+"cp": "Ladybird (Greenland)"
+},
+{
+"id": 2226,
+"name": "Wadatsumi",
+"park": "Greenland",
+"cp": "Wadatsumi"
+},
+{
+"id": 2229,
+"name": "Crazy Mining Cart",
+"park": "Lewa Adventure",
+"cp": "Crazy Mining Cart"
+},
+{
+"id": 2230,
+"name": "Dinosaur's Spine",
+"park": "Lewa Adventure",
+"cp": "Dinosaur's Spine"
+},
+{
+"id": 2232,
+"name": "Happy Chew Chew Train",
+"park": "Lewa Adventure",
+"cp": "Happy Chew Chew Train"
+},
+{
+"id": 2233,
+"name": "Motor Rider",
+"park": "Lewa Adventure",
+"cp": "Motor Rider"
+},
+{
+"id": 2234,
+"name": "Tortoise and the Hare",
+"park": "Lewa Adventure",
+"cp": "Tortoise and the Hare"
+},
+{
+"id": 2235,
+"name": "White Horse Coaster",
+"park": "Lewa Adventure",
+"cp": "White Horse Coaster"
+},
+{
+"id": 2245,
+"name": "Camel Coaster Goku",
+"park": "Nasu Highland Park",
+"cp": "Camel Coaster Goku"
+},
+{
+"id": 2247,
+"name": "Shinpi",
+"park": "Nasu Highland Park",
+"cp": "Shinpi"
+},
+{
+"id": 2249,
+"name": "Woopy Coaster",
+"park": "Nasu Highland Park",
+"cp": "Woopy Coaster"
+},
+{
+"id": 2279,
+"name": "Crazy Skateboard",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Crazy Skateboard (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 2280,
+"name": "Cupid Roller Coaster",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Cupid Roller Coaster"
+},
+{
+"id": 2281,
+"name": "Fast Speed",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Fast Speed"
+},
+{
+"id": 2282,
+"name": "Space Pulley",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Space Pulley"
+},
+{
+"id": 2283,
+"name": "Space Roller Coaster",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Space Roller Coaster"
+},
+{
+"id": 2290,
+"name": "Launch Coaster",
+"park": "Chimelong Paradise",
+"cp": "Launch Coaster (Chimelong Paradise)"
+},
+{
+"id": 2292,
+"name": "W Roller Coaster",
+"park": "Chimelong Paradise",
+"cp": null
+},
+{
+"id": 2301,
+"name": "Fantastic Coaster Rowdy",
+"park": "Hirakata Park",
+"cp": "Fantastic Coaster Rowdy"
+},
+{
+"id": 2302,
+"name": "Korottruck",
+"park": "Hirakata Park",
+"cp": "Korottruck"
+},
+{
+"id": 2314,
+"name": "Dragon",
+"park": "Kijima Kogen",
+"cp": "Dragon (Kijima Kogen)"
+},
+{
+"id": 2318,
+"name": "Super L&S Coaster",
+"park": "Kijima Kogen",
+"cp": "Super L&S Coaster"
+},
+{
+"id": 2319,
+"name": "Big Top",
+"park": "Oriental Heritage (Changsha)",
+"cp": "Big Top"
+},
+{
+"id": 2320,
+"name": "Celestial Gauntlet",
+"park": "Oriental Heritage (Changsha)",
+"cp": "Celestial Gauntlet (Oriental Heritage Hunan)"
+},
+{
+"id": 2323,
+"name": "Stress Express",
+"park": "Oriental Heritage (Ningbo)",
+"cp": "Stress Express (Oriental Heritage Zhejiang)"
+},
+{
+"id": 2353,
+"name": "Mine Train",
+"park": "Colourful Yunnan Paradise",
+"cp": "Mine Train (Colourful Yunnan Paradise)"
+},
+{
+"id": 2421,
+"name": "Inverse Time and Space Roller Coaster",
+"park": "Silk Road Paradise",
+"cp": "Inverse Time and Space Roller Coaster"
+},
+{
+"id": 2423,
+"name": "Super Odyssey Coaster",
+"park": "Silk Road Paradise",
+"cp": "Super Odyssey Coaster"
+},
+{
+"id": 2461,
+"name": "Thunderchariot",
+"park": "Discoveryland",
+"cp": "Thunderchariot"
+},
+{
+"id": 2472,
+"name": "Cycle Coaster",
+"park": "Enakyo Wonderland",
+"cp": "Cycle Coaster (Enakyo Wonderland)"
+},
+{
+"id": 2483,
+"name": "Cloud Shuttle",
+"park": "Fantawild Land (Xiaogan)",
+"cp": "Cloud Shuttle (Fantawild Land)"
+},
+{
+"id": 2484,
+"name": "Invincible Warriors",
+"park": "Fantawild Land (Taizhou)",
+"cp": "Invincible Warriors"
+},
+{
+"id": 2485,
+"name": "Puppy Coaster",
+"park": "Fantawild Land (Taizhou)",
+"cp": "Puppy Coaster (Fantawild Land Taizhou)"
+},
+{
+"id": 2491,
+"name": "Space Mountain VR",
+"park": "Formosan Aboriginal Culture Village",
+"cp": "Space Mountain VR"
+},
+{
+"id": 2510,
+"name": "Go! Go! Banana Coaster",
+"park": "Japan Monkey Park",
+"cp": "Go! Go! Banana Coaster"
+},
+{
+"id": 2512,
+"name": "Monkey Coaster",
+"park": "Japan Monkey Park",
+"cp": "Monkey Coaster"
+},
+{
+"id": 2519,
+"name": "Dragon",
+"park": "Legoland Japan",
+"cp": "Dragon (Legoland Japan)"
+},
+{
+"id": 2520,
+"name": "Dragon's Apprentice",
+"park": "Legoland Japan",
+"cp": "Dragon's Apprentice (Legoland Japan)"
+},
+{
+"id": 2521,
+"name": "Masters of Spinjitsu",
+"park": "Legoland Japan",
+"cp": "Masters of Spinjitzu (Legoland Japan)"
+},
+{
+"id": 2529,
+"name": "Family Roller Coaster",
+"park": "Loca Joy Holiday Theme Park",
+"cp": "Family Roller Coaster (Loca Joy Holiday Theme Park)"
+},
+{
+"id": 2530,
+"name": "Toucan Roller Coaster",
+"park": "Loca Joy Holiday Theme Park",
+"cp": "Toucan Roller Coaster"
+},
+{
+"id": 2542,
+"name": "Steam Coaster Iron Bull",
+"park": "Parque Espana-Shima Spain Village",
+"cp": "Steam Coaster Iron Bull"
+},
+{
+"id": 2557,
+"name": "Let's Go Nailoong",
+"park": "Suzhou Yangcheng Peninsula Theme Park",
+"cp": "Let's Go Nailoong"
+},
+{
+"id": 2559,
+"name": "GP Racers (Left)",
+"park": "Suzuka Circuit",
+"cp": "GP Racers"
+},
+{
+"id": 2605,
+"name": "Cork Screw",
+"park": "Benyland",
+"cp": "Cork Screw"
+},
+{
+"id": 2606,
+"name": "Yagiyama Cyclone",
+"park": "Benyland",
+"cp": "Yagiyama Cyclone"
+},
+{
+"id": 2607,
+"name": "Chupy Coaster",
+"park": "Brazilian Park Washuzan Highland",
+"cp": "Chupy Coaster"
+},
+{
+"id": 2611,
+"name": "Legendary Twin Dragon",
+"park": "Chongqing Sunac Land",
+"cp": "Legendary Twin Dragon"
+},
+{
+"id": 2612,
+"name": "Osprey Mine Train",
+"park": "Chongqing Sunac Land",
+"cp": "Osprey Mine Train"
+},
+{
+"id": 2635,
+"name": "Canal Peak",
+"park": "Fancy City",
+"cp": "Canal Peak"
+},
+{
+"id": 2636,
+"name": "Coaster Rider",
+"park": "Fancy City",
+"cp": "Coaster Rider"
+},
+{
+"id": 2637,
+"name": "Fighter Jet",
+"park": "Fanta Park Glorious Orient (Ganzhou)",
+"cp": "Fighter Jet (Fanta Park Glorious Orient Ganzhou)"
+},
+{
+"id": 2638,
+"name": "Frontline Charge",
+"park": "Fanta Park Glorious Orient (Ganzhou)",
+"cp": "Frontline Charge (Fanta Park Glorious Orient Ganzhou)"
+},
+{
+"id": 2639,
+"name": "DaVinci Ride",
+"park": "Fantasy Valley",
+"cp": "DaVinci Ride"
+},
+{
+"id": 2640,
+"name": "Mad Racers",
+"park": "Fantasy Valley",
+"cp": "Mad Racers"
+},
+{
+"id": 2641,
+"name": "Cloud Shuttle",
+"park": "Fantawild Wonderland",
+"cp": "Cloud Shuttle (Fantawild Wonderland)"
+},
+{
+"id": 2642,
+"name": "Pine Tree Rocket",
+"park": "Fantawild Wonderland",
+"cp": "Pine Tree Rocket (Fantawild Wonderland)"
+},
+{
+"id": 2647,
+"name": "Bullet Train",
+"park": "Gingko Lake Amusement Park",
+"cp": "Bullet Train (Gingko Lake Amusement Park)"
+},
+{
+"id": 2648,
+"name": "Cho-Cho Car",
+"park": "Gingko Lake Amusement Park",
+"cp": "Cho-Cho Car"
+},
+{
+"id": 2649,
+"name": "Children's Coaster",
+"park": "Happy World (Fuzhou)",
+"cp": "Children's Coaster (Happy World)"
+},
+{
+"id": 2650,
+"name": "Motorbike Roller Coaster",
+"park": "Happy World (Nanjing)",
+"cp": "Motorbike Roller Coaster (Happy World)"
+},
+{
+"id": 2651,
+"name": "Hello Kitty Angel Coaster",
+"park": "Harmonyland",
+"cp": "Hello Kitty Angel Coaster (Harmonyland)"
+},
+{
+"id": 2652,
+"name": "Rhythmical Coaster",
+"park": "Harmonyland",
+"cp": "Rhythmical Coaster"
+},
+{
+"id": 2656,
+"name": "Worm Coaster",
+"park": "Hefei Sunac Land",
+"cp": "Worm Coaster (Hefei Sunac Land)"
+},
+{
+"id": 2657,
+"name": "Dragon Race",
+"park": "Huachang Dragon Valley",
+"cp": "Dragon Race (Huachang Dragon Valley)"
+},
+{
+"id": 2658,
+"name": "Dragon in the Jungle",
+"park": "Huachang Dragon Valley",
+"cp": "Dragon in the Jungle"
+},
+{
+"id": 2675,
+"name": "Hurry Coaster",
+"park": "Kobe Fruit and Flower Park",
+"cp": "Hurry Coaster"
+},
+{
+"id": 2676,
+"name": "Jet Coaster",
+"park": "Kobe Fruit and Flower Park",
+"cp": "Jet Coaster (Kobe Fruit and Flower Park)"
+},
+{
+"id": 2685,
+"name": "Dragon",
+"park": "Legoland Korea",
+"cp": "Dragon (Legoland Korea)"
+},
+{
+"id": 2686,
+"name": "Masters of Spinjitzu",
+"park": "Legoland Korea",
+"cp": "Masters of Spinjitzu"
+},
+{
+"id": 2690,
+"name": "Mine Express",
+"park": "Lihpao Land",
+"cp": "Mine Express (Lihpao Land)"
+},
+{
+"id": 2721,
+"name": "Battle of Blue Fire",
+"park": "Quancheng Euro Park",
+"cp": "Battle of Blue Fire"
+},
+{
+"id": 2727,
+"name": "Dragon Legend",
+"park": "Romon U-Park",
+"cp": "Dragon Legend"
+},
+{
+"id": 2728,
+"name": "Euro Express",
+"park": "Romon U-Park",
+"cp": "Euro Express"
+},
+{
+"id": 2842,
+"name": "Stress Express",
+"park": "Fantawild Adventure (Zhengzhou)",
+"cp": "Stress Express (Fantawild Adventure)"
+},
+{
+"id": 2848,
+"name": "Barracuda",
+"park": "Fuli Ocean Happy World",
+"cp": "Whale Breaking the Sky Roller Coaster"
+},
+{
+"id": 2867,
+"name": "Wood Land Jet Coaster",
+"park": "Hitachi Seaside Park",
+"cp": "Wood Land Jet Coaster"
+},
+{
+"id": 2869,
+"name": "Time Travel",
+"park": "Hot Go Park - Happy Jungle World",
+"cp": "Time Travel"
+},
+{
+"id": 2870,
+"name": "Roller Coaster",
+"park": "Hotel Atlantis Ikutama",
+"cp": "Roller Coaster (Hotel Atlantis Ikutama)"
+},
+{
+"id": 2871,
+"name": "Panorama Rush",
+"park": "Huis Ten Bosch",
+"cp": "Panorama Rush"
+},
+{
+"id": 2873,
+"name": "Spinning Coaster",
+"park": "Ikoma Skyland",
+"cp": "Spinning Coaster (Ikoma Skyland)"
+},
+{
+"id": 2876,
+"name": "Kids Coaster",
+"park": "Izu Granpal Park",
+"cp": "Kids Coaster (Izu Granpal Park)"
+},
+{
+"id": 2879,
+"name": "Wooden Dragons Roller Coaster",
+"park": "Jinan Sunac Land",
+"cp": "Wooden Dragons Roller Coaster"
+},
+{
+"id": 2885,
+"name": "See Through Coaster",
+"park": "Kamine Park",
+"cp": "See Through Coaster"
+},
+{
+"id": 2897,
+"name": "Aqua Wind",
+"park": "Lagunasia",
+"cp": "Aqua Wind"
+},
+{
+"id": 2904,
+"name": "Hello Kitty Angel Coaster",
+"park": "Lina World",
+"cp": "Hello Kitty Angel Coaster (Lina World)"
+},
+{
+"id": 2927,
+"name": "Music Go-Star",
+"park": "Miroku no Sato",
+"cp": "Music Coaster"
+},
+{
+"id": 2950,
+"name": "Flying Dragon",
+"park": "Oriental Legend",
+"cp": "Flying Dragon (Oriental Legend)"
+},
+{
+"id": 2969,
+"name": "Pinestar",
+"park": "Porto Europa",
+"cp": "Pinestar"
+},
+{
+"id": 2985,
+"name": "Shark Coaster",
+"park": "Sanya Haichang Fantasy Town",
+"cp": "Shark Coaster (Sanya Haichang Fantasy Town)"
+},
+{
+"id": 2986,
+"name": "Rush Out of Yulin Stronghold",
+"park": "Sanya Silk Road Happy World",
+"cp": "Rush Out of Coconut Grove Village"
+},
+{
+"id": 2993,
+"name": "Pirates Island Typhoon",
+"park": "Shibamasa World",
+"cp": "Pirates Island Typhoon"
+},
+{
+"id": 2994,
+"name": "Navel Coaster",
+"park": "Shibukawa Skyland",
+"cp": "Navel Coaster"
+},
+{
+"id": 2995,
+"name": "Spinning Coaster",
+"park": "Shimizu Marina Circus",
+"cp": "Spinning Coaster (Shimizu Marina Circus)"
+},
+{
+"id": 3006,
+"name": "Family Thriller",
+"park": "Sunac Land Chengdu",
+"cp": "Family Thriller"
+},
+{
+"id": 3013,
+"name": "Mini Coaster",
+"park": "Sweets Hotel Ikebukuro",
+"cp": "Mini Coaster (Sweets Hotel Ikebukuro)"
+},
+{
+"id": 3017,
+"name": "4 Ring Roller Coaster",
+"park": "Taolin Happy World",
+"cp": "4 Ring Roller Coaster (Taolin Happy World)"
+},
+{
+"id": 3027,
+"name": "Butaten Kids Coaster",
+"park": "Tokyo German Village",
+"cp": "Butaten Kids Coaster"
+},
+{
+"id": 3039,
+"name": "Jet Coaster",
+"park": "Utsunomiya Zoo",
+"cp": "Jet Coaster (Utsunomiya Zoo)"
+},
+{
+"id": 3050,
+"name": "Rapid Roller Coaster",
+"park": "Wuhan Zhongshan Park",
+"cp": "Boomerang (Wuhan Zhongshan Park)"
+},
+{
+"id": 3051,
+"name": "Buddhism Boundless",
+"park": "Xiyou World of Adventure",
+"cp": "Buddhism Boundless"
+},
+{
+"id": 3052,
+"name": "Bravest Warrior Roller Coaster",
+"park": "Xuzhou Paradise",
+"cp": "Bravest Warrior Roller Coaster"
+},
+{
+"id": 3053,
+"name": "Speed Roller Coaster",
+"park": "Yancheng Chun-Qiu Land",
+"cp": "Speed Roller Coaster"
+},
+{
+"id": 3057,
+"name": "Fire Mountain",
+"park": "Zigong Fantawild Dinosaur Kingdom",
+"cp": "Fire Mountain"
+},
+{
+"id": 3062,
+"name": "Stress Express",
+"park": "Oriental Heritage (Jinan)",
+"cp": "Stress Express (Oriental Heritage Shandong)"
+},
+{
+"id": 3063,
+"name": "Jungle Trailblazer",
+"park": "Oriental Heritage (Ningbo)",
+"cp": "Jungle Trailblazer (Oriental Heritage Zhejiang)"
+},
+{
+"id": 3065,
+"name": "Stress Express",
+"park": "Oriental Heritage (Wuhu)",
+"cp": "Stress Express (Oriental Heritage Anhui)"
+},
+{
+"id": 3085,
+"name": "Flying Dragon",
+"park": "Discoveryland",
+"cp": "Flying Dragon (Discoveryland, opened 2006)"
+},
+{
+"id": 3093,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Zhuzhou)",
+"cp": "Flare Meteor (Fantawild Adventure Hunan)"
+},
+{
+"id": 3094,
+"name": "Jungle Trailblazer",
+"park": "Fantawild Dreamland (Zhuzhou)",
+"cp": "Jungle Trailblazer (Fantawild Dreamland Shifeng)"
+},
+{
+"id": 3100,
+"name": "Coastal Ant",
+"park": "Happy Valley (Shanghai)",
+"cp": "Coastal Ant"
+},
+{
+"id": 3103,
+"name": "Coaster Adventures",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Coaster Adventures"
+},
+{
+"id": 3107,
+"name": "Mini Coaster",
+"park": "Happy Valley (Tianjin)",
+"cp": "Mini Coaster (Happy Valley)"
+},
+{
+"id": 3109,
+"name": "Unnamed Surf Coaster",
+"park": "Happy Valley (Shanghai)",
+"cp": "Unnamed Surf Coaster"
+},
+{
+"id": 3111,
+"name": "Labyrinth",
+"park": "Himeji Central Park",
+"cp": "Labyrinth"
+},
+{
+"id": 3128,
+"name": "Soaring Dragon & Dancing Phoenix",
+"park": "Nanchang Sunac Land",
+"cp": "Soaring Dragon & Dancing Phoenix"
+},
+{
+"id": 3132,
+"name": "Fruitworm Coaster",
+"park": "Oriental Heritage (Xiamen)",
+"cp": "Worm Around (Fantawild Dreamland Xiamen)"
+},
+{
+"id": 3149,
+"name": "Rex’s Racer",
+"park": "Shanghai Disneyland",
+"cp": "Rex's Racer"
+},
+{
+"id": 3150,
+"name": "Unknown",
+"park": "Shanghai Disneyland",
+"cp": "Unknown Spider-Man Roller Coaster (Shanghai Disneyland)"
+},
+{
+"id": 3169,
+"name": "Surf's Up! Duck Duck Goose",
+"park": "Wuxi Sunac Land",
+"cp": "Surf's Up! Duck Duck Goose"
+},
+{
+"id": 3172,
+"name": "Puppy Coaster",
+"park": "Fantawild Land (Xiaogan)",
+"cp": "Puppy Coaster (Fantawild Land Hubei)"
+},
+{
+"id": 3190,
+"name": "Family Coaster",
+"park": "Happy Valley (Chongqing)",
+"cp": "Family Coaster (Happy Valley Chongqing)"
+},
+{
+"id": 3193,
+"name": "Monte Carlo Track",
+"park": "Happy Valley (Chongqing)",
+"cp": "Monte Carlo Track"
+},
+{
+"id": 3199,
+"name": "Giant Revolution",
+"park": "Lotte World Adventure Busan - Magic Forest",
+"cp": "Giant Revolution"
+},
+{
+"id": 3200,
+"name": "Giant Splash",
+"park": "Lotte World Adventure Busan - Magic Forest",
+"cp": "Giant Splash (Lotte World Adventure Busan - Magic Forest)"
+},
+{
+"id": 3201,
+"name": "Mysterious Cookie Train",
+"park": "Lotte World Adventure Busan - Magic Forest",
+"cp": "Mysterious Cookie Train"
+},
+{
+"id": 3207,
+"name": "Unknown",
+"park": "Moku Sphere",
+"cp": "Unknown (Moku Sphere Straddle Coaster)"
+},
+{
+"id": 3215,
+"name": "Little Adventure",
+"park": "Wakayama Adventure World",
+"cp": "Little Adventure"
+},
+{
+"id": 3223,
+"name": "Dragon",
+"park": "Legoland Shanghai",
+"cp": "Dragon (Legoland Shanghai)"
+},
+{
+"id": 3232,
+"name": "Forest Adventure",
+"park": "Robotland",
+"cp": "Forest Adventure"
+},
+{
+"id": 3233,
+"name": "Splash Chute Ride",
+"park": "Robotland",
+"cp": "Splash Chute Ride"
+},
+{
+"id": 3234,
+"name": "Thunderbolt",
+"park": "Robotland",
+"cp": "Thunderbolt (Robotland)"
+},
+{
+"id": 3240,
+"name": "Bush Express",
+"park": "Chimelong Qingyuan International Forest Resort",
+"cp": "Bush Express"
+},
+{
+"id": 3241,
+"name": "Gold Mine Coaster",
+"park": "Chimelong Qingyuan International Forest Resort",
+"cp": "Gold Mine Coaster (Chimelong Qingyuan International Forest Resort)"
+},
+{
+"id": 3248,
+"name": "Stress Express",
+"park": "Fantawild Dreamland (Xiamen)",
+"cp": "Stress Express (Fantawild Dreamland Fujian)"
+},
+{
+"id": 3249,
+"name": "Terror Twister",
+"park": "Fantawild Dreamland (Xiamen)",
+"cp": "Terror Twister (Fantawild Dreamland)"
+},
+{
+"id": 3255,
+"name": "Crazy Waves",
+"park": "Guangzhou Sunac Land",
+"cp": "Crazy Waves"
+},
+{
+"id": 3256,
+"name": "Garden Fantasy",
+"park": "Guangzhou Sunac Land",
+"cp": "Garden Fantasy"
+},
+{
+"id": 3266,
+"name": "Big LEGO Coaster",
+"park": "Legoland Shenzhen",
+"cp": "Big LEGO Coaster (Legoland Shenzhen)"
+},
+{
+"id": 3267,
+"name": "Unknown",
+"park": "Legoland Shenzhen",
+"cp": "Unknown Wing Coaster (Legoland Shenzhen)"
+},
+{
+"id": 3300,
+"name": "Crazy Skaters",
+"park": "Shengming Universal City",
+"cp": "Crazy Skaters"
+},
+{
+"id": 3301,
+"name": "Sky Roller Coaster",
+"park": "Shengming Universal City",
+"cp": "Sky Roller Coaster"
+},
+{
+"id": 3336,
+"name": "Running Into The Sky",
+"park": "China Hiin City",
+"cp": "Running Into The Sky"
+},
+{
+"id": 3342,
+"name": "Cool Roller Coaster",
+"park": "Dalad Xiangshawan Tourist Area",
+"cp": "Cool Roller Coaster"
+},
+{
+"id": 3367,
+"name": "Shockwave Riders",
+"park": "Guangzhou Joypolis",
+"cp": "Shockwave Riders"
+},
+{
+"id": 3368,
+"name": "Dragon Flight",
+"park": "Happiness Expert",
+"cp": "Dragon Flight (Happiness Expert)"
+},
+{
+"id": 3472,
+"name": "Tilt Track Coaster",
+"park": "Wowstock Happy Island",
+"cp": "Tilt Track Coaster (Wowstock Happy Island)"
+},
+{
+"id": 3474,
+"name": "Jungle Flying Mouse",
+"park": "Xiaoyaojin Park",
+"cp": "Jungle Flying Mouse"
+},
+{
+"id": 3475,
+"name": "Pterosaur Flying",
+"park": "Zhoukou Dino Park",
+"cp": "Pterosaur Flying"
+},
+{
+"id": 3488,
+"name": "Flying Coaster",
+"park": "Amazing World",
+"cp": "Flying Coaster (Amazing World)"
+},
+{
+"id": 3489,
+"name": "Happy Trip",
+"park": "Amazing World",
+"cp": "Happy Trip (Amazing World)"
+},
+{
+"id": 3491,
+"name": "Speed Mouse",
+"park": "Amazing World",
+"cp": "Speed Mouse (Amazing World)"
+},
+{
+"id": 3497,
+"name": "Jet Screw Coaster",
+"park": "Asahiyama Zoo",
+"cp": "Jet Screw Coaster"
+},
+{
+"id": 3512,
+"name": "Dragon Coaster",
+"park": "Biwako Tower",
+"cp": "Dragon Coaster (Biwako Tower)"
+},
+{
+"id": 3513,
+"name": "Jet Coaster",
+"park": "Biwako Tower",
+"cp": "Jet Coaster (Biwako Tower)"
+},
+{
+"id": 3540,
+"name": "Unknown",
+"park": "Chongqing Amusement Park",
+"cp": "Unknown (Chongqing Amusement Park)"
+},
+{
+"id": 3558,
+"name": "Jungle Flying Squirrel",
+"park": "Country Garden Farm",
+"cp": "Jungle Flying Squirrel (Country Garden Farm)"
+},
+{
+"id": 3559,
+"name": "Outer Space Flying Car",
+"park": "Country Garden Farm",
+"cp": "Outer Space Flying Car (Country Garden Farm)"
+},
+{
+"id": 3560,
+"name": "Spinning Yacht",
+"park": "Crab Island Children's Theme Park",
+"cp": "Spinning Yacht (Crab Island Children's Theme Park)"
+},
+{
+"id": 3573,
+"name": "Sounding Roller Coaster",
+"park": "Double Stream Park",
+"cp": "Sounding Roller Coaster (Double Stream Park)"
+},
+{
+"id": 3595,
+"name": "Fujin Raijin II",
+"park": "Expoland",
+"cp": "Fujin Raijin II"
+},
+{
+"id": 3596,
+"name": "Rotary Jungle Mouse",
+"park": "Expoland",
+"cp": "Rotary Jungle Mouse"
+},
+{
+"id": 3597,
+"name": "Space Salamander",
+"park": "Expoland",
+"cp": "Space Salamander"
+},
+{
+"id": 3609,
+"name": "Stingray",
+"park": "Ferris Wheel Park",
+"cp": "Stingray (Ferris Wheel Park)"
+},
+{
+"id": 3617,
+"name": "Spiral",
+"park": "Formosa Fun Coast",
+"cp": "Spiral"
+},
+{
+"id": 3635,
+"name": "Jet Sleigh",
+"park": "Fushimi Momoyama Castle Land",
+"cp": "Jet Sleigh (Fushimi Momoyama Castle Land)"
+},
+{
+"id": 3644,
+"name": "Broken Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Broken Roller Coaster"
+},
+{
+"id": 3646,
+"name": "Fruitworm Pulley",
+"park": "Hangzhou Children's Park",
+"cp": "Fruitworm Pulley"
+},
+{
+"id": 3647,
+"name": "Suspended Coaster",
+"park": "Hangzhou Paradise",
+"cp": "Suspended Coaster (Hangzhou Paradise)"
+},
+{
+"id": 3650,
+"name": "Flight of the Phoenix",
+"park": "Harborland",
+"cp": "Flight of the Phoenix"
+},
+{
+"id": 3658,
+"name": "Fruit Worm Coaster",
+"park": "Huagudeng Carnival",
+"cp": "Fruit Worm Coaster (Huagudeng Carnival)"
+},
+{
+"id": 3674,
+"name": "Seven Ring Suspended Looping Coaster",
+"park": "Jinling Happy World",
+"cp": "Seven Ring Suspended Looping Coaster"
+},
+{
+"id": 3675,
+"name": "Surfing Boat",
+"park": "Jinling Happy World",
+"cp": "Surfing Boat"
+},
+{
+"id": 3679,
+"name": "Rail Chase: The Ride",
+"park": "Joypolis H. Factory",
+"cp": "Rail Chase: The Ride (Joypolis H. Factory)"
+},
+{
+"id": 3681,
+"name": "Loop Coaster",
+"park": "Kappapia",
+"cp": "Loop Coaster (Kappapia)"
+},
+{
+"id": 3682,
+"name": "Wild Mouse",
+"park": "Kariya-shi Kotsu Jido Yuen",
+"cp": "Wild Mouse (Kariya-shi Kotsu Jido Yuen)"
+},
+{
+"id": 3693,
+"name": "Wood Coaster",
+"park": "Knight Valley",
+"cp": null
+},
+{
+"id": 3696,
+"name": "Munich Autobahn",
+"park": "Kobe Portopialand",
+"cp": "Munich Autobahn"
+},
+{
+"id": 3728,
+"name": "Dolphin",
+"park": "Misaki Park",
+"cp": "Dolphin"
+},
+{
+"id": 3732,
+"name": "Jet Coaster",
+"park": "Nango Fisheries Center",
+"cp": "Jet Coaster (Nango Fisheries Center)"
+},
+{
+"id": 3733,
+"name": "Crazy Roller Coaster",
+"park": "Nanhu Amusement Park",
+"cp": "Crazy Roller Coaster (Nanhu Amusement Park)"
+},
+{
+"id": 3734,
+"name": "Terror Twister",
+"park": "Nantong Adventure Land",
+"cp": "Terror Twister (Nantong Adventure Land)"
+},
+{
+"id": 3736,
+"name": "Bobsleigh",
+"park": "Nara Dreamland",
+"cp": "Bobsleigh (Nara Dreamland)"
+},
+{
+"id": 3737,
+"name": "Kid's Coaster",
+"park": "Nara Dreamland",
+"cp": "Kid's Coaster"
+},
+{
+"id": 3743,
+"name": "Dangai",
+"park": "Odakyu Gotemba Family Land",
+"cp": null
+},
+{
+"id": 3744,
+"name": "Adventure Coaster",
+"park": "Odakyu Mukogaoka Yuen",
+"cp": "Adventure Coaster"
+},
+{
+"id": 3745,
+"name": "Super Roller Coaster DIOS",
+"park": "Odakyu Mukogaoka Yuen",
+"cp": "Super Roller Coaster DIOS"
+},
+{
+"id": 3754,
+"name": "W Face Coaster",
+"park": "Oyama Yuenchi",
+"cp": "W Face Coaster"
+},
+{
+"id": 3778,
+"name": "Unknown",
+"park": "Phoenix Island Playground",
+"cp": "Roller Coaster (Phoenix Island Playground)"
+},
+{
+"id": 3860,
+"name": "Hurricane Coaster",
+"park": "Sendai Highland",
+"cp": "Hurricane Coaster"
+},
+{
+"id": 3861,
+"name": "Mad Mouse",
+"park": "Sendai Highland",
+"cp": "Mad Mouse (Sendai Highland)"
+},
+{
+"id": 3863,
+"name": "Music Coaster feat. Violet",
+"park": "Shanghai Joypolis",
+"cp": "Music Coaster feat. Violet"
+},
+{
+"id": 3878,
+"name": "Black Hole Scramble",
+"park": "Space World",
+"cp": "Black Hole Scramble"
+},
+{
+"id": 3880,
+"name": "Clipper",
+"park": "Space World",
+"cp": "Clipper (Space World)"
+},
+{
+"id": 3899,
+"name": "Launch Roller Coaster",
+"park": "Sun Tzu Cultural Park",
+"cp": "Launch Roller Coaster"
+},
+{
+"id": 3903,
+"name": "Wave Coaster",
+"park": "Takarazuka Garden Fields",
+"cp": "Wave Coaster"
+},
+{
+"id": 3904,
+"name": "Canadian Jet Rider",
+"park": "Tama Tech Motopia",
+"cp": "Canadian Jet Rider"
+},
+{
+"id": 3906,
+"name": "Slope Car",
+"park": "Tegarayama Yuen",
+"cp": "Slope Car"
+},
+{
+"id": 3907,
+"name": "Summer Coaster",
+"park": "Teine Olympia",
+"cp": "Summer Coaster"
+},
+{
+"id": 3910,
+"name": "Jungle Mouse",
+"park": "Tianjin Amusement Park",
+"cp": "Jungle Mouse (Tianjin Amusement Park)"
+},
+{
+"id": 3911,
+"name": "Roller Coaster",
+"park": "Tianjin Shuishang Park",
+"cp": "Roller Coaster (Tianjin Shuishang Park)"
+},
+{
+"id": 3914,
+"name": "Hayabusa",
+"park": "Tokyo Summerland",
+"cp": "Hayabusa"
+},
+{
+"id": 3915,
+"name": "Tornado",
+"park": "Tokyo Summerland",
+"cp": "Tornado (Tokyo Summerland)"
+},
+{
+"id": 3918,
+"name": "Blauer Enzian",
+"park": "Toshimaen",
+"cp": "Blauer Enzian (Toshimaen)"
+},
+{
+"id": 3921,
+"name": "Mini Cyclone",
+"park": "Toshimaen",
+"cp": "Mini Cyclone (Toshimaen)"
+},
+{
+"id": 3923,
+"name": "Coaster",
+"park": "Toyohashi Non Hoi Park",
+"cp": "Coaster (Toyohashi Non Hoi Park)"
+},
+{
+"id": 3935,
+"name": "U-shaped Roller Coaster",
+"park": "Victory Kingdom",
+"cp": "U-shaped Roller Coaster"
+},
+{
+"id": 3972,
+"name": "Harpy",
+"park": "Xishuangbanna Sunac Land",
+"cp": "Harpy"
+},
+{
+"id": 3973,
+"name": "Hydro Racer",
+"park": "Xishuangbanna Sunac Land",
+"cp": "Hydro Racer (Xishuangbanna Sunac Land)"
+},
+{
+"id": 3976,
+"name": "Shuttle Loop",
+"park": "Yokohama Dreamland",
+"cp": "Shuttle Loop (Yokohama Dreamland)"
+},
+{
+"id": 3978,
+"name": "Sounding Roller Coaster",
+"park": "Yuncheng Shundi Mausoleum Scenic Area",
+"cp": "Sounding Roller Coaster (Yuncheng Shundi Mausoleum Scenic Area)"
+},
+{
+"id": 3981,
+"name": "Stress Express",
+"park": "Fantawild Dreamland (Zhuzhou)",
+"cp": "Stress Express (Fantawild Dreamland Hunan)"
+},
+{
+"id": 3985,
+"name": "Ocean Adventure",
+"park": "Happy Valley (Nanjing)",
+"cp": null
+},
+{
+"id": 3988,
+"name": "Phantom Moto",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Phantom Moto"
+},
+{
+"id": 3990,
+"name": "Crazy Scooter",
+"park": "Happy Valley (Wuhan)",
+"cp": "Crazy Scooter"
+},
+{
+"id": 3991,
+"name": "Star Trek",
+"park": "Happy Valley (Wuhan)",
+"cp": "Star Trek"
+},
+{
+"id": 4043,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure",
+"cp": "Flare Meteor (Fantawild Adventure Anhui)"
+},
+{
+"id": 4044,
+"name": "Hanging Pulley",
+"park": "Fantawild Adventure",
+"cp": "Hanging Pulley (Fantawild Adventure Anhui)"
+},
+{
+"id": 4067,
+"name": "Boomerang",
+"park": "Tokyo Dome City",
+"cp": "Boomerang (Tokyo Dome City)"
+},
+{
+"id": 4082,
+"name": "New York Getaway",
+"park": "Neo Geo World Tokyo Bayside",
+"cp": "New York Getaway"
+},
+{
+"id": 4109,
+"name": "Gliding Dragon",
+"park": "Water Garden",
+"cp": "Gliding Dragon (Water Garden)"
+},
+{
+"id": 4169,
+"name": "Family Roller Coaster",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Family Roller Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4171,
+"name": "Fruit Worm Coaster",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Fruit Worm Coaster (Beijing Shijingshan Amusement Park)"
+},
+{
+"id": 4172,
+"name": "Jurassic Adventure",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Jurassic Adventure"
+},
+{
+"id": 4178,
+"name": "Stacked Roller Coaster",
+"park": "Beijing Shijingshan Amusement Park",
+"cp": "Stacked Roller Coaster"
+},
+{
+"id": 4264,
+"name": "Jet Coaster",
+"park": "Enakyo Wonderland",
+"cp": "Jet Coaster (Enakyo Wonderland)"
+},
+{
+"id": 4265,
+"name": "Space Coaster",
+"park": "Enakyo Wonderland",
+"cp": "Space Coaster (Enakyo Wonderland)"
+},
+{
+"id": 4272,
+"name": "Jungle Mouse",
+"park": "Everland",
+"cp": "Jungle Mouse (Everland)"
+},
+{
+"id": 4291,
+"name": "Giant Coaster",
+"park": "Fuji-Q Highland",
+"cp": "Giant Coaster (Fuji-Q Highland)"
+},
+{
+"id": 4292,
+"name": "Double Loop",
+"park": "Fuji-Q Highland",
+"cp": "Double Loop (Fuji-Q Highland)"
+},
+{
+"id": 4303,
+"name": "Vertical Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Vertical Roller Coaster"
+},
+{
+"id": 4308,
+"name": "Jungle Mouse",
+"park": "Gyeongju World",
+"cp": "Space Tour (Gyeongju World)"
+},
+{
+"id": 4309,
+"name": "Space 2000",
+"park": "Gyeongju World",
+"cp": "Space 2000"
+},
+{
+"id": 4311,
+"name": "Western Loop",
+"park": "Hamanako Pal Pal",
+"cp": "Western Loop"
+},
+{
+"id": 4319,
+"name": "Dueling Dragons (Green)",
+"park": "Guangzhou Sunac Land",
+"cp": "Guangzhou Sunac Land#Dueling Dragons"
+},
+{
+"id": 4320,
+"name": "Dueling Dragons (Red)",
+"park": "Guangzhou Sunac Land",
+"cp": "Guangzhou Sunac Land#Dueling Dragons"
+},
+{
+"id": 4327,
+"name": "Through the Ring",
+"park": "Huachang Dragon Valley",
+"cp": "Through the Ring"
+},
+{
+"id": 4329,
+"name": "Sky Loop",
+"park": "Ikoma Skyland",
+"cp": "Sky Loop (Ikoma Skyland)"
+},
+{
+"id": 4339,
+"name": "Atomic Coaster",
+"park": "Japan Monkey Park",
+"cp": "Atomic Coaster (Japan Monkey Park)"
+},
+{
+"id": 4340,
+"name": "Jet Coaster",
+"park": "Japan Monkey Park",
+"cp": "Jet Coaster"
+},
+{
+"id": 4343,
+"name": "Journey to the Stars",
+"park": "Jinling Happy World",
+"cp": "Journey to the Stars"
+},
+{
+"id": 4399,
+"name": "Dragon’s Spine",
+"park": "Lewa Adventure",
+"cp": null
+},
+{
+"id": 4400,
+"name": "Scream Valley Train",
+"park": "Lewa Adventure",
+"cp": "Scream Valley Train"
+},
+{
+"id": 4401,
+"name": "Sky Swirl",
+"park": "Lewa Adventure",
+"cp": "Sky Swirl"
+},
+{
+"id": 4402,
+"name": "Unknown",
+"park": "Lihpao Land",
+"cp": null
+},
+{
+"id": 4450,
+"name": "Dragon",
+"park": "Nasu Highland Park",
+"cp": "Dragon (Nasu Highland Park)"
+},
+{
+"id": 4451,
+"name": "High Loop Coaster",
+"park": "Nasu Highland Park",
+"cp": "High Loop Coaster"
+},
+{
+"id": 4452,
+"name": "Lightning Coaster",
+"park": "Nasu Highland Park",
+"cp": "Lightning Coaster (Nasu Highland Park)"
+},
+{
+"id": 4454,
+"name": "Speed Bobsleigh",
+"park": "Nasu Highland Park",
+"cp": "Speed Bobsleigh"
+},
+{
+"id": 4537,
+"name": "Dolphin Coaster",
+"park": "Sea Paradise",
+"cp": "Dolphin Coaster (Sea Paradise)"
+},
+{
+"id": 4539,
+"name": "Junior Roller Coaster",
+"park": "Seibuen Yuenchi",
+"cp": "Junior Roller Coaster (Seibuen Yuenchi)"
+},
+{
+"id": 4582,
+"name": "Zaturn",
+"park": "Space World",
+"cp": "Space World#Zaturn"
+},
+{
+"id": 4591,
+"name": "All Speeds",
+"park": "Sunac Land Chengdu",
+"cp": "All Speeds"
+},
+{
+"id": 4609,
+"name": "Loop Coaster",
+"park": "Tojoko Toy Kingdom",
+"cp": "Loop Coaster (Tojoko Toy Kingdom)"
+},
+{
+"id": 4610,
+"name": "2 Way Coaster",
+"park": "Tokyo Dome City",
+"cp": "2 Way Coaster"
+},
+{
+"id": 4611,
+"name": "Geopanic",
+"park": "Tokyo Dome City",
+"cp": "Geopanic"
+},
+{
+"id": 4613,
+"name": "Ultra Twister",
+"park": "Tokyo Dome City",
+"cp": "Ultra Twister (Tokyo Dome City)"
+},
+{
+"id": 4655,
+"name": "Jungle Walk",
+"park": "Hot Go Park - Happy Jungle World",
+"cp": null
+},
+{
+"id": 4656,
+"name": "Light-Speed Coaster",
+"park": "Hot Go Park - Happy Jungle World",
+"cp": null
+},
+{
+"id": 4657,
+"name": "Forest Slide",
+"park": "Hot Go Park - Happy Jungle World",
+"cp": null
+},
+{
+"id": 4658,
+"name": "Mine Train",
+"park": "Hot Go Park - Happy Jungle World",
+"cp": null
+},
+{
+"id": 4659,
+"name": "Unknown (B&M Wing)",
+"park": "Hot Go Dreamworld",
+"cp": "Unknown B&M Wing Coaster (Hot Go Dreamworld)"
+},
+{
+"id": 4660,
+"name": "Unknown (B&M Hyper)",
+"park": "Hot Go Dreamworld",
+"cp": "Unknown B&M Hyper Coaster (Hot Go Dreamworld)"
+},
+{
+"id": 4661,
+"name": "Unknown",
+"park": "Hot Go Dreamworld",
+"cp": null
+},
+{
+"id": 4702,
+"name": "Roller Coaster",
+"park": "Okinawa Island Park",
+"cp": "Roller Coaster (Okinawa Island Park)"
+},
+{
+"id": 4728,
+"name": "Diggy & Daggy's Tram Coaster",
+"park": "Tobu Zoo",
+"cp": "Tobu Zoo Park#Diggy & Daggy's Tram Coaster"
+},
+{
+"id": 4779,
+"name": "Family Gravity Coaster",
+"park": "Chimelong Paradise",
+"cp": "Chimelong Paradise#Family Gravity Coaster"
+},
+{
+"id": 4798,
+"name": "Wave Coaster",
+"park": "Dazaifu Amusement Park",
+"cp": "Dazaifu Amusement Park#Wave Coaster"
+},
+{
+"id": 4808,
+"name": "Family Coaster",
+"park": "Expoland",
+"cp": "Expoland#Family Coaster"
+},
+{
+"id": 4809,
+"name": "Mini Coaster",
+"park": "Expoland",
+"cp": "Expoland#Mini Coaster"
+},
+{
+"id": 4810,
+"name": "Orochi",
+"park": "Expoland",
+"cp": "Expoland#Orochi"
+},
+{
+"id": 4818,
+"name": "Space Vehicle",
+"park": "Fantawild Adventure",
+"cp": "Fantawild Adventure (Anhui)#Space Vehicle"
+},
+{
+"id": 4819,
+"name": "Pine Tree Rocket",
+"park": "Fantawild Land (Taizhou)",
+"cp": "Fantawild Land (Taizhou)#Pine Tree Rocket"
+},
+{
+"id": 4820,
+"name": "Turbo Dino",
+"park": "Fantawild Land (Xiaogan)",
+"cp": "Fantawild Land (Hubei)#Turbo Dino"
+},
+{
+"id": 4821,
+"name": "Puppy Coaster",
+"park": "Fantawild Wonderland",
+"cp": "Fantawild Wonderland#Puppy Coaster"
+},
+{
+"id": 4843,
+"name": "Eleven Ring Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Eleven Ring Roller Coaster"
+},
+{
+"id": 4844,
+"name": "Family Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Family Roller Coaster"
+},
+{
+"id": 4845,
+"name": "Hanging Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Hanging Roller Coaster"
+},
+{
+"id": 4846,
+"name": "Mine Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Mine Roller Coaster"
+},
+{
+"id": 4847,
+"name": "Motorcycle Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Motorcycle Roller Coaster"
+},
+{
+"id": 4848,
+"name": "Super Roller Coaster",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Super Roller Coaster"
+},
+{
+"id": 4849,
+"name": "Train Spin Type Trochlear",
+"park": "Great Xingdong Tourist World",
+"cp": "Great Xingdong Tourist World#Train Spin Type Trochlear"
+},
+{
+"id": 4851,
+"name": "Mini Coaster",
+"park": "Hamanako Pal Pal",
+"cp": "Hamanako Pal Pal#Mini Coaster"
+},
+{
+"id": 4852,
+"name": "Harvest Time",
+"park": "Happy Valley (Beijing)",
+"cp": "Happy Valley (Beijing)#Harvest Time"
+},
+{
+"id": 4853,
+"name": "Baby Coaster",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Happy Valley (Shenzhen)#Baby Coaster"
+},
+{
+"id": 4854,
+"name": "Gold Mine Train",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Happy Valley (Shenzhen)#Gold Mine Train"
+},
+{
+"id": 4855,
+"name": "Machu Picchu Maze City",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Window of the World (Guangdong)#Machu Picchu Maze City"
+},
+{
+"id": 4857,
+"name": "Unknown",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Happy Valley (Shenzhen)#Unknown Launch Coaster"
+},
+{
+"id": 4858,
+"name": "Wild Elfin",
+"park": "Happy Valley (Shenzhen)",
+"cp": "Happy Valley (Shenzhen)#Wild Elfin"
+},
+{
+"id": 4859,
+"name": "Battle of Jungle King",
+"park": "Hefei Sunac Land",
+"cp": "Hefei Sunac Land#Battle of Jungle King"
+},
+{
+"id": 4860,
+"name": "Go! Go! Jet",
+"park": "Himeji Central Park",
+"cp": "Himeji Central Park#Camelback Jetcoaster"
+},
+{
+"id": 4863,
+"name": "Sky Rail Coaster ~Gale~",
+"park": "Huis Ten Bosch",
+"cp": "Huis Ten Bosch#Sky Rail Coaster ~Gale~"
+},
+{
+"id": 4871,
+"name": "Mini Coaster",
+"park": "Kijima Kogen",
+"cp": "Kijima Kogen#Mini Coaster"
+},
+{
+"id": 4892,
+"name": "Fiesta Express",
+"park": "Me World",
+"cp": "Me World#Fiesta Express"
+},
+{
+"id": 4896,
+"name": "Child Coaster",
+"park": "Misaki Park",
+"cp": "Misaki Park#Child Coaster"
+},
+{
+"id": 4897,
+"name": "Jet Coaster",
+"park": "Misaki Park",
+"cp": "Misaki Park#Jet Coaster"
+},
+{
+"id": 4898,
+"name": "Mad Mouse",
+"park": "Misaki Park",
+"cp": "Misaki Park#Mad Mouse"
+},
+{
+"id": 4906,
+"name": "Convoy Race",
+"park": "Nara Dreamland",
+"cp": "Nara Dreamland#Convoy Race"
+},
+{
+"id": 4907,
+"name": "Fantasy Coaster",
+"park": "Nara Dreamland",
+"cp": "Nara Dreamland#Fantasy Coaster"
+},
+{
+"id": 4908,
+"name": "Jungle Mouse",
+"park": "Nara Dreamland",
+"cp": "Nara Dreamland#Jungle Mouse"
+},
+{
+"id": 4924,
+"name": "Parent-Child Roller Coaster",
+"park": "Fanta Park Glorious Orient (Ningbo)",
+"cp": "Fanta Park Glorious Orient (Ningbo)#Parent-Child Roller Coaster"
+},
+{
+"id": 4955,
+"name": "Children Coaster",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#Children Coaster"
+},
+{
+"id": 4956,
+"name": "Crazy Snow Board",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#Crazy Snow Board"
+},
+{
+"id": 4957,
+"name": "Galaxy Coaster",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#Galaxy Coaster"
+},
+{
+"id": 4958,
+"name": "Mine Coaster",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#Mine Coaster"
+},
+{
+"id": 4959,
+"name": "Motor Coaster",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#Motor Coaster"
+},
+{
+"id": 4960,
+"name": "Spinning Coaster",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#Spinning Coaster"
+},
+{
+"id": 4961,
+"name": "White Horse Coaster",
+"park": "Quancheng Euro Park",
+"cp": "Quancheng Euro Park#White Horse Coaster"
+},
+{
+"id": 4993,
+"name": "Tikitoc Train",
+"park": "Seoul Land",
+"cp": "Seoul Land#Tikitoc Train"
+},
+{
+"id": 4994,
+"name": "Family Coaster",
+"park": "Shanghai Haichang Ocean Park",
+"cp": "Shanghai Haichang Ocean Park#Family Coaster"
+},
+{
+"id": 5023,
+"name": "Crazy Loop",
+"park": "Tama Tech Motopia",
+"cp": "Tama Tech Motopia#Crazy Loop"
+},
+{
+"id": 5026,
+"name": "Jet Coaster",
+"park": "Tokyo Dome City",
+"cp": "Tokyo Dome City#Jet Coaster"
+},
+{
+"id": 5041,
+"name": "Tropical Coaster",
+"park": "Wakayama Adventure World",
+"cp": "Wakayama Adventure World#Tropical Coaster"
+},
+{
+"id": 5061,
+"name": "Storm Rider",
+"park": "Xishuangbanna Sunac Land",
+"cp": "Xishuangbanna Sunac Land#Storm Rider"
+},
+{
+"id": 5063,
+"name": "Bobsled",
+"park": "Yokohama Dreamland",
+"cp": "Yokohama Dreamland#Bobsled"
+},
+{
+"id": 5064,
+"name": "Fruit Worm Pulley",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Fruit Worm Pulley"
+},
+{
+"id": 5065,
+"name": "Golden Dragon Roller Coaster",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Golden Dragon Roller Coaster"
+},
+{
+"id": 5066,
+"name": "Jungle Mouse",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Jungle Mouse"
+},
+{
+"id": 5067,
+"name": "Jungle Squirrel",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Jungle Squirrel"
+},
+{
+"id": 5068,
+"name": "Roller Coaster",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Roller Coaster"
+},
+{
+"id": 5069,
+"name": "Powered Coaster",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Powered Coaster"
+},
+{
+"id": 5070,
+"name": "Spinning Coaster",
+"park": "Nanhu Park",
+"cp": "Nanhu Park (Shenyang)#Spinning Coaster"
+},
+{
+"id": 5071,
+"name": "Kiddy Shuttle",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#Kiddy Shuttle"
+},
+{
+"id": 5072,
+"name": "Mad Classic",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#Mad Classic"
+},
+{
+"id": 5073,
+"name": "Merry Dolphin",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#Merry Dolphin"
+},
+{
+"id": 5074,
+"name": "SL Coaster",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#SL Coaster"
+},
+{
+"id": 5075,
+"name": "Servo Clipper",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#Servo Clipper"
+},
+{
+"id": 5076,
+"name": "Fruitworm Train",
+"park": "Harbin Sunac Land",
+"cp": "Harbin Sunac Land#Fruitworm Train"
+},
+{
+"id": 5077,
+"name": "Happy Angel",
+"park": "Harbin Sunac Land",
+"cp": "Harbin Sunac Land#Happy Angel"
+},
+{
+"id": 5078,
+"name": "Snow Mountain Racer",
+"park": "Harbin Sunac Land",
+"cp": "Harbin Sunac Land#Snow Mountain Racer"
+},
+{
+"id": 5079,
+"name": "Viper Adventure",
+"park": "Harbin Sunac Land",
+"cp": "Harbin Sunac Land#Viper Adventure"
+},
+{
+"id": 5080,
+"name": "Unknown",
+"park": "Sunac Cultural Tourism City",
+"cp": null
+},
+{
+"id": 5081,
+"name": "Unknown (2)",
+"park": "Sunac Cultural Tourism City",
+"cp": null
+},
+{
+"id": 5082,
+"name": "Unknown (3)",
+"park": "Sunac Cultural Tourism City",
+"cp": null
+},
+{
+"id": 5083,
+"name": "Unknown (4)",
+"park": "Sunac Cultural Tourism City",
+"cp": "Sunac Cultural Tourism City#Unknown###"
+},
+{
+"id": 5084,
+"name": "Hanging Roller Coaster",
+"park": "Colorful World",
+"cp": "Colorful World#Hanging Roller Coaster"
+},
+{
+"id": 5085,
+"name": "Motor Roller Coaster",
+"park": "Colorful World",
+"cp": "Colorful World#Motor Roller Coaster"
+},
+{
+"id": 5086,
+"name": "Spinning Coaster",
+"park": "Colorful World",
+"cp": "Colorful World#Spinning Coaster"
+},
+{
+"id": 5087,
+"name": "Air Launch Coaster",
+"park": "Colorful World",
+"cp": "Air Launch Coaster (Colorful World)"
+},
+{
+"id": 5106,
+"name": "Flame Dragon",
+"park": "Visionland",
+"cp": "Visionland (Hunan)#Flame Dragon"
+},
+{
+"id": 5107,
+"name": "Visionland Coaster",
+"park": "Visionland",
+"cp": "Visionland (Hunan)#Visionland Coaster"
+},
+{
+"id": 5108,
+"name": "Speedy Crossing",
+"park": "Visionland",
+"cp": "Visionland (Hunan)#Speedy Crossing"
+},
+{
+"id": 5110,
+"name": "Panda Express",
+"park": "Chimelong Safari Park",
+"cp": "Chimelong Safari Park#Panda Express"
+},
+{
+"id": 5111,
+"name": "Family Roller Coaster",
+"park": "Fenghuang Paradise",
+"cp": "Fenghuang Paradise#Family Roller Coaster"
+},
+{
+"id": 5121,
+"name": "Gliding Dragon",
+"park": "Lu Xun Park",
+"cp": "Lu Xun Park#Gliding Dragon"
+},
+{
+"id": 5126,
+"name": "Roller Coaster",
+"park": "Nanchang Star Amusement Park",
+"cp": "Nanchang Star Amusement Park#Roller Coaster"
+},
+{
+"id": 5133,
+"name": "Rudolph Coaster",
+"park": "Suseong World",
+"cp": "Suseong Park Land#Rudolph Coaster"
+},
+{
+"id": 5143,
+"name": "Roller Coaster",
+"park": "Beijing Amusement Park",
+"cp": "Beijing Amusement Park#Roller Coaster"
+},
+{
+"id": 5144,
+"name": "Superspeed Cool-Cool Bear",
+"park": "Beijing Amusement Park",
+"cp": "Beijing Amusement Park#Superspeed Cool-Cool Bear"
+},
+{
+"id": 5156,
+"name": "Family Coaster",
+"park": "Canal Paradise",
+"cp": "Canal Paradise#Family Coaster"
+},
+{
+"id": 5157,
+"name": "Roaring Dragon",
+"park": "Canal Paradise",
+"cp": "Canal Paradise#Roaring Dragon"
+},
+{
+"id": 5158,
+"name": "Spinning Coaster",
+"park": "Canal Paradise",
+"cp": "Canal Paradise#Spinning Coaster"
+},
+{
+"id": 5163,
+"name": "Jungle Mouse",
+"park": "Chuangyi Future City Amusement Park",
+"cp": "Chuangyi Future City Amusement Park#Jungle Mouse"
+},
+{
+"id": 5183,
+"name": "Dragon",
+"park": "Festivalgate",
+"cp": "Festivalgate#Dragon"
+},
+{
+"id": 5189,
+"name": "Jet Coaster",
+"park": "Funabashi Health Center",
+"cp": "Funabashi Health Center#Jet Coaster"
+},
+{
+"id": 5190,
+"name": "Mite Mouse",
+"park": "Funabashi Health Center",
+"cp": "Funabashi Health Center#Mite Mouse"
+},
+{
+"id": 5191,
+"name": "Straight Roller Coaster",
+"park": "Funabashi Health Center",
+"cp": "Straight Roller Coaster"
+},
+{
+"id": 5203,
+"name": "Jungle Adventure",
+"park": "GrinPa",
+"cp": "GrinPa#Jungle Adventure"
+},
+{
+"id": 5204,
+"name": "Ultra Seven Coaster Mach 7",
+"park": "GrinPa",
+"cp": "GrinPa#Ultra Seven Coaster Mach 7"
+},
+{
+"id": 5205,
+"name": "Diving Coaster",
+"park": "GrinPa",
+"cp": "GrinPa#Diving Coaster"
+},
+{
+"id": 5226,
+"name": "Bullet Train",
+"park": "Kurashiki Tivoli Park",
+"cp": null
+},
+{
+"id": 5237,
+"name": "Dragon Coaster",
+"park": "Maruyama KidLand",
+"cp": "Maruyama KidLand#Dragon Coaster"
+},
+{
+"id": 5238,
+"name": "Loop & Cork",
+"park": "Maruyama KidLand",
+"cp": "Maruyama KidLand#Loop & Cork"
+},
+{
+"id": 5257,
+"name": "Fantasy Express",
+"park": "Okpo Land",
+"cp": "Okpo Land#Fantasy Express"
+},
+{
+"id": 5279,
+"name": "Sega Lightning Knight",
+"park": "Qingdao Joypolis",
+"cp": "Qingdao Joypolis#Sega Lightning Knight"
+},
+{
+"id": 5285,
+"name": "Children Coaster",
+"park": "ShenZhen Children's Park",
+"cp": "ShenZhen Children's Park#Children Coaster"
+},
+{
+"id": 5286,
+"name": "Unknown",
+"park": "ShenZhen Children's Park",
+"cp": "ShenZhen Children's Park#Unknown Kiddie Coaster"
+},
+{
+"id": 5290,
+"name": "Dragon Roller Coaster",
+"park": "Tangxia Guanguang Park",
+"cp": "Dragon Roller Coaster (Tangxia Guanguang Park)"
+},
+{
+"id": 5291,
+"name": "Forest Squirrel",
+"park": "Tangxia Guanguang Park",
+"cp": "Tangxia Guanguang Park#Forest Squirrel"
+},
+{
+"id": 5292,
+"name": "Unknown",
+"park": "Tangxia Guanguang Park",
+"cp": "Tangxia Guanguang Park#Unknown"
+},
+{
+"id": 5308,
+"name": "Unknown",
+"park": "Xiangchenwan Amusement Park",
+"cp": "Xiangchenwan Amusement Park#Unknown Looping Coaster"
+},
+{
+"id": 5309,
+"name": "Flying Squirrel",
+"park": "Xiuquan Park",
+"cp": "Xiuquan Park#Flying Squirrel"
+},
+{
+"id": 5310,
+"name": "Fruit Worm Coaster",
+"park": "Xiuquan Park",
+"cp": "Xiuquan Park#Fruit Worm Coaster"
+},
+{
+"id": 5311,
+"name": "Railcar",
+"park": "Xiuquan Park",
+"cp": "Xiuquan Park#Railcar"
+},
+{
+"id": 5313,
+"name": "Roller Coaster",
+"park": "​​Rinku Papara",
+"cp": "Rinku Papara#Roller Coaster"
+},
+{
+"id": 5315,
+"name": "Half Pipe",
+"park": "Chimelong Paradise",
+"cp": "Chimelong Paradise#Half Pipe"
+},
+{
+"id": 5390,
+"name": "Wild Mouse",
+"park": "Expoland",
+"cp": "Expoland#Wild Mouse"
+},
+{
+"id": 5419,
+"name": "Batflyer",
+"park": "Hamanako Pal Pal",
+"cp": "Hamanako Pal Pal#Batflyer"
+},
+{
+"id": 5444,
+"name": "BMRX",
+"park": "Kobe Portopialand",
+"cp": "Kobe Portopialand#BMRX"
+},
+{
+"id": 5445,
+"name": "Kumdori Coaster",
+"park": "Kumdori Land",
+"cp": "Kumdori Land#Kumdori Coaster"
+},
+{
+"id": 5446,
+"name": "Space Adventure",
+"park": "Kumdori Land",
+"cp": "Kumdori Land#Space Adventure"
+},
+{
+"id": 5575,
+"name": "Blackout",
+"park": "Suzuka Circuit",
+"cp": "Suzuka Circuit#Blackout"
+},
+{
+"id": 5576,
+"name": "Mad Cobra",
+"park": "Suzuka Circuit",
+"cp": "Suzuka Circuit#Mad Cobra"
+},
+{
+"id": 5580,
+"name": "Spinning Coaster Maihime",
+"park": "Tokyo Dome City",
+"cp": "Tokyo Dome City#Spinning Coaster Maihime"
+},
+{
+"id": 5594,
+"name": "Kids Coaster",
+"park": "Yokohama Dreamland",
+"cp": "Yokohama Dreamland#Kids Coaster"
+},
+{
+"id": 5596,
+"name": "Dangai",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#Dangai"
+},
+{
+"id": 5597,
+"name": "Gambit",
+"park": "Thrill Valley",
+"cp": "Thrill Valley#Gambit"
+},
+{
+"id": 5635,
+"name": "Panic Drive",
+"park": "Takarazuka Family Land",
+"cp": "Takarazuka Garden Fields#Panic Drive"
+},
+{
+"id": 5652,
+"name": "Go Go Coaster",
+"park": "Chiba Zoological Park",
+"cp": "Chiba Zoological Park#Go Go Coaster"
+},
+{
+"id": 5658,
+"name": "Fujin Raijin (Fujin)",
+"park": "Expo '90",
+"cp": "Expo '90#Fujin Raijin"
+},
+{
+"id": 5677,
+"name": "Lady Bird",
+"park": "Kure Portopialand",
+"cp": "Kure Portopialand#Lady Bird"
+},
+{
+"id": 5680,
+"name": "Dyna Coaster",
+"park": "Otaru Dynalecx",
+"cp": "Otaru Dynalecx#Dyna Coaster"
+},
+{
+"id": 5687,
+"name": "Twister: Fury in the Sky",
+"park": "Pokémon The Park 2005",
+"cp": "Pokémon The Park 2005#Twister: Fury in the Sky"
+},
+{
+"id": 5692,
+"name": "Crazy Mouse",
+"park": "Suseong Land",
+"cp": "Arte Suseong Land#Crazy Mouse"
+},
+{
+"id": 5696,
+"name": "Crazy Mouse",
+"park": "Top Land",
+"cp": "Fantasia (South Korea)#Crazy Mouse"
+},
+{
+"id": 5703,
+"name": "Space Plasma",
+"park": "Tsukuba Expo '85",
+"cp": "Tsukuba Expo '85#Space Plasma"
+},
+{
+"id": 5704,
+"name": "Star Jet",
+"park": "Tsukuba Expo '85",
+"cp": "Tsukuba Expo '85#Star Jet"
+},
+{
+"id": 5705,
+"name": "Black Hole Coaster",
+"park": "Greenland",
+"cp": "Greenland (Japan)#Black Hole Coaster"
+},
+{
+"id": 5707,
+"name": "Fujin Raijin (Raijin)",
+"park": "Expo '90",
+"cp": "Expo '90#Fujin Raijin"
+},
+{
+"id": 5768,
+"name": "Dragon Valley Roller Coaster",
+"park": "Enjoy Animal Kingdom",
+"cp": "Enjoy Animal Kingdom#Dragon Valley Roller Coaster"
+},
+{
+"id": 5769,
+"name": "Hare and Tortoise Roller Coaster",
+"park": "Enjoy Animal Kingdom",
+"cp": "Enjoy Animal Kingdom#Hare and Tortoise Roller Coaster"
+},
+{
+"id": 5770,
+"name": "Water Coaster",
+"park": "Enjoy Animal Kingdom",
+"cp": "Enjoy Animal Kingdom#Water Coaster"
+},
+{
+"id": 5792,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage Hunan",
+"cp": "Oriental Heritage (Hunan)#Puppy Coaster"
+},
+{
+"id": 5795,
+"name": "Totsugeki! Paddington Expedition",
+"park": "Sagamiko Mori Mori",
+"cp": "Sagamiko Resort#Totsugeki! Paddington Expedition"
+},
+{
+"id": 5796,
+"name": "Roller Coaster",
+"park": "Taipei Children's Amusement Park",
+"cp": "Taipei Children's Amusment Park#Roller Coaster"
+},
+{
+"id": 5798,
+"name": "Gliding Dragon",
+"park": "Baiyun Lake Amusement Park",
+"cp": "Cloud Lake Park#Gliding Dragon"
+},
+{
+"id": 5799,
+"name": "Jungle Flying Squirrel",
+"park": "Baiyun Lake Amusement Park",
+"cp": "Cloud Lake Park#Jungle Flying Squirrel"
+},
+{
+"id": 5800,
+"name": "Roller Coaster",
+"park": "Baiyun Lake Amusement Park",
+"cp": "Cloud Lake Park#Roller Coaster"
+},
+{
+"id": 5859,
+"name": "Unknown",
+"park": "Chimelong Paradise",
+"cp": "Unknown Shuttle Coaster (Chimelong Paradise)"
+},
+{
+"id": 5861,
+"name": "Jungle Mouse",
+"park": "Chuanlord Holiday Manor",
+"cp": "Jungle Mouse (Chuanlord Holiday Manor)"
+},
+{
+"id": 5862,
+"name": "Jungle Pulley",
+"park": "Chuanlord Holiday Manor",
+"cp": "Jungle Pulley (Chuanlord Holiday Manor)"
+},
+{
+"id": 5865,
+"name": "Sliding Dragon",
+"park": "Chuanlord Holiday Manor",
+"cp": "Chuanlord Holiday Manor#Sliding Dragon"
+},
+{
+"id": 5866,
+"name": "Spinning Coaster",
+"park": "Chuanlord Holiday Manor",
+"cp": "Chuanlord Holiday Manor#Spinning Coaster"
+},
+{
+"id": 5867,
+"name": "Universe Coaster",
+"park": "Chuanlord Holiday Manor",
+"cp": "Chuanlord Holiday Manor#Universe Coaster"
+},
+{
+"id": 5918,
+"name": "Ice Peak Ride",
+"park": "Fantasy Valley",
+"cp": "Ice Peak Ride"
+},
+{
+"id": 5919,
+"name": "Climbing Train",
+"park": "Fantawild Adventure (Tai'an)",
+"cp": "Fantawild Adventure (Shandong)#Climbing Train"
+},
+{
+"id": 5920,
+"name": "Puppy Coaster",
+"park": "Fantawild Adventure (Tai'an)",
+"cp": "Fantawild Adventure (Shandong)#Puppy Coaster"
+},
+{
+"id": 5947,
+"name": "Sphinx",
+"park": "Greenland",
+"cp": "Greenland (Japan)#Sphinx"
+},
+{
+"id": 6001,
+"name": "Banana Coaster",
+"park": "Hitachi Seaside Park",
+"cp": "Hitachi Seaside Park#Banana Coaster"
+},
+{
+"id": 6002,
+"name": "Mad Mouse",
+"park": "Hitachi Seaside Park",
+"cp": "Hitachi Seaside Park#Mad Mouse"
+},
+{
+"id": 6003,
+"name": "GO-ON",
+"park": "Hokkaido Greenland",
+"cp": "Hokkaido Greenland#GO-ON"
+},
+{
+"id": 6004,
+"name": "Torokko Coaster",
+"park": "Hokkaido Greenland",
+"cp": "Hokkaido Greenland#Torokko Coaster"
+},
+{
+"id": 6005,
+"name": "Wani Wani Coaster",
+"park": "Hokkaido Greenland",
+"cp": "Hokkaido Greenland#Wani Wani Coaster"
+},
+{
+"id": 6006,
+"name": "Ultra Twister",
+"park": "Ikoma Skyland",
+"cp": "Ikoma Skyland#Ultra Twister"
+},
+{
+"id": 6007,
+"name": "KuKu Coaster",
+"park": "Janfusun Fancyworld",
+"cp": "Janfusun Fancyworld#KuKu Coaster"
+},
+{
+"id": 6008,
+"name": "Flying Raiders",
+"park": "Jin Jiang Action Park",
+"cp": "Jin Jiang Action Park#Flying Raiders"
+},
+{
+"id": 6009,
+"name": "Inertia Coaster",
+"park": "Jin Jiang Action Park",
+"cp": "Jin Jiang Action Park#Inertia Coaster"
+},
+{
+"id": 6010,
+"name": "Karst Cave Coaster",
+"park": "Jin Jiang Action Park",
+"cp": "Jin Jiang Action Park#Karst Cave Coaster"
+},
+{
+"id": 6011,
+"name": "Moto Coaster",
+"park": "Jin Jiang Action Park",
+"cp": "Jin Jiang Action Park#Moto Coaster"
+},
+{
+"id": 6012,
+"name": "Roller Coaster",
+"park": "Jin Jiang Action Park",
+"cp": "Jin Jiang Action Park#Roller Coaster"
+},
+{
+"id": 6013,
+"name": "Spinning Coaster",
+"park": "Jin Jiang Action Park",
+"cp": "Jin Jiang Action Park#Spinning Coaster"
+},
+{
+"id": 6030,
+"name": "Tivoli Railroad",
+"park": "Kurashiki Tivoli Park",
+"cp": "Kurashiki Tivoli Park#Tivoli Railroad"
+},
+{
+"id": 6044,
+"name": "Fruit Worm Coaster",
+"park": "Loca Joy Holiday Theme Park",
+"cp": "Loca Joy Holiday Theme Park#Fruit Worm Coaster"
+},
+{
+"id": 6045,
+"name": "Suspended Roller Coaster",
+"park": "Loca Joy Holiday Theme Park",
+"cp": "Loca Joy Holiday Theme Park#Suspended Roller Coaster"
+},
+{
+"id": 6091,
+"name": "Flying Dragon Adventure",
+"park": "Nanchang Sunac Land",
+"cp": "Nanchang Sunac Land#Flying Dragon Adventure"
+},
+{
+"id": 6092,
+"name": "Roller Coaster",
+"park": "Nanchang Sunac Land",
+"cp": "Nanchang Sunac Land#Roller Coaster"
+},
+{
+"id": 6093,
+"name": "Spinning Porcelain",
+"park": "Nanchang Sunac Land",
+"cp": "Nanchang Sunac Land#Spinning Porcelain"
+},
+{
+"id": 6105,
+"name": "Night Rescue",
+"park": "Oriental Heritage (Ningbo)",
+"cp": "Oriental Heritage (Zhejiang)#Night Rescue"
+},
+{
+"id": 6111,
+"name": "Kiddy Montserrat",
+"park": "Parque Espana-Shima Spain Village",
+"cp": "Parque Espana-Shima Spain Village#Kiddy Montserrat"
+},
+{
+"id": 6129,
+"name": "Go Go Sneaker",
+"park": "Rusutsu Resort",
+"cp": "Rusutsu Resort#Go Go Sneaker"
+},
+{
+"id": 6130,
+"name": "Children's Coaster",
+"park": "Shengming Universal City",
+"cp": "Shengming Universal City#Children's Coaster"
+},
+{
+"id": 6131,
+"name": "Stunning Roller Coaster",
+"park": "Shengming Universal City",
+"cp": "Shengming Universal City#Stunning Roller Coaster"
+},
+{
+"id": 6173,
+"name": "Family Roller Coaster",
+"park": "White Sand Gate Park",
+"cp": "White Sand Gate Park#Family Roller Coaster"
+},
+{
+"id": 6174,
+"name": "Fruit Worm Coaster",
+"park": "White Sand Gate Park",
+"cp": "White Sand Gate Park#Fruit Worm Coaster"
+},
+{
+"id": 6175,
+"name": "Happy Roller Coaster",
+"park": "White Sand Gate Park",
+"cp": "White Sand Gate Park#Happy Roller Coaster"
+},
+{
+"id": 6176,
+"name": "Jungle Flying Squirrel",
+"park": "White Sand Gate Park",
+"cp": "White Sand Gate Park#Jungle Flying Squirrel"
+},
+{
+"id": 6177,
+"name": "Spinning Coaster",
+"park": "White Sand Gate Park",
+"cp": "White Sand Gate Park#Spinning Coaster"
+},
+{
+"id": 6235,
+"name": "Cosmic Coaster",
+"park": "Fantawild Oriental Legend (Ziyang)",
+"cp": "Cosmic Coaster (Fantawild Oriental Legend)"
+},
+{
+"id": 6257,
+"name": "Double Dash",
+"park": "Fantawild Oriental Legend (Ziyang)",
+"cp": "Double Dash"
+},
+{
+"id": 6365,
+"name": "Puppy Coaster",
+"park": "Fantawild Oriental Legend (Ziyang)",
+"cp": "Puppy Coaster (Fantawild Oriental Legend)"
+},
+{
+"id": 6412,
+"name": "Soaring Dragon",
+"park": "Fantawild Oriental Legend (Ziyang)",
+"cp": null
+},
+{
+"id": 6434,
+"name": "Triumph in the Skies",
+"park": "Fantawild Land (Xiaogan)",
+"cp": "Triumph in the Skies"
+},
+{
+"id": 6490,
+"name": "Ark Venture",
+"park": "Fantasy Valley",
+"cp": "Ark Venture"
+},
+{
+"id": 6499,
+"name": "GP Racers (Right)",
+"park": "Suzuka Circuit",
+"cp": "GP Racers"
+},
+{
+"id": 6500,
+"name": "Little Yellow Duck Coaster",
+"park": "Wuhan Zhongshan Park",
+"cp": null
+},
+{
+"id": 6501,
+"name": "Toucan Roller Coaster",
+"park": "Wuhan Zhongshan Park",
+"cp": null
+},
+{
+"id": 6502,
+"name": "Flying Saucer",
+"park": "Wuhan Zhongshan Park",
+"cp": null
+},
+{
+"id": 6503,
+"name": "Fruit Worm Coaster",
+"park": "Wuhan Zhongshan Park",
+"cp": null
+},
+{
+"id": 6504,
+"name": "In the Woods Flying Mouse",
+"park": "Wuhan Zhongshan Park",
+"cp": null
+},
+{
+"id": 6505,
+"name": "Motorbike Roller Coaster",
+"park": "Wuhan Zhongshan Park",
+"cp": null
+},
+{
+"id": 6512,
+"name": "Gummy Coaster",
+"park": "Lagunasia",
+"cp": null
+},
+{
+"id": 6513,
+"name": "Pirates' Blast",
+"park": "Lagunasia",
+"cp": null
+},
+{
+"id": 6514,
+"name": "Jet Coaster",
+"park": "Nagoya Higashiyama Zoo",
+"cp": null
+},
+{
+"id": 6515,
+"name": "Bear Coaster",
+"park": "Nagoya Higashiyama Zoo",
+"cp": null
+},
+{
+"id": 6516,
+"name": "Spinning Coaster",
+"park": "Japan Monkey Park",
+"cp": null
+},
+{
+"id": 6517,
+"name": "Kids Coaster",
+"park": "New Reoma World",
+"cp": null
+},
+{
+"id": 6518,
+"name": "Lady Bird Coaster",
+"park": "New Reoma World",
+"cp": null
+},
+{
+"id": 6519,
+"name": "Spaceship 2056",
+"park": "New Reoma World",
+"cp": null
+},
+{
+"id": 6520,
+"name": "Vivace",
+"park": "New Reoma World",
+"cp": null
+},
+{
+"id": 6521,
+"name": "Aero 5",
+"park": "Benyland",
+"cp": "Aero 5"
+},
+{
+"id": 6522,
+"name": "Mini Cyclone",
+"park": "Benyland",
+"cp": "Mini Cyclone"
+},
+{
+"id": 6523,
+"name": "Jet Coaster",
+"park": "Benyland",
+"cp": "Jet Coaster (Benyland)"
+},
+{
+"id": 6524,
+"name": "Alien Crisis",
+"park": "Dinosaur Dream Factory",
+"cp": null
+},
+{
+"id": 6525,
+"name": "Flying Dinosaur",
+"park": "Dinosaur Dream Factory",
+"cp": null
+},
+{
+"id": 6526,
+"name": "Gliding Dinosaur",
+"park": "Dinosaur Dream Factory",
+"cp": null
+},
+{
+"id": 6527,
+"name": "Tyrannosaurus Roller Coaster",
+"park": "Dinosaur Dream Factory",
+"cp": null
+},
+{
+"id": 6528,
+"name": "Fighter Jet",
+"park": "Glorious Orient (Hongze)",
+"cp": null
+},
+{
+"id": 6529,
+"name": "Frontline Charge",
+"park": "Glorious Orient (Hongze)",
+"cp": null
+},
+{
+"id": 6530,
+"name": "Sky Track",
+"park": "Glorious Orient (Hongze)",
+"cp": null
+},
+{
+"id": 6531,
+"name": "Frontline Charge",
+"park": "Fanta Park Glorious Orient (Ningbo)",
+"cp": null
+},
+{
+"id": 6532,
+"name": "Sky Track",
+"park": "Fanta Park Glorious Orient (Ningbo)",
+"cp": "Fanta Park Glorious Orient (Ningbo)#Sky Track"
+},
+{
+"id": 6574,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Tianhe",
+"cp": null
+},
+{
+"id": 6575,
+"name": "Underwater Adventure",
+"park": "Children’s Carnival",
+"cp": null
+},
+{
+"id": 6582,
+"name": "Galaxy Express",
+"park": "Fantawild Dreamland (Zhengzhou)",
+"cp": null
+},
+{
+"id": 6628,
+"name": "Driving Terror",
+"park": "Dinosaur Planet",
+"cp": "Driving Terror"
+},
+{
+"id": 6629,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Binjiang",
+"cp": null
+},
+{
+"id": 6630,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Chancheng",
+"cp": null
+},
+{
+"id": 6631,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Chaoyang",
+"cp": null
+},
+{
+"id": 6632,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Huidong",
+"cp": null
+},
+{
+"id": 6633,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Panyu",
+"cp": null
+},
+{
+"id": 6634,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Tianhe 2",
+"cp": null
+},
+{
+"id": 6635,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Weiyang",
+"cp": null
+},
+{
+"id": 6636,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Wuzhong",
+"cp": null
+},
+{
+"id": 6637,
+"name": "B. Duck Be Playful",
+"park": "B. Duck City Funs Xihu",
+"cp": null
+},
+{
+"id": 6655,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Zhengzhou)",
+"cp": null
+},
+{
+"id": 6656,
+"name": "Worm Around",
+"park": "Fantawild Adventure (Zhengzhou)",
+"cp": null
+},
+{
+"id": 6661,
+"name": "Fruit Worm Coaster",
+"park": "Crab Island Children's Theme Park",
+"cp": null
+},
+{
+"id": 6673,
+"name": "Cyclone Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 6674,
+"name": "Extreme Motorbike Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 6675,
+"name": "Overwater Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 6676,
+"name": "Garden Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 6677,
+"name": "Cobra Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 6696,
+"name": "Double Loop Coaster",
+"park": "Hangzhou Paradise",
+"cp": null
+},
+{
+"id": 6703,
+"name": "Dream Coaster",
+"park": "Kamine Park",
+"cp": null
+},
+{
+"id": 6704,
+"name": "Kids Coaster",
+"park": "Kariya-shi Kotsu Jido Yuen",
+"cp": null
+},
+{
+"id": 6705,
+"name": "Odin Express",
+"park": "Kurashiki Tivoli Park",
+"cp": "Kurashiki Tivoli Park#Bullet Train"
+},
+{
+"id": 6709,
+"name": "Super Coaster",
+"park": "Lina World",
+"cp": null
+},
+{
+"id": 6710,
+"name": "Scramble Coaster",
+"park": "Lina World",
+"cp": null
+},
+{
+"id": 6711,
+"name": "Jetcoaster Discovery",
+"park": "Lina World",
+"cp": null
+},
+{
+"id": 6720,
+"name": "Imomushi-Kun",
+"park": "Miroku no Sato",
+"cp": null
+},
+{
+"id": 6721,
+"name": "Dragon Coaster",
+"park": "Misaki Park",
+"cp": null
+},
+{
+"id": 6723,
+"name": "Fire Dragon",
+"park": "Nanhu Amusement Park",
+"cp": null
+},
+{
+"id": 6727,
+"name": "Land of Lost Souls",
+"park": "Oriental Heritage (Xiamen)",
+"cp": null
+},
+{
+"id": 6730,
+"name": "Round and Round",
+"park": "Porto Europa",
+"cp": null
+},
+{
+"id": 6736,
+"name": "Loop the Loop",
+"park": "Sendai Highland",
+"cp": null
+},
+{
+"id": 6737,
+"name": "Dragon",
+"park": "Sendai Highland",
+"cp": null
+},
+{
+"id": 6738,
+"name": "Tobot Train",
+"park": "Seoul Land",
+"cp": "Tobot Train"
+},
+{
+"id": 6741,
+"name": "Jungle Mouse",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6742,
+"name": "Spinning Coaster",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6743,
+"name": "Mine Coaster",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6744,
+"name": "Rainbow Children Coaster",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6745,
+"name": "Space Travel",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6746,
+"name": "Crazy Skateboard",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6747,
+"name": "Sliding Dragon",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6748,
+"name": "Space Scooter",
+"park": "Sun Park",
+"cp": null
+},
+{
+"id": 6749,
+"name": "Spinning Coaster",
+"park": "Tianjin Shuishang Park",
+"cp": null
+},
+{
+"id": 6752,
+"name": "Tivoli Coaster",
+"park": "Tojoko Toy Kingdom",
+"cp": null
+},
+{
+"id": 6754,
+"name": "Suspended Looping Coaster",
+"park": "Victory Kingdom",
+"cp": null
+},
+{
+"id": 6755,
+"name": "Spinning Coaster",
+"park": "Victory Kingdom",
+"cp": "Spinning Coaster (Victory Kingdom)"
+},
+{
+"id": 6756,
+"name": "Across Amazon",
+"park": "Victory Kingdom",
+"cp": null
+},
+{
+"id": 6762,
+"name": "Spinning Coaster",
+"park": "Xiaoyaojin Park",
+"cp": null
+},
+{
+"id": 6822,
+"name": "Revolving Pulley",
+"park": "Floraland",
+"cp": null
+},
+{
+"id": 6823,
+"name": "Dragon Rider",
+"park": "Floraland",
+"cp": null
+},
+{
+"id": 6824,
+"name": "Inertia Roller Coaster (Old)",
+"park": "Gongqing Forest Park",
+"cp": null
+},
+{
+"id": 6825,
+"name": "Roller Coaster",
+"park": "Gongqing Forest Park",
+"cp": null
+},
+{
+"id": 6826,
+"name": "Golden Dragon Coaster (Old)",
+"park": "Gongqing Forest Park",
+"cp": null
+},
+{
+"id": 6827,
+"name": "Inertia Roller Coaster",
+"park": "Gongqing Forest Park",
+"cp": null
+},
+{
+"id": 6828,
+"name": "Golden Dragon Coaster",
+"park": "Gongqing Forest Park",
+"cp": null
+},
+{
+"id": 6854,
+"name": "Fruit Worm Coaster",
+"park": "Tianhe Park",
+"cp": null
+},
+{
+"id": 6855,
+"name": "Spinning Coaster",
+"park": "Tianhe Park",
+"cp": null
+},
+{
+"id": 6856,
+"name": "Gliding Dragon",
+"park": "Tianhe Park",
+"cp": null
+},
+{
+"id": 6857,
+"name": "Underground Exploration",
+"park": "Window of the World",
+"cp": "Window of the World (Guangdong)#Underground Exploration"
+},
+{
+"id": 6860,
+"name": "Baby Airplane",
+"park": "O-World",
+"cp": null
+},
+{
+"id": 6861,
+"name": "Wild Storm",
+"park": "O-World",
+"cp": null
+},
+{
+"id": 6862,
+"name": "Top Coaster",
+"park": "Wonju American Dream Land",
+"cp": null
+},
+{
+"id": 6864,
+"name": "Worm Coaster",
+"park": "Nanhu Dream Land",
+"cp": null
+},
+{
+"id": 6865,
+"name": "Pine Forest Flying Mouse",
+"park": "Nanhu Dream Land",
+"cp": null
+},
+{
+"id": 6866,
+"name": "Dream Explorer",
+"park": "Nanhu Dream Land",
+"cp": null
+},
+{
+"id": 6867,
+"name": "Hanging Roller Coaster",
+"park": "Crab Island Resort",
+"cp": null
+},
+{
+"id": 6868,
+"name": "Canyon Adventure",
+"park": "Beijing World Park",
+"cp": null
+},
+{
+"id": 6885,
+"name": "Jet Coaster",
+"park": "Koriyama Dreamland",
+"cp": null
+},
+{
+"id": 6886,
+"name": "Jet Coaster",
+"park": "Gunma Safari Park",
+"cp": null
+},
+{
+"id": 6892,
+"name": "Super Coaster",
+"park": "Akiyoshidai Safari Land",
+"cp": null
+},
+{
+"id": 6893,
+"name": "Pierrot Coaster",
+"park": "Marina Circus",
+"cp": null
+},
+{
+"id": 6917,
+"name": "Pine Forest Flying Mouse",
+"park": "Binjiang Forest Park",
+"cp": null
+},
+{
+"id": 6918,
+"name": "Old Gold Mine Coaster",
+"park": "Century Amusement Park",
+"cp": null
+},
+{
+"id": 6919,
+"name": "SLC Over Water",
+"park": "Century Amusement Park",
+"cp": null
+},
+{
+"id": 6920,
+"name": "Spinning Coaster",
+"park": "Century Amusement Park",
+"cp": null
+},
+{
+"id": 6921,
+"name": "Golden Whirlwind",
+"park": "Fantawild Dreamland Wuhu",
+"cp": null
+},
+{
+"id": 6922,
+"name": "Shuttle Loop Coaster",
+"park": "Hefei Happy Island",
+"cp": null
+},
+{
+"id": 6923,
+"name": "Family Roller Coaster",
+"park": "Shanghai Wild Animal Park",
+"cp": null
+},
+{
+"id": 7000,
+"name": "Puppy Coaster",
+"park": "Silk Road Dreamland",
+"cp": null
+},
+{
+"id": 7001,
+"name": "Silk Road Speed",
+"park": "Silk Road Dreamland",
+"cp": null
+},
+{
+"id": 7002,
+"name": "Stress Express",
+"park": "Silk Road Dreamland",
+"cp": null
+},
+{
+"id": 7006,
+"name": "Jungle Flying",
+"park": "Suzhou Amusement Land",
+"cp": null
+},
+{
+"id": 7007,
+"name": "Max Speed",
+"park": "Suzhou Amusement Land",
+"cp": null
+},
+{
+"id": 7008,
+"name": "Small Whirlwind Coaster (Old)",
+"park": "Suzhou Amusement Land",
+"cp": null
+},
+{
+"id": 7009,
+"name": "Small Whirlwind Coaster",
+"park": "Suzhou Amusement Land",
+"cp": null
+},
+{
+"id": 7010,
+"name": "Suspended Looping Coaster",
+"park": "Suzhou Amusement Land",
+"cp": "Suspended Looping Coaster (Suzhou Amusement Land)"
+},
+{
+"id": 7011,
+"name": "Travels Through Time",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 7012,
+"name": "Magic Ring Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 7013,
+"name": "Baby Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 7014,
+"name": "Meteor Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 7015,
+"name": "Veteor Roller Coaster",
+"park": "Floraland Continent Park",
+"cp": null
+},
+{
+"id": 7016,
+"name": "Children Coaster",
+"park": "Floraland",
+"cp": null
+},
+{
+"id": 7017,
+"name": "Dream Ocean Roller Coaster",
+"park": "Floraland",
+"cp": null
+},
+{
+"id": 7018,
+"name": "Skate Madness",
+"park": "Floraland",
+"cp": null
+},
+{
+"id": 7019,
+"name": "Free Fall",
+"park": "Himeji Central Park",
+"cp": null
+},
+{
+"id": 7024,
+"name": "Free Fall",
+"park": "Space World",
+"cp": "Free Fall (Space World)"
+},
+{
+"id": 7034,
+"name": "Free Fall",
+"park": "Tokyo Summerland",
+"cp": null
+},
+{
+"id": 7035,
+"name": "Free Fall",
+"park": "Yokohama Dreamland",
+"cp": null
+},
+{
+"id": 7036,
+"name": "Family Coaster",
+"park": "Sea Train Land",
+"cp": null
+},
+{
+"id": 7037,
+"name": "Free Fall",
+"park": "Sea Train Land",
+"cp": null
+},
+{
+"id": 7041,
+"name": "Happy Family Roller Coaster",
+"park": "Chuanlord Holiday Manor",
+"cp": "Happy Family Roller Coaster"
+},
+{
+"id": 7042,
+"name": "Jurassic Roller Coaster",
+"park": "Chuanlord Holiday Manor",
+"cp": "Jurassic Roller Coaster"
+},
+{
+"id": 7065,
+"name": "Crazy Cab Coaster",
+"park": "Chiba Zoological Park",
+"cp": null
+},
+{
+"id": 7086,
+"name": "Suspended Family Coaster",
+"park": "Happy Valley (Nanjing)",
+"cp": null
+},
+{
+"id": 7096,
+"name": "Crazy Taxi Coaster",
+"park": "Kumdori Land",
+"cp": null
+},
+{
+"id": 7113,
+"name": "Boomerang",
+"park": "Nanhu Amusement Park",
+"cp": null
+},
+{
+"id": 7116,
+"name": "Sky Hurricane",
+"park": "Odakyu Mukogaoka Yuen",
+"cp": null
+},
+{
+"id": 7119,
+"name": "Shuttle Loop",
+"park": "Oyama Yuenchi",
+"cp": null
+},
+{
+"id": 7161,
+"name": "Turbo Dino",
+"park": "Zigong Fantawild Dinosaur Kingdom",
+"cp": null
+},
+{
+"id": 7315,
+"name": "Butterfly",
+"park": "Hangzhou Children's Park",
+"cp": null
+},
+{
+"id": 7324,
+"name": "Chicken Coop",
+"park": "Geming Park",
+"cp": null
+},
+{
+"id": 7325,
+"name": "Crazy Flying Mouse",
+"park": "Geming Park",
+"cp": null
+},
+{
+"id": 7326,
+"name": "Gliding Dragon",
+"park": "Geming Park",
+"cp": null
+},
+{
+"id": 7327,
+"name": "Jungle Slide",
+"park": "Qicai Amusement Park",
+"cp": null
+},
+{
+"id": 7328,
+"name": "Roller Coaster",
+"park": "Qicai Amusement Park",
+"cp": null
+},
+{
+"id": 7330,
+"name": "Hua-Wiecoaster",
+"park": "Huashan Scenic Spot",
+"cp": null
+},
+{
+"id": 7331,
+"name": "Family Roller Coaster",
+"park": "People's Park",
+"cp": null
+},
+{
+"id": 7334,
+"name": "Gliding Dragon",
+"park": "People's Park",
+"cp": null
+},
+{
+"id": 7337,
+"name": "Chicken Coop",
+"park": "Qicai Amusement Park",
+"cp": null
+},
+{
+"id": 7338,
+"name": "Gliding Dragon",
+"park": "Qicai Amusement Park",
+"cp": null
+},
+{
+"id": 7339,
+"name": "Unknown",
+"park": "Qicai Amusement Park",
+"cp": null
+},
+{
+"id": 7363,
+"name": "Little Dragon Slide Car",
+"park": "People's Park (Chengdu)",
+"cp": null
+},
+{
+"id": 7364,
+"name": "Space Flyer",
+"park": "People's Park (Chengdu)",
+"cp": null
+},
+{
+"id": 7365,
+"name": "Space Car",
+"park": "People's Park (Chengdu)",
+"cp": null
+},
+{
+"id": 7373,
+"name": "Londonderry Express",
+"park": "Lotte World Adventure",
+"cp": null
+},
+{
+"id": 7389,
+"name": "Boomerang",
+"park": "Qingdao International Beer City",
+"cp": null
+},
+{
+"id": 7390,
+"name": "Unknown",
+"park": "Qingdao International Beer City",
+"cp": null
+},
+{
+"id": 7409,
+"name": "Jungle Trailblazer",
+"park": "Jinan Sunac Land",
+"cp": null
+},
+{
+"id": 7410,
+"name": "Roller Coaster",
+"park": "Jinan Sunac Land",
+"cp": null
+},
+{
+"id": 7411,
+"name": "Royal Knights",
+"park": "Jinan Sunac Land",
+"cp": null
+},
+{
+"id": 7412,
+"name": "Treasure Minecar",
+"park": "Jinan Sunac Land",
+"cp": null
+},
+{
+"id": 7455,
+"name": "Angel Heart",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7456,
+"name": "Chase Wind Roller Coaster",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7457,
+"name": "Happy Birds",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7458,
+"name": "Mountain Roller Coaster",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7459,
+"name": "Mountain Runaway Mine Cars",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7460,
+"name": "Crazy Mouse",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7461,
+"name": "Double Loop Coaster",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7462,
+"name": "Spinning Coaster",
+"park": "Fuwah Park",
+"cp": null
+},
+{
+"id": 7463,
+"name": "Magic Ring Speed Racing",
+"park": "Oriental Neverland - Coldplay Kingdom",
+"cp": null
+},
+{
+"id": 7464,
+"name": "Mine Adventure",
+"park": "Oriental Neverland - Coldplay Kingdom",
+"cp": null
+},
+{
+"id": 7465,
+"name": "Twin Dragon",
+"park": "Oriental Neverland - Coldplay Kingdom",
+"cp": null
+},
+{
+"id": 7466,
+"name": "Dragon Express",
+"park": "Oriental Neverland - Mountain Kingdom",
+"cp": null
+},
+{
+"id": 7467,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Jiayuguan)",
+"cp": null
+},
+{
+"id": 7468,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Jiayuguan)",
+"cp": null
+},
+{
+"id": 7469,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Tianjin)",
+"cp": null
+},
+{
+"id": 7470,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Tianjin)",
+"cp": null
+},
+{
+"id": 7471,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Datong)",
+"cp": null
+},
+{
+"id": 7472,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Datong)",
+"cp": null
+},
+{
+"id": 7473,
+"name": "Flare Meteor",
+"park": "Fantawild Dream Kingdom (Qingdao)",
+"cp": null
+},
+{
+"id": 7474,
+"name": "Mount Tanggula",
+"park": "Fantawild Dream Kingdom (Qingdao)",
+"cp": null
+},
+{
+"id": 7475,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Shenyang)",
+"cp": null
+},
+{
+"id": 7476,
+"name": "Vesuvio Volcano",
+"park": "Fantawild Adventure (Shenyang)",
+"cp": null
+},
+{
+"id": 7477,
+"name": "Hanging Pulley",
+"park": "Shantou Blue Mercury Happy World",
+"cp": null
+},
+{
+"id": 7478,
+"name": "Space Vehicle",
+"park": "Shantou Blue Mercury Happy World",
+"cp": null
+},
+{
+"id": 7479,
+"name": "The Grand Showman",
+"park": "Oriental Heritage (Jingzhou)",
+"cp": null
+},
+{
+"id": 7480,
+"name": "The Grand Showman",
+"park": "Oriental Heritage (Mianyang)",
+"cp": null
+},
+{
+"id": 7481,
+"name": "The Grand Showman",
+"park": "Oriental Heritage (Yingtan)",
+"cp": null
+},
+{
+"id": 7482,
+"name": "Deer Clan Quest",
+"park": "Oriental Heritage (Taiyuan)",
+"cp": null
+},
+{
+"id": 7483,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Jingzhou)",
+"cp": null
+},
+{
+"id": 7484,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Jingzhou)",
+"cp": null
+},
+{
+"id": 7485,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Mianyang)",
+"cp": null
+},
+{
+"id": 7486,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Mianyang)",
+"cp": null
+},
+{
+"id": 7487,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Taiyuan)",
+"cp": null
+},
+{
+"id": 7488,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Taiyuan)",
+"cp": null
+},
+{
+"id": 7489,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Yingtan)",
+"cp": null
+},
+{
+"id": 7490,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Yingtan)",
+"cp": null
+},
+{
+"id": 7491,
+"name": "Tribal Coaster",
+"park": "Yinshang Legend",
+"cp": null
+},
+{
+"id": 7492,
+"name": "Himalaya Coaster",
+"park": "Seto Ohashi Expo '88",
+"cp": null
+},
+{
+"id": 7525,
+"name": "Unknown",
+"park": "Asian Paradise",
+"cp": "Unknown (Asian Paradise)"
+},
+{
+"id": 7543,
+"name": "Mount Rocky Coaster",
+"park": "Tobu Zoo",
+"cp": "Tobu Zoo Park#Mount Rocky Coaster"
+},
+{
+"id": 7596,
+"name": "Sky Track",
+"park": "Fanta Park Glorious Orient (Ganzhou)",
+"cp": "Fanta Park Glorious Orient (Ganzhou)#Sky Track"
+},
+{
+"id": 7605,
+"name": "Crouching Tiger Hidden Dragon",
+"park": "Yanji Dinosaur Kingdom",
+"cp": null
+},
+{
+"id": 7606,
+"name": "Dragon Legend",
+"park": "Yanji Dinosaur Kingdom",
+"cp": null
+},
+{
+"id": 7607,
+"name": "Flywheel Shuttle",
+"park": "Yanji Dinosaur Kingdom",
+"cp": null
+},
+{
+"id": 7632,
+"name": "4 Ring Roller Coaster",
+"park": "Xinma Kingdom",
+"cp": null
+},
+{
+"id": 7633,
+"name": "Family Coaster",
+"park": "Xinma Kingdom",
+"cp": null
+},
+{
+"id": 7634,
+"name": "Motorized Roller Coaster",
+"park": "Xinma Kingdom",
+"cp": null
+},
+{
+"id": 7635,
+"name": "Outer Space Flying Car",
+"park": "Xinma Kingdom",
+"cp": null
+},
+{
+"id": 7636,
+"name": "Children Coaster",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7637,
+"name": "Crazy of Tornado",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7638,
+"name": "Crazy Skateboard",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7639,
+"name": "Kidding Roller Coaster",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7640,
+"name": "Mining Town",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7641,
+"name": "Moto Coaster",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7642,
+"name": "Starry Sky",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7643,
+"name": "White Horse Coaster",
+"park": "Penglai Euro Park",
+"cp": null
+},
+{
+"id": 7644,
+"name": "Four Ring Roller Coaster",
+"park": "Qinling Happy World",
+"cp": null
+},
+{
+"id": 7645,
+"name": "Hanging Roller Coaster",
+"park": "Qinling Happy World",
+"cp": null
+},
+{
+"id": 7646,
+"name": "Family Roller Coaster",
+"park": "Qinling Happy World",
+"cp": null
+},
+{
+"id": 7647,
+"name": "AirSea Battle",
+"park": "Qingdao Sunac Land",
+"cp": null
+},
+{
+"id": 7648,
+"name": "Dynastic War",
+"park": "Qingdao Sunac Land",
+"cp": null
+},
+{
+"id": 7649,
+"name": "Laoshan Flying Dragon",
+"park": "Qingdao Sunac Land",
+"cp": null
+},
+{
+"id": 7650,
+"name": "Free Tackle",
+"park": "Qingdao Sunac Land",
+"cp": null
+},
+{
+"id": 7651,
+"name": "Forest Roller Coaster",
+"park": "People's Park (Urumqi)",
+"cp": null
+},
+{
+"id": 7652,
+"name": "Mad Mouse",
+"park": "People's Park (Urumqi)",
+"cp": null
+},
+{
+"id": 7653,
+"name": "Family Roller Coaster",
+"park": "Liuzhou Zoo",
+"cp": null
+},
+{
+"id": 7654,
+"name": "Golden Dragon",
+"park": "Liuzhou Zoo",
+"cp": null
+},
+{
+"id": 7655,
+"name": "Gliding Dragon",
+"park": "Liuzhou Zoo",
+"cp": null
+},
+{
+"id": 7656,
+"name": "Jungle Flying Squirrel",
+"park": "Liuzhou Zoo",
+"cp": null
+},
+{
+"id": 7657,
+"name": "Family Roller Coaster",
+"park": "Guiyang Happy World",
+"cp": null
+},
+{
+"id": 7658,
+"name": "Four Ring Roller Coaster",
+"park": "Guiyang Happy World",
+"cp": null
+},
+{
+"id": 7659,
+"name": "King of Kings",
+"park": "Guiyang Happy World",
+"cp": null
+},
+{
+"id": 7660,
+"name": "Six Ring Roller Coaster",
+"park": "Guiyang Happy World",
+"cp": null
+},
+{
+"id": 7661,
+"name": "Unknown",
+"park": "Guiyang Happy World",
+"cp": null
+},
+{
+"id": 7662,
+"name": "Children Walker Car",
+"park": "Visionland (Liuzhou)",
+"cp": null
+},
+{
+"id": 7663,
+"name": "Flame Dragon",
+"park": "Visionland (Liuzhou)",
+"cp": null
+},
+{
+"id": 7664,
+"name": "Light Speed",
+"park": "Visionland (Liuzhou)",
+"cp": null
+},
+{
+"id": 7665,
+"name": "Crazy Mouse",
+"park": "Harbin Cultural Park",
+"cp": null
+},
+{
+"id": 7666,
+"name": "Express Station",
+"park": "Harbin Cultural Park",
+"cp": null
+},
+{
+"id": 7667,
+"name": "Hand Roller Coaster",
+"park": "Harbin Cultural Park",
+"cp": null
+},
+{
+"id": 7668,
+"name": "Spinning Coaster",
+"park": "Harbin Cultural Park",
+"cp": null
+},
+{
+"id": 7669,
+"name": "Shenlong Roller Coaster",
+"park": "Nanning Zoo",
+"cp": null
+},
+{
+"id": 7670,
+"name": "Spinning Coaster",
+"park": "Nanning Zoo",
+"cp": null
+},
+{
+"id": 7671,
+"name": "Unknown",
+"park": "Nanning Zoo",
+"cp": null
+},
+{
+"id": 7672,
+"name": "Phoenix Adventure",
+"park": "Daborabbit Theme Park",
+"cp": null
+}
+],
+"parks": [
+{
+"park": "Aertai Amusement Park"
+},
+{
+"park": "Akashi Park"
+},
+{
+"park": "Akiyoshidai Safari Land"
+},
+{
+"park": "Alamlong Fantasy Park"
+},
+{
+"park": "Ankang Happy World"
+},
+{
+"park": "Arakawa Yuen"
+},
+{
+"park": "Asian Paradise"
+},
+{
+"park": "B. Duck City Funs Binjiang"
+},
+{
+"park": "B. Duck City Funs Chancheng"
+},
+{
+"park": "B. Duck City Funs Chaoyang"
+},
+{
+"park": "B. Duck City Funs Huidong"
+},
+{
+"park": "B. Duck City Funs Panyu"
+},
+{
+"park": "B. Duck City Funs Tianhe"
+},
+{
+"park": "B. Duck City Funs Tianhe 2"
+},
+{
+"park": "B. Duck City Funs Weiyang"
+},
+{
+"park": "B. Duck City Funs Wuzhong"
+},
+{
+"park": "B. Duck City Funs Xihu"
+},
+{
+"park": "Baiyun Lake Amusement Park"
+},
+{
+"park": "Baotou Amusement Park"
+},
+{
+"park": "Beihai Garden Expo"
+},
+{
+"park": "Beihai Park"
+},
+{
+"park": "Beijing Amusement Park"
+},
+{
+"park": "Beijing World Park"
+},
+{
+"park": "Big Heihe Island Amusement Park"
+},
+{
+"park": "Binjiang Forest Park"
+},
+{
+"park": "Biwako Tower"
+},
+{
+"park": "Bugok Hawaii"
+},
+{
+"park": "Canal Paradise"
+},
+{
+"park": "Caterpillar Family Amusement Park"
+},
+{
+"park": "Century Amusement Park"
+},
+{
+"park": "Changsha Rongcheng Happy World"
+},
+{
+"park": "Changying Global 100"
+},
+{
+"park": "Children’s Carnival"
+},
+{
+"park": "Chimelong Qingyuan International Forest Resort"
+},
+{
+"park": "China Hiin City"
+},
+{
+"park": "Chizhou Happy World"
+},
+{
+"park": "Chongqing Amusement Park"
+},
+{
+"park": "Chongqing Sunac Land"
+},
+{
+"park": "Chuangyi Future City Amusement Park"
+},
+{
+"park": "Colorful World"
+},
+{
+"park": "Country Garden Farm"
+},
+{
+"park": "Crab Island Children's Theme Park"
+},
+{
+"park": "Crab Island Resort"
+},
+{
+"park": "Daborabbit Theme Park"
+},
+{
+"park": "Daguan Park"
+},
+{
+"park": "Dalad Xiangshawan Tourist Area"
+},
+{
+"park": "Daqian Happy World"
+},
+{
+"park": "Dezhou Amusement Park"
+},
+{
+"park": "Dinosaur Dream Factory"
+},
+{
+"park": "Dinosaur Planet"
+},
+{
+"park": "Don Quijote"
+},
+{
+"park": "Double Stream Park"
+},
+{
+"park": "Dream Valley"
+},
+{
+"park": "Duyun Park"
+},
+{
+"park": "Enjoy Animal Kingdom"
+},
+{
+"park": "Fancy City"
+},
+{
+"park": "Fanta Park Glorious Orient (Ganzhou)"
+},
+{
+"park": "Fanta Park Glorious Orient (Ningbo)"
+},
+{
+"park": "Fantasy Valley"
+},
+{
+"park": "Fantawild Adventure"
+},
+{
+"park": "Fantawild Adventure (Datong)"
+},
+{
+"park": "Fantawild Adventure (Jiayuguan)"
+},
+{
+"park": "Fantawild Adventure (Shenyang)"
+},
+{
+"park": "Fantawild Adventure (Tai'an)"
+},
+{
+"park": "Fantawild Adventure (Tianjin)"
+},
+{
+"park": "Fantawild Adventure (Zhengzhou)"
+},
+{
+"park": "Fantawild Adventure (Zhuzhou)"
+},
+{
+"park": "Fantawild Dream Kingdom (Qingdao)"
+},
+{
+"park": "Fantawild Dreamland (Xiamen)"
+},
+{
+"park": "Fantawild Dreamland (Zhengzhou)"
+},
+{
+"park": "Fantawild Dreamland (Zhuzhou)"
+},
+{
+"park": "Fantawild Dreamland Wuhu"
+},
+{
+"park": "Fantawild Land (Taizhou)"
+},
+{
+"park": "Fantawild Land (Xiaogan)"
+},
+{
+"park": "Fantawild Oriental Legend (Ziyang)"
+},
+{
+"park": "Fantawild Wonderland"
+},
+{
+"park": "Fenghuang Paradise"
+},
+{
+"park": "Ferris Wheel Park"
+},
+{
+"park": "Festivalgate"
+},
+{
+"park": "Floraland"
+},
+{
+"park": "Floraland Continent Park"
+},
+{
+"park": "Foreigners' Street"
+},
+{
+"park": "Fuli Ocean Happy World"
+},
+{
+"park": "Funabashi Health Center"
+},
+{
+"park": "Fuwah Park"
+},
+{
+"park": "Garden Expo Happy World"
+},
+{
+"park": "Gaya Land"
+},
+{
+"park": "Geming Park"
+},
+{
+"park": "Geumo Land"
+},
+{
+"park": "Gingko Lake Amusement Park"
+},
+{
+"park": "Glorious Orient (Hongze)"
+},
+{
+"park": "Glorious Orient (Jining)"
+},
+{
+"park": "Gokseong Train Village Dream Land"
+},
+{
+"park": "Gongqing Forest Park"
+},
+{
+"park": "Great Xingdong Tourist World"
+},
+{
+"park": "Greenland"
+},
+{
+"park": "Guangzhou Joypolis"
+},
+{
+"park": "Guangzhou Sunac Land"
+},
+{
+"park": "Guangzhou Zoo"
+},
+{
+"park": "Guilin Merryland"
+},
+{
+"park": "Guiyang Happy World"
+},
+{
+"park": "Gunma Safari Park"
+},
+{
+"park": "Gwangju Family Land"
+},
+{
+"park": "Hachinohe Park Kodomonokuni"
+},
+{
+"park": "Hangzhou Children's Park"
+},
+{
+"park": "Happiness Expert"
+},
+{
+"park": "Happy Huaxia"
+},
+{
+"park": "Happy Rainbow Bay"
+},
+{
+"park": "Happy Taihang Valley"
+},
+{
+"park": "Happy World (Fuzhou)"
+},
+{
+"park": "Happy World (Nanjing)"
+},
+{
+"park": "Harbin Cultural Park"
+},
+{
+"park": "Harborland"
+},
+{
+"park": "Hasunuma Seaside Park"
+},
+{
+"park": "Hefei Happy Island"
+},
+{
+"park": "Hiruzen Kogen Center Joyful Park"
+},
+{
+"park": "Hitachi Seaside Park"
+},
+{
+"park": "Honey Lake Entertainment City"
+},
+{
+"park": "Hot Go Dreamworld"
+},
+{
+"park": "Hot Go Park - Happy Jungle World"
+},
+{
+"park": "Hotel Atlantis Ikutama"
+},
+{
+"park": "Huachang Dragon Valley"
+},
+{
+"park": "Huagudeng Carnival"
+},
+{
+"park": "Huangxing Park"
+},
+{
+"park": "Huashan Scenic Spot"
+},
+{
+"park": "Huilong Lake Theme Park"
+},
+{
+"park": "Iwaki Kairyu no Sato Center"
+},
+{
+"park": "Iwayama Park Land"
+},
+{
+"park": "Izu Animal Kingdom"
+},
+{
+"park": "Izu Granpal Park"
+},
+{
+"park": "Jeonju Dream Land"
+},
+{
+"park": "Jiling Mountain Happy World"
+},
+{
+"park": "Jinan Sunac Land"
+},
+{
+"park": "Jinbao Amusement Park"
+},
+{
+"park": "Jinling Happy World"
+},
+{
+"park": "Jiulong Park"
+},
+{
+"park": "Joypolis H. Factory"
+},
+{
+"park": "Kamine Park"
+},
+{
+"park": "Kappapia"
+},
+{
+"park": "Kariya-shi Kotsu Jido Yuen"
+},
+{
+"park": "Karuizawa Toy Kingdom"
+},
+{
+"park": "Kashiikaen Sylvanian Garden"
+},
+{
+"park": "Kezoji Park Amusement Park"
+},
+{
+"park": "Kintetsu Ayameike"
+},
+{
+"park": "Kisarapia"
+},
+{
+"park": "Kitami Family Land"
+},
+{
+"park": "Knight Valley"
+},
+{
+"park": "Kobe Fruit and Flower Park"
+},
+{
+"park": "Kono Park Children's Amusement Park"
+},
+{
+"park": "Koriyama Dreamland"
+},
+{
+"park": "Kure Portopialand"
+},
+{
+"park": "Legoland Shenzhen"
+},
+{
+"park": "Lengshan Dinosaur Happy World"
+},
+{
+"park": "Liangjiang Park"
+},
+{
+"park": "Lina World"
+},
+{
+"park": "Lingbi Happy Valley"
+},
+{
+"park": "Little Ding-Dong Science Park"
+},
+{
+"park": "Liuzhou Zoo"
+},
+{
+"park": "Lu Xun Park"
+},
+{
+"park": "Lunapark Maebashi"
+},
+{
+"park": "Luomahu Zhongwu Amusement City"
+},
+{
+"park": "Marina Circus"
+},
+{
+"park": "Maruyama KidLand"
+},
+{
+"park": "Me World"
+},
+{
+"park": "Meruhen Mura"
+},
+{
+"park": "Mianyang Happy World"
+},
+{
+"park": "Minamichita Beach Land & Minamichita Toy Kingdom"
+},
+{
+"park": "Miroku no Sato"
+},
+{
+"park": "Miyazaki City Phoenix Zoo"
+},
+{
+"park": "Moku Sphere"
+},
+{
+"park": "Mother Farm"
+},
+{
+"park": "Mysterious Island"
+},
+{
+"park": "Nango Fisheries Center"
+},
+{
+"park": "Nanhu Amusement Park"
+},
+{
+"park": "Nanhu Dream Land"
+},
+{
+"park": "Nanhu Park"
+},
+{
+"park": "Nanning Zoo"
+},
+{
+"park": "Nantong Adventure Land"
+},
+{
+"park": "Neo Geo World Tokyo Bayside"
+},
+{
+"park": "New Reoma World"
+},
+{
+"park": "Noah New World"
+},
+{
+"park": "O-World"
+},
+{
+"park": "OCT Harbour PLUS"
+},
+{
+"park": "Odakyu Gotemba Family Land"
+},
+{
+"park": "Odakyu Mukogaoka Yuen"
+},
+{
+"park": "Oji Zoo"
+},
+{
+"park": "Okinawa Island Park"
+},
+{
+"park": "Okpo Land"
+},
+{
+"park": "Omocha Okoku"
+},
+{
+"park": "Omoriyama Amusement Park Anipa"
+},
+{
+"park": "Oriental Heritage (Changsha)"
+},
+{
+"park": "Oriental Heritage (Jinan)"
+},
+{
+"park": "Oriental Heritage (Jingzhou)"
+},
+{
+"park": "Oriental Heritage (Mianyang)"
+},
+{
+"park": "Oriental Heritage (Ningbo)"
+},
+{
+"park": "Oriental Heritage (Taiyuan)"
+},
+{
+"park": "Oriental Heritage (Wuhu)"
+},
+{
+"park": "Oriental Heritage (Xiamen)"
+},
+{
+"park": "Oriental Heritage (Yingtan)"
+},
+{
+"park": "Oriental Heritage Hunan"
+},
+{
+"park": "Oriental Legend"
+},
+{
+"park": "Oriental Neverland - Coldplay Kingdom"
+},
+{
+"park": "Oriental Neverland - Mountain Kingdom"
+},
+{
+"park": "Otaru Dynalecx"
+},
+{
+"park": "Oyama Yuenchi"
+},
+{
+"park": "Penglai Euro Park"
+},
+{
+"park": "People's Park"
+},
+{
+"park": "People's Park (Chengdu)"
+},
+{
+"park": "People's Park (Urumqi)"
+},
+{
+"park": "Phoenix Island Playground"
+},
+{
+"park": "Pyeonghwa Land"
+},
+{
+"park": "Qicai Amusement Park"
+},
+{
+"park": "Qingdao International Beer City"
+},
+{
+"park": "Qingdao Joypolis"
+},
+{
+"park": "Qingdao Sunac Land"
+},
+{
+"park": "Qinling Happy World"
+},
+{
+"park": "Qiqiaoweng Amusement Park"
+},
+{
+"park": "Qiushui Mountain Park"
+},
+{
+"park": "Quancheng Euro Park"
+},
+{
+"park": "Quanlin Happy World"
+},
+{
+"park": "Robotland"
+},
+{
+"park": "Romon U-Park"
+},
+{
+"park": "Sagamiko Mori Mori"
+},
+{
+"park": "Sakura Valley Theme Park"
+},
+{
+"park": "Sanya Haichang Fantasy Town"
+},
+{
+"park": "Sanya Silk Road Happy World"
+},
+{
+"park": "Sea Train Land"
+},
+{
+"park": "Sendai Highland"
+},
+{
+"park": "Seto Ohashi Expo '88"
+},
+{
+"park": "Shanghai Joypolis"
+},
+{
+"park": "Shanghai Wild Animal Park"
+},
+{
+"park": "Shangri-La Paradise"
+},
+{
+"park": "Shantou Blue Mercury Happy World"
+},
+{
+"park": "ShenZhen Children's Park"
+},
+{
+"park": "Shengming Universal City"
+},
+{
+"park": "Shibamasa World"
+},
+{
+"park": "Shibukawa Skyland"
+},
+{
+"park": "Shimizu Marina Circus"
+},
+{
+"park": "Shinhwa Theme Park"
+},
+{
+"park": "Shirakaba Resort Family Land"
+},
+{
+"park": "Sihui Happy World"
+},
+{
+"park": "Silk Road Dreamland"
+},
+{
+"park": "Sky Fantasia"
+},
+{
+"park": "South China Botanical Garden"
+},
+{
+"park": "Star Lake Amusement Park"
+},
+{
+"park": "Sun Park"
+},
+{
+"park": "Sun Tribe"
+},
+{
+"park": "Sun Tzu Cultural Park"
+},
+{
+"park": "Sunac Cultural Tourism City"
+},
+{
+"park": "Sunac Land Chengdu"
+},
+{
+"park": "Suntopia World"
+},
+{
+"park": "Suseong Land"
+},
+{
+"park": "Suseong World"
+},
+{
+"park": "Suzhou Amusement Land"
+},
+{
+"park": "Sweets Hotel Ikebukuro"
+},
+{
+"park": "Takakonuma Greenland"
+},
+{
+"park": "Takarazuka Family Land"
+},
+{
+"park": "Tangxia Guanguang Park"
+},
+{
+"park": "Taolin Happy World"
+},
+{
+"park": "Tedori Fish Land"
+},
+{
+"park": "Tegarayama Yuen"
+},
+{
+"park": "Teine Olympia"
+},
+{
+"park": "Thrill Valley"
+},
+{
+"park": "Tianhe Park"
+},
+{
+"park": "Tianjin Amusement Park"
+},
+{
+"park": "Tianjin Shuishang Park"
+},
+{
+"park": "Tianlu Mountain Resort"
+},
+{
+"park": "Tojoko Toy Kingdom"
+},
+{
+"park": "Tokushima Family Land"
+},
+{
+"park": "Tongdo Fantasia"
+},
+{
+"park": "Top Land"
+},
+{
+"park": "Toyama Family Park"
+},
+{
+"park": "Toyohashi Non Hoi Park"
+},
+{
+"park": "Tsukuba Expo '85"
+},
+{
+"park": "Victory Kingdom"
+},
+{
+"park": "Visionland"
+},
+{
+"park": "Visionland (Liuzhou)"
+},
+{
+"park": "Wangcheng Park"
+},
+{
+"park": "Water Garden"
+},
+{
+"park": "Weishui Park"
+},
+{
+"park": "Wenzhou Paradise"
+},
+{
+"park": "Window of the World"
+},
+{
+"park": "Wolmi Theme Park"
+},
+{
+"park": "Wonju American Dream Land"
+},
+{
+"park": "Wowstock Happy Island"
+},
+{
+"park": "Wuhan Zhongshan Park"
+},
+{
+"park": "Xiangchenwan Amusement Park"
+},
+{
+"park": "Xiaoyaojin Park"
+},
+{
+"park": "Xinma Kingdom"
+},
+{
+"park": "Xishuangbanna Sunac Land"
+},
+{
+"park": "Xiuquan Park"
+},
+{
+"park": "Xiyou World of Adventure"
+},
+{
+"park": "Xuzhou Paradise"
+},
+{
+"park": "Yancheng Chun-Qiu Land"
+},
+{
+"park": "Yanji Dinosaur Kingdom"
+},
+{
+"park": "Yibin Park"
+},
+{
+"park": "Yichang Happy World"
+},
+{
+"park": "Yingxiang Park"
+},
+{
+"park": "Yinshang Legend"
+},
+{
+"park": "Yoshinogawa Yuenchi"
+},
+{
+"park": "Yugui Garden"
+},
+{
+"park": "Yulong Valley Happy World"
+},
+{
+"park": "Yuncheng Shundi Mausoleum Scenic Area"
+},
+{
+"park": "Zhezhong Park"
+},
+{
+"park": "Zhoukou Dino Park"
+},
+{
+"park": "Zigong Fantawild Dinosaur Kingdom"
+},
+{
+"park": "​​Rinku Papara"
+}
+]
+}
