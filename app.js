@@ -4175,6 +4175,14 @@
     requestAnimationFrame(function () { show(at, false); });
     box.querySelector(".pbx").focus();
   }
+  // A row opened in half a page (/stats, two lists side by side): a wide screen,
+  // but no room for facts beside a photo. It reads as a phone does, straight
+  // down (style.css .slim; Carter, 2026-12-25: "formatting is weird in small column").
+  function cxSlim(el) {
+    var slim = !!(window.matchMedia && matchMedia("(min-width:700px)").matches && el.clientWidth && el.clientWidth < 600);
+    el.classList.toggle("slim", slim);
+    return slim;
+  }
   function photoInto(el, id, opts) {
     if (!el || !id) return;
     opts = opts || {};
@@ -4185,6 +4193,7 @@
         // An opened coaster: every photo, to swipe through.
         var gal = photoGallery(list, { w: opts.w, cls: "cxgal", onEmpty: function () { el.classList.remove("morer"); if (!el.querySelector(":scope > .cxside > .cxpov")) el.classList.remove("hasphoto"); } });
         if (opts.first) el.insertBefore(gal, el.firstChild); else el.appendChild(gal);
+        if (cxSlim(el)) return;
         el.classList.add("hasphoto");
         cxSide(el);
         // Balance the two sides: the facts longer than the photo box send the
@@ -4285,6 +4294,7 @@
       box.className = "cx";
       inner.innerHTML = '<p class="facts none">Loading&hellip;</p>';
       row.parentNode.insertBefore(box, row.nextSibling);
+      cxSlim(box);
       Promise.all([fetchCoasters(), you()]).then(function (r) {
         var c = null, cs = (r[0] && r[0].coasters) || [], y = r[1], extra = [];
         for (var i = 0; i < cs.length; i++) if (cs[i].id === id) { c = cs[i]; break; }
@@ -4411,7 +4421,7 @@
   // photo goes on the right too (Carter, 2026-12-22: "still getting a lot of one
   // column instances when i open rides"): under the facts it left the right blank.
   function cxSide(box) {
-    if (!window.matchMedia || !matchMedia("(min-width:700px)").matches) return;
+    if (!window.matchMedia || !matchMedia("(min-width:700px)").matches || cxSlim(box)) return;
     var gal = box.querySelector(":scope > .cxgal"), pov = box.querySelector(":scope > .cxpov");
     var side = box.querySelector(":scope > .cxside");
     if (!side) {

@@ -1456,9 +1456,13 @@ img.cxphoto.fit,img.hhphoto.fit{object-fit:contain}
 /* Nothing beside them (no photo, no video, no numbers): two columns of facts
    across the row (Carter, 2026-12-22). */
 @media (min-width:700px){
-  .cx:not(.hasphoto) > .facts.nonum .fcol,.rstats:not(.hasphoto) > .facts.nonum .fcol,.who:not(.hasphoto) > .facts.nonum .fcol{column-count:2;column-gap:28px}
+  .cx:not(.hasphoto):not(.slim) > .facts.nonum .fcol,.rstats:not(.hasphoto) > .facts.nonum .fcol,.who:not(.hasphoto) > .facts.nonum .fcol{column-count:2;column-gap:28px}
   .facts.nonum .kv{break-inside:avoid}
 }
+/* Opened in half a page (app.js cxSlim): one column, as on a phone. */
+.cx.slim > .facts{display:block}
+.cx.slim > .facts .fgo{padding-top:4px}
+.cx.slim > div.pgal.cxgal,.cx.slim .cxpovf{max-width:none}
 /* The photo carousel (photoGallery in app.js; Carter, 2026-11-25): one frame
    in the first photo's shape (--ar; upright ones too from 2026-12-13, Keltan:
    "if a photo is taken with a vertical aspect ratio ... shift slightly to match

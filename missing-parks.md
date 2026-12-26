@@ -488,6 +488,5 @@ Also estimated (2026-12-26, migration 621): Seto Ohashi Expo '88 (its Okayama si
 Also estimated (2026-12-26, migrations 623-624): SEVEN Yanbu, SEVEN Madinah, SEVEN Abha, SEVEN Tabuk, SEVEN Al Hamra, Spring Grove Park, Old Orchard Beach, Seccaium Park, Fyns Tivoli,
 Wonderland Amusement Park (Singapore), Butlin's Clacton, Pleasure Pier (Port Arthur), Central Park (Allentown), Grizzly Jack's Enchanted Forest, Fun 'N Wheels, Carter Lake Kiddieland, Kiddieland (Loves Park), Kiddieland (Phoenix).
 Relocation stop not on the site: Dragon Legend (Yanji Dinosaur Kingdom) ran unnamed at "Victory Park" before 2022 (RCDB screenshot, 2026-12-25; which Victory Park is unknown).
-Pins ESTIMATED 2026-12-25: Animália Park (Cotia, Brazil), Happy City (Envigado) and Happy City (Soledad), Colombia.
-Relocation stops not on the site (RCDB screenshots, 2026-12-25): Animália Park's Cyclone was Montanha Russa at Parc Magique (Teresópolis, Brazil); Happy City (Soledad)'s Mini Roller Coaster went to Comfaventura (Colombia) as Mini Montaña.
+Pins ESTIMATED 2026-12-25: Comfaventura (Pasto, Colombia), Parc Magique (Teresópolis, Brazil), Animália Park (Cotia, Brazil), Happy City (Envigado) and Happy City (Soledad), Colombia.
 Chance Toboggans category made 2026-12-25 (30); Carter is sweeping RCDB's list by screenshot. No maker on file, so not in it: Casino Pier, Family Kingdom, Jenkinson's Boardwalk, Playland Park (NY), In The Game Funtrackers.
