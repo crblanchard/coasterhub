@@ -492,3 +492,4 @@ Pins ESTIMATED 2026-12-25: Comfaventura (Pasto, Colombia), Parc Magique (Teresó
 Chance Toboggans (RCDB's list of 40, 2026-12-25; category 43): still need the park page for Great Adventure Amusement Park, Parque de Diversiones Anita Nueva Aventura (Mexico?), Huaycha Centro Recreativo (Peru), Familyland. Check which Playland Park (ours says Rye NY). Lakemont's was "relocated": where to?
 Pins ESTIMATED 2026-12-25: Stewart Beach Park, Shaheen's Fun-O-Rama Park, Central Pier Arcade & Speedway, Parque Zonal Huiracocha.
 - Qingdao Sunac Land (2026-12-26, migration 640): pin estimated at Lingshanwei, Huangdao (2777 Binhai Avenue).
+- People's Park (Urumqi) (2026-12-26, migration 641): pin estimated beside Hongshan.
