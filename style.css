@@ -964,31 +964,6 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .metabs a.on{color:var(--fg);border-bottom-color:var(--accent2)}
 @media (max-width:640px){ .metabs .container{display:grid;grid-template-columns:repeat(3,1fr);gap:0} .metabs a{text-align:center;padding:12px 4px} }
 
-/* A rider's head on the Credits and Map tabs (app.js riderHead, 2026-10-02):
-   the profile's identity, smaller, so the three tabs read as one place. */
-.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
-.rh{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);min-width:0}
-.rh-av{flex:none;width:52px;height:52px;border-radius:999px;background-color:var(--soft);background-size:cover;
-  background-position:center;background-origin:border-box;border:1px solid var(--line);display:flex;align-items:center;
-  justify-content:center;font-weight:800;font-size:1.3rem;color:var(--accent2)}
-.rh-who{display:flex;flex-direction:column;min-width:0}
-.rh-who b{font-size:1.35rem;font-weight:800;line-height:1.15}
-.rh-who span{color:var(--muted);font-size:.85rem}
-.rh-count{margin:0;font-size:1.15rem;font-weight:800}
-.rh-count a{color:var(--fg);text-decoration:none}
-/* `.hero p` and the phone hero rules outrank a bare class, so the count shrank
-   to body size (Carter, 2026-11-17: "this text formatting is super small"). */
-.hero p.rh-count{margin:0;max-width:none;color:var(--fg);font-size:clamp(1.3rem,2.4vw,1.65rem);font-weight:800;line-height:1.2}
-/* On the right on a wider screen, right-aligned; one figure per line at every size (Carter,
-   2026-11-17: "make them two lines", then "I like it on the right side still
-   not under the name. otherwise the right isn't being used at all"). Under the
-   name on a phone, where it already looked right. */
-.hero p.rh-count a{display:block}
-@media (max-width:680px){ .hero p.rh-count{flex:1 0 100%} .hero p.rh-count a{width:max-content} }
-@media (min-width:681px){ .hero p.rh-count{text-align:right;line-height:1.15} }
-.rh-count a:hover{color:var(--accent2)}
-.hero .rhead{margin:0 0 14px}
-.rhband{padding:14px 0;border-bottom:1px solid var(--line);background-color:var(--panel)}
 
 /* The Account menu on your own profile: Change password and Sign out, folded. */
 .profedit .acctmenu{margin:8px 0 0}
@@ -1383,30 +1358,22 @@ body{background-image:linear-gradient(180deg,var(--bg) 0%,var(--bgend) 100%);bac
 /* The profile's night band gets the lit park back (Carter, 2026-11-25), small
    and low at the right, under the count; day too since 2026-12-21. Not on a phone,
    where it would sit behind the count and the buttons. */
-@media (min-width:641px){ html.pg-profile:not([data-theme="light"]) .hero:has(.herotop){background-image:url(/skyline-park-night.webp?v=2),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
+@media (min-width:641px){ :root:not([data-theme="light"]) .hero:has(.herotop){background-image:url(/skyline-park-night.webp?v=2),var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
 /* The rider badge on the light sky was 3.6:1; a deeper blue reads (critique). */
 :root[data-theme="light"] .hero .badge,:root[data-theme="light"] .hero .profedit .un,:root[data-theme="light"] .hero .profedit button.edit.un{color:#074a75;border-color:rgba(7,74,117,.35)}
 :root[data-theme="light"] .hero:has(.herotop){background-image:var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
 /* And the day band too (Carter, 2026-12-21: "day mode doesnt have skyline but night mode does"). */
-@media (min-width:641px){ html.pg-profile[data-theme="light"] .hero:has(.herotop){background-image:url(/skyline-park-day.webp?v=2),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
+@media (min-width:641px){ :root:root[data-theme="light"] .hero:has(.herotop){background-image:url(/skyline-park-day.webp?v=2),var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important;background-size:auto min(120px,60%),100% 100%!important;background-position:right max(16px,calc(50vw - 516px)) bottom 0,0 0!important} }
 @media (max-width:640px){
   .hero{background-size:auto 72px,100% 100%!important;background-position:right 12px bottom 0,0 0!important}
 }
 /* Headlines in the display face: every band's title, and section heads. */
 .hero h1,.hero h1.wide{font-family:var(--display);font-weight:850;font-stretch:112%;letter-spacing:-.03em}
 .sect,h2.sec{font-family:var(--display);font-weight:800;font-stretch:110%;letter-spacing:-.02em}
-/* A rider's header with the count on the right (Credits, Map): the count
-   stands where the skyline does, so those bands keep the sky without it. */
-.hero:has(.rh-count){background-image:var(--skyd,linear-gradient(180deg,#070b22 0%,#0d1233 62%,#1d1a45 100%))!important;background-size:100% 100%!important;background-position:0 0!important}
-/* The size on its own, and heavier: the phone rules for the skyline (72px tall,
-   12px in) outrank the one above and squeezed the sky into theirs (Carter, 2026-12-22). */
-:root[data-theme="light"] .hero:has(.rh-count){background-image:var(--skyl,linear-gradient(180deg,#86c6f2 0%,#c4e4fa 58%,#fbe3c4 100%))!important}
-:root:root .hero:has(.rh-count){background-size:100% 100%!important;background-position:0 0!important}
 /* Light twilight is a darker slate than the day sky: the band's grey words
    and blue links go deeper so they still read on it (app.js CHSky). */
 :root[data-theme="light"][data-skyl="twilight"] .hero{--muted:#222e38;--accent2:#063a5c;--line:rgba(10,30,50,.3)}
 :root[data-theme="light"][data-skyl="twilight"] .hero .badge{color:#05304d;border-color:rgba(5,48,77,.45)}
-.hero p.rh-count{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 
 /* ---- One design language (Carter, 2026-11-21) ----------------------------
    One switch: every segmented control is the same oval pill — /rankings'
@@ -1693,3 +1660,95 @@ footer.site .storebadge img{height:30px}
 .plsheet .pllist a:hover b{color:var(--accent2)}
 .plsheet .cflag{flex:none;width:20px}
 .plsheet .sheetitem{flex:none}
+
+/* The profile header (profile-head.js): one and the same on Overview, Credits and Map
+   (Carter, 2026-12-26: "no reason to have it changing within subpages on the profile"). */
+/* Desktop: the three numbers beside the buttons rather than above them
+   (Carter, 2026-09-26: "make 562/2394/231 to the left of all the buttons to
+   save space"). A phone keeps the stack — style.css's 640px rule. */
+@media (min-width:641px){
+  .herotop.split .herocount{display:flex;align-items:center;gap:32px}
+  .herotop.split .herocount h1{margin:0}
+  .herotop.split .herocount .heroacts{margin-top:0}
+}
+@media (max-width:680px){
+  .herotop{gap:20px 40px}
+  .heroacts{margin-top:18px}
+  /* .hero-scoped for the same reason the base rule is — see style.css. */
+  .hero .followline{margin-bottom:8px}
+  .profedit .who{margin-bottom:6px}
+  .profedit .rowlinks{margin-bottom:0}
+}
+/* A phone (Carter, 2026-10-02, from a screenshot: "move account to the top
+   right and put the two buttons next to the stats to save space"): the
+   Account menu sits opposite the rider switcher and opens as a small
+   dropdown; the numbers on the left, Log a day and the rankings stacked to
+   their right. */
+@media (max-width:640px){
+  .herotop.split .herocount{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}
+  .herotop.split .herocount .statrow{grid-column:1;grid-row:1;min-width:0}
+  .herotop.split .herocount .statrow h1{font-size:1.35rem!important}
+  .herotop.split .herocount .heroacts{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0}
+  .herotop.split .herocount .heroacts .btn{width:auto;min-width:min(160px,40vw);max-width:160px;min-height:44px;padding:10px 12px;font-size:.92rem;white-space:normal;line-height:1.2}
+  /* min-width: the short "Rankings" label shrank both buttons (Carter, 2026-12-22). */
+}
+/* The rider switcher and the Account menu on one row. */
+.badgerow{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.badgerow .riderbadge,.badgerow .badge{margin-bottom:0}
+.badgerow .acctmenu{position:relative;margin:0;z-index:6}
+.badgerow .acctmenu summary{display:inline-flex;align-items:center;gap:6px;margin:0;min-height:29px;padding:0 2px;
+  list-style:none;cursor:pointer;color:var(--muted);font-size:.86rem;font-weight:600}
+.badgerow .acctmenu summary::-webkit-details-marker{display:none}
+.badgerow .acctmenu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.badgerow .acctmenu[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.badgerow .acctmenu summary:hover{color:var(--fg)}
+.badgerow .acctmenu .ownrow{position:absolute;left:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px;margin:0;
+  min-width:180px;padding:8px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.badgerow .acctmenu .ownrow button{flex:none;font-family:inherit;font-size:.9rem;font-weight:600;text-align:left;
+  background-color:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--fg);cursor:pointer}
+.badgerow .acctmenu .ownrow button:hover{border-color:var(--accent2)}
+.badgerow .acctmenu .ownrow .acctunits{margin:2px 0 0;padding:2px 4px;font-size:.88rem}
+/* The ft/m switch keeps its own small pills, not the menu's big buttons. */
+.badgerow .acctmenu .ownrow .acctunits button{padding:2px 8px;border-color:transparent;border-radius:999px;font-size:inherit;color:var(--muted)}
+.badgerow .acctmenu .ownrow .acctunits button.on{border-color:var(--line);color:var(--fg)}
+/* Solid: the hero's --panel is see-through, and the name showed through it. */
+.badgerow .acctmenu .ownrow{background-color:#111b33;min-width:200px}
+:root[data-theme="light"] .badgerow .acctmenu .ownrow{background-color:#fff}
+.badgerow .acctmenu .ownrow button{white-space:nowrap}
+/* An admin's is taller than the hero, which clips; its skyline is a background, so nothing else spills. */
+.hero:has(.acctmenu[open]){overflow:visible;z-index:5}
+/* Somebody else's page: ⋯ (Report, Block) where your own page has Account. */
+.badgerow .morebtn2{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:29px;padding:0 6px;
+  font-family:inherit;font-size:1.3rem;font-weight:700;line-height:1;color:var(--muted);background-color:transparent;
+  border-style:none;cursor:pointer}
+.badgerow .morebtn2:hover{color:var(--fg)}
+.badgerow .badgeend{display:inline-flex;align-items:center;gap:10px}
+.badgerow .sharebtn{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:29px;padding:0 4px;
+  color:var(--muted);background-color:transparent;border-style:none;cursor:pointer}
+.badgerow .sharebtn:hover{color:var(--fg)}
+/* Phones only (Carter, 2026-12-02: "remove the share button from desktop"); a desktop has the address bar. */
+@media (min-width:641px){ .badgerow .sharebtn{display:none} }
+.hero .profedit .blocknote{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.hero .blocknote .linkbtn{font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);background-color:transparent;border-style:none;padding:0;cursor:pointer}
+@media (max-width:680px){ .badgerow{margin-bottom:14px} }
+/* Finger-sized (44px) header buttons, each in its own soft tile (Carter,
+   2026-11-25, from the mock: "finger-sized are good"). */
+.badgerow .sharebtn,.badgerow .morebtn2{min-width:44px;min-height:44px;border:1px solid var(--line);border-style:solid;border-radius:12px;background-color:var(--panel);color:var(--fg)}
+.badgerow .sharebtn:hover,.badgerow .morebtn2:hover{border-color:var(--accent2)}
+/* The rider switcher and Account go finger-sized on phones only; a mouse
+   gets the smaller pill (Carter, 2026-12-04: "big on the app because touch
+   but can be shrunk here"). */
+@media (max-width:640px){
+  .badgerow .acctmenu summary{min-height:44px;display:inline-flex;align-items:center}
+  .hero .badgerow .riderbadge .badge{min-height:44px;padding:0 18px;font-size:.9rem}
+}
+/* A phone: Account at the far right, its menu opening leftwards. */
+@media (max-width:640px){
+  .badgerow{justify-content:space-between}
+  .badgerow .acctmenu .ownrow{left:auto;right:0}
+}
+/* Rankings button label, long on a computer and short on a phone (2026-12-17). */
+.rk-short{display:none}
+@media (max-width:680px){ .rk-long{display:none} .rk-short{display:inline} }

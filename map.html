@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=20261226i">
+<link rel="stylesheet" href="/style.css?v=20261226j">
 <!-- The same Leaflet the profile page uses, from the same place. -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -34,14 +34,15 @@
   html,body{height:100%}
   body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   #map{flex:1 1 auto;min-height:60vh;z-index:1}
+  /* A rider's own map wears the profile header (profile-head.js), so the page scrolls: the
+     body grows past the screen, or the bar at the top would stop sticking half way down. */
+  body:has(> section.hero){height:auto}
+  body > section.hero,body > .metabs{flex:none}
   footer.site{margin-top:0;padding-top:18px;padding-bottom:18px}
   /* Phones: the map stops at the tab bar instead of running under it, so the
      summary card at its bottom is not hidden (Carter, 2026-10-31). The body's
      padding is the bar's height, counted inside the full-height column. */
   @media (max-width:680px){
-    /* The rider's head (picture, name, count) steps aside on a phone so the map gets
-       the room; Overview · Credits · Map stay, and the rider chip is on the map. */
-    .rhband{display:none}
     body{box-sizing:border-box;padding-bottom:calc(61px + max(8px, calc(env(safe-area-inset-bottom,0px) - 12px)))}
   }
   /* The number on each park: operating coasters. Every park is its own disc
@@ -206,6 +207,8 @@
   <div class="people" id="people"></div>
 </div></header>
 
+<!-- A rider's own map: the same header as Overview and Credits. Writes nothing on bare /map. -->
+<script src="/profile-head.js?v=20261226a"></script>
 <div id="err"><strong>Couldn&rsquo;t load the data.</strong> This page reads the park and ride data, so it needs to be served over the web.</div>
 <div id="map" role="application" aria-label="Map of every park"></div>
 
@@ -214,7 +217,8 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226s"></script>
+<script src="/app.js?v=20261226t"></script>
+<script src="/profile-edit.js?v=20261226c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('map');
@@ -285,7 +289,8 @@ who.onAdd=function(){
   L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   return d;
 };
-who.addTo(map);
+// On a rider's map the switcher is in the header, as on Overview and Credits.
+if(!slug) who.addTo(map);
 CoasterHub.riderBadge(document.getElementById('hero_badge'),'map',slug);
 
 // A rider whose log cannot be read gets the everyone map rather than a map
@@ -293,6 +298,9 @@ CoasterHub.riderBadge(document.getElementById('hero_badge'),'map',slug);
 // asked either way now: it decides whose friends the compare list offers, and
 // whether this is somebody ELSE's map (which opens on their visited parks).
 var acctP = CoasterHub.me().catch(function(){ return null; });
+if(slug) CoasterHub.loadUser().then(function(s){ CHHead.fill(s,{page:'map'}); }).catch(function(e){
+  console.error(e); var h=document.querySelector('section.hero'); if(h && e && e.missing) h.style.display='none';
+});
 // Bare /map is the everyone map, signed in or not — the badge says Global, so
 // it must not quietly be yours (Carter, 2026-09-25). Yours is /user/<you>/map,
 // which is where the badge and Profile's "View your map" go.

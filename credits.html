@@ -12,7 +12,7 @@
 <base href="/">
 <title>Credits — Coaster Hub</title>
 <meta name="description" content="Every ride, by day or as one flat list — Coaster Hub.">
-<link rel="stylesheet" href="/style.css?v=20261226i">
+<link rel="stylesheet" href="/style.css?v=20261226j">
 <link rel="stylesheet" href="/lists.css?v=20261224e">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -88,13 +88,6 @@
   .startcard p{color:var(--muted);margin:6px 0 16px;max-width:52ch}
   .startcard .btn{display:inline-block;margin-right:14px}
   .startcard .alt{color:var(--accent2);font-weight:600;text-decoration:none;white-space:nowrap}
-  .hero.withrh h1,.hero.withrh h1 + p{display:none}
-  /* Less dead space above Overview · Credits · Map (Carter, 2026-12-09). */
-  .hero.withrh .rhead{margin-bottom:0}
-  /* Log a day / Add missing credits sit centred between the count line and
-     the tabs (Carter, 2026-12-09): the same gap above and below them. */
-  .hero.withrh #rides_act{margin-top:22px}
-  .hero.withrh:has(#rides_act:not([hidden])){padding-bottom:22px}
   /* Three photo strips above the search and filters: most ridden, most visited park, biggest
      day. Side by side on a wide screen, stacked and slim on a phone (Carter, 2026-12-26:
      "stacked instead of scroll ... above search/filters and skinnier not as tall"). */
@@ -146,20 +139,8 @@
   <div class="people" id="people"></div>
 </div></header>
 
-<section class="hero compact" style="--hero-t:30px;--hero-b:12px"><div class="container">
-  <!-- Replaced by app.js with the rider switcher: whose count this is, and the
-       way to somebody else's. The headline under it already says "the log". -->
-  <span class="badge" id="hero_badge">The log</span>
-  <h1 class="wide" data-loading>Loading&hellip;</h1>
-  <p>Rides, day by day.</p>
-  <!-- The way in, on the page the count lives on. Shown only to whoever may
-       write to this one, and never on the everyone view — there is no single
-       count to add to there. -->
-  <p class="heroact" id="rides_act" hidden>
-    <a class="btn" href="/log">Log a day</a>
-    <a class="btn alt" href="/welcome?add=1">Add missing credits</a>
-  </p>
-</div></section>
+<!-- The rider's header, the same one as Overview and Map. -->
+<script src="/profile-head.js?v=20261226a"></script>
 
 <section class="block" style="padding-top:20px"><div class="container">
   <div id="err"><strong>Couldn&rsquo;t load the data.</strong> This page reads external data files, so it needs to be served over the web.</div>
@@ -241,11 +222,12 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226s"></script>
+<script src="/app.js?v=20261226t"></script>
+<script src="/profile-edit.js?v=20261226c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('count');
-CoasterHub.riderBadge(document.getElementById('hero_badge'),'count',CoasterHub.currentUser());
+if(CoasterHub.currentUser()) CoasterHub.riderBadge(document.getElementById('hero_badge'),'count',CoasterHub.currentUser());
 
 var LOG=[];          // [{i?, c, d, num?, n?, name, park, loc}]
 var MODE='rides';    // 'rides' = dated ride log, 'credits' = credit log
@@ -294,25 +276,11 @@ function fail(e){console.error(e);document.getElementById('loading').style.displ
 // No rider in the URL means "Everyone", exactly like /riders —
 // this page used to quietly fall back to Carter, which contradicted the picker.
 var slug=CoasterHub.currentUser();
-// Your own count gets an "Add to your count" button in the hero, the same rule
-// as the buttons on your profile: its owner only — an admin sees the same page
-// a rider does (Carter, 2026-09-29: standard view everywhere but /log).
-if(slug){
-  CoasterHub.me().then(function(acct){
-    if(acct && acct.slug===slug) document.getElementById('rides_act').hidden=false;
-  }).catch(function(){ /* signed out: leave it hidden */ });
-}
 COMBINED = !slug;
-// The rider's head, the same one the Overview and Map tabs open with
-// (CoasterHub.riderHead, 2026-10-02 — "one header, try it"). The page's own
-// headline and line under it step aside for it; the rider switcher stays.
-if(slug){
-  var hc=document.querySelector('.hero .container'), rh=document.createElement('div');
-  rh.className='rhead';
-  hc.insertBefore(rh, hc.querySelector(':scope > h1'));
-  document.querySelector('.hero').classList.add('withrh');
-  CoasterHub.riderHead(rh, slug);
-}
+// A header that cannot load leaves the list under it standing.
+if(slug) CoasterHub.loadUser().then(function(s){ CHHead.fill(s,{page:'count'}); }).catch(function(e){
+  console.error(e); var h=document.querySelector('section.hero'); if(h && e && e.missing) h.style.display='none';
+});
 // No rider in the address: this page is always somebody's now (2026-09-25).
 // The site-wide lists are /coasters and /parks; you go to your own credits,
 // and a visitor to every coaster. The everyone code below is kept but
@@ -433,40 +401,8 @@ return Promise.all([
     // whether or not a single ride carries a date.
     if(!DATED) document.getElementById('v_day').style.display='none';
 
-    // The badge is the rider switcher now (app.js builds it over #hero_badge),
-    // so nothing here writes to it — setting its textContent would take the
-    // chevron and the menu with it. The headline says whose count this is.
-    // The credits view carries no subtitle any more (Carter's copy pass,
-    // 2026-09-17) — the headline already says what the list is. An empty <p>
-    // still takes its margin, so hide it rather than blanking it.
-    function heroSub(t){
-      // The line under the headline — not the first <p> in the hero, which is
-      // the rider head's count line now.
-      var p=document.querySelector('.hero h1 + p');
-      p.textContent=t; p.style.display = t ? '' : 'none';
-    }
-    if(COMBINED){
-      document.querySelector('.hero h1').textContent='Database';
-      // The subtitle named one of the three views and pointed at filters two
-      // of them no longer show. What this page is, on the everyone view, is
-      // the shared list.
-      // Then, Carter 2026-09-24: "make the subheader say 'x operating and x
-      // defunct coasters on the site.'" — the size of the shared list, split
-      // the way every park and coaster page splits it.
-      var nOpen=coasters.filter(function(c){ return !c.closed; }).length;
-      heroSub(nOpen.toLocaleString()+' operating and '+(coasters.length-nOpen).toLocaleString()+' defunct coasters on the site.');
-      document.title='Credits — Coaster Hub';
-    } else {
-      var nm=esc(logs[0].user||'Carter');
-      // The number rather than the word: "All 2,394 rides" says everything
-      // "Every ride" said and also says how many (Carter, 2026-09-20). LOG is
-      // this one rider's log here — COMBINED took the branch above.
-      document.querySelector('.hero h1').textContent =
-        MODE==='rides' ? ('All '+LOG.length.toLocaleString()+' rides in '+nm+'’s count.')
-                       : (nm+'’s full credit list.');
-      heroSub(MODE==='rides' ? ('Full list of '+nm+'’s logged rides on the site.') : '');
-      document.title=nm+'’s Credits — Coaster Hub';
-    }
+    // The header (profile-head.js) says whose count this is.
+    document.title=(logs[0].user||'Carter')+'’s Credits — Coaster Hub';
 
     buildFilters(); wire();
     document.getElementById('loading').style.display='none';

@@ -7528,3 +7528,11 @@ total for now ("keep it for now please"); taking them out was only wondered abou
 most visited and biggest day sit above the search and filters at every size: slim strips, stacked on a phone, no sideways
 scroll. They stay put in all three views and while filtering, because hiding them would move the search box mid-typing. No
 photo credit on them, Carter's call knowing the licences ask for one ("for now it's fine"); the coaster and park pages carry it.
+
+### One profile header (2026-12-26)
+
+Carter: "just keep the same as this -- no reason to have it changing within subpages on the profile ... the fewer display
+options the better". Overview, Credits and Map all wear Overview's header, from one file: `profile-head.js` (markup,
+follows, share, report/block, numbers) with its CSS at the end of `style.css`. The small `riderHead` is gone, and with it
+Credits' own Log a day / Add missing credits row; adding old credits is on /log ("Add past credits"). A rider's map now
+scrolls under the header instead of filling the phone; bare /map is still full screen. Never give one tab its own version.

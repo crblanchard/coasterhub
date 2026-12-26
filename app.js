@@ -3193,23 +3193,12 @@
   };
   // Overview · Credits · Map under a rider's hero (2026-10-02): Credits left
   // the tab bar for Me, so a profile and its count are two tabs of one place.
-  // Only for a named rider — /credits with nobody is the everyone view. /map is
-  // a full-screen page and keeps no strip; Me (or Back) is the way out of it.
+  // Only for a named rider — /credits with nobody is the everyone view. All three
+  // wear the same header (profile-head.js); bare /map has none.
   function meTabs(page, slug) {
     if (!slug || (page !== "profile" && page !== "count" && page !== "map")) return;
     if (Array.prototype.some.call(document.querySelectorAll(".metabs"), function (n) { return !n.closest(".snapcopy"); })) return;
     var hero = document.querySelector("section.hero");
-    // The map is a full-screen page with no hero: it gets a slim band with the
-    // rider's head in it, so its tabs stay (Carter, 2026-10-02: "one header,
-    // try it"). Credits wears the same head inside its hero (credits.html).
-    if (page === "map") {
-      var top = document.querySelector("header.nav"); if (!top) return;
-      hero = document.createElement("section");
-      hero.className = "rhband";
-      hero.innerHTML = '<div class="container"><div class="rhead"></div></div>';
-      top.parentNode.insertBefore(hero, top.nextSibling);
-      riderHead(hero.querySelector(".rhead"), slug);
-    }
     if (!hero) return;
     var nav = document.createElement("nav");
     nav.className = "metabs";
@@ -3218,27 +3207,6 @@
       return '<a href="' + userPageHref(slug, t[0]) + '"' + (t[0] === page ? ' class="on" aria-current="page"' : '') + '>' + t[1] + '</a>';
     }).join("") + '</div>';
     hero.parentNode.insertBefore(nav, hero.nextSibling);
-  }
-  // A rider's head — picture, name, @username, "562 coasters. 45 ranked." —
-  // the same identity the profile opens with, for the Credits and Map tabs, so
-  // switching tabs does not swap the whole top of the page for another one.
-  function riderHead(el, slug) {
-    if (!el || !slug) return;
-    Promise.all([fetchUsers().catch(function () { return USERS; }), fetchSummary()]).then(function (r) {
-      var E = searchEsc, u = null, sm = null;
-      USERS.forEach(function (x) { if (x.slug === slug) u = x; });
-      (r[1] || []).forEach(function (x) { if (x.slug === slug) sm = x; });
-      var nm = (u && u.name) || slug;
-      var pic = u && u.avatar
-        ? '<span class="rh-av" style="background-image:url(/avatars/' + encodeURIComponent(u.avatar) + ')"></span>'
-        : '<span class="rh-av" style="' + tint(slug) + '">' + E(nm.charAt(0).toUpperCase()) + '</span>';
-      el.innerHTML = '<a class="rh" href="' + userPageHref(slug, "profile") + '">' + pic
-        + '<span class="rh-who"><b>' + E(nm) + '</b><span>@' + E(slug) + '</span></span></a>'
-        + (sm ? '<p class="rh-count"><a href="' + userPageHref(slug, "count") + '">' + Number(sm.credits || 0).toLocaleString() + ' credits.</a> '
-              + '<a href="' + userPageHref(slug, "rankings") + '">' + Number(sm.ranked || 0).toLocaleString() + ' ranked.</a>'
-              // Rides too, when they are more than the credits (Carter, 2026-12-26), last: credits, ranked, rides, as on the profile.
-              + (sm.rides > sm.credits ? ' <a href="' + userPageHref(slug, "count") + '">' + Number(sm.rides).toLocaleString() + ' rides.</a>' : '') + '</p>' : '');
-    });
   }
   // Light one tab, in the header and the tab bar alike ("" = none).
   function lightNav(key) {
@@ -6206,7 +6174,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, riderHead: riderHead, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
