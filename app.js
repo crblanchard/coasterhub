@@ -3712,7 +3712,7 @@
   // or park page. opts: {name, coaster_id} or {name, park}. It goes to
   // /api/fix and on to the Fixes tab of /sources/review; nothing changes on the
   // page. Styles: .fixkinds and friends in style.css.
-  var FIX_KINDS = [["name", "Name"], ["dates", "Dates"], ["stats", "Stats"], ["maker", "Maker/model"],
+  var FIX_KINDS = [["name", "Name"], ["dates", "Dates"], ["stats", "Stats"], ["maker", "Manufacturer/model"],
     ["park", "Wrong park"], ["duplicate", "Duplicate"], ["other", "Other"]];
   function suggestFix(opts) {
     var w = document.createElement("div");

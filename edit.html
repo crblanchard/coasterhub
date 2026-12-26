@@ -1144,7 +1144,7 @@
     return { todo:todo, done:done, aside:aside };
   }
   var NOMAKER = "\u0000nomaker";
-  function makerLabel(k){ return k===NOMAKER ? "No maker either" : k; }
+  function makerLabel(k){ return k===NOMAKER ? "No manufacturer either" : k; }
   // How far a maker's catalogue has been filled in. The same fraction the
   // category queue puts on a model, asked of the other column.
   function makerSplit(){
@@ -1249,7 +1249,7 @@
     document.getElementById('count').textContent = all.length + (all.length===1 ? ' possible relocation' : ' possible relocations');
     document.getElementById('list').innerHTML =
       (state.relocErr ? '<div class="row"><div class="nm">Could not load</div><div class="pk">'+esc(state.relocErr)+'</div></div>' : '')
-      + '<div class="row live"><div class="nm">Same ride, moved parks?</div><div class="pk">Same maker and model, opened elsewhere within 4 years of closing, same height and length</div></div>'
+      + '<div class="row live"><div class="nm">Same ride, moved parks?</div><div class="pk">Same manufacturer and model, opened elsewhere within 4 years of closing, same height and length</div></div>'
       + (rows.length ? rows.map(function(r){
           var p = r.p;
           return '<div class="row'+(state.relSel===r.i?' sel':'')+'" data-rel="'+r.i+'">'

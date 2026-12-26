@@ -1379,7 +1379,7 @@ const ADMIN_URLS = { fix: "/sources/review#fixes", photo: "/photo-review" };
 // A rider flags wrong data on a coaster or park page; it lands on the Fixes tab
 // of /sources/review. Riders never edit the data themselves. Marking one Done
 // tells the rider "Your fix went in".
-const FIX_KINDS = { name: "Name", dates: "Dates", stats: "Stats", maker: "Maker or model",
+const FIX_KINDS = { name: "Name", dates: "Dates", stats: "Stats", maker: "Manufacturer or model",
   park: "Wrong park", duplicate: "Duplicate", other: "Something else" };
 async function haveFixes(env) {
   try { await env.DB.prepare("SELECT 1 FROM fix_suggestions LIMIT 1").first(); return true; }
@@ -2237,7 +2237,7 @@ async function getModelSuggestions(env, cs, linked, ridersOf) {
     if (!c || c.model === s.model || (decidedAt.get(String(c.id)) || "") >= (s.at || "")) continue;
     picked.add(c.id);
     out.push({ id: c.id, name: c.name, park: c.park, manu: c.manu || null, suggest: s.model, existing: allModels.has(s.model) ? 1 : 0,
-               from: /^Guess: /.test(s.why || "") ? "Claude’s guess: " + s.why.slice(7) : "Claude: " + (s.why || "matches the maker's other coasters"), now: c.model || null, mine: 1, closed: c.closed || null, riders: ridersOf ? ridersOf(c.id) : 0 });
+               from: /^Guess: /.test(s.why || "") ? "Claude’s guess: " + s.why.slice(7) : "Claude: " + (s.why || "matches the manufacturer's other coasters"), now: c.model || null, mine: 1, closed: c.closed || null, riders: ridersOf ? ridersOf(c.id) : 0 });
   }
   for (const c of cs) {
     if (c.model || skip.has(String(c.id)) || picked.has(c.id)) continue;

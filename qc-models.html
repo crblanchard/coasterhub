@@ -80,7 +80,7 @@
 </div>
 
 <section class="block" style="padding:8px 0 48px"><div class="container">
-  <p class="lead" style="margin-bottom:8px">Every model on the site, one row per maker and model, with how many coasters carry it. Unlisted, for internal use (Carter, 2026-09-24). The <b style="color:var(--bad)">red bar</b> flags a model that is probably another one spelled differently, or one with no maker. The model and the maker link to the maker&rsquo;s page; fixing a row happens in <a href="/edit" style="color:var(--accent2)">/edit</a>&rsquo;s Models pane.</p>
+  <p class="lead" style="margin-bottom:8px">Every model on the site, one row per manufacturer and model, with how many coasters carry it. Unlisted, for internal use (Carter, 2026-09-24). The <b style="color:var(--bad)">red bar</b> flags a model that is probably another one spelled differently, or one with no manufacturer. The model and the manufacturer link to the maker&rsquo;s page; fixing a row happens in <a href="/edit" style="color:var(--accent2)">/edit</a>&rsquo;s Models pane.</p>
   <div id="loading">Loading the list…</div>
   <div id="ui" style="display:none">
     <div class="controls">
@@ -94,7 +94,7 @@
   </div>
 </div></section>
 
-<script src="/app.js?v=20261226k"></script>
+<script src="/app.js?v=20261226l"></script>
 <script>
 CoasterHub.accountCorner(document.getElementById('people'));
 
@@ -138,7 +138,7 @@ CoasterHub.fetchCoasters().then(j=>{
   DATA.forEach(g=>{ g.why=[]; if(!g.model) return;
     const sp=bySq[squash(g.manu)+'|'+squash(g.model)];
     if(sp.length>1) g.why.push('spelled '+sp.length+' ways');
-    if(!g.manu) g.why.push('no maker');
+    if(!g.manu) g.why.push('no manufacturer');
   });
   document.getElementById('loading').style.display='none';
   document.getElementById('ui').style.display='block';
@@ -169,7 +169,7 @@ function rows(){
 function render(){
   const r=rows(), models=DATA.filter(g=>g.model);
   document.getElementById('count').innerHTML='Showing <b>'+r.length+'</b> of '+models.length+' models · <b>'
-    +models.filter(g=>g.why.length).length+'</b> flagged · '+new Set(DATA.map(g=>g.manu).filter(Boolean)).size+' makers';
+    +models.filter(g=>g.why.length).length+'</b> flagged · '+new Set(DATA.map(g=>g.manu).filter(Boolean)).size+' manufacturers';
   document.querySelectorAll('#head th').forEach(th=>{const a=th.querySelector('.ar');if(a)a.remove();
     if(th.dataset.k===sortKey){const sp=document.createElement('span');sp.className='ar';sp.textContent=sortDir<0?'▼':'▲';th.appendChild(sp);}});
   document.getElementById('body').innerHTML=r.map(g=>'<tr class="'+(g.why.length?'dupe':'')+'">'+COLS.map(col=>{
