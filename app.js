@@ -5705,7 +5705,7 @@
       // flags" finds Joker at Six Flags Mexico (Carter, 2026-09-26).
       var out = [], add = function (k, t, sub, href, extra) {
         var n = norm(t);
-        out.push({ k: k, t: t, sub: sub, h: href, n: n, ini: initials(n), gone: !!(extra && extra.gone), bonus: !!(extra && extra.bonus),
+        out.push({ k: k, t: t, sub: sub, c: (extra && extra.c) || null, h: href, n: n, ini: initials(n), gone: !!(extra && extra.gone), bonus: !!(extra && extra.bonus),
                    was: (extra && extra.was) || null, moved: (extra && extra.moved) || null,
                    w: words(t, extra && extra.ctx).concat(extra && extra.city ? norm(extra.city).split(" ") : []),
                    city: extra && extra.city ? norm(extra.city) : "" });
@@ -5729,7 +5729,7 @@
         // where the ride is now.
         var home = c.same && c.same !== c.id ? byId[c.same] : null;
         add("coaster", c.name, c.park || "", coasterHref(home || c),
-            { gone: !!c.closed, bonus: !!c.optional, moved: home ? (home.name !== c.name ? home.name + " at " : "") + home.park : null,
+            { c: c, gone: !!c.closed, bonus: !!c.optional, moved: home ? (home.name !== c.name ? home.name + " at " : "") + home.park : null,
               ctx: c.park || "" });
       });
       // Former names find the coaster under its current name, labelled with
@@ -5740,7 +5740,7 @@
         if (!c || norm(a.n) === norm(c.name)) return;
         // Every alias still FINDS the coaster (an import spelling is how
         // somebody may type it); only a real past name gets the label.
-        out.push({ k: "coaster", t: c.name, sub: c.park || "", h: coasterHref(c), n: norm(a.n),
+        out.push({ k: "coaster", t: c.name, sub: c.park || "", c: c, h: coasterHref(c), n: norm(a.n),
                    ini: initials(norm(a.n)), gone: !!c.closed, bonus: !!c.optional,
                    was: !a.s && isPastName(a.n, c.name) ? a.n : null, moved: null,
                    w: words(a.n, c.park) });

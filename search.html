@@ -36,6 +36,20 @@
   .sgroup h2 span{color:var(--muted);font-weight:600;font-size:.85rem}
   .slist{border:1px solid var(--line);border-radius:14px;padding:4px;background-color:var(--panel)}
   .slist .srchrow .sk{display:none}
+  /* A coaster row: its model in grey beside the name, status and years on the
+     right as on every other coaster list (Carter, 2026-12-26). */
+  .slist .srchrow .st b .mdl{margin-left:7px;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .slist .life{flex:none;display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+  .slist .life .stat{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .slist .life .stat.on{color:var(--accent2)}
+  .slist .life .stat.off{color:var(--accent)}
+  :root[data-theme="light"] .slist .life .stat.off{color:#93600f}
+  .slist .life .yrs{font-size:.8rem;font-variant-numeric:tabular-nums}
+  @media (max-width:680px){
+    .slist .life{gap:7px}
+    .slist .life .stat{font-size:0;line-height:0}
+    .slist .life .stat::before{content:"\25CF";font-size:.62rem;line-height:1}
+  }
   .smore,.sjump a{display:inline-flex;align-items:center;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--fg);
     background-color:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer}
   .smore{margin:8px 0 0}
@@ -79,7 +93,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226b"></script>
+<script src="/app.js?v=20261226c"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('explore');
@@ -96,11 +110,10 @@ if (!q) $('q').focus();
 
 function row(h) {
   return '<a class="srchrow' + (h.gone ? ' gone' : '') + '" href="' + esc(h.h) + '">'
-    + '<span class="st"><b>' + esc(h.t) + (h.bonus ? ' <span class="bonus">Bonus</span>' : '') + '</b><span>' + esc(h.sub)
-    + (h.gone && h.k === 'coaster' ? ' &middot; closed' : '')
+    + '<span class="st"><b>' + esc(h.t) + (h.bonus ? ' <span class="bonus">Bonus</span>' : '') + (h.c && CoasterHub.maker(h.c) ? '<span class="mdl">' + esc(CoasterHub.maker(h.c)) + '</span>' : '') + '</b><span>' + esc(h.sub)
     + (h.was ? ' <i class="srchtag">formerly ' + esc(h.was) + '</i>' : '')
     + (h.moved ? ' <i class="srchtag">now ' + esc(h.moved) + '</i>' : '')
-    + '</span></span></a>';
+    + '</span></span>' + (h.c ? CoasterHub.lifeTag(h.c) : '') + '</a>';
 }
 
 if (q) {
