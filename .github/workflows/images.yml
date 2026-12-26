@@ -108,7 +108,7 @@ jobs:
           # source (an Openverse one does not count, so it is searched again
           # after 28 days). Output to a file, not the log.
           npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT c.id, c.name, c.park FROM coasters c WHERE c.closed IS NULL AND NOT EXISTS (SELECT 1 FROM open_links l WHERE l.coaster_id = c.id AND (EXISTS (SELECT 1 FROM open_images i WHERE i.source = l.source AND i.ref = l.ref AND i.kind = 'image' AND i.nonfree = 0) OR (l.source = 'wikidata' AND EXISTS (SELECT 1 FROM open_gallery g WHERE g.ref = l.ref AND g.nonfree = 0)))) AND NOT EXISTS (SELECT 1 FROM coaster_photo_pick p WHERE p.coaster_id = c.id) ORDER BY c.id" > "$RUNNER_TEMP/ovc.json" 2> "$RUNNER_TEMP/ovc.err"
-          npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT p.name AS park FROM parks p WHERE COALESCE(p.travel, 0) = 0 AND NOT EXISTS (SELECT 1 FROM open_park_gallery g WHERE g.park = p.name AND g.nonfree = 0 AND COALESCE(g.q, '') <> 'openverse') ORDER BY p.name" > "$RUNNER_TEMP/ovp.json" 2> "$RUNNER_TEMP/ovp.err"
+          npx --yes wrangler@4 d1 execute coasterhub --remote --json --command "SELECT p.name AS park FROM parks p WHERE COALESCE(p.travel, 0) = 0 AND NOT EXISTS (SELECT 1 FROM open_park_gallery g WHERE g.park = p.name AND g.nonfree = 0 AND COALESCE(g.q, '') NOT IN ('openverse', 'native')) ORDER BY p.name" > "$RUNNER_TEMP/ovp.json" 2> "$RUNNER_TEMP/ovp.err"
           python3 -I -c 'import json,sys; c=json.load(open(sys.argv[1]))[0]["results"]; p=json.load(open(sys.argv[2]))[0]["results"]; json.dump({"coasters": c, "parks": p}, open("tools/open-data/openverse-wanted.json","w"), indent=0, ensure_ascii=False); print(len(c), "coasters,", len(p), "parks with no photo")' "$RUNNER_TEMP/ovc.json" "$RUNNER_TEMP/ovp.json"
           python3 -I tools/open-data/openverse-pull.py --max=800
           python3 -I tools/open-data/build-openverse-sql.py > migrations/240b-open-data-openverse.sql
@@ -167,7 +167,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240c-open-data-cp-park-gallery.sql migrations/240b-open-data-openverse.sql migrations/240d-open-data-commons-search.sql migrations/240e-open-data-wikipedia-lead.sql migrations/240f-open-data-geograph.sql; do
+          for FILE in migrations/233-open-data-images.sql migrations/233b-open-data-cp-gallery.sql migrations/235-open-data-gallery.sql migrations/240-open-data-park-gallery.sql migrations/240c-open-data-cp-park-gallery.sql migrations/240b-open-data-openverse.sql migrations/240d-open-data-commons-search.sql migrations/240e-open-data-wikipedia-lead.sql migrations/240f-open-data-geograph.sql migrations/240g-open-data-native-photos.sql; do
           [ -f "$FILE" ] || continue
           if grep -vE '^\s*(--|$)' "$FILE" | grep -viE '^(CREATE (TABLE|INDEX) IF NOT EXISTS open_|DELETE FROM open_|INSERT OR REPLACE INTO open_)' | grep -q .; then
             echo "::error::$FILE touches something other than open_* tables"; exit 1
