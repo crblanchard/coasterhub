@@ -579,6 +579,13 @@ button,input,select,textarea{font-family:inherit}
 .acctlink:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .acctlink svg{width:17px;height:17px;display:block}
 .acctlink.on{color:var(--accent2);border-color:var(--accent2)}
+/* An admin's waiting photos (yellow, bottom corner) and new coasters (red, top). */
+.acctlink{position:relative}
+.acctlink .wb{position:absolute;z-index:2;top:-7px;box-sizing:border-box;min-width:18px;height:18px;padding:0 4px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;font-size:.66rem;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;letter-spacing:0;box-shadow:0 0 0 2px var(--bg)}
+.acctlink .wb.co{right:-8px;background-color:#e0202e;color:#fff}
+.acctlink .wb.ph{top:auto;bottom:-7px;right:-8px;background-color:#ffcc1f;color:#16181b}
 .themetoggle:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .themetoggle svg{width:17px;height:17px;display:block}
 /* One button, two glyphs: show the theme you'd switch TO, so the icon reads as

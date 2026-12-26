@@ -7486,3 +7486,6 @@ Europe went from 789 discs to 289 and about twice the frame rate on a slowed pho
 **Credits, top of Visits** (Carter, 2026-12-26: "shoudlnt we have ride count here too? and something else on top it's sooo plain"): the rider's head says
 rides beside credits and ranked when there are more of them (`riderHead`, so Map too), and three photo tiles sit over the days (`drawTops`: most ridden,
 most visited, biggest day). Not the totals and rides-by-year bar Carter had removed the same day. Hidden while filtering or with fewer than two tiles to show.
+
+**Waiting bubbles** (Carter, 2026-12-26: "yellow for photos and red for new coasters. you know like iphone notification bubbles"): admins only, on the header
+picture, from `/api/admin/waiting`; the coaster count is the Added by riders list (`riderAddRows`). 99+ past 99. Two corners, so two 99+ never overlap. Tapping one opens its queue.

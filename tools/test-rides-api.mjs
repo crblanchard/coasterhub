@@ -699,6 +699,11 @@ async function main() {
     const mineAdd = (rev.data.riderAdds || []).find(x => x.id === 3);
     check("sources review lists a rider's add and who has it", !!mineAdd && JSON.stringify(mineAdd.riders) === JSON.stringify([who])
       && rev.data.counts.riderAdds === rev.data.riderAdds.length, JSON.stringify([rev.status, rev.data.error, mineAdd]));
+    // The bubbles on an admin's picture count the same list, and are nobody else's to read.
+    const wait = await call(dbq, "GET", "/api/admin/waiting", { token: PW }), waitAnon = await call(dbq, "GET", "/api/admin/waiting");
+    check("an admin is told how many coasters and photos wait; anyone else is refused",
+      wait.status === 200 && wait.data.coasters === rev.data.riderAdds.length && wait.data.coasters > 0 && wait.data.photos === 0 && waitAnon.status === 401,
+      JSON.stringify([wait.data, waitAnon.status]));
     const realPrep = dbq.prepare.bind(dbq);
     dbq.prepare = (sql) => { if (/FROM activity a JOIN coasters c/.test(sql) && /rider_add_reviews/.test(sql)) throw new Error("D1 DB is overloaded."); return realPrep(sql); };
     const busyRev = await call(dbq, "GET", "/api/cutover/review", { token: PW });

@@ -1850,11 +1850,44 @@
         a.style.backgroundImage = 'url("/avatars/' + acct.avatar + '")';
         a.style.backgroundSize = "cover";
         a.style.backgroundPosition = "center";
-        return;
+      } else {
+        a.textContent = String(label).trim().charAt(0).toUpperCase();
+        if (acct.slug) a.style.cssText += ";" + tint(acct.slug);
       }
-      a.textContent = String(label).trim().charAt(0).toUpperCase();
-      if (acct.slug) a.style.cssText += ";" + tint(acct.slug);
+      drawWaiting(a);
     });
+    me().then(function (acct) { if (acct && acct.admin) waitBubbles(); });
+  }
+  // How much is waiting for an admin, as bubbles on their picture (Carter,
+  // 2026-12-26: "like iphone notification bubbles ... yellow for photos and red
+  // for new coasters"). Tapping one opens that queue. The review pages call
+  // waitBubbles() after each decision. Nobody else asks for or sees them.
+  var WAITING = null, waitT = null;
+  function drawWaiting(a) {
+    a.querySelectorAll(".wb").forEach(function (x) { x.remove(); });
+    if (!WAITING) return;
+    [["photos", "ph", "photo", "/photo-review"], ["coasters", "co", "new coaster", "/sources/review#riderAdds"]].forEach(function (t) {
+      var n = WAITING[t[0]]; if (!n) return;
+      var s = document.createElement("span");
+      s.className = "wb " + t[1]; s.textContent = n > 99 ? "99+" : n;
+      s.title = n + " " + t[2] + (n === 1 ? "" : "s") + " waiting";
+      s.onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var here = location.pathname === t[3].split("#")[0];
+        location.href = t[3]; if (here) location.reload();
+      };
+      a.appendChild(s);
+    });
+  }
+  function waitBubbles() {
+    clearTimeout(waitT);
+    waitT = setTimeout(function () {
+      fetch("/api/admin/waiting", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j) return;
+        WAITING = j;
+        document.querySelectorAll(".acctlink.on").forEach(drawWaiting);
+      }).catch(function () {});
+    }, 300);
   }
 
   // Desktop only: style.css hides it at phone width, where the device decides.
@@ -6144,7 +6177,7 @@
     }, { passive: false });
   }
 
-  var api = { computeStats: computeStats, regionKind: regionKind, placeKind: placeKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
+  var api = { waitBubbles: waitBubbles, computeStats: computeStats, regionKind: regionKind, placeKind: placeKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
               slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, placesSheet: placesSheet, countryTally: countryTally, countriesSheet: countriesSheet, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,

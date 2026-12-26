@@ -2155,6 +2155,20 @@ async function getRecentAdds(env) {
 // rides: every {coaster_id, user_slug} pair, which the page has already read (a
 // lookup per coaster here read the whole rides table each time).
 async function getRiderAdds(env, rides) {
+  const q = reviewQuery(env), list = await riderAddRows(env);
+  const had = new Map(list.map(r => [r.id, []]));
+  for (const r of rides) { const l = had.get(r.coaster_id); if (l) l.push(r.user_slug); }
+  // The park's other coasters with their former names, for the Merge button's
+  // pick list ("Mic doogans motocoaster" is Lost Mine Mayhem's old name).
+  const parks = [...new Set(list.map(r => r.park).filter(Boolean))].slice(0, 80), at = {};
+  if (parks.length) for (const c of await q(
+    "SELECT c.id, c.name, c.park, c.closed, (SELECT group_concat(a.former_name, '|') FROM coaster_aliases a WHERE a.coaster_id = c.id) AS aka " +
+    "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name", ...parks))
+    (at[c.park] = at[c.park] || []).push({ id: c.id, name: c.name, closed: c.closed, aka: c.aka ? String(c.aka).split("|") : [] });
+  return list.map(r => ({ ...r, riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
+}
+// The undecided adds themselves; also what the number on an admin's picture counts.
+async function riderAddRows(env) {
   const q = reviewQuery(env);
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_add_reviews (coaster_id INTEGER PRIMARY KEY, decision TEXT NOT NULL, by TEXT, at TEXT)").run().catch(() => {});
   const admins = (await q("SELECT slug FROM accounts WHERE is_admin = 1 AND slug IS NOT NULL")).map(r => r.slug);
@@ -2172,17 +2186,7 @@ async function getRiderAdds(env, rides) {
     "AND NOT EXISTS (SELECT 1 FROM parks p WHERE p.name = c.park AND p.travel > 0))) " +
     "ORDER BY a.at DESC LIMIT 500");
   const seen = new Set();
-  const list = rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id));
-  const had = new Map(list.map(r => [r.id, []]));
-  for (const r of rides) { const l = had.get(r.coaster_id); if (l) l.push(r.user_slug); }
-  // The park's other coasters with their former names, for the Merge button's
-  // pick list ("Mic doogans motocoaster" is Lost Mine Mayhem's old name).
-  const parks = [...new Set(list.map(r => r.park).filter(Boolean))].slice(0, 80), at = {};
-  if (parks.length) for (const c of await q(
-    "SELECT c.id, c.name, c.park, c.closed, (SELECT group_concat(a.former_name, '|') FROM coaster_aliases a WHERE a.coaster_id = c.id) AS aka " +
-    "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name", ...parks))
-    (at[c.park] = at[c.park] || []).push({ id: c.id, name: c.name, closed: c.closed, aka: c.aka ? String(c.aka).split("|") : [] });
-  return list.map(r => ({ ...r, riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
+  return rows.filter(r => !(r.actor && admins.includes(r.actor)) && !seen.has(r.id) && seen.add(r.id));
 }
 
 // Models to suggest (Carter, 2026-11-25: "what other coasters don't have
@@ -6364,6 +6368,14 @@ export default {
         await env.DB.prepare("INSERT OR REPLACE INTO rider_add_reviews (coaster_id, decision, by, at) VALUES (?, ?, ?, ?)")
           .bind(id, dec, acct ? acct.slug : "password", new Date().toISOString()).run();
         return json({ ok: true });
+      }
+      // What is waiting for an admin, for the bubbles on their picture (app.js
+      // waitBubbles; Carter, 2026-12-26: "like iphone notification bubbles").
+      if (request.method === "GET" && path === "/api/admin/waiting") {
+        const [p, adds] = await Promise.all([
+          env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE status = 'pending'").first().catch(() => null),
+          riderAddRows(env).catch(() => [])]);
+        return json({ photos: (p && p.n) || 0, coasters: adds.length });
       }
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");
