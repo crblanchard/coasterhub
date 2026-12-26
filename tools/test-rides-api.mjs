@@ -3894,6 +3894,48 @@ async function main() {
     check("the review reads them out", r.data.fixes.some(x => x.kindLabel === "Name, Dates"), JSON.stringify(r.data));
   }
 
+  console.log("\nDating a ride replaces the undated credit (667)");
+  {
+    const db = freshDb();
+    db.exec("ALTER TABLE rides ADD COLUMN added TEXT");
+    db.exec(readFileSync(join(ROOT, "migrations", "409-rides-added-time.sql"), "utf8").split("\n").filter(l => /^CREATE TRIGGER/.test(l)).join("\n"));
+    const M = readFileSync(join(ROOT, "migrations", "667-swapped-rides.sql"), "utf8").split("\n").filter(l => l && !l.startsWith("--"));
+    db.exec("CREATE TABLE IF NOT EXISTS rider_archive (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, why TEXT NOT NULL, user_slug TEXT NOT NULL, rides TEXT NOT NULL, rankings TEXT NOT NULL)");
+    db.exec("DELETE FROM rides; DELETE FROM rankings");
+    for (let i = 81; i < 90; i++) db.exec(`INSERT INTO coasters (id,name,park,type) VALUES (${i},'S${i}','Cedar Point','Steel')`);
+    const today = new Date().toISOString().slice(0, 10), has = (c, u = "cole") => rows(db, "SELECT d FROM rides WHERE user_slug = ? AND coaster_id = ? ORDER BY id", u, c).map(x => x.d || "-").join();
+    const add = (entries, d, o) => call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", d: d || null, entries, ...o } });
+    await add([{ c: 81 }]);
+    let r = await add([{ c: 81 }], "2020-05-01");
+    check("before the table exists the ride still saves, and both stay", r.status === 200 && has(81) === "-,2020-05-01", has(81));
+    // The clean-up, on the shapes it meets: a tick then a day, a typed 2, an estimate after the day, a ride since the tick.
+    const put = (c, ...ds) => ds.forEach(d => db.prepare("INSERT INTO rides (user_slug, coaster_id, d) VALUES ('max', ?, ?)").run(c, d));
+    put(82, null, "2019-06-01", "2020-06-01"); put(83, null, null, "2019-06-01"); put(84, "2019-06-01", null); put(85, null, today); put(86, null);
+    for (let k = 0; k < 2; k++) for (const s of M) db.exec(s);
+    check("clean-up: the tick goes, its days stay", has(82, "max") === "2019-06-01,2020-06-01" && has(81) === "2020-05-01", has(82, "max"));
+    check("clean-up: a typed count, an estimate, a ride since and a lone tick all stay",
+      [83, 84, 85, 86].map(c => has(c, "max")).join(";") === `-,-,2019-06-01;2019-06-01,-;-,${today};-`, [83, 84, 85, 86].map(c => has(c, "max")).join(";"));
+    check("clean-up: both riders archived, once", rows(db, "SELECT user_slug FROM rider_archive").length === 2);
+    db.prepare("INSERT INTO rankings (user_slug, coaster_id, pos) VALUES ('cole', 87, 1)").run();
+    await add([{ c: 87 }, { c: 88 }]);
+    r = await add([{ c: 87, n: 2 }], "2018-07-04");
+    check("a day from before the tick replaces it", r.data.swapped === 1 && has(87) === "2018-07-04,2018-07-04" && has(88) === "-", has(87) + JSON.stringify(r.data));
+    r = await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2018-07-04", entries: [] } });
+    check("that day taken off again: the credit and its ranking are back", has(87) === "-" && rows(db, "SELECT * FROM rankings WHERE user_slug='cole'").length === 1, has(87) + JSON.stringify(r.data));
+    r = await add([{ c: 87 }], today);
+    check("a ride today is a second ride", r.data.swapped === 0 && has(87) === "-," + today, has(87));
+    r = await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: today, to: "2017-07-04", entries: [{ c: 87, n: 1 }] } });
+    check("...until its day is corrected to an old one", has(87) === "2017-07-04", has(87) + JSON.stringify(r.data));
+    await add([{ c: 88, extra: 2 }]); r = await add([{ c: 88 }], "2016-01-01");
+    check("a typed count stays", r.data.swapped === 0 && has(88) === "-,-,-,2016-01-01", has(88));
+    await add([{ c: 89 }]); r = await add([{ c: 89, d: "2015-01-01", n: 1 }], null, { bulk: true });
+    check("an import that says there is another ride keeps it", has(89) === "-,2015-01-01", has(89));
+    r = await add([{ c: 89, d: "2015-01-02", n: 1, swap: true }], null, { bulk: true });
+    check("...and one that doesn't swaps", has(89) === "2015-01-01,2015-01-02" && r.data.swapped === 1, has(89));
+    await call(db, "DELETE", "/api/credit", { token: PW, body: { user: "cole", coaster_id: 89 } });
+    check("removing the credit removes it for good", has(89) === "" && rows(db, "SELECT * FROM swapped_rides WHERE user_slug='cole' AND coaster_id=89").length === 0, has(89));
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

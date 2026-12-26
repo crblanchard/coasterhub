@@ -111,6 +111,7 @@ const POV_PICKS = {
 
 const KEYED_BY_COASTER = [
   ["rankings", "coaster_id"],
+  ["swapped_rides", "coaster_id"],
   ["clone_members", "coaster"],
   ["rider_category_members", "coaster"],
   ["category_skipped", "coaster"],
@@ -1515,7 +1516,7 @@ const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", 
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
   ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
-  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"]];
+  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["swapped_rides", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"]];
 
 // A copy of everyone about to be touched, kept BEFORE a merge or a delete that
 // takes rides (Carter, 2026-12-24: "in every instance we address new coasters
@@ -3599,7 +3600,11 @@ async function editDay(env, b) {
   // After the reconcile, so the new rows move with the day too.
   if (moved) batch.push(env.DB.prepare("UPDATE rides SET d = ? WHERE user_slug = ? AND d = ?").bind(to, slug, d));
   if (batch.length) await env.DB.batch(batch);
-  if (removed) await unrankGone(env, slug, [...held.keys()].filter((c) => !want.has(c)));
+  const off = [...held.keys()].filter((c) => !want.has(c));
+  if (removed && off.length) await untick(env, slug, off);
+  if (removed) await unrankGone(env, slug, off);
+  // A coaster added to the day, or the whole day moved back to when it was.
+  await swapTicks(env, slug, moved ? ids : ids.filter((c) => !held.has(c)));
 
   const after = [...want.values()].reduce((a, n) => a + n, 0);
   await recordActivity(env, "day_edited", {
@@ -3671,6 +3676,56 @@ async function setUndated(env, b) {
   return { undated: n, dated, ...(await userTotal(env, slug)) };
 }
 
+// Dating a ride replaces the undated credit it stood for (Carter, 2026-12-26:
+// "remove the single undated ride every time someone uploads an actual ride ...
+// for that same credit"). Only the tick: the rider's ONE undated row on that
+// coaster row, saved before any dated ride there, and only when the ride was
+// before the day it was ticked (10 hours' slack, `added` being UTC) — somebody
+// who ticked it last month and rides it today has two real rides. A typed count
+// or an estimate saved beside a dated ride stays. Each stop of a moved ride is
+// its own row, so a day at one park never touches the other. Every tick taken
+// out is kept in swapped_rides (667) for untick() below. Runs after the rides
+// are in; returns how many went.
+async function swapTicks(env, slug, ids) {
+  ids = [...new Set(ids)];
+  if (!slug || !ids.length) return 0;
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT coaster_id AS c, MAX(CASE WHEN d IS NULL THEN id END) AS id FROM rides " +
+      "WHERE user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?)) GROUP BY coaster_id " +
+      "HAVING SUM(d IS NULL) = 1 AND MIN(CASE WHEN d IS NOT NULL THEN id END) > MAX(CASE WHEN d IS NULL THEN id END) " +
+      "AND MIN(d) < date(MAX(CASE WHEN d IS NULL THEN added END), '-10 hours')").bind(slug, JSON.stringify(ids)).all();
+    if (!results.length) return 0;
+    const go = JSON.stringify(results.map((r) => r.id));
+    await env.DB.batch([
+      env.DB.prepare("INSERT OR REPLACE INTO swapped_rides (ride_id, user_slug, coaster_id, added, at) " +
+        "SELECT id, user_slug, coaster_id, added, ? FROM rides WHERE d IS NULL AND id IN (SELECT value FROM json_each(?))").bind(new Date().toISOString(), go),
+      env.DB.prepare("DELETE FROM rides WHERE d IS NULL AND id IN (SELECT value FROM json_each(?))").bind(go),
+    ]);
+    return results.length;
+  } catch (e) {
+    // Before migration 667 (or rides.added) nothing is swapped; the rides are saved either way.
+    if (!/no such (table|column)/i.test(String(e && e.message || e))) console.error("swapTicks", e);
+    return 0;
+  }
+}
+// The other way: a dated ride taken off again (a day logged by mistake) gives
+// the rider their undated credit back, when nothing else on it is left. Before
+// unrankGone, so its place in the ranking stays too.
+async function untick(env, slug, ids) {
+  ids = JSON.stringify([...new Set((ids || []).map(Number))]);
+  try {
+    const mine = "user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?))";
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO rides (user_slug, coaster_id, d, added) SELECT s.user_slug, s.coaster_id, NULL, MIN(s.added) FROM swapped_rides s " +
+        "WHERE s." + mine.replace("AND coaster_id", "AND s.coaster_id") + " AND EXISTS (SELECT 1 FROM coasters c WHERE c.id = s.coaster_id) " +
+        "AND NOT EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = s.user_slug AND r.coaster_id = s.coaster_id) GROUP BY s.coaster_id").bind(slug, ids),
+      env.DB.prepare("DELETE FROM swapped_rides WHERE " + mine + " AND NOT EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = swapped_rides.user_slug " +
+        "AND r.coaster_id = swapped_rides.coaster_id AND r.d IS NOT NULL)").bind(slug, ids),
+    ]);
+  } catch (e) { if (!/no such (table|column)|has no column named/i.test(String(e && e.message || e))) console.error("untick", e); }
+}
+
 async function addRides(env, b) {
   let park = null;   // the day's park label, for the followers' notification
   const slug = String(b && b.user || "").toLowerCase();
@@ -3706,7 +3761,9 @@ async function addRides(env, b) {
       day = e.d == null || e.d === "" ? null : String(e.d);
       if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return { bad: [400, "need d as YYYY-MM-DD or null"] };
     }
-    norm.push({ c: c, n: n, extra: extra, d: day });
+    // An import says itself which days replace a tick: it knows when the list
+    // holds an undated ride besides (import.html planOf).
+    norm.push({ c: c, n: n, extra: extra, d: day, swap: b.bulk ? e.swap === true : true });
   }
   const went = await mergedInto(env, [...new Set(norm.map(e => e.c))]);
   for (const e of norm) if (went.has(e.c)) e.c = went.get(e.c);
@@ -3774,6 +3831,7 @@ async function addRides(env, b) {
     "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, value, NULL FROM json_each(?) ORDER BY key"
   ).bind(slug, JSON.stringify(extras)));
   if (batch.length) await env.DB.batch(batch);
+  const swapped = await swapTicks(env, slug, norm.filter(e => e.d !== null && e.swap).map(e => e.c));
   // Not meta.changes: that counts the rides_added trigger's UPDATE as well
   // (it doubled every total, 2026-12-11 to 21).
   const inserted = laps.length + newIds.length + extras.length;
@@ -3824,6 +3882,7 @@ async function addRides(env, b) {
   }
   return {
     added: inserted,
+    swapped: swapped,
     coasters: norm.length,
     total: total.rides,
     credits: total.credits,
@@ -6250,6 +6309,7 @@ export default {
           q("DELETE FROM push_tokens WHERE slug = ?", slug),
           q("DELETE FROM recaps WHERE slug = ?", slug),
           q("DELETE FROM rider_archive WHERE user_slug = ?", slug),
+          q("DELETE FROM swapped_rides WHERE user_slug = ?", slug),
           q("DELETE FROM import_misses WHERE user_slug = ?", slug),
           q("DELETE FROM import_lists WHERE user_slug = ?", slug),
           q("DELETE FROM reports WHERE target = ?", slug),
@@ -6311,6 +6371,7 @@ export default {
         const b = await request.json();
         if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
         await env.DB.prepare("DELETE FROM rides WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run();
+        try { await env.DB.prepare("DELETE FROM swapped_rides WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run(); } catch (e) {}
         await unrankGone(env, b.user, [b.coaster_id]);
         try { await env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id = ?").bind(b.user, b.coaster_id).run(); } catch (e) {}
         return afterWrite(ctx, env, request, json({ ok: true }));
@@ -6371,6 +6432,7 @@ export default {
         if (!row) return err(404, "no such ride");
         if (!mayWriteRider(request, env, row.slug, acct)) return err(401, "unauthorized");
         await env.DB.prepare("DELETE FROM rides WHERE id = ?").bind(i).run();
+        await untick(env, row.slug, [row.c]);
         await unrankGone(env, row.slug, [row.c]);
         await recordActivity(env, "ride_removed", { actor: row.slug, subject: row.name });
         return afterWrite(ctx, env, request, json({ ok: true, ...(await userTotal(env, row.slug)) }));

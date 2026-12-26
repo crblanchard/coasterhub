@@ -98,6 +98,8 @@ const SCHEMA = ["000-base-schema.sql", "003-accounts.sql", "007-password-resets.
                 "187-open-data-wikidata.sql", "188-open-data-wikidata-raw.sql",
                 "189-open-data-sources.sql", "190-open-choices.sql",
                 "191-open-data-review.sql", "192-open-reviews.sql", "193-open-launch-baseline.sql", "236-coaster-photo-pick.sql", "494-fix-suggestions.sql", "618-import-misses.sql", "650-import-lists.sql"];
+// 667 for its table only: the clean-up under it reads tables this schema lacks.
+db.exec("CREATE TABLE IF NOT EXISTS swapped_rides (ride_id INTEGER PRIMARY KEY, user_slug TEXT NOT NULL, coaster_id INTEGER NOT NULL, added TEXT, at TEXT NOT NULL)");
 for (const f of SCHEMA) {
   const p = join(ROOT, "migrations", f);
   if (!existsSync(p)) { console.warn("! missing migration " + f); continue; }

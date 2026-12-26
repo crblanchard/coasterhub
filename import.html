@@ -1481,8 +1481,11 @@ function planOf(c,lines,all){
   Object.keys(days).forEach(function(d){ var k=Math.max(0,days[d]-(h.days[d]||0)); total+=days[d]; if(k){ add[d]=k; put+=k; nd++; } });
   // The count is in, but how many of each could not be read: add nothing on top.
   if(OWNED[c.id]&&!HAVE) return {days:{},und:0,rides:0,nd:0,bad:bad};
+  // A day saved takes the place of the lone undated credit (swapTicks on the server), unless the
+  // list says there was another ride besides: then both stay, and the counts come out right.
+  var hd=Object.keys(h.days).reduce(function(m,k){ return m+h.days[k]; },0), swap=put>0&&h.n-hd===1&&total<h.n+put;
   var u=Math.min(500,Math.max(0,total-h.n-put));
-  return {days:add,und:u,rides:put+u,dated:put,nd:nd,bad:bad};
+  return {days:add,und:u,rides:put+u,dated:put,swap:swap,nd:nd,bad:bad};
 }
 function niceDay(d){ return new Date(d+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }
 function planText(r){
@@ -2054,7 +2057,7 @@ function saveCredits(after, asked){
   return loadHave(rider).then(function(){
     var dated=[], bare=[];
     plans().forEach(function(x){
-      Object.keys(x.p.days).forEach(function(d){ dated.push({c:x.c.id,d:d,n:x.p.days[d]}); });
+      Object.keys(x.p.days).forEach(function(d){ dated.push({c:x.c.id,d:d,n:x.p.days[d],swap:x.p.swap}); });
       // One ride is the credit itself; past that, or on top of dated ones, they are extra.
       if(x.p.und){ var has=OWNED[x.c.id]||x.p.dated; bare.push({c:x.c.id,d:null,n:1,extra:x.p.und-(has?0:1)}); }
     });

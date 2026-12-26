@@ -7509,3 +7509,13 @@ Europe zoom the browser was moving about 600 layers a frame, now 80. `Disc` in m
 L.CircleMarker that stamps a pre-drawn picture (`lookOf` + `stamp`) on a canvas in the `discs` pane;
 taps and cards are Leaflet's own. Colours: not-visited runs yellow to orange (the brown end is gone),
 closed parks are small grey dots matching their box, and the bar shows both ramps while both boxes are on.
+
+### Dating a ride replaces its undated credit (2026-12-26, migration 667)
+
+Carter: "remove the single undated ride every time someone uploads an actual ride to the database for that same credit",
+relocated stops kept apart. `swapTicks()` runs after every write that adds a dated ride (day, import, day edit). It takes only
+the tick: the ONE undated row on that coaster, saved before any dated one, when the ride is from before the day it was ticked.
+Typed counts, estimates saved beside a dated ride, and rides since the tick stay (68 of the first 596 candidates were such
+estimates). An import sends `swap` per entry, because it knows when the list has another undated ride. Every tick taken out
+is in `swapped_rides`; `untick()` puts it back when the dated ride is removed and nothing else is left. Archive:
+'before 667 undated swap'.
