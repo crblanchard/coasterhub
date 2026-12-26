@@ -5633,15 +5633,16 @@
   }
   // Instagram, by the copyright line of every footer (Carter, 2026-12-26). Phones
   // hide the footer, so Home carries it by "Learn about Coaster Hub" as well.
-  function igLink() {
+  // Icon only in the footer (Carter, later that day); the name stays on Home's.
+  function igLink(name) {
     return '<a class="iglink" href="https://www.instagram.com/coasterhub/" rel="noopener" target="_blank" aria-label="Coaster Hub on Instagram">'
-      + '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@coasterhub</a>';
+      + '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>' + (name || "") + '</a>';
   }
   function socialLinks() {
     var c = document.querySelector("footer.site .foot-inner > div");
     if (c && !c.querySelector(".iglink")) c.insertAdjacentHTML("beforeend", igLink());
     var h = document.querySelector(".fbabout");
-    if (h && !h.querySelector(".iglink")) h.insertAdjacentHTML("beforeend", igLink());
+    if (h && !h.querySelector(".iglink")) h.insertAdjacentHTML("beforeend", igLink("@coasterhub"));
   }
   function storePopup(page) {
     if (inApp() || page === "welcome") return;
