@@ -20,7 +20,7 @@ W15. Youpiland | France | Brucomela (Kılıç, wacky worm) and a powered coaster
 W16. O’Fun Park | Moutiers-les-Mauxfaits, France | Mine Discovery (Zamperla kiddie) | Coasterpedia | https://coasterpedia.net/wiki/O%E2%80%99Fun_Park
 W17. Gorky Park (Moscow) | Moscow, Russia | Alpen Blitz (Schwarzkopf), Euro-Star (Intamin), Jet Star 2 (Schwarzkopf) and a Zamperla. Coasters gone by 2011 | Coasterpedia | https://coasterpedia.net/wiki/Gorky_Park_(Moscow)
 W18. Arte Suseong Land | Daegu, South Korea | Crazy Mouse (Interpark). We have Suseong Land: same place under a newer name? | Coasterpedia | https://coasterpedia.net/wiki/Arte_Suseong_Land
-W19. Suseong Park Land | South Korea | A Zamperla powered coaster. Same place as our Suseong World? | Coasterpedia | https://coasterpedia.net/wiki/Suseong_Park_Land
+W19. Suseong Park Land | South Korea | Deer Train, a Zamperla. Almost surely our Suseong World, with Rudolph Coaster | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W20. Fantasia (South Korea) | South Korea | Crazy Mouse (Interpark). Closed about 2019 | Coasterpedia | https://coasterpedia.net/wiki/Fantasia_(South_Korea)
 W21. Amtree Park | United Kingdom | Wild Mouse (hybrid) and Roller. 1945 to 1986 | Coasterpedia | https://coasterpedia.net/wiki/Amtree_Park
 W22. Ayr Amusement Park | Ayr, Scotland | Wild Mouse (Maxwell). Closed 1997 | Coasterpedia | https://coasterpedia.net/wiki/Ayr_Amusement_Park
@@ -50,11 +50,11 @@ W43. Suối Tiên Theme Park | Ho Chi Minh City, Vietnam | Tứ Linh | park webs
 W44. West Lake New Sun Park (Hồ Tây) | Hanoi, Vietnam | Thăng Long, the "steel dragon" coaster | ride maker | https://vgtrides.com/top-5-khu-vui-choi-co-tro-choi-tau-luon-sieu-toc-o-ha-noi/
 W45. Shangri-La Paradise | Miaoli, Taiwan | A roller coaster | visitor blog | https://hamilton29.pixnet.net/blog/posts/4043700546
 W46. Little Ding-Dong Science Park | Hsinchu, Taiwan | A roller coaster | travel guide
-W47. Gwangju Family Land | Gwangju, South Korea | 청룡열차 (Blue Dragon Train), a corkscrew 380 m long and 23 m high, and 깜짝마우스 (a mouse). Both listed as Meisho. Opened 1991 | Namuwiki
-W48. Geumo Land | Gumi, South Korea | Spinning Coaster and Dragon Coaster. Opened 1993 | Namuwiki | https://namu.wiki/w/%EA%B8%88%EC%98%A4%EB%9E%9C%EB%93%9C
-W49. Wolmi Theme Park | Incheon, South Korea | Spin Coaster (SBF Visa) | Korean fan forum | https://gall.dcinside.com/board/view/?id=amusementpark&no=50250
+W47. Gwangju Family Land | Gwangju, South Korea | Blue Dragon Roller Coaster (청룡열차), the same layout as E-World's Hurricane, and Surprise Mouse (깜짝마우스), a wild mouse. A fan list gives Meisho for both. Opened 1991 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W48. Geumo Land | Gumi, South Korea | Dragon Coaster (the Zamperla powered dragon) and Spinning Coaster, a Zamperla moved from Me World. Is it our Fiesta Express? Opened 1993 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W49. Wolmi Theme Park | Incheon, South Korea | Spin Coaster (SBF Visa), a figure eight | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W50. Gokseong Train Village Dream Land | Gokseong, South Korea | 비룡열차 (Flying Dragon Train), maker unknown | Korean fan forum | https://gall.dcinside.com/board/view/?id=amusementpark&no=50250
-W51. Dream Land (Seoul) | Seoul, South Korea | Atomic Coaster (80 km/h), 비룡열차 (Flying Dragon Train) and 젯트열차 (Jet Train). Closed and removed | Korean fan forum | https://m.dcinside.com/board/amusementpark/50250
+W51. Dream Land (Seoul) | Seoul, South Korea | Jet Coaster, Atomic Coaster (a shuttle loop, 80 km/h) and Dragon Coaster (the Zamperla powered dragon). Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W52. Tokushima Family Land | Tokushima, Japan | Roller Coaster and Mad Mouse | park website and map | https://tokushima-fl.jp/
 W53. Kezoji Park Amusement Park | Isesaki, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W54. Kono Park Children's Amusement Park | Saga, Japan | Mini Jet Coaster | family guide
@@ -153,9 +153,29 @@ W900. Musashi no Mura | Kazo, Saitama, Japan | Rides named on the private page |
 W901. Oji Zoo | Kobe, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W902. Miyazaki City Phoenix Zoo | Miyazaki, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W903. Mosaic Garden | Kobe, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
-W904. Bugok Hawaii | Changnyeong, South Korea | Grand Canyon (a shuttle coaster), Wild Wind (a looping wild mouse, gone by the early 2000s) and Magic Space. Closed 2017 | Namuwiki, from a search summary | https://namu.wiki/w/%EB%B6%80%EA%B3%A1%ED%95%98%EC%99%80%EC%9D%B4
-W905. Gaya Land | Gimhae, South Korea | 청룡열차 (Blue Dragon Train, a Zamperla powered coaster) and 은하철도 (Galaxy Railway, not running) | Korean fan forum | https://m.dcinside.com/board/amusementpark/50250
+W904. Bugok Hawaii | Changnyeong, South Korea | Grand Canyon, a shuttle coaster 20 m high, and Wild Wind, a looping wild mouse gone by the early 2000s. Closed 2017 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W905. Gaya Land | Gimhae, South Korea | Blue Dragon Roller Coaster (a Zamperla powered dragon, open) and Galaxy Express (closed) | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W906. Jangjae Resort | South Korea | Camelback Coaster, removed | Korean fan forum | https://m.dcinside.com/board/amusementpark/50250
+W919. Dongchon Park Plaza | Daegu, South Korea | Flying Dragon Train (비룡열차), the Zamperla powered dragon | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W920. Namwon Land | Namwon, South Korea | Deer Train, the Zamperla powered dragon model | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W921. Korean Folk Village | Yongin, South Korea | Family Coaster | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W922. Sanjeong Land | Pocheon, South Korea | Flying Dragon Train. It runs backwards at the end | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W923. U-World Luge Theme Park | Yeosu, South Korea | Mini Roller Coaster, a kiddie coaster with an apple tunnel | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W924. Ball Bear Park Giheung | Yongin, South Korea | Rugby Coaster, a kiddie coaster | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W925. Bounce Universe Busan | Busan, South Korea | V-Coaster, a spinning coaster | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W926. Golden Wave Pension | Taean, South Korea | A kiddie coaster with a pedalled lift. Does it count? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W927. Ecoland | Jeju, South Korea | Four pedalled kiddie coasters. Do they count? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W928. Marine World | South Korea | Magic Space, an Interpark with one loop. 558 m long, 15 m high, 56 km/h. June 2001 to 2011 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W929. Busan Children's Grand Park | Busan, South Korea | 88 Train, Flying Dragon Train and an unnamed one, maybe a Zamperla deer train. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W930. Geumgang Park | Busan, South Korea | Flying Dragon Train (비룡열차), the Zamperla powered dragon. Removed 2022 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W931. Taejongdae Jayuland | Busan, South Korea | Blue Dragon Train. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W932. Daecheong Beachland | South Korea | Camelback Coaster. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W933. Songdo Amusement Park | Incheon, South Korea | Flying Dragon Train. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W934. Greenland (South Korea) | South Korea | Jungle Mouse. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W935. Goseokjeong Land | Cheorwon, South Korea | Jungle Mouse. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W936. Mureung Land | South Korea | Blue Dragon Roller Coaster. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W937. Woncheon Greenland | Suwon, South Korea | Flying Dragon Train. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W938. Plaza Land | South Korea | Storm Train. Closed | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 
 ## Parks we have, maybe missing a ride
 W448. Kamine Park | Hitachi, Japan | Dragon Coaster is on the map and in a Japanese list. We have See Through Coaster and Dream Coaster | map and our notes
@@ -198,6 +218,9 @@ W911. Yomiuriland | Inagi, Japan | Rides named on the private page | Japanese co
 W912. Tokyo Joypolis | Tokyo, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W913. Lagunasia | Gamagori, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
 W914. Tegarayama Yuen | Himeji, Japan | Rides named on the private page | Japanese coaster list, 2017 | https://okiraku-goraku.com/coaster/database.php
+W939. Tongdo Fantasia | Yangsan, South Korea | Fantasia Mini Express, a junior coaster. We only have Fantasia Special | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W940. Okpo Land | Geoje, South Korea | Twilight Zone, a junior coaster with squirrel cars. Is it our Fantasy Express? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W941. Everland | Yongin, South Korea | Herky and Timmy's Racing Coaster now runs backwards under a new name (Tusco Singire in the translation). Rename it? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 
 ## Possible duplicates and odd dates
 W522. | Crazy Mouse at Wood Entertainment Company and Crazy Mouse at S.J. Entertainment: one ride that changed hands?
@@ -214,6 +237,10 @@ W532. | Angry Octopus at Boudewijn Seapark opened in September 2026 as a Pinfari
 W533. | Alpenblitz is listed at Movie Park Germany and Neue Traumland for the same 1986 season: which one is right?
 W534. | Tivoli Karolinelund: when did the Boomerang, Looping and Kålormen open there? One source says 1985, another 2005.
 W535. | The Track (Gulf Shores): was there an SBF spinner from 2017, before the 2020 one?
+W942. | South Korea | Seoul Land has Rudolph 2 Loop Coaster and Tobot Train, both Zamperla powered coasters from 1990. Namuwiki lists only Tobot Train there: one ride entered twice? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W943. | South Korea | Crazy Taxi Coaster at Kumdori Land shows as open, but the park closed in 2012 and Namuwiki does not list it. Did it close with the park? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W944. | South Korea | Seoul Land: Namuwiki calls Columbia Double Loop Coaster Galaxy Express 888, and Crazy Mouse Moon Train. Rename them? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W945. | South Korea | Me World in Busan: did Fiesta Express move to Geumo Land in Gumi as Spinning Coaster? | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 
 ## Parks we have, blanks to fill
 W536. EuroPark Milano Idroscalo | Segrate, Italy | Need maker: Bruco Mela, Montagne Russe Franchini, Hurricane
@@ -689,7 +716,7 @@ W387. Name unknown | Yuzhno-Sakhalinsk, Russia | On the map: Гусеница, �
 W388. Комсомольский сквер | Zelenogorsk, Russia | On the map: Гусеница. The park name is the nearest on the map, so it may be wrong | 60.19161,29.7005 | map
 W389. Name unknown | Zlatibor, Serbia | On the map: Caterpillar, Waltz shell | 43.7278,19.70504 | map
 W393. O-World | Daejeon, South Korea | 와일드스톰 is Wild Storm at O-World, which we have. Confirm means move the O-World pin here | 36.28771,127.39942 | map
-W394. Pyeonghwa Land / 평화랜드 | Munsan, South Korea | On the map: Lightning Train | 37.88977,126.74227 | map
+W394. Pyeonghwa Land / 평화랜드 | Munsan, South Korea | Lightning Train, a kiddie coaster | 37.88977,126.74227 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W396. Jeonju Dream Land | Jeonju, South Korea | 1 coaster shape mapped, no name | 35.85791,127.14396 | map
 W403. Name unknown | Idlib, Syria | 1 coaster shape mapped, no name | 35.92598,36.61515 | map
 W405. Name unknown | Qadsiya, Syria | 1 coaster shape mapped, no name | 33.52521,36.2271 | map
@@ -794,7 +821,7 @@ W366. Pista de Bob Alpine Coaster | Zencani, Romania | 46.8993,25.32858 | map
 W390. Name unknown | Bled, Slovenia | 3 coaster shapes mapped, no name | 46.36128,14.105 | map
 W391. Besna Pehta | Kranjska Gora, Slovenia | 46.48515,13.76885 | map
 W392. Name unknown | Pekre, Slovenia | 1 coaster shape mapped, no name | 46.52842,15.60275 | map
-W395. Mancheonha Skywalk | Danyang, South Korea | On the map: 만천하 알파인코스터 | 36.97876,128.33821 | map
+W395. Mancheonha Skywalk | Danyang, South Korea | Alpine Coaster (만천하 알파인코스터) | 36.97876,128.33821 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W397. Calafell Slide | Calafell, Spain | 41.19939,1.5777 | map
 W398. Trineo Ruso Mirlo Blanco | Guejar-Sierra, Spain | 37.0902,-3.40015 | map
 W399. Lou Bac Mountain | Llivia, Spain | 42.57257,2.05323 | map
@@ -813,8 +840,8 @@ W518. Gunstock Mountain Resort | Gilford, New Hampshire | Gunstock Mountain Coas
 W519. Catrina Rodelbahn | Disentis, Switzerland | map
 W915. Mureung Byeolyucheonji | Donghae, South Korea | An alpine coaster, 1.5 km | city website | https://www.dh.go.kr/mubu/index.do
 W916. Daegwallyeong Coaster (Alpensia) | Pyeongchang, South Korea | Renamed after a rebuild in May 2025 | visitor blog
-W917. High1 Resort Alpine Coaster | Jeongseon, South Korea | 2.2 km, open since 2008 | resort website | https://www.high1.com/www/tnbsshmanage/bsshDetail.do?key=603&bsshCode=670
-W918. Mona Yongpyong | Pyeongchang, South Korea | A mountain coaster | Namuwiki, from a search summary
+W917. High1 Resort Alpine Coaster | Jeongseon, South Korea | 2.2 km, open since 2008. A monorail type, not a normal coaster track | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
+W918. Mona Yongpyong | Pyeongchang, South Korea | Mountain Coaster, a monorail type like High1 | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 
 ## Pins that look wrong
 W480. FortFun Abenteuerland | Germany | The map puts Marienkäferbahn 4 km from our pin. Confirm means move the pin there | 51.31247,8.43775 | map
@@ -894,7 +921,7 @@ W175. Awaji World Park Onokoro | Awaji, Japan
 W177. Kagetsuen | Yokohama, Japan (closed)
 W178. Iwate Family Land | Iwate, Japan (closed)
 W179. Hiroshima Nataly | Hatsukaichi, Japan (closed)
-W180. Yongma Land | Seoul, South Korea (closed)
+W180. Yongma Land | Seoul, South Korea (closed) | One coaster, unnamed. Only the drop and the train are left | Namuwiki, pasted by Carter | https://namu.wiki/w/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98%20%EB%A1%A4%EB%9F%AC%EC%BD%94%EC%8A%A4%ED%84%B0
 W181. Lai Chi Kok Amusement Park (Lai Yuen) | Hong Kong (closed 1997)
 W182. Macau Fisherman's Wharf | Macau
 W183. Encore Garden | Taichung, Taiwan (closed)
