@@ -1469,7 +1469,8 @@ function niceDay(d){ return new Date(d+'T12:00:00').toLocaleDateString(undefined
 function planText(r){
   if(!r.c) return '';
   var p=planOf(r.c,r.lines), own=OWNED[r.c.id], ds=Object.keys(p.days), s='';
-  if(ds.length===1&&p.rides===1) s=niceDay(ds[0]);
+  if(own&&!p.rides) s='';
+  else if(ds.length===1&&p.rides===1) s=niceDay(ds[0]);
   else if(p.rides>1||own) s=p.rides+' ride'+(p.rides===1?'':'s')+(ds.length?', '+(ds.length===1?(p.dated<p.rides?'first ':'')+niceDay(ds[0]):ds.length+' days'):'');
   if(own&&p.rides) s='+'+s;
   return s+(p.bad?(s?' \u00b7 ':'')+'date is outside when it ran, left off':'');
@@ -1865,8 +1866,20 @@ function addMissing(r,i,sel){
     var c={id:res.id,name:name,park:park,type:'Steel',laps:1};
     COASTERS.push(c);
     indexData();
-    r.park=park; r.typed=''; r.c=c; r.pick=true; FIXES[r.key]=c.id; r.why='added to the site';
+    r.park=park; r.typed=''; r.c=c; r.pick=true; FIXES[r.key]=c.id;
+    r.why='added to the site. “Add to count” below puts it on '+(ME?'your':'their')+' count';
     refreshFix(i);
+    // On the count straight away (Carter, 2026-12-26: "so many people add coasters then
+    // dont put them on their counts"). A line with days or numbers waits for the button,
+    // which saves those with it.
+    var p=planOf(c,r.lines);
+    if(!HAVE||p.dated||p.rides!==1) return;
+    var rider=$('rider').value;
+    return api('POST','/api/credit',{user:rider,coaster_id:c.id}).then(function(){
+      if($('rider').value!==rider) return;
+      OWNED[c.id]=true; HAVE[c.id]={n:1,days:{}}; r.pick=false;
+      r.why='added to the site and '+(ME?'your':'their')+' count'; refreshFix(i);
+    },function(){});
   }).catch(function(e){
     r.why='could not add it: '+e.message; refreshFix(i);
   }).then(function(){ sel.disabled=false; });
@@ -1981,9 +1994,9 @@ function saveCredits(after, asked){
       if(x.p.und){ var has=OWNED[x.c.id]||x.p.dated; bare.push({c:x.c.id,d:null,n:1,extra:x.p.und-(has?0:1)}); }
     });
     dated.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
-    // In parts of about 800 rides, days first, one after another.
+    // In parts of about 5,000 rides, days first, one after another; each part goes in whole or not at all.
     var parts=[], part=null, k=0;
-    dated.concat(bare).forEach(function(e){ var w=e.n+(e.extra||0); if(!part||k+w>800){ parts.push(part=[]); k=0; } part.push(e); k+=w; });
+    dated.concat(bare).forEach(function(e){ var w=e.n+(e.extra||0); if(!part||k+w>5000){ parts.push(part=[]); k=0; } part.push(e); k+=w; });
     // bulk: this is one import however many calls it takes, so the feed records
     // it as one line rather than a row per call (worker.js, recordImport).
     return parts.reduce(function(go,es,i){ return go.then(function(){

@@ -404,6 +404,24 @@ async function main() {
       && rows(db, "SELECT * FROM rides WHERE user_slug='max' AND coaster_id=95 AND d IS NULL").length === 4, JSON.stringify(r.data));
     const imp = rows(db, "SELECT * FROM activity WHERE kind='import' AND actor='max'");
     check("...as one feed line with both days", imp.length === 1 && JSON.parse(imp[0].detail).days.join() === "2025-05-01,2025-05-02", JSON.stringify(imp));
+    // 2026-12-26: an import of 149 stopped at exactly 90, a batch's worth. It is one step now.
+    {
+      const many = Array.from({ length: 260 }, (_, i) => 900001 + i);
+      for (const c of many) db.prepare("INSERT INTO coasters (id, name, park) VALUES (?, ?, 'Big List Park')").run(c, "Big " + c);
+      db.prepare("INSERT OR IGNORE INTO users (slug, name) VALUES ('biglist', 'Big List')").run();
+      r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "biglist", d: null, bulk: true, entries:
+        many.map(c => ({ c, d: null, n: 1 })).concat([{ c: many[0], d: null, n: 1 }]) } });
+      check("a long import goes in whole, a repeat counted once", r.status === 200 && r.data.added === many.length
+        && rows(db, "SELECT * FROM rides WHERE user_slug = 'biglist'").length === many.length, JSON.stringify(r.data));
+      r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "biglist", d: null, bulk: true, entries: many.map(c => ({ c, d: null, n: 1 })) } });
+      check("...and sending it again adds nothing", r.status === 200 && r.data.added === 0);
+      r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "biglist", d: null, bulk: true, entries:
+        many.map(c => ({ c, d: "2025-05-01", n: 15 })) } });
+      check("...and 3,900 dated rides go in at once", r.status === 200 && r.data.added === 3900, JSON.stringify(r.data));
+      for (const x of ["rides", "users"]) db.prepare("DELETE FROM " + x + " WHERE " + (x === "rides" ? "user_slug" : "slug") + " = 'biglist'").run();
+      db.prepare("DELETE FROM activity WHERE actor = 'biglist'").run();
+      db.prepare("DELETE FROM coasters WHERE id > 900000").run();
+    }
     r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "max", d: null, bulk: true, entries: [{ c: 94, d: "5/1/2025", n: 1 }] } });
     check("...and a malformed day on an entry is refused", r.status === 400);
   }

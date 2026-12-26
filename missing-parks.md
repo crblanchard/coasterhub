@@ -481,3 +481,7 @@ Relocation stop not on the site: Dragon Legend (Yanji Dinosaur Kingdom) ran unna
 Pins ESTIMATED 2026-12-25: Comfaventura (Pasto, Colombia), Parc Magique (Teresópolis, Brazil), Animália Park (Cotia, Brazil), Happy City (Envigado) and Happy City (Soledad), Colombia.
 Chance Toboggans (RCDB's list of 40, 2026-12-25; category 43): still need the park page for Great Adventure Amusement Park, Parque de Diversiones Anita Nueva Aventura (Mexico?), Huaycha Centro Recreativo (Peru), Familyland. Check which Playland Park (ours says Rye NY). Lakemont's was "relocated": where to?
 Pins ESTIMATED 2026-12-25: Stewart Beach Park, Shaheen's Fun-O-Rama Park, Central Pier Arcade & Speedway, Parque Zonal Huiracocha.
+
+## Added 2026-12-26, pins ESTIMATED
+
+- Rider-added parks (migration 647): Spirit Mountain (Duluth), Oklahoma City's Incredible Pizza Company, Playcenter Family (Aricanduva).

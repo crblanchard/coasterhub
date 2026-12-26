@@ -1629,11 +1629,20 @@ function wireAdders(){
       COASTERS.push(c); BYID[c.id]=c;
       PCOUNT[park]=(PCOUNT[park]||0)+1;
       fillParks(park);
-      basket[c.id]=1;                      // you are adding it because you rode it
-      toggleCoaster(false); renderList(); renderBasket();
-      $('msg').className='msg ok';
-      $('msg').textContent='Added '+name+' and staged it'
-        +(MODE==='day'?' as one ride':'')+'. Fill in its stats later in /edit.';
+      // You are adding it because you rode it. On a day it joins the day's rides, still
+      // to be saved; off a day it goes on the count here and now (Carter, 2026-12-26:
+      // "so many people add coasters then dont put them on their counts").
+      var rider=$('rider').value, stage=function(){
+        basket[c.id]=1; toggleCoaster(false); renderList(); renderBasket();
+        $('msg').className='msg ok';
+        $('msg').textContent='Added '+name+'. Press '+$('save').textContent+' to put it on your count.';
+      };
+      if(MODE==='day'||!rider) return stage();
+      return api('POST','/api/credit',{user:rider,coaster_id:c.id}).then(function(){
+        if($('rider').value===rider) OWNED[c.id]=true;
+        toggleCoaster(false); renderList(); renderBasket();
+        $('msg').className='msg ok'; $('msg').textContent='Added '+name+' to '+park+' and to your count.';
+      },stage);
     }).catch(function(e){ $('nc_err').textContent='Could not add it: '+e.message; })
       .then(function(){ $('nc_save').disabled=false; });
   };

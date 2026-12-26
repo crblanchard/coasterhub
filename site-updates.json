@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-26T18:53:23Z",
-      "text": "Credits has a new look: totals up top, a tappable rides-by-year chart, and new credits on each park day. Also: flags in bios show on Windows, the riders list opens in full."
+      "at": "2026-12-26T19:07:42Z",
+      "text": "Credits has a new look, with totals, a rides-by-year chart and new credits on each park day. Also: long imports now save in one go, and a coaster you add while importing goes on your count."
     },
     {
       "at": "2026-12-26T16:33:23Z",

@@ -206,7 +206,9 @@ delete them as "duplicates".
   with `'via', 'sql'` in its `json_object(...)` detail: without it the coaster lands in
   the Sources review's "Added by riders" tab (Carter, 2026-12-11: "don't need them to
   go into added by riders").
-  A rename gets `coaster_renamed`; a new category `clone_set`.
+  A rename gets `coaster_renamed`; a new category `clone_set`. A rename that only changes
+  punctuation or capitals gets NO row (Carter, 2026-12-26: "the name doesnt change these
+  lines arent good"); the Worker skips those itself.
 - **Former names:** `coaster_aliases (coaster_id, former_name, note, added)`, note
   `'rcdb'`. Use note `'renamed'`, with the day in `added`, only for a rename Carter
   reports happening now (it orders the names; no dates show, Carter 2026-12-22).

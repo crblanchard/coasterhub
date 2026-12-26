@@ -3659,11 +3659,11 @@ async function addRides(env, b) {
   const unknown = ids.filter(i => !known.has(i));
   if (unknown.length) return { bad: [400, "unknown coaster id(s): " + unknown.join(", ")] };
 
-  const batch = [];
-  // Which coaster each undated "have I ridden it" insert is for, by its place in
-  // `batch`, so the feed line can list the credits that were really new
-  // (Carter, 2026-12-12: "let me see what Patrick rode").
-  const creditOf = [];
+  // All of it or none of it (2026-12-26): this went in as batches of 90 inserts,
+  // and one rider's import stopped at exactly 90 when the second batch failed,
+  // 59 rides short with nothing in the feed. Now it is at most three statements,
+  // the rows as JSON, in one batch, which D1 runs as a transaction.
+  const laps = [], bare = [], extras = [];
   // One row per lap, so each ride stays individually deletable.
   //
   // An undated entry is only inserted if that coaster has no undated row yet:
@@ -3677,43 +3677,43 @@ async function addRides(env, b) {
       // nothing when we already know they have, whether from a logged day or
       // an earlier pass through the list, and inserting anyway would inflate
       // their ride count with a ride that never happened.
-      batch.push(env.DB.prepare(
-        "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?,?,NULL WHERE NOT EXISTS " +
-        "(SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ?)"
-      ).bind(slug, e.c, slug, e.c));
-      creditOf[batch.length - 1] = e.c;
+      bare.push(e.c);
     } else {
-      for (let k = 0; k < e.n; k++) {
-        batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").bind(slug, e.c, e.d));
-      }
+      for (let k = 0; k < e.n; k++) laps.push([e.c, e.d]);
     }
-    for (let k = 0; k < e.extra; k++) {
-      batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,NULL)").bind(slug, e.c));
-    }
+    for (let k = 0; k < e.extra; k++) extras.push(e.c);
   }
 
   // Credits before the write, so the feed can say how many of these were new
   // to the rider rather than re-rides. Has to be read first — afterwards the
-  // difference is unrecoverable.
+  // difference is unrecoverable. The same goes for which undated ones are new:
+  // the feed line lists them (Carter, 2026-12-12: "let me see what Patrick rode").
   const wasCredits = (await userTotal(env, slug)).credits;
-
-  // Count what the database actually wrote rather than what was asked for —
-  // the undated guard skips coasters the rider already has, so "added 12" has
-  // to mean twelve rows, not twelve ticks.
-  const CHUNK = 90;                            // D1 caps statements per batch call
-  let inserted = 0;
-  const newIds = [];
-  for (let i = 0; i < batch.length; i += CHUNK) {
-    const res = await env.DB.batch(batch.slice(i, i + CHUNK));
-    res.forEach((r, j) => {
-      // One row a statement, however many changes D1 reports: it counts the
-      // rides_added trigger's UPDATE too, which doubled every total from
-      // 2026-12-11 until this was found (2026-12-21).
-      const ch = (r.meta && r.meta.changes) ? 1 : 0;
-      inserted += ch;
-      if (ch && creditOf[i + j]) newIds.push(creditOf[i + j]);
-    });
+  const bareOnce = [...new Set(bare)];
+  let newIds = [];
+  if (bareOnce.length) {
+    const { results: had } = await env.DB.prepare(
+      "SELECT DISTINCT coaster_id AS c FROM rides WHERE user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?))"
+    ).bind(slug, JSON.stringify(bareOnce)).all();
+    const own = new Set(had.map(r => r.c).concat(laps.map(l => l[0])));
+    newIds = bareOnce.filter(c => !own.has(c));
   }
+
+  const batch = [];
+  if (laps.length) batch.push(env.DB.prepare(
+    "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, json_extract(value,'$[0]'), json_extract(value,'$[1]') FROM json_each(?) ORDER BY key"
+  ).bind(slug, JSON.stringify(laps)));
+  if (newIds.length) batch.push(env.DB.prepare(
+    "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, j.value, NULL FROM json_each(?) j WHERE NOT EXISTS " +
+    "(SELECT 1 FROM rides r WHERE r.user_slug = ? AND r.coaster_id = j.value) ORDER BY j.key"
+  ).bind(slug, JSON.stringify(newIds), slug));
+  if (extras.length) batch.push(env.DB.prepare(
+    "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, value, NULL FROM json_each(?) ORDER BY key"
+  ).bind(slug, JSON.stringify(extras)));
+  if (batch.length) await env.DB.batch(batch);
+  // Not meta.changes: that counts the rides_added trigger's UPDATE as well
+  // (it doubled every total, 2026-12-11 to 21).
+  const inserted = laps.length + newIds.length + extras.length;
 
   const total = await userTotal(env, slug);
   if (inserted) {
@@ -3806,6 +3806,12 @@ async function readSheet(link) {
 // Never let this break a write: an activity row is a nice-to-have, the edit is
 // not. Every call is wrapped and failures are swallowed.
 async function recordActivity(env, kind, { actor = null, subject = null, n = null, detail = null, at = null } = {}) {
+  // A rename that only touches punctuation or capitals reads as "X is now X"
+  // (Carter, 2026-12-26: "the name doesnt change these lines arent good").
+  if (/_renamed$/.test(kind) && detail && detail.from && subject) {
+    const bare = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    if (bare(subject) && bare(subject) === bare(detail.from)) return;
+  }
   try {
     await env.DB.prepare(
       "INSERT INTO activity (at, actor, kind, subject, n, detail) VALUES (?,?,?,?,?,?)"

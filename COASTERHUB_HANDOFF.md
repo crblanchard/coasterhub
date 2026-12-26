@@ -7438,3 +7438,10 @@ G1-G63 (blanks in Chinese parks we have). Next free number 232. Looked again for
 - **Wonderland Eurasia**: "call the wonderland eurasia coasters as closed 2019 ... 2019-2019 for a bunch is okay" (625).
 - Casino Pier has three: Wild Mouse (1960), Wild Mouse (1965), and Wild Mouse (1999-2012, relocated to Scandia). Carter had the two riders on the 1965 one moved to the last (626).
 - Global rankings with a 3-list minimum instead of 4: 1,095 ranked would be 1,275, highest newcomer Manta (SeaWorld Abu Dhabi) near 42. Carter: "Lower it to 3" — so 3 until 400 lists, 4 at 400-499, 5 at 500.
+
+## 2026-12-26: imports save whole, added coasters go on the count
+
+`addRides` used to write batches of 90 inserts; Mason's import stopped at exactly 90 when the second failed,
+with no feed line. It now writes at most three `json_each` statements in one D1 batch (a transaction), and
+/import sends parts of 5,000. A coaster added from /import with no days or numbers goes on the count at once
+(`/api/credit`); Log's list mode does the same, a day still needs Save day. Migration 648 put Mason's 59 back.
