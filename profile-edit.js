@@ -268,6 +268,28 @@
         node.textContent = String(me.name || me.slug || "?").trim().charAt(0).toUpperCase();
       }
     }
+    // Somebody else's picture opens big, as on Instagram (Carter, 2026-12-26).
+    // Your own stays the button that changes it; a plain initial has nothing to show.
+    function openFace() {
+      var box = document.createElement("div"), root = document.documentElement;
+      box.className = "pbox facebox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", (me.name || me.slug) + "'s picture");
+      box.innerHTML = '<div class="pbtop"><span></span><button type="button" class="pbx" aria-label="Close">\u00d7</button></div>'
+        + '<div class="pbstage"><img alt=""></div>';
+      box.querySelector("img").src = "/avatars/" + me.avatar;
+      document.body.appendChild(box); root.classList.add("pboxopen");
+      function close() { box.remove(); root.classList.remove("pboxopen"); document.removeEventListener("keydown", key); el.av.focus({ preventScroll: true }); }
+      function key(e) { if (e.key === "Escape") close(); else if (e.key === "Tab") { e.preventDefault(); box.querySelector(".pbx").focus(); } }
+      document.addEventListener("keydown", key);
+      box.addEventListener("click", function (e) { if (!e.target.closest("img")) close(); });
+      box.querySelector(".pbx").focus({ preventScroll: true });
+    }
+    if (!editable && me.avatar) {
+      el.av.classList.add("zoom"); el.av.tabIndex = 0; el.av.setAttribute("role", "button");
+      el.av.setAttribute("aria-label", "See " + (me.name || me.slug) + "'s picture");
+      el.av.addEventListener("click", openFace);
+      el.av.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFace(); } });
+    }
     function paintBio() {
       // Someone else's empty bio is nothing to say, so it takes up no room.
       // Your own invites, because an editable thing showing nothing is
