@@ -258,7 +258,7 @@
   <div id="savebar" role="status" hidden></div>
 </div></section>
 
-<script src="/app.js?v=20261226j"></script>
+<script src="/app.js?v=20261226k"></script>
 <script>
 CoasterHub.initNav('sources');
 const NAMES = { manu: 'Manufacturer', model: 'Model', type: 'Steel / wood', h: 'Height', s: 'Speed', l: 'Length',
@@ -469,7 +469,7 @@ function rows() {
     .filter(x => f === 'have' ? x.existing : f === 'new' ? !x.existing : f === 'est' ? /^Estimate/.test(x.from || '') : f === 'mine' ? x.mine : f === 'fix' ? !!x.now : f === 'open' ? !x.closed : true)
     // Suggestions that match a model already on the site first, new ones below (Carter, 2026-12-14).
     .map((x, i) => [x, i]).sort((a, b) => (!a[0].existing - !b[0].existing) || a[1] - b[1]).map(a => a[0]);
-  if (tab === 'fixes') return (D.fixes || []).filter(x => (!f || x.kind === f) && (!q || ((x.coaster || '') + ' ' + (x.park || '') + ' ' + x.note + ' ' + (x.byName || x.reporter)).toLowerCase().includes(q)));
+  if (tab === 'fixes') return (D.fixes || []).filter(x => (!f || String(x.kind).split(',').includes(f)) && (!q || ((x.coaster || '') + ' ' + (x.park || '') + ' ' + x.note + ' ' + (x.byName || x.reporter)).toLowerCase().includes(q)));
   if (tab === 'riderAdds') return (D.riderAdds || []).filter(has).filter(x => f !== 'bare' || (!x.manu && !x.opened && x.h == null));
   return D.nosource.filter(has).filter(x => f === 'ridden' ? x.riders > 0 : f === 'bare' ? x.bare : f === 'nolink' ? !x.sources.length : true);
 }

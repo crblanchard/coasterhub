@@ -5559,9 +5559,11 @@ export default {
         if (!(acct && acct.slug)) return err(401, "sign in to suggest a fix");
         if (!await haveFixes(env)) return err(503, "run migrations/494-fix-suggestions.sql first");
         const b = await request.json().catch(() => ({}));
-        const kind = String(b && b.kind || "");
-        if (!FIX_KINDS[kind]) return err(400, "pick what is wrong");
-        const note = String(b && b.note || "").trim().slice(0, 1000);
+        // One or several, stored "name,dates" (Carter, 2026-12-26: "let them select multiple").
+        const kinds = [...new Set([].concat(b && (b.kinds || b.kind) || []).map(String))];
+        if (!kinds.length || !kinds.every(k => Object.hasOwn(FIX_KINDS, k))) return err(400, "pick what is wrong");
+        const kind = kinds.join(",");
+        const note =String(b && b.note || "").trim().slice(0, 1000);
         if (note.length < 3) return err(400, "say what it should be");
         let source = String(b && b.source || "").trim().slice(0, 500) || null;
         if (source && !/^https?:\/\/\S+$/i.test(source)) return err(400, "the source should be a link (https://...)");
@@ -5590,7 +5592,7 @@ export default {
           "SELECT f.id, f.at, f.reporter, f.coaster_id, f.park, f.kind, f.note, f.source, c.name AS coaster, u.name AS byName"
           + " FROM fix_suggestions f LEFT JOIN coasters c ON c.id = f.coaster_id LEFT JOIN users u ON u.slug = f.reporter"
           + " WHERE f.status = 'open' ORDER BY f.at DESC LIMIT 500").all();
-        return json({ fixes: results.map(r => ({ ...r, kindLabel: FIX_KINDS[r.kind] || r.kind })) });
+        return json({ fixes: results.map(r => ({ ...r, kindLabel: String(r.kind).split(",").map(k => FIX_KINDS[k] || k).join(", ") })) });
       }
       const fxm = path.match(/^\/api\/fixes\/(\d+)$/);
       if (request.method === "POST" && fxm) {

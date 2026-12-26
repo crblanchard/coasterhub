@@ -7472,3 +7472,10 @@ did it, but /log, /import, rankings and the API still took one. Now the Worker's
 drops or refuses them on every ride write, and `CoasterHub.notOpen(c)` hides the controls. The rule
 is "no year announced, or a later year", not `building`: a ride due THIS year may have opened early
 or soft-opened, so it can still be logged by hand (Check all skips it).
+
+**Suggest a fix takes several kinds** (Carter, 2026-12-26): stored comma-joined in `fix_suggestions.kind` ("name,dates").
+
+**Asia photos, options found 2026-12-26, none built** (China 130 of 597 coasters have one, Japan 133 of 339, South Korea 26 of 57): our
+Commons/Openverse searches use the English name only, so searching Chinese/Japanese/Korean names is the first thing to try.
+Photo Korea (data.go.kr 15101914, about 100,000 photos, KOGL Type 1, needs a free key) and Taiwan's media.taiwan.net.tw
+(CC BY 4.0 compatible) are official; Photock and PAKUTASO (Japan) are free without credit, hand-picking only.

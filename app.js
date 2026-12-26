@@ -3719,9 +3719,9 @@
     w.className = "chdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
     w.innerHTML = '<div class="chdlg-box fixbox">'
       + '<b style="display:block;font-size:1.05rem">Suggest a fix for ' + escAttr(opts.name) + '</b>'
-      + '<p class="upnote" style="margin-bottom:10px">What\u2019s wrong?</p>'
+      + '<p class="upnote" style="margin-bottom:10px">What\u2019s wrong? Pick all that apply.</p>'
       + '<div class="fixkinds">' + FIX_KINDS.filter(function (k) { return opts.coaster_id != null || (k[0] !== "maker" && k[0] !== "stats" && k[0] !== "park"); })
-          .map(function (k) { return '<button type="button" data-k="' + k[0] + '">' + k[1] + '</button>'; }).join("") + '</div>'
+          .map(function (k) { return '<button type="button" aria-pressed="false" data-k="' + k[0] + '">' + k[1] + '</button>'; }).join("") + '</div>'
       + '<label class="fixlbl" for="fix_note">What should it be?</label>'
       + '<textarea id="fix_note" rows="3" maxlength="1000" placeholder="e.g. Opened May 2019, not 2018"></textarea>'
       + '<label class="fixlbl" for="fix_src">Source <span>(optional)</span></label>'
@@ -3729,22 +3729,23 @@
       + '<p id="fix_msg" class="upmsg"></p>'
       + '<div class="chdlg-acts"><button type="button" class="cpbtn" id="fix_no">Cancel</button><button type="button" class="cpbtn upgo" id="fix_go" disabled>Send</button></div></div>';
     document.body.appendChild(w);
-    var q = function (id) { return w.querySelector("#" + id); }, kind = null;
+    var q = function (id) { return w.querySelector("#" + id); }, kinds = [];
     var close = function () { w.remove(); };
     w.addEventListener("click", function (e) { if (e.target === w) close(); });
     q("fix_no").onclick = close;
-    var ready = function () { q("fix_go").disabled = !(kind && q("fix_note").value.trim().length >= 3); };
+    var ready = function () { q("fix_go").disabled = !(kinds.length && q("fix_note").value.trim().length >= 3); };
     w.querySelectorAll(".fixkinds button").forEach(function (b) {
       b.onclick = function () {
-        kind = b.getAttribute("data-k");
-        w.querySelectorAll(".fixkinds button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        var k = b.getAttribute("data-k"), on = kinds.indexOf(k) < 0;
+        if (on) kinds.push(k); else kinds.splice(kinds.indexOf(k), 1);
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
         ready();
       };
     });
     q("fix_note").oninput = ready;
     q("fix_go").onclick = function () {
       q("fix_go").disabled = true; q("fix_msg").textContent = "";
-      var body = { kind: kind, note: q("fix_note").value.trim(), source: q("fix_src").value.trim() };
+      var body = { kinds: kinds, note: q("fix_note").value.trim(), source: q("fix_src").value.trim() };
       if (opts.coaster_id != null) body.coaster_id = opts.coaster_id; else body.park = opts.park;
       fetch("/api/fix", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })

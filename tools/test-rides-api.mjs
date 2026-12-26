@@ -3837,6 +3837,23 @@ async function main() {
     check("...and its row says rejected", rows(db, "SELECT status FROM photo_uploads WHERE id = ?", two.id)[0].status === "rejected");
   }
 
+  {
+    const db = freshDb();
+    db.exec(readFileSync(join(ROOT, "migrations", "494-fix-suggestions.sql"), "utf8"));
+    const nia = await signedUp(db, "nia@example.com", "Nia");
+    const fix = (body) => call(db, "POST", "/api/fix", { cookie: nia, body: { coaster_id: 1, note: "Opened 2019", ...body } });
+    let r = await fix({ kinds: ["name", "dates", "name"] });
+    check("a fix can name several things", r.status === 200 && rows(db, "SELECT kind FROM fix_suggestions")[0].kind === "name,dates", JSON.stringify(r.data));
+    r = await fix({ kind: "stats" });
+    check("...or one, as an older page sends it", r.status === 200);
+    r = await fix({ kinds: ["name", "nope"] });
+    check("...but only real ones", r.status === 400);
+    r = await fix({ kinds: [] });
+    check("...and at least one", r.status === 400);
+    r = await call(db, "GET", "/api/fixes", { token: PW });
+    check("the review reads them out", r.data.fixes.some(x => x.kindLabel === "Name, Dates"), JSON.stringify(r.data));
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

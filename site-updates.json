@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-26T20:48:41Z",
-      "text": "Imports match more names, partial matches are quicker to check, and anything we don’t have is sent to us to add. Also: Credits groups park days by year, and coasters that haven’t opened can’t be logged."
+      "at": "2026-12-26T21:03:01Z",
+      "text": "Imports match more names, partial matches are quicker to check, and anything we don’t have is sent to us to add. Also: coasters that haven’t opened can’t be logged, and a suggested fix can cover several things."
     },
     {
       "at": "2026-12-26T16:33:23Z",
