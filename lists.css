@@ -415,7 +415,7 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 .wplaces.cols2{columns:2}
 
 .wplaces.cols3{columns:3}
-.wplaces.cols2 > .wpl,.wplaces.cols3 > .wpl{break-inside:avoid;margin-bottom:5px}
+.wplaces.cols2 > .wpl,.wplaces.cols3 > .wpl{break-inside:avoid;padding-bottom:5px}
 /* At most two inside an opened list row (it shares its width with the photo) and on a phone. */
 .whol .wplaces.cols3{columns:2}
 @media (max-width:420px){.wplaces.cols3{columns:2}}

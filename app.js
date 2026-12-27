@@ -5693,15 +5693,16 @@
     };
     var mine = function (w) { return w.slug === meSlug || !!FRIEND_SET[w.slug]; };
     // Each place with the riders who gave it, you first, then friends.
-    // `count`: "#1 10 riders", and a tap on that for their names (Carter, 2026-12-27: "want to
-    // see #1 10 riders #2 8 riders etc. then a second click to see names within each number").
-    // One rider alone is their name, which is no longer than "1 rider".
+    // `count`: you and your friends by name, everyone else a thin grey "+8 riders" (or "1 rider")
+    // that opens to their names (Carter, 2026-12-27: "it says You in black maybe bold then in
+    // thin grey +8 riders").
     var places = function (keep, count) {
       return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
         var list = by[p].filter(keep).sort(function (a, b) {
           return (b.slug === meSlug) - (a.slug === meSlug) || mine(b) - mine(a) || String(a.name).localeCompare(String(b.name)); });
-        var names = list.map(link).join(', ');
-        if (count && list.length > 1) names = '<button type="button" class="wnr" aria-expanded="false">' + list.length + ' riders</button><span class="wns" hidden>' + names + '</span>';
+        var others = count ? list.filter(function (w) { return !mine(w); }) : [], names = (count ? list.filter(mine) : list).map(link).join(', ');
+        if (others.length) names += (names ? ' ' : '') + '<button type="button" class="wnr" aria-expanded="false">' + (names ? '+' : '') + others.length + ' rider' + (others.length === 1 ? '' : 's')
+          + '</button><span class="wns" hidden>' + others.map(link).join(', ') + '</span>';
         return list.length ? '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>' : '';
       }).filter(Boolean);
     };
