@@ -6,14 +6,14 @@
 "qid": "Q3094227"
 },
 {
+"coaster_id": 1957,
+"method": "name+park",
+"qid": "Q11704022"
+},
+{
 "coaster_id": 200,
 "method": "name+park",
 "qid": "Q798461"
-},
-{
-"coaster_id": 453,
-"method": "name+coords",
-"qid": "Q1147558"
 },
 {
 "coaster_id": 1264,
@@ -6420,6 +6420,20 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q2327873"
+},
+"453": {
+"captainCoaster": null,
+"facts": {
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Thunderbolt",
+"method": "approved",
+"osm": null,
+"qid": "Q1127968"
 },
 "454": {
 "captainCoaster": null,
@@ -12864,11 +12878,17 @@
 },
 "927": {
 "captainCoaster": null,
-"facts": {},
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Intamin"
+}
+},
 "label": "Speed",
 "method": "name+park",
 "osm": null,
-"qid": "Q28840930"
+"qid": "Q137556851"
 },
 "929": {
 "captainCoaster": null,
@@ -18117,10 +18137,10 @@
 "1616": {
 "captainCoaster": null,
 "facts": {},
-"label": "Royal Scotsman",
+"label": "Rasender Roland",
 "method": "name+park",
-"osm": null,
-"qid": "Q113955718"
+"osm": "748170122",
+"qid": "Q2131867"
 },
 "1618": {
 "captainCoaster": null,
@@ -20384,14 +20404,6 @@
 "osm": null,
 "qid": "Q549739"
 },
-"1957": {
-"captainCoaster": null,
-"facts": {},
-"label": "Hyperspace Mountain",
-"method": "name+coords",
-"osm": null,
-"qid": "Q125670165"
-},
 "1959": {
 "captainCoaster": null,
 "facts": {},
@@ -21378,16 +21390,16 @@
 "2344": {
 "captainCoaster": null,
 "facts": {
-"type": {
+"manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Steel"
+"v": "Vekoma"
 }
 },
-"label": "Tornado",
+"label": "Balagos \u2013 Flying Flame",
 "method": "name+park",
 "osm": null,
-"qid": "Q2522445"
+"qid": "Q137557115"
 },
 "2345": {
 "captainCoaster": null,
@@ -22588,6 +22600,25 @@
 "osm": null,
 "qid": "Q2169285"
 },
+"3693": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Great Coasters International"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Wood Coaster (Mountain Flyer)",
+"method": "approved",
+"osm": null,
+"qid": "Q15047501"
+},
 "3708": {
 "captainCoaster": null,
 "facts": {
@@ -23040,6 +23071,25 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q6726029"
+},
+"4084": {
+"captainCoaster": null,
+"facts": {
+"manu": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Great Coasters International"
+},
+"type": {
+"cites_rcdb": false,
+"prec": null,
+"v": "Wood"
+}
+},
+"label": "Wood Coaster (Mountain Flyer)",
+"method": "approved",
+"osm": null,
+"qid": "Q15047501"
 },
 "4114": {
 "captainCoaster": null,
@@ -23505,7 +23555,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Intamin"
+"v": "Dinn Corporation"
 },
 "opened": {
 "cites_rcdb": false,
@@ -24027,25 +24077,6 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q39052990"
-},
-"4414": {
-"captainCoaster": null,
-"facts": {
-"opened": {
-"cites_rcdb": false,
-"prec": "month",
-"v": "1912-12"
-},
-"type": {
-"cites_rcdb": false,
-"prec": null,
-"v": "Wood"
-}
-},
-"label": "Scenic Railway",
-"method": "approved",
-"osm": null,
-"qid": "Q2229119"
 },
 "4415": {
 "captainCoaster": null,
@@ -25005,7 +25036,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -25278,6 +25309,14 @@
 "method": "name+coords",
 "osm": null,
 "qid": "Q7354832"
+},
+"7148": {
+"captainCoaster": null,
+"facts": {},
+"label": "Vertigo (roller coaster)",
+"method": "approved",
+"osm": null,
+"qid": "Q1609030"
 },
 "7168": {
 "captainCoaster": null,
@@ -30172,7 +30211,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Roller Coaster Corporation of America"
+"v": "TOGO"
 },
 "type": {
 "cites_rcdb": false,
@@ -40307,7 +40346,7 @@
 "manu": {
 "cites_rcdb": false,
 "prec": null,
-"v": "Intamin"
+"v": "Dinn Corporation"
 },
 "opened": {
 "cites_rcdb": false,
@@ -43867,5 +43906,5 @@
 }
 }
 },
-"retrieved": "2026-12-26"
+"retrieved": "2026-12-27"
 }
