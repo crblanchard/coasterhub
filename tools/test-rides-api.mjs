@@ -3920,6 +3920,8 @@ async function main() {
     r = await post({ about: "2019", entries: [{ c: 81, n: 2 }, { c: 84, n: 1 }] });
     check("a year saves with its laps", r.status === 200 && r.data.added === 3 && r.data.newCredits === 2 && has(81) === "2019,2019", JSON.stringify(r.data));
     r = await post({ about: "2019-06", entries: [{ c: 81, n: 1 }] });
+    { const a = rows(db, "SELECT kind, subject, detail FROM activity WHERE actor = 'cole' ORDER BY id").map(x => ({ ...x, detail: JSON.parse(x.detail) }));
+      check("the feed row is a log with its year and parks", a.length === 2 && a[0].kind === "rides" && a[0].subject === "2 parks" && a[0].detail.about === "2019" && a[0].detail.date === null && JSON.stringify(a[0].detail.at) === '[{"park":"Cedar Point","rides":2},{"park":"Kings Island","rides":1}]' && a[1].subject === "Cedar Point", JSON.stringify(a)); }
     check("a month saves beside rides already there", r.data.added === 1 && r.data.newCredits === 0 && has(81) === "2019,2019,2019-06", has(81));
     for (const bad of ["19", "2019-13", "2019-6", "2999", "1700"]) { r = await post({ about: bad, entries: [{ c: 81, n: 1 }] }); check("refused: " + bad, r.status === 400); }
     r = await post({ d: "2019-06-01", about: "2019", entries: [{ c: 81, n: 1 }] });

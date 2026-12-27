@@ -7573,7 +7573,10 @@ opens a second row: the day picked, its month, or its year. `rides.about` holds 
 wants a real day (visits, park days, streaks, calendars) skips it. The API sends it as `a`. Rules:
 - It counts as a ride and a credit in that year, and the first ride is the smallest of `d` and `about` as text, so "2019" is before
   every day in 2019. A 2026 ride on that coaster is then never "new for 2026".
-- Visits: a line per park after that year's (or month's) days, year on the stub, Delete but no Edit.
+- Visits: a line per park at the END of its year or month, so newest first it sits right under the year's heading (Carter: "make
+  years/months show in visits list"). Year on the stub, Delete but no Edit. The profile's Recent visits shows them under the five days.
+- Updates: saved as a `rides` row with `about` in place of `date` ("logged 4 rides at Disneyland in 2009"), so foldDays merges it
+  into the rider's sitting. The day count leaves it out.
 - It replaces a lone undated tick like a dated ride does; a later day never replaces it; "Change ride count" and Merge leave it alone.
 - **667's swap is why the 63 was so high:** 46 of Keltan's new-for-2026 had an undated tick, taken out when they logged 2026 days.
   The tick was the only sign of an earlier ride. The rows are in `swapped_rides`.

@@ -3894,9 +3894,22 @@ async function addRides(env, b) {
       await recordImport(env, slug, { rides: inserted,
                                       credits: total.credits - wasCredits,
                                       dates: [...new Set(norm.map(e => e.d).filter(Boolean))] });
+    } else if (about !== null) {
+      // "logged 4 rides at Disneyland in 2009", the same kind of row as a day so the feed
+      // groups it with the rest of the sitting (Carter, 2026-12-26). `at`: which parks.
+      park = await parkLabel(env, ids);
+      let at;
+      if (/^\d+ parks$/.test(park || "")) {
+        const { results } = await env.DB.prepare("SELECT id, park FROM coasters WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(ids)).all();
+        const of = new Map(results.map((r) => [r.id, r.park])), sum = {};
+        for (const e of norm) sum[of.get(e.c)] = (sum[of.get(e.c)] || 0) + e.n + e.extra;
+        at = Object.keys(sum).map((p) => ({ park: p, rides: sum[p] }));
+      }
+      await recordActivity(env, "rides", { actor: slug, subject: park, n: inserted,
+        detail: { rides: inserted, coasters: norm.length, newCredits: total.credits - wasCredits, date: null, about, ...(at ? { at } : {}) } });
     } else if (d === null) {
       await recordCredits(env, slug, { rides: inserted, coasters: norm.length,
-                                       newCredits: total.credits - wasCredits, ids: newIds, about });
+                                       newCredits: total.credits - wasCredits, ids: newIds });
     } else {
       // A day copied from a friend's (/log's "Copy to a friend", `copyOf` is
       // the rider it came from) sits in the feed one minute after THEIR line
@@ -4079,7 +4092,7 @@ async function recordImport(env, slug, { rides, credits, dates }) {
 // `ids`: the coasters this added, so the feed line opens to list them. Capped,
 // since a merged hour can be a whole park list and the line only needs names.
 const CREDIT_IDS_MAX = 300;
-async function recordCredits(env, slug, { rides, coasters, newCredits, ids, about }) {
+async function recordCredits(env, slug, { rides, coasters, newCredits, ids }) {
   ids = Array.isArray(ids) ? ids : [];
   const now = new Date().toISOString();
   try {
@@ -4093,7 +4106,6 @@ async function recordCredits(env, slug, { rides, coasters, newCredits, ids, abou
         coasters: (d.coasters || 0) + coasters,
         newCredits: (d.newCredits || 0) + (newCredits || 0),
         date: null,
-        ...(about || d.about ? { about: true } : {}),
         saves: (d.saves || 1) + 1,
         ids: [...new Set([...(Array.isArray(d.ids) ? d.ids : []), ...ids])].slice(0, CREDIT_IDS_MAX),
       };
@@ -4104,7 +4116,7 @@ async function recordCredits(env, slug, { rides, coasters, newCredits, ids, abou
   } catch (e) { /* fall through and just record it normally */ }
   await recordActivity(env, "credits", {
     actor: slug, n: rides,
-    detail: { rides, coasters, newCredits: newCredits || 0, date: null, ...(about ? { about: true } : {}), saves: 1, ids: ids.slice(0, CREDIT_IDS_MAX) },
+    detail: { rides, coasters, newCredits: newCredits || 0, date: null, saves: 1, ids: ids.slice(0, CREDIT_IDS_MAX) },
   });
 }
 

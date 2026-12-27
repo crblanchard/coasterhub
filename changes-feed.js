@@ -189,22 +189,23 @@
     // parks over 36 days", one line that opens to the days. The date is said once
     // when they share it, else per park.
     if (e.kind === 'rides' && d.parks) {
-      var one = d.days === 1 ? d.parks[0].date : null;
+      var one = d.days === 1 && !d.about ? d.parks[0].date : null;
       var open = function(t){ return '<button type="button" class="cl" aria-expanded="false">' + t + '</button>'; };
       return (who || 'Someone') + ' logged ' + plural(d.rides, 'ride') + ' at '
         + (d.count > 1 ? open(plural(d.count, 'park')) + (d.days > 1 ? ' over ' + plural(d.days, 'day') : '')
-                       : parkLink(d.parks[0].park, esc(d.parks[0].park)) + ' over ' + open(plural(d.days, 'day')))
+                       : parkLink(d.parks[0].park, esc(d.parks[0].park)) + (d.days ? ' over ' : ' in ') + open(d.days ? plural(d.days, 'day') : plural(d.parks.length, 'year')))
         + (one && !(COMPACT && one === ymd(atTime(e.at))) ? ' on ' + niceDate(one) : '')
         + (d.newCredits ? ' &mdash; ' + plural(d.newCredits, 'new credit') : '')
         + '<ul class="cl" hidden>' + d.parks.map(function(p){
             return '<li>' + parkLink(p.park, esc(p.park)) + ' <span class="at">' + (p.rides ? plural(p.rides, 'ride') : '')
-              + (!one && p.date ? ' on ' + niceDate(p.date) : '') + '</span></li>';
+              + (!one && p.date ? (p.date.length > 7 ? ' on ' : ' in ') + niceDate(p.date) : '') + '</span></li>';
           }).join('') + '</ul>';
     }
     if (e.kind === 'rides') {
       var s = (who || 'Someone') + ' logged ' + plural(d.rides || e.n || 0, 'ride');
       if (sub) s += ' at ' + parkLink(e.subject, sub);
       if (d.date && !(COMPACT && d.date === ymd(atTime(e.at)))) s += ' on ' + niceDate(d.date);
+      else if (d.about) s += ' in ' + niceDate(d.about);   // only the year or month is known
       if (d.newCredits) s += ' &mdash; ' + plural(d.newCredits, 'new credit');
       return s;
     }
@@ -234,7 +235,7 @@
       // New credits when the row knows them: "added 2 coasters" was the ride
       // count, and one coaster plus an extra lap on it is one coaster (2026-12-13).
       // Rerides with no date, nothing new to the count (/log's No date, 2026-12-21).
-      if (d.newCredits === 0 && d.rides) return (who || 'Someone') + ' logged ' + plural(d.rides, 'ride') + (d.about ? '' : ' with no date');
+      if (d.newCredits === 0 && d.rides) return (who || 'Someone') + ' logged ' + plural(d.rides, 'ride') + ' with no date';
       var n = d.newCredits || d.rides || e.n || 0;
       // Rows written since 2026-12-12 carry the coasters' ids: the count opens to
       // list them (Carter: "any easy way to let me see what Patrick rode? So I
@@ -349,6 +350,7 @@
   }
   
   function niceDate(iso){
+    if (/^\d{4}(-\d{2})?$/.test(iso)) return iso.length < 5 ? iso : new Date(iso + '-01T00:00').toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
     var d = new Date(iso + 'T00:00');
     if (isNaN(d)) return esc(iso);
     return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -501,13 +503,14 @@
       if (g.first !== i) return;
       var fresh = 0, by = {}, parks = [], per = {};
       function add(x, n){
-        var d = x.detail || {}, dk = d.date || '', whole = d.at && g.logged[dk], day = per[dk] || (per[dk] = { n: 0, now: d.now });
+        var d = x.detail || {}, dk = d.date || d.about || '', whole = d.at && g.logged[dk], day = per[dk] || (per[dk] = { n: 0, now: d.now });
         day.n += n;
         parksOf(x).forEach(function(p){
           var k = p.park + '|' + dk;
-          if (!by[k]) parks.push(by[k] = { park: p.park, date: d.date || null, rides: 0 });
+          if (!by[k]) parks.push(by[k] = { park: p.park, date: dk || null, rides: 0 });
           // d.at is that day as it stands, already whole; a single park's row is its own part.
-          by[k].rides = whole ? Math.max(by[k].rides, p.rides) : d.at ? by[k].rides : capped(by[k].rides + n, d.now);
+          // A year or month (`about`) carries its own save's rides, not a day's.
+          by[k].rides = d.about ? by[k].rides + (d.at ? p.rides : n) : whole ? Math.max(by[k].rides, p.rides) : d.at ? by[k].rides : capped(by[k].rides + n, d.now);
         });
       }
       g.rows.forEach(function(x){ fresh += (x.detail || {}).newCredits || 0; add(x, (x.detail || {}).rides || x.n || 0); });
@@ -518,7 +521,7 @@
       var rides = Object.keys(per).reduce(function(t, k){ return t + capped(per[k].n, per[k].now); }, 0);
       // The same park on two dates is two entries in the list but one park.
       out.push(Object.assign({}, e, { kind: 'rides', n: rides, detail: { rides: rides, newCredits: fresh, parks: parks, count: Object.keys(g.parks).length,
-        days: Object.keys(g.days).length } }));
+        days: Object.keys(g.days).length, about: g.rows.some(function(x){ return x.detail && x.detail.about; }) } }));
     });
     return out;
   }
@@ -609,7 +612,7 @@
       list = foldDays(foldAdds(list));
       // Home's park days are the tickets above its list, but years being filled in are not
       // days out: a sitting of three or more days stays (2026-12-26).
-      if (SKIP.rides) list = list.filter(function(e){ return e.kind !== 'rides' || (e.detail && e.detail.days >= DAYS_MIN); });
+      if (SKIP.rides) list = list.filter(function(e){ return e.kind !== 'rides' || (e.detail && (e.detail.days >= DAYS_MIN || e.detail.about)); });
       if (limit) list = list.slice(0, limit);
       if (!list.length){
         feedEl.innerHTML = '<div class="empty">' + esc(you ? 'Nothing yet. Log a day or rank a few coasters and it shows up here.' : opts.empty || 'Nothing here yet.') + '</div>';

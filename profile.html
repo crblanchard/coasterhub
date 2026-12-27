@@ -837,7 +837,7 @@ function render(s){
       // ride on it (any row of the same ride) and its Global place, filled in
       // when the tally arrives.
       var k=KEY(byId[c.id]||c), first='';
-      (s.rides||[]).forEach(function(r){ var o=byId[r.c]||(s.coastersById||{})[r.c]; if(o && r.d && KEY(o)===k && (!first || r.d<first)) first=r.d; });
+      (s.rides||[]).forEach(function(r){ var o=byId[r.c]||(s.coastersById||{})[r.c]; var w=r.d||r.a; if(o && w && KEY(o)===k && (!first || w<first)) first=w; });
       // The tally lands after this HTML is in the panel (a then() runs after the
       // code that inserts it), so the span is there to fill.
       CoasterHub.globalTally().then(function(t){
@@ -856,7 +856,14 @@ function render(s){
   // link included, and once open the links are links.
   (function(){
     var DD=s.day_detail||{}, days=Object.keys(DD).sort().reverse().slice(0,5);
-    if(!days.length) return;
+    // Rides with only a year or month, a line per park and date (`a`), under those five:
+    // this year's always, older ones only while there are fewer than five lines.
+    var AB={}, yr=String(new Date().getFullYear());
+    (s.rides||[]).forEach(function(r){ var c=(s.coastersById||{})[r.c]; if(r.d||!r.a||!c) return;
+      var g=AB[r.a+' '+c.park]=AB[r.a+' '+c.park]||{a:r.a,p:c.park,n:0,by:{}}; g.n++; g.by[c.id]=(g.by[c.id]||0)+1; });
+    var abouts=Object.keys(AB).map(function(k){ return AB[k]; }).sort(function(a,b){ return b.a.localeCompare(a.a)||a.p.localeCompare(b.p); });
+    abouts=abouts.slice(0,Math.max(5-days.length, Math.min(3, abouts.filter(function(g){ return g.a.slice(0,4)===yr; }).length)));
+    if(!days.length && !abouts.length) return;
     var slug=CoasterHub.currentUser();
     var byDay={};                          // date -> [{c, n}] for the five shown
     days.forEach(function(d){ byDay[d]=[]; });
@@ -894,7 +901,13 @@ function render(s){
         edit: own ? '/log?edit='+encodeURIComponent(d) : null,
         del: own ? {user:slug, d:d} : null
       });
-    }).join('');
+    }).concat(abouts.map(function(g){
+      var ids=Object.keys(g.by), rows=ids.map(function(id){ return s.coastersById[id]; }).sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+      return CoasterHub.visitRow({ title:g.p, parts:[g.p], iso:g.a, about:true, date:CoasterHub.mdy(g.a), loc:((s.parks||{})[g.p]||{}).region||'',
+        right:nf(g.n)+' ride'+(g.n===1?'':'s')+' \u00b7 '+nf(ids.length)+' coaster'+(ids.length===1?'':'s'),
+        rows:rows.map(function(c){ return { c:c, n:g.by[c.id], fresh:first[c.id]===g.a, ctx:'model' }; }),
+        del:own ? {user:slug, d:g.a, park:g.p} : null });
+    })).join('');
     };
     draw(false);
     CoasterHub.me().then(function(a){ if(a && a.slug===slug) draw(true); }).catch(function(){});
