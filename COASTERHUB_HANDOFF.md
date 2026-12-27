@@ -6720,6 +6720,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   at a fair, its name there, operator, years) goes out as `lineups` in /api/coasters, and the fair's park page swaps its
   list for a year strip. Carter: "for others just keep as is", so a fair gets it once it has rows here AND a park row.
   Years are written out, so add each new season by hand; `partial` = 1 shows the "missing coasters" note.
+  Carter then: "I want to do it with every fair. We just need more data" (690: Hull, Nottingham Goose Fair, The Hoppings, Kirkcaldy
+  Links Market, Leeds Valentine's Fair). A fair no longer needs a park row: park.html, /fairs and search read the lineup. US state fairs
+  have no year lists on Coasterpedia; next leads there are its South Florida Fair and Florida State Fair tables (opened/closed years).
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
   build it once there is more usage. **Started 2026-12-07** (Carter: "Android app
   time lets go"): app/android, android.yml (debug APK + .aab, signed once the

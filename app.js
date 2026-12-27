@@ -5906,7 +5906,16 @@
       });
       // A fair finds the operators who work it, labelled with the fair (Carter,
       // 2026-12-01: "search 'San Mateo county fair' and get butler amusements").
-      // No page for the fair itself; the operator's page lists its fairs.
+      // A fair with its coasters by year has a page of its own (fair_lineups);
+      // for the rest the operator's page lists its fairs.
+      var fairPg = {};
+      (((res[0] && res[0].lineups) || [])).forEach(function (x) {
+        if (!x || !x.f || fairPg[x.f] || parks[x.f]) return;
+        fairPg[x.f] = 1;
+        var at = ((res[0].fairs || []).filter(function (a) { return a.f === x.f && a.w; })[0] || {}).w || "";
+        out.push({ k: "fair", t: x.f, sub: [at, "Coasters by year"].filter(Boolean).join(" \u00b7 "), h: parkHref(x.f), n: norm(x.f), ini: initials(norm(x.f)),
+                   gone: false, was: null, moved: null, w: words(x.f, at) });
+      });
       (((res[0] && res[0].fairs) || [])).forEach(function (a) {
         if (!a || !a.p || !a.f || !parks[a.p]) return;
         var r = (parks[a.p] && parks[a.p].region) || "";
