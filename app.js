@@ -1871,6 +1871,12 @@
   // for new coasters"). Tapping one opens that queue. The review pages call
   // waitBubbles() after each decision. Nobody else asks for or sees them.
   var WAITING = null, waitT = null;
+  // Ask again when the app comes back into view or a page is swiped back to:
+  // the number stayed at 1 after the coaster was approved (Carter, 2026-12-27).
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", function () { if (WAITING && !document.hidden) waitBubbles(); });
+    window.addEventListener("pageshow", function (e) { if (WAITING && e.persisted) waitBubbles(); });
+  }
   function drawWaiting(a) {
     a.querySelectorAll(".wb").forEach(function (x) { x.remove(); });
     if (!WAITING) return;
