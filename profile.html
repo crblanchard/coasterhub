@@ -307,9 +307,9 @@
     #sec_top{order:1}
     #sec_kpis{order:2}
     /* Best-of before the log (critique, 2026-11-22): Records is what you show a
-       friend, so it sits above the season card and the visits. */
+       friend, so it sits above the visits. */
     #sec_records{order:3}
-    #sec_season{order:4}
+    #sec_season{order:0}
     #sec_visits{order:5}
     #sec_otd{order:6}
     #sec_amg{order:6}
@@ -432,6 +432,12 @@
   <p>Pick a park you&rsquo;ve been to and tick the coasters you rode there. Dates are optional &mdash; add them if you remember.</p>
   <a class="btn" href="/welcome">Start your count</a><a class="alt" href="/import">or import a list &rarr;</a>
 </div></div>
+<!-- The Passport, or the all-time card, leads (Carter, 2026-12-26: "Move the passport to
+     the top of everyone's profile"). -->
+<section class="block" id="sec_season" hidden><div class="container">
+  <div class="season" id="season"></div>
+</div></section>
+
 <!-- Their ten favorites, ABOVE the tiles (Carter's call, 2026-09-17): what
      somebody liked best is more interesting than how many states they have been
      to. The heading is the link to the whole list, so the section needs no "see
@@ -461,10 +467,6 @@
 <section class="block" id="sec_records"><div class="container">
   <h2>Records</h2>
   <div class="records" id="records"></div>
-</div></section>
-
-<section class="block" id="sec_season" hidden><div class="container">
-  <div class="season" id="season"></div>
 </div></section>
 
 <!-- The last five days this rider logged, in the activity feed's form —

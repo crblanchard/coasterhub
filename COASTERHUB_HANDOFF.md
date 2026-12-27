@@ -7562,3 +7562,6 @@ drops out. A change with no logging around it, and a day moved to another date, 
 
 **No section links under More stats (Carter, 2026-12-26: "Don't need the header links below the more stats button").** The chips added
 after the 2026-12-21 critique are gone; the second Fewer stats button at the end stays.
+
+**The Passport (or all-time card) leads Overview on every profile (Carter, 2026-12-26: "Move the passport to the top of everyone's
+profile"),** above the top ten and Records, phone and desktop. Only your own Getting started card and notes sit above it.
