@@ -227,8 +227,9 @@
       if (d.added) moves.push('added ' + plural(d.added, 'ride'));
       if (d.removed) moves.push('removed ' + plural(d.removed, 'ride'));
       if (d.to) moves.push('moved it to ' + niceDate(d.to));
+      if (d.split) moves.push('gave ' + plural(d.split, 'park') + ' ' + (d.split === 1 ? 'its' : 'their') + ' own date');
       return (who || 'Someone') + ' changed ' + (d.date ? niceDate(d.date) : 'a day')
-        + (sub ? ' at ' + parkLink(e.subject, sub) : '')
+        + (sub && !d.split ? ' at ' + parkLink(e.subject, sub) : '')
         + (moves.length ? ' \u2014 ' + moves.join(', ') : '');
     }
     if (e.kind === 'credits') {

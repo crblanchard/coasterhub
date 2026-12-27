@@ -3644,6 +3644,60 @@ async function editDay(env, b) {
   return { added, removed, moved, onDay: after, coasters: ids.length, ...(await userTotal(env, slug)) };
 }
 
+// "Split by park" (Carter, 2026-12-27, a rider with ten parks in four countries on
+// one day): { user, d, split: [{ park, to }] }. Every ride at `park` that day goes
+// to `to`: a day, "2019-06", "2019", or null for no date. The same rows, so nothing
+// is added or removed; a park not named stays where it is.
+async function splitDay(env, b) {
+  const slug = String(b && b.user || "").toLowerCase(), d = String(b && b.d || "");
+  const u = await env.DB.prepare("SELECT slug FROM users WHERE slug = ?").bind(slug).first();
+  if (!u) return { bad: [400, "no such user"] };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return { bad: [400, "need d as YYYY-MM-DD"] };
+  if (!Array.isArray(b.split) || !b.split.length || b.split.length > 60) return { bad: [400, "need split"] };
+  const abt = await hasAbout(env), today = new Date(Date.now() + 14 * 3600e3).toISOString(), go = new Map();
+  for (const s of b.split) {
+    const park = String(s && s.park || ""), to = s && s.to != null && s.to !== "" ? String(s.to) : null;
+    if (!park || go.has(park)) return { bad: [400, "need each park once"] };
+    if (to !== null) {
+      const t = /^\d{4}-\d{2}-\d{2}$/.test(to) ? new Date(to + "T00:00:00Z") : null;
+      if (t ? isNaN(t) || t.toISOString().slice(0, 10) !== to : !ABOUT.test(to)) return { bad: [400, "pick a real date for " + park] };
+      if (to < "1880" || to > today.slice(0, to.length)) return { bad: [400, "that date hasn't happened yet"] };
+      if (!t && !abt) return { bad: [503, "run migrations/670-year-rides.sql first"] };
+    }
+    if (to !== d) go.set(park, to);
+  }
+  const { results } = await env.DB.prepare(
+    "SELECT r.id, r.coaster_id AS c, c.park FROM rides r JOIN coasters c ON c.id = r.coaster_id WHERE r.user_slug = ? AND r.d = ?").bind(slug, d).all();
+  const by = {};
+  for (const r of results) (by[r.park] = by[r.park] || []).push(r);
+  const gone = [...go.keys()].filter((p) => !by[p]);
+  if (gone.length) return { bad: [409, "no rides at " + gone[0] + " that day any more. Close this and try again"] };
+  if (!go.size) return { bad: [400, "nothing to move"] };
+  const batch = [], bare = [], dated = [];
+  let moved = 0;
+  for (const [park, to] of go) {
+    const day = to && to.length === 10 ? to : null, rs = by[park];
+    batch.push(env.DB.prepare("UPDATE rides SET d = ?" + (abt ? ", about = ?" : "") + " WHERE user_slug = ? AND d = ? AND id IN (SELECT value FROM json_each(?))")
+      .bind(day, ...(abt ? [day ? null : to] : []), slug, d, JSON.stringify(rs.map((r) => r.id))));
+    moved += rs.length;
+    (to === null ? bare : dated).push(...rs.map((r) => r.c));
+  }
+  await env.DB.batch(batch);
+  if (bare.length) await untick(env, slug, bare);
+  await swapTicks(env, slug, dated);
+  // "logged 14 rides at Legendia" says when they were ridden: that park's lines move too.
+  try {
+    await env.DB.batch([...go].map(([park, to]) => env.DB.prepare(
+      "UPDATE activity SET detail = json_set(detail, '$.date', ?, '$.about', ?) WHERE kind = 'rides' AND actor = ? AND subject = ? AND json_extract(detail, '$.date') = ?"
+    ).bind(to && to.length === 10 ? to : null, to && to.length < 10 ? to : null, slug, park, d)));
+  } catch (e) { console.error("splitDay activity", e); }
+  await recordActivity(env, "day_edited", {
+    actor: slug, subject: go.size === 1 ? [...go.keys()][0] : go.size + " parks", n: results.length - moved,
+    detail: { date: d, to: null, added: 0, removed: 0, split: go.size, rides: results.length - moved },
+  });
+  return { moved, parks: go.size, left: results.length - moved, ...(await userTotal(env, slug)) };
+}
+
 // A ride that has just left a rider's credits leaves their ranking too (Carter,
 // 2026-12-24: "rides need to be pulled from rankings if theyre not on credit
 // list"), and the places below close up. `ids`: the coasters a write took rides
@@ -6437,7 +6491,7 @@ export default {
       if (request.method === "PUT" && path === "/api/day") {
         const b = await request.json();
         if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
-        const out = await editDay(env, b);
+        const out = b && b.split ? await splitDay(env, b) : await editDay(env, b);
         if (out.bad) return err(out.bad[0], out.bad[1]);
         return afterWrite(ctx, env, request, json({ ok: true, ...out }));
       }

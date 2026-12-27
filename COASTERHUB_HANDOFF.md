@@ -7596,3 +7596,7 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 2026-12-27: the live site no longer carries our comments. wrangler runs tools/build-site.mjs, which writes .site/ (587 KB of notes lighter) and compares each script's parsed tree with the original; one that differs goes up untouched. To undo: put assets.directory back to "." and drop "build" in wrangler.jsonc. The GitHub repo is public, so the comments can still be read there.
 
 2026-12-27: the undated swap (667) makes an old credit look new to Wrapped when its first dated ride is this year: Sean filled in his 2026 days and 45 credits he had since July turned "new". Migration 680 gave those, and 37 more with a tick beside a 2026 ride, a year-only 2025 ride (`about`). Any rider who ticked a count and then logs only this year has the same problem; not changed for others.
+
+## Split by park (2026-12-27)
+
+Carter, on a rider who had logged ten parks in four countries as one day: "is there an easy way for the user to separate this into multiple days". Your own day at two or more parks has **Split by park** beside Edit day (app.js `.vsplit`, `PUT /api/day` with `split`, worker `splitDay`): each park to a day, a month, a year or no date. It UPDATEs the same ride rows, never deletes and re-adds, and moves that park's feed line to the new date. Also asked: a "Did you ride these today?" check when a far-away park is logged as today. Carter: "nah".

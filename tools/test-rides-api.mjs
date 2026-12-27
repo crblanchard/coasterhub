@@ -532,6 +532,35 @@ async function main() {
       && rows(db, "SELECT * FROM rides WHERE user_slug='cole'").length === 1);
   }
 
+  // "Split by park" (2026-12-27): one day at several parks, each to its own date.
+  console.log("\nPUT /api/day, split by park");
+  {
+    const db = freshDb();
+    db.exec("ALTER TABLE rides ADD COLUMN about TEXT");
+    db.exec("INSERT INTO coasters (id,name,park,type) VALUES (11,'A','P1','Steel'),(12,'B','P2','Steel'),(13,'C','P3','Steel'),(14,'D','P4','Steel'),(15,'E','P5','Steel')");
+    db.exec("INSERT INTO rides (user_slug,coaster_id,d) SELECT 'cole', c.id, '2026-06-01' FROM coasters c, (SELECT 1 UNION ALL SELECT 2) WHERE c.id BETWEEN 11 AND 15");
+    db.exec("INSERT INTO rides (user_slug,coaster_id,d) VALUES ('max',11,'2026-06-01'),('cole',11,'2025-01-01')");
+    db.exec(`INSERT INTO activity (at,actor,kind,subject,n,detail) VALUES ('2026-06-01T10:00:00Z','cole','rides','P1',2,'{"rides":2,"date":"2026-06-01"}'),('2026-06-01T10:00:00Z','max','rides','P1',1,'{"rides":1,"date":"2026-06-01"}')`);
+    const all = () => rows(db, "SELECT id, user_slug, coaster_id, d, about FROM rides ORDER BY id"), was = all();
+    const put = (split, extra) => call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2026-06-01", split }, ...extra });
+    let r = await call(db, "PUT", "/api/day", { body: { user: "cole", d: "2026-06-01", split: [{ park: "P1", to: null }] } });
+    check("split without a login -> 401", r.status === 401);
+    for (const [what, split] of [["a made-up date", [{ park: "P1", to: "2024-02-31" }]], ["a future date", [{ park: "P1", to: "2099" }]], ["one bad park among good ones", [{ park: "P1", to: "2024" }, { park: "Nope", to: "2024" }]],
+      ["a park twice", [{ park: "P1", to: "2024" }, { park: "P1", to: "2023" }]], ["nothing to move", [{ park: "P1", to: "2026-06-01" }]]]) {
+      r = await put(split);
+      check("split refuses " + what + " and changes nothing", r.status >= 400 && r.status < 500 && JSON.stringify(all()) === JSON.stringify(was), JSON.stringify(r.data));
+    }
+    r = await put([{ park: "P1", to: "2024-07-04" }, { park: "P2", to: "2019-06" }, { park: "P3", to: "2018" }, { park: "P4", to: null }]);
+    const now = all(), at = (c) => now.filter(x => x.user_slug === "cole" && x.coaster_id === c && x.d !== "2025-01-01").map(x => x.d + "/" + x.about).join();
+    check("each park goes to its own date, month, year or none", r.status === 200 && r.data.moved === 8 && r.data.left === 2
+      && at(11) === "2024-07-04/null,2024-07-04/null" && at(12) === "null/2019-06,null/2019-06" && at(13) === "null/2018,null/2018" && at(14) === "null/null,null/null" && at(15) === "2026-06-01/null,2026-06-01/null",
+      JSON.stringify({ data: r.data, now }));
+    check("...the same rows, none added or lost, nobody else's touched", now.map(x => x.id + x.user_slug + x.coaster_id).join() === was.map(x => x.id + x.user_slug + x.coaster_id).join()
+      && now.find(x => x.user_slug === "max" && x.coaster_id === 11).d === "2026-06-01" && now.some(x => x.d === "2025-01-01"));
+    const lines = rows(db, "SELECT actor, detail FROM activity WHERE kind='rides' ORDER BY id").map(x => JSON.parse(x.detail).date);
+    check("...and that park's feed line follows it, only theirs", lines.join() === "2024-07-04,2026-06-01", JSON.stringify(lines));
+  }
+
   console.log("\nDELETE /api/coaster/:id + usage");
   {
     const db = freshDb();

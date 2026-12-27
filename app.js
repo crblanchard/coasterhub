@@ -4951,6 +4951,79 @@
     };
   }, true);
 
+  // "Split by park" on your own day at two parks or more (Carter, 2026-12-27: ten parks
+  // in four countries on one day): each park gets its own date, a month, a year or none,
+  // in one save (PUT /api/day with `split`). The day is read fresh, whole, so a filtered
+  // list never splits half a park.
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  if (typeof document !== "undefined") document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".vsplit");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var u = b.getAttribute("data-u"), d = b.getAttribute("data-d"), E = searchEsc;
+    b.disabled = true;
+    Promise.all([fetch("/api/rides/" + encodeURIComponent(u) + "?fresh=1", LIVE).then(function (r) { if (!r.ok) throw new Error("error " + r.status); return r.json(); }), fetchCoasters()]).then(function (a) {
+      b.disabled = false;
+      var byId = {}, n = {};
+      a[1].coasters.forEach(function (c) { byId[c.id] = c; });
+      a[0].rides.forEach(function (r) { var c = r.d === d && byId[r.c]; if (c && c.park) n[c.park] = (n[c.park] || 0) + 1; });
+      var ps = Object.keys(n).sort(function (x, y) { return x.localeCompare(y); }), now = new Date(), yr = now.getFullYear();
+      var today = yr + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+      var wrap = document.createElement("div"), was = b;
+      wrap.className = "chdlg spdlg"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-labelledby", "sp_t");
+      wrap.innerHTML = '<div class="chdlg-box" tabindex="-1"><b id="sp_t">Split ' + E(mdy(d)) + ' by park</b>'
+        + '<p class="sphint">Pick when you were at each of the ' + ps.length + ' parks. Any you leave alone stay on ' + E(mdy(d)) + '.</p><div class="splist">'
+        + ps.map(function (p, i) {
+            return '<div class="sprow" data-i="' + i + '"><div class="spp"><b>' + E(p) + '</b><span>' + n[p].toLocaleString() + ' ride' + (n[p] === 1 ? '' : 's') + '</span></div>'
+              + '<div class="spw"><select class="spk" aria-label="When you were at ' + E(p) + '"><option value="">' + E(mdy(d)) + '</option><option value="d">Another day</option><option value="m">Just a month</option><option value="y">Just a year</option><option value="n">No date</option></select><span class="spv"></span></div></div>';
+          }).join('') + '</div><p class="spmsg" id="sp_msg" role="status"></p>'
+        + '<div class="chdlg-acts"><button type="button" class="btn spno" id="sp_no">Cancel</button><button type="button" class="btn" id="sp_yes" disabled>Save</button></div></div>';
+      document.body.appendChild(wrap);
+      var $ = function (s) { return wrap.querySelector(s); }, rows = Array.prototype.slice.call(wrap.querySelectorAll(".sprow"));
+      // undefined: left alone; false: half filled in; else what the server wants.
+      function val(row) {
+        var k = row.querySelector(".spk").value, y = row.querySelector(".spy"), x = row.querySelector(".spd"), m = row.querySelector(".spm");
+        if (!k) return undefined;
+        if (k === "n") return null;
+        if (k === "d" ? !x : !y) return false;   // the fields are drawn on `change`, after `input`
+        if (k === "d") return !x.value || x.value > today || x.value < "1880" ? false : x.value === d ? undefined : x.value;
+        if (!/^\d{4}$/.test(y.value) || +y.value < 1880 || +y.value > yr) return false;
+        var v = k === "y" ? y.value : m.value && y.value + "-" + m.value;
+        return !v || v > today.slice(0, v.length) ? false : v;
+      }
+      function check() {
+        var vs = rows.map(val), go = vs.filter(function (v) { return v !== undefined; });
+        $("#sp_yes").disabled = !go.length || go.indexOf(false) >= 0;
+      }
+      wrap.addEventListener("input", check);
+      wrap.addEventListener("change", function (ev) {
+        if (ev.target.classList.contains("spk")) {
+          var k = ev.target.value, box = ev.target.parentNode.querySelector(".spv");
+          box.innerHTML = k === "d" ? '<input type="date" class="spd" aria-label="Date" min="1880-01-01" max="' + today + '">'
+            : (k === "m" ? '<select class="spm" aria-label="Month"><option value="">Month</option>' + MONTHS.map(function (m, i) { return '<option value="' + ("0" + (i + 1)).slice(-2) + '">' + m + '</option>'; }).join('') + '</select>' : '')
+              + (k === "m" || k === "y" ? '<input type="text" inputmode="numeric" maxlength="4" class="spy" placeholder="Year" aria-label="Year">' : '');
+          if (box.firstChild && k !== "d") box.firstChild.focus();
+        }
+        check();
+      });
+      function close() { wrap.remove(); document.removeEventListener("keydown", esc); if (was.focus) was.focus({ preventScroll: true }); }
+      function esc(ev) { if (ev.key === "Escape") close(); }
+      document.addEventListener("keydown", esc);
+      wrap.addEventListener("click", function (ev) { if (ev.target === wrap && !rows.some(function (r) { return val(r) !== undefined; })) close(); });
+      $("#sp_no").onclick = close;
+      $("#sp_yes").onclick = function () {
+        var y = this, split = [];
+        rows.forEach(function (r, i) { var v = val(r); if (v !== undefined) split.push({ park: ps[i], to: v }); });
+        y.disabled = true; y.textContent = "Saving\u2026"; $("#sp_msg").textContent = "";
+        fetch("/api/day", { method: "PUT", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ user: u, d: d, split: split }) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
+          .then(function () { noteWrite(); location.reload(); })
+          .catch(function (err) { y.disabled = false; y.textContent = "Save"; $("#sp_msg").textContent = "Couldn\u2019t save it: " + (err.message || err); });
+      };
+      $(".chdlg-box").focus({ preventScroll: true });
+    }).catch(function () { b.disabled = false; toast("<span>Couldn\u2019t open that day. Try again.</span>"); });
+  }, true);
+
   function visitRow(o) {
     var E = searchEsc;
     var chev = '<svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" '
@@ -4990,8 +5063,9 @@
             + (r.rank ? '<span class="drk" title="' + E('On ' + (o.who && o.who.name ? o.who.name + "\u2019s" : 'their') + ' rankings') + '"><i>Ranked </i>#' + r.rank.toLocaleString() + '</span>' : ''),
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
-      + (o.foot || o.edit || o.del ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'
-        + (o.edit || o.del ? '<span class="vacts">' + (o.edit ? '<a class="vedit" href="' + E(o.edit) + '">Edit day</a>' : '')
+      + (o.foot || o.edit || o.del ? '<div class="vfoot">' + (o.foot ? '<span>' + E(o.foot) + '</span>' : '')
+        + (o.edit || o.del ? '<span class="vacts">' + (o.split ? '<button type="button" class="vedit vsplit" data-u="' + E(o.split.user) + '" data-d="' + E(o.split.d) + '">Split by park</button>' : '')
+          + (o.edit ? '<a class="vedit" href="' + E(o.edit) + '">Edit day</a>' : '')
           + (o.del ? '<button type="button" class="vdel" data-u="' + E(o.del.user) + '" data-d="' + E(o.del.d) + '" data-t="' + E(o.title) + '"' + (o.del.park ? ' data-p="' + E(o.del.park) + '">Delete' : '>Delete day') + '</button>' : '')
           + '</span>' : '') + '</div>' : '')
       + '</details>';

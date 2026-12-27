@@ -189,8 +189,28 @@ a.crow .nw:not(.gmv){color:var(--accent2);font-size:.72rem;font-weight:700;lette
    a thumb can hit it; the negative margin keeps the line's height. */
 .vlist .vedit{margin-left:auto;color:var(--accent2);font-weight:600;text-decoration:none;padding:8px 0;margin-top:-8px;margin-bottom:-8px}
 .vlist .vedit:hover{text-decoration:underline}
-.vlist .vacts{margin-left:auto;display:flex;align-items:center;gap:18px}
+.vlist .vacts{margin-left:auto;display:flex;align-items:baseline;gap:18px}
 .vlist .vacts .vedit{margin-left:0}
+.vlist button.vedit{background-color:transparent;border-style:none;font-family:inherit;font-size:inherit;cursor:pointer}
+/* "Split by park": the day's parks, each with when. */
+.spdlg .chdlg-box{max-width:480px;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;outline:none;box-sizing:border-box}
+.spdlg #sp_t{font-size:1.05rem;line-height:1.3}
+.spdlg .sphint{color:var(--muted);font-size:.86rem;margin:6px 0 10px}
+.spdlg .splist{overflow-y:auto;min-height:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spdlg .sprow{padding:10px 2px;border-bottom:1px solid var(--soft)}
+.spdlg .sprow:last-child{border-bottom:0}
+.spdlg .spp{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.spdlg .spp b{font-size:.92rem;min-width:0}
+.spdlg .spp span{color:var(--muted);font-size:.8rem;margin-left:auto;flex:none}
+.spdlg .spw,.spdlg .spv{display:flex;gap:8px;min-width:0}
+.spdlg .spw > *{flex:1 1 0}
+.spdlg .spv:empty{display:none}
+.spdlg select,.spdlg input{flex:1 1 0;width:100%;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border:1px solid var(--line);border-radius:10px;
+  background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px}
+.spdlg .spmsg{color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em}
+.spdlg .chdlg-acts{flex:none}
+.spdlg .spno{background-color:transparent;color:var(--fg);border:1px solid var(--line)}
+.spdlg .btn:disabled{opacity:.45;cursor:default}
 .vlist .vdel{background-color:transparent;border-style:none;color:var(--bad);font-family:inherit;font-size:inherit;font-weight:600;padding:8px 0;margin:-8px 0;cursor:pointer}
 /* Same for a group's name on a phone: wrap, don't cut. */
 @media (max-width:560px){ .mlist .mtwo .nm{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2} }
@@ -367,7 +387,7 @@ a.crow .tick.busy{opacity:.4;pointer-events:none}
 .mlist details.mdl summary a.nm{color:inherit;text-decoration:none}
 .mlist details.mdl[open] > summary a.nm{color:var(--accent2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .mlist details.mdl[open] > summary a.nm:hover{text-decoration-color:currentColor}
-.mlist .visit .vloc{display:block;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.35;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlist .visit .vloc{display:block;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.35;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* New credits that day stand out (Carter, 2026-12-22); --fg is black by day, white at night. */
 .mlist .visit .vct .vnew{color:var(--fg);font-weight:700}
 /* Whose day it was, on a list of everyone's (/admin, Home's Latest park days). */
