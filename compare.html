@@ -76,10 +76,11 @@
   .agree .big small{font-size:.9rem;color:var(--muted);font-weight:600;margin-left:6px}
   .agree h4{margin:16px 0 6px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .agree ul{list-style:none;margin:0;padding:0}
-  .agree li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--soft);font-size:.9rem}
+  .agree li{display:flex;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--soft);font-size:.9rem}
   .agree li a{color:var(--fg);text-decoration:none;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .agree li a:hover{color:var(--accent2)}
-  .agree li span{flex:none;font-variant-numeric:tabular-nums;font-size:.84rem}
+  .agree li .pc{flex:none;width:6.2em;text-align:right;font-variant-numeric:tabular-nums;font-size:.84rem;line-height:1.25}
+  .agree li .pc small{display:block;color:var(--muted);font-size:.74rem}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
   .tabs button{background-color:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);
     padding:7px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
@@ -234,7 +235,11 @@ Promise.all([
       for(var i=0;i<sh.length;i++) for(var j=i+1;j<sh.length;j++){ pairs++; if((RA.o[sh[i]]-RA.o[sh[j]])*(RB.o[sh[i]]-RB.o[sh[j]])>0) same++; }
       var rep=function(k){ return A.rep[k] || B.rep[k] || byId[k]; };
       var link=function(k){ var c=rep(k); return '<a href="'+esc(CoasterHub.coasterHref(c))+'">'+esc(c.name)+'</a>'; };
-      var pos=function(k){ return '<span><b class="ka">#'+(RA.o[k]+1)+'</b> &middot; <b class="kb">#'+(RB.o[k]+1)+'</b></span>'; };
+      // How far up each one's own list, the place under it (Carter, 2026-12-27: "some percentage thing
+      // because the scales change so much": #44 of 610 is higher than #6 of 58).
+      var pct=function(R,k){ var i=R.o[k]; return (i+1)*2<=R.n ? 'Top '+Math.ceil((i+1)/R.n*100)+'%' : 'Bottom '+Math.ceil((R.n-i)/R.n*100)+'%'; };
+      var one=function(R,k,cl){ return '<span class="pc"><b class="'+cl+'">'+pct(R,k)+'</b><small>#'+(R.o[k]+1)+' of '+R.n+'</small></span>'; };
+      var pos=function(k){ return one(RA,k,'ka')+one(RB,k,'kb'); };
       var love=sh.filter(function(k){ return RA.o[k] < Math.max(10, RA.n*0.1) && RB.o[k] < Math.max(10, RB.n*0.1); })
         .sort(function(x,y){ return (RA.o[x]+RB.o[x])-(RA.o[y]+RB.o[y]); }).slice(0,5);
       // Splits by order among the rides BOTH ranked, not place in each whole
@@ -245,7 +250,7 @@ Promise.all([
       var ia={}, ib={}; oa.forEach(function(k,i){ ia[k]=i; }); ob.forEach(function(k,i){ ib[k]=i; });
       var split=sh.filter(function(k){ return love.indexOf(k)<0; })
         .map(function(k){ return { k:k, d:Math.abs(ia[k]-ib[k])/(sh.length-1) }; })
-        .sort(function(x,y){ return y.d-x.d; }).filter(function(x){ return x.d>=0.34; }).slice(0,3);
+        .sort(function(x,y){ return y.d-x.d; }).filter(function(x){ return x.d>=0.34 && Math.abs(RA.o[x.k]/RA.n-RB.o[x.k]/RB.n)>=0.15; }).slice(0,3);
       h+='<div class="agree"><div class="big">'+Math.round(same/pairs*100)+'%<small>agreement on '+sh.length+' rides both ranked</small></div>'
         +(love.length?'<h4>Both love</h4><ul>'+love.map(function(k){ return '<li>'+link(k)+pos(k)+'</li>'; }).join('')+'</ul>':'')
         +(split.length?'<h4>Biggest splits</h4><ul>'+split.map(function(x){ return '<li>'+link(x.k)+pos(x.k)+'</li>'; }).join('')+'</ul>':'')
@@ -293,10 +298,23 @@ Promise.all([
       +'<button type="button" data-t="b">Only '+esc(B.name)+' ('+L.b.length+')</button>'
       +'<button type="button" data-t="both">Both ('+L.both.length+')</button></div><div id="clist"></div>';
     $('out').innerHTML=h;
+    // One row a park, opening to its coasters, as /credits' Parks tab (Carter, 2026-12-27: "like a
+    // combined park view so its easier to sort through"). In grey, what each rider has there in all.
+    var perPark=function(R){ var o={}; Object.keys(R.rep).forEach(function(k){ var p=R.rep[k].park||''; o[p]=(o[p]||0)+1; }); return o; };
+    var PA=perPark(A), PB=perPark(B);
     function show(t){
       Array.prototype.forEach.call($('tabs').children, function(x){ x.classList.toggle('on', x.getAttribute('data-t')===t); });
       var rows=L[t];
-      $('clist').innerHTML='<div class="panel" id="cpanel">'+(rows.length ? rows.map(function(c){ return CoasterHub.coasterRow(c, { mine:MINE, add:!!MINE, ctx:'place' }); }).join('') : '<p class="none">None.</p>')+'</div>';
+      var ps=[], at={};
+      rows.forEach(function(c){ var p=c.park||''; if(!at[p]){ at[p]=[]; ps.push(p); } at[p].push(c); });
+      $('clist').innerHTML='<div class="panel mlist" id="cpanel">'+(ps.map(function(p){
+        var cs=at[p];
+        return '<details class="mdl"><summary><span class="mtwo">'
+          +(p ? '<a class="nm" href="'+esc(CoasterHub.parkHref(p))+'">'+esc(CoasterHub.parkName(p))+'</a>' : '<span class="nm">No park</span>')
+          +'<span class="msub">'+esc(A.name)+' '+(PA[p]||0)+' &middot; '+esc(B.name)+' '+(PB[p]||0)+'</span></span>'
+          +'<span class="ct">'+cs.length+' coaster'+(cs.length===1?'':'s')+'</span></summary>'
+          +cs.map(function(c){ return CoasterHub.coasterRow(c, { mine:MINE, add:!!MINE, ctx:'model' }); }).join('')+'</details>';
+      }).join('') || '<p class="none">None.</p>')+'</div>';
       CoasterHub.foldList($('cpanel'), 15);
     }
     $('tabs').onclick=function(e){ var t=e.target.closest('[data-t]'); if(t) show(t.getAttribute('data-t')); };
