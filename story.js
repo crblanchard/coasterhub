@@ -91,14 +91,14 @@
     // Who and which year.
     var tl = l + 150;
     face(x, d, pic, l + 62, t + 58, 62);
-    // The name, then whose year (Carter, 2026-12-27: "Coaster Hub Wrapped / 2026 year in
-    // review"). A long name goes to its first word before anything is cut.
-    var room = w - 160, line = function (n) { return (n + '\u2019s ' + d.year + ' year in review').toUpperCase(); }, who = d.name;
-    var wide = function (n) { x.font = body(25, 700); return x.measureText(line(n)).width * 1.12; };
+    // "Sean's 2026", then what it is (Carter, 2026-12-27: "make the graphics say sean's 2026
+    // then below coaster hub wrapped"). A long name goes to its first word before anything is cut.
+    var room = w - 160, line = function (n) { return n + '\u2019s ' + d.year; }, who = d.name;
+    var wide = function (n) { x.font = disp(52); return x.measureText(line(n)).width; };
     if (wide(who) > room) who = who.split(' ')[0];
     while (wide(who) > room && who.length > 4) who = who.slice(0, -2).replace(/\u2026$/, '') + '\u2026';
-    say(x, fit(x, 'Coaster Hub Wrapped', disp, 70, room, 38), tl, t + 62, L.fg);
-    caps(x, line(who), tl, t + 102, 25, L.muted);
+    say(x, fit(x, line(who), disp, 70, room, 52), tl, t + 62, L.fg);
+    caps(x, 'Coaster Hub Wrapped', tl, t + 102, 25, L.muted);
     t += 150; var mid = t + ph, b = d.best;
     function path() {
       x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + ph, r); x.lineTo(l + w, mid - n); x.arc(l + w, mid, n, -Math.PI / 2, Math.PI / 2, true);
