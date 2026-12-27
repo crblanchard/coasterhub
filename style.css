@@ -1571,6 +1571,7 @@ h1,h2{font-family:var(--display);font-stretch:110%;letter-spacing:-.02em}
 .wpl .wnr{padding:0;border-style:none;background-color:transparent;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:400;color:var(--muted);white-space:nowrap;cursor:pointer;position:relative}
 @media (hover:hover){.wpl .wnr:hover{color:var(--accent2)}}
 .wpl .wnr::after{content:"";position:absolute;inset:-6px -8px}
+.wpl .wnr[aria-expanded="true"]{text-decoration-line:underline;text-underline-offset:3px}
 .wpl .wns{display:block}
 .wpl .wns[hidden]{display:none}
 
