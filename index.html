@@ -273,6 +273,10 @@
   .feed .ev[data-k="ranking"] .ic{background-color:var(--wood-tint);color:var(--wood)}
 
   /* The way to reach a person: one plain line, not a card. */
+  .sitenums{margin:0 0 22px}
+  .sitenums[hidden]{display:none}
+  .sitenums a{text-decoration:none}
+  @media (max-width:680px){ .sitenums .tile span{font-size:.72rem;white-space:nowrap} }
   .fbline{margin:0 0 30px;color:var(--muted);font-size:.9rem}
   .fbline a{color:var(--accent2);font-weight:600;text-decoration:none;cursor:pointer}
   .fbline a:hover{text-decoration:underline}
@@ -679,6 +683,9 @@ window.HERO_V = '2026-12-25a';
      assembled in script rather than written here: a mailto in the page source is
      the easiest thing in the world for an address harvester to walk off with. -->
 <div class="container">
+  <!-- Everyone's totals (Carter, 2026-12-27: "a small card that has that / ranked coasters /
+       total users"), summed from /api/summary, which this page loads anyway. -->
+  <div class="tiles row3 sitenums" id="sitenums" hidden></div>
   <p class="fbline fbabout"><a href="/about">Learn about Coaster Hub</a>.</p>
   <p class="fbline">Found a bug or a wrong stat? <a id="fb_link" rel="nofollow">Let us know</a>.</p>
 </div>
@@ -1162,6 +1169,16 @@ CoasterHub.fetchUsers().then(function(){
   document.getElementById('err').style.display = 'block';
   lower(null);
 });
+
+// The totals card. A rider's `rides` is null when it only equals their credits (getSummary).
+Promise.all([CoasterHub.fetchSummary(), CoasterHub.globalTally()]).then(function(r){
+  var sum = r[0] || [], rides = sum.reduce(function(n, x){ return n + (x.rides == null ? x.credits || 0 : x.rides); }, 0);
+  if (!rides) return;
+  var ranked = Object.keys(r[1] || {}).length, el = document.getElementById('sitenums');
+  var tile = function(n, l, h){ return '<' + (h ? 'a href="' + h + '"' : 'div') + ' class="tile"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></' + (h ? 'a' : 'div') + '>'; };
+  el.innerHTML = tile(rides, 'rides logged') + (ranked ? tile(ranked, 'coasters ranked', '/rankings') : '') + tile(sum.length, 'riders', '/users');
+  el.hidden = false;
+}).catch(function(){ /* no card */ });
 
 // Park days and Updates each switch between Friends and Everyone once you follow
 // somebody (`circle`: you and them); with nobody, everyone's and no switch.
