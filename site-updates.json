@@ -2,7 +2,7 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-27T05:03:23Z",
+      "at": "2026-12-27T05:14:06Z",
       "text": "Lines an import can’t match now say Pending, with a Remove button. Also: log a ride with just its month or year, and Coaster Hub Wrapped (was the Passport) tops your profile."
     },
     {

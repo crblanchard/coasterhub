@@ -437,6 +437,7 @@ return Promise.all([
     if(wl){ var ls=document.getElementById('f_loc'), op=[].slice.call(ls.options).map(function(o){ return o.value; });
       if(wl==='*US' && op.indexOf(wl)<0) wl=op.filter(isUS)[0]||'';
       if(op.indexOf(wl)>=0) ls.value=wl; }
+    want=BACK.creditsView||want;   // back from another page: the tab they left
     if(want==='list' || want==='parks' || (want==='day' && DATED)) setView(want);
     else setView(DATED ? 'day' : 'parks');
   });
@@ -522,8 +523,12 @@ function wire(){
   }, true);
 }
 var RIDE=null;   // the coaster ids ?ride= narrows the visits to
+// The tab and the list's sort, kept on this page's history entry so Back finds both. The browser
+// put its old label back in the sort box while the list was A-Z (Carter, 2026-12-27).
+function keepState(o){ try{ history.replaceState(Object.assign({}, history.state, o), ''); }catch(e){} }
+var BACK=history.state||{};
 function setView(v){
-  view=v; page=0;
+  view=v; page=0; keepState({creditsView:v});
   document.getElementById('v_day').classList.toggle('on',v==='day');
   document.getElementById('v_list').classList.toggle('on',v==='list');
   document.getElementById('v_parks').classList.toggle('on',v==='parks');
@@ -983,16 +988,20 @@ var CreditList=(function(){
       });
     },true);
     $('c_sort').addEventListener('change',function(){
-      var p=$('c_sort').value.split('|'); sortKey=p[0]; sortDir=+p[1]; draw();
+      var p=$('c_sort').value.split('|'); sortKey=p[0]; sortDir=+p[1]; keepState({creditsSort:$('c_sort').value}); draw();
     });
     $('c_reset').onclick=function(){
       FILTS.forEach(function(id){$(id).value='';});
-      sortKey='name'; sortDir=1; $('c_sort').value='name|1'; draw(); more();
+      sortKey='name'; sortDir=1; $('c_sort').value='name|1'; keepState({creditsSort:null}); draw(); more();
     };
     $('c_loading').style.display='none';
     $('c_wrap').style.display='block';
     ready=true; loading=false;
-    draw();
+    if([].some.call($('c_sort').options,function(o){ return o.value===BACK.creditsSort; })){
+      var bs=BACK.creditsSort.split('|'); sortKey=bs[0]; sortDir=+bs[1]; }
+    draw(); more();
+    // Some browsers fill the boxes in only now: the label always follows the list.
+    window.addEventListener('pageshow',function(){ setTimeout(draw,0); });
   }
   // How many of the hidden selects are actually doing something, said on the
   // button — otherwise a filter you set and collapsed is a page that silently
@@ -1026,6 +1035,7 @@ var CreditList=(function(){
     return out;
   }
   function draw(){
+    $('c_sort').value=sortKey+'|'+sortDir;
     $('c_reset').style.display = FILTS.some(function(id){ return $(id).value; }) || sortKey!=='name' || sortDir!==1 ? '' : 'none';
     var r=rows();
     $('c_count').innerHTML='<span>Showing <b>'+r.length.toLocaleString()+'</b> of '+DATA.length.toLocaleString()+' coasters</span>'

@@ -7588,3 +7588,5 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 2026-12-27: Import's unmatched lines are headed "Pending", not "Sent to Coaster Hub" (a rider asked what that meant; Carter: "'Sent' is just bad"). Each has Remove: FIXES keeps 0 for that line, so it stays gone on a re-read or a saved list, and its `import_misses` row is deleted.
 
 2026-12-27: up to 200 rides of one coaster on one day (Carter: "make the max rides in one day 200 not 50"). The clamp is in the Worker twice (add, edit a day), log.html and import.html; keep the four the same.
+
+2026-12-27: Credits keeps its tab and the list's sort in history.state, so Back finds both (a friend of Carter's came back to "Park A-Z" over an A-Z list: the browser restores a select's label, not our sortKey). Any select whose value is copied into a variable has this problem; read the select when drawing instead.
