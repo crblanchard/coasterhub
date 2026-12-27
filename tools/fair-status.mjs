@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Every fair on the site and how much of its last 15 seasons (2010-2026, not 2020-21) we have by year.
 //   node tools/fair-status.mjs            totals, then one line per fair
-// Reads coasters.json (run Sync static JSON first). "Full" years are the ones whose whole ride list was read: research/fair-full-years.json.
+// Reads coasters.json (run Sync static JSON first). "Full" years are the ones whose whole ride list was read: fair-full-years.json.
+// /admin's Fair tracker draws the same thing with the same rules: change both.
 // complete: 12+ seasons, most of them full. semi: 3+ seasons. started: 1-2. none: only its operator is known.
 import { readFileSync } from "node:fs";
 const R = new URL("..", import.meta.url), J = f => JSON.parse(readFileSync(new URL(f, R)));
-const d = J("coasters.json"), full = J("research/fair-full-years.json");
+const d = J("coasters.json"), full = J("fair-full-years.json");
 const SE = []; for (let y = 2010; y <= 2026; y++) if (y !== 2020 && y !== 2021) SE.push(y);
 const F = {};
 for (const e of d.fairs) (F[e.f] ||= { w: e.w || "", y: new Set() }).w ||= e.w || "";
