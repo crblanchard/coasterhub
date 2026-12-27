@@ -115,11 +115,13 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // A fair's country (Carter, 2026-12-09: "filter fairs by country"). A fair
   // stores only its place, so: a US state or Canadian province after the
   // comma, else the country of its operator's park ("Germany", or "X, US").
+  var REG={}; Object.keys(parks).forEach(function(k){ REG[parks[k].region]=1; });
   F.forEach(function(f){
     var tail=(f.place.split(',')[1]||f.place).trim();
     if(PLACE_CC[f.place]) f.cc=PLACE_CC[f.place];
     else if(tail && US_STATES.indexOf(tail)>=0) f.cc='United States';
     else if(tail && CA_PROV.indexOf(tail)>=0) f.cc='Canada';
+    else if(REG[tail]) f.cc=tail;   // "Basel, Switzerland", "Hong Kong": its own country, not the showman's
     else {
       var reg=''; f.ops.some(function(o){ var pk=parks[o.name]; return (reg=(pk&&pk.region)||''); });
       f.cc=/, US$/.test(reg) ? 'United States' : (reg.split(',').pop()||'').trim();

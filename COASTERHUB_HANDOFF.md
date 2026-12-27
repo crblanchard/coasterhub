@@ -6726,6 +6726,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   Alameda County Fair (691) is the US sample: the fair's own ride list and ride-height PDF, plus local news, one year at a time.
   US fairs (692): `research/fair-lineups-us.tsv` holds every row with its source; mostly the CarnivalWarehouse news archive (2006 on), then Coasterpedia,
   the fairs' own ride lists and rec.roller-coaster. Add to that file first, then a migration. A trade article names one or two coasters, so nearly every year is partial.
+  Europe and elsewhere (693): `research/fair-lineups-world.tsv`. **klassik.onride.de** is the source to go back to: `editorial.php?mode=funfairs&where=germany`
+  (or `europe`, `world`) lists 2,300+ fairs, each fair's page (`?f=N`) links one forum thread per year ("Beschickung"), and the thread holds the full ride list.
+  38 big ones are read; the rest are open. `node tools/fair-status.mjs` prints the list of fairs that are complete, semi, started or empty.
   Carter, same day: "try to populate every year if we can. Eventually I want to do a tracker where we show fair rides by year/what's
   missing and showing". Not started; `fair_lineups` is its data, and a year with no rows is a gap, not a fair without coasters.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
