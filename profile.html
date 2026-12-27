@@ -12,7 +12,7 @@
 <base href="/">
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
-<link rel="stylesheet" href="/style.css?v=20261227f">
+<link rel="stylesheet" href="/style.css?v=20261227g">
 <link rel="stylesheet" href="/lists.css?v=20261227d">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -400,7 +400,7 @@
   <div class="people" id="people"></div>
 </div></header>
 
-<script src="/profile-head.js?v=20261227e"></script>
+<script src="/profile-head.js?v=20261227f"></script>
 
 
 <!-- Rider copy (critique, 2026-10-02). It used to explain running a local web
@@ -1046,6 +1046,17 @@ function render(s){
   // Nothing dated this year: the same card for all of it (Carter, 2026-12-26: "yes add
   // the all-time card"), so every rider has one. Four in five riders have no dates at
   // all. Total credits lead; no share button, the story picture being about a year.
+  // Save or share, under either card.
+  function saveButton(kind){
+    // Your own page only: render() has drawn this before it knows who you are.
+    CoasterHub.me().then(function(a){
+      if(!a || !a.slug || a.slug!==CoasterHub.currentUser()) return;
+      var sb=document.createElement('button'); sb.type='button'; sb.className='sstory';
+      sb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>Save or share';
+      sb.onclick=function(){ story(kind); };
+      document.querySelector('#season .sright').appendChild(sb);
+    }).catch(function(){});
+  }
   function allTime(rides){
     if(!k.credits) return;
     var pl=function(n,one,many){ return '<b>'+nf(n)+'</b><span>'+(n===1?one:many)+'</span>'; };
@@ -1058,11 +1069,12 @@ function render(s){
     if(top && top.park && top.credits>1) lines.push('Most credits: '+plink(top.park)+' &middot;&nbsp;'+nf(top.credits)+'&nbsp;credits');
     var m=(s.top_manufacturers||[])[0];
     if(m && m.name && m.credits>1) lines.push('Top manufacturer: <b>'+esc(m.name)+'</b> &middot;&nbsp;'+nf(m.credits)+'&nbsp;credits');
-    document.getElementById('season').innerHTML='<div class="shd"><h2>'+esc(s.userName||'Their')+(s.userName?'\u2019s':'')+' all-time stats</h2></div>'
+    document.getElementById('season').innerHTML='<div class="shd"><h2>All-Time Wrapped</h2></div>'
       +'<div class="scols"><div><div class="big">'+pl(k.credits,'credit','credits')+'</div><div class="sfig"><div>'+pl(k.parks,'park','parks')+'</div><div>'
       +pl(k.countries,'country','countries')+'</div><div id="at_ranked"></div></div></div><div class="sright">'
       +(lines.length?'<ul class="slines">'+lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'')+'</div></div>';
     document.getElementById('sec_season').hidden=false;
+    saveButton('alltime');
   }
   // Their ranking lands after the count does (profile-head.js); none ranked, no figure.
   function fillRanked(ids){
@@ -1160,20 +1172,13 @@ function render(s){
                  { title:most?'Most ridden':'My favorites this year', rows:tops.map(function(x){ return [row[x].name, most?'\u00d7'+nf2(laps[x]):'']; }) }] };
       });
     };
-    // Your own page only: render() has drawn this before it knows who you are.
-    CoasterHub.me().then(function(a){
-      if(!a || !a.slug || a.slug!==CoasterHub.currentUser()) return;
-      var sb=document.createElement('button'); sb.type='button'; sb.className='sstory';
-      sb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>Save or share';
-      sb.onclick=function(){ story('passport'); };
-      document.querySelector('#season .sright').appendChild(sb);
-    }).catch(function(){});
+    STORY.year=Y; saveButton('passport');
   })();
 
   // The Android app opens the picture in a browser tab (story.js says why).
   (function(){
     var k=new URLSearchParams(location.search).get('story');
-    if(k!=='profile' && k!=='passport') return;
+    if(k!=='profile' && k!=='passport' && k!=='alltime') return;
     history.replaceState(null,'',location.pathname); story(k);
   })();
 

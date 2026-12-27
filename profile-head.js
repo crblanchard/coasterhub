@@ -192,19 +192,21 @@ function mountShare(slug, name, mine){
 }
 
 // The story pictures (story.js, 2026-12-22), loaded the first time one is asked
-// for. STORY.profile is filled by render(), STORY.passport by the season card.
+// for. STORY.profile is filled by render(), STORY.alltime too; STORY.passport and .year by the season card.
 var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261227e'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261227f'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
-  Promise.all([STORY[kind](), STORY_P]).then(function(r){
-    var d=r[0];
-    d.slug=slug; d.name=d.name||slug; d.tint=(CoasterHub.tint(slug).match(/#[0-9a-f]+/i)||[])[0];
-    window.CoasterHubStory.open(kind, d);
+  // Every picture this rider has, to switch between: [kind, label, its figures].
+  var data=function(k){ return function(){ return Promise.resolve(STORY[k]()).then(function(d){
+    d.slug=slug; d.name=d.name||slug; d.tint=(CoasterHub.tint(slug).match(/#[0-9a-f]+/i)||[])[0]; return d; }); }; };
+  var kinds=[['passport',(STORY.year||'')+' Wrapped'],['alltime','All-Time Wrapped'],['profile','Profile']].filter(function(x){ return STORY[x[0]]; }).map(function(x){ return [x[0],x[1],data(x[0])]; });
+  STORY_P.then(function(){
+    window.CoasterHubStory.open(kind, kinds, slug);
   }).catch(function(){ CoasterHub.toast('<span>Could not make the picture. Check your connection.</span>'); });
 }
 
@@ -285,6 +287,26 @@ function fill(s, opts){
         rowsTitle:top.length>=3?'My top '+top.length:'Records',
         rows:top.length>=3?top.map(function(c,i){ return [i+1,c.name,CoasterHub.parkName(c.park)]; })
           :rec.map(function(r){ var v=R[r[1]]; return [r[0],v.name,Number(v.val).toLocaleString()+' '+v.unit]; }) };
+    });
+  };
+  // All-Time Wrapped (Carter, 2026-12-27: "an all-time list similar to how the 2026 wrapped
+  // looks"): the same ticket over every coaster, dated or not. Most riders have no dates at all.
+  if(k.credits) STORY.alltime=function(){
+    return Promise.all([CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; }), CoasterHub.globalTally().catch(function(){ return {}; })]).then(function(two){
+      var by=s.coastersById||{}, GT=two[1]||{}, mine=s.byCoaster||{}, seen={}, nf=function(n){ return Number(n).toLocaleString(); };
+      var order=((two[0]&&two[0].order)||[]).map(function(id){ return by[id]; }).filter(function(c){ var x=c&&CoasterHub.rideKey(c); return x && !seen[x] && (seen[x]=1); });
+      var got=Object.keys(mine).filter(function(id){ return by[id]; });
+      // Nothing ranked: the one highest on Global, as the yearly one does.
+      var gp=function(id){ var g=GT[CoasterHub.rideKey(by[id])]||GT[id]; return g&&g.pos||1e9; };
+      var c=order[0] || by[got.sort(function(a,b){ return gp(a)-gp(b) || (by[b].h||0)-(by[a].h||0) || by[a].name.localeCompare(by[b].name); })[0]];
+      var again=k.rides>k.credits;
+      var right=again ? { title:'Most ridden', rows:got.filter(function(id){ return mine[id].rides>1; }).sort(function(a,b){ return mine[b].rides-mine[a].rides || gp(a)-gp(b); }).slice(0,3).map(function(id){ return [by[id].name,'\u00d7'+nf(mine[id].rides)]; }) }
+        : order.length>1 ? { title:'Next on my list', rows:order.slice(1,4).map(function(x,i){ return [x.name,'#'+(i+2)]; }) }
+        : { title:'Top manufacturers', rows:(s.top_manufacturers||[]).slice(0,3).map(function(m){ return [m.name,nf(m.credits)]; }) };
+      return { name:s.userName, avatar:s.avatar||'', year:'All-Time',
+        figs:[[k.credits,'Credits','Credit']].concat(again?[[k.rides,'Rides','Ride']]:[]).concat([[k.parks,'Parks','Park'],[k.countries,'Countries','Country']]).filter(function(f){ return f[0]>0; }),
+        best:{ id:c.id, title:order.length?'My #1 coaster':'On my count', name:c.name, line:CoasterHub.parkName(c.park) },
+        lists:[{ title:'Top parks by '+(again?'rides':'credits'), rows:(s.top_parks||[]).slice(0,3).map(function(p){ return [CoasterHub.parkName(p.park),nf(p.val)]; }) }, right] };
     });
   };
   document.getElementById('herotop').className='herotop split';

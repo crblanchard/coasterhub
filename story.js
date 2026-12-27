@@ -141,7 +141,10 @@
       q.rows.forEach(function (z, j) {
         var m = y + 74 + rh * (j + .5), num = z[1] ? String(z[1]) : '', nw = 0;
         if (num) { x.font = disp(36); nw = x.measureText(num).width + 20; say(x, num, a + gw - 28, m + 12, L.big, 'right'); }
-        two(x, z[0], disp, 29, gw - 58 - nw).forEach(function (v, e, all) { x.font = disp(29); say(x, v, a + 30, m + (all.length > 1 ? (e ? 26 : -7) : 10), L.fg); });
+        // Smaller before a name is cut ("Six Flags Discovery Kingdom" beside 418).
+        var px = 29, ls = two(x, z[0], disp, px, gw - 58 - nw);
+        while (px > 23 && /\u2026$/.test(ls[ls.length - 1])) ls = two(x, z[0], disp, --px, gw - 58 - nw);
+        ls.forEach(function (v, e, all) { x.font = disp(px); say(x, v, a + 30, m + (all.length > 1 ? (e ? 26 : -7) : 10), L.fg); });
       });
     });
     // The logo signs it off, the address small beneath (Carter, 2026-12-25: "Make
@@ -217,7 +220,7 @@
     var post = shape === 'post';
     cv.width = W; cv.height = post ? POST_H : H; if (post) x.translate(0, -POST_TOP);
     var fonts = document.fonts && document.fonts.load ? Promise.all([disp(40), body(40), body(40, 500), body(40, 700)].map(function (f) { return document.fonts.load(f, 'Aa09é'); })).catch(function () {}) : Promise.resolve();
-    var pass = kind === 'passport';
+    var pass = kind !== 'profile';
     if (pass && d.shot === undefined) d.shot = shotOf(d.best);   // once for both looks
     return Promise.all([load(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts, pass ? d.shot : null, pass ? load(LOOK.dark.art) : null]).then(function (r) {
       backdrop(x, L, r[0], pass ? null : r[1], 78, 258, post);
@@ -233,17 +236,19 @@
     if (!A || !A.getInfo) return Promise.resolve(false);
     return A.getInfo().then(function (i) { var v = String(i.version || '').split('.').map(Number); return v[0] > 1 || (v[0] === 1 && (v[1] > 0 || v[2] >= 3)); }).catch(function () { return false; });
   }
-  function open(kind, d) {
-    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', shape = 'story', made = {}, blob = null, url = '', saves = false;
+  // kinds: [[kind, label, () => its figures], ...], the ones this rider has.
+  function open(kind, kinds, slug) {
+    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', shape = 'story', made = {}, data = {}, blob = null, url = '', saves = false;
     var ios = /iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')), app = CoasterHub.inApp();
     var phone = ios || /Android/i.test(navigator.userAgent);
     var canShare = false;
     try { canShare = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], 'x.png', { type: 'image/png' })] })); } catch (x) {}
     var canCopy = !phone && !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
     var second = phone ? (canShare || app ? ['share', 'Share'] : null) : canCopy ? ['copy', 'Copy picture'] : null;
-    function seg(k, l) { return '<div class="storyseg">' + l.map(function (o) { return '<button type="button" data-' + k + '="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+    function seg(k, l) { return '<div class="storyseg' + (k === 'k' ? ' kinds' : '') + '">' + l.map(function (o) { return '<button type="button" data-' + k + '="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
     var el = document.createElement('div'); el.className = 'chdlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Save or share your picture');
     el.innerHTML = '<div class="chdlg-box storybox"><div class="storypic" aria-busy="true"><img alt="" hidden></div>'
+      + (kinds.length > 1 ? seg('k', kinds) : '')
       + '<div class="storysegs">' + seg('s', [['story', 'Story'], ['post', 'Post']]) + seg('t', [['dark', 'Night'], ['light', 'Day']]) + '</div>'
       + '<div class="storygos"><button type="button" class="btn storygo" data-go="save" disabled>Save picture</button>'
       + (second ? '<button type="button" class="btn storygo alt" data-go="' + second[0] + '" disabled>' + second[1] + '</button>' : '') + '</div>'
@@ -257,28 +262,29 @@
     function ready(on) { [].forEach.call(el.querySelectorAll('.storygo'), function (b) { b.disabled = !on; }); }
     function mark(k, v) { [].forEach.call(el.querySelectorAll('[data-' + k + ']'), function (b) { var on = b.getAttribute('data-' + k) === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
     function show() {
-      var k = theme + shape; ready(false); blob = null; pic.setAttribute('aria-busy', 'true'); mark('t', theme); mark('s', shape);
-      (made[k] = made[k] || draw(kind, d, theme, shape)).then(function (b) {
-        if (theme + shape !== k) return;
+      var k = kind + theme + shape, now = kind, th = theme, sh = shape; ready(false); blob = null; pic.setAttribute('aria-busy', 'true'); mark('t', theme); mark('s', shape); mark('k', kind);
+      data[now] = data[now] || kinds.filter(function (x) { return x[0] === now; })[0][2]();
+      (made[k] = made[k] || data[now].then(function (d) { return draw(now, d, th, sh); })).then(function (b) {
+        if (kind + theme + shape !== k) return;
         blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
-        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Coaster Hub Wrapped' : ' on Coaster Hub'); img.hidden = false; ready(true); pic.removeAttribute('aria-busy');
-      }).catch(function () { delete made[k]; pic.removeAttribute('aria-busy'); CoasterHub.toast('<span>Could not make the picture. Try again.</span>'); });
+        img.src = url; img.alt = kinds.filter(function (x) { return x[0] === now; })[0][1] + ' picture'; img.hidden = false; ready(true); pic.removeAttribute('aria-busy');
+      }).catch(function () { delete made[k]; delete data[now]; if (kind + theme + shape !== k) return; pic.removeAttribute('aria-busy'); CoasterHub.toast('<span>Could not make the picture. Try again.</span>'); });
     }
     function close() { document.removeEventListener('keydown', key); el.remove(); if (url) URL.revokeObjectURL(url); }
     function key(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', key);
     el.addEventListener('click', function (e) {
       if (e.target === el || e.target.closest('.storyx')) return close();
-      var t = e.target.closest('[data-t],[data-s]');
-      if (t) { theme = t.getAttribute('data-t') || theme; shape = t.getAttribute('data-s') || shape; return show(); }
+      var t = e.target.closest('[data-t],[data-s],[data-k]');
+      if (t) { theme = t.getAttribute('data-t') || theme; shape = t.getAttribute('data-s') || shape; kind = t.getAttribute('data-k') || kind; return show(); }
       var g = e.target.closest('.storygo'); if (!g || !blob) return;
-      var go = g.getAttribute('data-go'), name = 'coaster-hub-' + (kind === 'passport' ? d.year + '-wrapped' : d.slug) + (shape === 'post' ? '-post' : '') + '.png';
+      var go = g.getAttribute('data-go'), name = 'coaster-hub-' + slug + (kind === 'passport' ? '-wrapped' : kind === 'alltime' ? '-all-time-wrapped' : '') + (shape === 'post' ? '-post' : '') + '.png';
       if (go === 'copy') {
         navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () { CoasterHub.toast('<span>Copied the picture.</span>'); }, function () { CoasterHub.toast('<span>Could not copy it. Try Save picture.</span>'); });
         return;
       }
       var B = plug('Browser');
-      if (B && (!canShare || (go === 'save' && !(ios && saves)))) { B.open({ url: 'https://coasterhub.org/user/' + encodeURIComponent(d.slug) + '?story=' + kind }); return; }
+      if (B && (!canShare || (go === 'save' && !(ios && saves)))) { B.open({ url: 'https://coasterhub.org/user/' + encodeURIComponent(slug) + '?story=' + kind }); return; }
       if (canShare && (go === 'share' || ios)) {
         navigator.share({ files: [new File([blob], name, { type: 'image/png' })] }).catch(function (x) { if (x && x.name !== 'AbortError') CoasterHub.toast('<span>Could not open the share sheet.</span>'); });
         return;
