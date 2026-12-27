@@ -20,8 +20,9 @@
   "compatibility_date": "2026-07-10",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  "build": { "command": "node tools/build-site.mjs" },
   "assets": {
-    "directory": ".",
+    "directory": "./.site",
     "binding": "ASSETS"
   },
 

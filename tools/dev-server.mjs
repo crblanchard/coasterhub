@@ -37,6 +37,8 @@ import { tmpdir } from "node:os";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
+// --site serves .site/ (tools/build-site.mjs), the files exactly as they go live.
+const FILES = argv.includes("--site") ? join(ROOT, ".site") : ROOT;
 // PORT= is how the old stub took it, so keep that working; --port is here
 // because typing it inline is easier to remember than exporting a variable.
 const PORT = Number(process.env.PORT
@@ -304,8 +306,8 @@ createServer(async (req, res) => {
   if (p === "/") p = "/index.html";
   if (!extname(p)) p += ".html";
 
-  const file = join(ROOT, p);
-  if (!file.startsWith(ROOT) || !existsSync(file)) {
+  const file = join(FILES, p);
+  if (!file.startsWith(FILES) || !existsSync(file)) {
     // The Worker answers a page address that is nothing with 404.html.
     if (extname(p) === ".html" && !extname(url.pathname)) { res.writeHead(404, { "content-type": "text/html" }).end(readFileSync(join(ROOT, "404.html"))); return; }
     res.writeHead(404).end("not found"); return; }

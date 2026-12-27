@@ -408,6 +408,11 @@ the model sweeps for later (SLCs, Zierer Tivolis, TOGO Ultra Twisters).
   To test `_redirects` for real, run wrangler's local dev server — handoff, 2026-09-25.
 - **Don't commit a `wrangler.jsonc` binding that isn't provisioned yet** — the
   automatic deploy fails on it.
+- **What goes live is `.site/`, not the repo** (Carter, 2026-12-27, on our comments showing in
+  the page source: "clean up backend stuff"). `wrangler.jsonc` runs `tools/build-site.mjs` on each
+  deploy: it copies the repo and takes the comments out of every page, script and stylesheet.
+  Keep writing comments in the repo; never put a note in a string or in visible page text.
+  `node tools/dev-server.mjs --site` serves the stripped copy. The rest of this entry still holds:
 - **The deploy uploads the whole repo folder, minus `.assetsignore`.** `.git`
   was not in it until 2026-11-30: a git pack passed Workers' 25 MiB per-file
   cap and every build failed silently for a day ("Asset too large"). Check a

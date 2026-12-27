@@ -35,3 +35,6 @@ __pycache__/
 .shots/
 
 /app/social/plain/
+
+# What the deploy uploads (tools/build-site.mjs)
+.site/

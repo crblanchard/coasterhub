@@ -14,8 +14,11 @@
   // The morning recap of friends' park days (worker.js dailyRecap): every 15
   // minutes, each rider's sent once between 8 and 9 am Pacific.
   "triggers": { "crons": ["*/15 * * * *"] },
+  // What goes live is .site/, a copy of the repo without our comments and
+  // notes, made fresh on each deploy (Carter, 2026-12-27).
+  "build": { "command": "node tools/build-site.mjs" },
   "assets": {
-    "directory": ".",
+    "directory": "./.site",
     "binding": "ASSETS"
   },
   // Profile pictures. The Worker reads objects through this binding and serves
