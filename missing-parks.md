@@ -499,3 +499,5 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
 - Pin ESTIMATED: Hefei Sunac Mall (migration 675).
 - Pins ESTIMATED (683): North Georgia State Fair, Paleontology Fantasy Park (Fenyuan, Taiwan), Panorama Mountain Resort, Parque Los Valentinos (Guadalajara), Revelstoke, Sonny Acres Farm, The Track in Destin, Xejuyup, Jellystone in Golden Valley NC.
 - Pins ESTIMATED (684): Mampato (Las Vizcachas), Neo Geo Family (Guarulhos).
+- Crazy Mouse at Clapham Common Winterville (7725, migration 687): likely the Wilmot machine, now at Bundoran (2803). Link them once bannister.org/coasters/trips/2017/1205.htm loads and confirms it (503 on 2026-12-27).
+- Runaway Train at Wandsworth Common funfair (dex, 7727): nothing found on whose it is; ~30 travelling UK Runaway Trains.

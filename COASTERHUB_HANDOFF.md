@@ -6713,7 +6713,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
 - ~~"Ranked by" shows only you and friends~~ — built 2026-12-01 (Carter changed his mind the same day): whoByPlace + loadFriends in app.js.
 - **Search a fair and a year to see its coasters** (2026-12-01, "huuuuuge
   task"): fair_events has a years column; what's missing is which rides were at
-  which fair in which year. Start with fairs riders actually go to.
+  which fair in which year. Start with fairs riders actually go to. Carter asked again
+  2026-12-27. Counted then: 93 operator-fair rows over 79 fairs, 5 with years, none naming a coaster; 8 fairs
+  have two or more operators; only 52 dated rides on travelling coasters.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
   build it once there is more usage. **Started 2026-12-07** (Carter: "Android app
   time lets go"): app/android, android.yml (debug APK + .aab, signed once the
