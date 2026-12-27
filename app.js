@@ -2515,7 +2515,7 @@
     }
 
     // Home, the feed, your profile and credits, Rankings and park pages (Carter, 2026-10-30).
-    if (/^(riders|changes|profile|count|rankings|park)$/.test(page)) pullToRefresh();
+    if (/^(riders|changes|profile|count|rankings|park|sources|admin)$/.test(page)) pullToRefresh();
 
     // Each tab remembers where you were (see buildTabBar); this page's scroll
     // position is kept for when a tab brings you back to it.
