@@ -3694,7 +3694,9 @@ async function swapTicks(env, slug, ids) {
       "SELECT coaster_id AS c, MAX(CASE WHEN d IS NULL THEN id END) AS id FROM rides " +
       "WHERE user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?)) GROUP BY coaster_id " +
       "HAVING SUM(d IS NULL) = 1 AND MIN(CASE WHEN d IS NOT NULL THEN id END) > MAX(CASE WHEN d IS NULL THEN id END) " +
-      "AND MIN(d) < date(MAX(CASE WHEN d IS NULL THEN added END), '-10 hours')").bind(slug, JSON.stringify(ids)).all();
+      // No `added`: ticked before 2026-12-01, when it began. Counts were first ticked in
+      // September, so a ride from before that month came before the tick (2026-12-26).
+      "AND MIN(d) < date(COALESCE(MAX(CASE WHEN d IS NULL THEN added END), '2026-09-01'), '-10 hours')").bind(slug, JSON.stringify(ids)).all();
     if (!results.length) return 0;
     const go = JSON.stringify(results.map((r) => r.id));
     await env.DB.batch([

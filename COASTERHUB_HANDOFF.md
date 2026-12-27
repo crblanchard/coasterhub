@@ -7519,6 +7519,9 @@ Typed counts, estimates saved beside a dated ride, and rides since the tick stay
 estimates). An import sends `swap` per entry, because it knows when the list has another undated ride. Every tick taken out
 is in `swapped_rides`; `untick()` puts it back when the dated ride is removed and nothing else is left. Archive:
 'before 667 undated swap'.
+A tick saved before 2026-12-01 has no `added`, and until 669 (same night, Keltan's ArieForce One) the rule skipped it: it now counts as
+ticked 2026-09-01, so only a ride from before then replaces it. 669 cleaned up 53 of those (archive 'before 669 old ticks swap'). A credit
+with an undated ride left is never "new" on the Passport, which is how this showed: the top new coaster is the rider's own ranking, always.
 
 **Order of a rider's numbers, everywhere: credits, ranked, rides.** Carter, 2026-12-26: ranking every credit is "a 'goal' kind
 of", so credits and ranked sit side by side and match once somebody's list is complete. Undated rides stay in the ride

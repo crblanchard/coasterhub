@@ -3926,6 +3926,18 @@ async function main() {
     check("clean-up: a typed count, an estimate, a ride since and a lone tick all stay",
       [83, 84, 85, 86].map(c => has(c, "max")).join(";") === `-,-,2019-06-01;2019-06-01,-;-,${today};-`, [83, 84, 85, 86].map(c => has(c, "max")).join(";"));
     check("clean-up: both riders archived, once", rows(db, "SELECT user_slug FROM rider_archive").length === 2);
+    // Saved before `added` existed (669): a ride from before September replaces the tick, one since stays beside it.
+    const old = (c, u = "max") => db.prepare("UPDATE rides SET added = NULL WHERE user_slug = ? AND coaster_id = ?").run(u, c);
+    await add([{ c: 88 }]); await add([{ c: 89 }]); old(88, "cole"); old(89, "cole");
+    await add([{ c: 88, n: 4 }], "2026-07-25"); await add([{ c: 89 }], "2026-10-01");
+    check("a tick with no time saved goes for a ride before September 2026, not one since",
+      has(88) === "2026-07-25,2026-07-25,2026-07-25,2026-07-25" && has(89) === "-,2026-10-01", has(88) + ";" + has(89));
+    const M9 = readFileSync(join(ROOT, "migrations", "669-old-ticks-swap.sql"), "utf8").split("\n").filter(l => l && !l.startsWith("--"));
+    for (const [c, d] of [[88, "2026-07-25"], [89, "2026-10-01"]]) { put(c, null); old(c); put(c, d); }
+    for (let k = 0; k < 2; k++) for (const s of M9) db.exec(s);
+    check("669 does the same to what was there, and leaves the rest", has(88, "max") === "2026-07-25" && has(89, "max") === "-,2026-10-01" && has(85, "max") === "-," + today && has(86, "max") === "-" && has(83, "max") === "-,-,2019-06-01",
+      has(88, "max") + ";" + has(89, "max"));
+    db.exec("DELETE FROM rides WHERE coaster_id IN (88, 89); DELETE FROM swapped_rides WHERE coaster_id IN (88, 89)");
     db.prepare("INSERT INTO rankings (user_slug, coaster_id, pos) VALUES ('cole', 87, 1)").run();
     await add([{ c: 87 }, { c: 88 }]);
     r = await add([{ c: 87, n: 2 }], "2018-07-04");
