@@ -5662,6 +5662,14 @@
     g[g.length - 1].hidden = !open; if (g.length > 1) g[0].hidden = open;
     b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Show fewer" : b.getAttribute("data-t");
   }, true);
+  // "10 riders" at one place in that opened list: their names under it, and away again.
+  if (typeof document !== "undefined") document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".wpl .wnr");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open)); b.nextElementSibling.hidden = !open;
+  }, true);
   // Who you follow, for the Ranked by lists below: loaded once per page as
   // soon as app.js knows who is signed in (and waited for by globalTally, which
   // most of those lists already wait on). Empty signed out.
@@ -5685,20 +5693,25 @@
     };
     var mine = function (w) { return w.slug === meSlug || !!FRIEND_SET[w.slug]; };
     // Each place with the riders who gave it, you first, then friends.
-    var places = function (keep) {
+    // `count`: "#1 10 riders", and a tap on that for their names (Carter, 2026-12-27: "want to
+    // see #1 10 riders #2 8 riders etc. then a second click to see names within each number").
+    // One rider alone is their name, which is no longer than "1 rider".
+    var places = function (keep, count) {
       return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (p) {
         var list = by[p].filter(keep).sort(function (a, b) {
           return (b.slug === meSlug) - (a.slug === meSlug) || mine(b) - mine(a) || String(a.name).localeCompare(String(b.name)); });
-        return list.length ? '<div class="wpl"><b>#' + p + '</b><span>' + list.map(link).join(', ') + '</span></div>' : '';
+        var names = list.map(link).join(', ');
+        if (count && list.length > 1) names = '<button type="button" class="wnr" aria-expanded="false">' + list.length + ' riders</button><span class="wns" hidden>' + names + '</span>';
+        return list.length ? '<div class="wpl"><b>#' + p + '</b><span>' + names + '</span></div>' : '';
       }).filter(Boolean);
     };
     // You and your friends, then everyone else as one count that opens the whole
     // list (Carter, 2026-12-26: "it's getting really busy with a lot of people on
     // the site"). Five or fewer in all are simply shown.
-    var all = places(function () { return true; }), rest = (who || []).filter(function (w) { return !mine(w); }).length;
-    if (!rest || (who || []).length <= 5) return whoGrid(all, false);
+    var any = function () { return true; }, rest = (who || []).filter(function (w) { return !mine(w); }).length;
+    if (!rest || (who || []).length <= 5) return whoGrid(places(any), false);
     var short = places(mine), t = (short.length ? '+' + rest + ' more' : rest) + ' rider' + (rest === 1 ? '' : 's');
-    return '<div class="wbox">' + (short.length ? whoGrid(short, false) : '') + whoGrid(all, true)
+    return '<div class="wbox">' + (short.length ? whoGrid(short, false) : '') + whoGrid(places(any, true), true)
       + '<p class="wrest"><button type="button" class="wmore" aria-expanded="false" data-t="' + t + '">' + t + '</button></p></div>';
   }
   function whoGrid(lines, hidden) {
