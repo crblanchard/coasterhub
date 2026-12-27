@@ -4248,6 +4248,8 @@ async function trimLoggedDays(env, events) {
     if (!at) continue;
     const day = now[e.actor + "|" + at];
     if (!day) { events.splice(i, 1); continue; }
+    // What the day holds, so a change folded into its log never counts past it.
+    e.detail.now = day.n;
     if (e.kind !== "rides") continue;
     if (e.detail.rides != null && e.detail.rides > day.n) e.detail.rides = day.n;
     if (e.n != null && e.n > day.n) e.n = day.n;
@@ -4256,8 +4258,8 @@ async function trimLoggedDays(env, events) {
   }
   // A day across parks says "2 parks", not which: the feed's grouped line ("logged
   // 500 rides at 24 parks over 36 days") needs their names to count each park once.
-  const multi = events.filter(e => e.kind === "rides" && e.actor && /^\d+ parks$/.test(e.subject || "") && e.detail && e.detail.date);
-  const asked = [...new Set(multi.map(e => e.actor + "|" + e.detail.date))], at = {};
+  const multi = events.filter(e => dayOf(e) && /^\d+ parks$/.test(e.subject || ""));
+  const asked = [...new Set(multi.map(e => e.actor + "|" + dayOf(e)))], at = {};
   for (let i = 0; i < asked.length; i += SQL_VARS) {
     const part = asked.slice(i, i + SQL_VARS);
     const { results } = await env.DB.prepare(
@@ -4267,7 +4269,7 @@ async function trimLoggedDays(env, events) {
     for (const r of results) { const k = r.s + "|" + r.d; (at[k] = at[k] || {})[r.park] = r.n; }
   }
   for (const e of multi) {
-    const t = at[e.actor + "|" + e.detail.date];
+    const t = at[e.actor + "|" + dayOf(e)];
     if (t) e.detail.at = Object.keys(t).map(p => ({ park: p, rides: t[p] }));
   }
 }

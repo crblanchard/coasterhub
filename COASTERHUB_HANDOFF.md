@@ -7551,3 +7551,8 @@ numbers then park lines and the share button; phones keep the stack.
 **A rider with nothing dated this year gets the same card for all time (Carter, same day: "yes add the all-time card").** `allTime` in
 profile.html: credits in yellow; parks, countries, ranked; biggest day (when dated), park with most credits, top manufacturer. No
 share button. It was hidden before, for about four riders in five (402 of 485 that day).
+
+**A changed day goes into the logging sitting around it (Carter, 2026-12-26: "it doesn't need its own row if within the hour").**
+`foldDays`, with the feed's usual two-hour chain: rides the change added count in the logged line, a correction that added nothing
+drops out. A change with no logging around it, and a day moved to another date, keep their own rows. The worker sends `detail.now`
+(rides the day holds) so the total never runs past the day.

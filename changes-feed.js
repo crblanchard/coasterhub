@@ -197,7 +197,7 @@
         + (one && !(COMPACT && one === ymd(atTime(e.at))) ? ' on ' + niceDate(one) : '')
         + (d.newCredits ? ' &mdash; ' + plural(d.newCredits, 'new credit') : '')
         + '<ul class="cl" hidden>' + d.parks.map(function(p){
-            return '<li>' + parkLink(p.park, esc(p.park)) + ' <span class="at">' + plural(p.rides, 'ride')
+            return '<li>' + parkLink(p.park, esc(p.park)) + ' <span class="at">' + (p.rides ? plural(p.rides, 'ride') : '')
               + (!one && p.date ? ' on ' + niceDate(p.date) : '') + '</span></li>';
           }).join('') + '</ul>';
     }
@@ -453,35 +453,71 @@
   // their own lines. Three or more days count too, and the line says how many
   // (Carter, 2026-12-26, a rider dating years of rides: "logged x rides at x parks over x days").
   var PARKS_MIN = 3, DAYS_MIN = 3;
+  // A "changed Sep 10" row in the same sitting goes into it (Carter, 2026-12-26:
+  // "it doesn't need its own row if within the hour"): rides it added count, a correction
+  // that added nothing just goes. A day MOVED to another date keeps its line, being the
+  // only trace of it. `detail.now` is how many rides the day holds (worker).
   function foldDays(list){
-    var open = {}, runs = [], of = new Array(list.length);
+    var open = {}, of = new Array(list.length);
     list.forEach(function(e, i){
-      if (e.kind !== 'rides' || !e.actor || !e.subject || isDayOnly(e.at)) return;
+      var edit = e.kind === 'day_edited' && e.detail && e.detail.date && !e.detail.to;
+      if ((e.kind !== 'rides' && !edit) || !e.actor || !e.subject || isDayOnly(e.at)) return;
       var g = open[e.actor];
-      if (!g || g.last - atTime(e.at) > GROUP_MS) { g = open[e.actor] = { first: i, parks: {}, days: {}, rows: [] }; runs.push(g); }
-      g.last = atTime(e.at); g.rows.push(e);
-      var dd = e.detail || {}; if (dd.date) g.days[dd.date] = 1;
-      // "2 parks" is not a park: the worker sends which (detail.at).
-      (dd.at || [{ park: e.subject }]).forEach(function(p){ g.parks[p.park] = 1; }); of[i] = g;
+      if (!g || g.last - atTime(e.at) > GROUP_MS) g = open[e.actor] = { first: i, parks: {}, days: {}, logged: {}, rows: [], edits: [] };
+      g.last = atTime(e.at); of[i] = g;
+      if (edit) { g.edits.push(e); return; }
+      g.rows.push(e);
+      if (e.detail && e.detail.date) g.logged[e.detail.date] = 1;
     });
+    function parksOf(e){ return (e.detail && e.detail.at) || [{ park: e.subject }]; }   // "2 parks" is not a park: the worker sends which
+    function capped(n, now){ return now == null ? n : Math.min(n, now); }
+    // Once per sitting: which changes add to it, and whether it is one line.
+    function settle(g){
+      if (g.settled) return; g.settled = 1;
+      var old = {};
+      g.edits.forEach(function(x){ var d = x.detail;
+        if (!g.logged[d.date]) old[d.date] = (old[d.date] || 0) + (d.added || 0) - (d.removed || 0); });
+      // Rides added to a day logged some other time: that day is in the sitting too.
+      g.extra = Object.keys(old).filter(function(k){ return old[k] > 0; }); g.old = old;
+      g.rows.forEach(function(x){ if (x.detail && x.detail.date) g.days[x.detail.date] = 1; parksOf(x).forEach(function(p){ g.parks[p.park] = 1; }); });
+      g.edits = g.edits.filter(function(x){ return g.logged[x.detail.date] ? x.detail.added > 0 : g.extra.indexOf(x.detail.date) >= 0; });
+      g.edits.forEach(function(x){ g.days[x.detail.date] = 1; parksOf(x).forEach(function(p){ g.parks[p.park] = 1; }); });
+      g.one = g.extra.length || Object.keys(g.parks).length >= PARKS_MIN || Object.keys(g.days).length >= DAYS_MIN;
+    }
     var out = [];
     list.forEach(function(e, i){
       var g = of[i];
-      if (!g || (Object.keys(g.parks).length < PARKS_MIN && Object.keys(g.days).length < DAYS_MIN)) { out.push(e); return; }
+      if (!g || !g.rows.length) { out.push(e); return; }   // changes with nothing logged around them
+      settle(g);
+      if (!g.one) {
+        if (e.kind !== 'rides') return;
+        // Rides added by a change go on the newest line for that day.
+        var dt = e.detail && e.detail.date, more = 0;
+        if (dt && !(g.used || (g.used = {}))[dt]) { g.used[dt] = 1; g.edits.forEach(function(x){ if (x.detail.date === dt) more += x.detail.added; }); }
+        if (more) { var n1 = capped((e.detail.rides || e.n || 0) + more, e.detail.now);
+          e = Object.assign({}, e, { n: n1, detail: Object.assign({}, e.detail, { rides: n1 }) }); }
+        out.push(e); return;
+      }
       if (g.first !== i) return;
-      var rides = 0, fresh = 0, by = {}, parks = [];
-      g.rows.forEach(function(x){
-        var d = x.detail || {}, n = d.rides || x.n || 0;
-        rides += n; fresh += d.newCredits || 0;
-        (d.at || [{ park: x.subject, rides: n }]).forEach(function(p){
-          var k = p.park + '|' + (d.date || '');
+      var fresh = 0, by = {}, parks = [], per = {};
+      function add(x, n){
+        var d = x.detail || {}, dk = d.date || '', whole = d.at && g.logged[dk], day = per[dk] || (per[dk] = { n: 0, now: d.now });
+        day.n += n;
+        parksOf(x).forEach(function(p){
+          var k = p.park + '|' + dk;
           if (!by[k]) parks.push(by[k] = { park: p.park, date: d.date || null, rides: 0 });
           // d.at is that day as it stands, already whole; a single park's row is its own part.
-          by[k].rides = d.at ? Math.max(by[k].rides, p.rides) : by[k].rides + p.rides;
+          by[k].rides = whole ? Math.max(by[k].rides, p.rides) : d.at ? by[k].rides : capped(by[k].rides + n, d.now);
         });
-      });
+      }
+      g.rows.forEach(function(x){ fresh += (x.detail || {}).newCredits || 0; add(x, (x.detail || {}).rides || x.n || 0); });
+      var seen = {};
+      g.edits.forEach(function(x){ var dt = x.detail.date;
+        if (g.logged[dt]) add(x, x.detail.added);
+        else { add(x, seen[dt] ? 0 : g.old[dt]); seen[dt] = 1; } });
+      var rides = Object.keys(per).reduce(function(t, k){ return t + capped(per[k].n, per[k].now); }, 0);
       // The same park on two dates is two entries in the list but one park.
-      out.push(Object.assign({}, e, { n: rides, detail: { rides: rides, newCredits: fresh, parks: parks, count: Object.keys(g.parks).length,
+      out.push(Object.assign({}, e, { kind: 'rides', n: rides, detail: { rides: rides, newCredits: fresh, parks: parks, count: Object.keys(g.parks).length,
         days: Object.keys(g.days).length } }));
     });
     return out;
