@@ -501,3 +501,11 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
 - Pins ESTIMATED (684): Mampato (Las Vizcachas), Neo Geo Family (Guarulhos).
 - Crazy Mouse at Clapham Common Winterville (7725, migration 687): likely the Wilmot machine, now at Bundoran (2803). Link them once bannister.org/coasters/trips/2017/1205.htm loads and confirms it (503 on 2026-12-27).
 - Runaway Train at Wandsworth Common funfair (dex, 7727): nothing found on whose it is; ~30 travelling UK Runaway Trains.
+
+## Rider adds, 2026-12-27 (689)
+- Pins ESTIMATED (coordinate lookups were rate-limited): Greek Peak, Gunstock, Wandsworth Common funfair, Exeter Arena Funfair,
+  Exeter Winter Wonderland (Northernhay Gardens), Barry Island Promenade Fun Park.
+- dex's five, operator unknown, so not merged: Runaway Train (Wandsworth Common), Wacky Worm (Clapham Common; probably brought to George
+  Irvin's fair), Go Gator (Exeter Winter Wonderland), Family Coaster (Exeter Arena; David Rowland & Sons run the fair, no source names the
+  coaster), Family Coaster (Barry Island Promenade; not the Pleasure Park). Ask dex who ran them, then merge with an archive.
+- Greek Peak's Nor'Easter: manufacturer not found.
