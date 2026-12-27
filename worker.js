@@ -5681,7 +5681,14 @@ export default {
           out.push(env.DB.prepare("INSERT INTO import_misses (user_slug, k, name, park, coaster_id, at) VALUES (?,?,?,?,?,?) " +
             "ON CONFLICT(user_slug, k) DO UPDATE SET coaster_id = excluded.coaster_id, park = excluded.park, at = excluded.at").bind(acct.slug, k, name, park, c, at));
         }
+        // Lines the rider took off with Remove: nothing left for an admin to look at.
+        const gone = [];
+        for (const l of Array.isArray(b && b.gone) ? b.gone.slice(0, 900) : []) {
+          const k = clean(l && l.n).toLowerCase() + "|" + clean(l && l.t || l && l.p).toLowerCase();
+          if (!seen.has(k)) gone.push(env.DB.prepare("DELETE FROM import_misses WHERE user_slug = ? AND k = ? AND done IS NULL").bind(acct.slug, k));
+        }
         try {
+          if (gone.length) await env.DB.batch(gone);
           if (out.length) {
             const had = await env.DB.prepare("SELECT COUNT(*) n FROM import_misses WHERE user_slug = ?").bind(acct.slug).first();
             if (had && had.n > 3000) return json({ ok: true, kept: 0 });

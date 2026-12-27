@@ -13,7 +13,7 @@
 <base href="/">
 <title>Import a list — Coaster Hub</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/style.css?v=20261226j">
+<link rel="stylesheet" href="/style.css?v=20261227a">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -87,6 +87,7 @@
   @media (min-width:900px){ .irow.near .src{display:grid;grid-template-columns:3fr 2fr;grid-template-areas:"m w";column-gap:16px;align-items:baseline}
     .irow.near .src .match{grid-area:m} .irow.near .src .match b,.irow.near .src .match>span{display:inline;margin-right:7px} .irow.near .src .wrote,.irow.near .src .why{grid-area:w} }
   .irow .chg{flex:none;padding:7px 12px;font-size:.82rem}
+  .irow .rm{flex:none;order:9;padding:7px 10px;font-size:.8rem;color:var(--muted)}
   /* Once a list is read, the box it came from folds to one line (Carter, 2026-12-25). */
   .panel{scroll-margin-top:84px}
   .panel.folded{padding:10px 16px}
@@ -145,6 +146,7 @@
     #src{font-size:16px}
     .addbar{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
     .bhead .d{display:none}
+    .irow .rm{order:0}
     .irow.fix select,.irow.fix input[type=text]{max-width:none;flex-basis:100%;font-size:16px}
   }
 </style>
@@ -1443,7 +1445,7 @@ function fixRow(p,why){
     // heading that names the wrong park, or a coaster that has since moved.
     r.alts=first(findAnywhere(p.name).list.filter(function(c){ return c.park!==park; }));
     var mates=wordMates(p.name,park);
-    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'not in the list';
+    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'not in our database yet';
     return r;
   }
   var g=findAnywhere(p.name);
@@ -1454,7 +1456,7 @@ function fixRow(p,why){
   } else if(g.list.length){
     r.why=g.how==='exact'?(g.list.length+' parks have one'):'is this it?';
   } else {
-    r.why=p.park?'park not in the list':'no park on that line';
+    r.why=p.park?'park not in our database yet':'no park on that line';
   }
   return r;
 }
@@ -1562,6 +1564,7 @@ function run(){
   var skipMode=noParkMode()==='__skip__';
   parsed.forEach(function(p){
     var ck=(p.park||'')+'\u0000'+p.name;
+    if(FIXES[ck]===0) return;   // removed by hand
     if(CHANGED[ck]&&BY_ID[FIXES[ck]]){ fix.push(p.row=fixRow(p,'')); p.row.from='check'; return; }
     if(FIXES[ck]!=null&&BY_ID[FIXES[ck]]){ fix.push(p.row=fixRow(p,'')); return; }   // picked by hand
     var ml=matchLine(p), park=ml.park, near=ml.near, hit=ml.hit;
@@ -1641,7 +1644,7 @@ function run(){
   $('askrank').hidden=ORDER==='done'||!couldRank(parsed);
   $('askq').textContent=NUMBERED?'This list is numbered. Is that your ranking?':'Is this list in order, favorite first?';
   renderReview();
-  clearTimeout(MISS_T); MISS_T=setTimeout(noteMisses,8000);
+  missSoon(8000);
   $('review').style.display='block';
   $('kept').hidden=true; keepList();
   fold(true);
@@ -1735,10 +1738,12 @@ function fixOptions(r){
 }
 function newParkFor(r){ return (r.park||r.typed||(r.typed==null?r.src.park:'')||'').trim(); }
 function fixHtml(r,i){
+  if(r.gone) return '';
   var done=!!r.c;
   return '<div class="irow fix'+(done?' done':'')+'" data-fix="'+i+'">'
     +'<input type="checkbox" data-k="fix" data-i="'+i+'"'+(done&&r.pick?' checked':'')+(done?'':' disabled')+'>'
     +'<span class="src"><b>'+esc(r.src.name)+'</b><span>'+(r.dup||r.c&&r.src.park&&squash(r.src.park)!==squash(r.park)?esc(r.src.park||''):'')+'</span><span class="why">'+esc(whyOf(r))+'</span></span>'
+    +(r.dup?'':'<button type="button" class="ghost rm" data-rm="'+i+'" aria-label="Remove '+esc(r.src.name)+'">Remove</button>')
     +'<input type="text" aria-label="Park" data-p="'+i+'" placeholder="Park" autocomplete="off" '
       +'value="'+esc(r.park||r.src.park||'')+'"'+((r.park||!(r.src.park))?'':' class="unknown"')+'>'
     +'<div class="psug" hidden></div><select aria-label="Ride" data-f="'+i+'">'+fixOptions(r)+'</select></div>';
@@ -1764,9 +1769,9 @@ function refreshFix(i){
 function renderReview(){
   var R=ROWS, h='';
   // What needs a hand comes first (Carter, 2026-12-25: 1-5 of the clean-up).
-  var nf=R.fix.filter(function(r){ return !r.dup&&!r.from; }).length, nd=R.fix.filter(function(r){ return r.dup; }).length;
-  if(nf) h+=bucket('b_fix','warn',nf,'Sent to Coaster Hub','to add or match; pick yours if you see it',
-      '<div class="fixbar">We\u2019ll look through these and add what\u2019s missing. If you can see yours, pick it and it goes in now. '
+  var nf=pendingFix(), nd=R.fix.filter(function(r){ return r.dup; }).length;
+  if(nf) h+=bucket('b_fix','warn',nf,'Pending','not in our database yet',
+      '<div class="fixbar">These aren\u2019t in our database yet. We\u2019ll review each one and match it or add it. See yours? Pick it and it goes in now. '
       +'Not listed? Type its park, then choose “+ Add” at the bottom of the ride list.'
       +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
       +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
@@ -1781,7 +1786,7 @@ function renderReview(){
       R.fix.map(function(r,i){return r.dup?fixHtml(r,i):'';}).join(''), false);
   if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Already in the count','nothing to add',
       R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''), false);
-  if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','left out, and sent to Coaster Hub to look through',
+  if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','left out, pending our review',
       R.skipped.map(function(r,i){return rowHtml(r,i,'skipped');}).join(''), false);
   $('buckets').innerHTML=h;
   $('buckets').querySelectorAll('.bhead').forEach(function(b){
@@ -1811,11 +1816,33 @@ function setFixPark(r,park,typed){
                             :(hit.how==='exact'?'matched at '+park:hit.how))
              :(r.alts.length?'not at '+park:'pick one from '+park);
   } else {
-    r.why=typed?'park not in the list':'no park yet';
+    r.why=typed?'park not in our database yet':'no park yet';
   }
 }
 
+// "Add a remove button on the side if someone doesn't want them on their list" (Carter,
+// 2026-12-27). FIXES holds 0 for a removed line, so it stays away when the list is read or
+// opened again; noteMisses takes it off the review list too.
+function removeFix(i){
+  var r=ROWS.fix[i], was=FIXES[r.key], pick=r.pick, el=$('buckets').querySelector('[data-fix="'+i+'"]');
+  r.gone=true; r.pick=false; FIXES[r.key]=0;
+  if(el) el.remove();
+  countFix(); tally(); missSoon(1500);
+  CoasterHub.toast('<span>Removed <b>'+esc(r.src.name)+'</b></span><button type="button" id="rm_undo">Undo</button>');
+  var R=ROWS;
+  $('rm_undo').onclick=function(){
+    if(ROWS!==R) return;
+    r.gone=false; r.pick=pick; if(was==null) delete FIXES[r.key]; else FIXES[r.key]=was;
+    renderReview(); missSoon(1500); this.remove();
+  };
+}
+function pendingFix(){ return ROWS.fix.filter(function(r){ return !r.dup&&!r.from&&!r.gone; }).length; }
+function countFix(){
+  var b=$('b_fix'), n=pendingFix(); if(!b) return;
+  if(n) b.querySelector('.n').textContent=n; else b.remove();
+}
 function wireFix(box){
+  box.querySelectorAll('[data-rm]').forEach(function(b){ b.onclick=function(){ removeFix(+b.dataset.rm); }; });
   var F=ROWS.fix;   // a box from before the list was read again says nothing about these rows
   box.querySelectorAll('input[data-p]').forEach(function(inp){
     var apply=function(){
@@ -1944,7 +1971,7 @@ function rankIds(){
   return ids;
 }
 function unresolved(){
-  return (ROWS.fix||[]).filter(function(r){ return !r.c&&!r.dup; }).length;
+  return (ROWS.fix||[]).filter(function(r){ return !r.c&&!r.dup&&!r.gone; }).length;
 }
 function tally(){
   keepSoon();
@@ -1952,7 +1979,7 @@ function tally(){
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=ORDER==='yes'?rankIds().length:0;
-  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' sent to us'):'');
+  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' pending'):'');
   $('rk_yes').setAttribute('aria-pressed',ORDER==='yes'); $('rk_no').setAttribute('aria-pressed',ORDER==='no');
   $('rankn').textContent=ORDER==='yes'?rk+' ride'+(rk===1?'':'s')+' will be ranked in this order':'It can be saved as your ranking too.';
   $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
@@ -1999,14 +2026,17 @@ function offerKept(){
       box.hidden=false;
     }).catch(function(){});
 }
+function missSoon(ms){ clearTimeout(MISS_T); MISS_T=setTimeout(noteMisses,ms); }
 function noteMisses(){
   if(!ME) return;
-  var lines=(ROWS.fix||[]).concat(ROWS.skipped||[]).filter(function(r){ return !r.dup&&r.src&&r.src.name; }).map(function(r){
-    return {n:r.src.name, p:r.park&&!r.c?r.park:(r.src.park||r.typed||''), c:r.c?r.c.id:null, t:r.src.park||''}; }).slice(0,900);   // t: the park as written, so a match made later lands on the same row
-  var s=JSON.stringify(lines);
-  if(!lines.length||s===MISS_SENT) return;
+  var all=(ROWS.fix||[]).concat(ROWS.skipped||[]).filter(function(r){ return !r.dup&&r.src&&r.src.name; });
+  var line=function(r){
+    return {n:r.src.name, p:r.park&&!r.c?r.park:(r.src.park||r.typed||''), c:r.c?r.c.id:null, t:r.src.park||''}; };   // t: the park as written, so a match made later lands on the same row
+  var lines=all.filter(function(r){ return !r.gone; }).map(line).slice(0,900), gone=all.filter(function(r){ return r.gone; }).map(line).slice(0,900);
+  var s=JSON.stringify([lines,gone]);
+  if(!(lines.length+gone.length)||s===MISS_SENT) return;
   MISS_SENT=s;
-  api('POST','/api/import-misses',{lines:lines}).catch(function(){});
+  api('POST','/api/import-misses',{lines:lines,gone:gone}).catch(function(){});
 }
 function save(){
   noteMisses();

@@ -1170,6 +1170,7 @@ html.nozoom,html.nozoom body{touch-action:pan-x pan-y}
 .chpop i{font-size:.85rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){ .chpop{transition:opacity .2s;transform:translate(-50%,0)} }
 .chtoast a{flex:none;font-weight:700;color:#ffcc1f;text-decoration:none;white-space:nowrap}
+.chtoast button{flex:none;padding:6px 4px;border:0;background-color:transparent;color:#ffcc1f;font-size:inherit;font-weight:700;cursor:pointer}
 @media (min-width:681px){ .chtoast{bottom:24px} }
 @media (max-width:680px){
   /* Swipe to log, on a park's page and on Log only (Carter, 2026-10-31: on

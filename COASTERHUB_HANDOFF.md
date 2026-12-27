@@ -7583,4 +7583,6 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 
 2026-12-27: on Visits, a year-only line sits at the bottom of its year and a month-only line at the bottom of its month (Carter: "Put the 2026 all the way at the bottom so the start of the year"). It was on top for one evening.
 
-2026-12-27: the yearly Passport is called "Coaster Hub Wrapped" on the profile and the story picture (Carter: "rename it Coaster Hub Wrapped ... everywhere"). The code and ?story=passport keep the old word. The card title carries no name, so it stays on one line on a phone.
+2026-12-27: the yearly Passport is called "Coaster Hub Wrapped" on the profile and the story picture (Carter: "rename it Coaster Hub Wrapped ... everywhere"). The code and ?story=passport keep the old word. The card title carries no name, so it stays on one line on a phone. Same evening it became two lines: "Coaster Hub Wrapped" over "2026 year in review" ("Carter’s 2026 year in review" on the picture).
+
+2026-12-27: Import's unmatched lines are headed "Pending", not "Sent to Coaster Hub" (a rider asked what that meant; Carter: "'Sent' is just bad"). Each has Remove: FIXES keeps 0 for that line, so it stays gone on a re-read or a saved list, and its `import_misses` row is deleted.

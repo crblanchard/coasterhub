@@ -12,7 +12,7 @@
 <base href="/">
 <title>Profile — Coaster Hub</title>
 <meta name="description" content="Interactive roller coaster count statistics.">
-<link rel="stylesheet" href="/style.css?v=20261226j">
+<link rel="stylesheet" href="/style.css?v=20261227a">
 <link rel="stylesheet" href="/lists.css?v=20261227a">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
@@ -42,7 +42,7 @@
   .season{padding:20px 22px 18px;border-radius:18px;color:#fff;background-color:#0d1c40;
     background-image:linear-gradient(160deg,#0a1431 0%,#15326b 58%,#5a3a78 100%)}
   .season .shd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0 0 14px}
-  #content .season .shd h2{margin:0;font-size:1.1rem;color:#fff}
+  #content .season .shd h2{margin:0;flex:1 0 100%;font-size:1.1rem;color:#fff}
   .season .shd span{color:rgba(255,255,255,.82);font-size:.82rem;font-weight:600;white-space:nowrap}
   .season .big b{display:block;font-family:var(--display);font-weight:850;font-stretch:112%;font-size:4.2rem;line-height:1;letter-spacing:-.03em;color:#ffd02e;font-variant-numeric:tabular-nums}
   .season .big span{display:block;margin-top:6px;font-size:1rem;font-weight:700}
@@ -400,7 +400,7 @@
   <div class="people" id="people"></div>
 </div></header>
 
-<script src="/profile-head.js?v=20261227a"></script>
+<script src="/profile-head.js?v=20261227b"></script>
 
 
 <!-- Rider copy (critique, 2026-10-02). It used to explain running a local web
@@ -1109,8 +1109,8 @@ function render(s){
     if(top && Object.keys(parkDays[top]).length>1) lines.push('Most visited in '+Y+': '+plink(top)+' &middot; '+Object.keys(parkDays[top]).length+' days');
     if(newParks) lines.push('<b>'+newParks+'</b> first-time park'+(newParks===1?'':'s'));
     var last=Object.keys(days).sort().pop();
-    document.getElementById('season').innerHTML='<div class="shd"><h2>'+Y+' Coaster Hub Wrapped</h2>'
-      +'<span>'+(done?'':'Last day '+fmt(last))+'</span></div>'
+    document.getElementById('season').innerHTML='<div class="shd"><h2>Coaster Hub Wrapped</h2><span class="ysub">'+Y+' year in review</span>'
+      +(done?'':'<span>Last day '+fmt(last)+'</span>')+'</div>'
       // Rides lead, as on /stats; new credits when no ride counts are kept.
       +(function(){ var lead=has.activity?1:0, w=figs[lead], cell=function(f){ return '<b>'+nf2(f[0])+'</b><span>'+(f[0]===1?f[2]:f[1]).toLowerCase()+'</span>'; };
         return '<div class="scols"><div><div class="big"><b>'+nf2(w[0])+'</b><span>'+(w[0]===1?w[2]:w[1]).toLowerCase()+' in '+Y+'</span></div><div class="sfig">'

@@ -1238,6 +1238,17 @@ async function main() {
     db.exec("DELETE FROM rides WHERE user_slug IN ('rider','boss')");
     for (const [u, c, d] of [["rider", ca, "'2026-05-01'"], ["rider", ca, "'2026-05-02'"], ["rider", ca, "'2026-05-02'"], ["rider", cb, "'2026-05-02'"], ["boss", ca, "NULL"], ["boss", ca, "'2026-06-01'"], ["boss", cb, "'2999-01-01'"]])
       db.exec("INSERT INTO rides (user_slug, coaster_id, d) VALUES ('" + u + "', " + c + ", " + d + ")");
+    // Unmatched import lines, and Remove (2026-12-27).
+    {
+      db.exec(readFileSync(join(ROOT, "migrations", "618-import-misses.sql"), "utf8"));
+      const M = (cookie, body) => callNoPassword(db, "POST", "/api/import-misses", { cookie, body }), left = () => rows(db, "SELECT user_slug, name FROM import_misses ORDER BY user_slug, name").map(x => x.user_slug + ":" + x.name).join();
+      const l = [{ n: "Zed", p: "Nowhere", t: "Nowhere" }, { n: "Ypsilon", p: "", t: "" }];
+      await M(rider, { lines: l }); await M(boss, { lines: l });
+      await M(rider, { lines: [l[1]], gone: [l[0]] });
+      check("a removed import line leaves the review list, for that rider only", left() === "boss:Ypsilon,boss:Zed,rider:Ypsilon", left());
+      await M(rider, { lines: l, gone: [] });
+      check("...and Undo puts it back", left() === "boss:Ypsilon,boss:Zed,rider:Ypsilon,rider:Zed", left());
+    }
     // Imported lists, kept until they are on the count (650).
     {
       const L = (method, cookie, body, q) => callNoPassword(db, method, "/api/import-list" + (q || ""), { cookie, body });
