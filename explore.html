@@ -158,7 +158,6 @@
        Signed in only; each tab shows five, Show more adds five. -->
   <div id="sug_wrap" hidden>
     <div class="ptabs" id="ptabs" role="tablist"></div>
-    <p class="sugsub" id="psub"></p>
     <div class="riderlist suglist" id="sug"></div>
     <button type="button" class="pmore" id="pmore" hidden>Show more</button>
   </div>
@@ -222,10 +221,10 @@ CoasterHub.fetchUsers().then(function(){
       var nf=function(n){ return Number(n||0).toLocaleString(); };
       var ranked=function(u){ return (by[u.slug]||{}).ranked||0; };
       var TABS=[
-        { k:'mutual', t:'Mutual friends', sub:'Followed by people you follow.',
+        { k:'mutual', t:'Mutual friends',
           list:users.filter(function(u){ return !mine[u.slug]&&mut[u.slug]>0; }).sort(function(a,b){ return mut[b.slug]-mut[a.slug]||ranked(b)-ranked(a); }),
           why:function(u){ return '<b>'+mut[u.slug]+' mutual friend'+(mut[u.slug]>1?'s':'')+'</b>'+(fans[u.slug]?' &middot; follows you':''); } },
-        { k:'fans', t:'Follow you', sub:'They follow you; follow them back.',
+        { k:'fans', t:'Follow you',
           list:users.filter(function(u){ return fans[u.slug]&&!mine[u.slug]; }).sort(function(a,b){ return (mut[b.slug]||0)-(mut[a.slug]||0)||ranked(b)-ranked(a); }),
           why:function(u){ return '<b>Follows you</b>'+(mut[u.slug]?' &middot; '+mut[u.slug]+' mutual':''); } }
       ].filter(function(t){ return t.list.length; });
@@ -235,7 +234,6 @@ CoasterHub.fetchUsers().then(function(){
       function draw(){
         var T=tab();
         $('ptabs').innerHTML=TABS.map(function(t){ return '<button type="button" role="tab" data-k="'+t.k+'" class="'+(t.k===cur?'on':'')+'" aria-selected="'+(t.k===cur)+'">'+t.t+'<i>'+nf(t.list.length)+'</i></button>'; }).join('');
-        $('psub').textContent=T.sub;
         $('sug').innerHTML=T.list.slice(0,shown).map(function(u){ var x=by[u.slug]||{};
           var pic=u.avatar?'<span class="av" style="background-image:url(/avatars/'+encodeURIComponent(u.avatar)+')"></span>':'<span class="av" style="'+CoasterHub.tint(u.slug)+'">'+E((u.name||'?').charAt(0).toUpperCase())+'</span>';
           return '<div class="sugrow"><a class="riderrow" href="'+CoasterHub.userPageHref(u.slug,'profile')+'">'+pic

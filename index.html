@@ -1176,7 +1176,7 @@ Promise.all([CoasterHub.fetchSummary(), CoasterHub.globalTally()]).then(function
   if (!rides) return;
   var ranked = Object.keys(r[1] || {}).length, el = document.getElementById('sitenums');
   var tile = function(n, l, h){ return '<' + (h ? 'a href="' + h + '"' : 'div') + ' class="tile"><b>' + n.toLocaleString() + '</b><span>' + l + '</span></' + (h ? 'a' : 'div') + '>'; };
-  el.innerHTML = tile(rides, 'rides logged') + (ranked ? tile(ranked, 'coasters ranked', '/rankings') : '') + tile(sum.length, 'riders', '/users');
+  el.innerHTML = tile(rides, 'rides logged', '/stats') + (ranked ? tile(ranked, 'coasters ranked', '/stats') : '') + tile(sum.length, 'riders', '/users');
   el.hidden = false;
 }).catch(function(){ /* no card */ });
 
