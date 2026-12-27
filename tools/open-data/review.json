@@ -647,6 +647,17 @@
 "status": null
 },
 {
+"name": "Badaling Pulley Car Rail",
+"park": "Great Wall of Badaling",
+"refs": [
+{
+"ref": "way/1250479607",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "Kolejka grawitacyjna",
 "park": "Górka Szczęśliwicka",
 "refs": [
@@ -856,17 +867,6 @@
 "status": null
 },
 {
-"name": "Raupenbahn",
-"park": "Karls Erlebnis-Dorf Loxstedt",
-"refs": [
-{
-"ref": "node/12921111386",
-"source": "osm"
-}
-],
-"status": null
-},
-{
 "name": "Erdbeer-Raupenbahn",
 "park": "Karls Erlebnis-Dorf Rövershagen",
 "refs": [
@@ -964,6 +964,17 @@
 }
 ],
 "status": null
+},
+{
+"name": "Little Dipper",
+"park": "Lake Winnepesaukah",
+"refs": [
+{
+"ref": "Little Dipper (Lake Winnepesaukah)",
+"source": "coasterpedia"
+}
+],
+"status": "defunct"
 },
 {
 "name": "Unknown",
@@ -1469,6 +1480,17 @@
 "status": null
 },
 {
+"name": "Pipe Mountain Coaster",
+"park": "Revelstoke Mountain Resort",
+"refs": [
+{
+"ref": "node/4335834786",
+"source": "osm"
+}
+],
+"status": null
+},
+{
 "name": "TNT Train",
 "park": "Safari Park (Pombia)",
 "refs": [
@@ -1731,6 +1753,17 @@
 },
 {
 "name": "Roller Coaster",
+"park": "Suối Tiên Theme Park",
+"refs": [
+{
+"ref": "Q7361018",
+"source": "wikidata"
+}
+],
+"status": null
+},
+{
+"name": "Roller Coaster",
 "park": "Taesongsan Funfair",
 "refs": [
 {
@@ -1768,6 +1801,17 @@
 "refs": [
 {
 "ref": "way/1350620262",
+"source": "osm"
+}
+],
+"status": null
+},
+{
+"name": "The Roller Coaster",
+"park": "Tivoli Gardens",
+"refs": [
+{
+"ref": "way/205605183",
 "source": "osm"
 }
 ],
@@ -2029,17 +2073,6 @@
 }
 ],
 "status": null
-},
-{
-"name": "Draky",
-"park": "Zoomarine (Pomezia)",
-"refs": [
-{
-"ref": "Draky (Zoomarine)",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
 }
 ],
 "new_parks": [
@@ -2189,28 +2222,6 @@
 "closed_only": false,
 "coasters": [
 {
-"name": "Dream Coaster",
-"refs": [
-{
-"ref": "Dream Coaster (Dream City)",
-"source": "coasterpedia"
-}
-],
-"status": "operating"
-}
-],
-"country": "Iraq",
-"lat": 36.85611,
-"location": "Duhok, Dohuk",
-"lon": 42.98194,
-"park": "Dream City",
-"pin": null,
-"region": "Iraq"
-},
-{
-"closed_only": false,
-"coasters": [
-{
 "name": "Alpine Toboggan Slide",
 "refs": [
 {
@@ -2336,6 +2347,28 @@
 "park": "Grünbergflitzer Gmunden",
 "pin": "town",
 "region": "Austria"
+},
+{
+"closed_only": false,
+"coasters": [
+{
+"name": "Toboggan",
+"refs": [
+{
+"ref": "Toboggan (Huaycha Centro Recreativo)",
+"source": "coasterpedia"
+}
+],
+"status": "operating"
+}
+],
+"country": "Peru",
+"lat": -11.94807,
+"location": "Mito",
+"lon": -75.32626,
+"park": "Huaycha Centro Recreativo",
+"pin": null,
+"region": "Peru"
 },
 {
 "closed_only": false,
@@ -2735,28 +2768,6 @@
 "closed_only": false,
 "coasters": [
 {
-"name": "Eurofighter",
-"refs": [
-{
-"ref": "Zoosafari Fasanolandia#Eurofighter",
-"source": "coasterpedia"
-}
-],
-"status": "Operating"
-}
-],
-"country": "Italy",
-"lat": 40.83443,
-"location": "Fasano, Apulia",
-"lon": 17.3584,
-"park": "Zoosafari Fasalondia",
-"pin": "town",
-"region": "Italy"
-},
-{
-"closed_only": false,
-"coasters": [
-{
 "name": "Tàu Lộn Vòng Siêu Tốc",
 "refs": [
 {
@@ -2999,38 +3010,6 @@
 "closed_only": true,
 "coasters": [
 {
-"name": "Looping Star",
-"refs": [
-{
-"ref": "Freizeitpark Kirchhorst#Looping Star",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-},
-{
-"name": "Marienkäferbahn",
-"refs": [
-{
-"ref": "Freizeitpark Kirchhorst#Marienkäferbahn",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-}
-],
-"country": "Germany",
-"lat": 52.45,
-"location": "Isernhagen, Lower Saxony",
-"lon": 9.925,
-"park": "Freizeitpark Kirchhorst",
-"pin": "wikidata Q19962434",
-"region": "Germany"
-},
-{
-"closed_only": true,
-"coasters": [
-{
 "name": "Wild Mouse",
 "refs": [
 {
@@ -3070,28 +3049,6 @@
 "park": "Golden City",
 "pin": null,
 "region": "Russia"
-},
-{
-"closed_only": true,
-"coasters": [
-{
-"name": "Strawberry Junior Coaster",
-"refs": [
-{
-"ref": "Golden Palm Resort#Strawberry Junior Coaster",
-"source": "coasterpedia"
-}
-],
-"status": "Closed"
-}
-],
-"country": "UK",
-"lat": 53.22856,
-"location": "Chapel St. Leonards, Lincolnshire, England",
-"lon": 0.33103,
-"park": "Golden Palm Resort",
-"pin": "town",
-"region": "United Kingdom"
 },
 {
 "closed_only": true,
@@ -4506,14 +4463,14 @@
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Särkänniemi | Elitch Gardens Theme Park",
+"park": "Elitch Gardens Theme Park | Särkänniemi",
 "ref": "Q1135493"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Half Pipe",
-"park": "Särkänniemi | Elitch Gardens Theme Park",
+"park": "Elitch Gardens Theme Park | Särkänniemi",
 "ref": "Q1135493"
 },
 {
@@ -6109,7 +6066,7 @@
 "lat": 48.8668,
 "lon": 2.77642,
 "name": "RC Racer",
-"park": "Toy Story Playland (Disney Adventure World) | RC Racer | Disney Adventure World",
+"park": "RC Racer | Toy Story Playland (Disney Adventure World) | Disney Adventure World",
 "ref": "Q140363359"
 },
 {
@@ -6305,7 +6262,7 @@
 "lat": 34.4246,
 "lon": -118.596,
 "name": "Flashback",
-"park": "Six Flags Great America | Six Flags Magic Mountain | Six Flags Over Georgia",
+"park": "Six Flags Great America | Six Flags Over Georgia | Six Flags Magic Mountain",
 "ref": "Q1427260"
 },
 {
@@ -6599,14 +6556,14 @@
 "lat": 28.359417,
 "lon": -81.560694,
 "name": "Rock 'n' Roller Coaster Starring Aerosmith",
-"park": "Disney Adventure World | Disney's Hollywood Studios",
+"park": "Disney's Hollywood Studios | Disney Adventure World",
 "ref": "Q1502476"
 },
 {
 "lat": 28.359417,
 "lon": -81.560694,
 "name": "Rock 'n' Roller Coaster Starring Aerosmith",
-"park": "Disney Adventure World | Disney's Hollywood Studios",
+"park": "Disney's Hollywood Studios | Disney Adventure World",
 "ref": "Q1502476"
 },
 {
@@ -7383,7 +7340,7 @@
 "lat": 51.202178,
 "lon": 4.910138,
 "name": "Oki Doki",
-"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
+"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
 "ref": "Q1777551"
 },
 {
@@ -7523,7 +7480,7 @@
 "lat": 51.64833,
 "lon": 5.050972,
 "name": "Baron 1898",
-"park": "Efteling | Efteling | Kaatsheuvel",
+"park": "Efteling | Kaatsheuvel | Efteling",
 "ref": "Q18285730"
 },
 {
@@ -7838,14 +7795,14 @@
 "lat": null,
 "lon": null,
 "name": "Q19765421",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q19765421"
 },
 {
 "lat": null,
 "lon": null,
 "name": "Q19765769",
-"park": "Bobbejaanland | Bobbejaanland | Lichtaart",
+"park": "Bobbejaanland | Lichtaart | Bobbejaanland",
 "ref": "Q19765769"
 },
 {
@@ -9938,7 +9895,7 @@
 "lat": 33.8153,
 "lon": -117.919,
 "name": "Gadget's Go Coaster",
-"park": "Tokyo Disneyland | Disneyland",
+"park": "Disneyland | Tokyo Disneyland",
 "ref": "Q3094227"
 },
 {
@@ -10169,7 +10126,7 @@
 "lat": null,
 "lon": null,
 "name": "Greezed Lightnin'",
-"park": "Joyland Amusement Park | Six Flags AstroWorld",
+"park": "Six Flags AstroWorld | Joyland Amusement Park",
 "ref": "Q3353664"
 },
 {
@@ -12486,7 +12443,7 @@
 "lat": 43.182194,
 "lon": 10.545028,
 "name": "Freestyle",
-"park": "Canada's Wonderland | Cavallino Matto",
+"park": "Cavallino Matto | Canada's Wonderland",
 "ref": "Q7537977"
 },
 {
@@ -13752,1185 +13709,142 @@
 ],
 "suggestions": [
 {
-"coaster_id": 1387,
-"reason": "tagged with the same Wikidata item",
-"ref": "way/205605183",
-"score": 1.0,
-"source": "osm"
-},
-{
-"coaster_id": 122,
-"reason": "similar name, at the park",
-"ref": "New Texas Giant",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 164,
-"reason": "similar name, at the park",
-"ref": "Medusa Steel Coaster",
-"score": 0.99,
-"source": "enwiki"
-},
-{
 "coaster_id": 453,
 "reason": "similar name, at the park",
 "ref": "Thunderbolt (Six Flags New England)",
 "score": 0.99,
-"source": "enwiki"
+"source": "dewiki"
 },
 {
-"coaster_id": 453,
-"reason": "similar name, within 5 km",
-"ref": "Q1127968",
-"score": 0.99,
-"source": "wikidata"
-},
-{
-"coaster_id": 1091,
+"coaster_id": 1647,
 "reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 1387,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1843)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1387,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1887)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1387,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1902)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1387,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1914)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 1387,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli)",
+"ref": "Tivoli (Achterbahnmodell)#Kikkerachtbaan#Duinrell",
 "score": 0.99,
 "source": "dewiki"
 },
 {
-"coaster_id": 2258,
+"coaster_id": 2139,
 "reason": "similar name, at the park",
-"ref": "EuroLoop",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 2259,
-"reason": "similar name, at the park",
-"ref": "Eurospeed",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 2843,
-"reason": "similar name, at the park",
-"ref": "Fiesta Express (Festilandia Sould Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3615,
-"reason": "similar name, at the park",
-"ref": "Leap the Dips (Forest Park, 1919)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3756,
-"reason": "similar name, at the park",
-"ref": "Cyclone (Palisades Amusement Park, 1945)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3826,
-"reason": "similar name, at the park",
-"ref": "Wildcat (Rocky Point Park, 1958)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 3992,
-"reason": "similar name, at the park",
-"ref": "Junior Coaster#Gadget's Go Coaster#Tokyo Disneyland",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 3992,
-"reason": "similar name, at the park",
-"ref": "Lijst van Vekoma-achtbanen#Gadget's Go Coaster#Tokyo Disneyland",
+"ref": "Lijst van Vekoma-achtbanen#Boomerang#E-World",
 "score": 0.99,
 "source": "nlwiki"
-},
-{
-"coaster_id": 4018,
-"reason": "similar name, at the park",
-"ref": "Big Dipper (Barry's Amusements)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4018,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4018,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4018,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper##",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4084,
-"reason": "similar name, within 5 km",
-"ref": "Q15047501",
-"score": 0.99,
-"source": "wikidata"
-},
-{
-"coaster_id": 4503,
-"reason": "similar name, at the park",
-"ref": "Roller Coaster (Playland Park, Houston)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4504,
-"reason": "similar name, within 5 km",
-"ref": "City Jet (Gillian's Wonderland Pier)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4776,
-"reason": "similar name, at the park",
-"ref": "Casino Pier#Wild Mouse#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4776,
-"reason": "similar name, at the park",
-"ref": "Casino Pier#Wild Mouse##",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4776,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#Wild Mouse#Casino Pier Beech Bend",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 4817,
-"reason": "similar name, at the park",
-"ref": "Dragon (Fantasy Island)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4817,
-"reason": "similar name, at the park",
-"ref": "Fantasy Island Amusement Park#Dragon",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5097,
-"reason": "similar name, at the park",
-"ref": "Affen- und Vogelpark#Butterfly II",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5139,
-"reason": "similar name, at the park",
-"ref": "Zoomarine (Italy)#Squalotto",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5249,
-"reason": "similar name, at the park",
-"ref": "DandiLion Park#Wild Mouse",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5445,
-"reason": "similar name, at the park",
-"ref": "Kumdori Land#Kumdori Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5481,
-"reason": "similar name, at the park",
-"ref": "Dragon (Fantasy Island)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5481,
-"reason": "similar name, at the park",
-"ref": "Niagara Amusement Park and Splash World#Dragon",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5516,
-"reason": "similar name, at the park",
-"ref": "Playland Park (USA-New York-Rye)#Whirlwind",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5652,
-"reason": "similar name, at the park",
-"ref": "Chiba Zoological Park#Go Go Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5845,
-"reason": "similar name, at the park",
-"ref": "West Midland Safari Park#Cobra",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5882,
-"reason": "similar name, within 5 km",
-"ref": "Kiddieland Portrush#Roller Coaster",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7074,
-"reason": "similar name, within 5 km",
-"ref": "EuroLoop",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7075,
-"reason": "similar name, within 5 km",
-"ref": "Eurospeed",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7078,
-"reason": "similar name, at the park",
-"ref": "Bobbahn (Achterbahn)#Flying Turns#Forest Park Highlands Amusement Park",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 7078,
-"reason": "similar name, at the park",
-"ref": "Bobsled roller coaster#Flying Turns#Forest Park",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7079,
-"reason": "similar name, at the park",
-"ref": "Bobbahn (Achterbahn)#Flying Turns#Forest Park Highlands Amusement Park",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 7079,
-"reason": "similar name, at the park",
-"ref": "Bobsled roller coaster#Flying Turns#Forest Park",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7085,
-"reason": "similar name, at the park",
-"ref": "City Jet (Gillian's Wonderland Pier)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7144,
-"reason": "similar name, at the park",
-"ref": "Z40#Unknown#Tivoli Park",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 7150,
-"reason": "similar name, at the park",
-"ref": "West Midland Safari Park#Cobra",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7161,
-"reason": "similar name, at the park",
-"ref": "Boomerang (roller coaster)#Turbo Dino (角龙战车)#Zigong Fantawild Dinosaur Kingdom",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7169,
-"reason": "similar name, at the park",
-"ref": "Space Mountain (Disneyland Park; opened 1977)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7169,
-"reason": "similar name, at the park",
-"ref": "Space Mountain (Disneyland)",
-"score": 0.99,
-"source": "enwiki"
 },
 {
 "coaster_id": 7231,
 "reason": "similar name, at the park",
-"ref": "Kikker8baan",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7239,
-"reason": "similar name, at the park",
-"ref": "Fiesta Express (Festilandia Sould Park)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7319,
-"reason": "similar name, at the park",
-"ref": "Skyline Park (Germany)#Butterfly#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7320,
-"reason": "similar name, at the park",
-"ref": "Tolk-Schau#Butterfly#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7321,
-"reason": "similar name, at the park",
-"ref": "Butterfly (Erlebnispark Schloss Thurn; opened 1993)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7322,
-"reason": "similar name, at the park",
-"ref": "Affen- und Vogelpark#Butterfly II",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7366,
-"reason": "similar name, at the park",
-"ref": "Big Dipper (Luna Park Sydney, 2021)",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7372,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#Wild Mouse#Beech Bend",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7372,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#Wild Mouse#Casino Pier Beech Bend",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7378,
-"reason": "similar name, at the park",
-"ref": "List of Arrow Dynamics rides#Montaña Rusa#Salitre Magico",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7485,
-"reason": "similar name, at the park",
-"ref": "Junior Coaster#Pine Tree Rocket / 飞跃狗熊岭#Oriental Heritage (Mianyang)",
+"ref": "Force (Achterbahnmodell)#Kikker8baan#Duinrell",
 "score": 0.99,
 "source": "dewiki"
-},
-{
-"coaster_id": 7557,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Salthill#Wild Mouse#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7570,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1843)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7570,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1887)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7570,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1902)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7570,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1914)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7570,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli)",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 7571,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1843)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7571,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1887)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7571,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1902)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7571,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1914)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7571,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli)",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 7572,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1843)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7572,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1887)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7572,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1902)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7572,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli Gardens; opened 1914)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7572,
-"reason": "similar name, at the park",
-"ref": "Rutschebanen (Tivoli)",
-"score": 0.99,
-"source": "dewiki"
-},
-{
-"coaster_id": 7573,
-"reason": "similar name, at the park",
-"ref": "Racer (Kennywood; 1910)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7581,
-"reason": "similar name, at the park",
-"ref": "Roller Coaster (Playland)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7582,
-"reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7587,
-"reason": "similar name, at the park",
-"ref": "Kiddie Coaster (Wild Waves Theme & Water Park; closed 1996)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7591,
-"reason": "similar name, at the park",
-"ref": "Wild Kitty (Frontier City; opened 1991)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7597,
-"reason": "similar name, at the park",
-"ref": "Big Dipper (Barry's Amusements)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7597,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7597,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7597,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper##",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7598,
-"reason": "similar name, at the park",
-"ref": "Big Dipper (Barry's Amusements)",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7598,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7598,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7598,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Big Dipper##",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7599,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Looping Dipper",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7601,
-"reason": "similar name, at the park",
-"ref": "Crescent Park#Comet#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7602,
-"reason": "similar name, at the park",
-"ref": "Casino Pier#Wild Mouse#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7602,
-"reason": "similar name, at the park",
-"ref": "Casino Pier#Wild Mouse##",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7602,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#Wild Mouse#Casino Pier Beech Bend",
-"score": 0.99,
-"source": "enwiki"
-},
-{
-"coaster_id": 7604,
-"reason": "similar name, within 5 km",
-"ref": "Fun Land (UK)#Dragon",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7604,
-"reason": "similar name, within 5 km",
-"ref": "Fun Land (UK)#Dragon#",
-"score": 0.99,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7568,
-"reason": "similar name, within 5 km",
-"ref": "node/8155072354",
-"score": 0.96,
-"source": "osm"
-},
-{
-"coaster_id": 5,
-"reason": "carries a former name, at the park",
-"ref": "Junior Coaster#Chip & Dale’s Gadget Coaster#Disneyland",
-"score": 0.95,
-"source": "dewiki"
-},
-{
-"coaster_id": 5,
-"reason": "carries a former name, at the park",
-"ref": "Lijst van Vekoma-achtbanen#Chip & Dale’s Gadget Coaster#Disneyland",
-"score": 0.95,
-"source": "nlwiki"
-},
-{
-"coaster_id": 2203,
-"reason": "carries a former name, at the park",
-"ref": "List of Arrow Dynamics rides#Montaña Rusa#Salitre Magico",
-"score": 0.95,
-"source": "enwiki"
-},
-{
-"coaster_id": 7175,
-"reason": "similar name, at the park",
-"ref": "New Texas Giant",
-"score": 0.92,
-"source": "enwiki"
-},
-{
-"coaster_id": 5,
-"reason": "one of several candidates",
-"ref": "Junior Coaster#Gadget's Go Coaster#Tokyo Disneyland",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 5,
-"reason": "one of several candidates",
-"ref": "Lijst van Vekoma-achtbanen#Gadget's Go Coaster#Tokyo Disneyland",
-"score": 0.9,
-"source": "nlwiki"
 },
 {
 "coaster_id": 453,
-"reason": "one of several candidates",
-"ref": "Q1147558",
-"score": 0.9,
-"source": "wikidata"
-},
-{
-"coaster_id": 1715,
-"reason": "similar name, within 5 km",
-"ref": "way/751320090",
-"score": 0.9,
-"source": "osm"
-},
-{
-"coaster_id": 2765,
-"reason": "one of several candidates",
-"ref": "Zoomarine (Italy)#Squalotto",
-"score": 0.9,
+"reason": "carries a former name, at the park",
+"ref": "Cyclone (Six Flags New England)",
+"score": 0.95,
 "source": "coasterpedia"
 },
 {
-"coaster_id": 3163,
-"reason": "one of several candidates",
-"ref": "Boomerang (Achterbahn)#Unknown#Tivoli (Las Palmas)",
-"score": 0.9,
+"coaster_id": 453,
+"reason": "carries a former name, at the park",
+"ref": "Thunderbolt (Six Flags New England)",
+"score": 0.95,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 1639,
+"reason": "carries a former name, at the park",
+"ref": "Lijst van Vekoma-achtbanen#MP-Xpress#Movie Park Germany",
+"score": 0.95,
+"source": "nlwiki"
+},
+{
+"coaster_id": 1647,
+"reason": "carries a former name, at the park",
+"ref": "Force (Achterbahnmodell)#Kikker8baan#Duinrell",
+"score": 0.95,
 "source": "dewiki"
 },
 {
 "coaster_id": 4571,
-"reason": "one of several candidates",
+"reason": "carries a former name, at the park",
+"ref": "Cyclone (Six Flags New England)",
+"score": 0.95,
+"source": "coasterpedia"
+},
+{
+"coaster_id": 4571,
+"reason": "carries a former name, at the park",
 "ref": "Thunderbolt (Six Flags New England)",
-"score": 0.9,
-"source": "enwiki"
-},
-{
-"coaster_id": 4820,
-"reason": "one of several candidates",
-"ref": "Boomerang (roller coaster)#Turbo Dino (角龙战车)#Zigong Fantawild Dinosaur Kingdom",
-"score": 0.9,
-"source": "enwiki"
-},
-{
-"coaster_id": 5882,
-"reason": "one of several candidates",
-"ref": "Curry's Fun Park Portrush#Looping Dipper",
-"score": 0.9,
+"score": 0.95,
 "source": "coasterpedia"
 },
 {
-"coaster_id": 7065,
+"coaster_id": 50,
 "reason": "one of several candidates",
-"ref": "Chiba Zoological Park#Go Go Coaster",
+"ref": "Lijst van Vekoma-achtbanen#Boomerang#E-World",
 "score": 0.9,
-"source": "coasterpedia"
+"source": "nlwiki"
 },
 {
-"coaster_id": 7067,
+"coaster_id": 1957,
 "reason": "one of several candidates",
-"ref": "DandiLion Park#Wild Mouse",
+"ref": "Q11704022",
 "score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7096,
-"reason": "one of several candidates",
-"ref": "Kumdori Land#Kumdori Coaster",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7127,
-"reason": "one of several candidates",
-"ref": "Playland Park (USA-New York-Rye)#Whirlwind",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7144,
-"reason": "one of several candidates",
-"ref": "Boomerang (Achterbahn)#Unknown#Tivoli (Las Palmas)",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 7176,
-"reason": "one of several candidates",
-"ref": "Medusa Steel Coaster",
-"score": 0.9,
-"source": "enwiki"
+"source": "wikidata"
 },
 {
 "coaster_id": 7477,
 "reason": "one of several candidates",
-"ref": "way/577722315",
+"ref": "way/577910666",
 "score": 0.9,
 "source": "osm"
 },
 {
 "coaster_id": 7478,
 "reason": "one of several candidates",
-"ref": "way/577722315",
+"ref": "way/577910666",
 "score": 0.9,
 "source": "osm"
-},
-{
-"coaster_id": 7483,
-"reason": "one of several candidates",
-"ref": "Junior Coaster#Pine Tree Rocket#Oriental Heritage (Hubei)",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 7485,
-"reason": "one of several candidates",
-"ref": "Junior Coaster#Pine Tree Rocket#Oriental Heritage (Hubei)",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 7487,
-"reason": "one of several candidates",
-"ref": "Junior Coaster#Pine Tree Rocket#Oriental Heritage (Hubei)",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 7489,
-"reason": "one of several candidates",
-"ref": "Junior Coaster#Pine Tree Rocket#Oriental Heritage (Hubei)",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 7570,
-"reason": "one of several candidates",
-"ref": "way/205605183",
-"score": 0.9,
-"source": "osm"
-},
-{
-"coaster_id": 7570,
-"reason": "one of several candidates",
-"ref": "Q2177877",
-"score": 0.9,
-"source": "wikidata"
-},
-{
-"coaster_id": 7571,
-"reason": "one of several candidates",
-"ref": "way/205605183",
-"score": 0.9,
-"source": "osm"
-},
-{
-"coaster_id": 7571,
-"reason": "one of several candidates",
-"ref": "Q2177877",
-"score": 0.9,
-"source": "wikidata"
-},
-{
-"coaster_id": 7572,
-"reason": "one of several candidates",
-"ref": "way/205605183",
-"score": 0.9,
-"source": "osm"
-},
-{
-"coaster_id": 7572,
-"reason": "one of several candidates",
-"ref": "Q2177877",
-"score": 0.9,
-"source": "wikidata"
-},
-{
-"coaster_id": 7581,
-"reason": "one of several candidates",
-"ref": "Roller Coaster (Playland Park, Houston)",
-"score": 0.9,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7597,
-"reason": "one of several candidates",
-"ref": "Pinfari#Big Dipper#Barry’s Amusements",
-"score": 0.9,
-"source": "dewiki"
-},
-{
-"coaster_id": 7598,
-"reason": "one of several candidates",
-"ref": "Pinfari#Big Dipper#Barry’s Amusements",
-"score": 0.9,
-"source": "dewiki"
 },
 {
 "coaster_id": 7605,
 "reason": "one of several candidates",
-"ref": "node/11445322143",
+"ref": "node/11445322142",
 "score": 0.9,
 "source": "osm"
 },
 {
 "coaster_id": 7606,
 "reason": "one of several candidates",
-"ref": "node/11445322143",
+"ref": "node/11445322142",
 "score": 0.9,
 "source": "osm"
 },
 {
 "coaster_id": 7607,
 "reason": "one of several candidates",
-"ref": "node/11445322143",
+"ref": "node/11445322142",
 "score": 0.9,
 "source": "osm"
 },
 {
-"coaster_id": 7169,
+"coaster_id": 7231,
 "reason": "similar name, at the park",
-"ref": "Disneyland Paris#Hyperspace Mountain#Disneyland Park, Discoveryland",
-"score": 0.89,
-"source": "idwiki"
-},
-{
-"coaster_id": 1451,
-"reason": "similar name, within 5 km",
-"ref": "way/845451059",
-"score": 0.87,
-"source": "osm"
-},
-{
-"coaster_id": 4018,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Dipper",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 4018,
-"reason": "similar name, at the park",
-"ref": "Pinfari#Barry’s Big Dipper#Barry’s Amusements",
+"ref": "Tivoli (Achterbahnmodell)#Kikkerachtbaan#Duinrell",
 "score": 0.85,
 "source": "dewiki"
 },
 {
-"coaster_id": 5212,
-"reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 5272,
-"reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 5422,
-"reason": "similar name, at the park",
-"ref": "Hydro Adventures#Galaxy 500 Coaster",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 5647,
-"reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 6148,
-"reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 6601,
-"reason": "similar name, at the park",
-"ref": "Dragon Coaster (Playland)",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 6618,
-"reason": "similar name, at the park",
-"ref": "Tidal Wave (Adventure Island USA)",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7148,
-"reason": "similar name, at the park",
-"ref": "Q1609030",
-"score": 0.85,
-"source": "wikidata"
-},
-{
-"coaster_id": 7170,
-"reason": "similar name, at the park",
-"ref": "Launched Loop#Lightnin' Loops (obere Anlage)#Six Flags Great Adventure",
-"score": 0.85,
-"source": "dewiki"
-},
-{
-"coaster_id": 7244,
-"reason": "similar name, at the park",
-"ref": "Sandspit Cavendish Beach#Mini Cyclone Roller Coaster",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7379,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#Wilde Maus Wilde Maus Wilde Maus Zig Zag#Freizeit-Land Geiselwind Sommerland Syd Toverland Walygator Parc",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 7394,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#Wilde Maus Wilde Maus Wilde Maus Zig Zag#Freizeit-Land Geiselwind Sommerland Syd Toverland Walygator Parc",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 7577,
-"reason": "similar name, at the park",
-"ref": "Inverted roller coaster#Storm - The Dragon Legend#Tusenfryd",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 7579,
-"reason": "similar name, at the park",
-"ref": "Wild mouse#New Wilder Wild Mouse Wild Mouse Wild Mouse#Lagoon Lagoon Fun Forest Amusement Park",
-"score": 0.85,
-"source": "enwiki"
-},
-{
-"coaster_id": 7597,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Dipper",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7597,
-"reason": "similar name, at the park",
-"ref": "Pinfari#Barry’s Big Dipper#Barry’s Amusements",
-"score": 0.85,
-"source": "dewiki"
-},
-{
-"coaster_id": 7598,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Dipper",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 7598,
-"reason": "similar name, at the park",
-"ref": "Pinfari#Barry’s Big Dipper#Barry’s Amusements",
-"score": 0.85,
-"source": "dewiki"
-},
-{
-"coaster_id": 7599,
-"reason": "similar name, at the park",
-"ref": "Curry's Fun Park Portrush#Dipper",
-"score": 0.85,
-"source": "coasterpedia"
-},
-{
-"coaster_id": 352,
+"coaster_id": 7724,
 "reason": "similar name, within 5 km",
-"ref": "way/770755216",
+"ref": "node/12921111386",
 "score": 0.8,
 "source": "osm"
 },
 {
-"coaster_id": 1450,
+"coaster_id": 7733,
 "reason": "similar name, within 5 km",
-"ref": "node/6503770883",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 3413,
-"reason": "similar name, within 5 km",
-"ref": "node/12207659536",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 3467,
-"reason": "similar name, within 5 km",
-"ref": "Q7361018",
-"score": 0.8,
-"source": "wikidata"
-},
-{
-"coaster_id": 3693,
-"reason": "similar name, within 5 km",
-"ref": "Q15047501",
-"score": 0.8,
-"source": "wikidata"
-},
-{
-"coaster_id": 4934,
-"reason": "similar name, within 5 km",
-"ref": "way/751320084",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 4935,
-"reason": "similar name, within 5 km",
-"ref": "way/751320084",
-"score": 0.8,
-"source": "osm"
-},
-{
-"coaster_id": 7576,
-"reason": "similar name, within 5 km",
-"ref": "node/6564644340",
+"ref": "way/1017203353",
 "score": 0.8,
 "source": "osm"
 }
