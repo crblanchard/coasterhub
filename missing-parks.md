@@ -497,3 +497,4 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
 - Pins ESTIMATED: Great Wall of Badaling (the sliding cars' exact spot), Esquilandia (pinned at La Aurora Zoo; the rider didn't say which of its Guatemala City parks).
 - Nothing found, need a screenshot: Undersea Adventure at Esplanade (no location at all), Corgi Sports Car at Fantawild Adventure (Tianjin), the manufacturer and dates of Badaling's Sliding Car (Left).
 - Pin ESTIMATED: Hefei Sunac Mall (migration 675).
+- Pins ESTIMATED (683): North Georgia State Fair, Paleontology Fantasy Park (Fenyuan, Taiwan), Panorama Mountain Resort, Parque Los Valentinos (Guadalajara), Revelstoke, Sonny Acres Farm, The Track in Destin, Xejuyup, Jellystone in Golden Valley NC.
