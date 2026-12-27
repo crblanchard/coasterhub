@@ -2339,8 +2339,10 @@ async function applyPostLaunch(env, acct, b, ctx, request) {
       if (!fact) return err(404, "that source has no value here");
       const num = ["h", "s", "l", "inv", "dur"].includes(f);
       const v = num ? +fact.value : fact.value;
-      const extra = f === "opened" ? ", openedPrec = ?" : f === "closed" ? ", closedPrec = ?" : "";
-      const binds = [v].concat(extra ? [fact.prec || precOf(fact.value)] : []).concat([id]);
+      // yr goes with the opening date: 29 rows had one without the other (679).
+      const yr = f === "opened" && /^\d{4}/.test(String(fact.value)) ? +String(fact.value).slice(0, 4) : null;
+      const extra = f === "opened" ? ", openedPrec = ?" + (yr ? ", yr = ?" : "") : f === "closed" ? ", closedPrec = ?" : "";
+      const binds = [v].concat(extra ? [fact.prec || precOf(fact.value)] : []).concat(yr ? [yr] : []).concat([id]);
       await env.DB.batch([
         env.DB.prepare("UPDATE coasters SET " + f + " = ?" + extra + " WHERE id = ?").bind(...binds),
         env.DB.prepare("INSERT OR REPLACE INTO coaster_sources (coaster_id, field, source, ref) VALUES (?, ?, ?, ?)").bind(id, f, s, fact.ref || null),

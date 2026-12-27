@@ -7590,3 +7590,5 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 2026-12-27: up to 200 rides of one coaster on one day (Carter: "make the max rides in one day 200 not 50"). The clamp is in the Worker twice (add, edit a day), log.html and import.html; keep the four the same.
 
 2026-12-27: Credits keeps its tab and the list's sort in history.state, so Back finds both (a friend of Carter's came back to "Park A-Z" over an A-Z list: the browser restores a select's label, not our sortKey). Any select whose value is copied into a variable has this problem; read the select when drawing instead.
+
+2026-12-27: Carter took about 80 "Use source" values unread; migration 679 checked each and put 28 back (reasons in its header). The clicks leave no log: find them by coaster_sources rowid (REPLACE gives new ones) and the old values in git history of coasters.json. What went wrong, for next time: a page about a park's OLDER ride of the same name linked to the newer one, a two-sided ride's stats taken from the wrong side, and "1975-1979" read as its first year. "Use source" on an opening date now sets yr too.
