@@ -72,6 +72,8 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo for your profile picture.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save your Coaster Hub picture to your photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a photo for your profile picture.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
