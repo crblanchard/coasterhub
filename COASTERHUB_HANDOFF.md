@@ -7580,3 +7580,5 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 - It replaces a lone undated tick like a dated ride does; a later day never replaces it; "Change ride count" and Merge leave it alone.
 - **667's swap is why the 63 was so high:** 46 of Keltan's new-for-2026 had an undated tick, taken out when they logged 2026 days.
   The tick was the only sign of an earlier ride. The rows are in `swapped_rides`.
+
+2026-12-27: on Visits, a year-only line sits at the bottom of its year and a month-only line at the bottom of its month (Carter: "Put the 2026 all the way at the bottom so the start of the year"). It was on top for one evening.

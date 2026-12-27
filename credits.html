@@ -676,13 +676,13 @@ function renderDays(rows){
   rows=rows.filter(function(r){return r.w;});
   var byDay={};
   rows.forEach(function(r){
-    // Rides with only a year (or month) are a line per park at that year's (or month's) end, which
-    // newest first is right under the year's heading (Carter, 2026-12-26: "make years/months show in
-    // visits list"; below its days it was pages down). "2019-99" sorts past every "2019-12-31".
-    var k=(r.d||r.a+'-99 '+r.park)+(COMBINED?('|'+(r.rider||'')):'');
+    // Rides with only a year (or month) are a line per park at the very bottom of that year (or
+    // month), its start (Carter, 2026-12-27; for a day they sat on top). "2019-00" sorts before
+    // every "2019-01-01".
+    var k=(r.d||r.a+'-00 '+r.park)+(COMBINED?('|'+(r.rider||'')):'');
     (byDay[k]=byDay[k]||[]).push(r);
   });
-  var when=function(k){ return byDay[k][0].d||byDay[k][0].a+'-99'; };
+  var when=function(k){ return byDay[k][0].d||byDay[k][0].a+'-00'; };
   var keys=Object.keys(byDay).sort(function(a,b){ var x=when(a), y=when(b); return x<y?1:x>y?-1:byDay[a][0].d?(a<b?1:-1):(a<b?-1:1); });   // date leads the key, so this is newest-first
   DAYKEYS=keys;
   var unit=rows.some(function(r){ return !r.d; })?'visit':'day';
