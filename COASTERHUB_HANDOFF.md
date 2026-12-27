@@ -6723,6 +6723,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   Carter then: "I want to do it with every fair. We just need more data" (690: Hull, Nottingham Goose Fair, The Hoppings, Kirkcaldy
   Links Market, Leeds Valentine's Fair). A fair no longer needs a park row: park.html, /fairs and search read the lineup. US state fairs
   have no year lists on Coasterpedia; next leads there are its South Florida Fair and Florida State Fair tables (opened/closed years).
+  Alameda County Fair (691) is the US sample: the fair's own ride list and ride-height PDF, plus local news, one year at a time.
+  Carter, same day: "try to populate every year if we can. Eventually I want to do a tracker where we show fair rides by year/what's
+  missing and showing". Not started; `fair_lineups` is its data, and a year with no rows is a gap, not a fair without coasters.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
   build it once there is more usage. **Started 2026-12-07** (Carter: "Android app
   time lets go"): app/android, android.yml (debug APK + .aab, signed once the

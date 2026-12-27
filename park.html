@@ -248,7 +248,10 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
 
   var meta=parks[PARK]||{};
   if(fairOnly) (LIST.fairs||[]).forEach(function(a){ if(a.f!==PARK) return;
-    if(!meta.city && a.w) meta.city=a.w; if(!meta.region && (parks[a.p]||{}).region) meta.region=parks[a.p].region; });
+    // "Pleasanton, California": the state is the fair's own, not its operator's (Ray Cammack of Arizona works Houston).
+    if(!meta.city && a.w){ var w=a.w.split(', '), st=w[1]; meta.city=w[0];
+      if(st) Object.keys(parks).some(function(k){ var g=parks[k].region||''; return (g===st || g.indexOf(st+', ')===0) && (meta.region=g); }); }
+    if(!meta.region && (parks[a.p]||{}).region) meta.region=parks[a.p].region; });
   // Every row here, then one per ride (a ride that ran here under several
   // names is one row: CoasterHub.collapseSamePark, Carter 2026-12-11).
   var allHere=LIST.coasters.filter(function(c){return c.park===PARK;});
@@ -302,7 +305,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   LINE=((LIST&&LIST.lineups)||[]).filter(function(x){ return x.f===PARK; }).map(function(x){
     return { c:x.c?byId(x.c):null, n:x.n, o:x.o||'', y:yearSet(x.y), part:!!x.p }; });
   var there=LINE.length ? LINE.map(function(x){ return x.c; }).filter(function(c,i,l){ return c && l.indexOf(c)===i; }) : mine;
-  CoasterHub.youStrip($('you'), there);
+  // Not for a fair by year: it counts these coasters wherever they were ridden (Zillerator at any of Butler's fairs), not visits to this one.
+  if(LINE.length) $('you').style.display='none'; else CoasterHub.youStrip($('you'), there);
   var open=mine.filter(CoasterHub.isLive).length;
   var gone=mine.filter(function(c){return c.closed;}).length;
   // The list heading used to add "· oldest opened 1990"; that went with the
