@@ -1,17 +1,21 @@
-/* Instagram story pictures of a rider's profile and their yearly Wrapped ("Passport" until 2026-12-27; the code still says passport)
+/* Pictures to save or share of a rider's profile and their yearly Wrapped ("Passport" until 2026-12-27; the code still says passport)
  * (Carter, 2026-12-22). Drawn on a 1080x1920 canvas on the phone, nothing is
  * uploaded. profile.html loads this only when somebody taps Share.
  *
- * A web page cannot open Instagram's story editor itself, so the button opens
- * the phone's share sheet with the picture attached (Instagram, then Story).
- * Android's app web view has no share sheet for pictures: there the same page
- * opens in a browser tab (?story=...), which has one. A computer saves it.
+ * Saved or shared anywhere (Carter, 2026-12-27: "so people can download photos
+ * instead of insta only"), tall for a story or 4:5 for a post. A page cannot put
+ * a picture in an iPhone's Photos itself: the share sheet's Save Image does.
+ * Neither app's web view can save one today (the iPhone app has no permission
+ * text for it before 1.0.3, Android's has no share sheet for pictures): there the
+ * same page opens in a browser tab (?story=...). Android and computers download.
  *
  * Instagram covers about the top 250px and bottom 340px with its own buttons:
  * keep words out of both. The skyline stands in the bottom one. */
 (function () {
   'use strict';
   var W = 1080, H = 1920;
+  // A post is the story's middle: its words already keep clear of the top 250px and bottom 340px.
+  var POST_TOP = 235, POST_H = 1350;
   var LOOK = {
     dark: { sky: ['#070b22', '#0d1233', '#241c50'], fg: '#f3f4f6', muted: '#a9b4c8', big: '#ffcc1f', panel: '#131d38', stub: '#1d2a4d', line: '#3b4a72',
       art: '/skyline-park-night.webp?v=2', logo: '/logo-word-dark.png?v=20261210a', stars: true },
@@ -43,8 +47,8 @@
     say(x, t.toUpperCase(), l, y, color, align);
     if ('letterSpacing' in x) x.letterSpacing = '0px';
   }
-  function backdrop(x, L, art, logo, lh, ly) {
-    var g = x.createLinearGradient(0, 0, 0, H);
+  function backdrop(x, L, art, logo, lh, ly, post) {
+    var y0 = post ? POST_TOP : 0, y1 = post ? POST_TOP + POST_H : H, g = x.createLinearGradient(0, y0, 0, y1);
     g.addColorStop(0, L.sky[0]); g.addColorStop(.62, L.sky[1]); g.addColorStop(1, L.sky[2]);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     if (L.stars) for (var i = 0, n = 7; i < 90; i++) {
@@ -52,7 +56,7 @@
       x.globalAlpha = .15 + (n % 50) / 100; x.fillStyle = '#fff'; x.beginPath(); x.arc(a, b, 1 + n % 3 * .7, 0, 7); x.fill();
     }
     x.globalAlpha = 1;
-    if (art) { var aw = 630, ah = aw * art.naturalHeight / art.naturalWidth; x.drawImage(art, W - aw - 10, H - ah, aw, ah); }
+    if (art && !post) { var aw = 630, ah = aw * art.naturalHeight / art.naturalWidth; x.drawImage(art, W - aw - 10, H - ah, aw, ah); }
     if (logo) { var lw = lh * logo.naturalWidth / logo.naturalHeight; x.drawImage(logo, (W - lw) / 2, ly, lw, lh); }
   }
   function face(x, d, pic, cx, cy, r) {
@@ -208,58 +212,81 @@
     address(x, d, L, Math.min(1562, t + h + 66));
   }
 
-  function draw(kind, d, theme) {
+  function draw(kind, d, theme, shape) {
     var L = LOOK[theme] || LOOK.dark, cv = document.createElement('canvas'), x = cv.getContext('2d');
-    cv.width = W; cv.height = H;
+    var post = shape === 'post';
+    cv.width = W; cv.height = post ? POST_H : H; if (post) x.translate(0, -POST_TOP);
     var fonts = document.fonts && document.fonts.load ? Promise.all([disp(40), body(40), body(40, 500), body(40, 700)].map(function (f) { return document.fonts.load(f, 'Aa09é'); })).catch(function () {}) : Promise.resolve();
     var pass = kind === 'passport';
     if (pass && d.shot === undefined) d.shot = shotOf(d.best);   // once for both looks
     return Promise.all([load(L.art), load(L.logo), d.avatar ? load('/avatars/' + encodeURIComponent(d.avatar)) : null, fonts, pass ? d.shot : null, pass ? load(LOOK.dark.art) : null]).then(function (r) {
-      backdrop(x, L, r[0], pass ? null : r[1], 78, 258);
+      backdrop(x, L, r[0], pass ? null : r[1], 78, 258, post);
       if (pass) drawPassport(x, d, L, r[2], r[1], r[4], r[5]); else drawProfile(x, d, L, r[2]);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { if (b) ok(b); else no(new Error('no picture')); }, 'image/png'); });
     });
   }
 
+  function plug(n) { return CoasterHub.inApp() && window.Capacitor.Plugins ? window.Capacitor.Plugins[n] : null; }
+  // Whether this app's web view may put a picture in Photos (Info.plist, 1.0.3).
+  function appSaves() {
+    var A = plug('App');
+    if (!A || !A.getInfo) return Promise.resolve(false);
+    return A.getInfo().then(function (i) { var v = String(i.version || '').split('.').map(Number); return v[0] > 1 || (v[0] === 1 && (v[1] > 0 || v[2] >= 3)); }).catch(function () { return false; });
+  }
   function open(kind, d) {
-    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', made = {}, blob = null, url = '';
-    var phone = /iPhone|iPad|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
-    var el = document.createElement('div'); el.className = 'chdlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Share to your story');
+    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', shape = 'story', made = {}, blob = null, url = '', saves = false;
+    var ios = /iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')), app = CoasterHub.inApp();
+    var phone = ios || /Android/i.test(navigator.userAgent);
+    var canShare = false;
+    try { canShare = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], 'x.png', { type: 'image/png' })] })); } catch (x) {}
+    var canCopy = !phone && !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+    var second = phone ? (canShare || app ? ['share', 'Share'] : null) : canCopy ? ['copy', 'Copy picture'] : null;
+    function seg(k, l) { return '<div class="storyseg">' + l.map(function (o) { return '<button type="button" data-' + k + '="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+    var el = document.createElement('div'); el.className = 'chdlg'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Save or share your picture');
     el.innerHTML = '<div class="chdlg-box storybox"><div class="storypic" aria-busy="true"><img alt="" hidden></div>'
-      + '<div class="storyseg"><button type="button" data-t="dark">Night</button><button type="button" data-t="light">Day</button></div>'
-      + '<button type="button" class="btn storygo" disabled>' + (phone ? 'Share to Instagram story' : 'Save picture') + '</button>'
-      + (phone ? '<p>Pick Instagram, then Story.</p>' : '<p>Post it to your story from your phone.</p>')
-      + '<button type="button" class="storyx">Cancel</button></div>';
+      + '<div class="storysegs">' + seg('s', [['story', 'Story'], ['post', 'Post']]) + seg('t', [['dark', 'Night'], ['light', 'Day']]) + '</div>'
+      + '<div class="storygos"><button type="button" class="btn storygo" data-go="save" disabled>Save picture</button>'
+      + (second ? '<button type="button" class="btn storygo alt" data-go="' + second[0] + '" disabled>' + second[1] + '</button>' : '') + '</div>'
+      + (ios && !app ? '<p>To save, pick Save Image.</p>' : '')
+      + '<button type="button" class="storyx">Close</button></div>';
     document.body.appendChild(el);
-    var img = el.querySelector('img'), go = el.querySelector('.storygo'), pic = el.querySelector('.storypic');
-    function show(t) {
-      theme = t; go.disabled = true; blob = null; pic.setAttribute('aria-busy', 'true');
-      [].forEach.call(el.querySelectorAll('[data-t]'), function (b) { var on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-      (made[t] = made[t] || draw(kind, d, t)).then(function (b) {
-        if (theme !== t) return;
+    var img = el.querySelector('img'), pic = el.querySelector('.storypic');
+    if (app && ios) appSaves().then(function (v) {
+      saves = v; if (v) el.querySelector('.storyx').insertAdjacentHTML('beforebegin', '<p>To save, pick Save Image.</p>');
+    });
+    function ready(on) { [].forEach.call(el.querySelectorAll('.storygo'), function (b) { b.disabled = !on; }); }
+    function mark(k, v) { [].forEach.call(el.querySelectorAll('[data-' + k + ']'), function (b) { var on = b.getAttribute('data-' + k) === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
+    function show() {
+      var k = theme + shape; ready(false); blob = null; pic.setAttribute('aria-busy', 'true'); mark('t', theme); mark('s', shape);
+      (made[k] = made[k] || draw(kind, d, theme, shape)).then(function (b) {
+        if (theme + shape !== k) return;
         blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
-        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Coaster Hub Wrapped' : ' on Coaster Hub'); img.hidden = false; go.disabled = false; pic.removeAttribute('aria-busy');
-      }).catch(function () { delete made[t]; pic.removeAttribute('aria-busy'); CoasterHub.toast('<span>Could not make the picture. Try again.</span>'); });
+        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Coaster Hub Wrapped' : ' on Coaster Hub'); img.hidden = false; ready(true); pic.removeAttribute('aria-busy');
+      }).catch(function () { delete made[k]; pic.removeAttribute('aria-busy'); CoasterHub.toast('<span>Could not make the picture. Try again.</span>'); });
     }
     function close() { document.removeEventListener('keydown', key); el.remove(); if (url) URL.revokeObjectURL(url); }
     function key(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', key);
     el.addEventListener('click', function (e) {
       if (e.target === el || e.target.closest('.storyx')) return close();
-      var t = e.target.closest('[data-t]'); if (t) return show(t.getAttribute('data-t'));
-      if (!e.target.closest('.storygo') || !blob) return;
-      var name = 'coaster-hub-' + (kind === 'passport' ? d.year + '-wrapped' : d.slug) + '.png', file = null;
-      try { file = new File([blob], name, { type: 'image/png' }); } catch (x) {}
-      if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file] }).then(close, function (x) { if (x && x.name !== 'AbortError') CoasterHub.toast('<span>Could not open the share sheet.</span>'); });
+      var t = e.target.closest('[data-t],[data-s]');
+      if (t) { theme = t.getAttribute('data-t') || theme; shape = t.getAttribute('data-s') || shape; return show(); }
+      var g = e.target.closest('.storygo'); if (!g || !blob) return;
+      var go = g.getAttribute('data-go'), name = 'coaster-hub-' + (kind === 'passport' ? d.year + '-wrapped' : d.slug) + (shape === 'post' ? '-post' : '') + '.png';
+      if (go === 'copy') {
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () { CoasterHub.toast('<span>Copied the picture.</span>'); }, function () { CoasterHub.toast('<span>Could not copy it. Try Save picture.</span>'); });
         return;
       }
-      var B = CoasterHub.inApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
-      if (B) { close(); B.open({ url: 'https://coasterhub.org/user/' + encodeURIComponent(d.slug) + '?story=' + kind }); return; }
+      var B = plug('Browser');
+      if (B && (!canShare || (go === 'save' && !(ios && saves)))) { B.open({ url: 'https://coasterhub.org/user/' + encodeURIComponent(d.slug) + '?story=' + kind }); return; }
+      if (canShare && (go === 'share' || ios)) {
+        navigator.share({ files: [new File([blob], name, { type: 'image/png' })] }).catch(function (x) { if (x && x.name !== 'AbortError') CoasterHub.toast('<span>Could not open the share sheet.</span>'); });
+        return;
+      }
       var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       CoasterHub.toast('<span>Saved the picture.</span>');
     });
-    show(theme);
+    show();
   }
   window.CoasterHubStory = { open: open, draw: draw };
 })();

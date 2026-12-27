@@ -175,7 +175,7 @@ function mountShare(slug, name, mine){
   b.onclick=function(){
     if(!mine) return link();
     CoasterHub.actionSheet('Share your profile', [
-      { label:'Instagram story', run:function(){ story('profile'); } },
+      { label:'Save or share a picture', run:function(){ story('profile'); } },
       { label:'Send a link', run:link }
     ]);
   };
@@ -197,7 +197,7 @@ var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261227d'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261227e'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();

@@ -6735,6 +6735,9 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   rides, never on them. /log asks on save (app.js `pickFair`), "Add fair" on a visit does old days, and the feed line's subject is the fair. Coaster pages keep the operator.
   Picking the fair INSTEAD of the operator on /log waits "until the database is in better shape" (Carter). Pull to refresh now skips the saved copies (`ch_pull`).
   The test account counts in every public total (Carter: "Count test account on everything"); it is still not listed on Latest park days.
+  **Wrapped and profile pictures: save or share anywhere** (Carter, 2026-12-27: "so people can download photos instead of insta only"): story.js offers Story (9:16) or Post
+  (4:5, the story's middle), Save picture, and Share (phones) or Copy (computers). The iPhone app before 1.0.3 has no NSPhotoLibraryAddUsageDescription, and iOS closes an app that
+  saves a picture without it, so Save there opens a Safari tab. The key is in Info.plist now: **the next app release must be 1.0.3 or higher** (story.js `appSaves` checks).
   Carter, same day: "try to populate every year if we can. Eventually I want to do a tracker where we show fair rides by year/what's
   missing and showing". Not started; `fair_lineups` is its data, and a year with no rows is a gap, not a fair without coasters.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
