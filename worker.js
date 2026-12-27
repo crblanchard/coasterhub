@@ -887,9 +887,11 @@ async function getCoasters(env) {
 // rather than create a second row — no string matcher bridges a retheme, which
 // is how most of this table's duplicates got in.
 async function getAliases(env) {
-  const [c, p, f] = await Promise.all([
+  const [c, p, l, f] = await Promise.all([
     env.DB.prepare("SELECT coaster_id, former_name, note, added FROM coaster_aliases").all(),
     env.DB.prepare("SELECT park, former_name FROM park_aliases").all(),
+    // Which coasters were at a fair in which years (688-fair-lineups.sql), for that fair's page.
+    env.DB.prepare("SELECT fair, name, operator, coaster_id, years, partial FROM fair_lineups ORDER BY fair, name, operator").all().catch(() => ({ results: [] })),
     // The fairs each fair operator works (299-fair-events.sql), so searching a
     // fair finds who runs it. Empty until that migration has run.
     env.DB.prepare("SELECT operator, fair, place, years FROM fair_events ORDER BY operator, fair").all().catch(() => ({ results: [] })),
@@ -907,6 +909,7 @@ async function getAliases(env) {
     // coaster but is never shown as a former name.
     parkAliases: p.results.map(r => ({ p: r.park, n: r.former_name })),
     fairs: f.results.map(r => Object.assign({ p: r.operator, f: r.fair }, r.place ? { w: r.place } : {}, r.years ? { y: r.years } : {})),
+    lineups: l.results.map(r => Object.assign({ f: r.fair, n: r.name, y: r.years }, r.coaster_id ? { c: r.coaster_id } : {}, r.operator ? { o: r.operator } : {}, r.partial ? { p: 1 } : {})),
   };
 }
 

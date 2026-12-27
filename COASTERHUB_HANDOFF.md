@@ -6716,6 +6716,10 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   which fair in which year. Start with fairs riders actually go to. Carter asked again
   2026-12-27. Counted then: 93 operator-fair rows over 79 fairs, 5 with years, none naming a coaster; 8 fairs
   have two or more operators; only 52 dated rides on travelling coasters.
+  **Built the same day (688)** for Hyde Park Winter Wonderland and Oktoberfest: `fair_lineups` (one row per coaster
+  at a fair, its name there, operator, years) goes out as `lineups` in /api/coasters, and the fair's park page swaps its
+  list for a year strip. Carter: "for others just keep as is", so a fair gets it once it has rows here AND a park row.
+  Years are written out, so add each new season by hand; `partial` = 1 shows the "missing coasters" note.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
   build it once there is more usage. **Started 2026-12-07** (Carter: "Android app
   time lets go"): app/android, android.yml (debug APK + .aab, signed once the

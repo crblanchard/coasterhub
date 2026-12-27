@@ -22,7 +22,8 @@
 <style>
   /* Every fair on the site and who runs its midway (Carter, 2026-12-01:
      "generate /fairs which is a viewable list but still link to operator park
-     pages"). A fair has no page of its own: each row goes to its operator. */
+     pages"). A fair has no page of its own: each row goes to its operator,
+     except one with its coasters by year (fair_lineups). */
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
   .filters input[type=search]{flex:1 1 220px;min-width:0}
   .filters select{flex:0 1 auto;min-width:0;max-width:100%;cursor:pointer}
@@ -37,6 +38,9 @@
   .frow:first-child{border-top:0}
   .frow .fn{min-width:0}
   .frow .fn b{display:block;font-weight:650;line-height:1.3}
+  .frow .fn a{color:inherit;text-decoration:none}
+  .frow .fn a:hover{color:var(--accent2)}
+  .frow .fn a i{font-style:normal;font-size:.8rem;font-weight:600;color:var(--accent2);white-space:nowrap;margin-left:4px}
   .frow .fn span{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:1px}
   .frow .op{flex:none;text-align:right;font-size:.88rem;line-height:1.5;max-width:50%}
   .frow .op a{color:var(--accent2);font-weight:600;text-decoration:none}
@@ -105,6 +109,8 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     if(!x.place && a.w) x.place=a.w;
     x.ops.push({ name:a.p, years:a.y||'', known:!!parks[a.p] });
   });
+  // A fair with its coasters by year has a page (its park row's; 688).
+  ((r[0]&&r[0].lineups)||[]).forEach(function(x){ if(by[x.f] && parks[x.f]) by[x.f].page=CoasterHub.parkHref(x.f); });
   F=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return a.fair.localeCompare(b.fair); });
   // A fair's country (Carter, 2026-12-09: "filter fairs by country"). A fair
   // stores only its place, so: a US state or Canadian province after the
@@ -139,7 +145,7 @@ function draw(){
   });
   $('shown').innerHTML='<b>'+list.length.toLocaleString()+'</b> fair'+(list.length===1?'':'s');
   $('rows').innerHTML=list.map(function(f){
-    return '<div class="frow"><span class="fn"><b>'+esc(f.fair)+'</b>'+(f.place?'<span>'+esc(f.place)+'</span>':'')+'</span>'
+    return '<div class="frow"><span class="fn"><b>'+(f.page?'<a href="'+esc(f.page)+'">'+esc(f.fair)+' <i>By year &rarr;</i></a>':esc(f.fair))+'</b>'+(f.place?'<span>'+esc(f.place)+'</span>':'')+'</span>'
       +'<span class="op">'+f.ops.map(function(o){
         var n=o.known ? '<a href="'+esc(CoasterHub.parkHref(o.name))+'">'+esc(o.name)+'</a>' : esc(o.name);
         return n+(o.years?' <span style="color:var(--muted)">('+esc(o.years)+')</span>':'');

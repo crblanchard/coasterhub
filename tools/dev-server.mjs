@@ -155,6 +155,8 @@ function seed() {
   db.exec("CREATE TABLE IF NOT EXISTS fair_events (operator TEXT NOT NULL, fair TEXT NOT NULL, place TEXT, years TEXT, note TEXT, added TEXT, PRIMARY KEY (operator, fair))");
   const ife = db.prepare("INSERT OR IGNORE INTO fair_events (operator,fair,place) VALUES (?,?,?)");
   for (const a of (coasters.fairs || [])) ife.run(a.p, a.f, a.w ?? null);
+  // Its coasters by year (688), straight from the migration.
+  db.exec(readFileSync(join(ROOT, "migrations/688-fair-lineups.sql"), "utf8"));
   if (process.env.DEV_FAIRS) for (const x of JSON.parse(process.env.DEV_FAIRS)) ife.run(x[0], x[1], x[2] ?? null);
 
   // Every rider whose export is in the repo. The file is named for the slug,
