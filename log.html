@@ -13,7 +13,7 @@
 <base href="/">
 <title>Add to your count — Coaster Hub</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/style.css?v=20261227d">
+<link rel="stylesheet" href="/style.css?v=20261227e">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -629,7 +629,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261227g"></script>
+<script src="/app.js?v=20261227h"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -654,7 +654,8 @@ var OWNED={};    // coaster id -> true, what this rider already has in their cou
 // save replaces the day rather than adding to it (PUT /api/day), the date field
 // becomes "move it to", and an empty basket means "remove the day". Carter's
 // follow-up from the day /log shipped; built 2026-09-21.
-var DAYS={};
+var DAYS={}, FAIROF={};   // date -> {operator: fair}, from your log (CoasterHub.fairIndex)
+var SAIDFAIR={}, TYPEDFAIR={};   // "date|operator" -> the fair picked here, '' for skipped; operator -> the fair they searched for
 var FIRSTD={}, UNDATED={};   // coaster id -> first dated ride / has an undated ride (the "new credit" count)
 var OWNED_GEN=0;   // which loadOwned() call is the latest; see there
 var FIRST_LOAD_DONE=false;   // see loadOwned: an empty count opens on Add credits
@@ -805,7 +806,7 @@ function boot(){
   $('rider').addEventListener('change',function(){
     try{ localStorage.setItem('ch_rider',$('rider').value); }catch(e){}
     showRider(); showRiderLine();
-    EDITING=null; basket={}; renderBasket(); loadOwned();
+    EDITING=null; basket={}; SAIDFAIR={}; FAIROF={}; renderBasket(); loadOwned();
   });
   loadOwned();
 }
@@ -830,7 +831,7 @@ function loadOwned(){
       if(r.d){ var day=days[r.d]||(days[r.d]={}); day[r.c]=(day[r.c]||0)+1; if(!first[r.c]||r.d<first[r.c]) first[r.c]=r.d; }
       else und[r.c]=true;
     });
-    OWNED=owned; DAYS=days; FIRSTD=first; UNDATED=und;
+    OWNED=owned; DAYS=days; FAIROF=CoasterHub.fairIndex(log.fairs); FIRSTD=first; UNDATED=und;
     // A brand-new count opens on "Add credits" — park by park, the coasters
     // you have ridden — rather than on today's rides (2026-09-27). Once, on
     // the first load, and never over a mode somebody picked or linked to.
@@ -938,7 +939,7 @@ function copyPanel(d){
           +'.\n\nAdd your '+laps+' on top of them?')) throw new Error('cancelled');
       // copyOf: the feed line lands a minute after yours for this date, not
       // at the moment Copy was pressed (see addRides in worker.js).
-      return api('POST','/api/rides',{user:to, d:d, entries:entries, copyOf:me});
+      return api('POST','/api/rides',{user:to, d:d, entries:entries, fairs:FAIROF[d], copyOf:me});
     }).then(function(r){
       h.innerHTML='Copied '+laps+' ride'+(laps===1?'':'s')+' on '+entries.length+' coaster'+(entries.length===1?'':'s')
         +' to <a href="'+esc(CoasterHub.userPageHref(to,'count'))+'">'+esc(name)+'</a> &#10003;'
@@ -1392,7 +1393,7 @@ function parkPop(open){
   });
   var row=function(p,mi){
     var n=PCOUNT[p]||0, meta=(mi!=null?showMiles(mi)+' · ':'')+(inCity(p)?esc(PARKS[p].city)+' · ':'')+(runs(p)?esc(runs(p))+' · ':'')+(parkShut(p)?'Closed · ':'')+n+(n===1?' coaster':' coasters');
-    return '<button type="button" class="pp'+(p===cur?' on':'')+'" role="option" data-p="'+esc(p)+'">'
+    return '<button type="button" class="pp'+(p===cur?' on':'')+'" role="option" data-p="'+esc(p)+'"'+(runs(p)?' data-f="'+esc(runs(p))+'"':'')+'>'
       +'<span>'+esc(p)+'</span><span class="m">'+meta+'</span></button>';
   };
   var html='';
@@ -1432,7 +1433,8 @@ function pickCoaster(id){
   if(row){ row.scrollIntoView({behavior:'instant', block:'center'}); row.classList.add('flash');
     setTimeout(function(){ row.classList.remove('flash'); }, 1600); }
 }
-function pickFromPop(p){
+function pickFromPop(p,fair){
+  TYPEDFAIR[p]=fair||'';   // offered first when it asks which fair
   var q=$('parkq');
   parkPop(false);
   choosePark(p);
@@ -1456,7 +1458,7 @@ function wireParkFilter(){
   q.addEventListener('keydown',function(e){
     if(e.key==='Enter'){ e.preventDefault();
       var b=pop.querySelector('.pp.hi')||pop.querySelector('.pp');
-      if(b) (b.hasAttribute('data-c') ? pickCoaster(+b.getAttribute('data-c')) : pickFromPop(b.getAttribute('data-p'))); }
+      if(b) (b.hasAttribute('data-c') ? pickCoaster(+b.getAttribute('data-c')) : pickFromPop(b.getAttribute('data-p'),b.getAttribute('data-f'))); }
     else if(e.key==='Escape'){ q.blur(); }
   });
   // mousedown, not click: a click lands after the box has blurred, and the
@@ -1464,7 +1466,7 @@ function wireParkFilter(){
   pop.addEventListener('mousedown',function(e){ e.preventDefault(); });
   pop.addEventListener('click',function(e){
     var b=e.target.closest && e.target.closest('.pp');
-    if(b) (b.hasAttribute('data-c') ? pickCoaster(+b.getAttribute('data-c')) : pickFromPop(b.getAttribute('data-p')));
+    if(b) (b.hasAttribute('data-c') ? pickCoaster(+b.getAttribute('data-c')) : pickFromPop(b.getAttribute('data-p'),b.getAttribute('data-f')));
   });
   q.addEventListener('blur',function(){
     setTimeout(function(){ if(document.activeElement!==q && !regionsOpen()){ parkPop(false); showParkName();
@@ -2097,6 +2099,15 @@ function save(){
   var ab = aboutDay(), d = ab ? null : date || null;
   if(d && !/^\d{4}-\d{2}-\d{2}$/.test(d)){
     $('msg').className='msg bad'; $('msg').textContent='That date is not valid.'; showResult(); return; }
+  // Fair coasters belong to their operator, so ask which fair (Carter, 2026-12-27).
+  var when=MODE==='day' ? d||ab : null, pks=[]; ids.forEach(function(k){ var p=(BYID[k]||{}).park; if(p && pks.indexOf(p)<0) pks.push(p); });
+  var ask=CoasterHub.fairAsk(pks, when, FAIROF[when]).filter(function(p){ return SAIDFAIR[when+'|'+p]===undefined; })[0];
+  if(ask){
+    CoasterHub.pickFair({op:ask, d:when, skip:'Skip', first:TYPEDFAIR[ask], ids:ids.map(Number)}).then(function(f){
+      if(f===undefined) return; SAIDFAIR[when+'|'+ask]=f||''; save(); });
+    return;
+  }
+  var fairs={}; pks.forEach(function(p){ var f=when && SAIDFAIR[when+'|'+p]; if(f) fairs[p]=f; });
   $('save').disabled=true; $('sb_save').disabled=true; $('sb_save').textContent='Saving…'; $('msg').className='msg'; $('msg').textContent='Saving…';
   // Which of these were not in the count yet: after a day, the offer to rank
   // them (2026-09-27), so a new credit does not sit unranked until someone
@@ -2106,7 +2117,7 @@ function save(){
   // ridden yet; rides past that go in `extra` (Carter, 2026-12-21: "i still
   // wanna do multiple undated rides"), so every + is a ride here too.
   if(MODE==='day' && !d && !ab) entries=entries.map(function(e){ return {c:e.c,n:1,extra:OWNED[e.c]?e.n:e.n-1}; });
-  var body={user:rider,d:d,entries:entries}; if(ab) body.about=ab;
+  var body={user:rider,d:d,entries:entries}; if(ab) body.about=ab; if(Object.keys(fairs).length) body.fairs=fairs;
   api('POST','/api/rides',body)
     .then(function(r){
       ids.forEach(function(k){ OWNED[k]=true; });   // so list mode marks them at once

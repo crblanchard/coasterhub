@@ -3982,6 +3982,48 @@ async function main() {
     check("the day beside it stays", has(82) === "2020-05-05", has(82));
   }
 
+  console.log("\nWhich fair a visit was at (695)");
+  {
+    const db = freshDb();
+    db.exec("DELETE FROM rides; DELETE FROM rankings; DELETE FROM activity");
+    for (let i = 91; i < 95; i++) db.exec(`INSERT INTO coasters (id,name,park,type) VALUES (${i},'F${i}','${i < 93 ? "Op A" : i < 94 ? "Op B" : "Cedar Point"}','Steel')`);
+    db.exec("ALTER TABLE parks ADD COLUMN travel INTEGER");
+    db.exec("INSERT INTO parks (name, region, travel) VALUES ('Op A', 'California, US', 1), ('Op B', 'Ohio, US', 1)");
+    db.exec("CREATE TABLE IF NOT EXISTS fair_events (operator TEXT NOT NULL, fair TEXT NOT NULL, place TEXT, years TEXT, note TEXT, added TEXT, PRIMARY KEY (operator, fair))");
+    db.exec("CREATE TABLE IF NOT EXISTS fair_lineups (fair TEXT NOT NULL, name TEXT NOT NULL, operator TEXT NOT NULL, coaster_id INTEGER, years TEXT NOT NULL, partial INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (fair, name, operator))");
+    db.exec("INSERT INTO fair_events (operator, fair, place) VALUES ('Op A', 'Fair One', 'X, California'), ('Op A', 'Fair Two', 'Y, California')");
+    const log = (o) => call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", ...o } });
+    const set = (o, h = { token: PW }) => call(db, "PUT", "/api/visit-fair", { ...h, body: { user: "cole", d: "2024-06-01", operator: "Op A", fair: "Fair One", ...o } });
+    const fairs = async () => JSON.stringify((await call(db, "GET", "/api/rides/cole")).data.fairs || []);
+    const subj = () => rows(db, "SELECT subject FROM activity WHERE kind = 'rides' ORDER BY id").map(x => x.subject).join();
+    const E = [{ c: 91, n: 2 }], n = () => rows(db, "SELECT COUNT(*) AS n FROM rides")[0].n;
+    let r = await log({ d: "2024-06-01", entries: E, fairs: { "Op A": "Fair One" } });
+    check("before the migration the day still saves", r.status === 200 && r.data.added === 2 && await fairs() === "[]", JSON.stringify(r.data));
+    r = await set({}); check("and Add fair is a 503 naming the file", r.status === 503 && /695/.test(JSON.stringify(r.data)));
+    db.exec(readFileSync(join(ROOT, "migrations", "695-visit-fairs.sql"), "utf8"));
+    r = await set({}, {}); check("signed out is refused", r.status === 401);
+    r = await set({}); check("a saved day gets its fair and no ride changes", r.status === 200 && await fairs() === '[["2024-06-01","Op A","Fair One"]]' && n() === 2, await fairs());
+    check("and its feed line says so", subj() === "Fair One", subj());
+    r = await set({ fair: "Nowhere" }); check("a fair we don't have is refused", r.status === 400 && /Fair One/.test(await fairs()));
+    r = await set({ operator: "Op B" }); check("so is an operator not ridden that day", r.status === 400);
+    r = await set({ operator: "Cedar Point" }); check("and a park", r.status === 400);
+    await log({ d: "2024-06-01", entries: E });
+    check("more rides on the day keep the fair", subj() === "Fair One,Fair One" && n() === 4, subj());
+    await log({ d: "2024-07-01", entries: [{ c: 92, n: 1 }, { c: 93, n: 1 }], fairs: { "Op A": "Fair Two", "Op B": "Nope" } });
+    check("logging with a fair keeps the good one and saves every ride", /"2024-07-01","Op A","Fair Two"/.test(await fairs()) && !/Op B/.test(await fairs()) && n() === 6, await fairs());
+    await log({ about: "2019", d: null, entries: E, fairs: { "Op A": "Fair One" } });
+    check("a year can have one or be a 503", !/2019/.test(await fairs()) || /"2019","Op A","Fair One"/.test(await fairs()));
+    await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2024-06-01", to: "2024-06-09", entries: [{ c: 91, n: 4 }] } });
+    check("moving the day takes its fair along", /"2024-06-09","Op A","Fair One"/.test(await fairs()) && !/2024-06-01/.test(await fairs()), await fairs());
+    await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2024-07-01", split: [{ park: "Op A", to: "2024-07-04" }] } });
+    check("so does splitting it", /"2024-07-04","Op A","Fair Two"/.test(await fairs()) && !/2024-07-01/.test(await fairs()), await fairs());
+    const pd = (await call(db, "GET", "/api/park-days/archive")).data.days || [];
+    check("park days carry it", pd.some(v => v.fairs && v.fairs["Op A"] === "Fair One"), JSON.stringify(pd).slice(0, 300));
+    r = await set({ d: "2024-07-04", fair: null }); check("it can be taken off", r.status === 200 && !/2024-07-04/.test(await fairs()));
+    await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2024-06-09", entries: [] } });
+    check("deleting the day forgets it", !/2024-06-09/.test(await fairs()), await fairs());
+  }
+
   console.log("\nDating a ride replaces the undated credit (667)");
   {
     const db = freshDb();

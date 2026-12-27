@@ -1007,6 +1007,8 @@ async function getUser(env, slug) {
   // Möbius coasters counted as two credits (see doublesOf); left out when none.
   const dbl = await doublesOf(env, slug);
   if (dbl.length) out.doubles = dbl;
+  const fairs = await fairsOf(env, slug);
+  if (fairs.length) out.fairs = fairs;
   return out;
 }
 
@@ -1529,7 +1531,7 @@ const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", 
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
   ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
-  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["swapped_rides", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"]];
+  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["swapped_rides", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"], ["visit_fairs", "user_slug"]];
 
 // A copy of everyone about to be touched, kept BEFORE a merge or a delete that
 // takes rides (Carter, 2026-12-24: "in every instance we address new coasters
@@ -3004,6 +3006,14 @@ async function adminVisits(env, o = {}) {
     if (!days.has(id)) days.set(id, { slug: r.slug, name: r.name, d: r.d, rides: [] });
     days.get(id).rides.push({ c: r.c, n: r.n, p: r.p, fresh: first[r.slug + "|" + r.k] === r.d, ...(at ? { rank: at } : {}) });
   }
+  // The fair, for a day with a fair operator whose rider said which (695).
+  try {
+    if (who.length) for (const f of (await env.DB.prepare(
+      "SELECT user_slug AS s, d, operator AS o, fair AS f FROM visit_fairs WHERE user_slug IN (SELECT value FROM json_each(?)) AND d IN (SELECT value FROM json_each(?))")
+      .bind(JSON.stringify(who), JSON.stringify([...new Set(results.map((r) => r.d))])).all()).results) {
+      const v = days.get(f.s + "|" + f.d); if (v) (v.fairs = v.fairs || {})[f.o] = f.f;
+    }
+  } catch (e) { /* before the migration */ }
   return { ok: true, visits: [...days.values()] };
 }
 
@@ -3061,7 +3071,9 @@ async function together(env, visits) {
     rows = (await env.DB.prepare("SELECT follower AS a, followee AS b FROM follows WHERE follower IN (SELECT value FROM json_each(?1)) AND followee IN (SELECT value FROM json_each(?1))").bind(who).all()).results || [];
   } catch (e) { /* no follows table: everybody on their own */ }
   const know = new Set(rows.flatMap((r) => [r.a + "|" + r.b, r.b + "|" + r.a]));
-  const met = (p, q) => p.d === q.d && know.has(p.slug + "|" + q.slug) && p.rides.some((x) => q.rides.some((y) => x.p === y.p));
+  // One operator can be at two fairs on a day: both said which, and they differ.
+  const apart = (p, q, o) => p.fairs && q.fairs && p.fairs[o] && q.fairs[o] && p.fairs[o] !== q.fairs[o];
+  const met = (p, q) => p.d === q.d && know.has(p.slug + "|" + q.slug) && p.rides.some((x) => q.rides.some((y) => x.p === y.p && !apart(p, q, x.p)));
   const groups = [];
   for (const v of visits) {
     const mine = groups.filter((g) => g.some((p) => met(p, v)));
@@ -3073,7 +3085,8 @@ async function together(env, visits) {
   return groups.map((g) => {
     if (g.length === 1) return g[0];
     g.sort((a, b) => n(b) - n(a) || String(a.name).localeCompare(String(b.name)));
-    return { ...g[0], with: g.slice(1).map((p) => ({ slug: p.slug, name: p.name, rides: p.rides })) };
+    const fairs = Object.assign({}, ...g.map((p) => p.fairs || {}));   // one of them saying it is enough
+    return { ...g[0], ...(Object.keys(fairs).length ? { fairs } : {}), with:g.slice(1).map((p) => ({ slug: p.slug, name: p.name, rides: p.rides })) };
   });
 }
 // /park-days (Carter, 2026-12-22: "an updates-like page where we see a longer
@@ -3454,6 +3467,8 @@ async function getRides(env, slug) {
   // Möbius coasters this rider counts as two credits; left out when none.
   const dbl = await doublesOf(env, slug);
   if (dbl.length) out.doubles = dbl;
+  const fairs = await fairsOf(env, slug);
+  if (fairs.length) out.fairs = fairs;
   return out;
 }
 
@@ -3573,6 +3588,7 @@ async function editDay(env, b) {
     const off = [...new Set(results.map((r) => r.c))];
     await untick(env, slug, off);
     await unrankGone(env, slug, off);
+    await moveVisitFairs(env, slug, d, d);
     return { added: 0, removed: results.length, moved: false, onDay: 0, coasters: 0, ...(await userTotal(env, slug)) };
   }
   if (!DAY.test(d)) return { bad: [400, "need d as YYYY-MM-DD"] };
@@ -3631,6 +3647,8 @@ async function editDay(env, b) {
   const off = [...held.keys()].filter((c) => !want.has(c));
   if (removed && off.length) await untick(env, slug, off);
   if (removed) await unrankGone(env, slug, off);
+  if (moved) await moveVisitFairs(env, slug, d, to);
+  await moveVisitFairs(env, slug, moved ? to : d, moved ? to : d);
   // A coaster added to the day, or the whole day moved back to when it was.
   await swapTicks(env, slug, moved ? ids : ids.filter((c) => !held.has(c)));
 
@@ -3688,6 +3706,7 @@ async function splitDay(env, b) {
   await env.DB.batch(batch);
   if (bare.length) await untick(env, slug, bare);
   await swapTicks(env, slug, dated);
+  for (const [park, to] of go) await moveVisitFairs(env, slug, d, to, park);
   // "logged 14 rides at Legendia" says when they were ridden: that park's lines move too.
   try {
     await env.DB.batch([...go].map(([park, to]) => env.DB.prepare(
@@ -3738,6 +3757,61 @@ const ABOUT = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
 async function hasAbout(env) {
   try { await env.DB.prepare("SELECT about FROM rides LIMIT 1").first(); return true; } catch (e) { return false; }
 }
+// Which fair a fair operator's coasters were ridden at (Carter, 2026-12-27: "when people
+// log visits it will say fair not fair operator"). visit_fairs (695) holds one row per
+// rider, date (a day, "2019-06" or "2019") and operator; no ride is ever touched. Reads
+// answer [[date, operator, fair]], and nothing at all before the migration.
+async function fairsOf(env, slug) {
+  try {
+    const { results } = await env.DB.prepare("SELECT d, operator, fair FROM visit_fairs WHERE user_slug = ? ORDER BY d, operator").bind(slug).all();
+    return results.map((r) => [r.d, r.operator, r.fair]);
+  } catch (e) { return []; }
+}
+// `want`: { operator: fair or null }. Only a fair the site knows, and only for an
+// operator they have rides with on that date. Returns the date's { operator: fair } after.
+async function setVisitFairs(env, slug, d, want) {
+  try {
+    for (const [op, f] of Object.entries(want && typeof want === "object" ? want : {}).slice(0, 20)) {
+      if (!f) { await env.DB.prepare("DELETE FROM visit_fairs WHERE user_slug = ? AND d = ? AND operator = ?").bind(slug, d, op).run(); continue; }
+      await env.DB.prepare("INSERT OR REPLACE INTO visit_fairs (user_slug, d, operator, fair, at) SELECT ?1, ?2, p.name, ?4, ?5 FROM parks p WHERE p.name = ?3 AND p.travel = 1 " +
+        "AND (EXISTS (SELECT 1 FROM fair_events WHERE fair = ?4) OR EXISTS (SELECT 1 FROM fair_lineups WHERE fair = ?4)) " +
+        "AND EXISTS (SELECT 1 FROM rides r JOIN coasters c ON c.id = r.coaster_id WHERE r.user_slug = ?1 AND " + (d.length === 10 ? "r.d = ?2" : "r.d IS NULL AND r.about = ?2") + " AND c.park = ?3)")
+        .bind(slug, d, op, String(f), new Date().toISOString()).run();
+    }
+    const { results } = await env.DB.prepare("SELECT operator, fair FROM visit_fairs WHERE user_slug = ? AND d = ?").bind(slug, d).all();
+    return Object.fromEntries(results.map((r) => [r.operator, r.fair]));
+  } catch (e) {
+    if (!/no such table/i.test(String(e && e.message || e))) console.error("visit fairs", e);
+    return null;
+  }
+}
+// The fairs of a day follow it to another date (`to` null: forgotten), for one operator or
+// all; a fair already there wins. Then any with no rides left behind them go.
+async function moveVisitFairs(env, slug, d, to, op) {
+  const mine = "user_slug = ?1 AND d = ?2" + (op ? " AND operator = ?3" : ""), b = op ? [slug, d, op] : [slug, d];
+  try {
+    if (to && to !== d) await env.DB.prepare("UPDATE OR IGNORE visit_fairs SET d = ?" + (b.length + 1) + " WHERE " + mine).bind(...b, to).run();
+    if (to !== d) await env.DB.prepare("DELETE FROM visit_fairs WHERE " + mine).bind(...b).run();
+    else await env.DB.prepare("DELETE FROM visit_fairs WHERE " + mine + " AND NOT EXISTS (SELECT 1 FROM rides r JOIN coasters c ON c.id = r.coaster_id " +
+      "WHERE r.user_slug = visit_fairs.user_slug AND " + (d.length === 10 ? "r.d = visit_fairs.d" : "r.d IS NULL AND r.about = visit_fairs.d") + " AND c.park = visit_fairs.operator)").bind(...b).run();
+  } catch (e) { if (!/no such table/i.test(String(e && e.message || e))) console.error("visit fairs", e); }
+}
+// "Add fair" on a day already logged: { user, d, operator, fair or null }. The day's line
+// in the feed changes with it.
+async function visitFair(env, b) {
+  const slug = String(b && b.user || "").toLowerCase(), d = String(b && b.d || ""), op = String(b && b.operator || ""), fair = b && b.fair ? String(b.fair) : null;
+  if (!slug || !op || !(/^\d{4}-\d{2}-\d{2}$/.test(d) || ABOUT.test(d))) return { bad: [400, "need user, d and operator"] };
+  const was = await setVisitFairs(env, slug, d, {});
+  if (was === null) return { bad: [503, "run migrations/695-visit-fairs.sql first"] };
+  const now = await setVisitFairs(env, slug, d, { [op]: fair });
+  if (fair && (!now || now[op] !== fair)) return { bad: [400, "that fair isn't on the site, or there are no rides with " + op + " that day"] };
+  try {
+    await env.DB.prepare("UPDATE activity SET subject = ? WHERE kind = 'rides' AND actor = ? AND subject IN (?, ?) AND json_extract(detail, ?) = ?")
+      .bind(fair || op, slug, op, was[op] || op, d.length === 10 ? "$.date" : "$.about", d).run();
+  } catch (e) { console.error("visit fair activity", e); }
+  return { d, operator: op, fair };
+}
+
 async function setUndated(env, b) {
   const slug = String(b && b.user || "").toLowerCase(), c = Number(b && b.coaster_id);
   const n = b && b.n, was = b && b.was;
@@ -3943,6 +4017,10 @@ async function addRides(env, b) {
   // (it doubled every total, 2026-12-11 to 21).
   const inserted = laps.length + (about === null ? newIds.length : 0) + extras.length;
 
+  // The fair they said it was at (/log asks), or the one that date already has.
+  const dayFairs = !b.bulk && (d || about) ? await setVisitFairs(env, slug, d || about, b.fairs) : null;
+  const dayLabel = async () => { const p = await parkLabel(env, ids); return (dayFairs && dayFairs[p]) || p; };
+
   const total = await userTotal(env, slug);
   if (inserted) {
     // `bulk` marks a call as part of one import. Somebody's whole count
@@ -3957,7 +4035,7 @@ async function addRides(env, b) {
     } else if (about !== null) {
       // "logged 4 rides at Disneyland in 2009", the same kind of row as a day so the feed
       // groups it with the rest of the sitting (Carter, 2026-12-26). `at`: which parks.
-      park = await parkLabel(env, ids);
+      park = await dayLabel();
       let at;
       if (/^\d+ parks$/.test(park || "")) {
         const { results } = await env.DB.prepare("SELECT id, park FROM coasters WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(ids)).all();
@@ -3988,7 +4066,7 @@ async function addRides(env, b) {
           if (t) at = new Date(t + 60 * 1000).toISOString();
         } catch (e) { /* stamped now, as any other day */ }
       }
-      park = await parkLabel(env, ids);
+      park = await dayLabel();
       await recordActivity(env, "rides", {
         actor: slug,
         subject: park,
@@ -6457,6 +6535,7 @@ export default {
           q("DELETE FROM swapped_rides WHERE user_slug = ?", slug),
           q("DELETE FROM import_misses WHERE user_slug = ?", slug),
           q("DELETE FROM import_lists WHERE user_slug = ?", slug),
+          q("DELETE FROM visit_fairs WHERE user_slug = ?", slug),
           q("DELETE FROM reports WHERE target = ?", slug),
           q("UPDATE reports SET reporter = NULL WHERE reporter = ?", slug),
           q("DELETE FROM invites WHERE slug = ?", slug),
@@ -6495,6 +6574,14 @@ export default {
         const b = await request.json();
         if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
         const out = b && b.split ? await splitDay(env, b) : await editDay(env, b);
+        if (out.bad) return err(out.bad[0], out.bad[1]);
+        return afterWrite(ctx, env, request, json({ ok: true, ...out }));
+      }
+      // Which fair a logged day was at (visitFair).
+      if (request.method === "PUT" && path === "/api/visit-fair") {
+        const b = await request.json();
+        if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
+        const out = await visitFair(env, b);
         if (out.bad) return err(out.bad[0], out.bad[1]);
         return afterWrite(ctx, env, request, json({ ok: true, ...out }));
       }
@@ -7517,6 +7604,7 @@ export default {
         ]);
         // An operator's fairs follow it to its new name (none before 299 ran).
         try { await env.DB.prepare("UPDATE OR IGNORE fair_events SET operator = ? WHERE operator = ?").bind(to, from).run(); } catch (e) { /* table not there yet */ }
+        try { await env.DB.prepare("UPDATE OR IGNORE visit_fairs SET operator = ? WHERE operator = ?").bind(to, from).run(); } catch (e) { /* before 695 */ }
 
         await recordActivity(env, merged ? "park_merged" : "park_renamed",
           { subject: to, n: (had && had.n) || 0, detail: { from: from } });

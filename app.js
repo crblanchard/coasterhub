@@ -557,7 +557,12 @@
     // next read goes to the network (no-store, per wroteLately).
     inFlight = {}; ridesMemo = {}; allRankP = null; globalTallyP = null; once = {};
   }
+  // Pulled down to refresh: that load reads everything from the site, not the saved copies
+  // (Carter, 2026-12-27, on /stats). The mark is for the one page it reloads.
+  var PULLED = false;
+  try { PULLED = window.sessionStorage.getItem("ch_pull") === "1"; window.sessionStorage.removeItem("ch_pull"); } catch (e) {}
   function wroteLately() {
+    if (PULLED) return true;
     try { return Date.now() - (+window.localStorage.getItem(WROTE_KEY) || 0) < WROTE_FOR; }
     catch (e) { return false; }
   }
@@ -617,7 +622,7 @@
   // 611 not 610+1"). By id, because several pages build their own copy of a coaster.
   var BONUS = {};
   function bonusTag(c) { return c && (c.optional || BONUS[c.id != null ? c.id : c.c]) ? ' <span class="bonus">Bonus</span>' : ''; }
-  function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) { COASTERS_SEEN = l.coasters; l.coasters.forEach(function (c) { if (c.optional) BONUS[c.id] = 1; }); } return l; }); }
+  function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) { COASTERS_SEEN = l.coasters; FAIRS_SEEN = l; l.coasters.forEach(function (c) { if (c.optional) BONUS[c.id] = 1; }); } return l; }); }
   // "Closing soon" in red, for any status spot (see markClosing).
   var CLOSING_SOON = '<span class="stat soon" style="color:var(--bad)">Closing soon</span>';
   // And yellow for one not open yet (see markClosing).
@@ -647,7 +652,7 @@
   // it reads it fresh itself.
   function rankingsOf(slug) { return onceJSON("/api/rankings/" + encodeURIComponent(slug)); }
   // Kept where coasterRow can reach it: a row's "park · place" needs the region.
-  var PARKS_SEEN = {};
+  var PARKS_SEEN = {}, FAIRS_SEEN = {};
   function fetchParks() { return shared("parks", "/api/parks", "/parks.json").then(function (p) { PARKS_SEEN = p || {}; return p; }); }
   function fetchUser(slug) { return fetchJSON("/api/user/" + slug, "/" + slug + ".json", LIVE); }
 
@@ -727,7 +732,7 @@
       .catch(function () {
         return fetch("/" + slug + ".json").then(function (r) { return r.json(); }).then(function (u) {
           if (u.rides) {
-            return { user: u.user, mode: "rides", doubles: u.doubles,
+            return { user: u.user, mode: "rides", doubles: u.doubles, fairs: u.fairs,
                      rides: u.rides.map(function (r) { return { c: r.c, d: r.d == null ? null : r.d, a: r.a }; }) };
           }
           return { user: u.user, mode: "credits", doubles: u.doubles, rides: (u.credits || []).map(function (c) {
@@ -766,6 +771,7 @@
       stats.coasters = coasters;
       stats.parks = parks;
       stats.rides = user.rides || [];
+      stats.fairs = user.fairs || [];
       return stats;
     });
   }
@@ -2312,13 +2318,12 @@
     }));
   }
   // Everyone's credits by country, for /stats and /admin (Carter, 2026-12-25: "not
-  // just for my list for the global stats"). riders: fetchAllRides; the test account
-  // is left out, a cruise ship is not a country, and the US is one.
+  // just for my list for the global stats"). riders: fetchAllRides. A
+  // cruise ship is not a country, and the US is one.
   function countryTally(riders, coasters, parks) {
     var byId = {}, by = {};
     coasters.forEach(function (c) { byId[c.id] = c; });
     riders.forEach(function (u) {
-      if (u.slug === "coasterhubofficial") return;
       // Where it was RIDDEN, not where it stands now: Cedar Point's Jumbo Jet is in
       // Belarus today, and nobody here has been (Carter, 2026-12-25: 51 against 47).
       var got = {}, been = {};
@@ -2521,7 +2526,7 @@
     }
 
     // Home, the feed, your profile and credits, Rankings and park pages (Carter, 2026-10-30).
-    if (/^(riders|changes|profile|count|rankings|park|sources|admin)$/.test(page)) pullToRefresh();
+    if (/^(riders|changes|profile|count|rankings|park|sources|admin|stats)$/.test(page)) pullToRefresh();
 
     // Each tab remembers where you were (see buildTabBar); this page's scroll
     // position is kept for when a tab brings you back to it.
@@ -2807,7 +2812,7 @@
     window.addEventListener("touchend", function () {
       if (y0 == null) return;
       y0 = null;
-      if (d >= GO) { ind.classList.add("spin"); ind.style.transform = "translateY(" + (GO - 44) + "px)"; location.reload(); return; }
+      if (d >= GO) { ind.classList.add("spin"); ind.style.transform = "translateY(" + (GO - 44) + "px)"; try { window.sessionStorage.setItem("ch_pull", "1"); } catch (e) {} location.reload(); return; }
       d = 0; show();
     }, { passive: true });
   }
@@ -4951,6 +4956,95 @@
     };
   }, true);
 
+  // ---- Which fair (Carter, 2026-12-27) ------------------------------------
+  // A fair coaster's park is its operator, so a visit said "Butler Amusements". The rider
+  // says which fair it was, kept per date and operator (worker visit_fairs), and the visit
+  // carries the fair's name with the operator in grey under it. Coaster pages keep the operator.
+  // [[date, operator, fair]] from the API -> {date: {operator: fair}}
+  function fairIndex(l) { var o = {}; (l || []).forEach(function (x) { (o[x[0]] = o[x[0]] || {})[x[1]] = x[2]; }); return o; }
+  // A day's parks as shown, and where they were. m: that day's {operator: fair}.
+  function fairNames(pk, m) { return pk.map(function (p) { return (m && m[p]) || p; }).filter(function (x, i, a) { return a.indexOf(x) === i; }); }
+  function fairPlace(f) { var w = ""; (FAIRS_SEEN.fairs || []).forEach(function (x) { if (x.f === f && x.w) w = w || x.w; }); return w; }
+  function fairLoc(pk, m, P) {
+    var seen = {};
+    return pk.reduce(function (l, p) {
+      var f = m && m[p];
+      return l.concat(f ? [fairPlace(f), p] : [((P || PARKS_SEEN)[p] || {}).region]);
+    }, []).filter(function (x) { return x && !seen[x] && (seen[x] = 1); }).join(" \u00b7 ");
+  }
+  function fairOps(pk) { return pk.filter(function (p) { return PARKS_SEEN[p] && +PARKS_SEEN[p].travel === 1; }); }
+  // An operator's fairs, the likeliest first: ones we know had these coasters that year,
+  // then had them any year, then the rest it works. Each {f, w, s}.
+  function fairsFor(op, d, ids) {
+    var y = +String(d).slice(0, 4), S = {};
+    (FAIRS_SEEN.fairs || []).forEach(function (x) { if (x.p === op) S[x.f] = S[x.f] || 1; });
+    (FAIRS_SEEN.lineups || []).forEach(function (l) {
+      if (l.o !== op && !(l.c && ids && ids.indexOf(l.c) >= 0)) return;
+      var hit = l.c && ids && ids.indexOf(l.c) >= 0, yr = String(l.y).split(", ").some(function (p) { var r = p.split("-"); return y >= +r[0] && y <= +(r[1] || r[0]); });
+      S[l.f] = Math.max(S[l.f] || 1, 1 + (yr ? 2 : 0) + (hit ? 1 : 0));
+    });
+    return Object.keys(S).map(function (f) { return { f: f, w: fairPlace(f), s: S[f] }; })
+      .sort(function (a, b) { return b.s - a.s || a.f.localeCompare(b.f); });
+  }
+  // The operators on this day /log should ask about: no fair yet, and we know one to offer.
+  function fairAsk(pk, d, m) { return d ? fairOps(pk).filter(function (p) { return !(m && m[p]) && fairsFor(p, d).length; }) : []; }
+  // The sheet. Resolves to a fair, null for none ("Skip" / "Remove"), or undefined when closed.
+  function pickFair(o) {
+    return new Promise(function (done) {
+      var E = searchEsc, was = document.activeElement, mine = fairsFor(o.op, o.d, o.ids), have = {}, more = [];
+      if (o.first) mine.sort(function (a, b) { return (b.f === o.first) - (a.f === o.first); });
+      mine.forEach(function (x) { have[x.f] = 1; });
+      (FAIRS_SEEN.fairs || []).concat(FAIRS_SEEN.lineups || []).forEach(function (x) { if (!have[x.f]) { have[x.f] = 1; more.push({ f: x.f, w: fairPlace(x.f), s: 0 }); } });
+      more.sort(function (a, b) { return a.f.localeCompare(b.f); });
+      var w = document.createElement("div");
+      w.className = "chdlg fpdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "fp_t");
+      w.innerHTML = '<div class="chdlg-box" tabindex="-1"><b id="fp_t">Which fair was this?</b>'
+        + '<p class="fphint">' + E(o.op) + ' runs rides at many fairs. ' + E(mdy(o.d)) + ' will show under the fair\u2019s name.</p>'
+        + '<input type="search" id="fp_q" placeholder="Search all fairs" aria-label="Search all fairs" autocomplete="off">'
+        + '<div class="fplist" id="fp_l"></div>'
+        + '<div class="chdlg-acts"><button type="button" class="btn fpno" id="fp_no">' + (o.cur ? "Remove fair" : o.skip || "Cancel") + '</button></div></div>';
+      document.body.appendChild(w);
+      var q = w.querySelector("#fp_q"), box = w.querySelector("#fp_l");
+      var fin = function (v) { document.removeEventListener("keydown", key); w.remove(); if (was && was.focus) was.focus({ preventScroll: true }); done(v); };
+      var key = function (e) { if (e.key === "Escape") fin(undefined); };
+      var draw = function () {
+        var t = q.value.trim().toLowerCase(), l = t ? mine.concat(more).filter(function (x) { return (x.f + " " + x.w).toLowerCase().indexOf(t) >= 0; }) : mine;
+        box.innerHTML = l.map(function (x) { return '<button type="button" class="fprow' + (x.f === o.cur ? ' on' : '') + '" data-f="' + E(x.f) + '"><b>' + E(x.f) + '</b><span>' + E(x.w) + '</span></button>'; }).join("")
+          || '<p class="fpnone">' + (t ? 'We don\u2019t have that fair yet.' : 'Search for the fair above.') + '</p>';
+      };
+      draw(); q.oninput = draw;
+      document.addEventListener("keydown", key);
+      w.addEventListener("click", function (e) {
+        var b = e.target.closest(".fprow");
+        if (b) fin(b.getAttribute("data-f")); else if (e.target.id === "fp_no") fin(o.cur || o.skip ? null : undefined); else if (e.target === w) fin(undefined);
+      });
+      w.firstChild.focus({ preventScroll: true });
+    });
+  }
+  // "Add fair" on your own visit: o.fairs {user, d, parks, m}.
+  function fairButtons(o) {
+    if (!o.fairs) return "";
+    var ops = fairOps(o.fairs.parks), E = searchEsc;
+    return ops.map(function (p) { var f = o.fairs.m && o.fairs.m[p];
+      return '<button type="button" class="vedit vfair" data-u="' + E(o.fairs.user) + '" data-d="' + E(o.fairs.d) + '" data-o="' + E(p) + '" data-c="' + E(f || "") + '">'
+        + (f ? "Change fair" : "Add fair") + (ops.length > 1 ? " (" + E(p) + ")" : "") + '</button>'; }).join("");
+  }
+  if (typeof document !== "undefined") document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".vfair");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var g = function (k) { return b.getAttribute("data-" + k); }, day = b.closest("details");
+    var ids = Array.prototype.map.call(day ? day.querySelectorAll("[data-cid]") : [], function (x) { return +x.getAttribute("data-cid"); });
+    pickFair({ op: g("o"), d: g("d"), cur: g("c"), ids: ids }).then(function (f) {
+      if (f === undefined || (f || "") === g("c")) return;
+      b.disabled = true;
+      fetch("/api/visit-fair", { method: "PUT", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ user: g("u"), d: g("d"), operator: g("o"), fair: f }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
+        .then(function () { noteWrite(); location.reload(); })
+        .catch(function (err) { b.disabled = false; toast("<span>Couldn\u2019t save the fair: " + searchEsc(err.message || err) + "</span>"); });
+    });
+  }, true);
+
   // "Split by park" on your own day at two parks or more (Carter, 2026-12-27: ten parks
   // in four countries on one day): each park gets its own date, a month, a year or none,
   // in one save (PUT /api/day with `split`). The day is read fresh, whole, so a filtered
@@ -5064,7 +5158,7 @@
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
       + (o.foot || o.edit || o.del ? '<div class="vfoot">' + (o.foot ? '<span>' + E(o.foot) + '</span>' : '')
-        + (o.edit || o.del ? '<span class="vacts">' + (o.split ? '<button type="button" class="vedit vsplit" data-u="' + E(o.split.user) + '" data-d="' + E(o.split.d) + '">Split by park</button>' : '')
+        + (o.edit || o.del ? '<span class="vacts">' + fairButtons(o) + (o.split ? '<button type="button" class="vedit vsplit" data-u="' + E(o.split.user) + '" data-d="' + E(o.split.d) + '">Split by park</button>' : '')
           + (o.edit ? '<a class="vedit" href="' + E(o.edit) + '">Edit day</a>' : '')
           + (o.del ? '<button type="button" class="vdel" data-u="' + E(o.del.user) + '" data-d="' + E(o.del.d) + '" data-t="' + E(o.title) + '"' + (o.del.park ? ' data-p="' + E(o.del.park) + '">Delete' : '>Delete day') + '</button>' : '')
           + '</span>' : '') + '</div>' : '')
@@ -5123,9 +5217,10 @@
     });
     var laps = rows.reduce(function (n, r) { return n + r.by.reduce(function (m, x) { return m + x.n; }, 0); }, 0);
     var nw = rows.filter(function (r) { return r.by[0].fresh; }).length;   // credits new that day (Carter, 2026-12-22)
-    return visitRow({ title: pk.join(" & "), parts: pk, iso: v.d, date: v.d,
+    var names = fairNames(pk, v.fairs);
+    return visitRow({ title: names.join(" & "), parts: names, iso: v.d, date: v.d,
       who: { slug: who[0].slug, name: who[0].name || who[0].slug }, people: who,
-      loc: uniq(pk.map(function (p) { return (P[p] || {}).region; })).join(" \u00b7 "),
+      loc: fairLoc(pk, v.fairs, P),
       // Together, laps and new credits are each person's own: they are on the rides.
       right: many ? pl(rows.length, "coaster") : pl(laps, "ride") + " \u00b7 " + pl(rows.length, "coaster") + (nw ? " \u00b7 " + nw + " new" : ""), rows: rows });
   }
@@ -6284,7 +6379,7 @@
 
   var api = { waitBubbles: waitBubbles, computeStats: computeStats, regionKind: regionKind, placeKind: placeKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
-              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, placesSheet: placesSheet, countryTally: countryTally, countriesSheet: countriesSheet, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
+              slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, fairIndex: fairIndex, fairNames: fairNames, fairLoc: fairLoc, fairAsk: fairAsk, fairOps: fairOps, pickFair: pickFair, placesSheet: placesSheet, countryTally: countryTally, countriesSheet: countriesSheet, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,

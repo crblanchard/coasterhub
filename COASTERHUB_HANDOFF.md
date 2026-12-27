@@ -6731,6 +6731,10 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   38 big ones are read; the rest are open. `node tools/fair-status.mjs` prints the list of fairs that are complete, semi, started or empty.
   The **Fair tracker** (fairs by season, full/some/missing) is at the bottom of /admin only (Carter, 2026-12-27: "make it only in /admin, we will look later").
   `fair-full-years.json` holds the fair-years whose whole ride list was read; add to it when another full list goes in.
+  **Which fair a visit was at** (Carter, 2026-12-27: "it will say fair not fair operator"): `visit_fairs` (695), one row per rider + date + operator, beside the
+  rides, never on them. /log asks on save (app.js `pickFair`), "Add fair" on a visit does old days, and the feed line's subject is the fair. Coaster pages keep the operator.
+  Picking the fair INSTEAD of the operator on /log waits "until the database is in better shape" (Carter). Pull to refresh now skips the saved copies (`ch_pull`).
+  The test account counts in every public total (Carter: "Count test account on everything"); it is still not listed on Latest park days.
   Carter, same day: "try to populate every year if we can. Eventually I want to do a tracker where we show fair rides by year/what's
   missing and showing". Not started; `fair_lineups` is its data, and a year with no rows is a gap, not a fair without coasters.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;
