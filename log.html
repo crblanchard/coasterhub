@@ -1875,7 +1875,7 @@ function renderList(){
       var id=+b.closest('.crow').dataset.id;
       var n=basket[id]||0;
       n += (b.dataset.act==='inc'?1:-1);
-      if(n<=0) delete basket[id]; else { basket[id]=Math.min(n,50); tapped(id); }
+      if(n<=0) delete basket[id]; else { basket[id]=Math.min(n,200); tapped(id); }
       var st=b.closest('.stepper'), v=st.querySelector('.v');
       v.textContent=basket[id]||0; v.classList.toggle('zero',!basket[id]); st.classList.toggle('zero',!basket[id]);
       renderBasket();

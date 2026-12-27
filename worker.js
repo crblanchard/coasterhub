@@ -3581,7 +3581,7 @@ async function editDay(env, b) {
     if (!Number.isInteger(c) || c <= 0) return { bad: [400, "bad coaster id"] };
     let n = Math.round(Number(e && e.n));
     if (!Number.isFinite(n) || n < 1) n = 1;
-    if (n > 50) n = 50;                          // the same laps clamp as addRides
+    if (n > 200) n = 200;                        // the same laps clamp as addRides
     want.set(c, (want.get(c) || 0) + n);
   }
   for (const [was, now] of await mergedInto(env, [...want.keys()])) {
@@ -3609,14 +3609,15 @@ async function editDay(env, b) {
     const n = want.get(c) || 0;
     // Newest first off the end: the lap you added by mistake is the one you
     // just added, and the oldest row is the one most likely to be referenced.
-    for (const id of rows.slice(n)) { batch.push(env.DB.prepare("DELETE FROM rides WHERE id = ?").bind(id)); removed++; }
+    // One statement however many laps: a day can hold 200 of one ride.
+    const cut = rows.slice(n);
+    if (cut.length) { batch.push(env.DB.prepare("DELETE FROM rides WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(cut))); removed += cut.length; }
   }
-  for (const [c, n] of want) {
-    const has = (held.get(c) || []).length;
-    for (let k = has; k < n; k++) {
-      batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").bind(slug, c, d));
-      added++;
-    }
+  const more = [];
+  for (const [c, n] of want) for (let k = (held.get(c) || []).length; k < n; k++) more.push(c);
+  if (more.length) {
+    batch.push(env.DB.prepare("INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, value, ? FROM json_each(?) ORDER BY key").bind(slug, d, JSON.stringify(more)));
+    added = more.length;
   }
   const moved = to !== null && to !== d;
   // After the reconcile, so the new rows move with the day too.
@@ -3788,7 +3789,7 @@ async function addRides(env, b) {
     if (!Number.isInteger(c) || c <= 0) return { bad: [400, "bad coaster id"] };
     let n = Math.round(Number(e && e.n));
     if (!Number.isFinite(n) || n < 1) n = 1;
-    if (n > 50) n = 50;                       // laps clamp: a typo can't insert 5000 rows
+    if (n > 200) n = 200;                     // laps clamp: a typo can't insert 5000 rows (200: Carter, 2026-12-27; was 50)
     // `extra`: rides ON TOP, undated — the "about how many times?" estimate
     // /welcome asks for (2026-09-27, Carter: "so people can estimate how many
     // rides they've taken on each ride for later stats"). Unlike the undated

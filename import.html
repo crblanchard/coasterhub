@@ -1476,7 +1476,7 @@ function planOf(c,lines,all){
   (lines||[]).forEach(function(p){
     var n=useN&&p.n?p.n:1, d=useD&&p.d?p.d:null;
     if(d&&!okDay(c,d)){ bad=true; d=null; }
-    if(d){ var k=p.fd||!(LOGLIKE||p.dh)?1:Math.min(n,50); days[d]=(days[d]||0)+k; und+=n-k; } else und+=n;
+    if(d){ var k=p.fd||!(LOGLIKE||p.dh)?1:Math.min(n,200); days[d]=(days[d]||0)+k; und+=n-k; } else und+=n;
   });
   if(!useN){ Object.keys(days).forEach(function(d){ days[d]=1; }); und=Math.min(und,Object.keys(days).length?0:1); }
   var h=HAVE&&HAVE[c.id]||{n:0,days:{}}, add={}, total=und, put=0, nd=0;

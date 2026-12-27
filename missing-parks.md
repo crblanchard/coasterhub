@@ -492,3 +492,7 @@ Pins ESTIMATED 2026-12-25: Stewart Beach Park, Shaheen's Fun-O-Rama Park, Centra
 ## Asian parks placed without coasters (653, 2026-12-26)
 110 parks are on the map waiting for their coasters; `SELECT name FROM parks p WHERE NOT EXISTS (SELECT 1 FROM coasters c WHERE c.park = p.name)` lists them.
 Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement Park, Takakonuma Greenland, Kashiikaen Sylvanian Garden, Bugok Hawaii, Kishkinta. Not placed, name unsure: Xiangfei Lake Amusement Park (39.4527, 76.0674).
+
+## Added 2026-12-27 (migration 674)
+- Pins ESTIMATED: Great Wall of Badaling (the sliding cars' exact spot), Esquilandia (pinned at La Aurora Zoo; the rider didn't say which of its Guatemala City parks).
+- Nothing found, need a screenshot: Undersea Adventure at Esplanade (no location at all), Corgi Sports Car at Fantawild Adventure (Tianjin), the manufacturer and dates of Badaling's Sliding Car (Left).

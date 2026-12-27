@@ -357,7 +357,7 @@ async function main() {
     check("echoes the date", r.data.date === "2026-07-28");
 
     await call(db, "POST", "/api/rides", { token: PW, body: { user: "carter", d: "2026-07-29", entries: [{ c: 2, n: 500 }] } });
-    check("laps clamp at 50", rows(db, "SELECT * FROM rides WHERE d='2026-07-29'").length === 50);
+    check("laps clamp at 200", rows(db, "SELECT * FROM rides WHERE d='2026-07-29'").length === 200);
     await call(db, "POST", "/api/rides", { token: PW, body: { user: "carter", d: "2026-07-30", entries: [{ c: 2, n: 0 }] } });
     check("laps below 1 become 1", rows(db, "SELECT * FROM rides WHERE d='2026-07-30'").length === 1);
   }

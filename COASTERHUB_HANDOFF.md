@@ -7586,3 +7586,5 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 2026-12-27: the yearly Passport is called "Coaster Hub Wrapped" on the profile and the story picture (Carter: "rename it Coaster Hub Wrapped ... everywhere"). The code and ?story=passport keep the old word. The card title carries no name, so it stays on one line on a phone. Same evening it became two lines: "Coaster Hub Wrapped" over "2026 year in review" ("Carter’s 2026 year in review" on the picture).
 
 2026-12-27: Import's unmatched lines are headed "Pending", not "Sent to Coaster Hub" (a rider asked what that meant; Carter: "'Sent' is just bad"). Each has Remove: FIXES keeps 0 for that line, so it stays gone on a re-read or a saved list, and its `import_misses` row is deleted.
+
+2026-12-27: up to 200 rides of one coaster on one day (Carter: "make the max rides in one day 200 not 50"). The clamp is in the Worker twice (add, edit a day), log.html and import.html; keep the four the same.
