@@ -269,15 +269,8 @@
   #sec_visits{padding-top:22px !important}
   @media (max-width:680px){ #content section.block{padding:24px 0} }
   #morewrap{padding:6px 0 30px}
-  /* Inside More stats (critique, 2026-12-21: one long run with no way around
-     it): a chip per section under the button, and a second Fewer stats at the
-     end so closing it is never 5,000px away. */
-  .morejump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .morejump[hidden],body.moreclosed .morejump{display:none}
-  .morejump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;
-    background-color:var(--panel);color:var(--fg);font-size:.88rem;font-weight:600;text-decoration:none}
-  .morejump a:hover{border-color:var(--accent2);color:var(--accent2)}
-  #sec_activity,#sec_overtime,#sec_breakdown,#sec_lost{scroll-margin-top:72px}
+  /* A second Fewer stats at the end, so closing it is never 5,000px away. The section
+     links under the button went (Carter, 2026-12-26). */
   #moreend{padding:0 0 30px}
   body.moreclosed #moreend{display:none}
   .nochart{color:var(--muted);margin:0}
@@ -508,8 +501,7 @@
      On This Day wait too (the 680px block in this page's <style>); on a desktop
      they stay, and only the calendar and charts fold (since 2026-09-25). -->
 <div id="morewrap"><div class="container">
-  <button type="button" id="morebtn" class="morebtn" aria-expanded="false" aria-controls="morejump">More stats</button>
-  <nav class="morejump" id="morejump" aria-label="More stats sections"></nav>
+  <button type="button" id="morebtn" class="morebtn" aria-expanded="false">More stats</button>
 </div></div>
 
 <section class="block" id="sec_activity"><div class="container">
@@ -579,24 +571,13 @@ document.body.classList.add('moreclosed');
 (function(){
   var btn=document.getElementById('morebtn');
   if(!btn) return;
-  var JUMP=[['sec_activity','Riding days'],['sec_overtime','Over time'],['sec_breakdown','Breakdown'],['sec_lost','Closed rides']];
   var set=function(open){
     document.body.classList.toggle('moreclosed',!open);
     btn.textContent=open?'Fewer stats':'More stats';
     btn.setAttribute('aria-expanded',open?'true':'false');
-    // Chips for the sections this rider actually has (render() hides the rest).
-    var nav=document.getElementById('morejump');
-    if(open && nav) nav.innerHTML=JUMP.filter(function(j){ var el=document.getElementById(j[0]); return el && !el.hidden && el.style.display!=='none'; })
-      .map(function(j){ return '<a href="#'+j[0]+'">'+j[1]+'</a>'; }).join('');
     if(open && MORE_RESIZE) MORE_RESIZE();
   };
   btn.onclick=function(){ set(document.body.classList.contains('moreclosed')); };
-  // <base href="/"> turns "#sec_x" into "/#sec_x", which leaves the page: scroll here instead.
-  var navj=document.getElementById('morejump');
-  if(navj) navj.onclick=function(e){
-    var a=e.target.closest('a'); if(!a) return; e.preventDefault();
-    var el=document.getElementById(a.getAttribute('href').slice(1)); if(el) el.scrollIntoView({block:'start',behavior:'instant'});
-  };
   var end=document.getElementById('morebtn2');
   if(end) end.onclick=function(){ set(false); btn.scrollIntoView({block:'center',behavior:'instant'}); };
 })();

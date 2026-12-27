@@ -7556,3 +7556,6 @@ share button. It was hidden before, for about four riders in five (402 of 485 th
 `foldDays`, with the feed's usual two-hour chain: rides the change added count in the logged line, a correction that added nothing
 drops out. A change with no logging around it, and a day moved to another date, keep their own rows. The worker sends `detail.now`
 (rides the day holds) so the total never runs past the day.
+
+**No section links under More stats (Carter, 2026-12-26: "Don't need the header links below the more stats button").** The chips added
+after the 2026-12-21 critique are gone; the second Fewer stats button at the end stays.
