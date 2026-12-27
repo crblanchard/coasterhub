@@ -6724,6 +6724,8 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   Links Market, Leeds Valentine's Fair). A fair no longer needs a park row: park.html, /fairs and search read the lineup. US state fairs
   have no year lists on Coasterpedia; next leads there are its South Florida Fair and Florida State Fair tables (opened/closed years).
   Alameda County Fair (691) is the US sample: the fair's own ride list and ride-height PDF, plus local news, one year at a time.
+  US fairs (692): `research/fair-lineups-us.tsv` holds every row with its source; mostly the CarnivalWarehouse news archive (2006 on), then Coasterpedia,
+  the fairs' own ride lists and rec.roller-coaster. Add to that file first, then a migration. A trade article names one or two coasters, so nearly every year is partial.
   Carter, same day: "try to populate every year if we can. Eventually I want to do a tracker where we show fair rides by year/what's
   missing and showing". Not started; `fair_lineups` is its data, and a year with no rows is a gap, not a fair without coasters.
 - **Android app** (2026-12-01): plan at claude.ai/artifact/FJEvLkbbKFPHNUnKPb91oA;

@@ -159,6 +159,7 @@ function seed() {
   db.exec(readFileSync(join(ROOT, "migrations/688-fair-lineups.sql"), "utf8"));
   db.exec(readFileSync(join(ROOT, "migrations/690-uk-fair-lineups.sql"), "utf8"));
   db.exec(readFileSync(join(ROOT, "migrations/691-alameda-lineup.sql"), "utf8"));
+  db.exec(readFileSync(join(ROOT, "migrations/692-us-fair-lineups.sql"), "utf8"));
   if (process.env.DEV_FAIRS) for (const x of JSON.parse(process.env.DEV_FAIRS)) ife.run(x[0], x[1], x[2] ?? null);
 
   // Every rider whose export is in the repo. The file is named for the slug,
