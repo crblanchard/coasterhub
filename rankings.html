@@ -1081,7 +1081,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226x"></script>
+<script src="/app.js?v=20261227a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1607,7 +1607,7 @@ function loadMyRides(){
     ((r&&r.rides)||[]).forEach(function(x){
       var k=KEY(x.c); if(k==null) return;
       var o=m[k]||(m[k]={n:0, first:null}); o.n++;
-      if(x.d && (!o.first || String(x.d)<o.first)) o.first=String(x.d);
+      var w=x.d||x.a; if(w && (!o.first || String(w)<o.first)) o.first=String(w);
     });
     MYRIDES=m;
     if(document.querySelector('.rrow.open')) renderRank();

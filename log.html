@@ -239,6 +239,9 @@
   .dayseg > label:focus-within{outline:2px solid var(--accent2);outline-offset:2px}
   .dayseg input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
     padding:0;border:0;margin:0;font-size:16px}
+  /* A day picked: the day, its month or just its year, for a ride nobody remembers the day of. */
+  .dayprec{margin-top:6px}
+  .dayprec[hidden]{display:none}
   .daycard .note{margin:8px 0 0}
   /* A park picked: one line, not the search box and its buttons. */
   .parkline{display:none;margin:0;font-size:1.02rem;align-items:center;gap:6px;flex-wrap:wrap}
@@ -495,6 +498,9 @@
       <label id="day_pick"><span id="daylbl">Another day</span><input id="date" type="date" aria-label="Another day"></label>
       <button type="button" id="day_none" aria-pressed="false">No date</button>
     </div>
+    <div class="dayseg dayprec" id="dayprec" role="group" aria-label="How much of the date to save" hidden>
+      <button type="button" data-n="10"></button><button type="button" data-n="7"></button><button type="button" data-n="4"></button>
+    </div>
     <p class="note" id="datehint" hidden></p>
     <!-- The way into changing a day already logged: picking a date that has
          rides on it offers to load it. See beginEdit(). -->
@@ -623,7 +629,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261226x"></script>
+<script src="/app.js?v=20261227a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -673,7 +679,7 @@ function stash(){
   if(!STASH_READY) return;
   try{
     if(EDITING || MODE!=='day' || !basketCount()){ localStorage.removeItem(STASH); return; }
-    localStorage.setItem(STASH, JSON.stringify({b:basket, t:TAPPED, d:$('date').value, p:$('park').value,
+    localStorage.setItem(STASH, JSON.stringify({b:basket, t:TAPPED, d:$('date').value, n:PREC, p:$('park').value,
       r:$('rider').value, at:Date.now()}));
   }catch(e){}
 }
@@ -684,7 +690,7 @@ function unstash(){
   var ids=Object.keys(x.b).filter(function(k){ return BYID[k]; }); if(!ids.length) return;
   ids.forEach(function(k){ basket[k]=x.b[k]; });
   TAPPED=(x.t||[]).filter(function(k){ return basket[k]; });
-  if(x.d!=null) $('date').value=x.d;   // '' is No date, not today
+  if(x.d!=null){ $('date').value=x.d; PREC=x.n||10; PICKED=PREC<10; }   // '' is No date, not today
   if(x.p && PCOUNT[x.p]!=null) choosePark(x.p);
   renderList(); renderBasket(); offerDay();
   var n=ids.reduce(function(a,k){ return a+basket[k]; },0);
@@ -873,7 +879,7 @@ function offerDay(){
   if($('savebar')){ var ids=basketIds(); renderSaveBar(ids, ids.reduce(function(a,k){return a+basket[k];},0)); showBasketPanel(); }
 }
 function offerDay1(){
-  var h=$('dayhint'), d=$('date').value, day=DAYS[d];
+  var h=$('dayhint'), d=$('date').value, day=aboutDay()?null:DAYS[d];
   if(MODE!=='day'){ h.style.display='none'; return; }
   if(EDITING){
     h.style.display='';
@@ -951,7 +957,7 @@ function beginEdit(d){
   basket={}; Object.keys(DAYS[d]||{}).forEach(function(k){ basket[k]=DAYS[d][k]; });
   // A–Z, not coaster-id order (critique, 2026-10-02).
   TAPPED=Object.keys(basket).sort(function(a,b){ return String((BYID[a]||{}).name||'').localeCompare(String((BYID[b]||{}).name||'')); });
-  $('date').value=d; $('msg').textContent='';
+  PREC=10; PICKED=false; $('date').value=d; $('msg').textContent='';
   renderList(); renderBasket(); offerDay();
   $('basket').scrollIntoView({behavior:'instant',block:'nearest'});
 }
@@ -997,7 +1003,7 @@ function setMode(m){
   // ever rode ends up stamped with the afternoon you typed it in.
   var credits = m !== 'day';
   $('datelbl').textContent = credits ? 'First ridden' : 'Date';
-  $('date').value = credits ? '' : TODAY;
+  PREC=10; PICKED=false; $('date').value = credits ? '' : TODAY;
   // One line each. The long version pointed at /import, which is now a link
   // two inches above it, and spelled out what the + buttons already show.
   $('modehint').textContent = m==='day'
@@ -1113,7 +1119,7 @@ var AUTO_NONE=false;
 function closedDate(name){
   if(MODE!=='day' || EDITING || basketCount()) return;
   var d=$('date');
-  if(name && parkShut(name)){ if(d.value===TODAY){ d.value=''; AUTO_NONE=true; showDay(); offerDay(); } }
+  if(name && parkShut(name)){ if(d.value===TODAY && !PICKED){ d.value=''; AUTO_NONE=true; showDay(); offerDay(); } }
   else if(AUTO_NONE){ AUTO_NONE=false; if(!d.value){ d.value=TODAY; showDay(); offerDay(); } }
 }
 function choosePark(name){
@@ -1789,7 +1795,7 @@ function renderList(){
   // Day mode, not changing a day: what this date already has, and what would
   // be a first. A row's own laps (by row id) — a relocated ride's other row
   // is a different coaster on this list.
-  var dd=$('date').value, onDay=(MODE==='day' && !EDITING && DAYS[dd]) || null;
+  var dd=$('date').value, onDay=(MODE==='day' && !EDITING && !aboutDay() && DAYS[dd]) || null;
   function tags(c){
     if(MODE!=='day' || EDITING || !OWNED_READY) return '';
     var n=onDay && onDay[c.id];
@@ -1937,7 +1943,7 @@ function showBasketPanel(){
   $('basketpanel').classList.toggle('quiet', !!(basketCount() && !EDITING && !$('msg').textContent
     && $('dayhint').style.display==='none'));
   // Nothing added yet but this day has rides: one line, not the whole panel.
-  var d=$('date').value, day=MODE==='day' && !EDITING && !basketCount() && DAYS[d];
+  var d=$('date').value, day=MODE==='day' && !EDITING && !basketCount() && !aboutDay() && DAYS[d];
   var dl=$('dayline');
   if(day && !document.querySelector('#clist .todaysum')){
     var n=Object.keys(day).reduce(function(a,k){ return a+day[k]; },0);
@@ -1946,22 +1952,31 @@ function showBasketPanel(){
     dl.hidden=false;
   } else dl.hidden=true;
 }
+// "Another day" picked, a second row offers that day, its month or its year (Keltan's idea,
+// Carter 2026-12-26: "allow people to choose only date or only year ... Want to make it clean").
+// PREC is how much of the date is kept: 10 the day, 7 "2019-06", 4 "2019".
+var PREC=10, PICKED=false;
+function aboutDay(){ var d=$('date').value; return d && PREC<10 && !EDITING ? d.slice(0,PREC) : ''; }
 // The date card: which of its three choices is on.
 function showDay(){
-  var d=$('date').value, pick = d && (d!==TODAY || EDITING) ? d : '';
-  $('daylbl').textContent = pick ? niceDay(pick) : 'Another day';
+  var d=$('date').value, pick = d && (d!==TODAY || EDITING || PICKED) ? d : '', ab=aboutDay();
+  $('daylbl').textContent = pick && EDITING ? niceDay(pick) : 'Another day';   // the row under it says which
+  $('dayprec').hidden = !pick || !!EDITING;
+  if(pick) $('dayprec').querySelectorAll('button').forEach(function(b){
+    var n=+b.dataset.n; b.textContent = n===10 ? niceDay(pick) : n===7 ? CoasterHub.mdy(pick.slice(0,7)) : pick.slice(0,4);
+    b.classList.toggle('on', n===PREC); b.setAttribute('aria-pressed', String(n===PREC)); });
   $('day_pick').classList.toggle('on', !!pick);
   [['day_today', !pick && !!d],['day_none', !d]].forEach(function(x){
     $(x[0]).classList.toggle('on', x[1]); $(x[0]).setAttribute('aria-pressed', String(x[1])); });
   $('day_none').disabled=!!EDITING;   // a saved day moves to another day, not to none
   $('datehint').hidden = !!(d || EDITING);
   if(MODE==='day' && !EDITING){
-    $('baskethead').textContent = d ? 'This day' : 'No date';
-    $('save').textContent = d ? 'Save day' : 'Save rides';
+    $('baskethead').textContent = ab ? CoasterHub.mdy(ab) : d ? 'This day' : 'No date';
+    $('save').textContent = d && !ab ? 'Save day' : 'Save rides';
   }
   $('datehint').textContent = 'For past rides when you don\u2019t know the day. Rerides are still counted.';
 }
-function setDay(d){ $('date').value=d; $('date').dispatchEvent(new Event('change',{bubbles:true})); }
+function setDay(d){ $('date').value=d; $('date').dispatchEvent(new Event('change',{bubbles:true})); PREC=10; PICKED=false; renderList(); offerDay(); }
 function placeDay(){
   var mq=matchMedia('(min-width:821px)');
   var put=function(){ if(mq.matches) $('side').insertBefore($('daycard'),$('basketpanel')); else $('dayslot').appendChild($('daycard')); };
@@ -1979,6 +1994,7 @@ function renderSaveBar(ids,rides){
     ? rides+' ride'+(rides===1?'':'s')+' \u00b7 '+c+' coaster'+(c===1?'':'s')
     : c+' coaster'+(c===1?'':'s');
   $('sb_sub').textContent = EDITING ? 'Changing '+niceDay(EDITING)
+    : aboutDay() ? CoasterHub.mdy(aboutDay())
     : (MODE==='day' ? (d===TODAY ? 'Today, '+niceShort(d) : (d ? niceDay(d) : 'No date'))+(DAYS[d]?' \u00b7 adds to '+Object.keys(DAYS[d]).reduce(function(a,k){return a+DAYS[d][k];},0)+' saved':'') : 'To your count');
   // "Save changes" is too wide beside the summary; the line under it already says so.
   $('sb_save').textContent = EDITING && basketCount() ? 'Save' : $('save').textContent;
@@ -1994,6 +2010,9 @@ function wireSaveBar(){
   placeDay();
   $('day_today').onclick=function(){ setDay(TODAY); };
   $('day_none').onclick=function(){ setDay(''); };
+  $('dayprec').querySelectorAll('button').forEach(function(b){ b.onclick=function(){
+    PREC=+b.dataset.n; PICKED=true; DAY_SURE=true; AUTO_NONE=false; renderList(); offerDay(); }; });
+  $('date').addEventListener('change',function(){ if($('date').value) PICKED=true; else { PICKED=false; PREC=10; } showDay(); });
   // Desktop: the date input is invisible, so ask for the picker outright.
   $('date').addEventListener('click',function(){ try{ if(this.showPicker) this.showPicker(); }catch(e){} });
 }
@@ -2075,7 +2094,7 @@ function save(){
   var rider=$('rider').value, date=$('date').value;
   // Undated is a deliberate null, not an omitted field — the server tells the
   // two apart and rejects a malformed date rather than silently blanking it.
-  var d = date || null;
+  var ab = aboutDay(), d = ab ? null : date || null;
   if(d && !/^\d{4}-\d{2}-\d{2}$/.test(d)){
     $('msg').className='msg bad'; $('msg').textContent='That date is not valid.'; showResult(); return; }
   $('save').disabled=true; $('sb_save').disabled=true; $('sb_save').textContent='Saving…'; $('msg').className='msg'; $('msg').textContent='Saving…';
@@ -2086,14 +2105,15 @@ function save(){
   // With no date the server writes one credit row, and only for a coaster not
   // ridden yet; rides past that go in `extra` (Carter, 2026-12-21: "i still
   // wanna do multiple undated rides"), so every + is a ride here too.
-  if(MODE==='day' && !d) entries=entries.map(function(e){ return {c:e.c,n:1,extra:OWNED[e.c]?e.n:e.n-1}; });
-  api('POST','/api/rides',{user:rider,d:d,entries:entries})
+  if(MODE==='day' && !d && !ab) entries=entries.map(function(e){ return {c:e.c,n:1,extra:OWNED[e.c]?e.n:e.n-1}; });
+  var body={user:rider,d:d,entries:entries}; if(ab) body.about=ab;
+  api('POST','/api/rides',body)
     .then(function(r){
       ids.forEach(function(k){ OWNED[k]=true; });   // so list mode marks them at once
       basket={}; renderList(); renderBasket();
       $('msg').className='msg ok';
       $('msg').innerHTML=(MODE==='day'
-          ? ('Saved '+r.added+' ride'+(r.added===1?'':'s')+' across '+r.coasters+' coaster'+(r.coasters===1?'':'s')+(d?'':', with no date')+'.'+(r.swapped?' '+(r.swapped===1?'One undated ride you had is':r.swapped+' undated rides you had are')+' now dated.':''))
+          ? ('Saved '+r.added+' ride'+(r.added===1?'':'s')+' across '+r.coasters+' coaster'+(r.coasters===1?'':'s')+(d?'':ab?' for '+CoasterHub.mdy(ab):', with no date')+'.'+(r.swapped?' '+(r.swapped===1?'One undated ride you had is':r.swapped+' undated rides you had are')+' now dated.':''))
           : ('Added '+r.added+' coaster'+(r.added===1?'':'s')+' to your count.'))
         +' Now on <b>'+r.credits.toLocaleString()+'</b> coaster'
         +(r.credits===1?'':'s')+' over '+r.total.toLocaleString()+' ride'+(r.total===1?'':'s')+'. '
@@ -2111,7 +2131,7 @@ function save(){
       // No signal (a park): the day waits on this phone and sends itself once
       // there is a connection (app.js queueRides, 2026-10-30).
       if(CoasterHub.isNetErr(e)){
-        CoasterHub.queueRides({user:rider,d:d,entries:entries});
+        CoasterHub.queueRides(body);
         var k=ids.reduce(function(m,x){ return m+basket[x]; },0);
         basket={}; renderList(); renderBasket();
         $('msg').className='msg ok';

@@ -980,17 +980,27 @@ async function claimedSlugs(env) {
   } catch (e) { return null; }
 }
 
+// `about` (migration 670): '2019' or '2019-06' on a ride whose day nobody knows. `d`
+// stays NULL on it, so everything asking for a real day passes it by. It goes out as
+// `a`, only on the rides that have one. Before the migration there are none.
+async function ridesWithAbout(env, sql, slug) {
+  try { return (await env.DB.prepare(sql.replace("d FROM", "d, about FROM")).bind(slug).all()).results; }
+  catch (e) {
+    if (!/no such column: about/i.test(String(e && e.message || e))) throw e;
+    return (await env.DB.prepare(sql).bind(slug).all()).results;
+  }
+}
 async function getUser(env, slug) {
   const u = await env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first();
   if (!u) return null;
-  const { results } = await env.DB.prepare("SELECT coaster_id, d FROM rides WHERE user_slug = ? ORDER BY id").bind(slug).all();
+  const results = await ridesWithAbout(env, "SELECT coaster_id, d FROM rides WHERE user_slug = ? ORDER BY id", slug);
   // SELECT * above, so bio/avatar arrive on their own once migration 008 has
   // run and are simply undefined before that. Null rather than undefined in the
   // response, so the pages have one thing to test for.
   const claimed = await claimedSlugs(env);
   const out = { user: u.name, slug: slug, bio: u.bio || null, avatar: u.avatar || null,
            claimed: !!(claimed && claimed.has(slug)),
-           rides: results.map(x => ({ c: x.coaster_id, d: x.d })) };
+           rides: results.map(x => ({ c: x.coaster_id, d: x.d, ...(x.about ? { a: x.about } : {}) })) };
   // Möbius coasters counted as two credits (see doublesOf); left out when none.
   const dbl = await doublesOf(env, slug);
   if (dbl.length) out.doubles = dbl;
@@ -1535,8 +1545,10 @@ async function archiveRiders(env, why, coaster) {
     "(SELECT user_slug s FROM rides WHERE coaster_id = ?3 UNION SELECT user_slug FROM rankings WHERE coaster_id = ?3) u"
   ).bind(new Date().toISOString(), why, coaster).run();
   // A database from before rides.added still gets its copy.
-  try { await save("id, coaster_id, d, added"); }
-  catch (e) { if (!/no such column: added/i.test(String(e && e.message || e))) throw e; await save("id, coaster_id, d"); }
+  for (const cols of ["id, coaster_id, d, added, about", "id, coaster_id, d, added", "id, coaster_id, d"]) {
+    try { await save(cols); break; }
+    catch (e) { if (!/no such column: (added|about)/i.test(String(e && e.message || e))) throw e; }
+  }
 }
 
 async function renameRider(env, from, to, quiet) {
@@ -3432,10 +3444,8 @@ async function getFollows(env, slug) {
 async function getRides(env, slug) {
   const u = await env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first();
   if (!u) return null;
-  const { results } = await env.DB.prepare(
-    "SELECT id, coaster_id, d FROM rides WHERE user_slug = ? ORDER BY d IS NULL, d, id"
-  ).bind(slug).all();
-  const out = { user: u.name, rides: results.map(x => ({ i: x.id, c: x.coaster_id, d: x.d })) };
+  const results = await ridesWithAbout(env, "SELECT id, coaster_id, d FROM rides WHERE user_slug = ? ORDER BY d IS NULL, d, id", slug);
+  const out = { user: u.name, rides: results.map(x => ({ i: x.id, c: x.coaster_id, d: x.d, ...(x.about ? { a: x.about } : {}) })) };
   // Möbius coasters this rider counts as two credits; left out when none.
   const dbl = await doublesOf(env, slug);
   if (dbl.length) out.doubles = dbl;
@@ -3548,8 +3558,20 @@ async function editDay(env, b) {
   if (!u) return { bad: [400, "no such user"] };
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
   const d = String(b && b.d || "");
+  // A park's rides with only a year or a month: they can be deleted, not changed.
+  if (ABOUT.test(d) && b.park && Array.isArray(b.entries) && !b.entries.length) {
+    const { results } = await env.DB.prepare(
+      "SELECT id, coaster_id AS c FROM rides WHERE user_slug = ? AND d IS NULL AND about = ? AND coaster_id IN (SELECT id FROM coasters WHERE park = ?)"
+    ).bind(slug, d, String(b.park)).all();
+    if (!results.length) return { bad: [404, "no rides there with that date"] };
+    await env.DB.prepare("DELETE FROM rides WHERE d IS NULL AND id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(results.map((r) => r.id))).run();
+    const off = [...new Set(results.map((r) => r.c))];
+    await untick(env, slug, off);
+    await unrankGone(env, slug, off);
+    return { added: 0, removed: results.length, moved: false, onDay: 0, coasters: 0, ...(await userTotal(env, slug)) };
+  }
   if (!DAY.test(d)) return { bad: [400, "need d as YYYY-MM-DD"] };
-  const to = (b && b.to != null && b.to !== "") ? String(b.to) : null;
+  const to =(b && b.to != null && b.to !== "") ? String(b.to) : null;
   if (to !== null && !DAY.test(to)) return { bad: [400, "need to as YYYY-MM-DD or null"] };
   if (!Array.isArray(b && b.entries)) return { bad: [400, "need entries"] };
 
@@ -3652,13 +3674,19 @@ async function unrankGone(env, slug, ids) {
 // makes the rider's undated rows for one coaster number exactly n. Dated rows
 // are never touched. `was` is the count their screen showed: if it has moved
 // since, nothing changes. Never empties the credit; Remove does that, asking.
+const ABOUT = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
+async function hasAbout(env) {
+  try { await env.DB.prepare("SELECT about FROM rides LIMIT 1").first(); return true; } catch (e) { return false; }
+}
 async function setUndated(env, b) {
   const slug = String(b && b.user || "").toLowerCase(), c = Number(b && b.coaster_id);
   const n = b && b.n, was = b && b.was;
   if (!slug || !Number.isInteger(c) || c <= 0) return { bad: [400, "need user + coaster_id"] };
   if (!Number.isInteger(n) || n < 0 || n > 2000 || !Number.isInteger(was)) return { bad: [400, "need a whole number from 0 to 2000"] };
+  // One with a year or month (`about`) has a date, as far as this goes.
+  const abt = await hasAbout(env), bare = abt ? "d IS NULL AND about IS NULL" : "d IS NULL";
   const { results } = await env.DB.prepare(
-    "SELECT id, d FROM rides WHERE user_slug = ? AND coaster_id = ? ORDER BY id").bind(slug, c).all();
+    "SELECT id, " + (abt ? "COALESCE(d, about) AS d" : "d") + " FROM rides WHERE user_slug = ? AND coaster_id = ? ORDER BY id").bind(slug, c).all();
   if (!results.length) return { bad: [404, "that coaster isn't in your credits"] };
   const und = results.filter((x) => x.d == null), dated = results.length - und.length;
   if (und.length !== was) return { bad: [409, "your count changed since you opened this. Close it and try again"] };
@@ -3666,7 +3694,7 @@ async function setUndated(env, b) {
   if (n < was) {
     // The newest go first, as in editDay. d IS NULL is in the DELETE itself.
     await env.DB.prepare(
-      "DELETE FROM rides WHERE d IS NULL AND id IN (SELECT id FROM rides WHERE user_slug = ? AND coaster_id = ? AND d IS NULL ORDER BY id DESC LIMIT ?)"
+      "DELETE FROM rides WHERE d IS NULL AND id IN (SELECT id FROM rides WHERE user_slug = ? AND coaster_id = ? AND " + bare + " ORDER BY id DESC LIMIT ?)"
     ).bind(slug, c, was - n).run();
   } else if (n > was) {
     await env.DB.prepare(
@@ -3690,8 +3718,11 @@ async function swapTicks(env, slug, ids) {
   ids = [...new Set(ids)];
   if (!slug || !ids.length) return 0;
   try {
+    // A ride with only a year or month (`about`) counts as dated here: it replaces a
+    // tick the same way, and is never taken for one.
+    const from = "(SELECT id, user_slug, coaster_id, added, " + (await hasAbout(env) ? "COALESCE(d, about) AS d" : "d") + " FROM rides) ";
     const { results } = await env.DB.prepare(
-      "SELECT coaster_id AS c, MAX(CASE WHEN d IS NULL THEN id END) AS id FROM rides " +
+      "SELECT coaster_id AS c, MAX(CASE WHEN d IS NULL THEN id END) AS id FROM " + from +
       "WHERE user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?)) GROUP BY coaster_id " +
       "HAVING SUM(d IS NULL) = 1 AND MIN(CASE WHEN d IS NOT NULL THEN id END) > MAX(CASE WHEN d IS NULL THEN id END) " +
       // No `added`: ticked before 2026-12-01, when it began. Counts were first ticked in
@@ -3718,12 +3749,13 @@ async function untick(env, slug, ids) {
   ids = JSON.stringify([...new Set((ids || []).map(Number))]);
   try {
     const mine = "user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?))";
+    const dated = await hasAbout(env) ? "COALESCE(r.d, r.about)" : "r.d";
     await env.DB.batch([
       env.DB.prepare("INSERT INTO rides (user_slug, coaster_id, d, added) SELECT s.user_slug, s.coaster_id, NULL, MIN(s.added) FROM swapped_rides s " +
         "WHERE s." + mine.replace("AND coaster_id", "AND s.coaster_id") + " AND EXISTS (SELECT 1 FROM coasters c WHERE c.id = s.coaster_id) " +
         "AND NOT EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = s.user_slug AND r.coaster_id = s.coaster_id) GROUP BY s.coaster_id").bind(slug, ids),
       env.DB.prepare("DELETE FROM swapped_rides WHERE " + mine + " AND NOT EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = swapped_rides.user_slug " +
-        "AND r.coaster_id = swapped_rides.coaster_id AND r.d IS NOT NULL)").bind(slug, ids),
+        "AND r.coaster_id = swapped_rides.coaster_id AND " + dated + " IS NOT NULL)").bind(slug, ids),
     ]);
   } catch (e) { if (!/no such (table|column)|has no column named/i.test(String(e && e.message || e))) console.error("untick", e); }
 }
@@ -3738,8 +3770,16 @@ async function addRides(env, b) {
   // string is a bug worth surfacing, not something to silently treat as blank.
   const d = (b && b.d != null && b.d !== "") ? String(b.d) : null;
   if (d !== null && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { bad: [400, "need d as YYYY-MM-DD or null"] };
+  // `about`: "2019" or "2019-06", when that is all they know (/log, 2026-12-26).
+  const about = (b && b.about != null && b.about !== "") ? String(b.about) : null;
+  if (about !== null) {
+    if (d !== null || b.bulk || !ABOUT.test(about)) return { bad: [400, "need about as YYYY or YYYY-MM, with no d"] };
+    // Half a day's slack, for riders whose New Year is before UTC's.
+    if (about < "1880" || about > new Date(Date.now() + 14 * 3600e3).toISOString().slice(0, about.length)) return { bad: [400, "that date hasn't happened yet"] };
+    if (!(await hasAbout(env))) return { bad: [503, "run migrations/670-year-rides.sql first"] };
+  }
 
-  const entries = Array.isArray(b && b.entries) ? b.entries : [];
+  const entries =Array.isArray(b && b.entries) ? b.entries : [];
   if (!entries.length) return { bad: [400, "no entries"] };
 
   const norm = [];
@@ -3793,7 +3833,9 @@ async function addRides(env, b) {
   // not "I rode it twice". Dated rides have no such guard — riding something
   // twice on one day is a real thing to record.
   for (const e of norm) {
-    if (e.d === null) {
+    if (about !== null) {
+      for (let k = 0; k < e.n; k++) laps.push([e.c, null]);   // each one typed, as on a day
+    } else if (e.d === null) {
       // Laps are unknown, so an undated entry is a single row — and only if
       // the rider has NO row for that coaster yet. "I have ridden this" adds
       // nothing when we already know they have, whether from a logged day or
@@ -3811,21 +3853,24 @@ async function addRides(env, b) {
   // difference is unrecoverable. The same goes for which undated ones are new:
   // the feed line lists them (Carter, 2026-12-12: "let me see what Patrick rode").
   const wasCredits = (await userTotal(env, slug)).credits;
-  const bareOnce = [...new Set(bare)];
+  const bareOnce = [...new Set(about !== null ? norm.map(e => e.c) : bare)];
   let newIds = [];
   if (bareOnce.length) {
     const { results: had } = await env.DB.prepare(
       "SELECT DISTINCT coaster_id AS c FROM rides WHERE user_slug = ? AND coaster_id IN (SELECT value FROM json_each(?))"
     ).bind(slug, JSON.stringify(bareOnce)).all();
-    const own = new Set(had.map(r => r.c).concat(laps.map(l => l[0])));
+    const own = new Set(had.map(r => r.c).concat(about !== null ? [] : laps.map(l => l[0])));
     newIds = bareOnce.filter(c => !own.has(c));
   }
 
   const batch = [];
-  if (laps.length) batch.push(env.DB.prepare(
+  if (laps.length && about !== null) batch.push(env.DB.prepare(
+    "INSERT INTO rides (user_slug,coaster_id,d,about) SELECT ?, json_extract(value,'$[0]'), NULL, ? FROM json_each(?) ORDER BY key"
+  ).bind(slug, about, JSON.stringify(laps)));
+  else if (laps.length) batch.push(env.DB.prepare(
     "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, json_extract(value,'$[0]'), json_extract(value,'$[1]') FROM json_each(?) ORDER BY key"
   ).bind(slug, JSON.stringify(laps)));
-  if (newIds.length) batch.push(env.DB.prepare(
+  if (newIds.length && about === null) batch.push(env.DB.prepare(
     "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, j.value, NULL FROM json_each(?) j WHERE NOT EXISTS " +
     "(SELECT 1 FROM rides r WHERE r.user_slug = ? AND r.coaster_id = j.value) ORDER BY j.key"
   ).bind(slug, JSON.stringify(newIds), slug));
@@ -3833,10 +3878,10 @@ async function addRides(env, b) {
     "INSERT INTO rides (user_slug,coaster_id,d) SELECT ?, value, NULL FROM json_each(?) ORDER BY key"
   ).bind(slug, JSON.stringify(extras)));
   if (batch.length) await env.DB.batch(batch);
-  const swapped = await swapTicks(env, slug, norm.filter(e => e.d !== null && e.swap).map(e => e.c));
+  const swapped = await swapTicks(env, slug, norm.filter(e => (e.d !== null || about !== null) && e.swap).map(e => e.c));
   // Not meta.changes: that counts the rides_added trigger's UPDATE as well
   // (it doubled every total, 2026-12-11 to 21).
-  const inserted = laps.length + newIds.length + extras.length;
+  const inserted = laps.length + (about === null ? newIds.length : 0) + extras.length;
 
   const total = await userTotal(env, slug);
   if (inserted) {
@@ -3851,7 +3896,7 @@ async function addRides(env, b) {
                                       dates: [...new Set(norm.map(e => e.d).filter(Boolean))] });
     } else if (d === null) {
       await recordCredits(env, slug, { rides: inserted, coasters: norm.length,
-                                       newCredits: total.credits - wasCredits, ids: newIds });
+                                       newCredits: total.credits - wasCredits, ids: newIds, about });
     } else {
       // A day copied from a friend's (/log's "Copy to a friend", `copyOf` is
       // the rider it came from) sits in the feed one minute after THEIR line
@@ -4034,7 +4079,7 @@ async function recordImport(env, slug, { rides, credits, dates }) {
 // `ids`: the coasters this added, so the feed line opens to list them. Capped,
 // since a merged hour can be a whole park list and the line only needs names.
 const CREDIT_IDS_MAX = 300;
-async function recordCredits(env, slug, { rides, coasters, newCredits, ids }) {
+async function recordCredits(env, slug, { rides, coasters, newCredits, ids, about }) {
   ids = Array.isArray(ids) ? ids : [];
   const now = new Date().toISOString();
   try {
@@ -4048,6 +4093,7 @@ async function recordCredits(env, slug, { rides, coasters, newCredits, ids }) {
         coasters: (d.coasters || 0) + coasters,
         newCredits: (d.newCredits || 0) + (newCredits || 0),
         date: null,
+        ...(about || d.about ? { about: true } : {}),
         saves: (d.saves || 1) + 1,
         ids: [...new Set([...(Array.isArray(d.ids) ? d.ids : []), ...ids])].slice(0, CREDIT_IDS_MAX),
       };
@@ -4058,7 +4104,7 @@ async function recordCredits(env, slug, { rides, coasters, newCredits, ids }) {
   } catch (e) { /* fall through and just record it normally */ }
   await recordActivity(env, "credits", {
     actor: slug, n: rides,
-    detail: { rides, coasters, newCredits: newCredits || 0, date: null, saves: 1, ids: ids.slice(0, CREDIT_IDS_MAX) },
+    detail: { rides, coasters, newCredits: newCredits || 0, date: null, ...(about ? { about: true } : {}), saves: 1, ids: ids.slice(0, CREDIT_IDS_MAX) },
   });
 }
 
@@ -7042,6 +7088,8 @@ export default {
 
         await archiveRiders(env, "merge " + from + " into " + to, from);
 
+        // A ride with a year or month (`about`) is a real one, never a double.
+        const bare = await hasAbout(env) ? " AND about IS NULL" : "";
         const batch = [
           env.DB.prepare("UPDATE coasters SET " + fills + " WHERE id = ?2").bind(from, to),
           // A rider with undated rides on both rows has the same rides typed
@@ -7052,8 +7100,8 @@ export default {
           // the site, and each merge wiped everybody's counts.
           env.DB.prepare(
             "DELETE FROM rides WHERE id IN (SELECT x.id FROM (SELECT id, user_slug, " +
-            "ROW_NUMBER() OVER (PARTITION BY user_slug ORDER BY id) n FROM rides WHERE d IS NULL AND coaster_id = ?1) x " +
-            "WHERE x.n <= (SELECT COUNT(*) FROM rides k WHERE k.coaster_id = ?2 AND k.d IS NULL AND k.user_slug = x.user_slug))"
+            "ROW_NUMBER() OVER (PARTITION BY user_slug ORDER BY id) n FROM rides WHERE d IS NULL" + bare + " AND coaster_id = ?1) x " +
+            "WHERE x.n <= (SELECT COUNT(*) FROM rides k WHERE k.coaster_id = ?2 AND k.d IS NULL" + bare.replace("about", "k.about") + " AND k.user_slug = x.user_slug))"
           ).bind(from, to),
           env.DB.prepare("UPDATE rides SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),
           env.DB.prepare("UPDATE OR IGNORE coaster_aliases SET coaster_id = ? WHERE coaster_id = ?").bind(to, from),

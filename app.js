@@ -145,7 +145,7 @@
   // computeStats' output. Such a credit is never marked new on a dated day.
   function undatedKeys(s) {
     var by = (s && s.coastersById) || {}, m = {};
-    ((s && s.rides) || []).forEach(function (r) { if (!r.d && by[r.c]) m[rideKey(by[r.c])] = 1; });
+    ((s && s.rides) || []).forEach(function (r) { if (!r.d && !r.a && by[r.c]) m[rideKey(by[r.c])] = 1; });
     return m;
   }
   // The row whose page a relocated ride lives on: its home. Every other coaster
@@ -213,6 +213,7 @@
     // ---- Normalize any input into: a full dated log (if any), per-credit ride
     // counts (if known), a first-ridden date per credit (if known), the credit
     // set, and the three capability flags. ------------------------------------
+    var abouts = [];         // the year or month of rides without a day
     var log = [];            // [{c,d}] — only present with a full dated ride log
     var creditCount = {};    // id -> number of rides (when counts are known)
     var firstRidden = {};    // id -> earliest date string ('YYYY' or 'YYYY-MM-DD')
@@ -237,8 +238,12 @@
       if (!rep[k] || r.c === k) rep[k] = r.c;
       if (r.d) {
         log.push({ c: r.c, d: r.d });
-        if (!firstRidden[k] || r.d < firstRidden[k]) firstRidden[k] = r.d;
       }
+      // `a`: "2019" or "2019-06", when that is all the rider knows (670-year-rides.sql).
+      // As text it sorts before every day in it, so it never makes one of those "new".
+      var w = r.d || r.a;
+      if (w && (!firstRidden[k] || w < firstRidden[k])) firstRidden[k] = w;
+      if (!r.d && r.a) abouts.push(r.a);
     });
 
     // "Counts are known" means a reride has actually been recorded somewhere.
@@ -289,6 +294,7 @@
       var vkey = c.park + "|" + r.d;
       if (!visitSet[vkey]) { visitSet[vkey] = true; parkVisitDays[c.park] = (parkVisitDays[c.park] || 0) + 1; }
     });
+    if (log.length) abouts.forEach(function (a) { var y = yearOf(a); years.add(y); ridesByYear[y] = (ridesByYear[y] || 0) + 1; });
 
     var yrMin = null, yrMax = null, yearList = [], cumulative = [];
     if (years.size) {
@@ -453,7 +459,7 @@
           var dates = log.filter(function (r) { return keyOf(r.c) == k; }).map(function (r) { return r.d; }).sort();
           var e = m[rep[k]] = {
             rides: creditCount[k] != null ? creditCount[k] : (dates.length || null),
-            first: dates[0] || firstRidden[k] || null,
+            first: firstRidden[k] || null,
             last: dates[dates.length - 1] || null, dates: dates
           };
           var also = places[k].filter(function (id) { return id != rep[k]; });
@@ -722,7 +728,7 @@
         return fetch("/" + slug + ".json").then(function (r) { return r.json(); }).then(function (u) {
           if (u.rides) {
             return { user: u.user, mode: "rides", doubles: u.doubles,
-                     rides: u.rides.map(function (r) { return { c: r.c, d: r.d == null ? null : r.d }; }) };
+                     rides: u.rides.map(function (r) { return { c: r.c, d: r.d == null ? null : r.d, a: r.a }; }) };
           }
           return { user: u.user, mode: "credits", doubles: u.doubles, rides: (u.credits || []).map(function (c) {
             var o = { c: (typeof c === "object") ? c.c : c, d: null };
@@ -1091,7 +1097,7 @@
         .then(function (r) { if (!r.ok) throw new Error("error " + r.status); return r.json(); })
         .then(function (j) {
           var n = 0;
-          j.rides.forEach(function (x) { if (x.c === c.id) { if (x.d == null) n++; else dated++; } });
+          j.rides.forEach(function (x) { if (x.c === c.id) { if (x.d == null && !x.a) n++; else dated++; } });
           was = n; min = dated ? 0 : 1;
           // With dated rides, this number is only the ones on top of them.
           if (dated) q("eu_t").textContent = "How many more times have you ridden " + c.name + "?";
@@ -1120,6 +1126,7 @@
   function mdy(d) {
     var m = String(d == null ? "" : d).match(/^(\d{4})-(\d{2})-(\d{2})/);
     return m ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2] - 1] + " " + (+m[3]) + ", " + m[1]
+             : /^\d{4}-\d{2}$/.test(d) ? monthYear(d)
              : String(d == null ? "" : d);
   }
   // Takes a coaster row, or a name and a park.
@@ -3446,7 +3453,8 @@
         var rides = {}, rank = {}, order = (r[1] && r[1].order) || [];
         (r[0].rides || []).forEach(function (x) {
           var m = rides[x.c] || (rides[x.c] = { n: 0, first: null });
-          m.n++; if (x.d && (!m.first || x.d < m.first)) m.first = x.d;
+          var w = x.d || x.a;
+          m.n++; if (w && (!m.first || w < m.first)) m.first = w;
         });
         order.forEach(function (id, i) { rank[id] = i + 1; });
         var doubles = (r[0].doubles || []).slice();
@@ -4903,15 +4911,15 @@
     var b = e.target.closest && e.target.closest(".vdel");
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    var u = b.getAttribute("data-u"), d = b.getAttribute("data-d"), p = d.split("-");
-    var nice = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).toLocaleDateString(undefined, { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+    var u = b.getAttribute("data-u"), d = b.getAttribute("data-d"), p = d.split("-"), park = b.getAttribute("data-p");
+    var nice = park ? "your " + mdy(d) + " rides" : new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).toLocaleDateString(undefined, { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
     var wrap = document.createElement("div");
     wrap.className = "chdlg"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true");
     wrap.innerHTML = '<div class="chdlg-box"><b style="display:block;font-size:1.05rem;line-height:1.3">Delete ' + searchEsc(nice) + '?</b>'
-      + '<span style="display:block;color:var(--muted);font-size:.86rem;margin-top:6px">' + searchEsc(b.getAttribute("data-t") || "") + '. Every ride logged that day comes off your count. A coaster you rode only that day leaves your credits and ranking too.</span>'
+      + '<span style="display:block;color:var(--muted);font-size:.86rem;margin-top:6px">' + searchEsc(b.getAttribute("data-t") || "") + '. Every ride logged ' + (park ? 'there with that date' : 'that day') + ' comes off your count. A coaster you rode only ' + (park ? 'then' : 'that day') + ' leaves your credits and ranking too.</span>'
       + '<p id="dd_msg" style="color:var(--bad);font-size:.84rem;margin:8px 0 0;min-height:1em"></p>'
       + '<div class="chdlg-acts"><button type="button" id="dd_no" style="font:inherit;font-weight:600;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer">Cancel</button>'
-      + '<button type="button" id="dd_yes" style="font:inherit;font-weight:700;background:var(--bad);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer">Delete day</button></div></div>';
+      + '<button type="button" id="dd_yes" style="font:inherit;font-weight:700;background:var(--bad);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer">' + (park ? 'Delete' : 'Delete day') + '</button></div></div>';
     document.body.appendChild(wrap);
     var close = function () { wrap.remove(); };
     wrap.addEventListener("click", function (ev) { if (ev.target === wrap) close(); });
@@ -4919,7 +4927,7 @@
     wrap.querySelector("#dd_yes").onclick = function () {
       var y = wrap.querySelector("#dd_yes"); y.disabled = true;
       fetch("/api/day", { method: "PUT", credentials: "same-origin", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ user: u, d: d, to: d, entries: [] }) })
+        body: JSON.stringify({ user: u, d: d, to: park ? null : d, entries: [], park: park || undefined }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ("error " + r.status)); }); })
         .then(function () {
           noteWrite(); close();
@@ -4951,6 +4959,8 @@
       var q = o.iso.split("-"), dt = new Date(Date.UTC(+q[0], +q[1] - 1, +q[2]));
       stub = '<span class="vstub"><small>' + dt.toLocaleDateString(undefined, { timeZone: "UTC", month: "short" })
         + '</small><b>' + (+q[2]) + '</b><small>' + q[0] + '</small></span>';
+    } else if (o.about) {   // "2019" or "2019-06": all they know of when
+      stub = '<span class="vstub">' + (o.iso && o.iso.length > 4 ? '<small>' + monthYear(o.iso).slice(0, 3) + '</small>' : '') + '<b class="yr">' + E(String(o.iso || o.date).slice(0, 4)) + '</b></span>';
     }
     return '<details class="mdl visit' + (stub ? ' tk' : '') + '"><summary>' + stub
       + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span>'
@@ -4974,9 +4984,9 @@
             + (r.rank ? '<span class="drk" title="' + E('On ' + (o.who && o.who.name ? o.who.name + "\u2019s" : 'their') + ' rankings') + '"><i>Ranked </i>#' + r.rank.toLocaleString() + '</span>' : ''),
           beside: r.n > 1 ? '<span class="lap">×' + r.n + '</span>' : '' });
       }).join("")
-      + (o.foot || o.edit ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'
-        + (o.edit ? '<span class="vacts"><a class="vedit" href="' + E(o.edit) + '">Edit day</a>'
-          + (o.del ? '<button type="button" class="vdel" data-u="' + E(o.del.user) + '" data-d="' + E(o.del.d) + '" data-t="' + E(o.title) + '">Delete day</button>' : '')
+      + (o.foot || o.edit || o.del ? '<div class="vfoot"><span>' + E(o.foot || '') + '</span>'
+        + (o.edit || o.del ? '<span class="vacts">' + (o.edit ? '<a class="vedit" href="' + E(o.edit) + '">Edit day</a>' : '')
+          + (o.del ? '<button type="button" class="vdel" data-u="' + E(o.del.user) + '" data-d="' + E(o.del.d) + '" data-t="' + E(o.title) + '"' + (o.del.park ? ' data-p="' + E(o.del.park) + '">Delete' : '>Delete day') + '</button>' : '')
           + '</span>' : '') + '</div>' : '')
       + '</details>';
   }

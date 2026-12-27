@@ -111,6 +111,7 @@ for (const f of SCHEMA) {
   if (f === "000-base-schema.sql") { try { db.exec("ALTER TABLE parks ADD COLUMN travel INTEGER NOT NULL DEFAULT 0"); } catch (e) {} }
 }
 
+try { db.exec("ALTER TABLE rides ADD COLUMN about TEXT"); } catch (e) {}   // migration 670, once
 if (seeding) seed();
 
 function seed() {
@@ -165,14 +166,14 @@ function seed() {
   // short so the tests and the docs keep working. The old cole/max/sean/keltan
   // .json files were frozen copies and were deleted on 2026-09-25.
   const iu = db.prepare("INSERT OR REPLACE INTO users (slug,name,mode) VALUES (?,?,'rides')");
-  const ir = db.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)");
+  const ir = db.prepare("INSERT INTO rides (user_slug,coaster_id,d,about) VALUES (?,?,?,?)");
   let rides = 0;
   for (const [file, slug, name] of RIDERS) {
     const p = join(ROOT, file);
     if (!existsSync(p)) continue;
     const j = JSON.parse(readFileSync(p, "utf8"));
     iu.run(slug, j.user || name);
-    for (const r of (j.rides || [])) { ir.run(slug, r.c, r.d ?? null); rides++; }
+    for (const r of (j.rides || [])) { ir.run(slug, r.c, r.d ?? null, r.a ?? null); rides++; }
   }
 
   // A coaster nobody has ridden. Every one of the 1,114 real ones is in

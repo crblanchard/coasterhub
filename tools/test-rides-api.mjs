@@ -3904,6 +3904,42 @@ async function main() {
     check("detail.at names each park and its rides", e.subject === "2 parks" && JSON.stringify(e.detail.at.sort((a, b) => b.rides - a.rides)) === '[{"park":"Kings Island","rides":2},{"park":"Kings Dominion","rides":1}]', JSON.stringify(e));
   }
 
+  console.log("\nA ride with only a year or a month (670)");
+  {
+    const db = freshDb();
+    db.exec("DELETE FROM rides; DELETE FROM rankings");
+    for (let i = 81; i < 86; i++) db.exec(`INSERT INTO coasters (id,name,park,type) VALUES (${i},'Y${i}','${i < 84 ? "Cedar Point" : "Kings Island"}','Steel')`);
+    const post = (o) => call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", d: null, ...o } });
+    let r = await post({ about: "2019", entries: [{ c: 81, n: 2 }] });
+    check("before the migration it is a 503 naming the file", r.status === 503 && /670/.test(JSON.stringify(r.data)), JSON.stringify(r));
+    db.exec("ALTER TABLE rides ADD COLUMN added TEXT");
+    db.exec(readFileSync(join(ROOT, "migrations", "409-rides-added-time.sql"), "utf8").split("\n").filter(l => /^CREATE TRIGGER/.test(l)).join("\n"));
+    db.exec("CREATE TABLE swapped_rides (ride_id INTEGER PRIMARY KEY, user_slug TEXT NOT NULL, coaster_id INTEGER NOT NULL, added TEXT, at TEXT NOT NULL)");
+    db.exec(readFileSync(join(ROOT, "migrations", "670-year-rides.sql"), "utf8"));
+    const has = (c) => rows(db, "SELECT d, about FROM rides WHERE user_slug = 'cole' AND coaster_id = ? ORDER BY id", c).map(x => x.d || x.about || "-").join();
+    r = await post({ about: "2019", entries: [{ c: 81, n: 2 }, { c: 84, n: 1 }] });
+    check("a year saves with its laps", r.status === 200 && r.data.added === 3 && r.data.newCredits === 2 && has(81) === "2019,2019", JSON.stringify(r.data));
+    r = await post({ about: "2019-06", entries: [{ c: 81, n: 1 }] });
+    check("a month saves beside rides already there", r.data.added === 1 && r.data.newCredits === 0 && has(81) === "2019,2019,2019-06", has(81));
+    for (const bad of ["19", "2019-13", "2019-6", "2999", "1700"]) { r = await post({ about: bad, entries: [{ c: 81, n: 1 }] }); check("refused: " + bad, r.status === 400); }
+    r = await post({ d: "2019-06-01", about: "2019", entries: [{ c: 81, n: 1 }] });
+    check("a day and a year together are refused", r.status === 400);
+    const u = (await call(db, "GET", "/api/user/cole")).data.rides, g = (await call(db, "GET", "/api/rides/cole")).data.rides;
+    check("both reads carry it as `a`, with d null", [u, g].every(l => l.filter(x => x.a === "2019" && x.d === null).length === 3), JSON.stringify(u));
+    await post({ entries: [{ c: 82 }] }); await post({ about: "2018", entries: [{ c: 82, n: 1 }] });
+    check("it replaces a tick", has(82) === "2018", has(82));
+    await post({ d: "2020-05-05", entries: [{ c: 82, n: 1 }] });
+    check("a later day never replaces it", has(82) === "2018,2020-05-05", has(82));
+    r = await call(db, "PUT", "/api/undated", { token: PW, body: { user: "cole", coaster_id: 81, was: 0, n: 2 } });
+    check("the ride-count editor adds beside it", r.status === 200 && has(81) === "2019,2019,2019-06,-,-", has(81) + JSON.stringify(r.data));
+    await call(db, "PUT", "/api/undated", { token: PW, body: { user: "cole", coaster_id: 81, was: 2, n: 0 } });
+    check("and never takes it", has(81) === "2019,2019,2019-06", has(81));
+    r = await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2019", park: "Cedar Point", entries: [] } });
+    check("deleting a park's 2019 leaves its June, the other park and the rest", r.status === 200 && r.data.removed === 2 && has(81) === "2019-06" && has(84) === "2019", has(81) + ";" + has(84));
+    r = await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: "2018", park: "Cedar Point", entries: [] } });
+    check("the day beside it stays", has(82) === "2020-05-05", has(82));
+  }
+
   console.log("\nDating a ride replaces the undated credit (667)");
   {
     const db = freshDb();

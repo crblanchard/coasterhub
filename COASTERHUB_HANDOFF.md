@@ -7565,3 +7565,15 @@ after the 2026-12-21 critique are gone; the second Fewer stats button at the end
 
 **The Passport (or all-time card) leads Overview on every profile (Carter, 2026-12-26: "Move the passport to the top of everyone's
 profile"),** above the top ten and Records, phone and desktop. Only your own Getting started card and notes sit above it.
+
+### A ride with only a year or a month (2026-12-26, migration 670)
+
+Keltan logged 2026 rides on coasters first ridden years ago, and the Passport called them new (63 for 16). So Log's "Another day"
+opens a second row: the day picked, its month, or its year. `rides.about` holds '2019' or '2019-06' and **`d` stays NULL**, so whatever
+wants a real day (visits, park days, streaks, calendars) skips it. The API sends it as `a`. Rules:
+- It counts as a ride and a credit in that year, and the first ride is the smallest of `d` and `about` as text, so "2019" is before
+  every day in 2019. A 2026 ride on that coaster is then never "new for 2026".
+- Visits: a line per park after that year's (or month's) days, year on the stub, Delete but no Edit.
+- It replaces a lone undated tick like a dated ride does; a later day never replaces it; "Change ride count" and Merge leave it alone.
+- **667's swap is why the 63 was so high:** 46 of Keltan's new-for-2026 had an undated tick, taken out when they logged 2026 days.
+  The tick was the only sign of an earlier ride. The rows are in `swapped_rides`.

@@ -177,6 +177,7 @@ a.crow.mk .yrs{color:var(--muted)}
   background-color:var(--steel-tint);border-right:2px dashed var(--line)}
 .visit.tk .vstub small{font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .visit.tk .vstub b{font-family:var(--display);font-weight:850;font-stretch:115%;font-size:1.7rem;line-height:1;letter-spacing:-.03em;color:var(--fg)}
+.visit.tk .vstub b.yr{font-size:1.02rem}
 .mlist .visit.tk .mtwo{padding:12px 0 12px 14px;align-items:center}
 .mlist .visit.tk .msub{display:none}
 .mlist .visit.tk summary .ct{align-self:center;padding-right:14px}
