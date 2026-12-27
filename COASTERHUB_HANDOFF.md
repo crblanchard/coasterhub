@@ -7582,3 +7582,5 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
   The tick was the only sign of an earlier ride. The rows are in `swapped_rides`.
 
 2026-12-27: on Visits, a year-only line sits at the bottom of its year and a month-only line at the bottom of its month (Carter: "Put the 2026 all the way at the bottom so the start of the year"). It was on top for one evening.
+
+2026-12-27: the yearly Passport is called "Coaster Hub Wrapped" on the profile and the story picture (Carter: "rename it Coaster Hub Wrapped ... everywhere"). The code and ?story=passport keep the old word. The card title carries no name, so it stays on one line on a phone.

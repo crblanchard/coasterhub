@@ -1,4 +1,4 @@
-/* Instagram story pictures of a rider's profile and their yearly Passport
+/* Instagram story pictures of a rider's profile and their yearly Wrapped ("Passport" until 2026-12-27; the code still says passport)
  * (Carter, 2026-12-22). Drawn on a 1080x1920 canvas on the phone, nothing is
  * uploaded. profile.html loads this only when somebody taps Share.
  *
@@ -96,7 +96,7 @@
     if (x.measureText(who + end).width > room) who = who.split(' ')[0];
     if (x.measureText(who + end).width > room) who = fit(x, who, disp, 40, room - x.measureText(end).width, 40);
     say(x, fit(x, who + end, disp, 70, room, 38), tl, t + 62, L.fg);
-    caps(x, d.done ? 'My year in coasters' : 'Coaster passport', tl, t + 102, 25, L.muted);
+    caps(x, 'Coaster Hub Wrapped', tl, t + 102, 25, L.muted);
     t += 150; var mid = t + ph, b = d.best;
     function path() {
       x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + ph, r); x.lineTo(l + w, mid - n); x.arc(l + w, mid, n, -Math.PI / 2, Math.PI / 2, true);
@@ -236,7 +236,7 @@
       (made[t] = made[t] || draw(kind, d, t)).then(function (b) {
         if (theme !== t) return;
         blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b);
-        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Passport' : ' on Coaster Hub'); img.hidden = false; go.disabled = false; pic.removeAttribute('aria-busy');
+        img.src = url; img.alt = d.name + (kind === 'passport' ? '’s ' + d.year + ' Coaster Hub Wrapped' : ' on Coaster Hub'); img.hidden = false; go.disabled = false; pic.removeAttribute('aria-busy');
       }).catch(function () { delete made[t]; pic.removeAttribute('aria-busy'); CoasterHub.toast('<span>Could not make the picture. Try again.</span>'); });
     }
     function close() { document.removeEventListener('keydown', key); el.remove(); if (url) URL.revokeObjectURL(url); }
@@ -246,7 +246,7 @@
       if (e.target === el || e.target.closest('.storyx')) return close();
       var t = e.target.closest('[data-t]'); if (t) return show(t.getAttribute('data-t'));
       if (!e.target.closest('.storygo') || !blob) return;
-      var name = 'coaster-hub-' + (kind === 'passport' ? d.year + '-passport' : d.slug) + '.png', file = null;
+      var name = 'coaster-hub-' + (kind === 'passport' ? d.year + '-wrapped' : d.slug) + '.png', file = null;
       try { file = new File([blob], name, { type: 'image/png' }); } catch (x) {}
       if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file] }).then(close, function (x) { if (x && x.name !== 'AbortError') CoasterHub.toast('<span>Could not open the share sheet.</span>'); });
