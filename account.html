@@ -188,7 +188,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228d"></script>
+<script src="/app.js?v=20261228e"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('account');
@@ -338,9 +338,11 @@ wire($('form_claim'), $('cl_go'), $('cl_msg'),
 // ---- decide what to show --------------------------------------------------
 // Signed in wins over an invite link: someone who already has an account and
 // opens an invite should see their own account, not a form that will 409.
-fetch('/api/auth/me', { credentials: 'same-origin' })
-  .then(function(r){ return r.json(); })
-  .then(function(d){
+// CoasterHub.me(), not a fetch of its own: a failed answer here read as signed out and
+// showed the sign-in form to someone signed in (Keltan, 2026-12-28).
+CoasterHub.me()
+  .then(function(a){
+    var d = { account: a };
     // A reset link is checked FIRST, even when someone is already signed in:
     // the usual reason to be holding one is that a session you did not open is
     // the problem, and showing that person their account page instead of the

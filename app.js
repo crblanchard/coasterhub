@@ -1826,8 +1826,19 @@
   function refreshMe() { mePromise = null; return me(); }
   function me() {
     if (!mePromise) {
-      mePromise = fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
-        .then(function (r) { if (!r.ok) throw new Error("auth/me " + r.status); return r.json(); })   // a server hiccup is not "signed out": the saved answer stays
+      // No answer is not "signed out" (Keltan and Carter, 2026-12-28: tapping around quickly,
+      // Home and /account asked them to sign in): asked three times, then whoever was
+      // signed in here last. Only the server saying "nobody" signs a page out.
+      var ask = function (left) {
+        return fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("auth/me " + r.status); return r.json(); })
+          .then(function (d) { if (!d || !("account" in d)) throw new Error("auth/me: no answer"); return d; })
+          .catch(function (e) {
+            if (!left) throw e;
+            return new Promise(function (go) { setTimeout(go, left > 1 ? 300 : 1200); }).then(function () { return ask(left - 1); });
+          });
+      };
+      mePromise = ask(2)
         .then(function (d) {
           var a = (d && d.account) || null; MY_SLUG = a && a.slug;
           try {
@@ -1838,7 +1849,7 @@
           } catch (e) {}
           return a;
         })
-        .catch(function () { return null; });   // offline, or the API is down
+        .catch(function () { var f = savedFace(); MY_SLUG = f && f.slug; return f; });   // offline, or the API is down
     }
     return mePromise;
   }
@@ -3060,7 +3071,8 @@
     // a visitor's still follow the page. myOwn is
     // filled in once /api/auth/me answers, and is null for a visitor — for whom
     // Profile keeps meaning the page they are on.
-    var myOwn = null;
+    // From the saved answer until then, so a quick tap on Me opens your page, not /account.
+    var myOwn = (savedFace() || {}).slug || null;
     function applyRiderLinks(forSlug) {
       for (var p = 0; p < PER_RIDER.length; p++) {
         var key = PER_RIDER[p];
@@ -3096,7 +3108,7 @@
     var lit = navKey(page), meWait = lit === "profile" && !!urlSlug;
     if (meWait) lit = "";
     me().then(function (acct) {
-      if (!acct || !acct.slug) return;
+      if (!acct || !acct.slug) { if (myOwn) { myOwn = null; applyRiderLinks(slug); } return; }
       myOwn = acct.slug;
       applyRiderLinks(slug);
       if (meWait && acct.slug === urlSlug) lightNav("profile");
