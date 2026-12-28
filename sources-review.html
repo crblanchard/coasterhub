@@ -11,7 +11,7 @@
 <base href="/">
 <title>Data review — Coaster Hub</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/style.css?v=20261228b">
+<link rel="stylesheet" href="/style.css?v=20261228c">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -104,6 +104,7 @@
   .mdc .mdrow,.ra .mdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
   .ra-name{display:flex;align-items:center;gap:8px;flex:1 1 100%;font-size:.82rem;color:var(--muted)}
   .ra .mdrow[hidden],.sdd[hidden]{display:none}
+  .ra .pk{color:inherit} .ra .pk:hover{text-decoration:underline}
   .ra .ra-might{padding:8px 10px;border:1px solid var(--accent2);border-radius:8px;font-size:.88rem} .ra .ra-might span{flex:1 1 180px;min-width:0}
   .ra .ramerge{scroll-margin-top:84px} .ra .mdrow input.ra-any{flex:1 1 160px}
   .sdd{flex:1 1 100%;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background-color:var(--panel)}
@@ -620,14 +621,14 @@ const VIEW = {
     + '<small class="mdfrom">From <a href="/user/' + esc(x.reporter) + '" target="_blank">' + esc(x.byName || x.reporter) + '</a> ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small>'
     + '<div class="mdrow"><button type="button" class="btn sm" data-fx="done" data-id="' + x.id + '">Done</button><button type="button" class="ghost sm" data-fx="dismissed" data-id="' + x.id + '">Dismiss</button></div></div>').join('') + '</div>',
   riderAdds: list => '<div class="cards">' + list.map(x => '<div class="card ra" data-id="' + x.id + '"><div class="one">'
-    + '<a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '" target="_blank"><b>' + esc(x.name) + '</b></a> <small>' + esc(x.park)
+    + '<a href="' + esc(CoasterHub.coasterHref(x.name, x.park)) + '" target="_blank"><b>' + esc(x.name) + '</b></a> <small>' + parkA(x.park)
     + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
     + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
     + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'not in their credits yet (they may still be importing)') + '</small>'
-    + (x.asked || []).map(a => '<div class="mdrow ra-might"><span>' + (a.unsure ? '<b>' + esc(a.who) + '</b> isn\u2019t sure which location' : 'Asked <b>' + esc(a.who) + '</b> which location &middot; their answer moves it') + '</span></div>').join('')
-    + mightBe(x).map(m => '<div class="mdrow ra-might"><span>Might be <a href="' + esc(CoasterHub.coasterHref(m.c.name, m.c.park)) + '" target="_blank"><b>' + esc(m.c.name) + '</b></a> at ' + esc(m.c.park) + (m.was ? ' (was ' + esc(m.was) + ')' : '') + (m.c.closed ? ' &middot; closed' : '') + '</span><button type="button" class="ghost sm" data-ramb="' + m.c.id + '">Merge into it</button></div>').join('')
+    + (x.asked || []).map(a => '<div class="mdrow ra-might"><span><b>' + esc(a) + '</b> isn\u2019t sure which location</span></div>').join('')
+    + mightBe(x).map(m => '<div class="mdrow ra-might"><span>Might be <a href="' + esc(CoasterHub.coasterHref(m.c.name, m.c.park)) + '" target="_blank"><b>' + esc(m.c.name) + '</b></a> at ' + parkA(m.c.park) + (m.was ? ' (was ' + esc(m.was) + ')' : '') + (m.c.closed ? ' &middot; closed' : '') + '</span><button type="button" class="ghost sm" data-ramb="' + m.c.id + '">Merge into it</button></div>').join('')
     + '<div class="mdrow"><label class="ra-name">Name <input class="ra-nm" maxlength="120" value="' + esc(RANAME[x.id] || x.name) + '"></label></div>'
-    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>' + (RANAME[x.id] ? 'Rename and approve' : 'Approve') + '</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button>' + (x.riders.length && branches(x).length > 1 && !(x.asked || []).some(a => !a.unsure) ? '<button type="button" class="ghost sm" data-raask>Ask the rider</button>' : '') + '<button type="button" class="ghost sm" data-rano>Reject</button></div>'
+    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>' + (RANAME[x.id] ? 'Rename and approve' : 'Approve') + '</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button>' + (x.riders.length && branches(x).length > 1 ? '<button type="button" class="ghost sm" data-raask>Ask the rider</button>' : '') + '<button type="button" class="ghost sm" data-rano>Reject</button></div>'
     + '<div class="mdrow ramerge" hidden></div></div>').join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
     '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
@@ -813,6 +814,7 @@ document.addEventListener('click', async e => {
   try { await post('/api/admin/place-ask', { id }); CoasterHub.waitBubbles(); await again(); }
   catch (err) { b.disabled = false; alert('Not asked: ' + err.message); }
 });
+const parkA = p => '<a class="pk" href="' + esc(CoasterHub.parkHref(p)) + '" target="_blank">' + esc(p) + '</a>';
 function mightBe(x) {
   const bare = t => t.replace(/\s*\([^)]*\)\s*$/, '') || t, out = [];
   Object.keys(BYPARK).forEach(p => { if (p !== x.park && ![p].concat(PAKA[p] || []).some(n => parkAlike(x.park, n))) return;

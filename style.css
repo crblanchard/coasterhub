@@ -762,13 +762,13 @@ button,input,select,textarea{font-family:inherit}
 .profedit button.edit.bioline{color:var(--muted)}
 .profedit button.edit:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;
   border-radius:6px}
-.profedit .nm.edit,.profedit .un.edit,.profedit .bioline{position:relative}
-.profedit .nm.edit::after,.profedit .un.edit::after,.profedit .bioline::after{
+.profedit .nm.edit,.profedit .un.edit,.profedit .bioline.edit{position:relative}
+.profedit .nm.edit::after,.profedit .un.edit::after,.profedit .bioline.edit::after{
   content:"\002710";opacity:0;margin-left:7px;font-size:.8em;color:var(--muted);
   transition:opacity .12s}
 .profedit .nm.edit:hover::after,.profedit .un.edit:hover::after,
-.profedit .bioline:hover::after,.profedit .nm.edit:focus-visible::after,
-.profedit .un.edit:focus-visible::after,.profedit .bioline:focus-visible::after{opacity:1}
+.profedit .bioline.edit:hover::after,.profedit .nm.edit:focus-visible::after,
+.profedit .un.edit:focus-visible::after,.profedit .bioline.edit:focus-visible::after{opacity:1}
 .profedit .av.edit{transition:border-color .12s}
 .profedit .av.edit:hover{border-color:var(--accent2)}
 /* The bio reads as the sentence it is until you click it. Empty, it invites —

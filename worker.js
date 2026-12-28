@@ -2354,9 +2354,14 @@ async function getRiderAdds(env, rides) {
     "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name", ...parks))
     (at[c.park] = at[c.park] || []).push({ id: c.id, name: c.name, closed: c.closed, aka: c.aka ? String(c.aka).split("|") : [] });
   const asked = {};
-  for (const a of await q("SELECT user_slug, coaster_id, answer, answered_at FROM place_asks").catch(() => []))
-    (asked[a.coaster_id] = asked[a.coaster_id] || []).push({ who: a.user_slug, unsure: !!a.answered_at && !a.answer });
-  return list.map(r => ({ ...r, asked: asked[r.id], riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
+  // Waiting on its rider's answer: off the list until they say, or say they aren't sure
+  // (Carter, 2026-12-28: "Remove from data review").
+  const waiting = new Set();
+  for (const a of await q("SELECT user_slug, coaster_id, answer, answered_at FROM place_asks").catch(() => [])) {
+    if (!a.answered_at) { if ((had.get(a.coaster_id) || []).includes(a.user_slug)) waiting.add(a.coaster_id); }
+    else if (!a.answer) (asked[a.coaster_id] = asked[a.coaster_id] || []).push(a.user_slug);
+  }
+  return list.filter(r => !waiting.has(r.id)).map(r => ({ ...r, asked: asked[r.id], riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
 }
 // The undecided adds themselves; also what the number on an admin's picture counts.
 async function riderAddRows(env) {

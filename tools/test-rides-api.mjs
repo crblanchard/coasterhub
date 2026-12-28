@@ -791,8 +791,10 @@ async function main() {
     dbq.exec(readFileSync(join(ROOT, "migrations", "718-place-asks.sql"), "utf8"));
     dbq.exec(`INSERT INTO place_asks (user_slug,coaster_id,at) VALUES ('${who}',3,'2026-12-28')`);
     const revAsk = await call(dbq, "GET", "/api/cutover/review", { token: PW }), waitAsk = await call(dbq, "GET", "/api/admin/waiting", { token: PW });
-    check("one its rider has been asked about says so, and leaves the admin's number", JSON.stringify((revAsk.data.riderAdds.find(x => x.id === 3) || {}).asked) === JSON.stringify([{ who, unsure: false }])
-      && waitAsk.data.coasters === wait.data.coasters - 1, JSON.stringify([waitAsk.data, wait.data]));
+    dbq.exec("UPDATE place_asks SET answer=0, answered_at='2026-12-28'");
+    const revNo = await call(dbq, "GET", "/api/cutover/review", { token: PW });
+    check("one its rider has been asked about leaves the review and the admin's number", !revAsk.data.riderAdds.some(x => x.id === 3) && waitAsk.data.coasters === wait.data.coasters - 1, JSON.stringify([waitAsk.data, wait.data]));
+    check("...and comes back when they aren't sure", JSON.stringify((revNo.data.riderAdds.find(x => x.id === 3) || {}).asked) === JSON.stringify([who]));
     const realPrep = dbq.prepare.bind(dbq);
     dbq.prepare = (sql) => { if (/FROM activity a JOIN coasters c/.test(sql) && /rider_add_reviews/.test(sql)) throw new Error("D1 DB is overloaded."); return realPrep(sql); };
     const busyRev = await call(dbq, "GET", "/api/cutover/review", { token: PW });
