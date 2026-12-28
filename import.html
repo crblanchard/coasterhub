@@ -1773,7 +1773,7 @@ function renderReview(){
   // What needs a hand comes first (Carter, 2026-12-25: 1-5 of the clean-up).
   var nf=pendingFix(), nd=R.fix.filter(function(r){ return r.dup; }).length;
   if(nf) h+=bucket('b_fix','',nf,'New to us','you found '+(nf===1?'one':'some')+' we don\u2019t have yet',
-      '<div class="fixbar">Thanks for these! If a ride is here under another name, pick it from the list. '
+      '<div class="fixbar">If a ride is here under another name, pick it from the list. '
       +'If not, choose “+ Add” at the bottom of the list. Not sure? Leave it and we\u2019ll look into it.'
       +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
       +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
