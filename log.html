@@ -13,7 +13,7 @@
 <base href="/">
 <title>Add to your count — Coaster Hub</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/style.css?v=20261228a">
+<link rel="stylesheet" href="/style.css?v=20261228b">
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
 <link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
@@ -172,6 +172,10 @@
   .crow.flash{background-color:var(--tint)}
   .crow .nm{flex:1;min-width:0}
   .crow .nm b{display:block;font-weight:600;font-size:var(--fs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* A Bonus ride: a long name clips, its + never does. */
+  .crow .nm b.bn{display:flex;align-items:baseline}
+  .crow .nm b.bn>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .crow .nm b.bn .bonus{flex:none;margin-left:.55em}
   /* Where it is and what it is, then the flag. The text clips, the flag never
      does — it is one word and it is the thing you are scanning for. */
   .crow .nm .sub{display:flex;align-items:baseline;gap:8px;min-width:0;
@@ -633,7 +637,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228j"></script>
+<script src="/app.js?v=20261228k"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 // Runs before the gate: the nav has to work whether or not you unlock.
@@ -1832,12 +1836,12 @@ function renderList(){
     return OWNED[c.id] || c.closed || CoasterHub.notOpen(c) ? '' : '<span class="tnew">New</span>';
   }
   function under(c,searching){
-    var t=sub(c,searching), f=flag(c), g=tags(c)+CoasterHub.bonusTag(c);   // under the name: beside a long one it was cut off
+    var t=sub(c,searching), f=flag(c), g=tags(c);
     if(!t && !f && !g) return '';
     return '<span class="sub">'+g+(t?'<span class="txt">'+esc(t)+'</span>':'')+f+'</span>';
   }
   function rowHtml(c){
-    var n=basket[c.id]||0, owned=!!OWNED[c.id];
+    var n=basket[c.id]||0, owned=!!OWNED[c.id], bon=CoasterHub.bonusTag(c);
     // Day mode: a stepper, because you can reride something you already have.
     // List mode: a tick, and coasters already counted are shown but inert —
     // there is nothing to add, and hiding them would look like missing data.
@@ -1859,7 +1863,7 @@ function renderList(){
     var cls='crow'+(MODE==='list'&&!owned&&!shut?' pick':'')+(MODE==='list'&&owned?' owned':'')+(onDay&&onDay[c.id]?' done':'');
     return '<div class="'+cls+'" data-id="'+c.id+'"'
       +(MODE==='list'&&!owned&&!shut?' role="checkbox" tabindex="0" aria-checked="'+(n?'true':'false')+'"':'')+'>'
-      +'<span class="nm"><b>'+esc(c.name)+'</b>'+under(c,searching)+'</span>'
+      +'<span class="nm">'+(bon?'<b class="bn"><span>'+esc(c.name)+'</span>'+bon+'</b>':'<b>'+esc(c.name)+'</b>')+under(c,searching)+'</span>'
       +ctrl+'</div>';
   }
   // A park's closed rides fold under its open ones; searching keeps one list.

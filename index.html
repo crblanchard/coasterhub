@@ -12,7 +12,7 @@
 <base href="/">
 <title>Coaster Hub — Track your coaster count</title>
 <meta name="description" content="Keep track of your roller coaster count — every credit, every reride, every park — and see it as maps, records and charts.">
-<link rel="stylesheet" href="/style.css?v=20261228a">
+<link rel="stylesheet" href="/style.css?v=20261228b">
 <link rel="stylesheet" href="/lists.css?v=20261227d">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
@@ -584,7 +584,7 @@
 // Your count from last time, drawn at once (2026-10-31, speed): the hero used
 // to show the signed-out slogan until /api/auth/me answered, then jump to your
 // count. The fresh numbers replace these as soon as they arrive.
-window.HERO_V = '2026-12-28a';
+window.HERO_V = '2026-12-28b';
 (function(){ try {
   // ch_hero2 (2026-11-20): the redesigned hero, number and word in their own
   // spans. A copy saved by the old page drew "credits" as big as the number
@@ -700,7 +700,7 @@ window.HERO_V = '2026-12-28a';
 // featured coaster picked and loaded during your last visit, your last park day, On this day
 // (today's only), the top ten, friends, park days and updates. The fresh ones replace them
 // below, and only where something changed. Bump HOME_V when a section's markup changes.
-window.HOME_V = '2';
+window.HOME_V = '3';
 (function(){
   var ids = ['daycard','otdcard','rankcta','globaltop','friends_wrap','friends','pdays_wrap','pdays','pdays_f','up_sw','pd_sw','feed_f','feed','sitenums'], shell = { friends_wrap: 1, pdays_wrap: 1, up_sw: 1, pd_sw: 1 };
   var $ = function(id){ return document.getElementById(id); }, today = new Date().toDateString(), me = '', was = null;
@@ -750,7 +750,7 @@ window.HOME_V = '2';
   } catch (e) {}
 })();
 </script>
-<script src="/app.js?v=20261228j"></script>
+<script src="/app.js?v=20261228k"></script>
 <script src="/changes-feed.js?v=20261228b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();

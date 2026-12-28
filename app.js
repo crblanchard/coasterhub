@@ -662,7 +662,7 @@
   // wherever it is listed, and counts like any other (Carter, 2026-12-25: "I'd say
   // 611 not 610+1"). By id, because several pages build their own copy of a coaster.
   var BONUS = {};
-  function bonusTag(c) { return c && (c.optional || BONUS[c.id != null ? c.id : c.c]) ? ' <span class="bonus">Bonus</span>' : ''; }
+  function bonusTag(c) { return c && (c.optional || BONUS[c.id != null ? c.id : c.c]) ? ' <span class="bonus" role="img" aria-label="Bonus credit" title="Bonus credit">+</span>' : ''; }
   function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) { COASTERS_SEEN = l.coasters; FAIRS_SEEN = l; l.coasters.forEach(function (c) { if (c.optional) BONUS[c.id] = 1; }); } return l; }); }
   // "Closing soon" in red, for any status spot (see markClosing).
   var CLOSING_SOON = '<span class="stat soon" style="color:var(--bad)">Closing soon</span>';
@@ -6418,7 +6418,7 @@
       var row = function (h, i) {
         return '<a class="srchrow' + (h.gone ? " gone" : "") + '" role="option" href="' + searchEsc(h.h) + '"'
           + ' data-t="' + searchEsc(h.t) + '" data-sub="' + searchEsc(h.sub || "") + '" data-k="' + searchEsc(h.k) + '">'
-          + '<span class="st"><b>' + searchEsc(h.t) + (h.bonus ? ' <span class="bonus">Bonus</span>' : '') + '</b><span>' + searchEsc(h.sub)
+          + '<span class="st"><b>' + searchEsc(h.t) + (h.bonus ? ' <span class="bonus" role="img" aria-label="Bonus credit" title="Bonus credit">+</span>' : '') + '</b><span>' + searchEsc(h.sub)
           + (h.was ? ' <i class="srchtag">formerly ' + searchEsc(h.was) + '</i>' : '')
           + (h.runs ? ' <i class="srchtag">operates ' + searchEsc(h.runs) + '</i>' : '')
           + (h.moved ? ' <i class="srchtag">now ' + searchEsc(h.moved) + '</i>' : '')
