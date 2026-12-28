@@ -7740,3 +7740,4 @@ Duel GP and GP Racers are two different rides (suzukacircuit.jp). 726 is the But
 stay separate: Bradley holds both and lists them apart, so merging would cost a credit. The red number on an admin's picture now counts new coasters + open fixes (`/api/admin/waiting`).
 729: Carter approved those merges from a full list, all but eight counted twice at Tusenfryd (5) and Parc Saint Paul (3), which wait for Carter (ids in the file). Bradley 2,190 -> 2,187.
 Esquilandia - La Aurora Zoo is NOT a typo: the rider lists it as a second location.
+730: Carter then said yes to those eight too. Bradley 2,187 -> 2,179. Archive: "before 730 bedholm doubles".
