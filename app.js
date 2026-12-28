@@ -5533,7 +5533,7 @@
     opts=opts||{};
     if(!wrap) return;
     wrap.innerHTML='<a class="spot"></a><p class="spotcred"></p>';
-    var el=wrap.firstChild, esc=searchEsc, seen={}, list=[];
+    var el=wrap.firstChild, esc=searchEsc, seen={}, list=[], again=false;
     function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     wrap.hidden=false;
     Promise.all([globalTally(), you().catch(function(){ return null; })]).then(function(r){
@@ -5549,18 +5549,26 @@
         var x=order[n], c=x.c;
         fetch('/api/coaster-photo?many=1&id='+c.id).then(function(q){ return q.ok?q.json():null; }).then(function(j){
           // The card is wide: Carter's pick, else the first wide photo, else the first.
-          var ps=(j&&j.photos)||[], p=(j&&j.picked&&ps[0]) || ps.filter(function(q){ return q.width && q.height && q.width>=q.height; })[0] || ps[0];
-          if(!p) return tryAt(n+1);
-          // The same sizes to fall back through as Home's card.
-          var steps=[photoSize(p.thumb||p.url,1280), photoSize(p.thumb||p.url,960), p.thumb, p.url]
+          var ps=(j&&j.photos)||[], p0=(j&&j.picked&&ps[0]) || ps.filter(function(q){ return q.width && q.height && q.width>=q.height; })[0] || ps[0];
+          if(!p0) return miss();
+          // One coaster only (/stats): its other wide photos follow. Its one photo not loading took
+          // the whole card away (Carter, 2026-12-28: "I liked the hulk picture here").
+          var tries=[p0].concat(order.length>1?[]:ps.filter(function(q){ return q!==p0 && q.width>=q.height; }).slice(0,3)), done=false;
+          (function photoAt(pi){
+          if(done) return;
+          var p=tries[pi]; if(!p) return miss();
+          // The same sizes to fall back through as Home's card, and a small one for a
+          // slow signal. A photo slower than 8 seconds is still used if it gets there first.
+          var steps=[photoSize(p.thumb||p.url,1280), photoSize(p.thumb||p.url,960), photoSize(p.thumb||p.url,500), p.thumb, p.url]
             .filter(function(v,i,a){ return v && a.indexOf(v)===i; }), si=0;
           (function next(){
-            if(si>=steps.length) return tryAt(n+1);
-            var u=steps[si++], img=new Image(), timer=setTimeout(function(){ img.onload=img.onerror=null; next(); }, 8000);
+            if(done) return;
+            if(si>=steps.length) return photoAt(pi+1);
+            var u=steps[si++], img=new Image(), on=true, go=function(){ if(on){ on=false; clearTimeout(timer); next(); } }, timer=setTimeout(go, 8000);
             img.alt=''; img.referrerPolicy='no-referrer';
-            img.onerror=function(){ clearTimeout(timer); next(); };
+            img.onerror=go;
             img.onload=function(){
-              clearTimeout(timer);
+              clearTimeout(timer); if(done) return; done=true; on=false; wrap.hidden=false;
               var my=Y && Y.rank && (Y.rank[c.id]||Y.rank[x.k]);
               el.href=coasterHref(c);
               el.innerHTML=(opts.tag ? '<span class="sno">#1<small>'+esc(opts.tag)+'</small></span>'
@@ -5571,7 +5579,10 @@
             };
             img.src=u;
           })();
-        }).catch(function(){ tryAt(n+1); });
+          })(0);
+        }).catch(miss);
+        // The only coaster gets one more go, a few seconds on.
+        function miss(){ if(order.length===1 && !again){ again=true; setTimeout(function(){ tryAt(0); }, 4000); } else tryAt(n+1); }
       })(0);
     }).catch(function(){ wrap.hidden=true; });
   }
