@@ -15,7 +15,8 @@ Navigation, page structure, a redesign of a whole page, anything that moves wher
 propose it and wait. Fixes and small improvements still go straight to `main`.
 **"Manufacturer", never "maker"**, in anything riders read (Carter, 2026-12-26).
 **No period on short copy** (Carter, 2026-12-28): headings, counts ("610 credits"), one-line subtitles, "Nothing matches".
-Two short facts on a line get a " · " between them. Full sentences in a paragraph and error messages keep theirs.
+Two short facts on a line get a " · " between them. Full sentences in a paragraph and error messages keep theirs. So do Home's
+signed-out lines ("Track your credits."), which Carter wants to replace altogether.
 **The name is "Coaster Hub", two words**, in replies, pages and copy (Carter, 2026-12-14:
 "coaster hub two spaces again please"); `coasterhub` only in the domain and code.
 And keep replies short: say what changed once (no migration numbers in replies;
