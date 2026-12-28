@@ -785,7 +785,7 @@
     { slug: "crblanchard",  name: "Carter" },
     { slug: "colegarff",    name: "Cole"   },
     { slug: "bugmonster1",  name: "Keltan Kemp" },
-    { slug: "flyingdino",   name: "MaxG"   },
+    { slug: "maxg",         name: "MaxG"   },
     { slug: "seanpcoakley", name: "Sean"   }
   ];
 
@@ -850,7 +850,9 @@
   if (typeof window !== "undefined") {
     try {
       var cachedUsers = JSON.parse(window.localStorage.getItem(USERS_KEY) || "null");
-      if (Array.isArray(cachedUsers)) mergeUsers(cachedUsers);
+      // Replaces the seed: a renamed seed rider was counted twice whenever the live
+      // list didn't come (603 riders on Explore, 602 on /stats, 2026-12-28).
+      if (Array.isArray(cachedUsers)) adoptUsers(cachedUsers);
     } catch (e) { /* a blocked or corrupt cache just means the built-in list */ }
   }
   // The last rider you looked at is remembered across pages. If that rider has
