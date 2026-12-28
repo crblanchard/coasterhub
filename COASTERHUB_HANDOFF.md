@@ -7754,3 +7754,5 @@ bedholm duplicates". Greenland's two stay Milky Way (Fujin) and (Raijin) (737; C
 Busy Bee Coaster; Suoi Tien follows Carter's screenshot, with the closed Mini Roller Coaster (Old) and Skyrush (soon).
 
 2026-12-28: Bradley Edholm's first-ride dates went on from their printout (740): 1,177 whole days in `d`, 1,031 months/years in `about`, one undated ride per coaster. Not on the printout, so still undated: Tramore's Wild Mouse, Edelwies' Train, Blackpool's Ghost Train, the two Mexican street fair rides, and Primetime Carnival's Dragon Coaster (probably Belle City's Dragons Nest). Gusano moved to Center Park, Peru (739; city and pin unknown). The dates show five credits on the newer version of a rebuilt ride: Fire In The Hole, GhostRider, Lightning Rod, Big Thunder (Magic Kingdom), Butterfly (Schloss Thurn).
+
+2026-12-28: twelve of Bradley's credits moved to the right coaster (741): six parks from their own list, five older versions the printout's dates pointed to, and Alpen Blizzard merged into Fogo do Dragão (same ride, relaunched 2025-04-12). Total still 2,212. Primetime Carnival's Dragon Coaster stays undated (Carter: "Keep the date off dragon coaster").

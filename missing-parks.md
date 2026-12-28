@@ -515,3 +515,4 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
 ## From Bradley's list, 2026-12-28 (733)
 - Pins ESTIMATED: Canyon Ski Resort (Red Deer), Sommerrodelbahn Bodenwerder.
 - No pin: Children Amusement Park (Shunde), Wanda Plaza Jinghu and Yijiang (Wuhu), Magic Planet Dubai, Mystic Mountain (Ha Long).
+- Pins ESTIMATED (741): Galaxy Land Theme Park (Yuelu, Changsha), Xingmei Amusement Park (Tanzhou, Zhongshan), Happyland (Lima) (Plaza Norte). No pin or city: Center Park (Peru).
