@@ -342,7 +342,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261227h"></script>
+<script src="/app.js?v=20261228a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -638,6 +638,11 @@ function rankings(){
   });
 }
 
+// The first season as a floorless coaster (mobius 2); each closed as a stand-up the
+// autumn before. The box shows only to a rider who could have both: rides dated on
+// each side, or any undated one (Carter, 2026-12-28). A ticked box always shows.
+var FLOORLESS={ 110:'2015', 37:'2017', 182:'2019' };
+function rodeBoth(m){ var y=FLOORLESS[C.id]; return !!m && (!!m.loose || !y || (!!m.first && m.first<y && m.last>=y)); }
 // Your verdict on this ride, under the facts: your place in your ranking and
 // your rides, or "Not ridden yet" with a real button to add it.
 function youLine(me, mine){
@@ -669,9 +674,9 @@ function youLine(me, mine){
         // on your own list, and still one everywhere global.
         // Ticking one ticks every Möbius coaster you have (worker DOUBLE_SQL).
         // mobius 2 (701): a stand-up turned floorless, its own tick, never part of that default.
-        +(C.mobius===2?'<label class="ydbl" title="Most people count it once. Counted as two, it adds one to your count and takes two places on your list. Global lists still count it once.">'
+        +(C.mobius===2?!dbl&&!rodeBoth(me.rides[C.id])?'':'<label class="ydbl" title="Most people count it once. Counted as two, it adds one to your count and takes two places on your list. Global lists still count it once.">'
           +'<input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
-          +'<span>This was a stand-up coaster before it went floorless. Count it as two credits?</span></label>'
+          +'<span>Count stand-up and floorless separately as two credits?</span></label>'
         :C.mobius?'<label class="ydbl" title="One track, two stations: each ride covers half. Counted as two, it adds one to your count and takes two places on your list, for every Möbius coaster you have. Global lists still count it once.">'
           +'<input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
           +'<span>This is a Möbius coaster. Count it as two credits?</span></label>':'');

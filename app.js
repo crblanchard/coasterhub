@@ -3466,6 +3466,7 @@
           var m = rides[x.c] || (rides[x.c] = { n: 0, first: null });
           var w = x.d || x.a;
           m.n++; if (w && (!m.first || w < m.first)) m.first = w;
+          if (!w) m.loose = (m.loose || 0) + 1; else if (!m.last || w > m.last) m.last = w;
         });
         order.forEach(function (id, i) { rank[id] = i + 1; });
         var doubles = (r[0].doubles || []).slice();

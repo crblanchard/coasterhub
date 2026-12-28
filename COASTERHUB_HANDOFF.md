@@ -6826,7 +6826,8 @@ rankings, a coaster's rider count and site totals stay single.
   have no default set.
 
 - 2026-12-28 (701): `mobius = 2` is a stand-up turned floorless (Patriot at CGA, Rougarou, Firebird at SFA): the same box, "only if you really
-  really want" (Carter). Ticked one at a time: it neither sets nor follows the Möbius default.
+  really want" (Carter). Ticked one at a time: it neither sets nor follows the Möbius default. The box
+  shows only with an undated ride or dated rides on both sides of the conversion (`FLOORLESS` in coaster.html). Those three are every one so far.
 
 ## Rider profile link previews (2026-12-10)
 
