@@ -135,6 +135,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   ['q','f_cc','f_op'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
   $('loading').style.display='none'; $('ui').style.display='block';
   var sp=new URLSearchParams(location.search), op=sp.get('op'), cc=sp.get('country'); if(op && ops[op]) $('f_op').value=op; if(cc && ccs[cc]) $('f_cc').value=cc;
+  if(sp.get('q')) $('q').value=sp.get('q');   // an operator's page links a fair with no page of its own here
   draw();
 }).catch(fail);
 function draw(){

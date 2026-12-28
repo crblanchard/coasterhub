@@ -279,11 +279,15 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   var wasNames=((LIST&&LIST.parkAliases)||[]).filter(function(a){ return a.p===PARK && a.n && CoasterHub.parkPastName(a.n, PARK); }).map(function(a){ return a.n; });
   if(wasNames.length){ var fw=document.createElement('span'); fw.className='wasnames';
     fw.textContent=' · Formerly '+wasNames.filter(function(n,i,all){ return all.indexOf(n)===i; }).join(', '); $('hero_sub').appendChild(fw); }
-  var fairs=((LIST&&LIST.fairs)||[]).filter(function(a){ return a.p===PARK && a.f; }).map(function(a){ return a.f+(a.y?' ('+a.y+')':''); })
+  var fairs=((LIST&&LIST.fairs)||[]).filter(function(a){ return a.p===PARK && a.f; }).map(function(a){ return a.f+(a.y?'\t'+a.y:''); })
     .filter(function(n,i,all){ return all.indexOf(n)===i; }).sort(function(a,b){ return a.localeCompare(b); });
   if(fairs.length){
+    // Each fair a link (Carter, 2026-12-28): its by-year page when it has one, else its row on /fairs.
+    var byYear={}; ((LIST&&LIST.lineups)||[]).forEach(function(x){ byYear[x.f]=1; });
+    var fairLink=function(s){ var p=s.split('\t');
+      return '<a style="color:var(--accent2);text-decoration:none" href="'+esc(byYear[p[0]]||parks[p[0]] ? CoasterHub.parkHref(p[0]) : '/fairs?q='+encodeURIComponent(p[0]))+'">'+esc(p[0])+'</a>'+(p[1]?' ('+esc(p[1])+')':''); };
     var FOLD=12, fl=$('fairlist');
-    var drawFairs=function(all){ fl.innerHTML=(all?fairs:fairs.slice(0,FOLD)).map(esc).join('<i> &middot; </i>')
+    var drawFairs=function(all){ fl.innerHTML=(all?fairs:fairs.slice(0,FOLD)).map(fairLink).join('<i> &middot; </i>')
       +(fairs.length>FOLD?' <button type="button" class="link small" id="fairmore">'+(all?'Show less':'+'+(fairs.length-FOLD)+' more')+'</button>':'');
       var b=$('fairmore'); if(b) b.onclick=function(){ drawFairs(!all); }; };
     drawFairs(false); $('fairs_wrap').hidden=false;
