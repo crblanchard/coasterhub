@@ -702,7 +702,7 @@ window.HERO_V = '2026-12-28b';
 // featured coaster picked and loaded during your last visit, your last park day, On this day
 // (today's only), the top ten, friends, park days and updates. The fresh ones replace them
 // below, and only where something changed. Bump HOME_V when a section's markup changes.
-window.HOME_V = '3';
+window.HOME_V = '4';
 (function(){
   var ids = ['daycard','otdcard','rankcta','globaltop','friends_wrap','friends','pdays_wrap','pdays','pdays_f','up_sw','pd_sw','feed_f','feed','sitenums'], shell = { friends_wrap: 1, pdays_wrap: 1, up_sw: 1, pd_sw: 1 };
   var $ = function(id){ return document.getElementById(id); }, today = new Date().toDateString(), me = '', was = null;
@@ -1213,18 +1213,17 @@ CoasterHub.fetchUsers().then(function(){
       var inF = {}; fol.slugs.forEach(function(s){ inF[s] = 1; });
       var mine = rows.filter(function(x){ return inF[x.u.slug] || x.u.slug === fol.me; });
       var anyF = mine.some(function(x){ return x.u.slug !== fol.me; });
-      // Twenty first, then twenty more a tap (Carter, 2026-12-24: "max this
-      // list out at 20 ... then do the +20").
-      var left = function(n){ return n < mine.length ? '<button type="button" class="frmore" data-n="' + n + '">+' + Math.min(20, mine.length - n) + ' more</button>' : ''; };
+      // Your first ten, then everyone in one tap (Carter, 2026-12-28; it was twenty, then +20).
+      var FIRST = 10;
       document.getElementById('friends').addEventListener('click', function(e){
         var b = e.target.closest('.frmore'); if (!b) return;
-        var n = +b.getAttribute('data-n');
-        b.insertAdjacentHTML('beforebegin', html(mine.slice(n, n + 20)));
-        var next = b.previousElementSibling; for (var i = Math.min(20, mine.length - n) - 1; i > 0; i--) next = next.previousElementSibling;
-        b.outerHTML = left(n + 20);
+        var last = b.previousElementSibling;
+        b.insertAdjacentHTML('beforebegin', html(mine.slice(FIRST)));
+        b.remove();
+        var next = last && last.nextElementSibling;
         if (next && next.focus) next.focus({ preventScroll: true });
       });
-      CoasterHub.samePut(document.getElementById('friends'), html(mine.slice(0, 20)) + left(20)
+      CoasterHub.samePut(document.getElementById('friends'), html(mine.slice(0, FIRST)) + (mine.length > FIRST ? '<button type="button" class="frmore">See all ' + mine.length + '</button>' : '')
         + (anyF ? '' : '<p class="hint">Follow riders to see their stats here.<span id="fsugl" hidden> These riders share your credits:</span></p><div class="suglist" id="fsug" hidden></div>'));
       // Following nobody: three suggested riders right here (Carter, 2026-12-02).
       // The lead-in and the box show only once there are some (critique,
