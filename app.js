@@ -6129,10 +6129,12 @@
   //
   // Abbreviations work by initials: "B&M" and "bm" find Bolliger & Mabillard,
   // "RMC" Rocky Mountain Construction, "KD" Kings Dominion.
-  var SEARCH_KINDS = { park: "Park", fair: "Fair operator", coaster: "Coaster", maker: "Manufacturer",
+  var SEARCH_KINDS = { park: "Park", event: "Fair", fair: "Fair operator", coaster: "Coaster", maker: "Manufacturer",
                        model: "Model", loc: "Location", rider: "Rider" };
+  // "event" is a fair with a page of its own, ahead of the operators found by its name
+  // (Carter, 2026-12-28: "the fair should show up first here"). A park beats it when it matches better.
   // Order among equally good matches: places before the rides in them.
-  var SEARCH_RANK = { park: 0, fair: 0, maker: 1, loc: 2, model: 3, rider: 4, coaster: 5 };
+  var SEARCH_RANK = { event: -1, park: 0, fair: 0, maker: 1, loc: 2, model: 3, rider: 4, coaster: 5 };
   var searchIndex = null;
   function norm(t) {
     return String(t == null ? "" : t).toLowerCase().normalize("NFD")
@@ -6209,12 +6211,20 @@
       // 2026-12-01: "search 'San Mateo county fair' and get butler amusements").
       // A fair with its coasters by year has a page of its own (fair_lineups);
       // for the rest the operator's page lists its fairs.
-      var fairPg = {};
+      // How many years we have coasters for (Carter, 2026-12-28: "maybe x years tracked").
+      var fairPg = {}, fairYr = {};
+      (((res[0] && res[0].lineups) || [])).forEach(function (x) {
+        if (x && x.f) String(x.y || "").split(", ").forEach(function (p) {
+          var r = p.split("-"), y = +r[0], o = fairYr[x.f] = fairYr[x.f] || {};
+          for (; y && y <= +(r[1] || r[0]); y++) o[y] = 1;
+        });
+      });
       (((res[0] && res[0].lineups) || [])).forEach(function (x) {
         if (!x || !x.f || fairPg[x.f] || parks[x.f]) return;
         fairPg[x.f] = 1;
+        var yn = Object.keys(fairYr[x.f] || {}).length;
         var at = ((res[0].fairs || []).filter(function (a) { return a.f === x.f && a.w; })[0] || {}).w || "";
-        out.push({ k: "fair", t: x.f, sub: [at, "Coasters by year"].filter(Boolean).join(" \u00b7 "), h: parkHref(x.f), n: norm(x.f), ini: initials(norm(x.f)),
+        out.push({ k: "event", t: x.f, sub: [at, yn ? yn + " year" + (yn === 1 ? "" : "s") + " tracked" : ""].filter(Boolean).join(" \u00b7 "), h: parkHref(x.f), n: norm(x.f), ini: initials(norm(x.f)),
                    gone: false, was: null, moved: null, w: words(x.f, at) });
       });
       (((res[0] && res[0].fairs) || [])).forEach(function (a) {
@@ -6394,6 +6404,7 @@
     }
     hits.sort(function (a, b) {
       return a.sc - b.sc || SEARCH_RANK[a.it.k] - SEARCH_RANK[b.it.k]
+        || (a.it.runs ? 1 : 0) - (b.it.runs ? 1 : 0)   // a page of that name before the operators who work it
         || (a.it.gone ? 1 : 0) - (b.it.gone ? 1 : 0) || a.it.t.length - b.it.t.length
         || a.it.t.localeCompare(b.it.t);
     });
@@ -6410,7 +6421,7 @@
   function searchTarget(hits, q) {
     if (!hits || !hits.length) return null;
     if (hits.length === 1) return hits[0].h;
-    var t = hits[0], park = t.k === "park" || t.k === "fair";
+    var t = hits[0], park = t.k === "park" || t.k === "fair" || t.k === "event";
     if (!park) return null;
     if (norm(t.t) === norm(q || "")) return t.h;
     return hits.slice(1).every(function (h) { return h.h === t.h || (h.k === "coaster" && h.sub === t.t); }) ? t.h : null;
