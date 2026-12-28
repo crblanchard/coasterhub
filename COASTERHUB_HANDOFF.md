@@ -7746,5 +7746,6 @@ tracks, so not the Mobius box. Holders stayed on Allstars. Archive: "before 732 
 Bradley's own printed count from another tracker (2,207) was compared with the account by reading it from
 images: 7 credits looked wrong, 23 were missing that we had, 15 were not on the site. 733 (Carter: yes) put that
 right: 2,211 credits, 2,213 with both sides of Racer and Grand National; all 509 rankings kept (one moved to
-the same ride's right entry). Archive: "before 733 bedholm to 2213". The 6 over the printed count are only on
-their own list; one, Fils du Dragon (7939), looks like Fort des Pirates (855) under its first name: ask first.
+the same ride's right entry). Archive: "before 733 bedholm to 2213". The extras over the printed count are all
+word for word on their own pasted list (import_lists), not made by the matcher. 734 merged one of them, Fils du
+Dragon (7939), into Fort des Pirates (855), its later name: 2,212.
