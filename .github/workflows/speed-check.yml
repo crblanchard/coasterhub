@@ -11,7 +11,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          t() { curl -s -o /dev/null --compressed -H "$2" -H "$3" -w "%{http_code} first byte %{time_starttransfer}s  whole %{time_total}s  %{size_download}B  $1 $4\n" "https://coasterhub.org$1"; }
+          t() { curl -s -o /tmp/b --compressed -H "$2" -H "$3" -w "%{http_code} first byte %{time_starttransfer}s  whole %{time_total}s  %{size_download}B  $1 $4\n" "https://coasterhub.org$1" | tee /tmp/l; grep -q "^5" /tmp/l && { head -c 200 /tmp/b; echo "  <- error"; }; return 0; }
           for p in / /stats /rankings /app.js /api/auth/me /api/users /api/coasters-packed /api/parks /api/summary /api/rides-packed /api/rankings-all /api/rank-snapshot /api/park-days "/api/activity?limit=160&fold=1" /api/rides/crblanchard /api/rankings/crblanchard /api/follows/crblanchard /api/user/crblanchard; do
             t "$p" "x-a: 1" "x-b: 1" ""; t "$p" "Cookie: x=1" "x-b: 1" cookie; t "$p" "Cookie: x=1" "Cache-Control: no-cache" "cookie, after a change"
           done
+          # The shared ones again, a few times over: does anything fail?
+          for i in 1 2 3 4 5 6; do for p in /api/rankings-all /api/park-days /api/summary /api/users; do t "$p" "Cookie: x=1" "Cache-Control: no-cache" "again $i"; done; done
