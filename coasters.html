@@ -38,6 +38,7 @@
   .shown b{color:var(--fg)}
   .more{color:var(--muted);font-size:.86rem;padding:12px 14px}
 </style>
+<style>@media (max-width:640px){#f_status:has([value=built]:checked){padding-left:9px;padding-right:0;letter-spacing:-.02em}}</style><!-- "Under construction" whole on a phone -->
 </head>
 <body>
 <header class="nav"><div class="container nav-inner">
@@ -66,7 +67,7 @@
   <div id="ui" style="display:none">
     <div class="filters">
       <input id="q" type="search" placeholder="Search name, park or city&hellip;" autocomplete="off">
-      <select id="f_status"><option value="">Status</option><option value="open">Operating</option><option value="gone">Defunct</option></select>
+      <select id="f_status"><option value="">Status</option><option value="open">Operating</option><option value="gone">Defunct</option><option value="built">Under construction</option></select>
       <select id="f_type"><option value="">Type</option><option>Steel</option><option>Wood</option></select>
       <select id="f_manu"><option value="">Manufacturer</option></select>
       <select id="f_loc"><option value="">Location</option></select>
@@ -117,7 +118,8 @@ function draw(){
       lc=$('f_loc').value, mn=$('f_mine').value, so=$('f_sort').value;
   var list=ALL.filter(function(c){
     if(q && (c.name+' '+(c.park||'')).toLowerCase().indexOf(q)<0 && !CoasterHub.cityHit((PARKS[c.park]||{}).city, q)) return false;
-    if(st==='open' && c.closed) return false;
+    if(st==='open' && (c.closed || c.building)) return false;   // as the count up top
+    if(st==='built' && (c.closed || !c.building)) return false;
     if(st==='gone' && !c.closed) return false;
     if(ty && c.type!==ty) return false;
     if(mf && String(c.manu||'').trim()!==mf) return false;
