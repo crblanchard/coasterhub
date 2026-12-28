@@ -180,7 +180,7 @@ function forReader(request, res) {
 // A question that failed because the database is busy, not because a table is missing:
 // passed on, never answered with a guess. (/api/summary once came back a third short.)
 function busy(e) {
-  if (/overloaded|too many|timed? ?out|timeout|connection lost|reset|internal error/i.test(String(e && e.message || e))) throw e;
+  if (!/no such (table|column)|has no column/i.test(String(e && e.message || e))) throw e;
 }
 function edgeUsable(request) {
   if (typeof caches === "undefined" || !caches.default) return false;
@@ -882,10 +882,13 @@ function coasterRow(r) {
 // unticked after that is a per-coaster no (double_credits.two = 0), and
 // unticking the last one turns the default back off (381-mobius-default.sql).
 // Silent (empty) before 380; before 381, explicit ticks only.
+// CROSS JOIN is an order, not a kind: the handful of Möbius coasters first, then the riders.
+// Left to choose, the database read every coaster for every rider, 4.5 million rows and 0.8
+// seconds, on each summary and park-days read (2026-12-28). This is 12,000 rows and 4 ms.
 const DOUBLE_SQL =
-  "SELECT u.slug AS s, k.id AS c FROM users u JOIN coasters k ON k.mobius IN (1, 2) " +
+  "SELECT u.slug AS s, k.id AS c FROM coasters k CROSS JOIN users u " +
   "LEFT JOIN double_credits d ON d.user_slug = u.slug AND d.coaster_id = k.id " +
-  "WHERE (d.two = 1 OR (d.two IS NULL AND u.mobius2 = 1 AND k.mobius = 1)) " +
+  "WHERE k.mobius IN (1, 2) AND (d.two = 1 OR (d.two IS NULL AND u.mobius2 = 1 AND k.mobius = 1)) " +
   "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = k.id)";
 const DOUBLE_SQL_380 =
   "SELECT d.user_slug AS s, d.coaster_id AS c FROM double_credits d JOIN coasters k ON k.id = d.coaster_id AND k.mobius = 1 " +
@@ -5153,7 +5156,7 @@ export default {
         try {
           row = await env.DB.prepare("SELECT week, at, data FROM rank_snapshots WHERE week <= ? ORDER BY week DESC LIMIT 1").bind(ago).first()
              || await env.DB.prepare("SELECT week, at, data FROM rank_snapshots ORDER BY week LIMIT 1").first();
-        } catch (e) { row = null; }
+        } catch (e) { busy(e); row = null; }   // a blank one was kept ten minutes, and the arrows went
         let snap = null;
         if (row) { try { snap = Object.assign({ week: row.week, at: row.at }, JSON.parse(row.data)); } catch (e) { snap = null; } }
         return json({ snapshot: snap }, 200, { "cache-control": "public, max-age=600" });

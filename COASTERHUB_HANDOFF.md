@@ -7711,3 +7711,7 @@ friends all waited on it; older saved lists waited 1.5 s each, one after another
   out as it last was (`?last`, kept a day), and `busy(e)` stops the "that table is not there yet"
   fallbacks from answering with a partial list. Put `busy(e)` in any new catch of that kind.
 - Check it with the **Speed check** action (it prints an error's own words).
+- **What was eating that budget:** `DOUBLE_SQL` (who counts a Möbius coaster twice) read 4.5 million
+  rows, 0.8 s, on every summary and park-days read, to find five riders. `coasters CROSS JOIN users`
+  makes it start from the few Möbius coasters: 12,000 rows, 4 ms, same answer. When something is slow,
+  run its SQL in D1 and look at `rows_read` first.
