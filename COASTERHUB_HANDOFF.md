@@ -7675,3 +7675,10 @@ Carter: "What else can we purge to optimize performance. Please back up all coas
 - **/api/coasters-packed**, same day: the coaster list by column (packCoasters on the server, unpackCoasters in app.js),
   263 KB zipped -> 185. /edit, /import and the static sync still read /api/coasters. Purging rows would not speed
   pages up (they read by index); nothing was deleted from the database.
+
+## Rank more: a category 1 pick in 8 (2026-12-28)
+
+Carter: "1 in 8 actually in the ranking system". It was one slot in three, which came out as 1 in 5
+because a run is five long and restarts the count, and past 100 ranked every new category came first.
+`unranked()` now counts what is already placed (a category as one), so the 1 in 8 holds across runs and at
+any list length. Members of unplaced categories stay out of the ordinary picks; racing pairs are ordinary rides.

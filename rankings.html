@@ -3422,11 +3422,12 @@ function unranked(){
       return (y.h||0)-(x.h||0) || String(x.name).localeCompare(String(y.name)); });
   // Categories you have not ranked yet, one ride each: placing one places the
   // whole family, the rest folding in without a question when its turn comes
-  // (openHH). Real categories ahead of racing pairs.
+  // (openHH). A racing pair is an ordinary ride here, not a category.
+  var newCat=function(id){ var g=CLONE[id]; return !!g && !g.racing && !catIn[catKey(g)]; };
   var first=[], seen={};
-  list.forEach(function(id){ var g=CLONE[id];
-    if(g && !catIn[catKey(g)] && !seen[catKey(g)]){ seen[catKey(g)]=1; first.push(id); } });
-  first=first.filter(function(id){ return !CLONE[id].racing; }).concat(first.filter(function(id){ return CLONE[id].racing; }));
+  list.forEach(function(id){
+    if(newCat(id) && !seen[catKey(CLONE[id])]){ seen[catKey(CLONE[id])]=1; first.push(id); } });
+  var plain=list.filter(function(id){ return !newCat(id); });
   // And, past your first 20, rides other people have ranked (Carter,
   // 2026-10-05: "so they're on lists more quickly ... to show more overall
   // rankings"): on exactly one list first — yours gets them a Global place —
@@ -3434,25 +3435,26 @@ function unranked(){
   var cnt=GLOBAL&&GLOBAL.cnt, help=[];
   if(cnt && ORDER.length>=20){
     var n=function(id){ return cnt[KEY(id)]||0; };
-    help=list.filter(function(id){ return n(id)>0; })
+    help=plain.filter(function(id){ return n(id)>0; })
       .sort(function(a,b){ var x=n(a), y=n(b); return (x===1?0:1)-(y===1?0:1) || y-x; });
   }
-  // One pick in three is one of those — a category until they are all placed,
-  // then someone else's ride (Carter, same day: "not 10 categories at once
-  // right at the beginning maybe 1 in every 3 is a category until you have
-  // them cleared"). The other two stay tallest-first.
-  var used={}, out=[], fi=0, hi=0, ri=0;
+  // One pick in eight is a category until they are all placed (Carter,
+  // 2026-12-28: "1 in 8", at any list length; it was one in three, and all of
+  // them first past 100 ranked). Counted from what is already placed, a category
+  // as one, because each run is only five long and this starts over every time.
+  // One in three of the rest is someone else's ride; the others tallest-first.
+  var units=0, placed={};
+  ORDER.forEach(function(id){ var g=CLONE[id], k=g?catKey(g):'#'+KEY(id); if(!placed[k]){ placed[k]=1; units++; } });
+  var used={}, out=[];
   var nextOf=function(arr, k){ while(k.i<arr.length && used[arr[k.i]]) k.i++; return k.i<arr.length ? arr[k.i++] : null; };
-  var F={i:0}, H={i:0}, R={i:0};
+  var F={i:0}, H={i:0}, P={i:0}, R={i:0};
   while(out.length<list.length){
     var take=null;
-    // 100+ ranked: every new category comes first — at that size an unranked
-    // one has almost certainly just been added (Carter, 2026-10-05).
-    if(ORDER.length>=100) take=nextOf(first,F);
-    if(take==null && (out.length+1)%3===0){ take=nextOf(first,F); if(take==null) take=nextOf(help,H); }
-    if(take==null) take=nextOf(list,R);
+    if((units+out.length+1)%8===0) take=nextOf(first,F);
+    if(take==null && (out.length+1)%3===0) take=nextOf(help,H);
+    if(take==null) take=nextOf(plain,P);
     if(take==null) take=nextOf(first,F);
-    if(take==null) take=nextOf(help,H);
+    if(take==null) take=nextOf(list,R);   // the rest of each category folds in
     used[take]=1; out.push(take);
   }
   return out;
