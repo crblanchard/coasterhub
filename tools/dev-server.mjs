@@ -164,6 +164,10 @@ function seed() {
   db.exec(readFileSync(join(ROOT, "migrations/694-san-mateo-2018.sql"), "utf8"));
   db.exec(readFileSync(join(ROOT, "migrations/695-visit-fairs.sql"), "utf8"));
   db.exec(readFileSync(join(ROOT, "migrations/696-cal-state-fair-2019.sql"), "utf8"));
+  // Then what is live, from the synced file: the migrations above only make the tables.
+  db.exec("DELETE FROM fair_lineups");
+  const ifl = db.prepare("INSERT INTO fair_lineups (fair,name,operator,coaster_id,years,partial) VALUES (?,?,?,?,?,?)");
+  for (const l of (coasters.lineups || [])) ifl.run(l.f, l.n, l.o ?? "", l.c ?? null, l.y, l.p ?? 0);
   if (process.env.DEV_FAIRS) for (const x of JSON.parse(process.env.DEV_FAIRS)) ife.run(x[0], x[1], x[2] ?? null);
 
   // Every rider whose export is in the repo. The file is named for the slug,
