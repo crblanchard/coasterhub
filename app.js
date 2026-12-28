@@ -5293,14 +5293,23 @@
     }).catch(function () { b.disabled = false; toast("<span>Couldn\u2019t open that day. Try again.</span>"); });
   }, true);
 
+  // A visit's park, or its fair, as a link: its own page, else its line on /fairs. The link
+  // only takes clicks once the visit is open (lists.css); shut, a tap on the name opens it.
+  // Carter, 2026-12-28: "Shouldn't I be able to click on park name".
+  function visitName(n) {
+    var is = function (x) { return x.f === n; };
+    var h = PARKS_SEEN[n] || (FAIRS_SEEN.lineups || []).some(is) ? parkHref(n)
+      : (FAIRS_SEEN.fairs || []).some(is) ? "/fairs?q=" + encodeURIComponent(n) : "";
+    return h ? '<a class="vpk" href="' + searchEsc(h) + '">' + searchEsc(n) + '</a>' : searchEsc(n);
+  }
   function visitRow(o) {
     var E = searchEsc;
     var chev = '<svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" '
       + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     // A day at many parks would wrap to eight lines on a phone: the first two
     // and "+N more", the full list on hover (critique, 2026-11-21).
-    var shown = o.parts && o.parts.length > 2
-      ? o.parts.slice(0, 2).join(' & ') + ' & ' + (o.parts.length - 2) + ' more' : o.title;   // "&", as between the two (Carter, 2026-11-25)
+    var ns = o.parts || [], shown = !ns.length ? E(o.title)
+      : ns.slice(0, 2).map(visitName).join(' &amp; ') + (ns.length > 2 ? ' &amp; ' + (ns.length - 2) + ' more' : '');   // "&", as between the two (Carter, 2026-11-25)
     // A full date makes it a ticket: the day on the stub (lists.css .visit.tk).
     var stub = "";
     if (o.iso && /^\d{4}-\d{2}-\d{2}$/.test(o.iso)) {
@@ -5311,7 +5320,7 @@
       stub = '<span class="vstub">' + (o.iso && o.iso.length > 4 ? '<small>' + monthYear(o.iso).slice(0, 3) + '</small>' : '') + '<b class="yr">' + E(String(o.iso || o.date).slice(0, 4)) + '</b></span>';
     }
     return '<details class="mdl visit' + (stub ? ' tk' : '') + '"><summary>' + stub
-      + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + E(shown) + '</span><span class="msub">' + E(o.date) + '</span>'
+      + '<span class="mtwo"><span class="nm" title="' + E(o.title) + '">' + shown + '</span><span class="msub">' + E(o.date) + '</span>'
       // Whose day it was, when the list is everyone's (/admin, 2026-12-22).
       + (o.people && o.people.length > 1 ? togetherLine(o.people) : o.who ? '<span class="vwho"><a href="/user/' + encodeURIComponent(o.who.slug) + '">' + riderFace(o.who.slug, o.who.name) + E(o.who.name) + '</a></span>' : '')
       // Where it was, in grey under the park (Carter, 2026-12-01), when the caller knows.
