@@ -645,7 +645,15 @@
     return p;
   }
   function fetchSummary() { return onceJSON("/api/summary", "users"); }
-  function fetchAllRides() { return onceJSON("/api/rides-all", "riders"); }
+  // With any coaster newer than the saved list added first (2026-12-28: Bradley's 2,198
+  // read as 1,866 for a while, short the 332 their own import had just put on the site).
+  function fetchAllRides() {
+    if (once.allRides) return once.allRides;
+    return (once.allRides = onceJSON("/api/rides-all", "riders").then(function (all) {
+      if (!all) return all;
+      return withTheirCoasters({ rides: [].concat.apply([], all.map(function (u) { return u.rides || []; })) }).then(function () { return all; });
+    }));
+  }
   // Who a rider follows and who follows them; { following, followers, ... } or null.
   function follows(slug) { return onceJSON("/api/follows/" + encodeURIComponent(slug)); }
   // A rider's ranking, { order } or null — for reading. A page about to change
@@ -685,7 +693,7 @@
   // holds, before the log is handed over.
   var freshCoastersP = null;
   function withTheirCoasters(j) {
-    if (!j || !j.rides || !j.rides.length) return j;
+    if (!j || !j.rides || !j.rides.length) return Promise.resolve(j);
     return fetchCoasters().then(function (l) {
       if (!l || !l.coasters) return j;
       var have = {};
@@ -695,7 +703,9 @@
       return freshCoastersP.then(function (f) {
         if (f && f.coasters) {
           markClosing(f);
-          f.coasters.forEach(function (c) { if (!have[c.id]) { have[c.id] = 1; l.coasters.push(c); } });
+          // looked up again: another log on the page may have added them meanwhile
+          have = {}; l.coasters.forEach(function (c) { have[c.id] = 1; });
+          f.coasters.forEach(function (c) { if (!have[c.id]) { have[c.id] = 1; l.coasters.push(c); if (c.optional) BONUS[c.id] = 1; } });
         }
         return j;
       });
