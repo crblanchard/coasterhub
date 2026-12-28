@@ -114,6 +114,17 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   const f2=await save(); await p.unroute("**/api/coaster"); await p.waitForTimeout(300);
   ok("...and Add again finishes, nothing made twice",/Added/.test(f2)&&await p.evaluate(async()=>{ const j=await (await fetch("/api/coasters?fresh=1",{cache:"no-store"})).json(); return j.coasters.filter(c=>/^Quokka/.test(c.name)).length===2; })&&await have("Quokka Quest","Cedar Point")==="1/"&&await have("Quokka Quest Two","Brand New Test Park")==="1/"&&await p.evaluate(()=>STEP===null&&!document.body.classList.contains("impstep")),f2);
   await add("Cedar Point\n"+Array.from({length:32},(_,i)=>"Wombat "+"abcdefghijklmnopqrstuvwxyzabcdefgh"[i]+"x"+(i>25?"z":"q")+" Zoomer").join("\n")); ok("a big pile of unknown lines starts unchecked",await p.evaluate(()=>newOnes().length===0&&newMany())); }
+// Which park a line belongs to (Carter, 2026-12-28: "yes fix all four"), from riders' saved lists.
+{ const at=t=>p.evaluate(t=>{ const x=parseText(t); RANKED=false; placeLoose(x); return x.map(q=>{ const m=q.is?{hit:{c:q.is}}:matchLine(q); const any=!m.hit&&!q.park?findAnywhere(q.name).list:[], c=m.hit&&m.hit.c||(any.length===1?any[0]:null); return c?c.name+" @ "+c.park:"?"; }).join(" | "); },t);
+  const same=async(n,t,want)=>{ const g=await at(t); ok(n,g===want,g); };
+  await same("Park \u2013 Town headings, no blank lines","Belmont Park \u2013 San Diego\n* Giant Dipper \u2014 1\nCedar Point \u2013 Sandusky\n* Raptor \u2014 2\nCarowinds \u2013 Charlotte\n* Fury 325 \u2014 1","Giant Dipper @ Belmont Park | Raptor @ Cedar Point | Fury 325 @ Carowinds");
+  await same("a resort in front of the park","Walt Disney World - Magic Kingdom\nBarnstormer\n\nUniversal Studios Islands of Adventure\nVelociCoaster\n\nMount Olympus\nZeus","Barnstormer @ Magic Kingdom | VelociCoaster @ Islands of Adventure | Zeus @ Mt. Olympus");
+  await same("a whole resort: the ride says which park","Disney World\nExpedition Everest\nSlinky Dog Dash","Expedition Everest @ Disney's Animal Kingdom | Slinky Dog Dash @ Disney's Hollywood Studios");
+  await same("left and right of a ride named by color","Cedar Point\nGemini (Left)\nGemini (Right)","Gemini (Blue) @ Cedar Point | Gemini (Red) @ Cedar Point");
+  await same("...but one side alone is asked","Cedar Point\nGemini (Left)","?");
+  await same("a coaster named like a park is not a heading","Cedar Point\nMillennium Force\nRocky Top Mountain Coaster\nSkyrush\nStorm Runner\nFahrenheit","Millennium Force @ Cedar Point | Rocky Top Mountain Coaster @ Rocky Top Mountain Coaster | Skyrush @ Hersheypark | Storm Runner @ Hersheypark | Fahrenheit @ Hersheypark");
+  await same("no parks at all: the rides around it","Magnum XL-200\nMaverick\nRaptor\nValravn\nSteel Vengeance","Magnum XL-200 @ Cedar Point | Maverick @ Cedar Point | Raptor @ Cedar Point | Valravn @ Cedar Point | Steel Vengeance @ Cedar Point");
+}
 const free=await p.evaluate(()=>{ const u=new Set(Object.keys(OWNED).map(Number)); const by=Object.keys(BY_PARK).map(k=>[k,BY_PARK[k].filter(c=>!u.has(c.id)&&!c.closed&&(c.yr||9999)<2010&&/^[A-Za-z ]+$/.test(c.name)&&BY_NAME[squash(c.name)].length===1)]).filter(x=>x[1].length>=4&&/^[A-Za-z ]+$/.test(x[0]))[0]; return {park:by[0],names:by[1].map(c=>c.name)}; });
 const [A,Bb,C,D]=free.names, K=free.park; console.log("  using "+K+": "+[A,Bb,C,D].join(", "));
 await add([K,...Array(20).fill(A),Bb+" x7",C].join("\n"));

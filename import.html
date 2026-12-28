@@ -379,21 +379,22 @@ function sim(a,b){
   return 1-prev[b.length]/Math.max(a.length,b.length);
 }
 
-var PARK_EXACT={}, BY_PARK={}, ALIAS_BY_ID={}, BY_ID={}, BY_NAME={};
+var PARK_EXACT={}, BY_PARK={}, ALIAS_BY_ID={}, BY_ID={}, BY_NAME={}, BY_BARE={};
 function indexData(){
-  PARK_EXACT={}; BY_PARK={}; ALIAS_BY_ID={}; BY_ID={}; BY_NAME={}; PLACES=null; WEIGHT=null; NEAR={}; LIKE={};
+  PARK_EXACT={}; BY_PARK={}; ALIAS_BY_ID={}; BY_ID={}; BY_NAME={}; BY_BARE={}; PLACES=null; WEIGHT=null; NEAR={}; LIKE={}; AKAS={}; TOWNS=null; ANY={};
   COASTERS.forEach(function(c){
     BY_ID[c.id]=c;
     if(!c.park) return;
     (BY_PARK[c.park]=BY_PARK[c.park]||[]).push(c);
     (BY_NAME[squash(c.name)]=BY_NAME[squash(c.name)]||[]).push(c);
+    [c.name].concat(c.name===bare(c.name)?[]:[bare(c.name)]).forEach(function(n){ var k=squash(n); (BY_BARE[k]=BY_BARE[k]||[]).push(c); });
     if(PARK_EXACT[squash(c.park)]==null) PARK_EXACT[squash(c.park)]=c.park;
   });
   Object.keys(PARKS).forEach(function(p){ if(PARK_EXACT[squash(p)]==null) PARK_EXACT[squash(p)]=p; });
   PALIAS.forEach(function(a){ if(PARK_EXACT[squash(a.n)]==null) PARK_EXACT[squash(a.n)]=a.p; });
   ALIAS.forEach(function(a){
     (ALIAS_BY_ID[a.c]=ALIAS_BY_ID[a.c]||[]).push(a.n);
-    if(BY_ID[a.c]) (BY_NAME[squash(a.n)]=BY_NAME[squash(a.n)]||[]).push(BY_ID[a.c]);
+    if(BY_ID[a.c]) [BY_NAME,BY_BARE].forEach(function(m){ (m[squash(a.n)]=m[squash(a.n)]||[]).push(BY_ID[a.c]); });
   });
 }
 function byName(a,b){ return a.name.localeCompare(b.name)||String(a.park).localeCompare(String(b.park)); }
@@ -402,7 +403,41 @@ function byName(a,b){ return a.name.localeCompare(b.name)||String(a.park).locale
 // "Disneyland" is a prefix of "Disneyland Park (Paris)" and they are 5,500 miles
 // apart — a loose rule here silently credits the wrong continent. Coaster names
 // may be matched loosely, but only WITHIN an already-resolved park.
-function findPark(name){ var k=squash(name); return k&&PARK_EXACT[k]||null; }
+function findPark(name){ var k=squash(name); return k&&(PARK_EXACT[k]||(k in AKAS?AKAS[k]:(AKAS[k]=findPark1(name))))||null; }
+// The same name written the long way (Carter, 2026-12-28): the resort in front ("Walt Disney
+// World - Magic Kingdom", "Universal Studios Islands of Adventure"), a year after it, Mount for Mt.
+var AKAS={};
+function findPark1(name){
+  var s=String(name).replace(/[\u2018\u2019]/g,"'").replace(/\s*[(\[]\s*(19|20)\d\d\s*[)\]]/g,'').replace(/[\s:*]+$/,'').trim(), f=[s];
+  f.push(s.replace(/^(walt )?disney ?world( resort)?\s*[-\u2013\u2014:,|]\s*/i,''),s.replace(/^(universal orlando|disneyland)( resort)?\s*[-\u2013\u2014:,|]\s*/i,''),
+    s.replace(/^universal('s)?( studios| orlando)?('s)?\s+(?=islands|epic)/i,''),s.replace(/^(walt )?disney'?s?\s+(?=magic|epcot|hollywood|animal)/i,''));
+  f=f.concat(f.map(function(x){ return "Disney's "+x; }).slice(1,2));
+  f=f.concat(f.map(function(x){ return x.replace(/\bmount\b/i,'Mt').replace(/\bsaint\b/i,'St'); }));
+  for(var i=0;i<f.length;i++){ var k=squash(f[i]); if(k&&PARK_EXACT[k]) return PARK_EXACT[k]; }
+  return null;
+}
+// A whole resort, or a fair: the ride says which of its parks, or which showman.
+var RESORTS=[[/^(walt )?disney ?world( resort)?( florida| orlando)?$|^wdw$/i,['Magic Kingdom','EPCOT',"Disney's Hollywood Studios","Disney's Animal Kingdom"]],
+  [/^universal( studios)?( resort)? orlando( resort)?$|^universal (studios )?florida resort$/i,['Universal Studios Florida','Islands of Adventure','Universal Epic Universe']],
+  [/^disneyland resort( california)?$/i,['Disneyland','Disney California Adventure']],[/^disneyland (resort )?paris( resort)?$|^euro ?disney$/i,['Disneyland Park (Paris)','Disney Adventure World']],
+  [/^((london|hyde park) )?winter wonderland( london| hyde park)?$/i,['Buwalda Family','Barth Family','Max Eberhard & Sohn','Schneider Family','Mellors Group','Manning Family','Schierenbeck','Hyde Park Winter Wonderland']]];
+function resort(name){ var k=norm(name), hit=RESORTS.filter(function(r){ return r[0].test(k); })[0]; return hit?hit[1].filter(function(p){ return BY_PARK[p]; }):[]; }
+// "Cedar Point \u2013 Sandusky", "Kings Island, Ohio": a park and where it is. The town picks
+// between parks of one name. `loose`: this list writes its headings so, so any word will do.
+var TOWNS=null;
+function townPark(line,loose){
+  if(!TOWNS){ TOWNS={}; Object.keys(PARKS).forEach(function(p){ var k=PARKS[p]||{}; [k.city,k.region].concat(String(k.region||'').split(',')).forEach(function(t){ t=squash(t); if(t.length>2) TOWNS[t]=TOWNS[t]||[]; }); if(TOWNS[squash(k.city)]) TOWNS[squash(k.city)].push(p); }); }
+  var all=cuts(line,SEPS[1]).concat(cuts(line,SEPS[3])), br=/^(.*\S)\s*\(([^()]+)\)$/.exec(line); if(br) all.push([br[1],br[2]]);
+  for(var i=0;i<all.length;i++){
+    var a=all[i][0], t=squash(all[i][1]), p=findPark(a), town=TOWNS[t];
+    if(!t||!town&&!(loose&&!br&&p&&!BY_NAME[t])) continue;
+    var aw=town&&town.length?core(a,PARKWORDS):[], here=aw.length?town.filter(function(x){ var w=core(x,PARKWORDS); return w.length&&(w.every(function(y){ return aw.indexOf(y)>=0; })||aw.every(function(y){ return w.indexOf(y)>=0; })); }):[];
+    if(here.length===1) p=here[0];
+    if(p&&!findCoaster(all[i][1],p).sure) return p;
+  }
+  return null;
+}
+function parkOf(name){ return findPark(name)||townPark(name); }
 
 // Near misses we are sure enough of to offer ticked, under "Partial match",
 // rather than leave for the rider to pick (Carter, 2026-10-04: "If some are
@@ -411,10 +446,21 @@ function findPark(name){ var k=squash(name); return k&&PARK_EXACT[k]||null; }
 // one park ("Parque De Attracciones Madrid", "Heide Park" for "… Resort"), or
 // one coaster whose name is nearly the line's. Anything less certain still
 // lands in "Not found" with the candidates as a shortlist.
+// Can't be that alike whatever the order of the letters: skips the slow count (a 2,200-line
+// list took 12 seconds to read, 2026-12-28).
+function tooFar(a,b,min){
+  var n=Math.max(a.length,b.length), gap=Math.abs(a.length-b.length), room=n*(1-min)+1e-9, i, c;
+  if(gap>room) return true;
+  var t=LET; for(i=0;i<128;i++) t[i]=0;
+  for(i=0;i<a.length;i++){ c=a.charCodeAt(i)&127; t[c]++; } for(i=0;i<b.length;i++){ c=b.charCodeAt(i)&127; t[c]--; }
+  var up=0, down=0; for(i=0;i<128;i++){ if(t[i]>0) up+=t[i]; else down-=t[i]; }
+  return Math.max(up,down)>room;
+}
+var LET=new Int16Array(128);
 function bestBySim(q, names){
   var best=null, r1=0, r2=0;
   names.forEach(function(n){
-    var s=squash(n), r=Math.min(q.length,s.length)<0.6*Math.max(q.length,s.length)?0:sim(q,s);
+    var s=squash(n), r=tooFar(q,s,0.8)?0:sim(q,s);
     // a name that holds the other whole, at a similar length, is as good as a typo
     if(r<0.85&&q.length>=5&&s.length>=5&&(s.indexOf(q)>=0||q.indexOf(s)>=0)
        &&Math.min(s.length,q.length)/Math.max(s.length,q.length)>=0.6) r=0.85;
@@ -425,7 +471,7 @@ function bestBySim(q, names){
 var NEAR={};
 function nearPark(name){ return name in NEAR?NEAR[name]:(NEAR[name]=nearPark1(name)); }
 function nearPark1(name){
-  var q=squash(name); if(q.length<4) return null;
+  var q=squash(name); if(q.length<4||resort(name).length) return null;
   var p=bestBySim(q, Object.keys(PARK_EXACT).map(function(k){ return PARK_EXACT[k]; })
     .filter(function(v,i,a){ return a.indexOf(v)===i; }));
   return p;
@@ -445,7 +491,7 @@ function parksLike(name){
 var PLACES=null, LIKE={};
 function placesLike(name){ return LIKE[name]||(LIKE[name]=placesLike1(name)); }
 function placesLike1(name){
-  var out=[]; out.wide=[];
+  var out=resort(name).slice(); out.wide=[]; if(out.length) return out;
   if(!PLACES) PLACES=Object.keys(BY_PARK).map(function(p){
     var k=PARKS[p]||{}, ns=[p].concat(PALIAS.filter(function(a){ return a.p===p; }).map(function(a){ return a.n; }));
     return {p:p, names:ns.map(function(n){ return {base:squash(bare(n)),w:core(n,PARKWORDS),own:core(bare(n),PARKWORDS)}; }),
@@ -467,7 +513,7 @@ function placesLike1(name){
 // The one such park that has this ride, by its name and not by a guess at it. A park whose
 // name only shares words with the line's ("Nickelodeon Universe Mall of America") is taken
 // for a ride no other coaster is named after.
-function sureAt(list,ride){ return list.filter(function(p){ return findCoaster(ride,p).sure; }); }
+function sureAt(list,ride){ var on=list.filter(function(p){ return findCoaster(ride,p).sure; }), hy='Hyde Park Winter Wonderland'; return on.indexOf(hy)>=0?[hy]:on; }
 function wordPark(name,ride){
   var L=placesLike(name), has=sureAt(L,ride);
   if(!has.length&&L.wide.length&&core(ride,RIDEWORDS).length&&(BY_NAME[squash(ride)]||[]).length===1) has=sureAt(L.wide,ride);
@@ -529,8 +575,11 @@ function findCoaster(name,park){
   if(b&&squash(b)!==q){ var un=findCoaster(b,park);
     // "Stardust Racers (Pulsar)" is our "(Pulsar/Green)": the side the brackets name
     if(un.sure&&!un.c){ var bw=core(b,RIDEWORDS), sw=w.filter(function(x){ return bw.indexOf(x)<0; }), sd=sw.length?un.opts.filter(function(c){ var cw=core(c.name,RIDEWORDS); return sw.every(function(x){ return cw.indexOf(x)>=0; }); }):[];
+      // "(Left, Blue)" is our "(Blue)", "(Left)" our "(Sinistra)"
+      if(!sd.length&&sw.length) sd=un.opts.filter(function(c){ var cw=core(c.name,RIDEWORDS); return sw.some(function(x){ return [x].concat(/^(left|links|gauche|sinistra|izquierda)$/.test(x)?['left','links','gauche','sinistra','izquierda']:/^(right|rechts|droite|destra|derecha)$/.test(x)?['right','rechts','droite','destra','derecha']:[]).some(function(y){ return cw.indexOf(y)>=0; }); }); });
       if(sd.length===1) return {c:sd[0],how:'close match',sure:true,opts:un.opts}; }
     if(un.sure) return un.c?{c:un.c,how:'close match',sure:true,opts:un.opts,twins:un.twins}:un; }
+  var lr=/^(.*\S)\s+(left|right|blue|red|green|yellow)$/i.exec(name); if(lr){ var ls=findCoaster(lr[1]+' ('+lr[2]+')',park); if(ls.sure) return ls; }   // "Racer Blue"
   // both sides of a racing ride, or one of several of a name: ask which
   var split=cands.filter(function(c){ return squash(bare(c.name))===q; });
   if(split.length===1) return {c:split[0],how:'close match',sure:true};
@@ -552,13 +601,17 @@ function findCoaster(name,park){
   var pk=core(park,PARKWORDS), own=words(name,/^$/).filter(function(x){ return pk.indexOf(x)<0; }).join(' ');
   if(core(own,RIDEWORDS).length&&core(own,RIDEWORDS).length<w.length){ var ow=findCoaster(own,park); if(ow.sure) return {c:ow.c,how:ow.c?'close match':'ambiguous',opts:ow.opts}; }
   if(byA[0].a>=0.5&&(!byA[1]||byA[0].a-byA[1].a>=0.15)) return pickOne(byA[0].c,'close match');
+  // "Ninja/Blue Hawk": two of its names. "Batman SFOG": the park's initials.
+  if(name.indexOf('/')>0&&name.indexOf('(')<0){ var hs=name.split('/').map(function(x){ return findCoaster(x,park); }).filter(function(x){ return x.c&&x.how!=='the coaster there'; });
+    if(hs.length&&hs.every(function(x){ return x.c===hs[0].c; })) return {c:hs[0].c,how:'close match',opts:cands}; }
+  var ini=/^(.{3,}\S)\s+[A-Z]{2,5}$/.exec(name); if(ini){ var iw=findCoaster(ini[1],park); if(iw.c||iw.sure) return {c:iw.c,how:iw.c?'close match':'ambiguous',opts:iw.opts,sure:iw.sure}; }
   // "The Coaster at Goats on the Roof": nothing in the name but the park's, and one coaster there.
   if(cands.length===1){ var pw=core(park,/^$/); if(words(name,RIDEWORDS).every(function(x){ return pw.indexOf(x)>=0||/^(alpine|mountain)$/.test(x); })) return {c:cands[0],how:'the coaster there'}; }
   return {c:null,how:'none'};
 }
 // One line of a list: the park it means, the coaster at it, and how sure we are.
 function matchLine(p){
-  var park=p.park?findPark(p.park):null, near='', easy=false, hit=park?findCoaster(p.name,park):null, np;
+  var park=p.park?parkOf(p.park):p.by||null, near=p.by&&!p.park?'by the rides around it \u00b7 ':'', easy=false, hit=park?findCoaster(p.name,park):null, np;
   if(p.park&&!park){
     // Several parks of that name with this ride ("Malibu Jack's"): ask.
     if(sureAt(placesLike(p.park),p.name).length>1) return {park:null,near:'',hit:null};
@@ -583,7 +636,9 @@ function matchLine(p){
 // reasons: "Batman: The Ride" is at nine parks, and a partial match across
 // 1,100 coasters is worthless ("Zzzz Nonexistent Coaster" contains "Coaster",
 // which is a real ride at Playland).
-function findAnywhere(name){
+var ANY={};
+function findAnywhere(name){ var k=squash(name), g=ANY[k]||(ANY[k]=findAnywhere1(name)); return {list:g.list.slice(),how:g.how}; }
+function findAnywhere1(name){
   var q=squash(name);
   if(!q) return {list:[],how:'none'};
   var hit=(BY_NAME[q]||[]).slice();
@@ -597,7 +652,7 @@ function findAnywhere(name){
   });
   if(part.length) return {list:part.sort(byName).slice(0,60),how:'close'};
   var near=[];
-  COASTERS.forEach(function(c){ var r=sim(q,squash(c.name)); if(r>=0.85) near.push({c:c,r:r}); });
+  COASTERS.forEach(function(c){ var k=squash(c.name); if(tooFar(q,k,0.85)) return; var r=sim(q,k); if(r>=0.85) near.push({c:c,r:r}); });
   near.sort(function(a,b){ return b.r-a.r; });
   return {list:near.slice(0,12).map(function(x){ return x.c; }),how:near.length?'typo':'none'};
 }
@@ -771,7 +826,7 @@ function rankOf(v){ var m=/^#?\s*(\d{1,4})\.?$/.exec(String(v||'').trim()); retu
 function countHead(line,park){
   var m=/^(.*?\S)\s*([-\u2013\u2014:]?)\s*(?:[(\[]\s*\d{1,3}\s*(?:coasters?|rides?|credits?|creds?)?\s*[)\]]|(?:\s|[-\u2013\u2014:])\d{1,3}(?:\s*(?:coasters?|rides?|credits?|creds?))?)$/i.exec(line);
   if(!m||findPark(line)||BY_NAME[squash(line)]) return null;
-  if(findPark(m[1])) return m[1];
+  if(parkOf(m[1])) return m[1];
   return m[2]&&!findCoaster(m[1],park||'').c&&!findAnywhere(m[1]).list.length?m[1]:null;
 }
 // One line holding the ride AND its park: "Lost Gravity - Walibi Holland" (Carter,
@@ -786,7 +841,7 @@ function cuts(line,re){
   return out.reverse();   // the last one first: "Xpress - Platform 13 - Walibi Holland"
 }
 function ridePark(line){
-  if(findPark(line)||BY_NAME[squash(line)]) return null;
+  if(findPark(line)||BY_NAME[squash(line)]||townPark(line)) return null;
   var all=[], i, br=/^(.*\S)\s*[(\[]([^()\[\]]+)[)\]]$/.exec(line);
   SEPS.forEach(function(re){ all=all.concat(cuts(line,re)); });
   if(br) all.push([br[1],br[2].trim()]);
@@ -859,8 +914,31 @@ function parseText(text){
   // A day belongs to the park it was written with, or, on a line of its own above the
   // park, to everything until the next day. `fd`: a "first ridden" column.
   function put(o){ if(!o.d&&day){ o.d=day; o.dh=1; } out.push(o); }
+  // Which lines are headings (2026-12-28: one missed heading filed every ride under it at the
+  // park above). Bullets under plain lines: the plain ones. "Park \u2013 Town" twice: all so written.
+  var BU=/^\s*[-*\u2022]\s+/, text1=useTabs?[]:said, plain=text1.filter(function(l){ return !BU.test(l); });
+  var bul=text1.length-plain.length>=Math.max(2,text1.length*0.4)&&plain.some(function(l){ return parkOf(l.trim()); });
+  var towny=text1.filter(function(l){ l=l.replace(BU,'').trim(); return !findPark(l)&&townPark(l); }).length>=2;
+  function rideAfter(i){ for(i++;i<lines.length;i++) if(lines[i].trim()){ var t=useTabs?lines[i].split('\t'):null; if(t&&t[0].trim()&&t[1].trim()) return ''; var l=(t?t[0].trim()||t[1].trim():lines[i].trim().replace(/^[-*\u2022]\s*/,'')), c=takeCount(l,null); return c?c.rest:l; } return ''; }
+  // A park's name that is a coaster's too ("Rocky Top Mountain Coaster") heads a list only if
+  // the next ride is there. A loose one ("Little Amerikkca") only if the next ride settles it.
+  function heads(line,i){
+    if(findPark(line)){ if(!BY_NAME[squash(line)]||/:$/.test(line)) return line; var nx=rideAfter(i); return nx&&(findCoaster(nx,findPark(line)).sure||wordPark(line,nx))?line:null; }
+    if(resort(line).length) return line;   // each ride picks its own park of it
+    var tp=townPark(line,towny); if(tp) return tp;
+    if(BY_NAME[squash(line)]||park&&findCoaster(line,findPark(park)||park).sure) return null;
+    var after=rideAfter(i); if(!after||findPark(after)||park&&findCoaster(after,findPark(park)||park).sure) return null;
+    // Only the parks with a ride of that name are worth comparing (a long list has thousands of lines).
+    var w=core(line,PARKWORDS), maybe=(BY_BARE[squash(bare(after))]||[]).map(function(c){ return c.park; }).filter(function(x,i,all){
+      if(all.indexOf(x)!==i) return false;
+      var has=core([x,(PARKS[x]||{}).city].concat(PALIAS.filter(function(y){ return y.p===x; }).map(function(y){ return y.n; })).join(' '),PARKWORDS);
+      return resort(line).indexOf(x)>=0||w.some(function(y){ return has.some(function(z){ return z===y||y.length>=5&&z.length>=5&&sim(y,z)>=0.75; }); }); });
+    if(!maybe.length) return null;
+    var like=placesLike(line).slice(), np=nearPark(line); if(np&&like.indexOf(np)<0) like.push(np);
+    like=sureAt(like.filter(function(x){ return maybe.indexOf(x)>=0; }),after); return like.length===1?like[0]:null;
+  }
   function toPark(p){ park=p; underPark=true; if(dayOf==='park') day=null; }
-  lines.forEach(function(raw){
+  lines.forEach(function(raw,li){
     if(!raw.trim()){ blockStart=true; return; }
     if(useTabs){
       var cell=raw.split('\t').map(function(s){return s.trim();});
@@ -876,7 +954,7 @@ function parseText(text){
       // the normal spreadsheet shape, so the park carries down. An UNKNOWN name
       // in that column still becomes the current park — otherwise its coasters
       // silently inherit the park above and get credited to the wrong place.
-      if(a&&!b){ if(findPark(a)){ toPark(a); if(cd){ day=cd; dayOf='park'; } return; } row({park:park||dflt,name:a}); return; }
+      if(a&&!b){ var hp=heads(a,li); if(hp){ toPark(hp); if(cd){ day=cd; dayOf='park'; } return; } row({park:park||dflt,name:a}); return; }
       if(b) row({park:park||dflt,name:b});
       return;
     }
@@ -900,7 +978,9 @@ function parseText(text){
     var rp=rk==null&&countHead(line,park)?null:ridePark(line);
     if(!rp&&sep&&!(rk==null&&countHead(line,park))&&!findPark(line)&&!BY_NAME[squash(line)]){ var ct=cuts(line,sep)[0]; if(ct) rp={name:ct[0],park:ct[1]}; }
     if(rp){ add({park:rp.park,name:rp.name}); return; }
-    if(rk==null&&n==null&&findPark(line)){ toPark(line); if(d){ day=d; dayOf='park'; } return; }   // a bare park name is a heading
+    var bd=BU.test(raw), hd=rk==null&&n==null&&!(bul&&bd&&!findPark(line))?heads(line,li):null;
+    if(!hd&&rk==null&&n==null&&bul&&!bd&&!BY_NAME[squash(line)]) hd=line;
+    if(hd){ toPark(hd); if(d){ day=d; dayOf='park'; } return; }   // a bare park name is a heading
     var ch=rk==null?countHead(line,park):null;
     if(ch){ toPark(ch); if(d){ day=d; dayOf='park'; } return; }
     // A line opening a block that matches NOTHING in the database — not a
@@ -908,8 +988,8 @@ function parseText(text){
     // be a park we don't have than a ride. Carrying it as an unknown park keeps
     // everything under it out of the park above's count; those lines land in the
     // fix-up list showing the heading, which is a question, not a wrong answer.
-    if(rk==null&&n==null&&wasStart&&!findCoaster(line,park||'').c&&!findAnywhere(line).list.length){ toPark(line); if(d){ day=d; dayOf='park'; } return; }
-    add({park:park||dflt,name:line});
+    if(rk==null&&n==null&&wasStart&&!(bul&&bd)&&!/\broller coaster\b|\((left|right)\b/i.test(line)&&!findCoaster(line,park||'').c&&!findAnywhere(line).list.length){ toPark(line); if(d){ day=d; dayOf='park'; } return; }
+    add({park:park||dflt,name:line,hd:!!park});
   });
   return out;
 }
@@ -1458,7 +1538,7 @@ function fixRow(p,why){
   var memo=FIXES[key]!=null?BY_ID[FIXES[key]]:null;
   if(memo){ r.c=memo; r.park=memo.park; r.alts=[memo]; r.why='you picked this'; r.pick=true; return r; }
 
-  var park=p.park?findPark(p.park):null;
+  var park=p.park?parkOf(p.park):null;
   if(park){
     r.park=park;
     // Same name at another park is the usual cause of a line landing here: a
@@ -1574,6 +1654,35 @@ function answerOrder(a){
   renderReview();
 }
 
+// Before the lines are matched (Carter, 2026-12-28: "it gets stuck on one park").
+function placeLoose(ps){
+  // Three in a row that the heading's park doesn't have and other parks do: the list has
+  // moved on without saying so. They are looked up everywhere instead.
+  var miss=function(p){ var k=p.hd&&parkOf(p.park); return !!k&&!!(BY_NAME[squash(p.name)]||[]).length&&findCoaster(p.name,k).how==='none'&&!wordPark(p.park,p.name); };
+  for(var i=0;i<ps.length;i++){ var j=i; while(j<ps.length&&ps[j].park===ps[i].park&&miss(ps[j])) j++;
+    if(j-i>=3) for(var k=i;k<j;k++) ps[k].park=null;
+    if(j>i) i=j-1; }
+  // No park on the line: the one park that has it among the rides just before and after
+  // (Raptor between Blue Streak and GateKeeper). Never in a ranking, where neighbors say nothing.
+  if(!RANKED) for(var n=0;n<3;n++){
+    var at=ps.map(function(p){ if(p.park) return parkOf(p.park); if(p.by) return p.by; var u=(BY_NAME[squash(p.name)]||[]).filter(function(c,i,a){ return a.indexOf(c)===i; }); return u.length===1?u[0].park:null; }), some=false;
+    ps.forEach(function(p,i){ if(p.park||at[i]) return; var v={};
+      for(var d=-6;d<=6;d++) if(d&&at[i+d]) v[at[i+d]]=(v[at[i+d]]||0)+1;
+      var on=sureAt(Object.keys(v).filter(function(k){ return v[k]>=2; }),p.name);
+      // spelled a little off ("Time Traveller", "Grizzly KD"): three neighbors, and only one of their parks
+      if(!on.length) on=Object.keys(v).filter(function(k){ return v[k]>=3&&/^(close match|looks like a typo)$/.test(findCoaster(p.name,k).how); });
+      if(on.length===1){ p.by=on[0]; some=true; } });
+    if(!some) break;
+  }
+  // Both sides of a racing coaster on the list and both here: which is which changes nothing.
+  var side=function(n){ var m=/^(.*?)[\s([,-]+(left|right)\b\W*$/i.exec(n); return m?[squash(m[1]),m[2].toLowerCase()]:null; }, got={};
+  ps.forEach(function(p){ var x=side(p.name), k=p.park?parkOf(p.park):p.by; if(!x||!k) return; var key=k+'|'+x[0]; (got[key]=got[key]||{k:k,left:[],right:[]})[x[1]].push(p); });
+  Object.keys(got).forEach(function(key){ var g=got[key]; if(!g.left.length||!g.right.length) return;
+    var two=(BY_PARK[g.k]||[]).filter(function(c){ return squash(bare(c.name))===key.split('|')[1]; }).sort(byName); if(two.length!==2) return;
+    if(findCoaster(g.left[0].name,g.k).c||findCoaster(g.right[0].name,g.k).c) return;
+    g.left.forEach(function(p){ p.is=two[0]; }); g.right.forEach(function(p){ p.is=two[1]; }); });
+}
+
 function run(){
   var raw=$('src').value.trim();
   if(SHEET_RE.test(raw) && raw.indexOf('\n')<0) return loadSheet(raw);
@@ -1590,6 +1699,7 @@ function run(){
     var under={}; parsed.forEach(function(p){ if(p.park) under[p.park]=(under[p.park]||0)+1; });
     parsed.forEach(function(p){ if(p.park&&under[p.park]>2&&!findPark(p.park)&&!nearPark(p.park)&&!wordPark(p.park,p.name)) p.park=null; });
   }
+  placeLoose(parsed);
   var m=$('parse_msg');
   if(!parsed.length){ m.className='msg bad'; m.textContent='Nothing to read there yet.'; $('review').style.display='none'; fold(false); return; }
 
@@ -1600,7 +1710,7 @@ function run(){
     if(FIXES[ck]===0) return;   // removed by hand
     if(CHANGED[ck]&&BY_ID[FIXES[ck]]){ fix.push(p.row=fixRow(p,'')); p.row.from='check'; return; }
     if(FIXES[ck]!=null&&BY_ID[FIXES[ck]]){ fix.push(p.row=fixRow(p,'')); return; }   // picked by hand
-    var ml=matchLine(p), park=ml.park, near=ml.near, hit=ml.hit;
+    var ml=p.is?{park:p.is.park,near:'',hit:{c:p.is,how:'both sides are on your list'}}:matchLine(p), park=ml.park, near=ml.near, hit=ml.hit;
     if(!park){
       if(skipMode&&!p.park){ skipped.push({src:p,why:'no park'}); return; }
       var fr=fixRow(p,'');

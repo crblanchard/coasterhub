@@ -7651,3 +7651,16 @@ Dates in an import (same day): one date per coaster is one ride, shown "First ri
 If most of the dates match when the rides opened, whatever the column is called, `openingDays`
 turns "Use the dates" off and says why; the rider can tick it back on. A "First ridden" column is
 always believed.
+
+### Which park a line is at (2026-12-28, Carter: "yes fix all four")
+
+Found by replaying the saved import lists (`import_lists`): one heading we missed filed every ride
+under it at the park above. In import.html: `findPark1` (resort in front, Mount/Saint), `RESORTS`
+(a whole resort or Winter Wonderland: the ride picks its park), `townPark` ("Cedar Point - Sandusky"),
+`heads` in parseText (a loose heading counts only if the next ride settles it; a park that is also a
+coaster's name only if the next ride is there), and `placeLoose` before matching (three misses in a
+row leave the heading; a line with no park takes its neighbors' park as a partial match, never in a
+ranking; Left and Right both listed take our two sides). One side alone of a color-named racer is
+still asked. `tooFar` and `ANY` keep long lists quick. Other park names go in `park_aliases` with
+note 'search' (707). After changing any of this, replay the saved lists and compare; the lists are
+riders' own, so never commit them.
