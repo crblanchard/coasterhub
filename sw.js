@@ -14,7 +14,7 @@
  */
 var CACHE = "ch-1";
 var OFFLINE = "/offline";
-var WAIT = 6000;
+var WAIT = 6000, WAIT_PAGE = 2500;   // a page itself gives up on a bad signal sooner (2026-12-28)
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.add(OFFLINE); }));
@@ -64,10 +64,10 @@ function versioned(req) {
 // Not /api/follows/<slug> either: its answer says who is LOOKING (me, you),
 // and a saved copy from an earlier visit hid the Follow button on a profile's
 // first open until a reload (Carter, 2026-10-31).
-var SHARED = /^\/api\/(coasters|coasters-packed|parks|summary|rankings-all|rides-all|rides-packed|activity|coaster-riders|park-riders|(rides|rankings|categories)\/[^\/]+)$/;
+var SHARED = /^\/api\/(coasters|coasters-packed|parks|summary|rankings-all|rides-all|rides-packed|activity|park-days|rank-snapshot|coaster-riders|park-riders|(rides|rankings|categories)\/[^\/]+)$/;
 function sharedList(req) {
   var u = new URL(req.url);
-  return u.origin === self.location.origin && SHARED.test(u.pathname) && req.cache !== "no-store";
+  return u.origin === self.location.origin && SHARED.test(u.pathname) && req.cache !== "no-store" && req.cache !== "no-cache";
 }
 function save(req, res) {
   if (res && res.ok && res.type === "basic") {
@@ -88,7 +88,12 @@ function save(req, res) {
 // Without it a profile opened once a week showed last week's numbers — Max's
 // "Top ten · all 79" with 101 ranked (Carter, 2026-11-02) — because the fresh
 // answer only ever reached the NEXT visit.
-var FRESH = 5 * 60 * 1000, WAIT_STALE = 1500;
+// 2026-12-28 (Carter: "I want it to be zippy quick zoom zoom"): a page asks for its lists in
+// turn, so 1.5 seconds each was most of a slow refresh. Half a second for a copy from the
+// last day, the full wait only past that; and the coaster and park lists, which change by a
+// few rows (app.js asks again itself when a log names a coaster it lacks), none within a day.
+var FRESH = 5 * 60 * 1000, DAY = 24 * 60 * 60 * 1000, WAIT_STALE = 1500, WAIT_TODAY = 500;
+var SLOW_LISTS = /^\/api\/(coasters-packed|coasters|parks)$/;
 function age(hit) {
   var t = Number(hit && hit.headers.get("x-sw-saved"));
   return t ? Date.now() - t : Infinity;
@@ -119,10 +124,11 @@ self.addEventListener("fetch", function (e) {
     e.waitUntil(fresh.catch(function () {}));
     e.respondWith(caches.match(req, { ignoreVary: true }).then(function (hit) {
       if (!hit) return fresh;
-      if (age(hit) < FRESH) return hit;
+      var old = age(hit);
+      if (old < FRESH || (old < DAY && SLOW_LISTS.test(new URL(req.url).pathname))) return hit;
       return Promise.race([
         fresh.then(function (res) { return res.ok ? res : hit; }, function () { return hit; }),
-        new Promise(function (r) { setTimeout(function () { r(hit); }, WAIT_STALE); }),
+        new Promise(function (r) { setTimeout(function () { r(hit); }, old < DAY ? WAIT_TODAY : WAIT_STALE); }),
       ]);
     }));
     return;
@@ -137,7 +143,7 @@ self.addEventListener("fetch", function (e) {
     };
     var timer = setTimeout(function () {
       caches.match(req, { ignoreVary: true }).then(function (hit) { if (hit) finish(hit); });
-    }, WAIT);
+    }, req.mode === "navigate" ? WAIT_PAGE : WAIT);
     fetch(req).then(function (res) {
       if (res.ok && res.type === "basic") {
         var copy = res.clone();

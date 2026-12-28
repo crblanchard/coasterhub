@@ -557,6 +557,23 @@
     // next read goes to the network (no-store, per wroteLately).
     inFlight = {}; ridesMemo = {}; allRankP = null; globalTallyP = null; once = {};
   }
+  // Anything sent to the site (a follow, a new name or picture, signing out) drops the saved
+  // answers about you, before and after, so the next page asks (2026-12-28). Here, and not in
+  // each button: follows alone are sent from five files.
+  function forgetMine() {
+    try { ["ch_acct", "ch_fol", "ch_users_at"].forEach(function (k) { window.localStorage.removeItem(k); }); } catch (e) {}
+  }
+  (function () {
+    var plain = window.fetch;
+    if (!plain) return;
+    window.fetch = function (url, opts) {
+      var m = String(opts && opts.method || "GET").toUpperCase(), p = plain.apply(window, arguments);
+      if (m === "GET" || m === "HEAD" || String(url).indexOf("/api/") !== 0 || /^\/api\/(hit|seen|push)/.test(url)) return p;
+      forgetMine();
+      p.then(forgetMine, forgetMine);
+      return p;
+    };
+  })();
   // Pulled down to refresh: that load reads everything from the site, not the saved copies
   // (Carter, 2026-12-27, on /stats). The mark is for the one page it reloads.
   var PULLED = false;
@@ -588,7 +605,9 @@
   }
   function shared(key, apiPath, staticPath) {
     if (inFlight[key]) return inFlight[key];
-    var opts = wroteLately() ? LIVE : undefined;
+    // no-cache, not no-store (2026-12-28, speed): still asks the site every time, but a list
+    // that has not changed is answered "same as yours" instead of downloaded again.
+    var opts = wroteLately() ? { cache: "no-cache" } : undefined;
     var p = key === "coasters" ? packedCoasters(opts).catch(function () { return fetchJSON(apiPath, staticPath, opts); })
       : fetchJSON(apiPath, staticPath, opts);
     inFlight[key] = p;
@@ -685,7 +704,23 @@
     }));
   }
   // Who a rider follows and who follows them; { following, followers, ... } or null.
-  function follows(slug) { return onceJSON("/api/follows/" + encodeURIComponent(slug)); }
+  // Your own from last time at once, with the fresh one kept for the next page (2026-12-28,
+  // speed: Home's friends waited on it). Anybody else's is read live: see sw.js on Follow.
+  var FOL_KEY = "ch_fol";
+  function follows(slug) {
+    var path = "/api/follows/" + encodeURIComponent(slug), mine = false, was = null;
+    if (once[path]) return once[path];
+    try {
+      mine = slug === window.localStorage.getItem(ME_KEY);
+      var f = mine && !wroteLately() && JSON.parse(window.localStorage.getItem(FOL_KEY) || "null");
+      if (f && f.slug === slug && Date.now() - f.at < 864e5) was = f.j;
+    } catch (e) {}
+    var live = onceJSON(path).then(function (j) {
+      if (mine && j) try { window.localStorage.setItem(FOL_KEY, JSON.stringify({ slug: slug, at: Date.now(), j: j })); } catch (e) {}
+      return j;
+    });
+    return (once[path] = was ? Promise.resolve(was) : live);
+  }
   // A rider's ranking, { order } or null — for reading. A page about to change
   // it reads it fresh itself.
   function rankingsOf(slug) { return onceJSON("/api/rankings/" + encodeURIComponent(slug)); }
@@ -908,9 +943,20 @@
     } catch (e) { /* blocked storage: nothing remembered, nothing to forget */ }
   }
 
-  var usersPromise = null;
+  var usersPromise = null, USERS_AT = "ch_users_at";
   function fetchUsers() {
     if (!usersPromise) {
+      // The saved list (already in USERS, above) if it is from the last day: no page waits
+      // for the names (2026-12-28, speed). The live one is kept for the next page, not
+      // swapped in under this one. After a change of yours, or a pull, the live one is waited for.
+      var had = false;
+      try { had = !wroteLately() && !!window.localStorage.getItem(USERS_KEY) && Date.now() - (+window.localStorage.getItem(USERS_AT) || 0) < 864e5; } catch (e) {}
+      if (had) {
+        fetch("/api/users", LIVE).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          if (j && j.users && j.users.length) { window.localStorage.setItem(USERS_KEY, JSON.stringify(j.users)); window.localStorage.setItem(USERS_AT, String(Date.now())); }
+        }).catch(function () {});
+        return (usersPromise = Promise.resolve(USERS));
+      }
       usersPromise = fetch("/api/users", LIVE)
         .then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); })
         .then(function (j) {
@@ -919,7 +965,7 @@
           adoptUsers(list);
           // Overwrite rather than merge, so the cache cannot resurrect a rider
           // the API has stopped listing.
-          try { window.localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch (e) {}
+          try { window.localStorage.setItem(USERS_KEY, JSON.stringify(list)); window.localStorage.setItem(USERS_AT, String(Date.now())); } catch (e) {}
           forgetUnknownRider();
           return USERS;
         })
@@ -1829,10 +1875,12 @@
   // appended to the nav instead — prepending put it left of the wordmark and
   // shoved the whole brand into the middle of the header.
   // ---- who is signed in ----------------------------------------------------
-  // One request per page load, shared by everything that asks. The answer is
-  // deliberately NOT cached in localStorage: a stale "you are Cole" would put
-  // the wrong name on the log button and hide the sign-in link from someone
-  // whose session has since expired.
+  // One request per page load, shared by everything that asks.
+  // Since 2026-12-28 (speed) a page starts from the last answer (ACCT_KEY) while the site is
+  // asked again: every page used to wait on this before it could draw anything of yours.
+  // If the site says somebody else, or nobody, the saved answer goes and the page loads
+  // again. Never on the pages that act on who you are (STRICT); every save is still
+  // checked by the site, whatever this says. No email is kept in it.
   var mePromise = null;
   var ME_KEY = "ch_me";   // the last signed-in slug, for decisions made before /api/auth/me answers
   // Your picture, drawn at once in the header and on the Me tab (Carter,
@@ -1853,7 +1901,22 @@
     });
   }
   // Asked again: signing up happens on a page that has already heard "nobody".
-  function refreshMe() { mePromise = null; return me(); }
+  function refreshMe() { mePromise = null; try { window.localStorage.removeItem(ACCT_KEY); } catch (e) {} return me(); }
+  var ACCT_KEY = "ch_acct", STRICT = /^\/(account|admin|edit|sources|welcome|import|add|cutover)(\/|$)/;
+  function savedAccount() {
+    try {
+      if (STRICT.test(location.pathname) || wroteLately()) return null;
+      var s = JSON.parse(window.localStorage.getItem(ACCT_KEY) || "null");
+      return s && s.a && s.a.slug && s.a.slug === window.localStorage.getItem(ME_KEY) && Date.now() - s.at < 7 * 864e5 ? s.a : null;
+    } catch (e) { return null; }
+  }
+  function saveAccount(a) {
+    try {
+      if (!a || !a.slug) { window.localStorage.removeItem(ACCT_KEY); return; }
+      var c = {}; Object.keys(a).forEach(function (k) { if (k !== "email") c[k] = a[k]; });
+      window.localStorage.setItem(ACCT_KEY, JSON.stringify({ at: Date.now(), a: c }));
+    } catch (e) {}
+  }
   function me() {
     if (!mePromise) {
       // No answer is not "signed out" (Keltan and Carter, 2026-12-28: tapping around quickly,
@@ -1868,18 +1931,25 @@
             return new Promise(function (go) { setTimeout(go, left > 1 ? 300 : 1200); }).then(function () { return ask(left - 1); });
           });
       };
-      mePromise = ask(2)
+      var was = savedAccount();
+      var live = ask(2)
         .then(function (d) {
           var a = (d && d.account) || null; MY_SLUG = a && a.slug;
+          saveAccount(a);
           try {
             if (a && a.slug) {
               window.localStorage.setItem(ME_KEY, a.slug);
               window.localStorage.setItem(FACE_KEY, JSON.stringify({ slug: a.slug, name: a.name, avatar: a.avatar }));
-            } else { window.localStorage.removeItem(ME_KEY); window.localStorage.removeItem(FACE_KEY); }
+            } else [ME_KEY, FACE_KEY, FOL_KEY, "ch_hero3", "ch_home", "ch_feat"].forEach(function (k) { window.localStorage.removeItem(k); });
           } catch (e) {}
           return a;
         })
-        .catch(function () { var f = savedFace(); MY_SLUG = f && f.slug; return f; });   // offline, or the API is down
+        .catch(function () { var f = was || savedFace(); MY_SLUG = f && f.slug; return f; });   // offline, or the API is down
+      if (was) {
+        MY_SLUG = was.slug;
+        live.then(function (a) { if ((a && a.slug) !== was.slug) location.reload(); });   // the saved answer is gone by now, so once
+      }
+      mePromise = was ? Promise.resolve(was) : live;
     }
     return mePromise;
   }
@@ -2922,7 +2992,7 @@
     if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
     try { if (window.sessionStorage.getItem("ch_warm")) return; window.sessionStorage.setItem("ch_warm", "1"); } catch (e) { return; }
     var go = function () {
-      ["/api/coasters-packed", "/api/parks", "/api/summary", "/api/rankings-all"].forEach(function (u) {
+      ["/api/coasters-packed", "/api/parks", "/api/summary", "/api/rankings-all", "/api/rides-packed"].forEach(function (u) {
         fetch(u, { credentials: "same-origin" }).catch(function () {});
       });
     };
@@ -5296,10 +5366,16 @@
   }
   // Draws up to `max` of them into `box`; resolves to how many it drew.
   // `who`: only these riders' days, their latest first.
+  // Written only if it is different (2026-12-28): Home paints last time's copy first, and
+  // writing the same thing over it made the pictures blink.
+  function samePut(el, html) {
+    var t = document.createElement("template"); t.innerHTML = html;
+    if (t.innerHTML !== el.innerHTML) el.innerHTML = html;
+  }
   function parkDays(box, max, who) {
-    return Promise.all([fetch(who ? "/api/park-days/archive?latest=1&who=" + who.map(encodeURIComponent).join(",") : "/api/park-days").then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }), dayTickets()]).then(function (a) {
+    return Promise.all([fetch(who ? "/api/park-days/archive?latest=1&who=" + who.map(encodeURIComponent).join(",") : "/api/park-days", wroteLately() ? LIVE : undefined).then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }), dayTickets()]).then(function (a) {
       var T = a[1](a[0].days).slice(0, max || 3);
-      box.innerHTML = T.join("");
+      samePut(box, T.join(""));
       if (T.length) openableCoasters(box);
       return T.length;
     });
@@ -5686,6 +5762,10 @@
       var sw = st.me ? '<span class="rsw"><a data-rv="global"' + (st.view === "global" ? ' class="on"' : '') + '>Global</a>'
         + '<a data-rv="mine"' + (st.view === "mine" ? ' class="on"' : '') + '>Mine</a></span>' : '';
       var body;
+      // Home paints last time's rows before this runs (data-saved): they stay until there
+      // is something better than "Loading".
+      if (el.dataset.saved && st.view === "global" && st.glob === "loading") return;
+      delete el.dataset.saved;
       if (st.view === "mine") {
         body = mine.length ? '<div class="panel">' + cut(mine).map(function (c) {
           return '<a class="crow" data-cid="' + c.id + '" href="' + E(coasterHref(c)) + '"><span class="rk fl"><span class="rn">' + R[c.id] + '</span>' + (opts.flags === false ? '' : flagFor(c)) + '</span>'
@@ -6452,7 +6532,7 @@
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
-              openableCoasters: openableCoasters, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
+              openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;

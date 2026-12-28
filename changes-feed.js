@@ -594,7 +594,8 @@
     function render(){
       // "joined" and "created an account" for the same rider are one event.
       var you = FILTER === 'you', ALL = you ? MINE : EVENTS;
-      if (!ALL) { feedEl.innerHTML = '<div class="empty">Loading&hellip;</div>'; return; }
+      if (!ALL) { if (feedEl.dataset.saved) return;   // Home's copy from last time stays up
+        feedEl.innerHTML = '<div class="empty">Loading&hellip;</div>'; return; }
       var claimed = {}; ALL.forEach(function(e){ if (e.kind === 'claimed' && e.actor) claimed[e.actor] = 1; });
       var list = groupRuns(ALL.filter(function(e){
         if (e.kind === 'user_added' && e.actor && claimed[e.actor]) return false;

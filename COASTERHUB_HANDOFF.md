@@ -7682,3 +7682,25 @@ Carter: "1 in 8 actually in the ranking system". It was one slot in three, which
 because a run is five long and restarts the count, and past 100 ranked every new category came first.
 `unranked()` now counts what is already placed (a category as one), so the 1 in 8 holds across runs and at
 any list length. Members of unplaced categories stay out of the ordinary picks; racing pairs are ordinary rides.
+
+## Home opens from last time's copy (2026-12-28)
+
+Carter: "I want it to be zippy quick zoom zoom ... Homepage specifically. Preload data maybe?"
+Measured live: `/api/summary` took 1.6-1.9 s and Home's numbers, park day, On this day and
+friends all waited on it; older saved lists waited 1.5 s each, one after another.
+- **`ch_home`** (index.html, above app.js): the sections' markup from last time, painted while the
+  page parses, for the same rider, up to 7 days. On this day only if the copy is from today. The
+  fresh ones replace them through `CoasterHub.samePut`, which writes only when different.
+  **Bump `HOME_V` when a Home section's markup changes** (as HERO_V for the hero).
+- **`ch_feat`**: the featured coaster is picked and its photo loaded at the END of a visit, for the
+  next one. Still a new one each time.
+- Your hero numbers come from your own rides and ranking, not `/api/summary`.
+- **`ch_acct`** (no email in it): `CoasterHub.me()` answers from it while the site is asked behind it;
+  if the site says otherwise the page reloads once. Not on STRICT pages (account, admin, review,
+  import). `ch_fol` / `ch_users_at` do the same for your follows and the rider list. Any non-GET to
+  /api/ drops them (the fetch wrapper by `noteWrite`), so a new write needs nothing.
+- sw.js: a saved list from the last day waits 0.5 s for the live one (was 1.5), coaster and park
+  lists not at all. `/api/park-days/archive` stays out of SHARED: /park-days must show a day just logged.
+- worker.js: queries asked together, table checks remembered, edge copy looked for before the
+  account, and coasters-packed/parks carry an ETag (304 when unchanged).
+- `tools/test-import.mjs` fails one check ("asks: Python Pit @ Jeepers!") from before this: the park was added since.

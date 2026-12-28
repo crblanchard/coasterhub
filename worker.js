@@ -171,7 +171,23 @@ function edgeUsable(request) {
   if (typeof caches === "undefined" || !caches.default) return false;
   if (PER_RIDER[new URL(request.url).pathname] && request.headers.get("cookie")) return false;
   const cc = (request.headers.get("cache-control") || "") + " " + (request.headers.get("pragma") || "");
-  return !/no-cache|no-store/i.test(cc);
+  // max-age=0 is what fetch(..., {cache:"no-cache"}) sends: "check it is still right".
+  return !/no-cache|no-store|max-age=0/i.test(cc);
+}
+// The two big lists carry a fingerprint (2026-12-28, speed), so a browser that already
+// has today's list is told "same as yours" in a few bytes instead of sent 270 KB again.
+// A weak one (W/): Cloudflare zips the answer on the way out.
+function tagged(data, extra) {
+  const s = JSON.stringify(data);
+  let a = 0x811c9dc5, b = 5381;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = (Math.imul(b, 33) + c) | 0; }
+  return new Response(s, { status: 200, headers: { ...JSON_HEADERS, ...extra,
+    etag: 'W/"' + s.length.toString(36) + "-" + (a >>> 0).toString(36) + "-" + (b >>> 0).toString(36) + '"' } });
+}
+function notModified(request, res) {
+  const tag = res.headers.get("etag"), have = request.headers.get("if-none-match");
+  if (!tag || !have || !have.split(",").some((t) => t.trim().replace(/^W\//, "") === tag.replace(/^W\//, ""))) return res;
+  return new Response(null, { status: 304, headers: { etag: tag, "cache-control": res.headers.get("cache-control") || "no-store" } });
 }
 async function edgeGet(request) {
   if (!edgeUsable(request)) return null;
@@ -332,11 +348,22 @@ async function haveResets(env) {
 // moment a signed-in rider was signed out and Carter, an admin, was told
 // "admins only" (2026-12-24). Now it is asked once more, then it is a 500,
 // which the pages already read as "busy": retried, never as signed out.
+// "Is this table there?" is asked by nearly every request, and each ask was a trip to
+// the database before the real one (2026-12-28, speed). A yes is remembered while this
+// copy of the Worker runs; a no is asked again, so a migration is noticed.
+const TABLES = new WeakMap();
+function tableSeen(env, name, yes) {
+  let s = TABLES.get(env.DB);
+  if (!s) TABLES.set(env.DB, s = new Set());
+  if (yes) s.add(name);
+  return s.has(name);
+}
 async function haveAccounts(env) {
+  if (tableSeen(env, "accounts")) return true;
   for (let t = 0; ; t++) {
     try {
       await env.DB.prepare("SELECT 1 FROM accounts LIMIT 1").first();
-      return true;
+      return tableSeen(env, "accounts", true);
     } catch (e) {
       if (/no such table/i.test(String(e && e.message || e))) return false;
       if (t) throw e;
@@ -1021,20 +1048,20 @@ async function ridesWithAbout(env, sql, slug) {
   }
 }
 async function getUser(env, slug) {
-  const u = await env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first();
+  // Asked together, not one after another (2026-12-28, speed): each is a trip to the database.
+  const [u, results, claimed, dbl, fairs] = await Promise.all([
+    env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first(),
+    ridesWithAbout(env, "SELECT coaster_id, d FROM rides WHERE user_slug = ? ORDER BY id", slug),
+    claimedSlugs(env), doublesOf(env, slug), fairsOf(env, slug)]);
   if (!u) return null;
-  const results = await ridesWithAbout(env, "SELECT coaster_id, d FROM rides WHERE user_slug = ? ORDER BY id", slug);
   // SELECT * above, so bio/avatar arrive on their own once migration 008 has
   // run and are simply undefined before that. Null rather than undefined in the
   // response, so the pages have one thing to test for.
-  const claimed = await claimedSlugs(env);
   const out = { user: u.name, slug: slug, bio: u.bio || null, avatar: u.avatar || null,
            claimed: !!(claimed && claimed.has(slug)),
            rides: results.map(x => ({ c: x.coaster_id, d: x.d, ...(x.about ? { a: x.about } : {}) })) };
   // Möbius coasters counted as two credits (see doublesOf); left out when none.
-  const dbl = await doublesOf(env, slug);
   if (dbl.length) out.doubles = dbl;
-  const fairs = await fairsOf(env, slug);
   if (fairs.length) out.fairs = fairs;
   return out;
 }
@@ -1044,7 +1071,12 @@ async function getUser(env, slug) {
 // added on /log or /import can be picked and written to straight away instead of
 // waiting for a deploy. app.js still ships USERS as the offline fallback.
 async function getSummary(env) {
-  const users = await getUsers(env);
+  // The four questions together, not in turn (2026-12-28, speed: this answer took 1.7
+  // seconds, a quarter of a second of it the counting).
+  const usersP = getUsers(env), DP = doubleCounts(env),
+        rkP = env.DB.prepare("SELECT user_slug AS s, COUNT(*) AS n FROM rankings GROUP BY user_slug").all()
+          .then(r => r.results).catch(() => []);   // no rankings table: nobody has ranked anything
+  usersP.catch(() => {});   // awaited below; not an unhandled one if the count fails first
   // A relocated ride is one credit wherever it was ridden (023-same-ride.sql),
   // so the count is of distinct CREDIT KEYS, not coaster ids. Before the
   // migration there is nothing to collapse and the plain count is the answer.
@@ -1059,11 +1091,8 @@ async function getSummary(env) {
       "SELECT r.user_slug AS s, COUNT(DISTINCT r.coaster_id) AS credits, COUNT(*) AS n " +
       "FROM rides r JOIN coasters c ON c.id = r.coaster_id GROUP BY r.user_slug").all()).results;
   }
-  let rk = [];
-  try {
-    rk = (await env.DB.prepare("SELECT user_slug AS s, COUNT(*) AS n FROM rankings GROUP BY user_slug").all()).results;
-  } catch (e) { /* no rankings table: nobody has ranked anything */ }
-  const R = {}, K = {}, D = await doubleCounts(env);
+  const [users, rk, D] = await Promise.all([usersP, rkP, DP]);
+  const R = {}, K = {};
   rc.forEach((r) => { R[r.s] = r; });
   rk.forEach((r) => { K[r.s] = r.n; });
   return users.map((u) => {
@@ -1075,9 +1104,9 @@ async function getSummary(env) {
   });
 }
 async function getAllRides(env) {
-  const { results: us } = await env.DB.prepare("SELECT slug, name FROM users ORDER BY name").all();
-  const { results } = await env.DB.prepare(
-    "SELECT id, user_slug, coaster_id, d FROM rides ORDER BY user_slug, d IS NULL, d, id").all();
+  const [{ results: us }, { results }] = await Promise.all([
+    env.DB.prepare("SELECT slug, name FROM users ORDER BY name").all(),
+    env.DB.prepare("SELECT id, user_slug, coaster_id, d FROM rides ORDER BY user_slug, d IS NULL, d, id").all()]);
   const by = {};
   results.forEach((x) => { (by[x.user_slug] = by[x.user_slug] || []).push({ i: x.id, c: x.coaster_id, d: x.d }); });
   return us.map((u) => ({ slug: u.slug, user: u.name, rides: by[u.slug] || [] }));
@@ -1109,12 +1138,16 @@ async function getUsers(env) {
   // Tried with the profile columns and retried without: this is the one query
   // every page makes, and it must not start failing the moment it runs against
   // a database where migration 008 has not been applied.
-  const claimed = await claimedSlugs(env);
+  const claimedP = claimedSlugs(env);
+  claimedP.catch(() => {});
+  let claimed = null;
   const own = (slug) => !!(claimed && claimed.has(slug));
   try {
     // `created` feeds "Joined recently" in the suggested riders (2026-10-05).
-    const { results } = await env.DB.prepare(
-      "SELECT slug, name, avatar, created FROM users ORDER BY name").all();
+    const rowsP = env.DB.prepare("SELECT slug, name, avatar, created FROM users ORDER BY name").all();
+    rowsP.catch(() => {});
+    claimed = await claimedP;
+    const { results } = await rowsP;
     return results.map(u => ({ slug: u.slug, name: u.name, avatar: u.avatar || null,
                                created: u.created || null, claimed: own(u.slug) }));
   } catch (e) {
@@ -1648,12 +1681,14 @@ async function renameRider(env, from, to, quiet) {
 // coasters and the counts; who is following whom is neither, and a column of
 // "Carter followed Cole" would bury the rides.
 async function haveFollows(env) {
-  try { await env.DB.prepare("SELECT 1 FROM follows LIMIT 1").first(); return true; }
+  if (tableSeen(env, "follows")) return true;
+  try { await env.DB.prepare("SELECT 1 FROM follows LIMIT 1").first(); return tableSeen(env, "follows", true); }
   catch (e) { return false; }
 }
 
 async function haveBlocks(env) {
-  try { await env.DB.prepare("SELECT 1 FROM blocks LIMIT 1").first(); return true; }
+  if (tableSeen(env, "blocks")) return true;
+  try { await env.DB.prepare("SELECT 1 FROM blocks LIMIT 1").first(); return tableSeen(env, "blocks", true); }
   catch (e) { return false; }
 }
 
@@ -3484,10 +3519,11 @@ async function getFollows(env, slug) {
   const SQL = (cols, join, where) =>
     "SELECT " + cols + " FROM follows f JOIN users u ON u.slug = f." + join +
     " WHERE f." + where + " = ? ORDER BY u.name COLLATE NOCASE";
-  const ask = async (cols) => ({
-    followers: (await env.DB.prepare(SQL(cols, "follower", "followee")).bind(slug).all()).results,
-    following: (await env.DB.prepare(SQL(cols, "followee", "follower")).bind(slug).all()).results,
-  });
+  const ask = async (cols) => {
+    const [a, b] = await Promise.all([env.DB.prepare(SQL(cols, "follower", "followee")).bind(slug).all(),
+                                      env.DB.prepare(SQL(cols, "followee", "follower")).bind(slug).all()]);
+    return { followers: a.results, following: b.results };
+  };
   try { return await ask("u.slug AS slug, u.name AS name, u.avatar AS avatar"); }
   catch (e) { return await ask("u.slug AS slug, u.name AS name"); }
 }
@@ -3498,14 +3534,14 @@ async function getFollows(env, slug) {
 // be deleted, and `d` null when the date is not known. Undated rows sort last:
 // they are still credits, they just have no place on a calendar.
 async function getRides(env, slug) {
-  const u = await env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first();
+  const [u, results, dbl, fairs] = await Promise.all([
+    env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first(),
+    ridesWithAbout(env, "SELECT id, coaster_id, d FROM rides WHERE user_slug = ? ORDER BY d IS NULL, d, id", slug),
+    doublesOf(env, slug), fairsOf(env, slug)]);
   if (!u) return null;
-  const results = await ridesWithAbout(env, "SELECT id, coaster_id, d FROM rides WHERE user_slug = ? ORDER BY d IS NULL, d, id", slug);
   const out = { user: u.name, rides: results.map(x => ({ i: x.id, c: x.coaster_id, d: x.d, ...(x.about ? { a: x.about } : {}) })) };
   // Möbius coasters this rider counts as two credits; left out when none.
-  const dbl = await doublesOf(env, slug);
   if (dbl.length) out.doubles = dbl;
-  const fairs = await fairsOf(env, slug);
   if (fairs.length) out.fairs = fairs;
   return out;
 }
@@ -4554,9 +4590,9 @@ const RANKINGS_NEED_TOKEN = false;
 // Rankings section used to fetch /api/rankings/<slug> once per rider — 13
 // requests on /rankings. { rankings: [{ slug, user, order: [ids] }] }.
 async function getAllRankings(env) {
-  const { results: us } = await env.DB.prepare("SELECT slug, name FROM users ORDER BY name").all();
-  const { results } = await env.DB.prepare(
-    "SELECT user_slug, coaster_id FROM rankings ORDER BY user_slug, pos").all();
+  const [{ results: us }, { results }] = await Promise.all([
+    env.DB.prepare("SELECT slug, name FROM users ORDER BY name").all(),
+    env.DB.prepare("SELECT user_slug, coaster_id FROM rankings ORDER BY user_slug, pos").all()]);
   const by = {};
   results.forEach((x) => { (by[x.user_slug] = by[x.user_slug] || []).push(x.coaster_id); });
   return us.map((u) => ({ slug: u.slug, user: u.name, order: by[u.slug] || [] }));
@@ -4576,19 +4612,16 @@ async function getCoasterRiders(env, ids) {
   return out;
 }
 async function getRankings(env, slug) {
-  const u = await env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first();
+  const [u, { results }, own] = await Promise.all([
+    env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first(),
+    env.DB.prepare("SELECT coaster_id, pos FROM rankings WHERE user_slug = ? ORDER BY pos").bind(slug).all(),
+    env.DB.prepare("SELECT id FROM accounts WHERE slug = ?").bind(slug).first()
+      .catch(() => null)]);   // accounts table not there yet: nothing is claimed
   if (!u) return null;
-  const { results } = await env.DB.prepare(
-    "SELECT coaster_id, pos FROM rankings WHERE user_slug = ? ORDER BY pos"
-  ).bind(slug).all();
   // `claimed` drives the page's read-only mode. Without it /rankings had no way
   // to know whose list it was showing, so it offered drag handles and a Save
   // button to everyone and only revealed the truth on a refused save.
-  let claimed = false;
-  try {
-    claimed = !!(await env.DB.prepare("SELECT id FROM accounts WHERE slug = ?").bind(slug).first());
-  } catch (e) { /* accounts table not there yet: nothing is claimed */ }
-  return { user: u.name, slug: slug, claimed: claimed, order: results.map(r => r.coaster_id) };
+  return { user: u.name, slug: slug, claimed: !!own, order: results.map(r => r.coaster_id) };
 }
 
 // Replace a rider's whole list in one shot: { order:[coasterId, ...] }. Doing it
@@ -4977,6 +5010,13 @@ export default {
     if (!env.DB) return err(503, "database not bound yet");
 
     try {
+      // The shared lists first, before asking who this is: the answer is the same for
+      // everyone, and looking the session up cost a signed-in rider a trip or two to the
+      // database for a list already sitting at the edge (2026-12-28, speed).
+      if (request.method === "GET" && EDGE_CACHED[path]) {
+        const hit = await edgeGet(request);
+        if (hit) return notModified(request, hit);
+      }
       // Who is signed in, resolved once for the whole request. Skipped entirely
       // when there is no cookie, so the public read paths — which is most
       // traffic — cost no extra query.
@@ -4989,23 +5029,17 @@ export default {
       // endpoint: every consumer that needs them already fetches this, and it
       // means the static coasters.json fallback carries them too (sync-static
       // writes this response verbatim).
-      // One lookup covering all three, before the handlers below read anything.
-      if (request.method === "GET" && EDGE_CACHED[path]) {
-        const hit = await edgeGet(request);
-        if (hit) return hit;
-      }
+      // (The edge copy was looked for above, before the account.)
       if (request.method === "GET" && path === "/api/coasters") {
-        return edgePut(ctx, request,
-          json({ coasters: await getCoasters(env), ...(await getAliases(env)) },
-               200, LIST_CACHE));
+        const [cs, al] = await Promise.all([getCoasters(env), getAliases(env)]);
+        return edgePut(ctx, request, json({ coasters: cs, ...al }, 200, LIST_CACHE));
       }
       if (request.method === "GET" && path === "/api/coasters-packed") {
-        return edgePut(ctx, request,
-          json({ cols: packCoasters(await getCoasters(env)), ...(await getAliases(env)) },
-               200, LIST_CACHE));
+        const [cs, al] = await Promise.all([getCoasters(env), getAliases(env)]);
+        return notModified(request, edgePut(ctx, request, tagged({ cols: packCoasters(cs), ...al }, LIST_CACHE)));
       }
       if (request.method === "GET" && path === "/api/parks") {
-        return edgePut(ctx, request, json(await getParks(env), 200, LIST_CACHE));
+        return notModified(request, edgePut(ctx, request, tagged(await getParks(env), LIST_CACHE)));
       }
       // Which coasters are the same ride. Public and cacheable for the same
       // reason the coaster list is: it changes when Carter curates it, not when
@@ -6061,7 +6095,8 @@ export default {
       if (request.method === "GET" && fm) {
         if (!await haveFollows(env)) return err(503, "run migrations/010-follows.sql first");
         const slug = fm[1].toLowerCase();
-        const out = await getFollows(env, slug);
+        const outP = getFollows(env, slug);
+        outP.catch(() => {});
         // Whether the reader can act, answered here rather than left for the
         // button to work out: you cannot follow yourself, and you cannot follow
         // a rider whose page nobody has claimed — there is no one on the other
@@ -6069,6 +6104,7 @@ export default {
         const claimed = await haveAccounts(env)
           ? !!await env.DB.prepare("SELECT id FROM accounts WHERE slug = ?").bind(slug).first()
           : false;
+        const out = await outP;
         const me = acct && acct.slug || null;
         return json({ slug, followers: out.followers, following: out.following, claimed,
                       me, you: me ? out.followers.some(f => f.slug === me) : false });
