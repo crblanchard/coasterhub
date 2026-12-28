@@ -289,6 +289,12 @@ const anyWiki = (known, make) => new Proxy(known, { get: (o, k) => k in o ? o[k]
 const LINK = anyWiki(LINKS, l => r => 'https://' + l + '.wikipedia.org/wiki/' + encodeURIComponent(r.split('#')[0].replace(/ /g, '_')));
 const SRC = anyWiki(SRCS, l => 'Wikipedia (' + l.toUpperCase() + ')');
 const TABS = {
+  // Added by riders and Fixes lead (Carter, 2026-12-28).
+  // Coasters riders added with Add (Carter, 2026-12-02): approve leaves it,
+  // reject deletes it (and the credit, from whoever logged it).
+  riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
+    p: 'Every coaster a rider put on the list with Add, newest first. Fix the name in the box if it needs it, then Approve takes it off this list (its other details are on its page, under Edit); Merge is for one the site already has: everyone&rsquo;s credits, rankings and dates move to the right coaster and this one goes. Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
+    f: [['', 'All'], ['bare', 'Name only (no manufacturer or dates)']] },
   // Suggest a fix (Carter, 2026-12-17): what riders flagged on a coaster or park
   // page. Done tells the rider "Your fix went in"; Dismiss just closes it.
   fixes: { t: 'Fixes', h: 'Fixes riders suggested',
@@ -316,11 +322,6 @@ const TABS = {
   models: { t: 'Models', h: 'Models to fill in or make consistent',
     p: 'A model for each, from the sources (Coasterpedia&rsquo;s product, Wikipedia&rsquo;s model) written the site&rsquo;s way with the manufacturer in front, or estimated from a coaster by the same manufacturer with the same height and length, and Claude&rsquo;s own picks (kiddie coasters, Wacky Worms, a manufacturer&rsquo;s spinner or wild mouse, and a few set models made to match the maker&rsquo;s others, shown with &ldquo;Now&rdquo;). The dropdown lists every model that manufacturer&rsquo;s coasters use, or type a new one. &ldquo;On the site&rdquo; means it matches a model you already have; &ldquo;new&rdquo; would start one. Skip leaves the coaster as it is and it won&rsquo;t come back.',
     f: [['', 'All'], ['have', 'Matches a model on the site'], ['new', 'Would be a new model'], ['est', 'Estimates from stats'], ['mine', 'Claude\u2019s picks'], ['fix', 'Changes a model already set'], ['open', 'Operating only']] },
-  // Coasters riders added with Add (Carter, 2026-12-02): approve leaves it,
-  // reject deletes it (and the credit, from whoever logged it).
-  riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
-    p: 'Every coaster a rider put on the list with Add, newest first. Fix the name in the box if it needs it, then Approve takes it off this list (its other details are on its page, under Edit); Merge is for one the site already has: everyone&rsquo;s credits, rankings and dates move to the right coaster and this one goes. Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
-    f: [['', 'All'], ['bare', 'Name only (no manufacturer or dates)']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
     p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no manufacturer, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article, and they arrive here on the next Monday refresh.',
     f: [['ridden', 'Ridden by someone here'], ['bare', 'Name only'], ['', 'All'], ['nolink', 'No open source at all']] },
