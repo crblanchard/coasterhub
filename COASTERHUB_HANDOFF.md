@@ -7741,3 +7741,8 @@ stay separate: Bradley holds both and lists them apart, so merging would cost a 
 729: Carter approved those merges from a full list, all but eight counted twice at Tusenfryd (5) and Parc Saint Paul (3), which wait for Carter (ids in the file). Bradley 2,190 -> 2,187.
 Esquilandia - La Aurora Zoo is NOT a typo: the rider lists it as a second location.
 730: Carter then said yes to those eight too. Bradley 2,187 -> 2,179. Archive: "before 730 bedholm doubles".
+732: Minifigure Speedway (Legoland Windsor) split into Team Allstars (1355) and Team Legends: two separate
+tracks, so not the Mobius box. Holders stayed on Allstars. Archive: "before 732 minifigure split".
+Bradley's own printed count from another tracker (2,207) was compared with the account by reading it from
+images: 7 credits look wrong, 23 are missing that we have, 15 are not on the site. Nothing from that list
+has been changed yet; it waits on Carter.
