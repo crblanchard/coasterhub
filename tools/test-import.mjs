@@ -6,6 +6,8 @@ const B="http://localhost:8132", b=await chromium.launch(), p=await b.newPage({v
 let bad=0; const ok=(n,c,x)=>{ if(!c) bad++; console.log((c?"  ok   ":"  FAIL ")+n+(c?"":"  "+x)); };
 p.on("pageerror",e=>ok("page error",false,e.message)); p.on("dialog",d=>{ p.said=d.message(); d.accept(); });
 await p.goto(B+"/import"); await p.waitForFunction(()=>window.COASTERS&&COASTERS.length&&HAVE,null,{timeout:20000});
+// Every list starts shut (2026-12-28), so the taps below need them open; one check looks at the classes.
+await p.addStyleTag({content:".blist{display:block!important}"});
 // what a list reads as: "name[@park] xN date"
 const read=(t)=>p.evaluate(t=>{ DSWAP=null; return parseText(t).map(o=>(o.rank!=null?o.rank+". ":"")+o.name+"@"+(o.park||"-")+(o.n?" x"+o.n:"")+(o.d?" "+o.d:"")).join(" | "); },t);
 const is=async(n,t,want)=>{ const g=await read(t); ok(n,g===want,"\n     got  "+g+"\n     want "+want); };
@@ -83,6 +85,7 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   await add("Coaster\tPark\nTalon\tDorney Park & Wildwater Kingdom\nZebra Zoom\tCedar Point\nDragon Coaster\tEnergylandia\nThe Beast\t\ubbf8\uad6d \uc624\ud558\uc774\uc624\uc8fc \uba54\uc774\uc2a8; \ud0b9\uc2a4 \uc544\uc77c\ub79c\ub4dc");
   const g=await p.evaluate(()=>[ROWS.ready.map(r=>r.c.name).join(),[...document.querySelectorAll(".bucket")].map(x=>x.id).join(),document.getElementById("go").offsetParent===null,ROWS.fix.map(r=>r.src.name+":"+r.park).join()].join(" / "));
   ok("exact ride at the one park that fits is ready; ready first; box folded; Korean park is not a random one",g==="Talon / b_ready,b_check,b_fix / true / Zebra Zoom:Cedar Point,The Beast:Kings Island",g);
+  ok("every list starts shut",await p.evaluate(()=>document.querySelectorAll(".bucket").length>=3&&!document.querySelector(".bucket.open")));
   await p.click("#edit"); ok("Edit list opens the box again",await p.isVisible("#src")&&await p.isVisible("#go"),""); }
 // "Change" on a partial match: pick by park (Carter, 2026-12-24)
 { await p.evaluate(()=>{ OWNED={}; HAVE={}; });

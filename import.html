@@ -54,10 +54,13 @@
   .drop input{display:none}
   .drop b{color:var(--accent2);cursor:pointer;text-decoration:underline}
   /* review buckets */
-  .bucket{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  /* Small pills until tapped (Carter, 2026-12-28); a rounded box once open. */
+  .bucket{margin:0 0 10px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .bhead::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .bucket.open .bhead::after{margin-top:4px;transform:rotate(-135deg)}
   :root{--ask:#ffc45a} :root[data-theme="light"]{--ask:#8a5a0c}
-  .bhead{display:flex;width:100%;align-items:center;gap:10px;padding:12px 15px;border:0;color:var(--fg);font-family:inherit;font-size:1rem;text-align:left;background-color:var(--panel);cursor:pointer}
-  .bhead .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent2);min-width:2.4em}
+  .bhead{display:flex;width:100%;align-items:center;gap:10px;padding:10px 16px;border:0;color:var(--fg);font-family:inherit;font-size:1rem;text-align:left;background-color:var(--panel);cursor:pointer}
+  .bhead .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent2);min-width:1.6em}
   .bhead .t{font-weight:600;font-size:.94rem}
   .bhead .d{color:var(--muted);font-size:.82rem;margin-left:auto;text-align:right}
   .bucket.warn .bhead .n{color:var(--ask)}
@@ -146,6 +149,7 @@
     #src{font-size:16px}
     .addbar{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
     .bhead .d{display:none}
+    .bhead::after{margin-left:auto}
     .irow .rm{order:0}
     .irow.fix select,.irow.fix input[type=text]{max-width:none;flex-basis:100%;font-size:16px}
   }
@@ -1766,32 +1770,35 @@ function refreshFix(i){
   el.querySelector('.why').textContent=whyOf(r);
   tally();
 }
+var OPENED=null;
 function renderReview(){
   var R=ROWS, h='';
   // Kindly put: a ride we lack is the rider's find, not a line waiting on us (Carter, 2026-12-28: "make it feel natural").
   // Nothing puts it on their count later by itself, so never say it will.
   var nf=pendingFix(), nd=R.fix.filter(function(r){ return r.dup; }).length;
-  // Easy ones first, then what needs a hand (Carter, 2026-12-28: "Reorder and call them 'Counted', 'Partial match', and 'Not on the site'").
-  // Ready to add stays its own list over them: those are not on the count until the button is pressed.
-  if(R.ready.length||!(R.check.length+R.fix.length+R.more.length+R.owned.length)) h+=bucket('b_ready','',R.ready.length,'Ready to add','matched',
-      R.ready.map(function(r,i){return rowHtml(r,i,'ready');}).join('')||'<div class="irow">Nothing.</div>',
-      R.check.length===0&&!R.fix.some(function(r){ return !r.dup&&!r.from; }));
+  // Easy ones first, then what needs a hand; every list shut until tapped (Carter, 2026-12-28:
+  // "Keep them all small pills until you click"). One left open stays open while the same list is on screen.
+  // Rides already on the count are at the foot of the same list, not one of their own (Carter: "Call it ready to add only").
+  h+=bucket('b_ready','',R.ready.length,'Ready to add',R.owned.length?R.owned.length.toLocaleString()+' more already on '+(ME?'your':'their')+' count':'matched',
+      (R.ready.map(function(r,i){return rowHtml(r,i,'ready');}).join('')||(R.owned.length?'':'<div class="irow">Nothing.</div>'))
+      +(R.owned.length?'<div class="fixbar">Already on '+(ME?'your':'their')+' count ('+R.owned.length.toLocaleString()+')</div>'
+        +R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''):''), false);
   if(R.more.length) h+=bucket('b_more','',R.more.length,'More rides','already credits, with rides your count doesn\u2019t have',
-      R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), true);
-  if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Counted','already on '+(ME?'your':'their')+' count',
-      R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''), false);
+      R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), false);
   if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','what you wrote is in quotes',
-      R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
+      R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), false);
   if(nf) h+=bucket('b_fix','',nf,'Not on the site','pick a match, or add it',
       '<div class="fixbar">If a ride is here under another name, pick it from the list. '
       +'If not, choose “+ Add” at the bottom of the list. Not sure? Leave it and we\u2019ll look into it.'
       +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
-      +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
+      +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), false);
   if(nd) h+=bucket('b_dup','',nd,'Repeats','the same ride as a line above — open to pick a different one',
       R.fix.map(function(r,i){return r.dup?fixHtml(r,i):'';}).join(''), false);
   if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','add the park to your list and '+(R.skipped.length===1?'it':'they')+' can go in',
       R.skipped.map(function(r,i){return rowHtml(r,i,'skipped');}).join(''), false);
-  $('buckets').innerHTML=h;
+  var was=OPENED===$('src').value?[].map.call($('buckets').querySelectorAll('.bucket.open'),function(b){ return b.id; }):[];
+  OPENED=$('src').value; $('buckets').innerHTML=h;
+  was.forEach(function(id){ var b=$(id); if(b){ b.classList.add('open'); b.querySelector('.bhead').setAttribute('aria-expanded','true'); } });
   $('buckets').querySelectorAll('.bhead').forEach(function(b){
     b.onclick=function(){ b.setAttribute('aria-expanded',$(b.dataset.b).classList.toggle('open')); };
   });
