@@ -5949,9 +5949,10 @@
     };
     // You and your friends, then everyone else as one count that opens the whole
     // list (Carter, 2026-12-26: "it's getting really busy with a lot of people on
-    // the site"). Five or fewer in all are simply shown.
+    // the site"). Five or fewer in all need no such button: every place shows, still with
+    // names only for you and riders you follow (Carter, 2026-12-28).
     var any = function () { return true; }, rest = (who || []).filter(function (w) { return !mine(w); }).length;
-    if (!rest || (who || []).length <= 5) return whoGrid(places(any), false);
+    if (!rest || (who || []).length <= 5) return whoGrid(places(any, true), false);
     var short = places(mine), t = (short.length ? '+' + rest + ' more' : rest) + ' rider' + (rest === 1 ? '' : 's');
     return '<div class="wbox">' + (short.length ? whoGrid(short, false) : '') + whoGrid(places(any, true), true)
       + '<p class="wrest"><button type="button" class="wmore" aria-expanded="false" data-t="' + t + '">' + t + '</button></p></div>';
