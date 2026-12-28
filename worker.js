@@ -1637,7 +1637,7 @@ const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", 
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
   ["park_photo_pick", "by"], ["model_suggestions", "by"], ["open_reviews", "by"], ["open_choices", "chosen_by"],
-  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["swapped_rides", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"], ["visit_fairs", "user_slug"]];
+  ["recent_checks", "by"], ["rider_add_reviews", "by"], ["rider_archive", "user_slug"], ["swapped_rides", "user_slug"], ["import_misses", "user_slug"], ["import_lists", "user_slug"], ["visit_fairs", "user_slug"], ["place_asks", "user_slug"]];
 
 // A copy of everyone about to be touched, kept BEFORE a merge or a delete that
 // takes rides (Carter, 2026-12-24: "in every instance we address new coasters
@@ -1660,6 +1660,59 @@ async function archiveRiders(env, why, coaster) {
     try { await save(cols); break; }
     catch (e) { if (!/no such column: (added|about)/i.test(String(e && e.message || e))) throw e; }
   }
+}
+
+// "Which location did you ride it at?" (718; Carter, 2026-12-28). A rider added a chain's
+// ride without the branch; the question shows once, next time they are on, and the answer
+// moves the ride with nobody else involved. The choices: the same ride at that park's branches.
+async function placeOptions(env, c) {
+  if (!c || !c.park) return [];
+  const { results } = await env.DB.prepare(
+    "SELECT c.id, c.name, c.park, c.opened, c.closed, p.city, p.region FROM coasters c LEFT JOIN parks p ON p.name = c.park " +
+    "WHERE substr(c.park, 1, length(?1) + 2) = ?1 || ' (' AND c.id <> ?2 ORDER BY p.region, p.city, c.park").bind(c.park, c.id).all();
+  return (results || []).filter((x) => sqName(x.name) === sqName(c.name));
+}
+// This rider's open questions, dropping any whose ride has gone from their count since.
+async function placeAsks(env, slug) {
+  try {
+    return (await env.DB.prepare(
+      "SELECT c.id, c.name, c.park FROM place_asks a JOIN coasters c ON c.id = a.coaster_id WHERE a.user_slug = ?1 AND a.answered_at IS NULL " +
+      "AND a.coaster_id IN (SELECT coaster_id FROM rides WHERE user_slug = ?1) ORDER BY a.at, a.coaster_id").bind(slug).all()).results || [];
+  } catch (e) { return []; }   // before 718
+}
+// The answer: this rider's rides, ranking and choices about the ride go to the branch, as a
+// merge would but for them alone. The branchless row goes once nobody is left on it.
+async function placeAnswer(env, slug, src, to) {
+  const from = src.id;
+  await archiveRiders(env, "location " + from + " to " + to, from);
+  const bare = await hasAbout(env) ? " AND about IS NULL" : "";
+  await env.DB.batch([
+    // The branch already on their count: the larger of the two undated counts stays (see /api/merge).
+    env.DB.prepare(
+      "DELETE FROM rides WHERE id IN (SELECT x.id FROM (SELECT id, ROW_NUMBER() OVER (ORDER BY id) n FROM rides WHERE d IS NULL" + bare +
+      " AND coaster_id = ?1 AND user_slug = ?3) x WHERE x.n <= (SELECT COUNT(*) FROM rides k WHERE k.coaster_id = ?2 AND k.d IS NULL" +
+      bare.replace("about", "k.about") + " AND k.user_slug = ?3))").bind(from, to, slug),
+    env.DB.prepare("UPDATE rides SET coaster_id = ? WHERE coaster_id = ? AND user_slug = ?").bind(to, from, slug),
+    env.DB.prepare("UPDATE OR IGNORE rankings SET coaster_id = ? WHERE coaster_id = ? AND user_slug = ?").bind(to, from, slug),
+    env.DB.prepare("DELETE FROM rankings WHERE coaster_id = ? AND user_slug = ?").bind(from, slug),
+    env.DB.prepare("UPDATE place_asks SET answer = ?, answered_at = ? WHERE coaster_id = ? AND user_slug = ?").bind(to, new Date().toISOString(), from, slug),
+  ]);
+  for (const [table, col] of [["swapped_rides", "coaster_id"], ["double_credits", "coaster_id"], ["rider_category_members", "coaster"]]) {
+    try {
+      await env.DB.batch([
+        env.DB.prepare("UPDATE OR IGNORE " + table + " SET " + col + " = ? WHERE " + col + " = ? AND user_slug = ?").bind(to, from, slug),
+        env.DB.prepare("DELETE FROM " + table + " WHERE " + col + " = ? AND user_slug = ?").bind(from, slug)]);
+    } catch (e) { /* that table is not in this database yet */ }
+  }
+  const res = await env.DB.prepare("DELETE FROM coasters WHERE id = ? AND id NOT IN (SELECT coaster_id FROM rides WHERE coaster_id = ?)").bind(from, from).run();
+  if (!res.meta || !res.meta.changes) return;
+  await env.DB.prepare("DELETE FROM coaster_aliases WHERE coaster_id = ?").bind(from).run();
+  for (const [table, col] of KEYED_BY_COASTER) {
+    try { await env.DB.prepare("DELETE FROM " + table + " WHERE " + col + " = ?").bind(from).run(); } catch (e) { /* not here yet */ }
+  }
+  await tidySameRide(env);
+  const dst = await env.DB.prepare("SELECT name, park FROM coasters WHERE id = ?").bind(to).first();
+  await recordActivity(env, "coaster_merged", { subject: dst && dst.name, detail: { from, to, fromName: src.name, park: dst && dst.park } });
 }
 
 async function renameRider(env, from, to, quiet) {
@@ -2300,7 +2353,10 @@ async function getRiderAdds(env, rides) {
     "SELECT c.id, c.name, c.park, c.closed, (SELECT group_concat(a.former_name, '|') FROM coaster_aliases a WHERE a.coaster_id = c.id) AS aka " +
     "FROM coasters c WHERE c.park IN (" + parks.map(() => "?").join(",") + ") ORDER BY c.name", ...parks))
     (at[c.park] = at[c.park] || []).push({ id: c.id, name: c.name, closed: c.closed, aka: c.aka ? String(c.aka).split("|") : [] });
-  return list.map(r => ({ ...r, riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
+  const asked = {};
+  for (const a of await q("SELECT user_slug, coaster_id, answer, answered_at FROM place_asks").catch(() => []))
+    (asked[a.coaster_id] = asked[a.coaster_id] || []).push({ who: a.user_slug, unsure: !!a.answered_at && !a.answer });
+  return list.map(r => ({ ...r, asked: asked[r.id], riders: had.get(r.id), same: (at[r.park] || []).filter(c => c.id !== r.id) }));
 }
 // The undecided adds themselves; also what the number on an admin's picture counts.
 async function riderAddRows(env) {
@@ -6005,6 +6061,32 @@ export default {
         }
       }
 
+      // ---- which location was it (718) ----
+      if (path === "/api/place-asks" && (request.method === "GET" || request.method === "POST")) {
+        if (!(acct && acct.slug)) return err(401, "sign in first");
+        const open = await placeAsks(env, acct.slug);
+        if (request.method === "GET") {
+          const mine = new Set((open.length ? (await env.DB.prepare("SELECT DISTINCT coaster_id c FROM rides WHERE user_slug = ?").bind(acct.slug).all()).results : []).map((r) => r.c));
+          const asks = [];
+          for (const c of open) {
+            const options = (await placeOptions(env, c)).map((o) => ({ ...o, had: mine.has(o.id) || undefined }));
+            if (options.length) asks.push({ ...c, options });
+          }
+          return json({ asks });
+        }
+        const b = await request.json().catch(() => ({}));
+        const c = open.find((x) => x.id === Number(b && b.id));
+        if (!c) return err(409, "that one has already been answered");
+        const to = Number(b.to);
+        if (b.to === 0) {   // not sure: never asked again, and the admins see it is theirs to settle
+          await env.DB.prepare("UPDATE place_asks SET answer = 0, answered_at = ? WHERE user_slug = ? AND coaster_id = ?").bind(new Date().toISOString(), acct.slug, c.id).run();
+          return json({ ok: true });
+        }
+        if (!(await placeOptions(env, c)).some((o) => o.id === to)) return err(400, "pick one of the locations");
+        await placeAnswer(env, acct.slug, c, to);
+        return afterWrite(ctx, env, request, json({ ok: true, moved: to }));
+      }
+
       // ---- suggest a fix (494) ----
       // Whether the form can be offered at all: the link stays hidden until
       // the migration has run, rather than showing a form that can only fail.
@@ -6236,7 +6318,8 @@ export default {
       // answer is a 200 with a null account, not a 401 — a 401 here would make
       // "not signed in" look like an error in the console on every page.
       if (request.method === "GET" && path === "/api/auth/me") {
-        return json({ account: acct && { email: acct.email, slug: acct.slug, name: acct.name,
+        const asks = acct && acct.slug ? (await placeAsks(env, acct.slug)).length : 0;   // app.js askPlaces
+        return json({ account: acct && { ...(asks ? { asks } : {}), email: acct.email, slug: acct.slug, name: acct.name,
                                          admin: acct.admin, bio: acct.bio, avatar: acct.avatar,
                                          // null before 084: the page then hides Report/Block.
                                          blocked: await haveBlocks(env) ? await blockedBy(env, acct.slug) : null } });
@@ -6862,13 +6945,29 @@ export default {
         const done = json({ ok: true, renamed });
         return renamed ? afterWrite(ctx, env, request, done) : done;
       }
+      // Ask whoever holds it which location it was (718): {id}. Asking again reopens a "not sure".
+      if (request.method === "POST" && path === "/api/admin/place-ask") {
+        const b = await request.json().catch(() => ({}));
+        const c = await env.DB.prepare("SELECT id, name, park FROM coasters WHERE id = ?").bind(Number(b && b.id) || 0).first();
+        if (!c) return err(404, "no such coaster");
+        if ((await placeOptions(env, c)).length < 2) return err(400, "there are no locations to choose from");
+        let res;
+        try {
+          res = await env.DB.prepare("INSERT OR REPLACE INTO place_asks (user_slug, coaster_id, at, by) SELECT DISTINCT user_slug, coaster_id, ?, ? FROM rides WHERE coaster_id = ?")
+            .bind(new Date().toISOString(), acct ? acct.slug : "password", c.id).run();
+        } catch (e) { return err(503, "run migrations/718-place-asks.sql first"); }
+        if (!res.meta || !res.meta.changes) return err(400, "nobody has it on their count yet");
+        return json({ ok: true });
+      }
       // What is waiting for an admin, for the bubbles on their picture (app.js
       // waitBubbles; Carter, 2026-12-26: "like iphone notification bubbles").
       if (request.method === "GET" && path === "/api/admin/waiting") {
         const [p, adds] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE status = 'pending'").first().catch(() => null),
           riderAddRows(env).catch(() => [])]);
-        return json({ photos: (p && p.n) || 0, coasters: adds.length });
+        // One its rider has been asked about waits for them, not for an admin.
+        const asked = new Set(((await env.DB.prepare("SELECT coaster_id c FROM place_asks WHERE answered_at IS NULL").all().catch(() => null)) || { results: [] }).results.map((r) => r.c));
+        return json({ photos: (p && p.n) || 0, coasters: adds.filter((r) => !asked.has(r.id)).length });
       }
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");

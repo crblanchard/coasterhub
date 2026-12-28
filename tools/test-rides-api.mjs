@@ -731,6 +731,44 @@ async function main() {
       r = await call(d, "POST", "/api/admin/rider-add-review", { body: { id: 901, decision: "approve", name: "X" } }); check("admins only", r.status === 401 || r.status === 403, String(r.status));
     }
 
+    // "Which location did you ride it at?" (718)
+    {
+      const d = freshDb();
+      const nia = await signedUp(d, "nia@example.com", "Nia"), bo = await signedUp(d, "bo@example.com", "Bo");
+      const slug = (await call(d, "GET", "/api/auth/me", { cookie: nia })).data.account.slug, bs = (await call(d, "GET", "/api/auth/me", { cookie: bo })).data.account.slug;
+      d.exec("INSERT INTO coasters (id,name,park,type) VALUES (911,'Twist-N-Shout','Jack''s','Steel'),(912,'Twist N Shout','Jack''s (Lexington)','Steel'),(913,'Twist-N-Shout','Jack''s (Ashland)','Steel'),(914,'Other','Jack''s (Ashland)','Steel'),(915,'Twist-N-Shout','Jack''s Land','Steel')");
+      if (!rows(d, "PRAGMA table_info(parks)").some(x => x.name === "city")) d.exec("ALTER TABLE parks ADD COLUMN city TEXT");
+      for (const [u, c, dt] of [[slug, 911, null], [slug, 911, "2025-01-02"], [slug, 913, null], [bs, 911, null]]) d.prepare("INSERT INTO rides (user_slug,coaster_id,d) VALUES (?,?,?)").run(u, c, dt);
+      d.prepare("INSERT INTO rankings (user_slug,coaster_id,pos) VALUES (?,911,1)").run(slug);
+      let r = await call(d, "GET", "/api/auth/me", { cookie: nia }); check("before 718 nobody is asked anything", r.status === 200 && !("asks" in r.data.account));
+      r = await call(d, "POST", "/api/admin/place-ask", { token: PW, body: { id: 911 } }); check("...and asking says which file", r.status === 503 && /718/.test(r.data.error), JSON.stringify(r.data));
+      d.exec(readFileSync(join(ROOT, "migrations", "718-place-asks.sql"), "utf8"));
+      r = await call(d, "POST", "/api/admin/place-ask", { cookie: nia, body: { id: 911 } }); check("only an admin asks", r.status === 401 || r.status === 403, String(r.status));
+      r = await call(d, "POST", "/api/admin/place-ask", { token: PW, body: { id: 914 } }); check("a ride with nowhere to pick from is refused", r.status === 400);
+      r = await call(d, "POST", "/api/admin/place-ask", { token: PW, body: { id: 911 } }); check("everyone holding it is asked", r.status === 200 && rows(d, "SELECT * FROM place_asks").length === 2, JSON.stringify(r.data));
+      r = await call(d, "GET", "/api/auth/me", { cookie: nia }); check("their account says so", r.data.account.asks === 1);
+      r = await call(d, "GET", "/api/place-asks", { cookie: nia });
+      check("the choices are that ride at the chain's branches", JSON.stringify(r.data.asks[0].options.map(o => [o.id, !!o.had]).sort()) === "[[912,false],[913,true]]", JSON.stringify(r.data));
+      r = await call(d, "POST", "/api/place-asks", { cookie: nia, body: { id: 911, to: 915 } }); check("nowhere else can be picked", r.status === 400);
+      r = await call(d, "POST", "/api/place-asks", { body: { id: 911, to: 912 } }); check("signed out: no", r.status === 401);
+      r = await call(d, "POST", "/api/place-asks", { cookie: nia, body: { id: 911, to: 912 } });
+      const has = (u) => rows(d, "SELECT coaster_id c, d FROM rides WHERE user_slug='" + u + "' ORDER BY id").map(x => x.c + ":" + (x.d || "-")).join();
+      check("the answer moves all their rides and the ranking", r.status === 200 && has(slug) === "912:-,912:2025-01-02,913:-" && rows(d, "SELECT coaster_id c FROM rankings WHERE user_slug='" + slug + "'")[0].c === 912, has(slug) + JSON.stringify(r.data));
+      check("...nobody else's, and the row stays while someone is on it", has(bs) === "911:-" && rows(d, "SELECT 1 FROM coasters WHERE id=911").length === 1, has(bs));
+      check("...with a copy kept first", rows(d, "SELECT rides FROM rider_archive WHERE user_slug='" + slug + "'").some(x => /,911,/.test(x.rides)));
+      r = await call(d, "POST", "/api/place-asks", { cookie: nia, body: { id: 911, to: 913 } }); check("answered once", r.status === 409);
+      r = await call(d, "GET", "/api/auth/me", { cookie: nia }); check("and never asked again", !("asks" in r.data.account));
+      r = await call(d, "POST", "/api/place-asks", { cookie: bo, body: { id: 911, to: 0 } }); check("not sure leaves the count alone", r.status === 200 && has(bs) === "911:-" && !("asks" in (await call(d, "GET", "/api/auth/me", { cookie: bo })).data.account));
+      await call(d, "POST", "/api/admin/place-ask", { token: PW, body: { id: 911 } });
+      r = await call(d, "POST", "/api/place-asks", { cookie: bo, body: { id: 911, to: 913 } });
+      check("the last answer clears the branchless row away", r.status === 200 && has(bs) === "913:-" && !rows(d, "SELECT 1 FROM coasters WHERE id=911").length && rows(d, "SELECT * FROM activity WHERE kind='coaster_merged'").length === 1, JSON.stringify(r.data));
+      d.exec("INSERT INTO coasters (id,name,park,type) VALUES (921,'Twist-N-Shout','Jack''s','Steel')");
+      for (let k = 0; k < 2; k++) d.prepare("INSERT INTO rides (user_slug,coaster_id) VALUES (?,921)").run(bs);
+      await call(d, "POST", "/api/admin/place-ask", { token: PW, body: { id: 921 } });
+      await call(d, "POST", "/api/place-asks", { cookie: bo, body: { id: 921, to: 913 } });
+      check("a branch already on the count is not doubled", has(bs) === "913:-,913:-", has(bs));
+    }
+
     // Sources review: a rider's add is listed with who has it; a busy database is
     // an error, never an empty list ("0, all clear" hid 21 of them, 2026-12-24)
     const dbq = freshDb();
@@ -750,6 +788,11 @@ async function main() {
     check("an admin is told how many coasters and photos wait; anyone else is refused",
       wait.status === 200 && wait.data.coasters === rev.data.riderAdds.length && wait.data.coasters > 0 && wait.data.photos === 0 && waitAnon.status === 401,
       JSON.stringify([wait.data, waitAnon.status]));
+    dbq.exec(readFileSync(join(ROOT, "migrations", "718-place-asks.sql"), "utf8"));
+    dbq.exec(`INSERT INTO place_asks (user_slug,coaster_id,at) VALUES ('${who}',3,'2026-12-28')`);
+    const revAsk = await call(dbq, "GET", "/api/cutover/review", { token: PW }), waitAsk = await call(dbq, "GET", "/api/admin/waiting", { token: PW });
+    check("one its rider has been asked about says so, and leaves the admin's number", JSON.stringify((revAsk.data.riderAdds.find(x => x.id === 3) || {}).asked) === JSON.stringify([{ who, unsure: false }])
+      && waitAsk.data.coasters === wait.data.coasters - 1, JSON.stringify([waitAsk.data, wait.data]));
     const realPrep = dbq.prepare.bind(dbq);
     dbq.prepare = (sql) => { if (/FROM activity a JOIN coasters c/.test(sql) && /rider_add_reviews/.test(sql)) throw new Error("D1 DB is overloaded."); return realPrep(sql); };
     const busyRev = await call(dbq, "GET", "/api/cutover/review", { token: PW });

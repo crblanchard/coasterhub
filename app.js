@@ -1900,6 +1900,55 @@
       if (key(a) !== key(was)) draw(a);
     });
   }
+  // "Which location did you ride it at?" (Carter, 2026-12-28): a rider added a chain's ride
+  // without the branch. Asked once, wherever they next open the site; the answer moves it on
+  // their count (worker placeAnswer). Tapped away unanswered, it waits for the next visit.
+  function askPlaces() {
+    try { if (window.sessionStorage.getItem("ch_askp") || STRICT.test(location.pathname)) return; } catch (e) { return; }
+    fetch("/api/place-asks", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { asks: [] }; }).then(function (d) {
+      var asks = (d && d.asks) || [], i = 0, moved = false, busy = false, E = searchEsc, was = document.activeElement;
+      if (!asks.length || document.querySelector(".chdlg")) return;
+      var w = document.createElement("div");
+      w.className = "chdlg fpdlg"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "fp_t");
+      var draw = function () {
+        var a = asks[i];
+        w.innerHTML = '<div class="chdlg-box" tabindex="-1"><b id="fp_t">' + E(a.name) + ' at ' + E(a.park) + '</b>'
+          + '<p class="fphint">This credit was logged in your coaster count. Which location did you ride it at?' + (asks.length > 1 ? ' (' + (i + 1) + ' of ' + asks.length + ')' : '') + '</p>'
+          + '<div class="fplist">' + a.options.map(function (o) {
+              var y = function (t) { return String(t || "").slice(0, 4).replace("?", ""); };
+              var yrs = o.closed ? (y(o.opened) && y(o.closed) ? y(o.opened) + "\u2013" + y(o.closed) : "Closed") : y(o.opened) ? "Opened " + y(o.opened) : "";
+              var town = o.city ? o.city + (o.region ? ", " + o.region.replace(/, US$/, "") : "") : o.park;
+              return '<button type="button" class="fprow" data-to="' + o.id + '"><b>' + E(town) + '</b><span>'
+                + [E(o.park), E(yrs), o.had ? "already on your count" : ""].filter(Boolean).join(" \u00b7 ") + '</span></button>';
+            }).join("") + '</div>'
+          + '<div class="chdlg-acts"><button type="button" class="btn sm fpno" data-to="0">I\u2019m not sure</button></div></div>';
+        w.querySelector(".chdlg-box").focus();
+      };
+      var close = function () {
+        document.removeEventListener("keydown", key); w.remove();
+        try { window.sessionStorage.setItem("ch_askp", "1"); } catch (e) {}
+        if (moved) location.reload(); else if (was && was.focus) was.focus();
+      };
+      var key = function (e) { if (e.key === "Escape" && !busy) close(); };
+      w.addEventListener("click", function (e) {
+        if (busy) return;
+        if (e.target === w) { close(); return; }
+        var b = e.target.closest && e.target.closest("[data-to]"); if (!b) return;
+        var to = +b.getAttribute("data-to"); busy = true; b.disabled = true;
+        fetch("/api/place-asks", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: asks[i].id, to: to }) })
+          .then(function (r) {
+            // 409: answered already, on another device.
+            if (!r.ok && r.status !== 409) throw new Error(r.status);
+            if (r.ok && to) { moved = true; noteWrite(); }
+            busy = false; i++;
+            if (i < asks.length) draw(); else close();
+          })
+          .catch(function () { busy = false; b.disabled = false; toast("That didn\u2019t save. Please try again."); });
+      });
+      document.addEventListener("keydown", key);
+      document.body.appendChild(w); draw();
+    }).catch(function () {});
+  }
   // Asked again: signing up happens on a page that has already heard "nobody".
   function refreshMe() { mePromise = null; try { window.localStorage.removeItem(ACCT_KEY); } catch (e) {} return me(); }
   var ACCT_KEY = "ch_acct", STRICT = /^\/(account|admin|edit|sources|welcome|import|add|cutover)(\/|$)/;
@@ -1936,6 +1985,7 @@
         .then(function (d) {
           var a = (d && d.account) || null; MY_SLUG = a && a.slug;
           saveAccount(a);
+          if (a && a.asks) askPlaces();
           try {
             if (a && a.slug) {
               window.localStorage.setItem(ME_KEY, a.slug);

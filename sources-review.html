@@ -266,7 +266,7 @@
   <div id="savebar" role="status" hidden></div>
 </div></section>
 
-<script src="/app.js?v=20261228k"></script>
+<script src="/app.js?v=20261228l"></script>
 <script>
 CoasterHub.initNav('sources');
 const NAMES = { manu: 'Manufacturer', model: 'Model', type: 'Steel / wood', h: 'Height', s: 'Speed', l: 'Length',
@@ -624,9 +624,10 @@ const VIEW = {
     + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
     + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
     + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'not in their credits yet (they may still be importing)') + '</small>'
+    + (x.asked || []).map(a => '<div class="mdrow ra-might"><span>' + (a.unsure ? '<b>' + esc(a.who) + '</b> isn\u2019t sure which location' : 'Asked <b>' + esc(a.who) + '</b> which location &middot; their answer moves it') + '</span></div>').join('')
     + mightBe(x).map(m => '<div class="mdrow ra-might"><span>Might be <a href="' + esc(CoasterHub.coasterHref(m.c.name, m.c.park)) + '" target="_blank"><b>' + esc(m.c.name) + '</b></a> at ' + esc(m.c.park) + (m.was ? ' (was ' + esc(m.was) + ')' : '') + (m.c.closed ? ' &middot; closed' : '') + '</span><button type="button" class="ghost sm" data-ramb="' + m.c.id + '">Merge into it</button></div>').join('')
     + '<div class="mdrow"><label class="ra-name">Name <input class="ra-nm" maxlength="120" value="' + esc(RANAME[x.id] || x.name) + '"></label></div>'
-    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>' + (RANAME[x.id] ? 'Rename and approve' : 'Approve') + '</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button><button type="button" class="ghost sm" data-rano>Reject</button></div>'
+    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>' + (RANAME[x.id] ? 'Rename and approve' : 'Approve') + '</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button>' + (x.riders.length && branches(x).length > 1 && !(x.asked || []).some(a => !a.unsure) ? '<button type="button" class="ghost sm" data-raask>Ask the rider</button>' : '') + '<button type="button" class="ghost sm" data-rano>Reject</button></div>'
     + '<div class="mdrow ramerge" hidden></div></div>').join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
     '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
@@ -800,6 +801,18 @@ function parkAlike(a, b) {
   const [few, many] = p.length <= q.length ? [p, q] : [q, p];
   return (few.join('').length >= 5 && few.every(w => many.includes(w))) || likeness(p.join(' '), q.join(' ')) >= .75;
 }
+// The same ride at a chain's branches ("Malibu Jack's" -> "Malibu Jack's (Lexington)"): what a
+// rider is asked to pick from (worker placeOptions; Carter, 2026-12-28).
+const plainName = t => String(t).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+const branches = x => Object.keys(BYPARK).filter(p => p.startsWith(x.park + ' (')).flatMap(p => BYPARK[p]).filter(c => plainName(c.name) === plainName(x.name));
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-raask]'); if (!b) return;
+  const id = +b.closest('.ra').dataset.id, x = (D.riderAdds || []).find(r => r.id === id); if (!x) return;
+  if (!confirm('Ask ' + x.riders.join(', ') + ' which location, next time they open the site?\n\n' + branches(x).map(c => c.park).join('\n'))) return;
+  b.disabled = true;
+  try { await post('/api/admin/place-ask', { id }); CoasterHub.waitBubbles(); await again(); }
+  catch (err) { b.disabled = false; alert('Not asked: ' + err.message); }
+});
 function mightBe(x) {
   const bare = t => t.replace(/\s*\([^)]*\)\s*$/, '') || t, out = [];
   Object.keys(BYPARK).forEach(p => { if (p !== x.park && ![p].concat(PAKA[p] || []).some(n => parkAlike(x.park, n))) return;
