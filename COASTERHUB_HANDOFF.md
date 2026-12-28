@@ -7744,5 +7744,7 @@ Esquilandia - La Aurora Zoo is NOT a typo: the rider lists it as a second locati
 732: Minifigure Speedway (Legoland Windsor) split into Team Allstars (1355) and Team Legends: two separate
 tracks, so not the Mobius box. Holders stayed on Allstars. Archive: "before 732 minifigure split".
 Bradley's own printed count from another tracker (2,207) was compared with the account by reading it from
-images: 7 credits look wrong, 23 are missing that we have, 15 are not on the site. Nothing from that list
-has been changed yet; it waits on Carter.
+images: 7 credits looked wrong, 23 were missing that we had, 15 were not on the site. 733 (Carter: yes) put that
+right: 2,211 credits, 2,213 with both sides of Racer and Grand National; all 509 rankings kept (one moved to
+the same ride's right entry). Archive: "before 733 bedholm to 2213". The 6 over the printed count are only on
+their own list; one, Fils du Dragon (7939), looks like Fort des Pirates (855) under its first name: ask first.

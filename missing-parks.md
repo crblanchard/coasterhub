@@ -511,3 +511,7 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
   Irvin's fair), Go Gator (Exeter Winter Wonderland), Family Coaster (Exeter Arena; David Rowland & Sons run the fair, no source names the
   coaster), Family Coaster (Barry Island Promenade; not the Pleasure Park). Ask dex who ran them, then merge with an archive.
 - Greek Peak's Nor'Easter: manufacturer not found.
+
+## From Bradley's list, 2026-12-28 (733)
+- Pins ESTIMATED: Canyon Ski Resort (Red Deer), Sommerrodelbahn Bodenwerder.
+- No pin: Children Amusement Park (Shunde), Wanda Plaza Jinghu and Yijiang (Wuhu), Magic Planet Dubai, Mystic Mountain (Ha Long).
