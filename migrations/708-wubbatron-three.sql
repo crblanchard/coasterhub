@@ -1,0 +1,5 @@
+-- wubbatron's import list named these three and the importer dropped them (headings it
+-- couldn't read, fixed 2026-12-28). Carter: "Give him the first three." One undated ride
+-- each. Their account is archived first; safe to run twice.
+INSERT INTO rider_archive (at, why, user_slug, rides, rankings) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'before 708 wubbatron three', 'wubbatron', (SELECT json_group_array(json_array(id, coaster_id, d, added)) FROM rides WHERE user_slug = 'wubbatron'), (SELECT json_group_array(json_array(coaster_id, pos)) FROM rankings WHERE user_slug = 'wubbatron') WHERE NOT EXISTS (SELECT 1 FROM rider_archive WHERE why = 'before 708 wubbatron three');
+INSERT INTO rides (user_slug, coaster_id, d, added) SELECT 'wubbatron', c.id, NULL, strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM (VALUES ('Mad Mouse', 'Little Amerricka'), ('Rocky Top Mountain Coaster', 'Rocky Top Mountain Coaster'), ('Wilderness Run Alpine Coaster', 'Wilderness Run Alpine Coaster')) v JOIN coasters c ON c.name = v.column1 AND c.park = v.column2 WHERE NOT EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = 'wubbatron' AND r.coaster_id = c.id);
