@@ -103,7 +103,13 @@
   .facts1.none{color:var(--muted);font-style:italic}
   .mdc .mdrow,.ra .mdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
   .ra-name{display:flex;align-items:center;gap:8px;flex:1 1 100%;font-size:.82rem;color:var(--muted)}
-  .ra .mdrow[hidden],.ra .ra-any[hidden]{display:none}
+  .ra .mdrow[hidden],.sdd[hidden]{display:none}
+  .ra .ramerge{scroll-margin-top:84px} .ra .mdrow input.ra-any{flex:1 1 160px}
+  .sdd{flex:1 1 100%;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background-color:var(--panel)}
+  .sdd button,.np-into .sdd button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:8px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background-color:transparent;color:var(--fg);font-family:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+  .sdd button:last-child{border-bottom:0} .sdd button:hover,.sdd button:focus{background-color:var(--soft)}
+  .sdd .tx{flex:1;min-width:0} .sdd small{display:block;color:var(--muted);font-size:.8rem} .sdd i{flex:none;font-style:normal;color:var(--muted);font-size:.78rem}
+  .sdd p{margin:0;padding:12px;color:var(--muted);font-size:.88rem}
   .ra .mdrow select,.ra .mdrow input{flex:1 1 220px;max-width:420px;min-width:0;font-family:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background-color:var(--well);color:var(--fg)}
   .mdc .md-in{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--fg)}
   .mdc .mdtag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
@@ -367,9 +373,6 @@ let PARKS = {};
 const INTO = {};
 CoasterHub.fetchParks().then(ps => {
   PARKS = ps || {};
-  const dl = document.createElement('datalist'); dl.id = 'parks-dl';
-  dl.innerHTML = Object.keys(PARKS).sort((a, b) => a.localeCompare(b)).map(n => '<option value="' + esc(n) + '">' + esc((PARKS[n] && PARKS[n].region) || '') + '</option>').join('');
-  document.body.appendChild(dl);
   if (D) render();
 }).catch(() => {});
 function nearParks(p) {
@@ -600,10 +603,10 @@ const VIEW = {
         + factLine(c.facts) + '<small>' + esc(c.status || 'status unknown') + ' · ' + c.refs.filter(r => LINK[r.source]).map(r => '<a class="go" target="_blank" rel="noopener" href="' + LINK[r.source](r.ref) + '">' + (SRC[r.source] || r.source) + ' ↗</a>').join(' · ') + '</small></label>').join('') + '</div>'
       + '<div class="act">' + btn('Add park + ticked coasters', { np: 'add', i: i }, 'yes') + btn('Leave out', { np: 'no', i: i }, 'no') + '</div>'
       + '<div class="np-into"><span class="lab">Or it&rsquo;s a park already on the site:</span>'
-      + '<input class="np-target" list="parks-dl" placeholder="Search parks on the site…" value="' + esc(INTO[p.k] || '') + '">'
+      + '<input class="np-target" autocomplete="off" placeholder="Search parks on the site…" value="' + esc(INTO[p.k] || '') + '">'
       + btn('Add ticked coasters there', { np: 'into', i: i }, 'yes')
       + nearParks(p).map(n => '<button class="small near" data-pick="' + esc(n.name) + '">' + esc(n.name) + ' <small>' + (n.km < 1 ? '&lt;1' : Math.round(n.km)) + ' km</small></button>').join('')
-      + '<div class="np-have"></div></div></div>';
+      + '<div class="sdd" hidden></div><div class="np-have"></div></div></div>';
   }).join('') + '</div>',
   fixes: list => '<div class="cards">' + list.map(x => '<div class="card fx"><div class="one">'
     + (x.coaster ? '<a href="' + esc(CoasterHub.coasterHref(x.coaster, x.park)) + '" target="_blank"><b>' + esc(x.coaster) + '</b></a> <small>' + esc(x.park) + '</small>'
@@ -776,8 +779,8 @@ document.addEventListener('change', e => {
   $('bulk').textContent = 'Add all ticked (' + fmt(LIST.filter(ticked).length) + ')';
 });
 // Merge a rider's add into the coaster it really is (Carter, 2026-12-23). The
-// park's coasters come best guess first, former names counted; "Another park"
-// searches the whole site. The typed name is not kept as a former name.
+// park's coasters come best guess first, former names counted, and the box under them
+// searches every coaster and park. The typed name is not kept as a former name.
 function likeness(a, b) {
   const g = t => { const x = String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''), o = new Set(); for (let i = 0; i < x.length - 1; i++) o.add(x.slice(i, i + 2)); return o; };
   const p = g(a), q = g(b); let n = 0; p.forEach(v => { if (q.has(v)) n++; });
@@ -790,35 +793,71 @@ function mergeRow(x, row) {
     return { c, s: hit.s, old: hit.n !== c.name && hit.s >= .5 ? hit.n : '' };
   }).sort((a, b) => b.s - a.s || a.c.name.localeCompare(b.c.name));
   const sure = best[0] && best[0].s >= .5;
-  row.innerHTML = '<select class="ra-to" aria-label="Merge into"><option value="">Merge into\u2026</option>'
+  row.innerHTML = (best.length ? '<select class="ra-to" aria-label="Merge into"><option value="">Merge into\u2026</option>'
     + best.map((b, i) => '<option value="' + b.c.id + '"' + (sure && !i ? ' selected' : '') + '>' + esc(b.c.name) + (b.old ? ' (was ' + esc(b.old) + ')' : '') + (b.c.closed ? ' \u00b7 closed' : '') + '</option>').join('')
-    + '<option value="any">Another park\u2026</option></select>'
-    + '<input class="ra-any" list="coasters-dl" placeholder="Search every coaster\u2026" aria-label="Search every coaster" hidden>'
-    + '<button type="button" class="btn sm" data-rago>Merge</button>';
+    + '</select>' : '')
+    + '<input class="ra-any" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="' + (best.length ? 'Or search' : 'Search') + ' coasters and parks\u2026" aria-label="Search coasters and parks">'
+    + '<button type="button" class="btn sm" data-rago>Merge</button><div class="sdd" hidden></div>';
   row.hidden = false;
 }
-document.addEventListener('change', e => {
+// A list under a search box, the site's own search in it (Carter, 2026-12-28: "search for
+// parks or coasters and see a dropdown"; iPhones hide a datalist above the keyboard).
+// Merging: a coaster is picked, a park opens its coasters. New parks: parks only.
+let FOUND = null;
+const ddOf = box => box.closest('.ramerge,.np-into').querySelector('.sdd');
+const ddRow = (d, name, sub, tail) => '<button type="button" ' + d + '><span class="tx">' + esc(name) + '<small>' + esc(sub || '') + '</small></span>' + (tail ? '<i>' + tail + '</i>' : '') + '</button>';
+const cRow = (c, was) => ddRow('data-dc="' + c.id + '"', c.name, c.park + (was ? ' \u00b7 was ' + was : ''), c.closed ? 'closed' : '');
+function ddDraw(box) {
+  const dd = ddOf(box), q = box.value.trim(), merge = box.classList.contains('ra-any');
+  if (!q || box.dataset.id) { dd.hidden = true; return; }
+  if (!FOUND) { dd.innerHTML = '<p>Searching\u2026</p>'; dd.hidden = false;
+    CoasterHub.searchIndex().then(items => { FOUND = items; if (box.isConnected) ddDraw(box); }, () => { dd.innerHTML = '<p>Search didn\u2019t load. Try again.</p>'; }); return; }
+  const self = merge ? +box.closest('.ra').dataset.id : 0;
+  const hits = CoasterHub.searchFor(FOUND.filter(it => it.k === 'park' || it.k === 'fair' || (merge && it.k === 'coaster' && it.c.id !== self)), q, 30).filter(it => it.k === 'coaster' || PARKS[it.t]);
+  dd.innerHTML = hits.map(it => it.k === 'coaster' ? cRow(it.c, it.was)
+    : ddRow('data-dp="' + esc(it.t) + '"', it.t, [it.was ? 'was ' + it.was : '', it.sub].filter(Boolean).join(' \u00b7 '), merge ? 'Park \u203a' : '')).join('') || '<p>Nothing by that name.</p>';
+  dd.scrollTop = 0; dd.hidden = false;
+}
+document.addEventListener('input', e => {
+  const box = e.target; if (!box.matches('.ra-any,.np-target')) return;
+  delete box.dataset.id; ddDraw(box);
+});
+document.addEventListener('focusin', e => {
+  const box = e.target; if (!box.matches('.ra-any,.np-target')) return;
+  if (box.classList.contains('ra-any')) { ddDraw(box);   // up the screen, so the list clears the keyboard
+    if (matchMedia('(max-width:680px)').matches) setTimeout(() => { if (box.isConnected) box.closest('.ramerge').scrollIntoView({ block: 'start', behavior: 'instant' }); }, 350); }
+});
+document.addEventListener('keydown', e => {
+  if (!e.target.matches('.ra-any,.np-target')) return;
+  const dd = ddOf(e.target), one = dd.querySelector('button');
+  if (e.key === 'Escape') dd.hidden = true;
+  if (e.key === 'Enter' && !dd.hidden && one) { e.preventDefault(); one.click(); }
+});
+document.addEventListener('change', e => {   // back to one of the same park's: the search is dropped
   if (!e.target.classList.contains('ra-to')) return;
-  const box = e.target.parentNode.querySelector('.ra-any'); box.hidden = e.target.value !== 'any';
-  if (box.hidden) return;
-  if (!document.getElementById('coasters-dl')) {
-    const dl = document.createElement('datalist'); dl.id = 'coasters-dl';
-    dl.innerHTML = Object.values(BYPARK).flat().map(c => '<option value="' + esc(anyLabel(c)) + '">').join('');
-    document.body.appendChild(dl);
-  }
-  box.focus();
+  const box = e.target.parentNode.querySelector('.ra-any'); box.value = ''; delete box.dataset.id; ddDraw(box);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sdd button'); if (!b) return;
+  const dd = b.closest('.sdd'), box = dd.parentNode.querySelector('.ra-any,.np-target');
+  if (b.dataset.dc) { const c = Object.values(BYPARK).flat().find(o => o.id === +b.dataset.dc); if (!c) return;
+    box.value = anyLabel(c); box.dataset.id = c.id; dd.hidden = true; return; }
+  if (box.classList.contains('np-target')) { const card = b.closest('.np'); box.value = b.dataset.dp; INTO[card.dataset.k] = b.dataset.dp; dd.hidden = true; showHave(card); return; }
+  const self = +b.closest('.ra').dataset.id;
+  dd.innerHTML = (BYPARK[b.dataset.dp] || []).filter(c => c.id !== self).sort((x, y) => (!!x.closed - !!y.closed) || x.name.localeCompare(y.name)).map(c => cRow(c)).join('') || '<p>No coasters there yet.</p>';
+  dd.scrollTop = 0; box.value = b.dataset.dp;
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ramg],[data-rago]'); if (!b) return;
   const card = b.closest('.ra'), id = +card.dataset.id, x = (D.riderAdds || []).find(r => r.id === id), row = card.querySelector('.ramerge'); if (!x) return;
   if (b.hasAttribute('data-ramg')) { if (row.hidden) mergeRow(x, row); else row.hidden = true; return; }
-  const v = row.querySelector('.ra-to').value, typed = row.querySelector('.ra-any').value.trim().toLowerCase();
-  const to = v === 'any' ? Object.values(BYPARK).flat().find(c => c.id !== id && anyLabel(c).toLowerCase() === typed) : (x.same || []).find(c => c.id === +v);
+  const sel = row.querySelector('.ra-to'), box = row.querySelector('.ra-any'), typed = box.value.trim().toLowerCase(), all = Object.values(BYPARK).flat();
+  const to = typed ? all.find(c => c.id !== id && (box.dataset.id ? c.id === +box.dataset.id : anyLabel(c).toLowerCase() === typed)) : (x.same || []).find(c => sel && c.id === +sel.value);
   // The card can be older than the site: Minor Mike had already become the Miner
   // Mike being picked (Carter, 2026-12-24: "weird this didnt work").
-  const self = !to && v === 'any' && Object.values(BYPARK).flat().find(c => c.id === id && anyLabel(c).toLowerCase() === typed);
+  const self = !to && typed && all.find(c => c.id === id && anyLabel(c).toLowerCase() === typed);
   if (self) { alert(self.name === x.name ? 'That is this same coaster, so there is nothing to merge.' : x.name + ' has already been renamed ' + self.name + ', so there is nothing to merge. Refreshing the list.'); again(); return; }
-  if (!to) return alert('Pick the coaster it really is first.');
+  if (!to) return alert(typed ? 'Tap the coaster it really is in the list first.' : 'Pick the coaster it really is first.');
   if (!confirm('Merge ' + x.name + ' into ' + to.name + (to.park ? ' (' + to.park + ')' : '') + '?\n\n' + (x.riders.length ? x.riders.join(', ') + ' will have ' + to.name + ' instead.' : 'Nobody has it saved yet.'))) return;
   act('riderAdds', x, () => post('/api/merge', { from: id, to: to.id, alias: false }));
 });
