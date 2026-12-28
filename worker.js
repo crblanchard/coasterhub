@@ -88,7 +88,7 @@ const LIST_CACHE = { "cache-control": "public, max-age=300" };
 // rather than a bug. `caches` is also absent in the node:sqlite test harness
 // and inert on a workers.dev hostname, so every call is guarded: a cache that
 // is not there must cost correctness nothing.
-const EDGE_CACHED = { "/api/coasters": 1, "/api/parks": 1, "/api/clones": 1,
+const EDGE_CACHED = { "/api/coasters": 1, "/api/coasters-packed": 1, "/api/parks": 1, "/api/clones": 1,
                       "/api/summary": 1, "/api/rides-all": 1, "/api/rides-packed": 1, "/api/rankings-all": 1, "/api/park-days": 1 };
 // The two summaries change on every ride logged, so they keep a minute, not
 // five. A write purges them with the rest (edgeDrop).
@@ -882,6 +882,32 @@ async function getCoasters(env) {
     const { results } = await env.DB.prepare("SELECT * FROM coasters ORDER BY id").all();
     return results.map(coasterRow);
   }
+}
+// The coaster list by column instead of by row (Carter, 2026-12-28: "Shrink the
+// coaster list too"): 261 KB zipped -> about 177, and half the JSON to parse.
+// app.js unpackCoasters turns it back. id: the step from the one before. v/a: each
+// different value once, and which one each coaster has (-1 none). s: a field few
+// coasters have, {index: value}. A field that is blank is absent once unpacked,
+// as coasterRow leaves it; if coasterRow ever sends nulls, the test catches it.
+function packCoasters(list) {
+  const cols = {};
+  for (const k of new Set(list.flatMap(c => Object.keys(c)))) {
+    const has = list.filter(c => c[k] != null).length;
+    if (k === "id") cols.id = list.map((c, i) => i ? c.id - list[i - 1].id : c.id);
+    else if (has * 10 < list.length) {
+      const s = {};
+      list.forEach((c, i) => { if (c[k] != null) s[i] = c[k]; });
+      cols[k] = { s };
+    } else if (k === "park" || k === "manu" || k === "model" || k === "type") {
+      const at = new Map(), v = [];
+      cols[k] = { v, a: list.map(c => {
+        if (c[k] == null) return -1;
+        if (!at.has(c[k])) { at.set(c[k], v.length); v.push(c[k]); }
+        return at.get(c[k]);
+      }) };
+    } else cols[k] = list.map(c => c[k] == null ? null : c[k]);
+  }
+  return cols;
 }
 // Former names, so a rename or a retheme doesn't read as a missing coaster.
 // Someone typing "Intimidator" at Carowinds should land on Thunder Striker
@@ -4971,6 +4997,11 @@ export default {
       if (request.method === "GET" && path === "/api/coasters") {
         return edgePut(ctx, request,
           json({ coasters: await getCoasters(env), ...(await getAliases(env)) },
+               200, LIST_CACHE));
+      }
+      if (request.method === "GET" && path === "/api/coasters-packed") {
+        return edgePut(ctx, request,
+          json({ cols: packCoasters(await getCoasters(env)), ...(await getAliases(env)) },
                200, LIST_CACHE));
       }
       if (request.method === "GET" && path === "/api/parks") {

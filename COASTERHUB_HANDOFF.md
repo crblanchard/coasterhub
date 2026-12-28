@@ -7672,5 +7672,6 @@ Carter: "What else can we purge to optimize performance. Please back up all coas
   each rider's rides grouped by day, unpacked in app.js. 110,398 rides: 510 KB zipped -> 122 KB
   (3.3 MB of JSON -> 0.5). /api/rides-all stays as the fallback and for old open pages. No ride ids in it.
 - **backup.yml now saves rider-uploaded photos** (`photos/<key>`); before, only profile pictures were.
-- Purging rows does not speed pages up: they read by index. The biggest download left is /api/coasters
-  (~255 KB zipped; column-packed it would be ~205). Nothing was deleted from the database.
+- **/api/coasters-packed**, same day: the coaster list by column (packCoasters on the server, unpackCoasters in app.js),
+  263 KB zipped -> 185. /edit, /import and the static sync still read /api/coasters. Purging rows would not speed
+  pages up (they read by index); nothing was deleted from the database.

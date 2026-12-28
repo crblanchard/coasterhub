@@ -566,9 +566,31 @@
     try { return Date.now() - (+window.localStorage.getItem(WROTE_KEY) || 0) < WROTE_FOR; }
     catch (e) { return false; }
   }
+  // /api/coasters-packed (2026-12-28): the list by column, a third less to
+  // download and half the JSON. packCoasters on the server says what each part is.
+  function unpackCoasters(j) {
+    if (!j || !j.cols || !j.cols.id) throw new Error("coasters: not a packed list");
+    var C = j.cols, n = 0, list = C.id.map(function (step) { return { id: (n += step) }; });
+    Object.keys(C).forEach(function (k) {
+      if (k === "id") return;
+      var c = C[k];
+      if (Array.isArray(c)) c.forEach(function (x, i) { if (x != null) list[i][k] = x; });
+      else if (c.s) Object.keys(c.s).forEach(function (i) { list[i][k] = c.s[i]; });
+      else c.a.forEach(function (x, i) { if (x >= 0) list[i][k] = c.v[x]; });
+    });
+    var out = { coasters: list };
+    Object.keys(j).forEach(function (k) { if (k !== "cols") out[k] = j[k]; });
+    return out;
+  }
+  function packedCoasters(opts) {
+    return fetch("/api/coasters-packed", opts)
+      .then(function (r) { if (!r.ok) throw new Error("api " + r.status); return r.json(); }).then(unpackCoasters);
+  }
   function shared(key, apiPath, staticPath) {
     if (inFlight[key]) return inFlight[key];
-    var p = fetchJSON(apiPath, staticPath, wroteLately() ? LIVE : undefined);
+    var opts = wroteLately() ? LIVE : undefined;
+    var p = key === "coasters" ? packedCoasters(opts).catch(function () { return fetchJSON(apiPath, staticPath, opts); })
+      : fetchJSON(apiPath, staticPath, opts);
     inFlight[key] = p;
     // Kept for the page's life (2026-09-28): /api/coasters and /api/parks were
     // fetched two or three times a page as its parts started one after another.
@@ -707,7 +729,7 @@
       var have = {};
       l.coasters.forEach(function (c) { have[c.id] = 1; });
       if (!j.rides.some(function (r) { return !have[r.c]; })) return j;
-      if (!freshCoastersP) freshCoastersP = fetch("/api/coasters", LIVE).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      if (!freshCoastersP) freshCoastersP = packedCoasters(LIVE).catch(function () { return null; });
       return freshCoastersP.then(function (f) {
         if (f && f.coasters) {
           markClosing(f);
@@ -2900,7 +2922,7 @@
     if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) return;
     try { if (window.sessionStorage.getItem("ch_warm")) return; window.sessionStorage.setItem("ch_warm", "1"); } catch (e) { return; }
     var go = function () {
-      ["/api/coasters", "/api/parks", "/api/summary", "/api/rankings-all"].forEach(function (u) {
+      ["/api/coasters-packed", "/api/parks", "/api/summary", "/api/rankings-all"].forEach(function (u) {
         fetch(u, { credentials: "same-origin" }).catch(function () {});
       });
     };

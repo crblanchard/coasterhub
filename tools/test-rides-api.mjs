@@ -2177,8 +2177,21 @@ async function main() {
     // that does not.
     let r = await call(db, "GET", "/api/user/nobody");
     check("no-store on an error too", r.cache === "no-store", String(r.cache));
-    // ...and the two big lists opt back in explicitly rather than being guessed.
-    for (const path of ["/api/coasters", "/api/parks"]) {
+    // The packed lists (2026-12-28) hold exactly what the plain ones do, read back
+    // with app.js's own unpackCoasters.
+    {
+      const src = (await import("node:fs")).readFileSync(new URL("../app.js", import.meta.url), "utf8");
+      const unpack = (0, eval)("(" + src.slice(src.indexOf("function unpackCoasters"), src.indexOf("function packedCoasters")).trim() + ")");
+      const sorted = (l) => JSON.stringify(l.map((c) => Object.keys(c).sort().map((k) => [k, c[k]])));
+      const plain = (await call(db, "GET", "/api/coasters")).data, packed = unpack((await call(db, "GET", "/api/coasters-packed")).data);
+      check("coasters-packed unpacks to the same coasters", plain.coasters.length > 0 && sorted(plain.coasters) === sorted(packed.coasters));
+      check("coasters-packed carries the same aliases and fairs", JSON.stringify({ ...plain, coasters: 0 }) === JSON.stringify({ coasters: 0, ...packed, ...{ coasters: 0 } }));
+      const all = (await call(db, "GET", "/api/rides-all")).data.riders, pk = (await call(db, "GET", "/api/rides-packed")).data.riders;
+      check("rides-packed holds the same rides", JSON.stringify(all.map((u) => [u.slug, u.user, u.rides.map((x) => [x.c, x.d])]))
+        === JSON.stringify(pk.map((u) => [u.slug, u.user, u.p.flatMap((g) => g[1].map((c) => [c, g[0]]))])));
+    }
+    // ...and the big lists opt back in explicitly rather than being guessed.
+    for (const path of ["/api/coasters", "/api/coasters-packed", "/api/parks"]) {
       r = await call(db, "GET", path);
       check("an explicit short cache on " + path,
         r.cache === "public, max-age=300", String(r.cache));
