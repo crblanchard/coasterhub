@@ -7704,3 +7704,10 @@ friends all waited on it; older saved lists waited 1.5 s each, one after another
 - worker.js: queries asked together, table checks remembered, edge copy looked for before the
   account, and coasters-packed/parks carry an ETag (304 when unchanged).
 - `tools/test-import.mjs` fails one check ("asks: Python Pit @ Jeepers!") from before this: the park was added since.
+- **The database has a budget: "D1 DB is overloaded. Too many resources consumed within a 10 second
+  window."** Seen live that day by asking for the big lists back to back. Signed-in readers used to
+  read the four per-rider lists live on every page (since 2026-09-29); they now share the minute-old
+  edge copy, except for ten minutes after their own change. If the database refuses, a shared list goes
+  out as it last was (`?last`, kept a day), and `busy(e)` stops the "that table is not there yet"
+  fallbacks from answering with a partial list. Put `busy(e)` in any new catch of that kind.
+- Check it with the **Speed check** action (it prints an error's own words).

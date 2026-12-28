@@ -167,9 +167,23 @@ function edgeKey(url, path) {
 // changing them are signed in, and they are few, so they read them live; the
 // anonymous traffic the cache exists for still gets the cached copy.
 const PER_RIDER = { "/api/summary": 1, "/api/rides-all": 1, "/api/rides-packed": 1, "/api/rankings-all": 1 };
+// Since 2026-12-28 they share the minute-old copy too: read live by every signed-in page,
+// these four are most of what tips the database into "D1 DB is overloaded. Too many
+// resources consumed within a 10 second window", which was an error to whoever came next.
+// The 285 cannot come back: for ten minutes after a change that rider asks no-cache, which
+// still reads live, and a signed-in answer is no-store (forReader), so no browser keeps it.
+function forReader(request, res) {
+  if (!PER_RIDER[new URL(request.url).pathname] || !request.headers.get("cookie")) return res;
+  const h = new Headers(res.headers); h.set("cache-control", "no-store");
+  return new Response(res.body, { status: res.status, headers: h });
+}
+// A question that failed because the database is busy, not because a table is missing:
+// passed on, never answered with a guess. (/api/summary once came back a third short.)
+function busy(e) {
+  if (/overloaded|too many|timed? ?out|timeout|connection lost|reset|internal error/i.test(String(e && e.message || e))) throw e;
+}
 function edgeUsable(request) {
   if (typeof caches === "undefined" || !caches.default) return false;
-  if (PER_RIDER[new URL(request.url).pathname] && request.headers.get("cookie")) return false;
   const cc = (request.headers.get("cache-control") || "") + " " + (request.headers.get("pragma") || "");
   // max-age=0 is what fetch(..., {cache:"no-cache"}) sends: "check it is still right".
   return !/no-cache|no-store|max-age=0/i.test(cc);
@@ -194,12 +208,27 @@ async function edgeGet(request) {
   try { return (await caches.default.match(edgeKey(request.url))) || null; }
   catch (e) { return null; }
 }
+// Stored even when the asker wanted a live answer: that one is the freshest there is. And a
+// second copy for a day (?last), read only when the database is too busy to answer.
 function edgePut(ctx, request, response) {
-  if (edgeUsable(request)) {
-    try { ctx.waitUntil(caches.default.put(edgeKey(request.url), response.clone())); }
-    catch (e) { /* not cacheable here; the answer is still correct */ }
+  if (typeof caches !== "undefined" && caches.default) {
+    try {
+      ctx.waitUntil(caches.default.put(edgeKey(request.url), response.clone()));
+      const h = new Headers(response.headers); h.set("cache-control", "public, max-age=86400");
+      ctx.waitUntil(caches.default.put(lastKey(request.url), new Response(response.clone().body, { status: 200, headers: h })));
+    } catch (e) { /* not cacheable here; the answer is still correct */ }
   }
-  return response;
+  return forReader(request, response);
+}
+function lastKey(url) { return new Request(edgeKey(url).url + "?last", { method: "GET" }); }
+async function edgeLast(request) {
+  if (typeof caches === "undefined" || !caches.default) return null;
+  try {
+    const hit = await caches.default.match(lastKey(request.url));
+    if (!hit) return null;
+    const h = new Headers(hit.headers); h.set("cache-control", "no-store"); h.delete("etag");
+    return new Response(hit.body, { status: 200, headers: h });
+  } catch (e) { return null; }
 }
 // Every list, not only the one the write touched: a merge moves a coaster and a
 // park in the same breath, and working out which entries a given write could
@@ -867,7 +896,7 @@ async function doubleRows(env, tail, bind) {
     try {
       const st = env.DB.prepare(tail(q));
       return (await (bind.length ? st.bind(...bind) : st).all()).results;
-    } catch (e) { /* the older shape, or nothing at all */ }
+    } catch (e) { busy(e); /* the older shape, or nothing at all */ }
   }
   return null;
 }
@@ -896,7 +925,7 @@ async function getCoasters(env) {
     // the others as xmodels, so it is listed under each model's page. Absent
     // on every other ride, and on all of them before the migration.
     const extra = await env.DB.prepare("SELECT coaster_id, model FROM coaster_models ORDER BY coaster_id, model").all()
-      .then(r => r.results).catch(() => []);
+      .then(r => r.results).catch((e) => { busy(e); return []; });
     if (extra.length) {
       const byId = new Map(out.map(c => [c.id, c]));
       for (const x of extra) {
@@ -906,6 +935,7 @@ async function getCoasters(env) {
     }
     return out;
   } catch (e) {
+    busy(e);
     const { results } = await env.DB.prepare("SELECT * FROM coasters ORDER BY id").all();
     return results.map(coasterRow);
   }
@@ -945,10 +975,10 @@ async function getAliases(env) {
     env.DB.prepare("SELECT coaster_id, former_name, note, added FROM coaster_aliases").all(),
     env.DB.prepare("SELECT park, former_name FROM park_aliases").all(),
     // Which coasters were at a fair in which years (688-fair-lineups.sql), for that fair's page.
-    env.DB.prepare("SELECT fair, name, operator, coaster_id, years, partial FROM fair_lineups ORDER BY fair, name, operator").all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT fair, name, operator, coaster_id, years, partial FROM fair_lineups ORDER BY fair, name, operator").all().catch((e) => { busy(e); return { results: [] }; }),
     // The fairs each fair operator works (299-fair-events.sql), so searching a
     // fair finds who runs it. Empty until that migration has run.
-    env.DB.prepare("SELECT operator, fair, place, years FROM fair_events ORDER BY operator, fair").all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT operator, fair, place, years FROM fair_events ORDER BY operator, fair").all().catch((e) => { busy(e); return { results: [] }; }),
   ]);
   return {
     // Only a rename recorded WITH its real date carries one ("renamed"); the
@@ -1034,7 +1064,7 @@ async function claimedSlugs(env) {
     const { results } = await env.DB.prepare(
       "SELECT slug FROM accounts WHERE slug IS NOT NULL").all();
     return new Set(results.map(r => r.slug));
-  } catch (e) { return null; }
+  } catch (e) { busy(e); return null; }
 }
 
 // `about` (migration 670): '2019' or '2019-06' on a ride whose day nobody knows. `d`
@@ -1075,8 +1105,8 @@ async function getSummary(env) {
   // seconds, a quarter of a second of it the counting).
   const usersP = getUsers(env), DP = doubleCounts(env),
         rkP = env.DB.prepare("SELECT user_slug AS s, COUNT(*) AS n FROM rankings GROUP BY user_slug").all()
-          .then(r => r.results).catch(() => []);   // no rankings table: nobody has ranked anything
-  usersP.catch(() => {});   // awaited below; not an unhandled one if the count fails first
+          .then(r => r.results).catch((e) => { busy(e); return []; });   // no rankings table: nobody has ranked anything
+  [usersP, DP, rkP].forEach(p => p.catch(() => {}));   // awaited below; not unhandled if the count fails first
   // A relocated ride is one credit wherever it was ridden (023-same-ride.sql),
   // so the count is of distinct CREDIT KEYS, not coaster ids. Before the
   // migration there is nothing to collapse and the plain count is the answer.
@@ -1087,6 +1117,7 @@ async function getSummary(env) {
       "FROM rides r JOIN coasters c ON c.id = r.coaster_id " +
       "LEFT JOIN same_ride sr ON sr.coaster = r.coaster_id GROUP BY r.user_slug").all()).results;
   } catch (e) {
+    busy(e);
     rc = (await env.DB.prepare(
       "SELECT r.user_slug AS s, COUNT(DISTINCT r.coaster_id) AS credits, COUNT(*) AS n " +
       "FROM rides r JOIN coasters c ON c.id = r.coaster_id GROUP BY r.user_slug").all()).results;
@@ -1151,6 +1182,7 @@ async function getUsers(env) {
     return results.map(u => ({ slug: u.slug, name: u.name, avatar: u.avatar || null,
                                created: u.created || null, claimed: own(u.slug) }));
   } catch (e) {
+    busy(e);
     const { results } = await env.DB.prepare("SELECT slug, name FROM users ORDER BY name").all();
     return results.map(u => ({ slug: u.slug, name: u.name, claimed: own(u.slug) }));
   }
@@ -3842,7 +3874,7 @@ async function fairsOf(env, slug) {
   try {
     const { results } = await env.DB.prepare("SELECT d, operator, fair FROM visit_fairs WHERE user_slug = ? ORDER BY d, operator").bind(slug).all();
     return results.map((r) => [r.d, r.operator, r.fair]);
-  } catch (e) { return []; }
+  } catch (e) { busy(e); return []; }
 }
 // `want`: { operator: fair or null }. Only a fair the site knows, and only for an
 // operator they have rides with on that date. Returns the date's { operator: fair } after.
@@ -4616,7 +4648,7 @@ async function getRankings(env, slug) {
     env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first(),
     env.DB.prepare("SELECT coaster_id, pos FROM rankings WHERE user_slug = ? ORDER BY pos").bind(slug).all(),
     env.DB.prepare("SELECT id FROM accounts WHERE slug = ?").bind(slug).first()
-      .catch(() => null)]);   // accounts table not there yet: nothing is claimed
+      .catch((e) => { busy(e); return null; })]);   // accounts table not there yet: nothing is claimed
   if (!u) return null;
   // `claimed` drives the page's read-only mode. Without it /rankings had no way
   // to know whose list it was showing, so it offered drag handles and a Save
@@ -5015,7 +5047,7 @@ export default {
       // database for a list already sitting at the edge (2026-12-28, speed).
       if (request.method === "GET" && EDGE_CACHED[path]) {
         const hit = await edgeGet(request);
-        if (hit) return notModified(request, hit);
+        if (hit) return forReader(request, notModified(request, hit));
       }
       // Who is signed in, resolved once for the whole request. Skipped entirely
       // when there is no cookie, so the public read paths — which is most
@@ -5095,19 +5127,19 @@ export default {
         return json(await parkDaysArchive(env, from, who.length ? who : null), 200, keep);
       }
       if (request.method === "GET" && path === "/api/summary") {
-        return edgePut(ctx, request, json({ users: await getSummary(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
+        return edgePut(ctx, request, json({ users: await getSummary(env) }, 200, SUMMARY_CACHE));
       }
       // /api/rides-all: every rider's log in one answer, same row shape as
       // /api/rides/:slug. For the everyone view of /count.
       if (request.method === "GET" && path === "/api/rides-all") {
-        return edgePut(ctx, request, json({ riders: await getAllRides(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
+        return edgePut(ctx, request, json({ riders: await getAllRides(env) }, 200, SUMMARY_CACHE));
       }
       // The same, packed (2026-12-28): each rider's rides grouped by day,
       // p: [[day or null, [coaster, ...]], ...], in the same order. At 110,000
       // rides the list above had reached 510 KB zipped; this is about 120.
       // app.js fetchAllRides unpacks it. No ride ids: nothing read them.
       if (request.method === "GET" && path === "/api/rides-packed") {
-        return edgePut(ctx, request, json({ riders: packRides(await getAllRides(env)) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
+        return edgePut(ctx, request, json({ riders: packRides(await getAllRides(env)) }, 200, SUMMARY_CACHE));
       }
       // /api/park-riders?park=<name>: for one park, who has ridden each coaster
       // and how many times. { riders: { <coasterId>: [{slug,name,n}] } }.
@@ -5127,7 +5159,7 @@ export default {
         return json({ snapshot: snap }, 200, { "cache-control": "public, max-age=600" });
       }
       if (request.method === "GET" && path === "/api/rankings-all") {
-        return edgePut(ctx, request, json({ rankings: await getAllRankings(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
+        return edgePut(ctx, request, json({ rankings: await getAllRankings(env) }, 200, SUMMARY_CACHE));   // (forReader: no-store to a signed-in one)
       }
       if (request.method === "GET" && path === "/api/coaster-riders") {
         const ids = (url.searchParams.get("ids") || "").split(",").map(Number).filter((n) => n > 0).slice(0, 50);
@@ -7776,6 +7808,11 @@ export default {
 
       return err(404, "no such endpoint");
     } catch (e) {
+      // The database too busy: a shared list goes out as it last was, not as an error.
+      if (request.method === "GET" && EDGE_CACHED[path]) {
+        const last = await edgeLast(request);
+        if (last) return last;
+      }
       return err(500, String(e && e.message || e));
     }
   }

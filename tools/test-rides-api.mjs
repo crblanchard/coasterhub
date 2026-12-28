@@ -2981,15 +2981,17 @@ async function main() {
   // which is the other half of the contract.
   console.log("\nThe edge cache on /api/coasters");
   {
-    const store = new Map();
+    const store = new Map(), last = new Map();   // last: the day-long copies for a busy database
+    const at = (u) => u.endsWith("?last") ? last : store;
     let hits = 0;
     globalThis.caches = { default: {
       async match(req) {
-        const r = store.get(req.url);
+        const r = at(req.url).get(req.url);
         if (!r) return undefined;
         hits++; return r.clone();
       },
-      async put(req, res) { store.set(req.url, res); },
+      async put(req, res) { if (/no-store/.test(res.headers.get("cache-control") || "")) return;   // as Cloudflare does
+        at(req.url).set(req.url, res); },
       async delete(req) { return store.delete(req.url); },
     } };
     // waitUntil is a no-op in this harness, so a put would never be awaited —
@@ -3048,6 +3050,31 @@ async function main() {
       r = await get(db, "/api/coasters");
       check("so the next anonymous read is the live list again",
         r.coasters.length === before + 2, r.coasters.length + " coasters");
+
+      // The shared per-rider lists: a signed-in reader takes the minute-old copy, but not
+      // when asking for a live one, and is told not to keep it (2026-12-28).
+      const raw = async (env, headers) => {
+        const res = await worker.fetch(new Request("https://coasterhub.org/api/summary", { headers }), env, cctx);
+        await settle(); return res;
+      };
+      const good = { DB: new FakeD1(db), ADMIN_PASSWORD: PW };
+      const down = { DB: { prepare() { const no = async () => { throw new Error("D1_ERROR: D1 DB is overloaded."); };
+        const q = { bind: () => q, all: no, first: no, run: no }; return q; } }, ADMIN_PASSWORD: PW };
+      let s1 = await raw(good, { cookie });
+      check("a signed-in summary says not to keep it", s1.headers.get("cache-control") === "no-store", s1.headers.get("cache-control"));
+      const riders = (await s1.json()).users.length; hits = 0;
+      s1 = await raw(good, { cookie });
+      check("the next signed-in one is the edge copy, still not to be kept",
+        hits === 1 && s1.headers.get("cache-control") === "no-store", hits + " hits");
+      hits = 0; await raw(good, { cookie, "cache-control": "no-cache" });
+      check("one that asks for a live answer gets it", hits === 0, hits + " hits");
+      s1 = await raw(down, { cookie, "cache-control": "no-cache" });
+      check("a busy database gives the last good answer, whole",
+        s1.status === 200 && (await s1.json()).users.length === riders, s1.status + "");
+      last.clear(); store.clear();
+      s1 = await raw(down, {});
+      check("...and with no copy at all, an error and nothing stored",
+        s1.status === 500 && !store.size && !last.size, s1.status + "");
     } finally {
       delete globalThis.caches;
     }
