@@ -1629,8 +1629,7 @@ function wireAdders(){
     // merge-versus-delete and /edit — true, and none of it is a decision the
     // person tapping OK is making. What they can get wrong is adding something
     // that is already here under another name, so that is all it asks.
-    if(!confirm('Add "'+name+'" to '+park+' in the shared coaster list?'
-      +' Only add a ride here if it does not already exist in the database.')) return;
+    if(!confirm('Add "'+name+'" to '+park+' on Coaster Hub?\n\nIf it\u2019s already here under another name, use that one instead.')) return;
     $('nc_save').disabled=true;
     api('POST','/api/coaster',{name:name,park:park,type:type}).then(function(r){
       var c={id:r.id,name:name,park:park,type:type,laps:1};

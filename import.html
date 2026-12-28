@@ -108,7 +108,7 @@
   .psug button:first-child{border-top:0}
   .psug button:hover{background-color:var(--panel)}
   .psug small{color:var(--muted);font-size:.78rem;margin-left:6px}
-  .irow input[type=text].unknown{border-color:var(--bad)}
+  .irow input[type=text].unknown{border-color:var(--accent2)}
   .fixbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 15px;
     border-bottom:1px solid var(--line);color:var(--muted);font-size:.84rem}
   .fixbar button{padding:6px 11px;font-size:.8rem}
@@ -1445,7 +1445,7 @@ function fixRow(p,why){
     // heading that names the wrong park, or a coaster that has since moved.
     r.alts=first(findAnywhere(p.name).list.filter(function(c){ return c.park!==park; }));
     var mates=wordMates(p.name,park);
-    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'not in our database yet';
+    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'new to us';
     return r;
   }
   var g=findAnywhere(p.name);
@@ -1456,7 +1456,7 @@ function fixRow(p,why){
   } else if(g.list.length){
     r.why=g.how==='exact'?(g.list.length+' parks have one'):'is this it?';
   } else {
-    r.why=p.park?'park not in our database yet':'no park on that line';
+    r.why=p.park?'we don\u2019t have this park yet':'which park is it at?';
   }
   return r;
 }
@@ -1768,11 +1768,13 @@ function refreshFix(i){
 }
 function renderReview(){
   var R=ROWS, h='';
+  // Kindly put: a ride we lack is the rider's find, not a line waiting on us (Carter, 2026-12-28: "make it feel natural").
+  // Nothing puts it on their count later by itself, so never say it will.
   // What needs a hand comes first (Carter, 2026-12-25: 1-5 of the clean-up).
   var nf=pendingFix(), nd=R.fix.filter(function(r){ return r.dup; }).length;
-  if(nf) h+=bucket('b_fix','warn',nf,'Pending','not in our database yet',
-      '<div class="fixbar">These aren\u2019t in our database yet. We\u2019ll review each one and match it or add it. See yours? Pick it and it goes in now. '
-      +'Not listed? Type its park, then choose “+ Add” at the bottom of the ride list.'
+  if(nf) h+=bucket('b_fix','',nf,'New to us','you found '+(nf===1?'one':'some')+' we don\u2019t have yet',
+      '<div class="fixbar">Thanks for these! If a ride is here under another name, pick it from the list. '
+      +'If not, choose “+ Add” at the bottom of the list. Not sure? Leave it and we\u2019ll look into it.'
       +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
       +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
   if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','what you wrote is in quotes',
@@ -1786,7 +1788,7 @@ function renderReview(){
       R.fix.map(function(r,i){return r.dup?fixHtml(r,i):'';}).join(''), false);
   if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Already in the count','nothing to add',
       R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''), false);
-  if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','left out, pending our review',
+  if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','add the park to your list and '+(R.skipped.length===1?'it':'they')+' can go in',
       R.skipped.map(function(r,i){return rowHtml(r,i,'skipped');}).join(''), false);
   $('buckets').innerHTML=h;
   $('buckets').querySelectorAll('.bhead').forEach(function(b){
@@ -1816,7 +1818,7 @@ function setFixPark(r,park,typed){
                             :(hit.how==='exact'?'matched at '+park:hit.how))
              :(r.alts.length?'not at '+park:'pick one from '+park);
   } else {
-    r.why=typed?'park not in our database yet':'no park yet';
+    r.why=typed?'we don\u2019t have this park yet':'which park is it at?';
   }
 }
 
@@ -1886,7 +1888,7 @@ function wireFix(box){
       r.c=c||null;
       if(c){ r.park=c.park; r.pick=!OWNED[c.id]||planOf(c,r.lines).rides>0; FIXES[r.key]=c.id;
              r.why=OWNED[c.id]?'already in the count':'picked by hand'; }
-      else { r.pick=false; delete FIXES[r.key]; r.why=r.park?'pick one from '+r.park:'no park yet'; }
+      else { r.pick=false; delete FIXES[r.key]; r.why=r.park?'pick one from '+r.park:'which park is it at?'; }
       refreshFix(i);
     };
   });
@@ -1906,8 +1908,7 @@ function wireFix(box){
 function addMissing(r,i,sel){
   var name=r.src.name.trim(), park=newParkFor(r), known=findPark(park);
   if(known) park=known;
-  var ask='Add "'+name+'" to '+park+(known?'':' (a new park)')+' in the shared coaster list?'
-    +' Only add it if it is not already on the site under another name.';
+  var ask='Add "'+name+'" to '+park+(known?'':' (a new park)')+' on Coaster Hub?\n\nIf it\u2019s already here under another name, pick that one instead.';
   if(!confirm(ask)){ sel.value=r.c?String(r.c.id):''; return; }
   sel.disabled=true;
   var step=known?Promise.resolve():api('PUT','/api/park',{name:park,region:null}).then(function(){
@@ -1917,7 +1918,7 @@ function addMissing(r,i,sel){
     COASTERS.push(c);
     indexData();
     r.park=park; r.typed=''; r.c=c; r.pick=true; FIXES[r.key]=c.id;
-    r.why='added to the site. “Add to count” below puts it on '+(ME?'your':'their')+' count';
+    r.why='added, thank you! “Add to count” below puts it on '+(ME?'your':'their')+' count';
     refreshFix(i);
     // On the count straight away (Carter, 2026-12-26: "so many people add coasters then
     // dont put them on their counts"). A line with days or numbers waits for the button,
@@ -1928,7 +1929,7 @@ function addMissing(r,i,sel){
     return api('POST','/api/credit',{user:rider,coaster_id:c.id}).then(function(){
       if($('rider').value!==rider) return;
       OWNED[c.id]=true; HAVE[c.id]={n:1,days:{}}; r.pick=false;
-      r.why='added to the site and '+(ME?'your':'their')+' count'; refreshFix(i);
+      r.why='added to Coaster Hub and '+(ME?'your':'their')+' count, thank you!'; refreshFix(i);
     },function(){});
   }).catch(function(e){
     r.why='could not add it: '+e.message; refreshFix(i);
@@ -1979,7 +1980,7 @@ function tally(){
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=ORDER==='yes'?rankIds().length:0;
-  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' pending'):'');
+  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' new'):'');
   $('rk_yes').setAttribute('aria-pressed',ORDER==='yes'); $('rk_no').setAttribute('aria-pressed',ORDER==='no');
   $('rankn').textContent=ORDER==='yes'?rk+' ride'+(rk===1?'':'s')+' will be ranked in this order':'It can be saved as your ranking too.';
   $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
@@ -2070,8 +2071,7 @@ function saveCredits(after, asked){
       (ME?'your':$('rider').options[$('rider').selectedIndex].text+"'s")+" count?\n\n"+
       (!sm.dated?'They go in without dates, which is right for a list built from memory.'
         :und?pl(sm.dated,'ride')+' with a date, '+und.toLocaleString()+' without.':'All with their dates.')+
-      (left?('\n\n'+left+' line'+(left===1?'':'s')+' with no ride picked won\u2019t go in yet. We have them to look through. '
-             +'They stay on screen — nothing is lost if you cancel and finish them first.'):''))) return;
+      (left?('\n\n'+left+' more '+(left===1?'is':'are')+' new to us and '+(left===1?'stays':'stay')+' on screen, so you can pick or add '+(left===1?'it':'them')+' after.'):''))) return;
   $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Adding…';
   clearTimeout(KEEP_T); keepList('saving');
   var added=0, last=null, tries=0;

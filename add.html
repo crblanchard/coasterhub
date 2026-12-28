@@ -516,8 +516,7 @@ function saveCoaster(){
   // merge-versus-delete and /edit — true, and none of it is a decision the
   // person tapping OK is making. What they can get wrong is adding something
   // that is already here under another name, so that is all it asks.
-  if(!confirm('Add "'+name+'" to '+park+' in the shared coaster list?'
-    +' Only add a ride here if it does not already exist in the database.')) return;
+  if(!confirm('Add "'+name+'" to '+park+' on Coaster Hub?\n\nIf it\u2019s already here under another name, use that one instead.')) return;
 
   $('c_save').disabled=true; $('c_msg').textContent='Adding…';
   var mine=$('c_mine') && $('c_mine').checked && ME && ME.slug;
