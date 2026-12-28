@@ -6729,6 +6729,12 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   Europe and elsewhere (693): `research/fair-lineups-world.tsv`. **klassik.onride.de** is the source to go back to: `editorial.php?mode=funfairs&where=germany`
   (or `europe`, `world`) lists 2,300+ fairs, each fair's page (`?f=N`) links one forum thread per year ("Beschickung"), and the thread holds the full ride list.
   38 big ones are read; the rest are open. `node tools/fair-status.mjs` prints the list of fairs that are complete, semi, started or empty.
+  2026-12-28 (722): 41 more read (Annakirmes, Kleinmesse, Heinerfest, Neuss, Karlsruhe, Urfahr, Hilaria ...), 144 fairs in all, 890 rows. The list page's orange links are NOT the
+  big fairs (they are the ones with a coming date): pick by town and name. The reader takes a fair's page, its yearly threads, the newest list of 12+ lines; "full" needs 16+.
+  Read with nothing usable: Luzerner Herbstmesse, Dortmund, Koblenz, Saarbrücken, Dijon. Rouen and Braunschweig have rows in the .tsv but no operator of ours, so no page yet.
+  Who owned a ride when (Star World = Höllenblitz, Feuer + Eis, Kuddel der Hai, Berg & Tal ...) is in 722's comments. Still untied, no row on the site: Wilde Maus (Kinzler),
+  Racing Coaster (Hartmann), X-Racer and Katz & Maus (Klünder), Crazy Mouse (Janßen), Katz & Maus (FTE Ahrend), Happy Coaster (Krug), Spinning Mouse (Boos).
+  An operator's page links each of its fairs: the by-year page, else /fairs?q= (Carter: "Links to each fair here").
   The **Fair tracker** (fairs by season, full/some/missing) is at the bottom of /admin only (Carter, 2026-12-27: "make it only in /admin, we will look later").
   `fair-full-years.json` holds the fair-years whose whole ride list was read; add to it when another full list goes in.
   **Which fair a visit was at** (Carter, 2026-12-27: "it will say fair not fair operator"): `visit_fairs` (695), one row per rider + date + operator, beside the
