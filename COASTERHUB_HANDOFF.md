@@ -7750,5 +7750,5 @@ the same ride's right entry). Archive: "before 733 bedholm to 2213". The extras 
 word for word on their own pasted list (import_lists), not made by the matcher. 734 merged one of them, Fils du
 Dragon (7939), into Fort des Pirates (855), its later name: 2,212.
 735: 18 more of that import's coasters merged into the rows we already had (Carter: yes). Archive: "before 735
-bedholm duplicates". Greenland's two are now Milky Way (Blue) and (Pink), today's sides; Betty's Beehive Coaster is
+bedholm duplicates". Greenland's two stay Milky Way (Fujin) and (Raijin) (737; Carter: "should be good names"); Betty's Beehive Coaster is
 Busy Bee Coaster; Suoi Tien follows Carter's screenshot, with the closed Mini Roller Coaster (Old) and Skyrush (soon).
