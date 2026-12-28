@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-28T20:51:58Z",
-      "text": "Bonus rides carry a small + beside their name, and coasters can be filtered to the ones under construction. Also: open a visit to tap through to its park, fairs come up first in search."
+      "at": "2026-12-28T21:07:21Z",
+      "text": "Bonus rides carry a small + beside their name, and fairs come up first in search. Also: a \"fair\" search on Credits finds every fair ride, and a moved coaster lists its latest stop first."
     },
     {
       "at": "2026-12-28T08:27:36Z",

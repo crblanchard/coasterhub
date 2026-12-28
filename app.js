@@ -3777,10 +3777,15 @@
       // "(2018–now)" (Carter, 2026-12-02).
       var a = yr0(x), nowY = String(new Date().getFullYear());
       var b = x.closed ? (String(x.closed) === "?" ? "?" : String(x.closed).slice(0, 4)) : a === nowY ? "" : "now";
-      var span = !a ? "" : (!x.closed && a > nowY) ? "opening " + a : yearSpan(a, b);
+      var span = !a ? "" : (!x.closed && a > nowY) ? "opening " + a : a === b ? a : yearSpan(a, b);
       var t = '<a href="' + E(coasterHref(x)) + '">' + E(x.name) + '</a> at <a href="' + E(parkHref(x.park)) + '">' + E(x.park) + '</a>' + (span ? ' <span class="nw">(' + E(span) + ')</span>' : '');
-      (yr0(c) && a && a > yr0(c) ? then : was).push(t);
+      (yr0(c) && a && a > yr0(c) ? then : was).push({ a: a, b: b === "now" || (!b && a) ? "9999" : b === "?" ? "" : b, t: t });
     });
+    // Formerly: the latest stop first (Carter, 2026-12-28), one with no dates last.
+    // Later: in the order it went there.
+    was.sort(function (x, y) { return (y.a || y.b).localeCompare(x.a || x.b) || y.b.localeCompare(x.b); });
+    then.sort(function (x, y) { return x.a.localeCompare(y.a); });
+    was = was.map(function (x) { return x.t; }); then = then.map(function (x) { return x.t; });
     var join = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
     var movedLine = (was.length || then.length) ? (was.length ? '<p class="fwas">Formerly ' + join(was) + '.</p>' : '') + (then.length ? '<p class="fwas">Later ' + join(then) + '.</p>' : '') : '';
     if (!info.length && !nums.length && !mine.length) return '<p class="facts none">No stats on file yet</p>' + (link ? '<div class="fgo">' + link + '</div>' : '');
