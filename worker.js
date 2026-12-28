@@ -805,7 +805,8 @@ function coasterRow(r) {
   if (r.same != null) o.same = r.same;
   // A Möbius coaster (380-mobius-two-credits.sql): one track ridden from two
   // stations, so a rider may count it as two credits. Absent on the rest.
-  if (r.mobius) o.mobius = 1;
+  // 2 is a stand-up turned floorless (701), ticked one at a time.
+  if (r.mobius) o.mobius = r.mobius;
   // An optional credit (590-optional-credits.sql): most people don't count it,
   // so "Check all" skips it. Absent on the rest.
   if (r.optional) o.optional = 1;
@@ -826,9 +827,9 @@ function coasterRow(r) {
 // unticking the last one turns the default back off (381-mobius-default.sql).
 // Silent (empty) before 380; before 381, explicit ticks only.
 const DOUBLE_SQL =
-  "SELECT u.slug AS s, k.id AS c FROM users u JOIN coasters k ON k.mobius = 1 " +
+  "SELECT u.slug AS s, k.id AS c FROM users u JOIN coasters k ON k.mobius IN (1, 2) " +
   "LEFT JOIN double_credits d ON d.user_slug = u.slug AND d.coaster_id = k.id " +
-  "WHERE (d.two = 1 OR (d.two IS NULL AND u.mobius2 = 1)) " +
+  "WHERE (d.two = 1 OR (d.two IS NULL AND u.mobius2 = 1 AND k.mobius = 1)) " +
   "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = k.id)";
 const DOUBLE_SQL_380 =
   "SELECT d.user_slug AS s, d.coaster_id AS c FROM double_credits d JOIN coasters k ON k.id = d.coaster_id AND k.mobius = 1 " +
@@ -6625,7 +6626,8 @@ export default {
         try { c = await env.DB.prepare("SELECT mobius FROM coasters WHERE id = ?").bind(cid).first(); }
         catch (e) { return err(503, "run migrations/381-mobius-default.sql first"); }
         if (!c) return err(404, "no such coaster");
-        if (!c.mobius) return err(400, "only a Möbius coaster can count as two credits");
+        if (!c.mobius) return err(400, "this coaster can't count as two credits");
+        const conv = c.mobius === 2;   // a floorless conversion: only its own row changes
         // Ticking one is the rider's default for every Möbius coaster; a no
         // after that is remembered per coaster, and no ticks left at all
         // clears the default (see DOUBLE_SQL).
@@ -6634,15 +6636,18 @@ export default {
             const has = await env.DB.prepare("SELECT 1 FROM rides WHERE user_slug = ? AND coaster_id = ? LIMIT 1").bind(b.user, cid).first();
             if (!has) return err(400, "log the coaster first");
             await env.DB.batch([
-              env.DB.prepare("UPDATE users SET mobius2 = 1 WHERE slug = ?").bind(b.user),
+              ...(conv ? [] : [env.DB.prepare("UPDATE users SET mobius2 = 1 WHERE slug = ?").bind(b.user)]),
               env.DB.prepare("INSERT OR REPLACE INTO double_credits (user_slug, coaster_id, two) VALUES (?, ?, 1)").bind(b.user, cid),
             ]);
+          } else if (conv) {
+            await env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id = ?").bind(b.user, cid).run();
           } else {
             await env.DB.prepare("INSERT OR REPLACE INTO double_credits (user_slug, coaster_id, two) VALUES (?, ?, 0)").bind(b.user, cid).run();
-            if (!(await doublesOf(env, b.user)).length) {
+            const convs = (await env.DB.prepare("SELECT id FROM coasters WHERE mobius = 2").all()).results.map((r) => r.id);
+            if (!(await doublesOf(env, b.user)).some((id) => !convs.includes(id))) {
               await env.DB.batch([
                 env.DB.prepare("UPDATE users SET mobius2 = NULL WHERE slug = ?").bind(b.user),
-                env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ?").bind(b.user),
+                env.DB.prepare("DELETE FROM double_credits WHERE user_slug = ? AND coaster_id NOT IN (SELECT id FROM coasters WHERE mobius = 2)").bind(b.user),
               ]);
             }
           }

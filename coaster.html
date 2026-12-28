@@ -668,7 +668,11 @@ function youLine(me, mine){
         // by default; ticked, it is two credits in YOUR count and two places
         // on your own list, and still one everywhere global.
         // Ticking one ticks every Möbius coaster you have (worker DOUBLE_SQL).
-        +(C.mobius?'<label class="ydbl" title="One track, two stations: each ride covers half. Counted as two, it adds one to your count and takes two places on your list, for every Möbius coaster you have. Global lists still count it once.">'
+        // mobius 2 (701): a stand-up turned floorless, its own tick, never part of that default.
+        +(C.mobius===2?'<label class="ydbl" title="Most people count it once. Counted as two, it adds one to your count and takes two places on your list. Global lists still count it once.">'
+          +'<input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
+          +'<span>This was a stand-up coaster before it went floorless. Count it as two credits?</span></label>'
+        :C.mobius?'<label class="ydbl" title="One track, two stations: each ride covers half. Counted as two, it adds one to your count and takes two places on your list, for every Möbius coaster you have. Global lists still count it once.">'
           +'<input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
           +'<span>This is a Möbius coaster. Count it as two credits?</span></label>':'');
     } else {

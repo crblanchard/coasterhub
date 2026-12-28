@@ -3848,6 +3848,21 @@ async function main() {
     check("the stored ranking is still one place per coaster", JSON.stringify(r.data.order) === "[1,2]", JSON.stringify(r.data.order));
     r = await call(db, "PUT", "/api/double", { token: PW, body: { user: "cole", coaster_id: 2, on: true } });
     check("not for a coaster the rider has not logged", r.status === 400, JSON.stringify(r.data));
+    // mobius = 2, a stand-up turned floorless (701): only ever ticked by itself
+    {
+      const D = freshDb(), dbl = (id, on) => call(D, "PUT", "/api/double", { token: PW, body: { user: "carter", coaster_id: id, on } });
+      D.exec(`ALTER TABLE coasters ADD COLUMN mobius INTEGER; ALTER TABLE users ADD COLUMN mobius2 INTEGER;
+        CREATE TABLE IF NOT EXISTS double_credits (user_slug TEXT NOT NULL, coaster_id INTEGER NOT NULL, PRIMARY KEY (user_slug, coaster_id));
+        ALTER TABLE double_credits ADD COLUMN two INTEGER NOT NULL DEFAULT 1;
+        UPDATE coasters SET mobius = 1 WHERE id = 1; UPDATE coasters SET mobius = 2 WHERE id = 2;`);
+      let q = await dbl(1, true); check("a Möbius tick leaves a floorless conversion alone", q.data.doubles.join() === "1", JSON.stringify(q.data));
+      q = await dbl(2, true); check("a conversion is ticked by itself", q.data.doubles.join() === "1,2" && q.data.credits === 4, JSON.stringify(q.data));
+      q = await dbl(1, false); check("the Möbius default clears while a conversion stays ticked", q.data.doubles.join() === "2"
+        && !D.prepare("SELECT mobius2 FROM users WHERE slug = 'carter'").get().mobius2, JSON.stringify(q.data));
+      q = await dbl(2, false); check("a conversion unticks", q.data.doubles.length === 0 && q.data.credits === 2, JSON.stringify(q.data));
+      q = await dbl(2, true); check("a conversion never turns the Möbius default on", q.data.doubles.join() === "2", JSON.stringify(q.data));
+      q = await call(D, "GET", "/api/coasters"); check("the coaster list says which kind", q.data.coasters.find(c => c.id === 2).mobius === 2);
+    }
     // Edit undated ride count (PUT /api/undated)
     {
       const cnt = (w) => db.prepare("SELECT COUNT(*) AS n FROM rides WHERE " + w).get().n;
