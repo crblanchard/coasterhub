@@ -714,6 +714,23 @@ async function main() {
     check("...and an undecided one still goes",
       fresh.status === 200 && rows(dbr, "SELECT id FROM coasters WHERE id=3").length === 0, String(fresh.status));
 
+    // Approving a rider's add under a better name (2026-12-28)
+    {
+      const d = freshDb(), P = rows(d, "SELECT park FROM coasters WHERE id=3")[0].park;
+      d.exec("INSERT INTO coasters (id,name,park,type) VALUES (901,'Mystery Mien','" + P.replace(/'/g, "''") + "','Steel'),(902,'Taken Name','" + P.replace(/'/g, "''") + "','Steel')");
+      d.exec("INSERT INTO activity (at,kind,subject,detail) VALUES ('2026-12-28T00:00:00Z','coaster_added','Mystery Mien','{\"id\":901}')");
+      const ok = (name, id = 901) => call(d, "POST", "/api/admin/rider-add-review", { token: PW, body: { id, decision: "approve", name } });
+      let r = await ok("taken name");
+      check("a rename onto a name that park has is refused, nothing decided", r.status === 409 && rows(d, "SELECT name FROM coasters WHERE id=901")[0].name === "Mystery Mien"
+        && !(rows(d, "SELECT name FROM sqlite_master WHERE name='rider_add_reviews'").length && rows(d, "SELECT * FROM rider_add_reviews WHERE coaster_id=901").length), JSON.stringify(r.data));
+      r = await ok("  Mystery   Mine ");
+      check("approving renames it, its /updates line too, with no renamed row", r.status === 200 && r.data.renamed && rows(d, "SELECT name FROM coasters WHERE id=901")[0].name === "Mystery Mine"
+        && rows(d, "SELECT subject FROM activity WHERE kind='coaster_added' AND json_extract(detail,'$.id')=901")[0].subject === "Mystery Mine" && !rows(d, "SELECT * FROM activity WHERE kind='coaster_renamed'").length, JSON.stringify(r.data));
+      check("the typed name is kept for search only", JSON.stringify(rows(d, "SELECT former_name, note FROM coaster_aliases WHERE coaster_id=901")) === '[{"former_name":"Mystery Mien","note":"search"}]');
+      r = await ok("Mystery Mine", 902); check("nor can another take it after", r.status === 409);
+      r = await call(d, "POST", "/api/admin/rider-add-review", { body: { id: 901, decision: "approve", name: "X" } }); check("admins only", r.status === 401 || r.status === 403, String(r.status));
+    }
+
     // Sources review: a rider's add is listed with who has it; a busy database is
     // an error, never an empty list ("0, all clear" hid 21 of them, 2026-12-24)
     const dbq = freshDb();

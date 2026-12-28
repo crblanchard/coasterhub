@@ -7606,6 +7606,8 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 - Updates: saved as a `rides` row with `about` in place of `date` ("logged 4 rides at Disneyland in 2009"), so foldDays merges it
   into the rider's sitting. The day count leaves it out.
 - It replaces a lone undated tick like a dated ride does; a later day never replaces it; "Change ride count" and Merge leave it alone.
+- **Data review renames** (Carter, 2026-12-28: "let me rename the suggested coasters"): Added by riders has a Name box saved by Approve; the coasters-to-add tab has one on every card.
+  The rider's spelling becomes a 'search' alias, never a shown former name, and the add's own /updates row is corrected instead of adding a "renamed" one.
 - **Keltan's 22 that should be 24** (2026-12-27): two 2026 firsts still had an undated tick. A coaster that only opened this year now counts as new anyway (profile.html `isNew`).
   Stunt Pilot's tick stayed because the day was logged as 2027-07-21, too late for the swap; /api/rides and moving a day now refuse a day still to come (`notYet`, not for imports).
 - **667's swap is why the 63 was so high:** 46 of Keltan's new-for-2026 had an undated tick, taken out when they logged 2026 days.

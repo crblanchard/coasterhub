@@ -102,6 +102,7 @@
   .facts1{display:block;margin:3px 0 0;font-size:.82rem;color:var(--fg);font-variant-numeric:tabular-nums}
   .facts1.none{color:var(--muted);font-style:italic}
   .mdc .mdrow,.ra .mdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
+  .ra-name{display:flex;align-items:center;gap:8px;flex:1 1 100%;font-size:.82rem;color:var(--muted)}
   .ra .mdrow[hidden],.ra .ra-any[hidden]{display:none}
   .ra .mdrow select,.ra .mdrow input{flex:1 1 220px;max-width:420px;min-width:0;font-family:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background-color:var(--well);color:var(--fg)}
   .mdc .md-in{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--fg)}
@@ -311,7 +312,7 @@ const TABS = {
   // Coasters riders added with Add (Carter, 2026-12-02): approve leaves it,
   // reject deletes it (and the credit, from whoever logged it).
   riderAdds: { t: 'Added by riders', h: 'Coasters riders added themselves',
-    p: 'Every coaster a rider put on the list with Add, newest first. Approve leaves it as it is (fix its details on its page with Edit) and takes it off this list; Merge is for one the site already has: everyone&rsquo;s credits, rankings and dates move to the right coaster and this one goes. Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
+    p: 'Every coaster a rider put on the list with Add, newest first. Fix the name in the box if it needs it, then Approve takes it off this list (its other details are on its page, under Edit); Merge is for one the site already has: everyone&rsquo;s credits, rankings and dates move to the right coaster and this one goes. Reject deletes it, and the credit goes from everyone who logged it. Adds made on 1 December didn&rsquo;t record who made them, so those show who has it saved instead.',
     f: [['', 'All'], ['bare', 'Name only (no manufacturer or dates)']] },
   nosource: { t: 'Needs a source', h: 'Coasters still missing stats',
     p: 'Stats that are blank and no open source has. Most-ridden first. &ldquo;Name only&rdquo; shows every coaster that is just a name, with no manufacturer, opening date or stats, ridden or not. Add them to Coasterpedia or Wikidata, citing a park page or news article, and they arrive here on the next Monday refresh.',
@@ -572,7 +573,8 @@ const VIEW = {
       }).join('') + '</div>',
   adds: list => '<div class="cards">' + list.map((a, i) => (i === 0 || list[i - 1].park !== a.park ? parkHead(a.park) : '') + '<div class="card addc" data-k="' + esc(akey(a)) + '"><div class="one">'
       + '<label class="tick"><input type="checkbox" class="add-tick"' + (ticked(a) ? ' checked' : '') + '> <b>' + esc(RENAME[akey(a)] || qName(a.name)) + '</b></label>'
-      + (latin(a.name) ? '' : ' <span class="chip bad">not in English</span> <input class="add-rename" placeholder="English name" value="' + esc(RENAME[akey(a)] || '') + '">')
+      + (latin(a.name) ? '' : ' <span class="chip bad">not in English</span>')
+      + ' <input class="add-rename" maxlength="120" aria-label="Name to add it under" placeholder="' + (latin(a.name) ? 'Add under another name' : 'English name') + '" value="' + esc(RENAME[akey(a)] || '') + '">'
       + '<small>' + esc(a.park) + (a.fair ? ' · travelling fair' : '') + (a.status ? ' · ' + esc(a.status) : '') + '</small>'
       + factLine(a.facts)
       + '<div class="why">' + a.refs.filter(r => LINK[r.source]).map(r => '<a class="go" href="' + LINK[r.source](r.ref) + '" target="_blank" rel="noopener">' + (SRC[r.source] || r.source) + ' ↗</a>').join(' · ')
@@ -616,7 +618,8 @@ const VIEW = {
     + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
     + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
     + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'not in their credits yet (they may still be importing)') + '</small>'
-    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>Approve</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button><button type="button" class="ghost sm" data-rano>Reject</button></div>'
+    + '<div class="mdrow"><label class="ra-name">Name <input class="ra-nm" maxlength="120" value="' + esc(RANAME[x.id] || x.name) + '"></label></div>'
+    + '<div class="mdrow"><button type="button" class="btn sm" data-raok>' + (RANAME[x.id] ? 'Rename and approve' : 'Approve') + '</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button><button type="button" class="ghost sm" data-rano>Reject</button></div>'
     + '<div class="mdrow ramerge" hidden></div></div>').join('') + '</div>',
   nosource: list => '<div class="tbl-wrap"><table><thead><tr><th>Coaster</th><th>Missing</th><th class="num">Riders</th><th>Find it</th></tr></thead><tbody>' + list.map(r =>
     '<tr><td class="nm">' + coaster(r) + '</td><td class="todo">' + (r.bare ? '<span class="chip">name only</span> everything' : r.missing.map(f => NAMES[f].toLowerCase()).join(', ')) + (r.sources.length ? '' : ' <span class="chip">no open source</span>') + '</td><td class="num">' + r.riders + '</td><td class="todo">'
@@ -755,6 +758,7 @@ document.addEventListener('click', e => {
 // Ticks on New coasters: on by default unless the name isn't in English (needs
 // one first) or only OpenStreetMap has it (often not a coaster).
 const UNTICK = new Set(), TICK = new Set(), RENAME = {};
+var RANAME = {};   // rider adds: coaster id -> the name typed over theirs
 const akey = a => a.park + '|' + a.name;
 const latin = n => !/[^\u0000-\u024F\u1E00-\u1EFF\u2010-\u2027\u20AC]/.test(n || '');
 const ticked = a => { const k = akey(a); if (UNTICK.has(k)) return false; if (TICK.has(k)) return true;
@@ -765,7 +769,10 @@ document.addEventListener('change', e => {
   const card = e.target.closest('.addc'); if (!card) return;
   const k = card.dataset.k;
   if (e.target.classList.contains('add-tick')) { (e.target.checked ? TICK : UNTICK).add(k); (e.target.checked ? UNTICK : TICK).delete(k); }
-  if (e.target.classList.contains('add-rename')) { const v = e.target.value.trim(); if (v) { RENAME[k] = v; TICK.add(k); UNTICK.delete(k); } else delete RENAME[k]; render(); return; }
+  if (e.target.classList.contains('add-rename')) { const v = e.target.value.trim(); if (v) { RENAME[k] = v; TICK.add(k); UNTICK.delete(k); } else delete RENAME[k];
+    // In place: redrawing the list here swallowed the tap on Add that ended the typing.
+    const a = LIST.find(o => akey(o) === k), add = card.querySelector('[data-a="add"]'), tick = card.querySelector('.add-tick');
+    if (a) { tick.checked = ticked(a); tick.parentNode.querySelector('b').textContent = v || qName(a.name); if (add) add.dataset.name = v || a.name; } }
   $('bulk').textContent = 'Add all ticked (' + fmt(LIST.filter(ticked).length) + ')';
 });
 // Merge a rider's add into the coaster it really is (Carter, 2026-12-23). The
@@ -815,12 +822,22 @@ document.addEventListener('click', e => {
   if (!confirm('Merge ' + x.name + ' into ' + to.name + (to.park ? ' (' + to.park + ')' : '') + '?\n\n' + (x.riders.length ? x.riders.join(', ') + ' will have ' + to.name + ' instead.' : 'Nobody has it saved yet.'))) return;
   act('riderAdds', x, () => post('/api/merge', { from: id, to: to.id, alias: false }));
 });
+// A rider's add under a better name, saved with Approve (Carter, 2026-12-28).
+document.addEventListener('input', e => {
+  if (!e.target.classList.contains('ra-nm')) return;
+  const card = e.target.closest('.ra'), id = +card.dataset.id, x = (D.riderAdds || []).find(r => r.id === id), v = e.target.value.replace(/\s+/g, ' ').trim(); if (!x) return;
+  if (v && v !== x.name) RANAME[id] = v; else delete RANAME[id];
+  card.querySelector('[data-raok]').textContent = RANAME[id] ? 'Rename and approve' : 'Approve';
+});
 // Models: Use / Skip one, or Use all shown (each box as it reads now).
 document.addEventListener('input', e => { if (e.target.classList.contains('md-in')) { const card = e.target.closest('.mdc'); MEDIT[card.dataset.id] = e.target.value; modelTag(card); } });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-raok],[data-rano]'); if (!b) return;
   const id = +b.closest('.ra').dataset.id, x = (D.riderAdds || []).find(r => r.id === id); if (!x) return;
-  if (b.hasAttribute('data-raok')) return act('riderAdds', x, () => post('/api/admin/rider-add-review', { id, decision: 'approve' }));
+  if (b.hasAttribute('data-raok')) {
+    const name = RANAME[id] || '';
+    return act('riderAdds', name ? Object.assign(x, { name }) : x, () => post('/api/admin/rider-add-review', { id, decision: 'approve', ...(name ? { name } : {}) }));
+  }
   if (!confirm('Delete ' + x.name + ' (' + x.park + ')?' + (x.riders.length ? '\n\n' + x.riders.join(', ') + ' will lose the credit.' : ''))) return;
   let gone = false;
   act('riderAdds', x, () => (gone ? Promise.resolve() : post('/api/coaster/' + id + '?dropRides=1&review=1', null, 'DELETE').then(() => { gone = true; }))

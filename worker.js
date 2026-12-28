@@ -6707,10 +6707,35 @@ export default {
         const b = await request.json().catch(() => ({}));
         const id = Number(b.id), dec = b.decision === "reject" ? "reject" : b.decision === "approve" ? "approve" : null;
         if (!id || !dec) return err(400, "need id and decision");
+        // Approved under a better name (Carter, 2026-12-28: "let me rename the suggested
+        // coasters"). The rider's spelling was never the ride's name, so it is no former
+        // name and no "renamed" on /updates: the add itself reads right, and what they
+        // typed stays as a 'search' alias, which finds it but is never shown.
+        const name = String(b.name == null ? "" : b.name).replace(/\s+/g, " ").trim();
+        let renamed = false;
+        if (dec === "approve" && name) {
+          if (name.length > 120) return err(400, "that name is too long");
+          const was = await env.DB.prepare("SELECT name, park FROM coasters WHERE id = ?").bind(id).first();
+          if (!was) return err(404, "no such coaster");
+          if (was.name !== name) {
+            if (await env.DB.prepare("SELECT 1 FROM coasters WHERE park = ? AND lower(name) = lower(?) AND id <> ?").bind(was.park, name, id).first())
+              return err(409, was.park + " already has a " + name + ". Use Merge instead");
+            const alias = recordAlias(env, id, was.name, "search");
+            await env.DB.batch([
+              env.DB.prepare("UPDATE coasters SET name = ? WHERE id = ?").bind(name, id),
+              ...(alias && sqName(was.name) !== sqName(name) ? [alias] : []),
+              env.DB.prepare("DELETE FROM coaster_aliases WHERE coaster_id = ? AND former_name = ?").bind(id, name),
+              env.DB.prepare("UPDATE activity SET subject = ? WHERE kind = 'coaster_added' AND json_extract(detail, '$.id') = ?").bind(name, id),
+            ]);
+            renamed = true;
+            await matchNewCoaster(env, id);   // the right name may be one the sources know
+          }
+        }
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS rider_add_reviews (coaster_id INTEGER PRIMARY KEY, decision TEXT NOT NULL, by TEXT, at TEXT)").run();
         await env.DB.prepare("INSERT OR REPLACE INTO rider_add_reviews (coaster_id, decision, by, at) VALUES (?, ?, ?, ?)")
           .bind(id, dec, acct ? acct.slug : "password", new Date().toISOString()).run();
-        return json({ ok: true });
+        const done = json({ ok: true, renamed });
+        return renamed ? afterWrite(ctx, env, request, done) : done;
       }
       // What is waiting for an admin, for the bubbles on their picture (app.js
       // waitBubbles; Carter, 2026-12-26: "like iphone notification bubbles").
