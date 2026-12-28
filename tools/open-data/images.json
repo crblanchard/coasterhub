@@ -1,5 +1,5 @@
 {
-"retrieved": "2026-12-20",
+"retrieved": "2026-12-28",
 "images": [
 {
 "source": "enwiki",
@@ -71072,6 +71072,86 @@
 "nonfree": 1,
 "page": "https://en.wikipedia.org/wiki/File:Montezooma_-_The_Forbidden_Fortress_logo.jpg",
 "taken": null
+},
+{
+"source": "coasterpedia",
+"ref": "Predator (Six Flags Darien Lake)",
+"kind": "logo",
+"file": "Predator logo.jpg",
+"url": "https://images.coasterpedia.net/c/c2/Predator_logo.jpg",
+"thumb": "https://images.coasterpedia.net/c/c2/Predator_logo.jpg",
+"width": 206,
+"height": 240,
+"author": null,
+"license": "copyright-logo",
+"license_url": null,
+"nonfree": 1,
+"page": "https://coasterpedia.net/wiki/File:Predator_logo.jpg",
+"taken": null
+},
+{
+"source": "coasterpedia",
+"ref": "Viper (Six Flags Darien Lake)",
+"kind": "logo",
+"file": "Viper (Six Flags Darien Lake) logo.png",
+"url": "https://images.coasterpedia.net/4/47/Viper_%28Six_Flags_Darien_Lake%29_logo.png",
+"thumb": "https://images.coasterpedia.net/4/47/Viper_%28Six_Flags_Darien_Lake%29_logo.png",
+"width": 259,
+"height": 137,
+"author": null,
+"license": "copyright-logo",
+"license_url": null,
+"nonfree": 1,
+"page": "https://coasterpedia.net/wiki/File:Viper_(Six_Flags_Darien_Lake)_logo.png",
+"taken": null
+},
+{
+"source": "coasterpedia",
+"ref": "Stardust Racers",
+"kind": "image",
+"file": "Stardust Racers (Universal Epic Universe) 2025 04.jpg",
+"url": "https://images.coasterpedia.net/e/e2/Stardust_Racers_%28Universal_Epic_Universe%29_2025_04.jpg",
+"thumb": "https://images.coasterpedia.net/thumb/e/e2/Stardust_Racers_%28Universal_Epic_Universe%29_2025_04.jpg/1280px-Stardust_Racers_%28Universal_Epic_Universe%29_2025_04.jpg.webp",
+"width": 1200,
+"height": 676,
+"author": "OrcaGirlSW",
+"license": "cc-by-nc-4.0",
+"license_url": null,
+"nonfree": 0,
+"page": "https://coasterpedia.net/wiki/File:Stardust_Racers_(Universal_Epic_Universe)_2025_04.jpg",
+"taken": "2025-05-14"
+},
+{
+"source": "coasterpedia",
+"ref": "Chura Racer",
+"kind": "image",
+"file": "Chura Racer (Serengeti-Park) 2013 01.jpg",
+"url": "https://images.coasterpedia.net/a/a4/Chura_Racer_%28Serengeti-Park%29_2013_01.jpg",
+"thumb": "https://images.coasterpedia.net/thumb/a/a4/Chura_Racer_%28Serengeti-Park%29_2013_01.jpg/1280px-Chura_Racer_%28Serengeti-Park%29_2013_01.jpg.webp",
+"width": 1200,
+"height": 900,
+"author": "nenko70",
+"license": "cc-by-sa-3.0",
+"license_url": null,
+"nonfree": 0,
+"page": "https://coasterpedia.net/wiki/File:Chura_Racer_(Serengeti-Park)_2013_01.jpg",
+"taken": "2013-05-07"
+},
+{
+"source": "enwiki",
+"ref": "Miner's Mountain Express",
+"kind": "image",
+"file": "MME111426.jpg",
+"url": "https://upload.wikimedia.org/wikipedia/commons/8/80/MME111426.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+"thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/MME111426.jpg/1280px-MME111426.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"width": 1200,
+"height": 1600,
+"author": "Bdavis36",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"nonfree": 0,
+"page": "https://commons.wikimedia.org/wiki/File:MME111426.jpg",
+"taken": "2026-11-14"
 }
 ]
 }

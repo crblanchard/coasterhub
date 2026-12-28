@@ -11,11 +11,6 @@
 "park": "Glenwood Caverns"
 },
 {
-"id": 87,
-"name": "Demon Drop",
-"park": "Dorney Park"
-},
-{
 "id": 120,
 "name": "Piff the Magic Dragon",
 "park": "Las Vegas Mini Gran Prix"
@@ -164,11 +159,6 @@
 "id": 525,
 "name": "Panic Coaster - Back Daaan",
 "park": "Tokyo Dome City"
-},
-{
-"id": 537,
-"name": "Free Fall",
-"park": "Nagashima Spaland"
 },
 {
 "id": 546,
@@ -341,11 +331,6 @@
 "park": "Tulsa's Incredible Pizza Company"
 },
 {
-"id": 823,
-"name": "Catapult Falls",
-"park": "SeaWorld San Antonio"
-},
-{
 "id": 826,
 "name": "Dinosaur Mountain",
 "park": "China Dinosaurs Park"
@@ -366,18 +351,8 @@
 "park": "Zinkenlifte Bad Dürrnberg"
 },
 {
-"id": 856,
-"name": "Machine à Vapeur",
-"park": "Jardin d'Acclimatation"
-},
-{
 "id": 866,
 "name": "Aérotrain",
-"park": "Parc Saint Paul"
-},
-{
-"id": 869,
-"name": "La Pomme",
 "park": "Parc Saint Paul"
 },
 {
@@ -769,16 +744,6 @@
 "id": 1446,
 "name": "Miniwah",
 "park": "Freizeitpark Plohn"
-},
-{
-"id": 1474,
-"name": "Deval'Train",
-"park": "Parc des Combes"
-},
-{
-"id": 1475,
-"name": "Boomerang",
-"park": "Parc des Combes"
 },
 {
 "id": 1477,
@@ -1296,6 +1261,11 @@
 "park": "Gyeongju World"
 },
 {
+"id": 1957,
+"name": "Hyperspace Mountain",
+"park": "Hong Kong Disneyland"
+},
+{
 "id": 1964,
 "name": "Breathtaker",
 "park": "Aspen Snowmass Ski Resort"
@@ -1349,11 +1319,6 @@
 "id": 2064,
 "name": "Taka Waka",
 "park": "Freizeit-Land Geiselwind"
-},
-{
-"id": 2071,
-"name": "Kyûbi Unchained",
-"park": "Parc Spirou Provence"
 },
 {
 "id": 2077,
@@ -1467,7 +1432,7 @@
 },
 {
 "id": 2212,
-"name": "Unknown",
+"name": "Dark Tides",
 "park": "Family Kingdom Amusement Park"
 },
 {
@@ -1586,6 +1551,16 @@
 "park": "Fabrikus World"
 },
 {
+"id": 2258,
+"name": "EuroLoop",
+"park": "Fabrikus World"
+},
+{
+"id": 2259,
+"name": "Eurospeed",
+"park": "Fabrikus World"
+},
+{
 "id": 2260,
 "name": "Menphis Coaster",
 "park": "Fabrikus World"
@@ -1673,11 +1648,6 @@
 {
 "id": 2295,
 "name": "Legend of the Peaks",
-"park": "Dream Island"
-},
-{
-"id": 2296,
-"name": "Race of the Future",
 "park": "Dream Island"
 },
 {
@@ -1984,16 +1954,6 @@
 "id": 2414,
 "name": "Speedy Nuts",
 "park": "Papéa Parc"
-},
-{
-"id": 2415,
-"name": "Train de la Mine",
-"park": "Papéa Parc"
-},
-{
-"id": 2419,
-"name": "Rudolph 2 Loop Coaster",
-"park": "Seoul Land"
 },
 {
 "id": 2421,
@@ -2726,16 +2686,6 @@
 "park": "Parc d'Attractions Marseillan-Plage"
 },
 {
-"id": 2709,
-"name": "Pierre de Tonnerre",
-"park": "Parc du Petit Prince"
-},
-{
-"id": 2710,
-"name": "Serpent",
-"park": "Parc du Petit Prince"
-},
-{
 "id": 2711,
 "name": "Dragon",
 "park": "Parken Zoo"
@@ -3322,7 +3272,7 @@
 },
 {
 "id": 2927,
-"name": "Music Coaster",
+"name": "Music Go-Star",
 "park": "Miroku no Sato"
 },
 {
@@ -3788,7 +3738,7 @@
 {
 "id": 3092,
 "name": "Dream Coaster",
-"park": "Family Fun"
+"park": "Dream City"
 },
 {
 "id": 3093,
@@ -3856,11 +3806,6 @@
 "park": "Luna Park (New York)"
 },
 {
-"id": 3119,
-"name": "Unknown",
-"park": "Magic Kingdom"
-},
-{
 "id": 3124,
 "name": "Dragon's Apprentice",
 "park": "Motiongate"
@@ -3914,11 +3859,6 @@
 "id": 3144,
 "name": "Crazy 8 Family Coaster",
 "park": "Quassy Amusement Park"
-},
-{
-"id": 3145,
-"name": "Buccaneer Bay Bullet",
-"park": "Sandspit Cavendish Beach"
 },
 {
 "id": 3149,
@@ -4129,6 +4069,11 @@
 "id": 3234,
 "name": "Thunderbolt",
 "park": "Robotland"
+},
+{
+"id": 3235,
+"name": "El Bandido",
+"park": "Western Playland"
 },
 {
 "id": 3237,
@@ -4846,11 +4791,6 @@
 "park": "Pola Park"
 },
 {
-"id": 3440,
-"name": "Roller Coaster",
-"park": "Prishtina Park"
-},
-{
 "id": 3441,
 "name": "Butterfly",
 "park": "Rocolinos Kinderwelt"
@@ -5181,16 +5121,6 @@
 "park": "Magic Park Land"
 },
 {
-"id": 4437,
-"name": "Katapult",
-"park": "Morey's Piers"
-},
-{
-"id": 4438,
-"name": "RC-48",
-"park": "Morey's Piers"
-},
-{
 "id": 4440,
 "name": "Hala Madrid",
 "park": "Real Madrid World"
@@ -5214,11 +5144,6 @@
 "id": 4520,
 "name": "Looping Star",
 "park": "Ray Cammack Shows"
-},
-{
-"id": 4640,
-"name": "Mayan Mindbender",
-"park": "Wonderland Amusement Park"
 },
 {
 "id": 4654,
@@ -5526,11 +5451,6 @@
 "park": "Pavilion Fun Park"
 },
 {
-"id": 4951,
-"name": "Bob-Luge",
-"park": "Plopsa Coo"
-},
-{
 "id": 4955,
 "name": "Children Coaster",
 "park": "Quancheng Euro Park"
@@ -5759,11 +5679,6 @@
 "id": 5090,
 "name": "Wacky Worm",
 "park": "South Florida Fair"
-},
-{
-"id": 5096,
-"name": "Butterfly",
-"park": "Affen- und Vogelpark"
 },
 {
 "id": 5097,
@@ -6091,11 +6006,6 @@
 "park": "Cavallino Matto"
 },
 {
-"id": 5764,
-"name": "Hollywood Tower",
-"park": "Movieland Park"
-},
-{
 "id": 5765,
 "name": "Black Hole Coaster",
 "park": "Dream World"
@@ -6146,11 +6056,6 @@
 "park": "Bal Parc"
 },
 {
-"id": 5777,
-"name": "Frank' N Coaster",
-"park": "Clifton Hill"
-},
-{
 "id": 5778,
 "name": "Runaway Train",
 "park": "Courtown Harbour Amusement Park"
@@ -6193,7 +6098,7 @@
 {
 "id": 5795,
 "name": "Totsugeki! Paddington Expedition",
-"park": "Sagamiko Resort"
+"park": "Sagamiko Mori Mori"
 },
 {
 "id": 5796,
@@ -6218,16 +6123,6 @@
 {
 "id": 5862,
 "name": "Jungle Pulley",
-"park": "Chuanlord Holiday Manor"
-},
-{
-"id": 5863,
-"name": "Magic Ring Vertical Coaster",
-"park": "Chuanlord Holiday Manor"
-},
-{
-"id": 5864,
-"name": "Shenzhou Surfing",
 "park": "Chuanlord Holiday Manor"
 },
 {
@@ -6734,6 +6629,11 @@
 "id": 6253,
 "name": "Crazy Mouse (1)",
 "park": "North American Midway Entertainment"
+},
+{
+"id": 6255,
+"name": "Cruiser Coaster",
+"park": "Craig's Cruisers (Wyoming)"
 },
 {
 "id": 6256,
@@ -7411,11 +7311,6 @@
 "park": "Fantawild Oriental Legend (Ziyang)"
 },
 {
-"id": 6413,
-"name": "Space Moon",
-"park": "Yupie Park"
-},
-{
 "id": 6414,
 "name": "Speedy",
 "park": "Grupo Garcia"
@@ -7454,11 +7349,6 @@
 "id": 6423,
 "name": "Cobra",
 "park": "Léo Charles Rannou"
-},
-{
-"id": 6424,
-"name": "The Branson Coaster",
-"park": "The Branson Coaster"
 },
 {
 "id": 6425,
@@ -7821,11 +7711,6 @@
 "park": "HotZone (Porto Alegre)"
 },
 {
-"id": 6552,
-"name": "Jacaré Dum-Dum",
-"park": "Beto Carrero World"
-},
-{
 "id": 6553,
 "name": "Tubarão",
 "park": "Vitinho Park"
@@ -7914,11 +7799,6 @@
 "id": 6582,
 "name": "Galaxy Express",
 "park": "Fantawild Dreamland (Zhengzhou)"
-},
-{
-"id": 6583,
-"name": "Bombo",
-"park": "MagicLand (Valmontone)"
 },
 {
 "id": 6584,
@@ -8506,11 +8386,6 @@
 "park": "Safari Park (Pombia)"
 },
 {
-"id": 6821,
-"name": "Swing's Safari Express",
-"park": "Shining Waters Family Fun Park"
-},
-{
 "id": 6827,
 "name": "Inertia Roller Coaster",
 "park": "Gongqing Forest Park"
@@ -9091,11 +8966,6 @@
 "park": "Himeji Central Park"
 },
 {
-"id": 7025,
-"name": "Freefall",
-"park": "Rusutsu Resort"
-},
-{
 "id": 7036,
 "name": "Family Coaster",
 "park": "Sea Train Land"
@@ -9149,9 +9019,1757 @@
 "id": 7053,
 "name": "Sau Sieu Toc Zoompillar",
 "park": "Sun World Hon Thom Nature Park"
+},
+{
+"id": 7056,
+"name": "Surfrider",
+"park": "Atallah Happy Land Park"
+},
+{
+"id": 7057,
+"name": "Speed of Light",
+"park": "BON Luxury Theme Park"
+},
+{
+"id": 7059,
+"name": "Wild Mouse",
+"park": "Canadian National Exhibition"
+},
+{
+"id": 7060,
+"name": "Wormster",
+"park": "Canpol Wonderland"
+},
+{
+"id": 7065,
+"name": "Crazy Cab Coaster",
+"park": "Chiba Zoological Park"
+},
+{
+"id": 7066,
+"name": "Darkmare",
+"park": "Cinecittà World"
+},
+{
+"id": 7067,
+"name": "Wild Mouse",
+"park": "DandiLion Park"
+},
+{
+"id": 7068,
+"name": "Revolution",
+"park": "DelGrosso's Amusement Park"
+},
+{
+"id": 7080,
+"name": "Slippery When Wet",
+"park": "Freestyle Music Park"
+},
+{
+"id": 7081,
+"name": "Excalibur",
+"park": "Frontier City"
+},
+{
+"id": 7083,
+"name": "Wild Mouse",
+"park": "Funland Park"
+},
+{
+"id": 7087,
+"name": "Nicky’s Circus",
+"park": "Harbour Park"
+},
+{
+"id": 7089,
+"name": "Superman Coaster",
+"park": "Jawa Timur Park 1"
+},
+{
+"id": 7096,
+"name": "Crazy Taxi Coaster",
+"park": "Kumdori Land"
+},
+{
+"id": 7098,
+"name": "Race Coaster",
+"park": "Land of Legends Theme Park"
+},
+{
+"id": 7102,
+"name": "Formula 1",
+"park": "Lunapark Sowiński"
+},
+{
+"id": 7105,
+"name": "Snow Slope",
+"park": "Lusail Winter Wonderland"
+},
+{
+"id": 7107,
+"name": "Zyklon",
+"park": "Magic Springs Theme and Water Park"
+},
+{
+"id": 7123,
+"name": "Infinity Inverted Coaster",
+"park": "Parque del Café"
+},
+{
+"id": 7134,
+"name": "Wild Mouse",
+"park": "Revere Beach"
+},
+{
+"id": 7137,
+"name": "Buccaneer Bay Bullet",
+"park": "Shining Waters Family Fun Park"
+},
+{
+"id": 7139,
+"name": "Zyklon Loop",
+"park": "Star City"
+},
+{
+"id": 7140,
+"name": "Looping Star",
+"park": "Super Park"
+},
+{
+"id": 7144,
+"name": "Unknown",
+"park": "Tivoli Park"
+},
+{
+"id": 7147,
+"name": "Marvelous Adventure",
+"park": "VinWonders Grand Park"
+},
+{
+"id": 7149,
+"name": "Wild Mouse",
+"park": "Wedgewood Village"
+},
+{
+"id": 7154,
+"name": "Looping Bahn",
+"park": "Wiener Prater"
+},
+{
+"id": 7158,
+"name": "Crazy Cab Coaster",
+"park": "Wonder Land"
+},
+{
+"id": 7159,
+"name": "Hanging Coaster",
+"park": "World Expo Park"
+},
+{
+"id": 7160,
+"name": "Space Mountain",
+"park": "World Expo Park"
+},
+{
+"id": 7161,
+"name": "Turbo Dino",
+"park": "Zigong Fantawild Dinosaur Kingdom"
+},
+{
+"id": 7171,
+"name": "Montañita Rusa",
+"park": "Mundo Aventura"
+},
+{
+"id": 7172,
+"name": "Quantum",
+"park": "Mundo Aventura"
+},
+{
+"id": 7173,
+"name": "Forest Mail",
+"park": "Sochi Park"
+},
+{
+"id": 7179,
+"name": "Wonder Splash",
+"park": "Wonderla Amusement Park Bhubaneswar"
+},
+{
+"id": 7180,
+"name": "Wonder Splash",
+"park": "Wonderla Amusement Park Chennai"
+},
+{
+"id": 7181,
+"name": "Jack-O-Coaster",
+"park": "Wonderla Amusement Park Bhubaneswar"
+},
+{
+"id": 7182,
+"name": "Spinning Coaster",
+"park": "Wonderla Amusement Park Bhubaneswar"
+},
+{
+"id": 7184,
+"name": "Cowboy Coaster",
+"park": "Powers Great American Midways"
+},
+{
+"id": 7191,
+"name": "Dragon Coaster",
+"park": "Big Rock Amusements"
+},
+{
+"id": 7201,
+"name": "Sky Flyer Mountain Coaster",
+"park": "Holiday Valley"
+},
+{
+"id": 7213,
+"name": "Timber Ripper Mountain Coaster",
+"park": "Okemo Mountain Resort"
+},
+{
+"id": 7214,
+"name": "Aerie's Alpine Coaster",
+"park": "Aerie's Resort and Winery"
+},
+{
+"id": 7217,
+"name": "Orient Express",
+"park": "Dreamland Amusements"
+},
+{
+"id": 7218,
+"name": "Dragon Wagon",
+"park": "Rainbow Amusement Company"
+},
+{
+"id": 7219,
+"name": "Cobra",
+"park": "Stewart Amusement Company"
+},
+{
+"id": 7221,
+"name": "Wacky Worm",
+"park": "Rainier Amusements"
+},
+{
+"id": 7222,
+"name": "Cobra",
+"park": "Rainier Amusements"
+},
+{
+"id": 7223,
+"name": "Wacky Mouse",
+"park": "Funtastic Shows"
+},
+{
+"id": 7224,
+"name": "Tiger Express",
+"park": "Funtastic Shows"
+},
+{
+"id": 7225,
+"name": "Wacky Cowboy",
+"park": "Mighty Thomas Carnival"
+},
+{
+"id": 7226,
+"name": "Mountain Coaster",
+"park": "Snowbird"
+},
+{
+"id": 7228,
+"name": "Miner Mike",
+"park": "Celebration Station"
+},
+{
+"id": 7229,
+"name": "Georgia Mountain Coaster",
+"park": "Georgia Mountain Coaster"
+},
+{
+"id": 7230,
+"name": "Roller Coaster",
+"park": "Al Watan Park"
+},
+{
+"id": 7232,
+"name": "Spinning Coaster",
+"park": "Track Family Fun Park (Gulf Shores)"
+},
+{
+"id": 7233,
+"name": "Scaly Screamer",
+"park": "Highlands Outpost"
+},
+{
+"id": 7234,
+"name": "Shark Party",
+"park": "Track Family Fun Park (Myrtle Beach)"
+},
+{
+"id": 7235,
+"name": "Butterfly",
+"park": "Beverland"
+},
+{
+"id": 7238,
+"name": "EuroMir",
+"park": "Cracow Eye"
+},
+{
+"id": 7240,
+"name": "Carrello della Gobba",
+"park": "Osteria Ai Pioppi"
+},
+{
+"id": 7241,
+"name": "Gioco Delle Onde",
+"park": "Osteria Ai Pioppi"
+},
+{
+"id": 7242,
+"name": "Bob (Yellow)",
+"park": "Osteria Ai Pioppi"
+},
+{
+"id": 7244,
+"name": "Mini Cyclone",
+"park": "Sandspit Cavendish Beach"
+},
+{
+"id": 7247,
+"name": "Wacky Worm",
+"park": "Dreamland Amusements"
+},
+{
+"id": 7249,
+"name": "Super Cyclone",
+"park": "Fiesta Shows"
+},
+{
+"id": 7250,
+"name": "Spinning Coaster",
+"park": "Fiesta Shows"
+},
+{
+"id": 7251,
+"name": "Orient Express",
+"park": "Fiesta Shows"
+},
+{
+"id": 7252,
+"name": "Dragon Wagon",
+"park": "Fiesta Shows"
+},
+{
+"id": 7253,
+"name": "Swamp Gator",
+"park": "Fiesta Shows"
+},
+{
+"id": 7254,
+"name": "Jungle Twist",
+"park": "E.K. Fernandez Shows"
+},
+{
+"id": 7255,
+"name": "Wacky Worm",
+"park": "E.K. Fernandez Shows"
+},
+{
+"id": 7256,
+"name": "Wildcat",
+"park": "Drew Exposition"
+},
+{
+"id": 7257,
+"name": "Yoppi",
+"park": "Drew Exposition"
+},
+{
+"id": 7258,
+"name": "Wildcat",
+"park": "Rockwell Amusements"
+},
+{
+"id": 7259,
+"name": "Orient Express",
+"park": "Rockwell Amusements"
+},
+{
+"id": 7260,
+"name": "Dragon Wagon",
+"park": "Rockwell Amusements"
+},
+{
+"id": 7261,
+"name": "Wacky Worm",
+"park": "Rockwell Amusements"
+},
+{
+"id": 7262,
+"name": "Wacky Worm",
+"park": "Murphy Brothers Exposition"
+},
+{
+"id": 7264,
+"name": "Dağ Kızağı",
+"park": "Göksu Park"
+},
+{
+"id": 7265,
+"name": "Sevimli Dragon",
+"park": "Göksu Park"
+},
+{
+"id": 7266,
+"name": "Butterfly",
+"park": "Rügen Park"
+},
+{
+"id": 7267,
+"name": "Butterfly",
+"park": "Sport- und Freizeitzentrum Hohenbogen"
+},
+{
+"id": 7268,
+"name": "Bumerang",
+"park": "Familienpark Funtastico"
+},
+{
+"id": 7269,
+"name": "Butterfly",
+"park": "Schongiland"
+},
+{
+"id": 7270,
+"name": "Butterfly",
+"park": "Sonnenlandpark"
+},
+{
+"id": 7271,
+"name": "Butterfly",
+"park": "Wild- und Freizeitpark Willingen"
+},
+{
+"id": 7272,
+"name": "Butterfly",
+"park": "Merlin's Kinderwelt"
+},
+{
+"id": 7274,
+"name": "Butterfly",
+"park": "Wildpark Schwarze Berge"
+},
+{
+"id": 7275,
+"name": "Butterfly",
+"park": "Freischütz"
+},
+{
+"id": 7276,
+"name": "Butterfly",
+"park": "Grimpinger Hof"
+},
+{
+"id": 7277,
+"name": "Family Bob",
+"park": "Family Paradise"
+},
+{
+"id": 7278,
+"name": "Pirate Fly",
+"park": "Piratenland"
+},
+{
+"id": 7279,
+"name": "Vlinderbaan",
+"park": "Sybrandy's Speelpark"
+},
+{
+"id": 7280,
+"name": "Butterfly",
+"park": "Speelpark Hoge Boekel"
+},
+{
+"id": 7281,
+"name": "Butterfly",
+"park": "Erlebnisberg Altenberg"
+},
+{
+"id": 7282,
+"name": "Butterfly",
+"park": "Jackelino Kinderland"
+},
+{
+"id": 7283,
+"name": "Butterfly",
+"park": "Erlebnis-Flugplatz Sitterdorf"
+},
+{
+"id": 7284,
+"name": "Butterfly",
+"park": "Technik Museum Sinsheim"
+},
+{
+"id": 7285,
+"name": "Butterfly",
+"park": "Technik Museum Speyer"
+},
+{
+"id": 7286,
+"name": "Butterfly",
+"park": "Märchenwald Saalburg"
+},
+{
+"id": 7287,
+"name": "Butterfly",
+"park": "Tier-, Freizeit- und Saurierpark Germendorf"
+},
+{
+"id": 7289,
+"name": "Butterfly",
+"park": "Waldschenke beim Stausee"
+},
+{
+"id": 7290,
+"name": "Butterfly",
+"park": "Mc-Play Kinderland"
+},
+{
+"id": 7291,
+"name": "Butterfly",
+"park": "1. Kärntner Erlebnispark"
+},
+{
+"id": 7292,
+"name": "Pendelbahn",
+"park": "Erlebnispark Ziegenhagen"
+},
+{
+"id": 7293,
+"name": "Butterfly",
+"park": "Erlebnistierpark Memleben"
+},
+{
+"id": 7294,
+"name": "Butterfly",
+"park": "Wild- & Erlebnispark Ferleiten"
+},
+{
+"id": 7295,
+"name": "Butterfly",
+"park": "Tierpark Nadermann"
+},
+{
+"id": 7296,
+"name": "Pile ou Face",
+"park": "France Miniature"
+},
+{
+"id": 7297,
+"name": "Butterfly",
+"park": "Kinderparadies Sedel"
+},
+{
+"id": 7298,
+"name": "Butterfly",
+"park": "Wildpark Lüneburger Heide"
+},
+{
+"id": 7299,
+"name": "Butterfly",
+"park": "Ferienpark de Bergen"
+},
+{
+"id": 7300,
+"name": "Butterfly",
+"park": "Elevenpark"
+},
+{
+"id": 7301,
+"name": "Butterfly",
+"park": "Freizeitpark Zahmer Kaiser"
+},
+{
+"id": 7307,
+"name": "Butterfly",
+"park": "Der Wilde Berg"
+},
+{
+"id": 7320,
+"name": "Butterfly (Old)",
+"park": "Tolk-Schau"
+},
+{
+"id": 7321,
+"name": "Butterfly (Old)",
+"park": "Erlebnispark Schloss Thurn"
+},
+{
+"id": 7322,
+"name": "Butterfly II (2)",
+"park": "Affen- und Vogelpark"
+},
+{
+"id": 7323,
+"name": "Dudley Do-Right's Ripsaw Falls",
+"park": "Islands of Adventure"
+},
+{
+"id": 7324,
+"name": "Chicken Coop",
+"park": "Geming Park"
+},
+{
+"id": 7325,
+"name": "Crazy Flying Mouse",
+"park": "Geming Park"
+},
+{
+"id": 7326,
+"name": "Gliding Dragon",
+"park": "Geming Park"
+},
+{
+"id": 7327,
+"name": "Jungle Slide",
+"park": "Qicai Amusement Park"
+},
+{
+"id": 7328,
+"name": "Roller Coaster",
+"park": "Qicai Amusement Park"
+},
+{
+"id": 7330,
+"name": "Hua-Wiecoaster",
+"park": "Huashan Scenic Spot"
+},
+{
+"id": 7331,
+"name": "Family Roller Coaster",
+"park": "People's Park"
+},
+{
+"id": 7335,
+"name": "Bob (Red)",
+"park": "Osteria Ai Pioppi"
+},
+{
+"id": 7343,
+"name": "Orient Express",
+"park": "Deggeller Attractions"
+},
+{
+"id": 7344,
+"name": "Wacky Worm",
+"park": "Deggeller Attractions"
+},
+{
+"id": 7345,
+"name": "Dragon Coaster",
+"park": "Deggeller Attractions"
+},
+{
+"id": 7346,
+"name": "Indy 500",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7347,
+"name": "Wacky Worm",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7348,
+"name": "Dragon Coaster",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7349,
+"name": "Orient Express",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7350,
+"name": "Iron Dragon",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7351,
+"name": "Speedy Gonzalez",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7352,
+"name": "Wacky Mouse",
+"park": "Reithoffer Shows"
+},
+{
+"id": 7353,
+"name": "Go Gator",
+"park": "Strates Shows"
+},
+{
+"id": 7354,
+"name": "Wacky Worm",
+"park": "Strates Shows"
+},
+{
+"id": 7355,
+"name": "Bullet Train",
+"park": "North American Midway Entertainment"
+},
+{
+"id": 7356,
+"name": "China Dragon",
+"park": "North American Midway Entertainment"
+},
+{
+"id": 7357,
+"name": "Go Gator",
+"park": "North American Midway Entertainment"
+},
+{
+"id": 7358,
+"name": "Dragon Coaster",
+"park": "Powers Great American Midways"
+},
+{
+"id": 7359,
+"name": "Wacky Worm",
+"park": "Powers Great American Midways"
+},
+{
+"id": 7363,
+"name": "Little Dragon Slide Car",
+"park": "People's Park (Chengdu)"
+},
+{
+"id": 7364,
+"name": "Space Flyer",
+"park": "People's Park (Chengdu)"
+},
+{
+"id": 7377,
+"name": "Gusano Loco",
+"park": "Salitre Magico"
+},
+{
+"id": 7391,
+"name": "Go-Gator",
+"park": "Kiwanis Kiddieland"
+},
+{
+"id": 7392,
+"name": "Gold Rush",
+"park": "Fun City (Estes Park)"
+},
+{
+"id": 7393,
+"name": "Dragon Coaster",
+"park": "Rocky Mountain Pumpkin Ranch"
+},
+{
+"id": 7395,
+"name": "Roller Coaster",
+"park": "City Park (Pueblo)"
+},
+{
+"id": 7397,
+"name": "Dragon Wagon",
+"park": "Skelly's Amusements Inc."
+},
+{
+"id": 7398,
+"name": "Dragon Wagon",
+"park": "Houghton Enterprises, Inc."
+},
+{
+"id": 7401,
+"name": "Alpine Coaster",
+"park": "Kolbensattel"
+},
+{
+"id": 7408,
+"name": "Racing Unit E.R.S.",
+"park": "Babylon Park (Tel Aviv)"
+},
+{
+"id": 7409,
+"name": "Jungle Trailblazer",
+"park": "Jinan Sunac Land"
+},
+{
+"id": 7410,
+"name": "Roller Coaster",
+"park": "Jinan Sunac Land"
+},
+{
+"id": 7411,
+"name": "Royal Knights",
+"park": "Jinan Sunac Land"
+},
+{
+"id": 7412,
+"name": "Treasure Minecar",
+"park": "Jinan Sunac Land"
+},
+{
+"id": 7422,
+"name": "Runaway Train",
+"park": "Hyde Park Winter Wonderland"
+},
+{
+"id": 7424,
+"name": "Scenic Railway Roller Coaster",
+"park": "Hyde Park Winter Wonderland"
+},
+{
+"id": 7427,
+"name": "Wilderness Run Alpine Coaster",
+"park": "Wilderness Run Alpine Coaster"
+},
+{
+"id": 7428,
+"name": "Dragon Wagon",
+"park": "Brass Ring Amusements"
+},
+{
+"id": 7429,
+"name": "Wacky Worm",
+"park": "Brass Ring Amusements"
+},
+{
+"id": 7430,
+"name": "Dragon Wagon",
+"park": "Christiansen Amusements"
+},
+{
+"id": 7431,
+"name": "Orient Express",
+"park": "City of Fun Carnival"
+},
+{
+"id": 7432,
+"name": "Dragon Wagon",
+"park": "Fantasy Amusements"
+},
+{
+"id": 7433,
+"name": "Wacky Worm",
+"park": "Fantasy Amusements"
+},
+{
+"id": 7434,
+"name": "Dragon Wagon",
+"park": "Alpine Amusements"
+},
+{
+"id": 7435,
+"name": "Wacky Worm",
+"park": "Alpine Amusements"
+},
+{
+"id": 7436,
+"name": "Dragon Wagon",
+"park": "Luehrs' Ideal Rides"
+},
+{
+"id": 7437,
+"name": "Dragon Wagon",
+"park": "Gopher State Expositions"
+},
+{
+"id": 7438,
+"name": "Orient Express",
+"park": "Skerbeck Entertainment Group"
+},
+{
+"id": 7439,
+"name": "Dragon Wagon",
+"park": "Bates Brothers Amusements"
+},
+{
+"id": 7440,
+"name": "Dragon Wagon",
+"park": "Blue Sky Amusements"
+},
+{
+"id": 7441,
+"name": "Dragon Wagon",
+"park": "Mississippi Delta Shows"
+},
+{
+"id": 7442,
+"name": "Orient Express",
+"park": "Peachtree Rides"
+},
+{
+"id": 7443,
+"name": "Dragon Wagon",
+"park": "Crabtree Amusements"
+},
+{
+"id": 7444,
+"name": "Orient Express",
+"park": "Moore's Greater Shows"
+},
+{
+"id": 7445,
+"name": "Wacky Worm",
+"park": "Heart of America Shows"
+},
+{
+"id": 7446,
+"name": "Orient Express",
+"park": "Campbell Amusements"
+},
+{
+"id": 7447,
+"name": "Orient Express",
+"park": "Albion Amusements"
+},
+{
+"id": 7448,
+"name": "Dragon Wagon",
+"park": "West Coast Amusements"
+},
+{
+"id": 7449,
+"name": "Dragon Wagon",
+"park": "Wonder Shows"
+},
+{
+"id": 7450,
+"name": "Family Dragon Coaster",
+"park": "Brown's Amusements"
+},
+{
+"id": 7451,
+"name": "Family Coaster",
+"park": "California Carnival Company"
+},
+{
+"id": 7452,
+"name": "Cobra",
+"park": "World's Finest Shows"
+},
+{
+"id": 7453,
+"name": "Viper",
+"park": "World's Finest Shows"
+},
+{
+"id": 7454,
+"name": "Wacky Worm",
+"park": "World's Finest Shows"
+},
+{
+"id": 7455,
+"name": "Angel Heart",
+"park": "Fuwah Park"
+},
+{
+"id": 7456,
+"name": "Chase Wind Roller Coaster",
+"park": "Fuwah Park"
+},
+{
+"id": 7457,
+"name": "Happy Birds",
+"park": "Fuwah Park"
+},
+{
+"id": 7458,
+"name": "Mountain Roller Coaster",
+"park": "Fuwah Park"
+},
+{
+"id": 7459,
+"name": "Mountain Runaway Mine Cars",
+"park": "Fuwah Park"
+},
+{
+"id": 7463,
+"name": "Magic Ring Speed Racing",
+"park": "Oriental Neverland - Coldplay Kingdom"
+},
+{
+"id": 7464,
+"name": "Mine Adventure",
+"park": "Oriental Neverland - Coldplay Kingdom"
+},
+{
+"id": 7465,
+"name": "Twin Dragon",
+"park": "Oriental Neverland - Coldplay Kingdom"
+},
+{
+"id": 7466,
+"name": "Dragon Express",
+"park": "Oriental Neverland - Mountain Kingdom"
+},
+{
+"id": 7467,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Jiayuguan)"
+},
+{
+"id": 7468,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Jiayuguan)"
+},
+{
+"id": 7469,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Tianjin)"
+},
+{
+"id": 7470,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Tianjin)"
+},
+{
+"id": 7471,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Datong)"
+},
+{
+"id": 7472,
+"name": "Mount Tanggula",
+"park": "Fantawild Adventure (Datong)"
+},
+{
+"id": 7473,
+"name": "Flare Meteor",
+"park": "Fantawild Dream Kingdom (Qingdao)"
+},
+{
+"id": 7474,
+"name": "Mount Tanggula",
+"park": "Fantawild Dream Kingdom (Qingdao)"
+},
+{
+"id": 7475,
+"name": "Flare Meteor",
+"park": "Fantawild Adventure (Shenyang)"
+},
+{
+"id": 7476,
+"name": "Vesuvio Volcano",
+"park": "Fantawild Adventure (Shenyang)"
+},
+{
+"id": 7479,
+"name": "The Grand Showman",
+"park": "Oriental Heritage (Jingzhou)"
+},
+{
+"id": 7480,
+"name": "The Grand Showman",
+"park": "Oriental Heritage (Mianyang)"
+},
+{
+"id": 7481,
+"name": "The Grand Showman",
+"park": "Oriental Heritage (Yingtan)"
+},
+{
+"id": 7482,
+"name": "Deer Clan Quest",
+"park": "Oriental Heritage (Taiyuan)"
+},
+{
+"id": 7483,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Jingzhou)"
+},
+{
+"id": 7484,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Jingzhou)"
+},
+{
+"id": 7485,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Mianyang)"
+},
+{
+"id": 7486,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Mianyang)"
+},
+{
+"id": 7487,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Taiyuan)"
+},
+{
+"id": 7488,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Taiyuan)"
+},
+{
+"id": 7489,
+"name": "Pine Tree Rocket",
+"park": "Oriental Heritage (Yingtan)"
+},
+{
+"id": 7490,
+"name": "Puppy Coaster",
+"park": "Oriental Heritage (Yingtan)"
+},
+{
+"id": 7491,
+"name": "Tribal Coaster",
+"park": "Yinshang Legend"
+},
+{
+"id": 7493,
+"name": "Transformers",
+"park": "SEVEN Yanbu"
+},
+{
+"id": 7494,
+"name": "Unknown",
+"park": "SEVEN Yanbu"
+},
+{
+"id": 7495,
+"name": "Unknown",
+"park": "SEVEN Madinah"
+},
+{
+"id": 7496,
+"name": "Forest Coaster",
+"park": "SEVEN Abha"
+},
+{
+"id": 7497,
+"name": "Forest Coaster",
+"park": "SEVEN Tabuk"
+},
+{
+"id": 7498,
+"name": "Unknown",
+"park": "SEVEN Al Hamra"
+},
+{
+"id": 7530,
+"name": "Roller Coaster Express",
+"park": "Vallée Kids Park"
+},
+{
+"id": 7531,
+"name": "Familienachterbahn",
+"park": "Rügen Park"
+},
+{
+"id": 7551,
+"name": "Mine Discovery",
+"park": "O'Fun Park"
+},
+{
+"id": 7552,
+"name": "Unknown",
+"park": "CJ Barrymore's"
+},
+{
+"id": 7583,
+"name": "Family Roller Coaster",
+"park": "Baghdad Island"
+},
+{
+"id": 7596,
+"name": "Sky Track",
+"park": "Fanta Park Glorious Orient (Ganzhou)"
+},
+{
+"id": 7605,
+"name": "Crouching Tiger Hidden Dragon",
+"park": "Yanji Dinosaur Kingdom"
+},
+{
+"id": 7606,
+"name": "Dragon Legend",
+"park": "Yanji Dinosaur Kingdom"
+},
+{
+"id": 7607,
+"name": "Flywheel Shuttle",
+"park": "Yanji Dinosaur Kingdom"
+},
+{
+"id": 7608,
+"name": "Bear Mountain",
+"park": "Animália Park"
+},
+{
+"id": 7609,
+"name": "Big Air Coaster",
+"park": "Animália Park"
+},
+{
+"id": 7610,
+"name": "Cyclone",
+"park": "Animália Park"
+},
+{
+"id": 7612,
+"name": "Montaña Rusa",
+"park": "Happy City (Envigado)"
+},
+{
+"id": 7614,
+"name": "Mini Montaña",
+"park": "Comfaventura"
+},
+{
+"id": 7623,
+"name": "Happy Mountain",
+"park": "Moreno's Park"
+},
+{
+"id": 7624,
+"name": "Montanha-Russa Looping",
+"park": "Moreno's Park"
+},
+{
+"id": 7625,
+"name": "Timber Twister",
+"park": "Spirit Mountain"
+},
+{
+"id": 7626,
+"name": "Spinning Coaster",
+"park": "Oklahoma City's Incredible Pizza Company"
+},
+{
+"id": 7629,
+"name": "Crazy Mouse",
+"park": "Talley Amusements"
+},
+{
+"id": 7632,
+"name": "4 Ring Roller Coaster",
+"park": "Xinma Kingdom"
+},
+{
+"id": 7633,
+"name": "Family Coaster",
+"park": "Xinma Kingdom"
+},
+{
+"id": 7634,
+"name": "Motorized Roller Coaster",
+"park": "Xinma Kingdom"
+},
+{
+"id": 7635,
+"name": "Outer Space Flying Car",
+"park": "Xinma Kingdom"
+},
+{
+"id": 7636,
+"name": "Children Coaster",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7637,
+"name": "Crazy of Tornado",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7638,
+"name": "Crazy Skateboard",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7639,
+"name": "Kidding Roller Coaster",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7640,
+"name": "Mining Town",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7641,
+"name": "Moto Coaster",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7642,
+"name": "Starry Sky",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7643,
+"name": "White Horse Coaster",
+"park": "Penglai Euro Park"
+},
+{
+"id": 7644,
+"name": "Four Ring Roller Coaster",
+"park": "Qinling Happy World"
+},
+{
+"id": 7647,
+"name": "AirSea Battle",
+"park": "Qingdao Sunac Land"
+},
+{
+"id": 7648,
+"name": "Dynastic War",
+"park": "Qingdao Sunac Land"
+},
+{
+"id": 7649,
+"name": "Laoshan Flying Dragon",
+"park": "Qingdao Sunac Land"
+},
+{
+"id": 7651,
+"name": "Forest Roller Coaster",
+"park": "People's Park (Urumqi)"
+},
+{
+"id": 7653,
+"name": "Family Roller Coaster",
+"park": "Liuzhou Zoo"
+},
+{
+"id": 7654,
+"name": "Golden Dragon",
+"park": "Liuzhou Zoo"
+},
+{
+"id": 7657,
+"name": "Family Roller Coaster",
+"park": "Guiyang Happy World"
+},
+{
+"id": 7658,
+"name": "Four Ring Roller Coaster",
+"park": "Guiyang Happy World"
+},
+{
+"id": 7659,
+"name": "King of Kings",
+"park": "Guiyang Happy World"
+},
+{
+"id": 7660,
+"name": "Six Ring Roller Coaster",
+"park": "Guiyang Happy World"
+},
+{
+"id": 7661,
+"name": "Unknown",
+"park": "Guiyang Happy World"
+},
+{
+"id": 7675,
+"name": "Biloxi Beach Hurricane",
+"park": "Primetime Carnival"
+},
+{
+"id": 7676,
+"name": "Dragon Coaster",
+"park": "Primetime Carnival"
+},
+{
+"id": 7686,
+"name": "Little Roller Coaster",
+"park": "Beijing International Sculpture Park"
+},
+{
+"id": 7687,
+"name": "Tornado",
+"park": "Big Play Entertainment Center"
+},
+{
+"id": 7688,
+"name": "Super Wings",
+"park": "Beijing International Sculpture Park"
+},
+{
+"id": 7689,
+"name": "Cliff Carver",
+"park": "Camp Fimfo Texas Hill Country"
+},
+{
+"id": 7690,
+"name": "Flying Car",
+"park": "Century Park"
+},
+{
+"id": 7691,
+"name": "Eagle Coaster",
+"park": "Cypress Mountain"
+},
+{
+"id": 7692,
+"name": "Fruit Worm Coaster",
+"park": "Elf Amusement Park"
+},
+{
+"id": 7693,
+"name": "Undersea Adventure",
+"park": "Esplanade"
+},
+{
+"id": 7694,
+"name": "Gusanito de Esquilandia",
+"park": "Esquilandia"
+},
+{
+"id": 7695,
+"name": "Corgi Sports Car",
+"park": "Fantawild Adventure (Tianjin)"
+},
+{
+"id": 7698,
+"name": "F1 Coaster",
+"park": "Gondolania Theme Park"
+},
+{
+"id": 7699,
+"name": "Sliding Car (Left)",
+"park": "Great Wall of Badaling"
+},
+{
+"id": 7700,
+"name": "Chicken Coop",
+"park": "Hefei Sunac Mall"
+},
+{
+"id": 7701,
+"name": "Gusanito",
+"park": "Hipodromo Del Norte"
+},
+{
+"id": 7702,
+"name": "Montana Power Dragon",
+"park": "Mampato (Las Vizcachas)"
+},
+{
+"id": 7703,
+"name": "Spinning Coaster",
+"park": "Multiparque"
+},
+{
+"id": 7704,
+"name": "Montanha Maluca",
+"park": "Neo Geo Family (Guarulhos)"
+},
+{
+"id": 7705,
+"name": "Runaway Train",
+"park": "North Georgia State Fair"
+},
+{
+"id": 7706,
+"name": "Wildcat",
+"park": "North Georgia State Fair"
+},
+{
+"id": 7707,
+"name": "Space Vehicle",
+"park": "Oriental Heritage (Jinan)"
+},
+{
+"id": 7708,
+"name": "Worm Around",
+"park": "Oriental Heritage (Jinan)"
+},
+{
+"id": 7709,
+"name": "VR Roller Coaster",
+"park": "Oriental Pearl Tower"
+},
+{
+"id": 7710,
+"name": "Dinosaur Express",
+"park": "Paleontology Fantasy Park"
+},
+{
+"id": 7711,
+"name": "Wild Rider",
+"park": "Panorama Mountain Resort"
+},
+{
+"id": 7712,
+"name": "Gusanito",
+"park": "Parque Los Valentinos"
+},
+{
+"id": 7713,
+"name": "Montana Loca",
+"park": "Parque Los Valentinos"
+},
+{
+"id": 7715,
+"name": "Pipe Track 2",
+"park": "Revelstoke Mountain Resort"
+},
+{
+"id": 7716,
+"name": "Pipe Track 1",
+"park": "Revelstoke Mountain Resort"
+},
+{
+"id": 7717,
+"name": "Wacky Worm",
+"park": "Sonny Acres Farm"
+},
+{
+"id": 7718,
+"name": "Motorbike Roller Coaster",
+"park": "Sun Park"
+},
+{
+"id": 7719,
+"name": "Happy Journey Cars",
+"park": "Sun Park"
+},
+{
+"id": 7720,
+"name": "Worm Coaster",
+"park": "Sunac Land Chengdu"
+},
+{
+"id": 7721,
+"name": "Spinning Coaster",
+"park": "Track Recreation Center"
+},
+{
+"id": 7722,
+"name": "Rugido del Jaguar",
+"park": "Xejuyup"
+},
+{
+"id": 7723,
+"name": "Blue Ridge Mountain Coaster",
+"park": "Yogi Bear's Jellystone Park Camp-Resort"
+},
+{
+"id": 7724,
+"name": "Erdbeer Raupenbahn",
+"park": "Karls Erlebnis-Dorf Loxstedt"
+},
+{
+"id": 7727,
+"name": "Runaway Train",
+"park": "Wandsworth Common funfair"
+},
+{
+"id": 7728,
+"name": "Go Gator",
+"park": "Exeter Winter Wonderland"
+},
+{
+"id": 7729,
+"name": "Wacky Worm",
+"park": "Clapham Common funfair"
+},
+{
+"id": 7730,
+"name": "Family Coaster",
+"park": "Barry Island Promenade Fun Park"
+},
+{
+"id": 7731,
+"name": "Family Coaster",
+"park": "Exeter Arena Funfair"
+},
+{
+"id": 7732,
+"name": "Nor'Easter Mountain Coaster",
+"park": "Greek Peak Mountain Resort"
+},
+{
+"id": 7733,
+"name": "Mountain Coaster",
+"park": "Gunstock Mountain Resort"
+},
+{
+"id": 7734,
+"name": "Dragon Wagon",
+"park": "Newton Shows"
+},
+{
+"id": 7736,
+"name": "Splash Mountain",
+"park": "Magic Kingdom"
+},
+{
+"id": 7737,
+"name": "Pirates of the Caribbean: Battle for the Sunken Treasure",
+"park": "Shanghai Disneyland"
+},
+{
+"id": 7738,
+"name": "Kobra",
+"park": "Chessington World of Adventures"
+},
+{
+"id": 7739,
+"name": "De Grote Golf",
+"park": "Plopsaland Belgium"
+},
+{
+"id": 7740,
+"name": "Edge",
+"park": "Paultons Park"
+},
+{
+"id": 7741,
+"name": "Thor",
+"park": "Drayton Manor"
+},
+{
+"id": 7742,
+"name": "Pipe Scream",
+"park": "Cedar Point"
+},
+{
+"id": 7743,
+"name": "High in the Sky Seuss Trolley (Right)",
+"park": "Islands of Adventure"
+},
+{
+"id": 7744,
+"name": "Rio Bravo",
+"park": "Parque Warner Madrid"
+},
+{
+"id": 7745,
+"name": "High in the Sky Seuss Trolley (Left)",
+"park": "Islands of Adventure"
+},
+{
+"id": 7746,
+"name": "Wild House",
+"park": "Belgium Fun Fair"
+},
+{
+"id": 7747,
+"name": "Happy Caterpillar / Santa's Coaster",
+"park": "Stokes, Spencer, Freddie Jnr. & Davis"
+},
+{
+"id": 7748,
+"name": "Runaway Train / Santas Express",
+"park": "Liverpool Christmas Market"
+},
+{
+"id": 7749,
+"name": "Family Roller Coaster / Santas Express Train",
+"park": "Liverpool Christmas Market"
+},
+{
+"id": 7750,
+"name": "Dragon",
+"park": "Warrington Funfair"
+},
+{
+"id": 7751,
+"name": "Happy Caterpillar",
+"park": "Bury Half Term Fair"
+},
+{
+"id": 7752,
+"name": "Runaway Train",
+"park": "Heaton Park Fun Fair"
+},
+{
+"id": 7753,
+"name": "Runaway Train",
+"park": "Blackburn Escape To Fun"
+},
+{
+"id": 7754,
+"name": "Runaway Train / Santa's Runaway Train",
+"park": "Funderworld"
+},
+{
+"id": 7755,
+"name": "Wild Mouse",
+"park": "Funderworld"
+},
+{
+"id": 7756,
+"name": "Family Roller Coaster",
+"park": "Funland"
+},
+{
+"id": 7758,
+"name": "Goldmine Express",
+"park": "Knightly's Funfair"
+},
+{
+"id": 7759,
+"name": "Frozen Ever After",
+"park": "Disney Adventure World"
+},
+{
+"id": 7760,
+"name": "Surf Dog",
+"park": "Kings Island"
+},
+{
+"id": 7761,
+"name": "Caterpillar Coaster",
+"park": "Cambrian Kiddies Fun Fair"
+},
+{
+"id": 7762,
+"name": "Ice Mountain",
+"park": "James Mellors"
+},
+{
+"id": 7763,
+"name": "Little Thunder Railroad Co.",
+"park": "Heaton Park Fun Fair"
+},
+{
+"id": 7764,
+"name": "Dreamflight",
+"park": "Eftling:"
+},
+{
+"id": 7765,
+"name": "Catapult Falls",
+"park": "SeaWorld San Antonio"
+},
+{
+"id": 7766,
+"name": "Crazy Mouse (Indiana State fair)",
+"park": "State fair of indiana"
+},
+{
+"id": 7767,
+"name": "Bullet Train (Indiana State fair)",
+"park": "State fair of indiana"
+},
+{
+"id": 7768,
+"name": "Calico mine ride",
+"park": "Knott's Berry Farm"
 }
 ],
 "parks": [
+{
+"park": "1. Kärntner Erlebnispark"
+},
 {
 "park": "4D Farm"
 },
@@ -9210,6 +10828,15 @@
 "park": "Adventurers Family Entertainment Center (Brooklyn)"
 },
 {
+"park": "Aerie's Resort and Winery"
+},
+{
+"park": "Aertai Amusement Park"
+},
+{
+"park": "Afsonalar Vodiysi"
+},
+{
 "park": "Agorix Temapark"
 },
 {
@@ -9219,10 +10846,19 @@
 "park": "Airway Fun Center"
 },
 {
+"park": "Akashi Park"
+},
+{
 "park": "Akiyoshidai Safari Land"
 },
 {
+"park": "Aktur Park"
+},
+{
 "park": "Al Qasba"
+},
+{
+"park": "Al Watan Park"
 },
 {
 "park": "Al Zawraa Land"
@@ -9235,6 +10871,9 @@
 },
 {
 "park": "Aladdin's Kingdom"
+},
+{
+"park": "Alamlong Fantasy Park"
 },
 {
 "park": "Alamo Park"
@@ -9291,6 +10930,12 @@
 "park": "Andretti Thrill Park"
 },
 {
+"park": "Animália Park"
+},
+{
+"park": "Ankang Happy World"
+},
+{
 "park": "Ankara Luna Park"
 },
 {
@@ -9300,10 +10945,16 @@
 "park": "Antic's Land"
 },
 {
+"park": "Arakawa Yuen"
+},
+{
 "park": "Argenpark"
 },
 {
 "park": "Arzo Sports & Fun Park"
+},
+{
+"park": "Asian Paradise"
 },
 {
 "park": "Askari Islands of Fun"
@@ -9396,6 +11047,12 @@
 "park": "Babylon Park (Madrid)"
 },
 {
+"park": "Babylon Park (Tel Aviv)"
+},
+{
+"park": "Backyard Roller Coasters of John Ivers"
+},
+{
 "park": "Bahria Adventure Land"
 },
 {
@@ -9408,7 +11065,16 @@
 "park": "Bao Son Paradise Park"
 },
 {
+"park": "Baotou Amusement Park"
+},
+{
+"park": "Barry Island Promenade Fun Park"
+},
+{
 "park": "Base Régionale de Loisirs d'Étampes"
+},
+{
+"park": "Basra Land"
 },
 {
 "park": "Bayrampaşa Şehir Parkı"
@@ -9423,13 +11089,22 @@
 "park": "Beihai Garden Expo"
 },
 {
+"park": "Beihai Park"
+},
+{
 "park": "Beijing Amusement Park"
+},
+{
+"park": "Beijing International Sculpture Park"
 },
 {
 "park": "Beijing World Park"
 },
 {
 "park": "Bel-Air Kiddyland"
+},
+{
+"park": "Belgium Fun Fair"
 },
 {
 "park": "Bell's Amusement Park"
@@ -9456,6 +11131,9 @@
 "park": "Bertrand Island"
 },
 {
+"park": "Beverland"
+},
+{
 "park": "Beverly Park"
 },
 {
@@ -9466,6 +11144,9 @@
 },
 {
 "park": "Big Center Park"
+},
+{
+"park": "Big Heihe Island Amusement Park"
 },
 {
 "park": "Big Play Entertainment Center"
@@ -9480,7 +11161,13 @@
 "park": "Biwako Tower"
 },
 {
+"park": "Black Thunder"
+},
+{
 "park": "Blackbeard's Cave"
+},
+{
+"park": "Blackburn Escape To Fun"
 },
 {
 "park": "Bloomsbury Park"
@@ -9558,10 +11245,19 @@
 "park": "Buckroe Beach Park"
 },
 {
+"park": "Bugok Hawaii"
+},
+{
+"park": "Bury Half Term Fair"
+},
+{
 "park": "Butlin's Ayr"
 },
 {
 "park": "Butlin's Bognor Regis"
+},
+{
+"park": "Butlin's Clacton"
 },
 {
 "park": "Butlin's Filey"
@@ -9573,7 +11269,16 @@
 "park": "Cacau Show Megastore Itapevi"
 },
 {
+"park": "Cal Expo Amusement Park"
+},
+{
+"park": "Cambrian Kiddies Fun Fair"
+},
+{
 "park": "Camelback Mountain Adventures"
+},
+{
+"park": "Camp Fimfo Texas Hill Country"
 },
 {
 "park": "Canadian National Exhibition"
@@ -9588,16 +11293,13 @@
 "park": "Canyon Coaster Adventure Park"
 },
 {
-"park": "Carnival Celebration"
-},
-{
 "park": "Carnival City"
 },
 {
-"park": "Carnival Jubilee"
+"park": "Carousel Village at Indian Walk"
 },
 {
-"park": "Carousel Village at Indian Walk"
+"park": "Carter Lake Kiddieland"
 },
 {
 "park": "Carthage Land"
@@ -9621,6 +11323,9 @@
 "park": "Causeway Safari Park"
 },
 {
+"park": "Celebration Station"
+},
+{
 "park": "Celoron Park"
 },
 {
@@ -9630,19 +11335,37 @@
 "park": "Central Park"
 },
 {
+"park": "Central Park (Allentown)"
+},
+{
 "park": "Central Park (Kaliningrad)"
 },
 {
 "park": "Central Park (Tashkent)"
 },
 {
+"park": "Central Pier Arcade & Speedway"
+},
+{
 "park": "Century Amusement Park"
+},
+{
+"park": "Century Park"
 },
 {
 "park": "Chakazoolu Indoor Theme Park"
 },
 {
+"park": "Changsha Rongcheng Happy World"
+},
+{
+"park": "Changying Global 100"
+},
+{
 "park": "Chapelco Ski Resort"
+},
+{
+"park": "Chavi Land"
 },
 {
 "park": "Chelyuskintsev Park"
@@ -9678,6 +11401,9 @@
 "park": "Chistyakovskaya Roshcha"
 },
 {
+"park": "Chizhou Happy World"
+},
+{
 "park": "Chongqing Amusement Park"
 },
 {
@@ -9696,10 +11422,19 @@
 "park": "City Park"
 },
 {
+"park": "City Park (Pueblo)"
+},
+{
 "park": "City Park Almetyevsk"
 },
 {
 "park": "City Park Gelendzhik"
+},
+{
+"park": "Clapham Common Winterville"
+},
+{
+"park": "Clapham Common funfair"
 },
 {
 "park": "Clifton Fun Park"
@@ -9718,6 +11453,9 @@
 },
 {
 "park": "Columbian Park"
+},
+{
+"park": "Comfaventura"
 },
 {
 "park": "Coney Park (Kingston)"
@@ -9747,10 +11485,19 @@
 "park": "Crab Island Resort"
 },
 {
-"park": "Craig's Cruisers"
+"park": "Cracow Eye"
+},
+{
+"park": "Craig's Cruisers (Mears)"
+},
+{
+"park": "Craig's Cruisers (Wyoming)"
 },
 {
 "park": "Cranmore Mountain Adventure Park"
+},
+{
+"park": "Crealy theme park"
 },
 {
 "park": "Crescent Park"
@@ -9759,13 +11506,22 @@
 "park": "Crystal Beach Park"
 },
 {
+"park": "Crystal Palace Amusement Park"
+},
+{
 "park": "Crystal World"
 },
 {
 "park": "Cultus Lake Adventure Park"
 },
 {
+"park": "Cypress Mountain"
+},
+{
 "park": "Czorsztyn-ski Kluszkowce"
+},
+{
+"park": "Daborabbit Theme Park"
 },
 {
 "park": "Daguan Park"
@@ -9775,6 +11531,9 @@
 },
 {
 "park": "DandiLion Park"
+},
+{
+"park": "Daqian Happy World"
 },
 {
 "park": "Dazzeland"
@@ -9792,10 +11551,16 @@
 "park": "Denain Évasion"
 },
 {
+"park": "Der Wilde Berg"
+},
+{
 "park": "Devon Cliffs Holiday Park"
 },
 {
 "park": "Dewberry Farm"
+},
+{
+"park": "Dezhou Amusement Park"
 },
 {
 "park": "Dino World"
@@ -9843,7 +11608,13 @@
 "park": "Dragon Park"
 },
 {
+"park": "Dream City"
+},
+{
 "park": "Dream Park (Amman)"
+},
+{
+"park": "Dream Valley"
 },
 {
 "park": "Dream World Water Park"
@@ -9867,6 +11638,9 @@
 "park": "Durban Amusement Park"
 },
 {
+"park": "Duyun Park"
+},
+{
 "park": "Eagle Park"
 },
 {
@@ -9880,6 +11654,9 @@
 },
 {
 "park": "Edgewater Park"
+},
+{
+"park": "Eftling:"
 },
 {
 "park": "El Malahy"
@@ -9900,6 +11677,12 @@
 "park": "Electric Park (Waterloo)"
 },
 {
+"park": "Elevenpark"
+},
+{
+"park": "Elf Amusement Park"
+},
+{
 "park": "Elise's Family Fun Center"
 },
 {
@@ -9907,6 +11690,9 @@
 },
 {
 "park": "Enchanted Castle"
+},
+{
+"park": "Enchanted Forest (Indiana)"
 },
 {
 "park": "Enjoy Animal Kingdom"
@@ -9924,7 +11710,13 @@
 "park": "Erlebnis-Arena Ruhla"
 },
 {
+"park": "Erlebnis-Flugplatz Sitterdorf"
+},
+{
 "park": "ErlebnisBocksBerg"
+},
+{
+"park": "Erlebnisberg Altenberg"
 },
 {
 "park": "Erlebnisfelsen Pottenstein"
@@ -9936,13 +11728,31 @@
 "park": "Erlebnispark Voglsam"
 },
 {
+"park": "Erlebnispark Ziegenhagen"
+},
+{
+"park": "Erlebnistierpark Memleben"
+},
+{
 "park": "Escape Theme Park"
 },
 {
 "park": "Espace San Bernardo"
 },
 {
+"park": "Esplanade"
+},
+{
+"park": "Esquilandia"
+},
+{
 "park": "Euro Park"
+},
+{
+"park": "Exeter Arena Funfair"
+},
+{
+"park": "Exeter Winter Wonderland"
 },
 {
 "park": "Expo '35"
@@ -9972,10 +11782,22 @@
 "park": "Familienerlebnis Drachental"
 },
 {
+"park": "Familienpark Funtastico"
+},
+{
+"park": "Familienpark Herne"
+},
+{
+"park": "Familienpark Villingen-Schwenningen"
+},
+{
 "park": "Family Fun"
 },
 {
 "park": "Family Luna Parkı"
+},
+{
+"park": "Family Paradise"
 },
 {
 "park": "Family Park (Alicante)"
@@ -10038,13 +11860,28 @@
 "park": "Fantawild Adventure"
 },
 {
+"park": "Fantawild Adventure (Datong)"
+},
+{
+"park": "Fantawild Adventure (Jiayuguan)"
+},
+{
+"park": "Fantawild Adventure (Shenyang)"
+},
+{
 "park": "Fantawild Adventure (Tai'an)"
+},
+{
+"park": "Fantawild Adventure (Tianjin)"
 },
 {
 "park": "Fantawild Adventure (Zhengzhou)"
 },
 {
 "park": "Fantawild Adventure (Zhuzhou)"
+},
+{
+"park": "Fantawild Dream Kingdom (Qingdao)"
 },
 {
 "park": "Fantawild Dreamland (Xiamen)"
@@ -10078,6 +11915,9 @@
 },
 {
 "park": "Fenghuang Paradise"
+},
+{
+"park": "Ferienpark de Bergen"
 },
 {
 "park": "Fermy Land"
@@ -10134,6 +11974,9 @@
 "park": "Fontaine Ferry Park"
 },
 {
+"park": "Foreigners' Street"
+},
+{
 "park": "Forest Park Highlands Amusement Park"
 },
 {
@@ -10147,6 +11990,12 @@
 },
 {
 "park": "Foton World Fantasia"
+},
+{
+"park": "Foy's Lake Concord"
+},
+{
+"park": "France Miniature"
 },
 {
 "park": "Frankie's (Raleigh)"
@@ -10170,13 +12019,31 @@
 "park": "Frasier's Frontier"
 },
 {
+"park": "Freischütz"
+},
+{
+"park": "Freizeit- und Miniaturpark Allgäu"
+},
+{
+"park": "Freizeitpark Bell"
+},
+{
 "park": "Freizeitpark Familienland"
+},
+{
+"park": "Freizeitpark Kirchhorst"
+},
+{
+"park": "Freizeitpark Zahmer Kaiser"
 },
 {
 "park": "Frontier Village Amusement Park"
 },
 {
 "park": "Fuli Ocean Happy World"
+},
+{
+"park": "Fun 'N Wheels"
 },
 {
 "park": "Fun -n- Games Park"
@@ -10186,6 +12053,9 @@
 },
 {
 "park": "Fun City (Bareilly)"
+},
+{
+"park": "Fun City (Estes Park)"
 },
 {
 "park": "Fun City (Halland)"
@@ -10272,6 +12142,12 @@
 "park": "Funderland"
 },
 {
+"park": "Funderworld"
+},
+{
+"park": "Funhall Mering"
+},
+{
 "park": "Funland"
 },
 {
@@ -10279,9 +12155,6 @@
 },
 {
 "park": "Funland Park"
-},
-{
-"park": "Funland at the Tropicana"
 },
 {
 "park": "Funny Land"
@@ -10329,6 +12202,12 @@
 "park": "Future World"
 },
 {
+"park": "Fuwah Park"
+},
+{
+"park": "Fyns Tivoli"
+},
+{
 "park": "Fééryland"
 },
 {
@@ -10350,7 +12229,22 @@
 "park": "Galaxy Park (Bolivia)"
 },
 {
+"park": "Garden Expo Happy World"
+},
+{
+"park": "Gaya Land"
+},
+{
+"park": "Geming Park"
+},
+{
+"park": "Georgia Mountain Coaster"
+},
+{
 "park": "Gero Land"
+},
+{
+"park": "Geumo Land"
 },
 {
 "park": "Ghost Town on the River"
@@ -10395,16 +12289,31 @@
 "park": "Goats on the Roof of the Smokies"
 },
 {
+"park": "Gohar Park"
+},
+{
+"park": "Gokseong Train Village Dream Land"
+},
+{
+"park": "Golden Palm Resort"
+},
+{
 "park": "Golden Skybridge"
 },
 {
 "park": "Goldrush Junction"
 },
 {
+"park": "Gondolania Theme Park"
+},
+{
 "park": "Gongqing Forest Park"
 },
 {
 "park": "Gordon Gardens"
+},
+{
+"park": "Gorky Park"
 },
 {
 "park": "Grady's Family Fun Park"
@@ -10422,13 +12331,25 @@
 "park": "Granja Villa"
 },
 {
-"park": "Grant Strand Amusement Park"
+"park": "Great Wall of Badaling"
 },
 {
 "park": "Great Xingdong Tourist World"
 },
 {
+"park": "Greek Peak Mountain Resort"
+},
+{
 "park": "Greenland"
+},
+{
+"park": "Greenland (Limbiate)"
+},
+{
+"park": "Grimpinger Hof"
+},
+{
+"park": "Grizzly Jack's Enchanted Forest"
 },
 {
 "park": "Grouse Mountain"
@@ -10443,16 +12364,46 @@
 "park": "Guangzhou Sunac Land"
 },
 {
+"park": "Guangzhou Zoo"
+},
+{
+"park": "Guilin Merryland"
+},
+{
+"park": "Guiyang Happy World"
+},
+{
+"park": "Gulliver-Welt"
+},
+{
 "park": "Gunma Safari Park"
 },
 {
+"park": "Gunstock Mountain Resort"
+},
+{
+"park": "Gwangju Family Land"
+},
+{
 "park": "Górka Szczęśliwicka"
+},
+{
+"park": "Göksu Park"
+},
+{
+"park": "Güneş Lunapark"
 },
 {
 "park": "Güven Lunapark"
 },
 {
 "park": "Haailand Resort & Theme Park"
+},
+{
+"park": "Habtoorland"
+},
+{
+"park": "Hachinohe Park Kodomonokuni"
 },
 {
 "park": "Hamel's Park"
@@ -10470,10 +12421,25 @@
 "park": "Happiness Expert"
 },
 {
+"park": "Happy City (Envigado)"
+},
+{
+"park": "Happy City (Soledad)"
+},
+{
+"park": "Happy Huaxia"
+},
+{
 "park": "Happy Land"
 },
 {
 "park": "Happy Land Dah Dah"
+},
+{
+"park": "Happy Rainbow Bay"
+},
+{
+"park": "Happy Taihang Valley"
 },
 {
 "park": "Happy World (Fuzhou)"
@@ -10494,6 +12460,9 @@
 "park": "Happylon Magic Park"
 },
 {
+"park": "Harbin Cultural Park"
+},
+{
 "park": "Harborland"
 },
 {
@@ -10507,6 +12476,9 @@
 },
 {
 "park": "Hastings Pier"
+},
+{
+"park": "Hasunuma Seaside Park"
 },
 {
 "park": "Haunted Hayride"
@@ -10524,10 +12496,16 @@
 "park": "Hazle Park"
 },
 {
+"park": "Heaton Park Fun Fair"
+},
+{
 "park": "Heavenly Mountain Resort"
 },
 {
 "park": "Hefei Happy Island"
+},
+{
+"park": "Hefei Sunac Mall"
 },
 {
 "park": "Heimwehfluh"
@@ -10539,6 +12517,9 @@
 "park": "Heritage Park"
 },
 {
+"park": "Highlands Outpost"
+},
+{
 "park": "Hili Fun City"
 },
 {
@@ -10546,6 +12527,12 @@
 },
 {
 "park": "Himleriket"
+},
+{
+"park": "Hipodromo Del Norte"
+},
+{
+"park": "Hiruzen Kogen Center Joyful Park"
 },
 {
 "park": "Hitachi Seaside Park"
@@ -10558,6 +12545,9 @@
 },
 {
 "park": "Holiday Beach"
+},
+{
+"park": "Holiday Valley"
 },
 {
 "park": "Holiday World (Las Palmas)"
@@ -10602,16 +12592,31 @@
 "park": "Huagudeng Carnival"
 },
 {
+"park": "Huangxing Park"
+},
+{
+"park": "Huashan Scenic Spot"
+},
+{
 "park": "Huck Finn's Playland"
 },
 {
+"park": "Huilong Lake Theme Park"
+},
+{
 "park": "Hull Zoological Gardens"
+},
+{
+"park": "Hyde Park Winter Wonderland"
 },
 {
 "park": "Hydro Adventures"
 },
 {
 "park": "Hòn Dáu Resort"
+},
+{
+"park": "Hồ Tây Park"
 },
 {
 "park": "IAAPA"
@@ -10653,10 +12658,22 @@
 "park": "Ita Park"
 },
 {
+"park": "Iwaki Kairyu no Sato Center"
+},
+{
+"park": "Iwayama Park Land"
+},
+{
+"park": "Izu Animal Kingdom"
+},
+{
 "park": "Izu Granpal Park"
 },
 {
 "park": "J's Amusement Park"
+},
+{
+"park": "Jackelino Kinderland"
 },
 {
 "park": "Jacko's Coaster"
@@ -10672,6 +12689,9 @@
 },
 {
 "park": "Jalisco Park"
+},
+{
+"park": "James Mellors"
 },
 {
 "park": "Jamuna Future Park"
@@ -10716,13 +12736,25 @@
 "park": "Jefferson Beach Park"
 },
 {
+"park": "Jeonju Dream Land"
+},
+{
+"park": "Jiling Mountain Happy World"
+},
+{
 "park": "Jiminy Peak Mountain Resort"
 },
 {
 "park": "Jinan Sunac Land"
 },
 {
+"park": "Jinbao Amusement Park"
+},
+{
 "park": "Jinling Happy World"
+},
+{
+"park": "Jiulong Park"
 },
 {
 "park": "John's Incredible Pizza (Carson)"
@@ -10773,10 +12805,16 @@
 "park": "Kamine Park"
 },
 {
+"park": "Kamper Park"
+},
+{
 "park": "Kampung Willys Kang Cuya"
 },
 {
 "park": "Kappapia"
+},
+{
+"park": "Karaganda Central Park"
 },
 {
 "park": "Kariya-shi Kotsu Jido Yuen"
@@ -10794,6 +12832,12 @@
 "park": "Karls Erlebnis-Dorf Loxstedt"
 },
 {
+"park": "Karuizawa Toy Kingdom"
+},
+{
+"park": "Kashiikaen Sylvanian Garden"
+},
+{
 "park": "Kaydeross Park"
 },
 {
@@ -10804,6 +12848,9 @@
 },
 {
 "park": "Kerry Leisureland"
+},
+{
+"park": "Kezoji Park Amusement Park"
 },
 {
 "park": "Kid City"
@@ -10824,10 +12871,19 @@
 "park": "Kiddieland"
 },
 {
+"park": "Kiddieland (Loves Park)"
+},
+{
+"park": "Kiddieland (Phoenix)"
+},
+{
 "park": "Kids 'N Action"
 },
 {
 "park": "Kids Corner Varna"
+},
+{
+"park": "Kids Fun Park"
 },
 {
 "park": "Kids Village"
@@ -10837,6 +12893,9 @@
 },
 {
 "park": "Killington Resort"
+},
+{
+"park": "Kinderparadies Sedel"
 },
 {
 "park": "King Richard's Park"
@@ -10854,7 +12913,22 @@
 "park": "Kirkuk Amusement Park"
 },
 {
+"park": "Kisarapia"
+},
+{
+"park": "Kishkinta"
+},
+{
+"park": "Kitami Family Land"
+},
+{
+"park": "Kiwanis Kiddieland"
+},
+{
 "park": "Knight Valley"
+},
+{
+"park": "Knightly's Funfair"
 },
 {
 "park": "Koala Park"
@@ -10864,6 +12938,15 @@
 },
 {
 "park": "Kobe Fruit and Flower Park"
+},
+{
+"park": "Kok Tobe"
+},
+{
+"park": "Kolbensattel"
+},
+{
+"park": "Kono Park Children's Amusement Park"
 },
 {
 "park": "Koriyama Dreamland"
@@ -10956,6 +13039,9 @@
 "park": "Leisure World"
 },
 {
+"park": "Lengshan Dinosaur Happy World"
+},
+{
 "park": "LennyPark"
 },
 {
@@ -10974,6 +13060,9 @@
 "park": "Les Portes du Mont-Blanc"
 },
 {
+"park": "Liangjiang Park"
+},
+{
 "park": "Liberty City Fun"
 },
 {
@@ -10989,10 +13078,22 @@
 "park": "Lindvallen"
 },
 {
+"park": "Lingbi Happy Valley"
+},
+{
 "park": "Lion Park Resort"
 },
 {
 "park": "Lioran"
+},
+{
+"park": "Little Ding-Dong Science Park"
+},
+{
+"park": "Liuzhou Zoo"
+},
+{
+"park": "Liverpool Christmas Market"
 },
 {
 "park": "Lompi Family Park"
@@ -11005,6 +13106,9 @@
 },
 {
 "park": "Lost Mine Mountain Coaster & Mini-Golf"
+},
+{
+"park": "Lost World of Tambun"
 },
 {
 "park": "Lu Xun Park"
@@ -11091,6 +13195,9 @@
 "park": "Lunapark Igea Marina"
 },
 {
+"park": "Lunapark Maebashi"
+},
+{
 "park": "Lunapark Palavas-les-flots"
 },
 {
@@ -11106,7 +13213,13 @@
 "park": "Lunapark de Barcarès"
 },
 {
+"park": "Luomahu Zhongwu Amusement City"
+},
+{
 "park": "Lusail Winter Wonderland"
+},
+{
+"park": "Lütge Land"
 },
 {
 "park": "MGM Grand Adventures Theme Park"
@@ -11175,6 +13288,9 @@
 "park": "Majaland Warsaw"
 },
 {
+"park": "Majidi Land"
+},
+{
 "park": "Malibu Jack's (Ashland)"
 },
 {
@@ -11202,6 +13318,9 @@
 "park": "Mampato"
 },
 {
+"park": "Mampato (Las Vizcachas)"
+},
+{
 "park": "Mandoria"
 },
 {
@@ -11211,10 +13330,10 @@
 "park": "Marah Land (Al Jahra)"
 },
 {
-"park": "Mardi Gras"
+"park": "Mariebergsskogen"
 },
 {
-"park": "Mariebergsskogen"
+"park": "Marielyst Familiepark & Aqualand"
 },
 {
 "park": "Marina Circus"
@@ -11268,7 +13387,19 @@
 "park": "Memphis' Incredible Pizza Company"
 },
 {
+"park": "Merlin's Kinderwelt"
+},
+{
+"park": "Meruhen Mura"
+},
+{
+"park": "Meyers Lake Park"
+},
+{
 "park": "Miami Beach Amusement Park"
+},
+{
+"park": "Mianyang Happy World"
 },
 {
 "park": "Midland Beach Park"
@@ -11298,6 +13429,9 @@
 "park": "Misty Mountain"
 },
 {
+"park": "Miyazaki City Phoenix Zoo"
+},
+{
 "park": "Mojmela Aqua Funland"
 },
 {
@@ -11308,6 +13442,9 @@
 },
 {
 "park": "Mon(t) Magic Family Park"
+},
+{
+"park": "Mondo Verde"
 },
 {
 "park": "Mont Mosan"
@@ -11328,6 +13465,12 @@
 "park": "Moonshine Mountain Coaster"
 },
 {
+"park": "Mother Farm"
+},
+{
+"park": "Motor World"
+},
+{
 "park": "Mount Van Hoevenberg"
 },
 {
@@ -11337,7 +13480,16 @@
 "park": "Moxahala Amusement Park"
 },
 {
+"park": "Multiparque"
+},
+{
+"park": "Mundo Aventura"
+},
+{
 "park": "Mundo Divertido"
+},
+{
+"park": "Mushtaidi Garden"
 },
 {
 "park": "Muskego Beach Amusement Park"
@@ -11352,10 +13504,16 @@
 "park": "Mysterious Island"
 },
 {
+"park": "Märchenwald Saalburg"
+},
+{
 "park": "Märchenwald im Isartal"
 },
 {
 "park": "Méga Parc"
+},
+{
+"park": "Najaf Amusement Park"
 },
 {
 "park": "Nango Fisheries Center"
@@ -11370,6 +13528,9 @@
 "park": "Nanhu Park"
 },
 {
+"park": "Nanning Zoo"
+},
+{
 "park": "Nantong Adventure Land"
 },
 {
@@ -11382,7 +13543,13 @@
 "park": "Naturlandia"
 },
 {
+"park": "Navruz Park"
+},
+{
 "park": "Neo Geo Family"
+},
+{
+"park": "Neo Geo Family (Guarulhos)"
 },
 {
 "park": "Neo Geo World Tokyo Bayside"
@@ -11412,6 +13579,9 @@
 "park": "Newton's Attic"
 },
 {
+"park": "Nicco Park"
+},
+{
 "park": "Nickel's Midway Pier"
 },
 {
@@ -11421,13 +13591,28 @@
 "park": "Nitro Zone"
 },
 {
+"park": "Noah New World"
+},
+{
+"park": "Noble Park Funland"
+},
+{
 "park": "Nordsee Spielstadt Wangerland"
+},
+{
+"park": "Nordsjællands Sommerpark"
+},
+{
+"park": "North Georgia State Fair"
 },
 {
 "park": "Novosibirsk Central Park"
 },
 {
 "park": "Nut Tree Park"
+},
+{
+"park": "O'Fun Park"
 },
 {
 "park": "O'Gliss Park"
@@ -11437,6 +13622,9 @@
 },
 {
 "park": "O. D. Pavilion"
+},
+{
+"park": "OCT Harbour PLUS"
 },
 {
 "park": "Oasi Park"
@@ -11460,7 +13648,16 @@
 "park": "Odakyu Mukogaoka Yuen"
 },
 {
+"park": "Oji Zoo"
+},
+{
+"park": "Okemo Mountain Resort"
+},
+{
 "park": "Okinawa Island Park"
+},
+{
+"park": "Oklahoma City's Incredible Pizza Company"
 },
 {
 "park": "Okpo Land"
@@ -11481,7 +13678,16 @@
 "park": "Old MacDonald's Farm & Fun Park"
 },
 {
+"park": "Old Orchard Beach"
+},
+{
 "park": "Olympic Park"
+},
+{
+"park": "Omocha Okoku"
+},
+{
+"park": "Omoriyama Amusement Park Anipa"
 },
 {
 "park": "Onederland"
@@ -11499,7 +13705,16 @@
 "park": "Oriental Heritage (Jinan)"
 },
 {
+"park": "Oriental Heritage (Jingzhou)"
+},
+{
+"park": "Oriental Heritage (Mianyang)"
+},
+{
 "park": "Oriental Heritage (Ningbo)"
+},
+{
+"park": "Oriental Heritage (Taiyuan)"
 },
 {
 "park": "Oriental Heritage (Wuhu)"
@@ -11508,13 +13723,28 @@
 "park": "Oriental Heritage (Xiamen)"
 },
 {
+"park": "Oriental Heritage (Yingtan)"
+},
+{
 "park": "Oriental Heritage Hunan"
 },
 {
 "park": "Oriental Legend"
 },
 {
+"park": "Oriental Neverland - Coldplay Kingdom"
+},
+{
+"park": "Oriental Neverland - Mountain Kingdom"
+},
+{
+"park": "Oriental Pearl Tower"
+},
+{
 "park": "Ostdeutsche Austellung 1911"
+},
+{
+"park": "Osteria Ai Pioppi"
 },
 {
 "park": "Otaru Dynalecx"
@@ -11529,7 +13759,16 @@
 "park": "Pacific Ocean Park"
 },
 {
+"park": "Palace and Casino Amusements"
+},
+{
+"park": "Paleontology Fantasy Park"
+},
+{
 "park": "Panfilov Park"
+},
+{
+"park": "Panorama Mountain Resort"
 },
 {
 "park": "Panorama Park"
@@ -11548,6 +13787,9 @@
 },
 {
 "park": "Parc Babyland"
+},
+{
+"park": "Parc Magique"
 },
 {
 "park": "Parc d'Attractions Marseillan-Plage"
@@ -11592,6 +13834,9 @@
 "park": "Park City Mountain Resort"
 },
 {
+"park": "Park Lunasan"
+},
+{
 "park": "Park Rozrywki"
 },
 {
@@ -11619,6 +13864,9 @@
 "park": "Parque Japonés"
 },
 {
+"park": "Parque Los Valentinos"
+},
+{
 "park": "Parque Mutirama"
 },
 {
@@ -11629,6 +13877,9 @@
 },
 {
 "park": "Parque Unipraias"
+},
+{
+"park": "Parque Zonal Huiracocha"
 },
 {
 "park": "Parque Zoológico Huachipa"
@@ -11655,7 +13906,19 @@
 "park": "Pena Aventura Park"
 },
 {
+"park": "Penglai Euro Park"
+},
+{
 "park": "People's Choice Family Fun Center"
+},
+{
+"park": "People's Park"
+},
+{
+"park": "People's Park (Chengdu)"
+},
+{
+"park": "People's Park (Urumqi)"
 },
 {
 "park": "Peppa Pig Park Germany"
@@ -11679,6 +13942,9 @@
 "park": "Petticoat Junction"
 },
 {
+"park": "Pfiff-Erlebnispark"
+},
+{
 "park": "Phoenix Island Playground"
 },
 {
@@ -11700,6 +13966,9 @@
 "park": "Pirate's World"
 },
 {
+"park": "Piratenland"
+},
+{
 "park": "Pirates Cove Fun Park"
 },
 {
@@ -11710,6 +13979,9 @@
 },
 {
 "park": "Play Land"
+},
+{
+"park": "Playcenter Family (Aricanduva)"
 },
 {
 "park": "Playland Fresno"
@@ -11734,6 +14006,9 @@
 },
 {
 "park": "Plaza de Juegos"
+},
+{
+"park": "Pleasure Pier (Port Arthur)"
 },
 {
 "park": "Plose Ski Resort"
@@ -11769,16 +14044,43 @@
 "park": "Puritas Springs"
 },
 {
+"park": "Pyeonghwa Land"
+},
+{
+"park": "Qicai Amusement Park"
+},
+{
+"park": "Qingdao International Beer City"
+},
+{
 "park": "Qingdao Joypolis"
 },
 {
+"park": "Qingdao Sunac Land"
+},
+{
+"park": "Qinling Happy World"
+},
+{
+"park": "Qiqiaoweng Amusement Park"
+},
+{
+"park": "Qiushui Mountain Park"
+},
+{
 "park": "Quancheng Euro Park"
+},
+{
+"park": "Quanlin Happy World"
 },
 {
 "park": "Queens Park"
 },
 {
 "park": "Quiqueland"
+},
+{
+"park": "Quy Nhon Children's Park"
 },
 {
 "park": "RM Roma Land (Dammam)"
@@ -11799,10 +14101,16 @@
 "park": "Rafaela Padilla"
 },
 {
+"park": "Rand Show"
+},
+{
 "park": "Redcar Amusement Park"
 },
 {
 "park": "Redondo Beach Park"
+},
+{
+"park": "Revelstoke Mountain Resort"
 },
 {
 "park": "Revere Beach"
@@ -11838,13 +14146,13 @@
 "park": "Rocca al Mare Tivoli"
 },
 {
-"park": "Rock Point Park"
-},
-{
 "park": "Rocky Glen"
 },
 {
 "park": "Rocky Glen Park"
+},
+{
+"park": "Rocky Mountain Pumpkin Ranch"
 },
 {
 "park": "Rocky Springs Park"
@@ -11860,6 +14168,9 @@
 },
 {
 "park": "Romon U-Park"
+},
+{
+"park": "Rose Island Amusement Park"
 },
 {
 "park": "Roseland Park"
@@ -11889,7 +14200,25 @@
 "park": "Régie des Saisies"
 },
 {
-"park": "S.J. Entertainment"
+"park": "Rømø Lege & Hesteland"
+},
+{
+"park": "Rügen Park"
+},
+{
+"park": "SEVEN Abha"
+},
+{
+"park": "SEVEN Al Hamra"
+},
+{
+"park": "SEVEN Madinah"
+},
+{
+"park": "SEVEN Tabuk"
+},
+{
+"park": "SEVEN Yanbu"
 },
 {
 "park": "Safari Park"
@@ -11898,7 +14227,7 @@
 "park": "Safari Park (Pombia)"
 },
 {
-"park": "Sagamiko Resort"
+"park": "Sagamiko Mori Mori"
 },
 {
 "park": "Saginaw County Fairgrounds"
@@ -11907,10 +14236,19 @@
 "park": "Saint François Longchamp"
 },
 {
+"park": "Sakura Valley Theme Park"
+},
+{
 "park": "Sala City (Riyadh)"
 },
 {
+"park": "Saloka Theme Park"
+},
+{
 "park": "Saltair"
+},
+{
+"park": "Salzberger Erlebnispark"
 },
 {
 "park": "Sam's Fun City"
@@ -11970,6 +14308,9 @@
 "park": "Schnepf Farms"
 },
 {
+"park": "Schongiland"
+},
+{
 "park": "Science City"
 },
 {
@@ -11977,6 +14318,9 @@
 },
 {
 "park": "Seaburn Fun Park"
+},
+{
+"park": "Seccaium Park"
 },
 {
 "park": "Sendai Highland"
@@ -11988,13 +14332,25 @@
 "park": "Sesquicentennial Exposition"
 },
 {
+"park": "Seto Ohashi Expo '88"
+},
+{
 "park": "Seven Islands Resort"
+},
+{
+"park": "Shaheen's Fun-O-Rama Park"
 },
 {
 "park": "Shanghai Joypolis"
 },
 {
 "park": "Shanghai Wild Animal Park"
+},
+{
+"park": "Shangri-La Paradise"
+},
+{
+"park": "Shantou Blue Mercury Happy World"
 },
 {
 "park": "Shellpot Park"
@@ -12033,6 +14389,12 @@
 "park": "Shipley Glen Pleasure Grounds"
 },
 {
+"park": "Shirakaba Resort Family Land"
+},
+{
+"park": "Sihui Happy World"
+},
+{
 "park": "Silk Road Dreamland"
 },
 {
@@ -12043,6 +14405,9 @@
 },
 {
 "park": "Sindbad Amusement Park"
+},
+{
+"park": "Sindbad's Wonderland"
 },
 {
 "park": "Sindibad"
@@ -12066,6 +14431,9 @@
 "park": "Sky Fantasia"
 },
 {
+"park": "Sky Ranch Pampanga"
+},
+{
 "park": "Sky Ranch Tagaytay"
 },
 {
@@ -12081,10 +14449,28 @@
 "park": "Smoky Mountain Alpine Coaster"
 },
 {
+"park": "Snowbird"
+},
+{
+"park": "Sommerland Syd"
+},
+{
 "park": "Sommerrodelbahn Erbeskopf"
 },
 {
 "park": "Sommerrodelbahn Gutach"
+},
+{
+"park": "Sonnenlandpark"
+},
+{
+"park": "Sonny Acres Farm"
+},
+{
+"park": "Sould Park"
+},
+{
+"park": "South China Botanical Garden"
 },
 {
 "park": "South Sabahiya Park"
@@ -12177,25 +14563,40 @@
 "park": "SpeedZone"
 },
 {
+"park": "Speelpark Hoge Boekel"
+},
+{
 "park": "Speelstad Oranje"
 },
 {
 "park": "Spielplatz Längmuur"
 },
 {
+"park": "Spirit Mountain"
+},
+{
 "park": "Splash City Adventures"
 },
 {
+"park": "Splash Kingdom Waterpark"
+},
+{
+"park": "Sport- und Freizeitzentrum Hohenbogen"
+},
+{
 "park": "Sportland Pier"
+},
+{
+"park": "Sports Plus Entertainment Center"
+},
+{
+"park": "Spring Grove Park"
 },
 {
 "park": "Spring Land"
 },
 {
 "park": "Springlake Park"
-},
-{
-"park": "St. Louis Union Station"
 },
 {
 "park": "Stage Coach Stop USA"
@@ -12210,7 +14611,19 @@
 "park": "Starland Sportsplex & Fun Park"
 },
 {
+"park": "State Fair of Texas"
+},
+{
+"park": "State fair of indiana"
+},
+{
 "park": "Station de Métabief"
+},
+{
+"park": "Stewart Beach Park"
+},
+{
+"park": "Stokes, Spencer, Freddie Jnr. & Davis"
 },
 {
 "park": "Story Book Park"
@@ -12243,6 +14656,9 @@
 "park": "Sun Park"
 },
 {
+"park": "Sun Tribe"
+},
+{
 "park": "Sun Tzu Cultural Park"
 },
 {
@@ -12258,7 +14674,13 @@
 "park": "Sunac Land Chengdu"
 },
 {
+"park": "Suntopia World"
+},
+{
 "park": "Super Park"
+},
+{
+"park": "Suroboyo Carnival Park"
 },
 {
 "park": "Suseong Land"
@@ -12270,6 +14692,9 @@
 "park": "Suzhou Amusement Land"
 },
 {
+"park": "Suối Tiên Theme Park"
+},
+{
 "park": "Swampy Jack's Wongo Adventure"
 },
 {
@@ -12277,6 +14702,9 @@
 },
 {
 "park": "Sweets Hotel Ikebukuro"
+},
+{
+"park": "Sybrandy's Speelpark"
 },
 {
 "park": "Symonds Yat Leisure Park"
@@ -12292,6 +14720,9 @@
 },
 {
 "park": "Tahoe Amusement Park"
+},
+{
+"park": "Takakonuma Greenland"
 },
 {
 "park": "Takarazuka Family Land"
@@ -12318,6 +14749,15 @@
 "park": "Taukbashçe"
 },
 {
+"park": "Technik Museum Sinsheim"
+},
+{
+"park": "Technik Museum Speyer"
+},
+{
+"park": "Tedori Fish Land"
+},
+{
 "park": "Tegarayama Yuen"
 },
 {
@@ -12331,9 +14771,6 @@
 },
 {
 "park": "Thamaghra Parc"
-},
-{
-"park": "The Branson Coaster"
 },
 {
 "park": "The Falls"
@@ -12351,6 +14788,9 @@
 "park": "Thrillz Indoor Adventure Amusement Park"
 },
 {
+"park": "Thủ Lệ Park"
+},
+{
 "park": "Tianhe Park"
 },
 {
@@ -12360,10 +14800,22 @@
 "park": "Tianjin Shuishang Park"
 },
 {
+"park": "Tianlu Mountain Resort"
+},
+{
 "park": "Ticiland"
 },
 {
 "park": "Tier- und Freizeitpark Gut Eversum"
+},
+{
+"park": "Tier-, Freizeit- und Saurierpark Germendorf"
+},
+{
+"park": "Tierpark Nadermann"
+},
+{
+"park": "Tikuji-Ni-Wadi"
 },
 {
 "park": "Timber Falls Adventure Park"
@@ -12388,6 +14840,9 @@
 },
 {
 "park": "Tojoko Toy Kingdom"
+},
+{
+"park": "Tokushima Family Land"
 },
 {
 "park": "Tolchester Beach Park"
@@ -12417,10 +14872,22 @@
 "park": "Tops"
 },
 {
+"park": "Toyama Family Park"
+},
+{
 "park": "Toyohashi Non Hoi Park"
 },
 {
+"park": "Track Family Fun Park (Gulf Shores)"
+},
+{
+"park": "Track Family Fun Park (Myrtle Beach)"
+},
+{
 "park": "Track Family Fun Parks"
+},
+{
+"park": "Track Recreation Center"
 },
 {
 "park": "Trampoline Trier"
@@ -12430,6 +14897,9 @@
 },
 {
 "park": "Trampolino Familien- und Freizeitpark"
+},
+{
+"park": "Trans Studio Makassar"
 },
 {
 "park": "Trans Studio Mini Balikpapan"
@@ -12477,6 +14947,9 @@
 "park": "Utah Fun Dome"
 },
 {
+"park": "VGP Universal Kingdom"
+},
+{
 "park": "VR Park Dubai"
 },
 {
@@ -12487,6 +14960,9 @@
 },
 {
 "park": "Vala's Pumpkin Patch"
+},
+{
+"park": "Vallée Kids Park"
 },
 {
 "park": "Venice Pier"
@@ -12537,13 +15013,28 @@
 "park": "Visionland"
 },
 {
+"park": "Visionland (Liuzhou)"
+},
+{
 "park": "Vollmar's Park"
 },
 {
 "park": "VulQano Park"
 },
 {
+"park": "Waldschenke beim Stausee"
+},
+{
 "park": "Walter World"
+},
+{
+"park": "Wandsworth Common funfair"
+},
+{
+"park": "Wangcheng Park"
+},
+{
+"park": "Warrington Funfair"
 },
 {
 "park": "Washington Park"
@@ -12561,6 +15052,12 @@
 "park": "Wedgewood Village"
 },
 {
+"park": "Weishui Park"
+},
+{
+"park": "Wenzhou Paradise"
+},
+{
 "park": "Wesole Miasteczko Family Park"
 },
 {
@@ -12568,9 +15065,6 @@
 },
 {
 "park": "West Point Park"
-},
-{
-"park": "West View Park"
 },
 {
 "park": "Wet'n'Wild Gold Coast"
@@ -12603,10 +15097,25 @@
 "park": "Wild Willy's Adventure Zone"
 },
 {
+"park": "Wild- & Erlebnispark Ferleiten"
+},
+{
+"park": "Wild- und Freizeitpark Willingen"
+},
+{
+"park": "Wilderness Run Alpine Coaster"
+},
+{
 "park": "Wilderness at the Smokies"
 },
 {
 "park": "Wildlife World"
+},
+{
+"park": "Wildpark Lüneburger Heide"
+},
+{
+"park": "Wildpark Schwarze Berge"
 },
 {
 "park": "Williams Grove Amusement Park"
@@ -12618,13 +15127,22 @@
 "park": "Window of the World"
 },
 {
+"park": "Wisata Bahari Lamongan"
+},
+{
 "park": "Wisconsin Dells Mountain Coaster"
 },
 {
 "park": "Wisp Resort"
 },
 {
+"park": "Wolmi Theme Park"
+},
+{
 "park": "Wonder Land"
+},
+{
+"park": "Wonder Land (Fukui)"
 },
 {
 "park": "WonderPark (Bayamón)"
@@ -12633,10 +15151,16 @@
 "park": "WonderPark (Carolina)"
 },
 {
+"park": "Wonderla Amusement Park Bhubaneswar"
+},
+{
 "park": "Wonderla Amusement Park Chennai"
 },
 {
 "park": "Wonderland"
+},
+{
+"park": "Wonderland Amusement Park (Singapore)"
 },
 {
 "park": "Wonderland City"
@@ -12669,6 +15193,9 @@
 "park": "World in Miniature"
 },
 {
+"park": "Worlds of Wonder"
+},
+{
 "park": "Wowstock Happy Island"
 },
 {
@@ -12678,10 +15205,16 @@
 "park": "X-Site"
 },
 {
+"park": "Xejuyup"
+},
+{
 "park": "Xiangchenwan Amusement Park"
 },
 {
 "park": "Xiaoyaojin Park"
+},
+{
+"park": "Xinma Kingdom"
 },
 {
 "park": "Xishuangbanna Sunac Land"
@@ -12705,10 +15238,34 @@
 "park": "Yancheng Chun-Qiu Land"
 },
 {
+"park": "Yanji Dinosaur Kingdom"
+},
+{
 "park": "Yellowstone Bear World"
 },
 {
+"park": "Yibin Park"
+},
+{
+"park": "Yichang Happy World"
+},
+{
+"park": "Yingxiang Park"
+},
+{
+"park": "Yinshang Legend"
+},
+{
+"park": "Yogi Bear's Jellystone Park Camp-Resort"
+},
+{
 "park": "Yoshinogawa Yuenchi"
+},
+{
+"park": "Yugui Garden"
+},
+{
+"park": "Yulong Valley Happy World"
 },
 {
 "park": "Yuncheng Shundi Mausoleum Scenic Area"
@@ -12724,6 +15281,9 @@
 },
 {
 "park": "Zemplén Kalandpark"
+},
+{
+"park": "Zhezhong Park"
 },
 {
 "park": "Zhoukou Dino Park"
