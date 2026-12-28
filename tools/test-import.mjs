@@ -69,12 +69,12 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   for(const l of ["Rampage\tThe Big Sheep","Batman The Ride\tSix Flags","Boomerang\tFun Park","Raptor\tCedar"]){ const g=await m(H+l); console.log("       "+l.replace("\t"," @ ")+" -> "+g); }
 }
 // "Is this list in order?" (Carter, 2026-12-24)
-{ const asked=()=>p.evaluate(()=>!document.getElementById("askrank").hidden), H="Coaster\tPark\n";
+{ const asked=()=>p.evaluate(()=>!!RANKQ), H="Coaster\tPark\n";
   const L=H+"Steel Vengeance\tCedar Point\nFury 325\tCarowinds\nMaverick\tCedar Point\nTaron\tPhantasialand\nHelix\tLiseberg\nFury 325\tCarowinds\nMontu\tBusch Gardens Tampa";
-  await add(L); ok("a mixed list is asked about, in a popup",await asked()&&p.popup); await p.click("#rk_yes");
+  await add(L); ok("a mixed list is asked about, in a popup",await asked()&&p.popup); await p.evaluate(()=>answerOrder("yes"));
   const r=await p.evaluate(()=>[rankIds().map(i=>BY_ID[i].name).join(),document.getElementById("save").textContent]); ok("yes ranks it in its own order, a repeat once",r[0]==="Steel Vengeance,Fury 325,Maverick,Taron,Helix,Montu"&&/ranking/.test(r[1]),r.join(" / "));
-  await p.click("#rk_no"); ok("no saves no ranking",!/ranking/.test(await p.textContent("#save")));
-  await p.click("#rk_yes"); await save(); await p.waitForFunction(()=>/ranking of 6/.test(document.getElementById("msg").textContent),null,{timeout:15000}).catch(()=>{});
+  await p.evaluate(()=>answerOrder("no")); ok("no saves no ranking",!/ranking/.test(await p.textContent("#save")));
+  await p.evaluate(()=>answerOrder("yes")); await save(); await p.waitForFunction(()=>/ranking of 6/.test(document.getElementById("msg").textContent),null,{timeout:15000}).catch(()=>{});
   const o=await p.evaluate(async()=>(await (await fetch("/api/rankings/"+document.getElementById("rider").value,{cache:"no-store"})).json()).order.length); ok("...saved, and not asked again",o===6&&!(await asked()),o+" "+await asked());
   await add("Cedar Point\nRaptor\nGemini\nMaverick\nCarowinds\nFury 325\nAfterburn"); ok("a list set out by park is not",!(await asked())&&!p.popup);
 }

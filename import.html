@@ -59,7 +59,7 @@
   .bucket{margin:0 0 10px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
   .bhead::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 0 6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
   .shead{display:none}
-  body.impstep .hero,body.impstep #paste,body.impstep .setup,body.impstep #askrank,body.impstep .opts,body.impstep .imphelp,body.impstep .bucket:not(.cur),body.impstep .cur .bhead,body.impstep #chosen{display:none}
+  body.impstep .hero,body.impstep #paste,body.impstep .setup,body.impstep .opts,body.impstep .imphelp,body.impstep .bucket:not(.cur),body.impstep .cur .bhead,body.impstep #chosen{display:none}
   body.impstep #review{max-width:640px;margin:0 auto;padding-top:10px}
   body.impstep .shead{display:block;margin:0 0 14px}
   body.impstep .cur{border-radius:14px;background-color:var(--panel)}
@@ -257,12 +257,6 @@
   </div>
 
   <div id="review" style="display:none">
-    <!-- Asked of any list that could be a ranking (Carter, 2026-12-24: "maybe when we
-         upload you ask is it in a particular order?"). See couldRank. -->
-    <div class="askrank" id="askrank" role="group" aria-labelledby="askq" hidden>
-      <div><b id="askq"></b><span id="rankn"></span></div>
-      <div class="yn"><button type="button" class="ghost" id="rk_yes" aria-pressed="false">Yes, save as my ranking</button><button type="button" class="ghost" id="rk_no" aria-pressed="false">No</button></div>
-    </div>
     <div class="opts">
     <!-- Ride counts and dates found in the list (2026-12-24). -->
     <label class="rankopt" id="cntopt" hidden><input type="checkbox" id="usecnt" checked><span>Use the ride counts</span></label>
@@ -1005,7 +999,7 @@ async function readXlsx(buf){
 // A Word doc (Carter, 2026-12-24), as the text the parser reads: a line per
 // paragraph, a table row as tab-separated cells. Word keeps the numbers of a
 // numbered list out of the text, so they are counted here and put back: a
-// numbered list is a ranking (see rankOf / askrank).
+// numbered list is a ranking (see rankOf / askOrder).
 async function readDocx(buf){
   var text=openZip(buf), P=new DOMParser();
   var body=await text('word/document.xml');
@@ -1106,7 +1100,8 @@ function boot(){
     try{ localStorage.setItem('ch_rider',$('rider').value); }catch(e){}
     loadOwned(); $('review').style.display='none';
   });
-  $('go').onclick=run;
+  // Pressed again, the order question is asked again: it is only in the popup.
+  $('go').onclick=function(){ if(ORDER!=='done') ORDER=null; ASKED=''; run(); };
   // A Google Sheets link pasted on its own is read at once, no button press.
   $('src').addEventListener('paste',function(){ var t=this; setTimeout(function(){ var v=t.value.trim(); if(SHEET_RE.test(v)&&!/\s/.test(v)) run(); },0); });
   $('edit').onclick=function(){ fold(false); $('src').focus(); };
@@ -1116,8 +1111,6 @@ function boot(){
   $('snext').onclick=function(){ var p=stepPath(); openStep(p[p.indexOf(STEP)+1]); };
   $('sback').onclick=function(){ if(history.state&&history.state.impstep) history.back(); else { STEP=null; paintStep(); } };
   window.addEventListener('popstate',function(e){ STEP=e.state&&e.state.impstep||null; paintStep(true); });
-  $('rk_yes').onclick=function(){ answerOrder(ORDER==='yes'?null:'yes'); };
-  $('rk_no').onclick=function(){ answerOrder('no'); };
   $('usecnt').onchange=$('usedate').onchange=renderReview;
   $('dswap').onclick=function(e){ e.preventDefault(); DSWAP=DORDER==='dmy'?'mdy':'dmy'; run(); };
   wireFile(); wireRiderAdd();
@@ -1539,16 +1532,16 @@ function couldRank(ps){
   if(az>=(ps.length-1)*0.95) return false;
   return !(runs&&!back&&ps.length/runs>=1.5);
 }
-// The same question as a popup, once per list (Carter, 2026-12-24: "maybe a popup if there's
-// a list but no numbers? To see if it's in order"). Closing it leaves the card to answer.
-var ASKED='';
+// Asked in a popup, once per list, and nowhere else (Carter, 2026-12-28: "just one pls").
+// Closing it is a no; Edit list, then Check the list, asks again.
+var ASKED='', RANKQ='';
 function askOrder(){
-  if(ASKED===ORDERFOR||ORDER||$('askrank').hidden||document.querySelector('.chdlg')) return;
+  if(ASKED===ORDERFOR||ORDER||!RANKQ||document.querySelector('.chdlg')) return;
   ASKED=ORDERFOR;
   var was=document.activeElement, w=document.createElement('div'), top=[], seen={};
   PARSED.forEach(function(p){ var c=p.row&&p.row.c, n=c?c.name:p.name; if(top.length<3&&!seen[n]){ seen[n]=1; top.push(n); } });
   w.className='chdlg'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-labelledby','oq_t');
-  w.innerHTML='<div class="chdlg-box"><b id="oq_t" style="display:block;font-size:1.05rem;line-height:1.3">'+esc($('askq').textContent)+'</b>'
+  w.innerHTML='<div class="chdlg-box"><b id="oq_t" style="display:block;font-size:1.05rem;line-height:1.3">'+esc(RANKQ)+'</b>'
     +'<span style="display:block;color:var(--muted);font-size:.88rem;margin-top:6px">If so, we\u2019ll save it as your ranking too:</span>'
     +'<ol style="margin:10px 0 14px;padding-left:1.5em;font-size:.94rem;line-height:1.6">'+top.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ol>'
     +'<div class="chdlg-acts"><button type="button" class="ghost" data-o="no">No, just credits</button><button type="button" class="primary" data-o="yes">Yes, it\u2019s in order</button></div></div>';
@@ -1668,8 +1661,7 @@ function run(){
   // column was which still decides everything, it just isn't narrated.
   var uniq=[].concat(ready,check,more,owned,fix).length+skipped.length;
   m.textContent=(uniq<parsed.length?parsed.length+' lines read, ':'')+uniq+' coaster'+(uniq===1?'':'s')+(uniq<parsed.length?'':' read')+'.';
-  $('askrank').hidden=ORDER==='done'||!couldRank(parsed);
-  $('askq').textContent=NUMBERED?'This list is numbered. Is that your ranking?':'Is this list in order, favorite first?';
+  RANKQ=ORDER==='done'||!couldRank(parsed)?'':NUMBERED?'This list is numbered. Is that your ranking?':'Is this list in order, favorite first?';
   renderReview();
   missSoon(8000);
   $('review').style.display='block';
@@ -2047,9 +2039,7 @@ function tally(){
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=ORDER==='yes'?rankIds().length+sm.nw:0;
-  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' left'):'');
-  $('rk_yes').setAttribute('aria-pressed',ORDER==='yes'); $('rk_no').setAttribute('aria-pressed',ORDER==='no');
-  $('rankn').textContent=ORDER==='yes'?rk+' ride'+(rk===1?'':'s')+' will be ranked in this order':'It can be saved as your ranking too.';
+  $('chosen').textContent=n+' selected'+(rk?', ranked':'')+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' left'):'');
   $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
   if(STEP&&$('sall')) $('sall').textContent=stepBoxes().some(function(x){ return x.checked; })?'Uncheck all':'Check all';
   $('save').disabled=!sm.rides&&!rk;

@@ -7646,3 +7646,4 @@ the site" rows start checked: a checked row with a park is a NEW coaster, made b
 the list is added (site list re-read first so nothing is made twice; `more:true` on /api/coaster
 means one admin push per import). Rows with no park, and any list with over 30 unknown rides, start
 unchecked. The row's dropdown says "Select other ride" (Carter's words) and has no "+ Add" line.
+The "in order?" question is only the popup now (Carter: "just one pls"); Check the list asks it again.
