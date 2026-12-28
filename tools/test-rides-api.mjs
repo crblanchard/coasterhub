@@ -4024,6 +4024,19 @@ async function main() {
     check("deleting the day forgets it", !/2024-06-09/.test(await fairs()), await fairs());
   }
 
+  console.log("\nA day still to come");
+  {
+    const db = freshDb();
+    db.exec("DELETE FROM rides; INSERT INTO coasters (id,name,park,type) VALUES (91,'F91','Cedar Point','Steel')");
+    const next = (new Date().getUTCFullYear() + 1) + "-07-21", E = [{ c: 91, n: 1 }];
+    let r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", d: next, entries: E } });
+    check("can't be logged", r.status === 400 && /happened yet/.test(r.data.error || ""), JSON.stringify(r.data));
+    r = await call(db, "POST", "/api/rides", { token: PW, body: { user: "cole", d: new Date().toISOString().slice(0, 10), entries: E } });
+    check("today can", r.status === 200);
+    r = await call(db, "PUT", "/api/day", { token: PW, body: { user: "cole", d: new Date().toISOString().slice(0, 10), to: next, entries: E } });
+    check("nor can a day be moved to one", r.status === 400 && rows(db, "SELECT d FROM rides")[0].d !== next, JSON.stringify(r.data));
+  }
+
   console.log("\nDating a ride replaces the undated credit (667)");
   {
     const db = freshDb();

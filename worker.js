@@ -3502,6 +3502,8 @@ async function unopenedIds(env, ids) {
   return new Set(results.map(r => r.id));
 }
 const NOT_OPEN = "that coaster hasn't opened yet";
+// A day still to come anywhere on Earth (14 hours past UTC).
+const notYet = (d) => d > new Date(Date.now() + 14 * 3600e3).toISOString().slice(0, 10);
 
 // A coaster merged away while somebody had a page open (Carter, 2026-12-23: a
 // rider's typo merged while they were still logging it): the id they send is
@@ -3594,6 +3596,7 @@ async function editDay(env, b) {
   if (!DAY.test(d)) return { bad: [400, "need d as YYYY-MM-DD"] };
   const to =(b && b.to != null && b.to !== "") ? String(b.to) : null;
   if (to !== null && !DAY.test(to)) return { bad: [400, "need to as YYYY-MM-DD or null"] };
+  if (to !== null && to !== d && notYet(to)) return { bad: [400, "that date hasn't happened yet"] };
   if (!Array.isArray(b && b.entries)) return { bad: [400, "need entries"] };
 
   const want = new Map();                        // coaster -> laps wanted
@@ -3904,6 +3907,8 @@ async function addRides(env, b) {
   // string is a bug worth surfacing, not something to silently treat as blank.
   const d = (b && b.d != null && b.d !== "") ? String(b.d) : null;
   if (d !== null && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { bad: [400, "need d as YYYY-MM-DD or null"] };
+  // Keltan's July 2026 day went in as 2027 (2026-12-27). An import's own dates are its business.
+  if (d !== null && !b.bulk && notYet(d)) return { bad: [400, "that date hasn't happened yet"] };
   // `about`: "2019" or "2019-06", when that is all they know (/log, 2026-12-26).
   const about = (b && b.about != null && b.about !== "") ? String(b.about) : null;
   if (about !== null) {

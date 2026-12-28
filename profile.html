@@ -1107,7 +1107,11 @@ function render(s){
     day.forEach(function(r){ var c=by[r.c];
       var d=days[r.d]||(days[r.d]={n:0,parks:{}}); d.n++; d.parks[c.park]=1;
       (parkDays[c.park]=parkDays[c.park]||{})[r.d]=1; });
-    var newCred=Object.keys(first).filter(function(k){ return first[k].slice(0,4)===Y && !murky[k]; }).length;
+    // First ridden this year. One with an undated ride may have been ridden before, unless
+    // it only opened this year (Keltan's Fast & Furious, 2026-12-27).
+    var opened={}; Object.keys(by).forEach(function(id){ var c=by[id], k=CoasterHub.rideKey(c), y=String(c.opened||c.yr||'').slice(0,4); if(!opened[k]||y<opened[k]) opened[k]=y; });
+    var isNew=function(k){ return first[k].slice(0,4)===Y && (!murky[k] || opened[k]===Y); };
+    var newCred=Object.keys(first).filter(isNew).length;
     var newParks=Object.keys(parks).filter(function(p){ return firstPark[p].slice(0,4)===Y && !parkUndated[p]; }).length;
     // A visit is one park on one day, so two parks in a day are two (Carter, 2026-12-25).
     var nVisits=Object.keys(parkDays).reduce(function(n,p){ return n+Object.keys(parkDays[p]).length; },0), nParks=Object.keys(parks).length;
@@ -1145,7 +1149,7 @@ function render(s){
         var pn=function(c){ return CoasterHub.parkName(c.park); };
         var byLaps=function(x,y){ return laps[y]-laps[x] || at(x)-at(y) || (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };
         var byRank=function(x,y){ return at(x)-at(y); };
-        var all=Object.keys(laps), fresh=all.filter(function(k){ return first[k].slice(0,4)===Y && !murky[k]; }), ranked=function(k){ return at(k)<1e9; };
+        var all=Object.keys(laps), fresh=all.filter(isNew), ranked=function(k){ return at(k)<1e9; };
         // By their own ranking, never by laps (Carter, 2026-12-25: "Call it top new
         // coaster ... With your number not most ridden"): the highest ranked new
         // one, else the highest ranked they rode this year. Nothing ranked: the
