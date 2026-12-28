@@ -1,0 +1,17 @@
+# How long the live site takes to answer, address by address (Carter, 2026-12-28:
+# "I want it to be zippy quick zoom zoom"). By hand only; prints times and sizes, nothing else.
+# "cookie" = asked the way a signed-in rider's browser asks (no account is used).
+name: Speed check
+on:
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          t() { curl -s -o /dev/null --compressed -H "$2" -H "$3" -w "%{http_code} first byte %{time_starttransfer}s  whole %{time_total}s  %{size_download}B  $1 $4\n" "https://coasterhub.org$1"; }
+          for p in / /stats /rankings /app.js /api/auth/me /api/users /api/coasters-packed /api/parks /api/summary /api/rides-packed /api/rankings-all /api/rank-snapshot /api/park-days "/api/activity?limit=160&fold=1" /api/rides/crblanchard /api/rankings/crblanchard /api/follows/crblanchard /api/user/crblanchard; do
+            t "$p" "x-a: 1" "x-b: 1" ""; t "$p" "Cookie: x=1" "x-b: 1" cookie; t "$p" "Cookie: x=1" "Cache-Control: no-cache" "cookie, after a change"
+          done
