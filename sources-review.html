@@ -104,6 +104,7 @@
   .mdc .mdrow,.ra .mdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
   .ra-name{display:flex;align-items:center;gap:8px;flex:1 1 100%;font-size:.82rem;color:var(--muted)}
   .ra .mdrow[hidden],.sdd[hidden]{display:none}
+  .ra .ra-might{padding:8px 10px;border:1px solid var(--accent2);border-radius:8px;font-size:.88rem} .ra .ra-might span{flex:1 1 180px;min-width:0}
   .ra .ramerge{scroll-margin-top:84px} .ra .mdrow input.ra-any{flex:1 1 160px}
   .sdd{flex:1 1 100%;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background-color:var(--panel)}
   .sdd button,.np-into .sdd button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0;padding:8px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background-color:transparent;color:var(--fg);font-family:inherit;font-size:.92rem;text-align:left;cursor:pointer}
@@ -333,8 +334,9 @@ let D, tab = 'gaps', LIMIT = 100, LIST = [];
 // Every coaster already on the site, by park: shown above each park's new
 // coasters so a rename or a duplicate (Thirteen / Th13teen) is easy to spot
 // before anything is added (Carter, 2026-11-19).
-let BYPARK = {};
-CoasterHub.fetchCoasters().then(j => { BYPARK = {}; (j.coasters || []).forEach(c => (BYPARK[c.park] = BYPARK[c.park] || []).push(c)); if (D) render(); }).catch(() => {});
+let BYPARK = {}, AKA = {}, PAKA = {};   // coasters by park, and the former names of each coaster and park
+CoasterHub.fetchCoasters().then(j => { BYPARK = {}; (j.coasters || []).forEach(c => (BYPARK[c.park] = BYPARK[c.park] || []).push(c));
+  AKA = {}; PAKA = {}; (j.aliases || []).forEach(a => (AKA[a.c] = AKA[a.c] || []).push(a.n)); (j.parkAliases || []).forEach(a => (PAKA[a.p] = PAKA[a.p] || []).push(a.n)); if (D) render(); }).catch(() => {});
 function parkHead(park) {
   const cs = (BYPARK[park] || []).slice().sort((a, b) => (!!a.closed - !!b.closed) || a.name.localeCompare(b.name));
   const one = c => '<a href="' + esc(CoasterHub.coasterHref(c.name, c.park)) + '" target="_blank">' + esc(c.name) + '</a>'
@@ -621,6 +623,7 @@ const VIEW = {
     + [x.manu, x.model && x.model !== x.manu ? x.model : null, x.opened ? 'opened ' + String(x.opened).slice(0, 4) : null, x.closed ? 'closed ' + String(x.closed).slice(0, 4) : null].filter(Boolean).map(v => ' &middot; ' + esc(v)).join('')
     + '</small></div><small class="mdfrom">' + (x.actor ? 'Added by <b>' + esc(x.actor) + '</b>' : 'Added') + ' ' + esc(new Date(x.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))
     + ' &middot; ' + (x.riders.length ? 'saved by ' + x.riders.map(esc).join(', ') : 'not in their credits yet (they may still be importing)') + '</small>'
+    + mightBe(x).map(m => '<div class="mdrow ra-might"><span>Might be <a href="' + esc(CoasterHub.coasterHref(m.c.name, m.c.park)) + '" target="_blank"><b>' + esc(m.c.name) + '</b></a> at ' + esc(m.c.park) + (m.was ? ' (was ' + esc(m.was) + ')' : '') + (m.c.closed ? ' &middot; closed' : '') + '</span><button type="button" class="ghost sm" data-ramb="' + m.c.id + '">Merge into it</button></div>').join('')
     + '<div class="mdrow"><label class="ra-name">Name <input class="ra-nm" maxlength="120" value="' + esc(RANAME[x.id] || x.name) + '"></label></div>'
     + '<div class="mdrow"><button type="button" class="btn sm" data-raok>' + (RANAME[x.id] ? 'Rename and approve' : 'Approve') + '</button><button type="button" class="ghost sm" data-ramg>Merge&hellip;</button><button type="button" class="ghost sm" data-rano>Reject</button></div>'
     + '<div class="mdrow ramerge" hidden></div></div>').join('') + '</div>',
@@ -786,6 +789,24 @@ function likeness(a, b) {
   const p = g(a), q = g(b); let n = 0; p.forEach(v => { if (q.has(v)) n++; });
   return p.size + q.size ? 2 * n / (p.size + q.size) : 0;
 }
+// What a rider's add might already be, wherever it is filed (Carter, 2026-12-28: steve's
+// "Asakusa Hanayashiki" was Hanayashiki). The park must be the same one, a typo of it, or have
+// every telling word of the shorter name in the longer; then the coaster's name must be close.
+const flat = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'\u2019.]/g, '');
+const telling = t => flat(t).split(/[^\p{L}\p{N}]+/u).filter(w => w && !/^(the|a|an|at|and|of|de|del|la|las|le|les|el|los|der|die|das|park|parks|parc|parque|parco|amusement|amusements|theme|themepark|fair|funfair|festival|show|shows|state|county|resort)$/.test(w));
+function parkAlike(a, b) {
+  const p = telling(a), q = telling(b); if (!p.length || !q.length) return flat(a) === flat(b);
+  const [few, many] = p.length <= q.length ? [p, q] : [q, p];
+  return (few.join('').length >= 5 && few.every(w => many.includes(w))) || likeness(p.join(' '), q.join(' ')) >= .75;
+}
+function mightBe(x) {
+  const bare = t => t.replace(/\s*\([^)]*\)\s*$/, '') || t, out = [];
+  Object.keys(BYPARK).forEach(p => { if (p !== x.park && ![p].concat(PAKA[p] || []).some(n => parkAlike(x.park, n))) return;
+    BYPARK[p].forEach(c => { if (c.id === x.id) return;
+      const hit = [c.name].concat(AKA[c.id] || []).map(n => ({ n, s: Math.max(likeness(x.name, n), likeness(bare(x.name), n)) })).sort((a, b) => b.s - a.s)[0];
+      if (hit.s >= .75) out.push({ c, s: hit.s + (p === x.park ? .1 : 0), was: hit.n === c.name ? '' : hit.n }); }); });
+  return out.sort((a, b) => b.s - a.s).slice(0, 2);
+}
 const anyLabel = c => c.name + ' (' + c.park + ')';
 function mergeRow(x, row) {
   const best = (x.same || []).map(c => {
@@ -858,9 +879,17 @@ document.addEventListener('click', e => {
   const self = !to && typed && all.find(c => c.id === id && anyLabel(c).toLowerCase() === typed);
   if (self) { alert(self.name === x.name ? 'That is this same coaster, so there is nothing to merge.' : x.name + ' has already been renamed ' + self.name + ', so there is nothing to merge. Refreshing the list.'); again(); return; }
   if (!to) return alert(typed ? 'Tap the coaster it really is in the list first.' : 'Pick the coaster it really is first.');
-  if (!confirm('Merge ' + x.name + ' into ' + to.name + (to.park ? ' (' + to.park + ')' : '') + '?\n\n' + (x.riders.length ? x.riders.join(', ') + ' will have ' + to.name + ' instead.' : 'Nobody has it saved yet.'))) return;
-  act('riderAdds', x, () => post('/api/merge', { from: id, to: to.id, alias: false }));
+  mergeInto(x, to);
 });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ramb]'); if (!b) return;
+  const x = (D.riderAdds || []).find(r => r.id === +b.closest('.ra').dataset.id), to = Object.values(BYPARK).flat().find(c => c.id === +b.dataset.ramb);
+  if (x && to) mergeInto(x, to);
+});
+function mergeInto(x, to) {
+  if (!confirm('Merge ' + x.name + ' into ' + to.name + (to.park ? ' (' + to.park + ')' : '') + '?\n\n' + (x.riders.length ? x.riders.join(', ') + ' will have ' + to.name + ' instead.' : 'Nobody has it saved yet.'))) return;
+  act('riderAdds', x, () => post('/api/merge', { from: x.id, to: to.id, alias: false }));
+}
 // A rider's add under a better name, saved with Approve (Carter, 2026-12-28).
 document.addEventListener('input', e => {
   if (!e.target.classList.contains('ra-nm')) return;
