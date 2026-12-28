@@ -7752,3 +7752,5 @@ Dragon (7939), into Fort des Pirates (855), its later name: 2,212.
 735: 18 more of that import's coasters merged into the rows we already had (Carter: yes). Archive: "before 735
 bedholm duplicates". Greenland's two stay Milky Way (Fujin) and (Raijin) (737; Carter: "should be good names"); Betty's Beehive Coaster is
 Busy Bee Coaster; Suoi Tien follows Carter's screenshot, with the closed Mini Roller Coaster (Old) and Skyrush (soon).
+
+2026-12-28: Bradley Edholm's first-ride dates went on from their printout (740): 1,177 whole days in `d`, 1,031 months/years in `about`, one undated ride per coaster. Not on the printout, so still undated: Tramore's Wild Mouse, Edelwies' Train, Blackpool's Ghost Train, the two Mexican street fair rides, and Primetime Carnival's Dragon Coaster (probably Belle City's Dragons Nest). Gusano moved to Center Park, Peru (739; city and pin unknown). The dates show five credits on the newer version of a rebuilt ride: Fire In The Hole, GhostRider, Lightning Rod, Big Thunder (Magic Kingdom), Butterfly (Schloss Thurn).
