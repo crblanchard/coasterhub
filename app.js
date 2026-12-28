@@ -649,7 +649,15 @@
   // read as 1,866 for a while, short the 332 their own import had just put on the site).
   function fetchAllRides() {
     if (once.allRides) return once.allRides;
-    return (once.allRides = onceJSON("/api/rides-all", "riders").then(function (all) {
+    // Packed by day since 2026-12-28 (a quarter of the download); the old list if that fails.
+    return (once.allRides = onceJSON("/api/rides-packed", "riders").then(function (all) {
+      if (!all) return onceJSON("/api/rides-all", "riders");
+      return all.map(function (u) {
+        var rides = [];
+        (u.p || []).forEach(function (g) { g[1].forEach(function (c) { rides.push({ c: c, d: g[0] }); }); });
+        return { slug: u.slug, user: u.user, rides: rides };
+      });
+    }).then(function (all) {
       if (!all) return all;
       return withTheirCoasters({ rides: [].concat.apply([], all.map(function (u) { return u.rides || []; })) }).then(function () { return all; });
     }));

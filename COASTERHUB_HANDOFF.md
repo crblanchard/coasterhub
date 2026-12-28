@@ -7664,3 +7664,13 @@ ranking; Left and Right both listed take our two sides). One side alone of a col
 still asked. `tooFar` and `ANY` keep long lists quick. Other park names go in `park_aliases` with
 note 'search' (707). After changing any of this, replay the saved lists and compare; the lists are
 riders' own, so never commit them.
+
+## All rides, packed; rider photos in the backup (2026-12-28)
+
+Carter: "What else can we purge to optimize performance. Please back up all coaster-related data".
+- **/api/rides-packed** replaces /api/rides-all in `fetchAllRides` (Home, /stats, profiles, compare):
+  each rider's rides grouped by day, unpacked in app.js. 110,398 rides: 510 KB zipped -> 122 KB
+  (3.3 MB of JSON -> 0.5). /api/rides-all stays as the fallback and for old open pages. No ride ids in it.
+- **backup.yml now saves rider-uploaded photos** (`photos/<key>`); before, only profile pictures were.
+- Purging rows does not speed pages up: they read by index. The biggest download left is /api/coasters
+  (~255 KB zipped; column-packed it would be ~205). Nothing was deleted from the database.

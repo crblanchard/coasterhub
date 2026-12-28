@@ -104,6 +104,26 @@ jobs:
             curl -fsS "https://coasterhub.org/avatars/$k" -o "$B/avatars/$k" && n=$((n+1)) || echo "::warning::Could not fetch avatar $k"
           done < "$RUNNER_TEMP/keys.txt"
           echo "New pictures: $n of $(wc -l < "$RUNNER_TEMP/keys.txt")"
+
+      # The coaster and park photos riders uploaded (Carter, 2026-12-28: "back up
+      # all coaster-related data"): until then only their rows were saved, not the
+      # pictures. Keys come from the export's photo_uploads rows; a key is never
+      # reused, so one already saved is skipped, and one later removed stays here.
+      # Keys are never printed: the address of a photo awaiting review is private.
+      - name: Copy the photos riders uploaded
+        run: |
+          B="$RUNNER_TEMP/b"
+          mkdir -p "$B/photos"
+          grep -E 'INSERT INTO "?photo_uploads"?' "$RUNNER_TEMP/coasterhub.sql" | grep -oE "'[A-Za-z0-9._-]*-[0-9a-f]{20}\.[a-z]+'" | tr -d "'" | sort -u > "$RUNNER_TEMP/photos.txt" || true
+          rows=$(grep -cE 'INSERT INTO "?photo_uploads"?' "$RUNNER_TEMP/coasterhub.sql" || true)
+          n=0; miss=0
+          while read -r k; do
+            [ -s "$B/photos/$k" ] && continue
+            if curl -fsS "https://coasterhub.org/photos/$k" -o "$B/photos/$k" 2>/dev/null; then n=$((n+1)); else rm -f "$B/photos/$k"; miss=$((miss+1)); fi
+          done < "$RUNNER_TEMP/photos.txt"
+          echo "Rider photos: $(wc -l < "$RUNNER_TEMP/photos.txt") keys from $rows rows, $n new, $miss not fetched"
+          [ "$miss" = 0 ] || echo "::warning::$miss rider photos could not be fetched"
+          grep -q "photos/<key>" "$B/README.md" || printf '\n## Rider photos\n\n`photos/<key>`: every coaster and park photo riders uploaded, named by photo_uploads.key.\nPut one back: `npx wrangler r2 object put coasterhub-avatars/photos/<key> --file photos/<key> --remote`.\n' >> "$B/README.md"
           # How to put it back, kept beside the backup itself.
           [ -s "$B/README.md" ] && grep -q "coasterhub.sql.\*" "$B/README.md" || cat > "$B/README.md" <<'MD'
           # Coaster Hub backups

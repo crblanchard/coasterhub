@@ -89,7 +89,7 @@ const LIST_CACHE = { "cache-control": "public, max-age=300" };
 // and inert on a workers.dev hostname, so every call is guarded: a cache that
 // is not there must cost correctness nothing.
 const EDGE_CACHED = { "/api/coasters": 1, "/api/parks": 1, "/api/clones": 1,
-                      "/api/summary": 1, "/api/rides-all": 1, "/api/rankings-all": 1, "/api/park-days": 1 };
+                      "/api/summary": 1, "/api/rides-all": 1, "/api/rides-packed": 1, "/api/rankings-all": 1, "/api/park-days": 1 };
 // The two summaries change on every ride logged, so they keep a minute, not
 // five. A write purges them with the rest (edgeDrop).
 const SUMMARY_CACHE = { "cache-control": "public, max-age=60" };
@@ -166,7 +166,7 @@ function edgeKey(url, path) {
 // own minute-long copy on top. The people who look at those numbers right after
 // changing them are signed in, and they are few, so they read them live; the
 // anonymous traffic the cache exists for still gets the cached copy.
-const PER_RIDER = { "/api/summary": 1, "/api/rides-all": 1, "/api/rankings-all": 1 };
+const PER_RIDER = { "/api/summary": 1, "/api/rides-all": 1, "/api/rides-packed": 1, "/api/rankings-all": 1 };
 function edgeUsable(request) {
   if (typeof caches === "undefined" || !caches.default) return false;
   if (PER_RIDER[new URL(request.url).pathname] && request.headers.get("cookie")) return false;
@@ -1055,6 +1055,17 @@ async function getAllRides(env) {
   const by = {};
   results.forEach((x) => { (by[x.user_slug] = by[x.user_slug] || []).push({ i: x.id, c: x.coaster_id, d: x.d }); });
   return us.map((u) => ({ slug: u.slug, user: u.name, rides: by[u.slug] || [] }));
+}
+function packRides(riders) {
+  return riders.map((u) => {
+    const p = [];
+    let last = null;
+    u.rides.forEach((r) => {
+      if (!last || last[0] !== r.d) p.push(last = [r.d, []]);
+      last[1].push(r.c);
+    });
+    return { slug: u.slug, user: u.user, p };
+  });
 }
 async function getParkRiders(env, park) {
   const { results } = await env.DB.prepare(
@@ -5025,6 +5036,13 @@ export default {
       // /api/rides/:slug. For the everyone view of /count.
       if (request.method === "GET" && path === "/api/rides-all") {
         return edgePut(ctx, request, json({ riders: await getAllRides(env) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
+      }
+      // The same, packed (2026-12-28): each rider's rides grouped by day,
+      // p: [[day or null, [coaster, ...]], ...], in the same order. At 110,000
+      // rides the list above had reached 510 KB zipped; this is about 120.
+      // app.js fetchAllRides unpacks it. No ride ids: nothing read them.
+      if (request.method === "GET" && path === "/api/rides-packed") {
+        return edgePut(ctx, request, json({ riders: packRides(await getAllRides(env)) }, 200, request.headers.get("cookie") ? {} : SUMMARY_CACHE));
       }
       // /api/park-riders?park=<name>: for one park, who has ridden each coaster
       // and how many times. { riders: { <coasterId>: [{slug,name,n}] } }.

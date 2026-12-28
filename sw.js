@@ -23,6 +23,9 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () {
+    // /api/rides-packed took its place (2026-12-28): 3 MB of dead weight on a phone.
+    return caches.open(CACHE).then(function (c) { return c.delete("/api/rides-all"); }).catch(function () {});
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -61,7 +64,7 @@ function versioned(req) {
 // Not /api/follows/<slug> either: its answer says who is LOOKING (me, you),
 // and a saved copy from an earlier visit hid the Follow button on a profile's
 // first open until a reload (Carter, 2026-10-31).
-var SHARED = /^\/api\/(coasters|parks|summary|rankings-all|rides-all|activity|coaster-riders|park-riders|(rides|rankings|categories)\/[^\/]+)$/;
+var SHARED = /^\/api\/(coasters|parks|summary|rankings-all|rides-all|rides-packed|activity|coaster-riders|park-riders|(rides|rankings|categories)\/[^\/]+)$/;
 function sharedList(req) {
   var u = new URL(req.url);
   return u.origin === self.location.origin && SHARED.test(u.pathname) && req.cache !== "no-store";
