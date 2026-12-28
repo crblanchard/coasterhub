@@ -450,6 +450,11 @@
 "lbl": "Glenwood Caverns"
 },
 {
+"park": "Gorky Park",
+"q": "Q183",
+"lbl": "Germany"
+},
+{
 "park": "Granada Studios",
 "q": "Q5594106",
 "lbl": "Granada Studios Tour"
@@ -660,6 +665,11 @@
 "lbl": "Legoland Deutschland"
 },
 {
+"park": "Legoland Florida",
+"q": "Q646122",
+"lbl": "Legoland Florida"
+},
+{
 "park": "Legoland Windsor",
 "q": "Q3047891",
 "lbl": "Legoland Windsor"
@@ -706,8 +716,8 @@
 },
 {
 "park": "Luna Park (New York)",
-"q": "Q823531",
-"lbl": "St Kilda"
+"q": "Q628201",
+"lbl": "Coney Island"
 },
 {
 "park": "M&D's Scotland's Theme Park",
@@ -763,6 +773,11 @@
 "park": "Mirabilandia",
 "q": "Q180878",
 "lbl": "Mirabilandia"
+},
+{
+"park": "Mondo Verde",
+"q": "Q2784579",
+"lbl": "Mondo Verde, Landgraaf"
 },
 {
 "park": "Morey's Piers",
@@ -1090,11 +1105,6 @@
 "lbl": "Skyline Park"
 },
 {
-"park": "SnowWorld Landgraaf",
-"q": "Q2784579",
-"lbl": "Mondo Verde, Landgraaf"
-},
-{
 "park": "Sochi Park",
 "q": "Q17333518",
 "lbl": "Sochi Park"
@@ -1103,11 +1113,6 @@
 "park": "Speelpark Oud Valkeveen",
 "q": "Q729566",
 "lbl": "Oud Valkeveen"
-},
-{
-"park": "Steeplechase Park",
-"q": "Q19864620",
-"lbl": "Luna Park"
 },
 {
 "park": "Story Land",
@@ -1133,6 +1138,11 @@
 "park": "Tatzmania Löffingen",
 "q": "Q123503730",
 "lbl": "Tatzmania Löffingen"
+},
+{
+"park": "Technik Museum Speyer",
+"q": "Q578657",
+"lbl": "Technik Museum Speyer"
 },
 {
 "park": "Thorpe Park",
@@ -2158,11 +2168,6 @@
 "park": "Legoland California",
 "q": "Q2276588",
 "lbl": "Legoland California"
-},
-{
-"park": "Legoland Florida",
-"q": "Q646122",
-"lbl": "Legoland Florida"
 },
 {
 "park": "Legoland Korea",
