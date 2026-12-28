@@ -576,7 +576,8 @@ function filtered(){
     if(fr&&r.rider!==fr)return false;
     if(fy&&(!r.w||r.w.slice(0,4)!==fy))return false;
     if(fp&&r.park!==fp)return false;
-    if(q&&(r.name+' '+r.park+' '+r.loc+' '+(r.rider||'')).toLowerCase().indexOf(q)<0)return false;
+    // "fair" finds a showman's coasters too, and so does the name of the fair the visit was at.
+    if(q&&(r.name+' '+CoasterHub.parkName(r.park)+' '+((!COMBINED&&r.d&&FAIRS[r.d]||{})[r.park]||'')+' '+r.loc+' '+(r.rider||'')).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
 }
@@ -1024,7 +1025,7 @@ var CreditList=(function(){
       if(fs&&c.status!==fs)return false; if(ft&&c.type!==ft)return false;
       if(fm&&c.manu!==fm)return false;   if(fmo&&c.model!==fmo)return false;
       if(fp&&c.park!==fp)return false;   if(fl&&c.loc!==fl)return false;
-      if(q){var hay=(c.name+' '+c.park+' '+(c.model||'')+' '+(c.manu||'')+' '+(c.loc||'')).toLowerCase();
+      if(q){var hay=(c.name+' '+CoasterHub.parkName(c.park)+' '+(c.model||'')+' '+(c.manu||'')+' '+(c.loc||'')).toLowerCase();
             if(hay.indexOf(q)<0)return false;}
       return true;
     });
