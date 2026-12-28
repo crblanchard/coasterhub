@@ -7738,3 +7738,5 @@ Bodet/Bufkens = Jeffrey Bodet/Rene Bufkens, Thunder Road (L)/(R) = 1240/1241, th
 Duel GP and GP Racers are two different rides (suzukacircuit.jp). 726 is the Butler and Ray Cammack pass; butleramusements.com was not reachable for it.
 727: countries (from the rider's own list) for the 146 import-made parks that had none; most still have no pin. Neo Geo's two Montanha Russas (6724 Barueri, 8248 Guarulhos)
 stay separate: Bradley holds both and lists them apart, so merging would cost a credit. The red number on an admin's picture now counts new coasters + open fixes (`/api/admin/waiting`).
+729: Carter approved those merges from a full list, all but eight counted twice at Tusenfryd (5) and Parc Saint Paul (3), which wait for Carter (ids in the file). Bradley 2,190 -> 2,187.
+Esquilandia - La Aurora Zoo is NOT a typo: the rider lists it as a second location.
