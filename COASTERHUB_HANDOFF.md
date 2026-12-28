@@ -6734,6 +6734,10 @@ steps in `.github/workflows/images.yml`, after the existing pulls:
   Read with nothing usable: Luzerner Herbstmesse, Dortmund, Koblenz, Saarbrücken, Dijon. Rouen and Braunschweig have rows in the .tsv but no operator of ours, so no page yet.
   Who owned a ride when (Star World = Höllenblitz, Feuer + Eis, Kuddel der Hai, Berg & Tal ...) is in 722's comments. Still untied, no row on the site: Wilde Maus (Kinzler),
   Racing Coaster (Hartmann), X-Racer and Katz & Maus (Klünder), Crazy Mouse (Janßen), Katz & Maus (FTE Ahrend), Happy Coaster (Krug), Spinning Mouse (Boos).
+  2026-12-28 (724): 81 smaller German/Dutch/French fairs (every one where 3+ coaster-years could be read) and 90 US rows from trip reports (thedod3.com, themeparkreview.com),
+  CarnivalWarehouse and the fairs' own lists: 237 fairs, 1,282 rows. Janßen's Crazy Mouse is Crazy Mine 6252 (renamed 2024). The fair page's "may be missing" note now shows only
+  for years not in `fair-full-years.json`. US leftovers: fairs with no operator of ours (Tennessee, Delta, Sarasota, Hillsborough, Fryeburg, North Georgia) are not in; web.archive.org
+  can't be allowed from here, and coasterbuzz.com's robots.txt says no. Klünder, Lange, Weber, Hartmann, Boos, Kinzler's Wilde Maus have no coaster row (no source for the rides themselves).
   An operator's page links each of its fairs: the by-year page, else /fairs?q= (Carter: "Links to each fair here").
   The **Fair tracker** (fairs by season, full/some/missing) is at the bottom of /admin only (Carter, 2026-12-27: "make it only in /admin, we will look later").
   `fair-full-years.json` holds the fair-years whose whole ride list was read; add to it when another full list goes in.
