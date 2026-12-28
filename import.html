@@ -1445,7 +1445,7 @@ function fixRow(p,why){
     // heading that names the wrong park, or a coaster that has since moved.
     r.alts=first(findAnywhere(p.name).list.filter(function(c){ return c.park!==park; }));
     var mates=wordMates(p.name,park);
-    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'new to us';
+    if(!r.why) r.why=mates.length===1?'maybe '+mates[0].name+'?':r.alts.length?'not at '+park:'not on the site yet';
     return r;
   }
   var g=findAnywhere(p.name);
@@ -1770,24 +1770,25 @@ function renderReview(){
   var R=ROWS, h='';
   // Kindly put: a ride we lack is the rider's find, not a line waiting on us (Carter, 2026-12-28: "make it feel natural").
   // Nothing puts it on their count later by itself, so never say it will.
-  // What needs a hand comes first (Carter, 2026-12-25: 1-5 of the clean-up).
   var nf=pendingFix(), nd=R.fix.filter(function(r){ return r.dup; }).length;
-  if(nf) h+=bucket('b_fix','',nf,'New to us','you found '+(nf===1?'one':'some')+' we don\u2019t have yet',
-      '<div class="fixbar">If a ride is here under another name, pick it from the list. '
-      +'If not, choose “+ Add” at the bottom of the list. Not sure? Leave it and we\u2019ll look into it.'
-      +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
-      +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
-  if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','what you wrote is in quotes',
-      R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
+  // Easy ones first, then what needs a hand (Carter, 2026-12-28: "Reorder and call them 'Counted', 'Partial match', and 'Not on the site'").
+  // Ready to add stays its own list over them: those are not on the count until the button is pressed.
   if(R.ready.length||!(R.check.length+R.fix.length+R.more.length+R.owned.length)) h+=bucket('b_ready','',R.ready.length,'Ready to add','matched',
       R.ready.map(function(r,i){return rowHtml(r,i,'ready');}).join('')||'<div class="irow">Nothing.</div>',
       R.check.length===0&&!R.fix.some(function(r){ return !r.dup&&!r.from; }));
   if(R.more.length) h+=bucket('b_more','',R.more.length,'More rides','already credits, with rides your count doesn\u2019t have',
       R.more.map(function(r,i){return rowHtml(r,i,'more');}).join(''), true);
+  if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Counted','already on '+(ME?'your':'their')+' count',
+      R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''), false);
+  if(R.check.length) h+=bucket('b_check','warn',R.check.length,'Partial match','what you wrote is in quotes',
+      R.check.map(function(r,i){return rowHtml(r,i,'check');}).join(''), true);
+  if(nf) h+=bucket('b_fix','',nf,'Not on the site','pick a match, or add it',
+      '<div class="fixbar">If a ride is here under another name, pick it from the list. '
+      +'If not, choose “+ Add” at the bottom of the list. Not sure? Leave it and we\u2019ll look into it.'
+      +'<button class="ghost" type="button" id="reload" hidden>reload</button></div>'
+      +R.fix.map(function(r,i){return r.dup||r.from?'':fixHtml(r,i);}).join(''), true);
   if(nd) h+=bucket('b_dup','',nd,'Repeats','the same ride as a line above — open to pick a different one',
       R.fix.map(function(r,i){return r.dup?fixHtml(r,i):'';}).join(''), false);
-  if(R.owned.length) h+=bucket('b_owned','',R.owned.length,'Already in the count','nothing to add',
-      R.owned.map(function(r,i){return rowHtml(r,i,'owned');}).join(''), false);
   if(R.skipped.length) h+=bucket('b_skip','',R.skipped.length,'No park on the line','add the park to your list and '+(R.skipped.length===1?'it':'they')+' can go in',
       R.skipped.map(function(r,i){return rowHtml(r,i,'skipped');}).join(''), false);
   $('buckets').innerHTML=h;
@@ -1980,7 +1981,7 @@ function tally(){
   // Say what is still outstanding right next to the button, so nobody saves
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=ORDER==='yes'?rankIds().length:0;
-  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' new'):'');
+  $('chosen').textContent=n+' selected'+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' left'):'');
   $('rk_yes').setAttribute('aria-pressed',ORDER==='yes'); $('rk_no').setAttribute('aria-pressed',ORDER==='no');
   $('rankn').textContent=ORDER==='yes'?rk+' ride'+(rk===1?'':'s')+' will be ranked in this order':'It can be saved as your ranking too.';
   $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
@@ -2071,7 +2072,7 @@ function saveCredits(after, asked){
       (ME?'your':$('rider').options[$('rider').selectedIndex].text+"'s")+" count?\n\n"+
       (!sm.dated?'They go in without dates, which is right for a list built from memory.'
         :und?pl(sm.dated,'ride')+' with a date, '+und.toLocaleString()+' without.':'All with their dates.')+
-      (left?('\n\n'+left+' more '+(left===1?'is':'are')+' new to us and '+(left===1?'stays':'stay')+' on screen, so you can pick or add '+(left===1?'it':'them')+' after.'):''))) return;
+      (left?('\n\n'+left+' more '+(left===1?'isn\u2019t':'aren\u2019t')+' on the site yet and '+(left===1?'stays':'stay')+' on screen, so you can pick or add '+(left===1?'it':'them')+' after.'):''))) return;
   $('save').disabled=true; $('msg').className='msg'; $('msg').textContent='Adding…';
   clearTimeout(KEEP_T); keepList('saving');
   var added=0, last=null, tries=0;

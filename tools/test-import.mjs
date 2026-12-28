@@ -82,7 +82,7 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
 { await p.evaluate(()=>{ OWNED={}; HAVE={}; });
   await add("Coaster\tPark\nTalon\tDorney Park & Wildwater Kingdom\nZebra Zoom\tCedar Point\nDragon Coaster\tEnergylandia\nThe Beast\t\ubbf8\uad6d \uc624\ud558\uc774\uc624\uc8fc \uba54\uc774\uc2a8; \ud0b9\uc2a4 \uc544\uc77c\ub79c\ub4dc");
   const g=await p.evaluate(()=>[ROWS.ready.map(r=>r.c.name).join(),[...document.querySelectorAll(".bucket")].map(x=>x.id).join(),document.getElementById("go").offsetParent===null,ROWS.fix.map(r=>r.src.name+":"+r.park).join()].join(" / "));
-  ok("exact ride at the one park that fits is ready; not found first; box folded; Korean park is not a random one",g==="Talon / b_fix,b_check,b_ready / true / Zebra Zoom:Cedar Point,The Beast:Kings Island",g);
+  ok("exact ride at the one park that fits is ready; ready first; box folded; Korean park is not a random one",g==="Talon / b_ready,b_check,b_fix / true / Zebra Zoom:Cedar Point,The Beast:Kings Island",g);
   await p.click("#edit"); ok("Edit list opens the box again",await p.isVisible("#src")&&await p.isVisible("#go"),""); }
 // "Change" on a partial match: pick by park (Carter, 2026-12-24)
 { await p.evaluate(()=>{ OWNED={}; HAVE={}; });
