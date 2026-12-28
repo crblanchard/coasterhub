@@ -1,0 +1,7 @@
+-- 697: Keltan's two leftover undated ticks (Carter, 2026-12-27: "Yes" to taking both off). Stunt Pilot and Fast & Furious:
+-- Hollywood Drift were first ridden in 2026, so Wrapped should say 24 new credits. The swap (667) missed them: Stunt Pilot's day was first
+-- logged as 2027, and Fast & Furious's first day is Sep 1, the very day old ticks are taken to be from. Archive first; the ticks go
+-- in swapped_rides, so taking the dated rides off gives them back. Dated rides are not touched.
+INSERT INTO rider_archive (at, why, user_slug, rides, rankings) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'before 697 keltan two ticks', 'bugmonster1', (SELECT json_group_array(json_array(id, coaster_id, d, added, about)) FROM rides WHERE user_slug = 'bugmonster1'), (SELECT json_group_array(json_array(coaster_id, pos)) FROM rankings WHERE user_slug = 'bugmonster1') WHERE NOT EXISTS (SELECT 1 FROM rider_archive WHERE why = 'before 697 keltan two ticks');
+INSERT OR IGNORE INTO swapped_rides (ride_id, user_slug, coaster_id, added, at) SELECT id, user_slug, coaster_id, added, strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM rides r WHERE id IN (5218, 5223) AND user_slug = 'bugmonster1' AND coaster_id IN (656, 1228) AND d IS NULL AND about IS NULL AND EXISTS (SELECT 1 FROM rides x WHERE x.user_slug = r.user_slug AND x.coaster_id = r.coaster_id AND x.d IS NOT NULL);
+DELETE FROM rides WHERE id IN (5218, 5223) AND user_slug = 'bugmonster1' AND d IS NULL AND about IS NULL AND id IN (SELECT ride_id FROM swapped_rides);
