@@ -96,6 +96,13 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   const c=()=>p.evaluate(()=>[...plans().map(x=>x.c.name),document.querySelector("#b_check .n").textContent,unresolved()].join());
   const a1=await c(); await p.evaluate(()=>run()); const a2=await c(); ok("...and the pick stays, checked again too",/Magnum XL-200/.test(a1)&&/,1,0$/.test(a1)&&a1.split(",").sort().join()===a2.split(",").sort().join(),a1+" / "+a2);
   await add("Coaster\tPark\nZebra Zoom\tFeria Chapultepec"); await p.focus("input[data-p]"); ok("an unknown park suggests ones like it",/Aztl/.test(await p.textContent(".psug")),await p.textContent(".psug")); }
+// One date each is the day it was first ridden, unless they are opening days (Carter, 2026-12-28)
+{ const op=await p.evaluate(()=>COASTERS.filter(c=>!OWNED[c.id]&&c.openedPrec==="day"&&!c.closed&&c.opened>"1990"&&c.opened<"2020"&&BY_NAME[squash(c.name)].length===1&&/^[A-Za-z ]+$/.test(c.name+c.park)).slice(0,4).map(c=>[c.name,c.park,c.opened]));
+  const st=()=>p.evaluate(()=>[OPENDAYS,document.getElementById("usedate").checked,plans().map(x=>x.p.rides+":"+Object.keys(x.p.days)).join(),planText(ROWS.ready[0])].join(" / "));
+  await add(op.map((x,i)=>x[0]+"\t"+x[1]+"\t2021-07-0"+(i+1)).join("\n")); const a=await st(); ok("one date each: one ride, first ridden",a==="false / true / 1:2021-07-01,1:2021-07-02,1:2021-07-03,1:2021-07-04 / First ridden Jul 1, 2021",a);
+  await add(op.map(x=>x.join("\t")).join("\n")); const b1=await st(); ok("opening days are not ride days",/^true \/ false \/ 1:,1:,1:,1: \/ $/.test(b1),b1);
+  await p.evaluate(()=>{ const c=document.getElementById("usedate"); c.checked=true; c.onchange(); }); ok("...unless ticked",/1:\d{4}/.test(await st()));
+  await add("Coaster\tPark\tFirst ridden\n"+op.map(x=>x.join("\t")).join("\n")); ok("...or the column says first ridden",/^false \/ true/.test(await st())); }
 // Steps and new rides (Carter, 2026-12-28): checked from the start, made on Add, never twice.
 { await add("Coaster\tPark\nRaptor\tCedar Point\nQuokka Quest\tCedar Point\nQuokka Quest Two\tBrand New Test Park\nNo Park Known Quokka");
   const look=()=>p.evaluate(()=>[STEP,newOnes().map(r=>r.src.name).join("+"),unresolved()].join()); const l0=await look();

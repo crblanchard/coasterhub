@@ -165,6 +165,7 @@
     #src{font-size:16px}
     .addbar{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
     .bhead .d{display:none}
+    .irow .rn{max-width:7.4em;text-align:right;line-height:1.35}
     .bhead::after{margin-left:auto}
     .irow .rm{order:0}
     .irow.fix select,.irow.fix input[type=text]{max-width:none;flex-basis:100%;font-size:16px}
@@ -1485,13 +1486,26 @@ function fixRow(p,why){
 // adds nothing, so the same list can go in twice. A number beside a "first ridden" date
 // (or beside the only date a coaster has) is a total, so one ride gets the date and the
 // rest go in without one.
-var LOGLIKE=false, HAVE=null;
+var LOGLIKE=false, HAVE=null, OPENDAYS=false;
+// Are a list's dates the days the rides opened, not days they were ridden (Carter, 2026-12-28:
+// "assuming it's not clearly opening days")? Yes when most of them are, to the day or month we
+// have, or nearly all of five or more to the year. A "first ridden" column is taken at its word.
+function openingDays(ps){
+  var by={day:[0,0],month:[0,0],year:[0,0]}, seen={};
+  ps.forEach(function(p){ var c=p.row&&p.row.c, o=c&&String(c.opened||''), k=c&&(c.openedPrec||(o.length===10?'day':'year'));
+    if(!p.d||p.fd||p.dh||!by[k]||!/^\d{4}/.test(o)||seen[c.id]) return;
+    seen[c.id]=1; var n={day:10,month:7,year:4}[k]; if(o.length<n) return;
+    by[k][0]++; var d=p.d, sw=d.slice(0,5)+d.slice(8)+'-'+d.slice(5,7);   // read the wrong way round is still that day
+    if(d.slice(0,n)===o.slice(0,n)||(k==='day'&&sw===o)) by[k][1]++; });
+  var n=by.day[0]+by.month[0], hit=by.day[1]+by.month[1], all=n+by.year[0], yes=hit+by.year[1];
+  return (hit>=2&&hit>n/2)||(all>=5&&yes>=all*0.9);
+}
 function okDay(c,d){
   var y=+d.slice(0,4), a=+String(c.opened||c.yr||'').slice(0,4), b=c.closed&&c.closed!=='?'?+String(c.closed).slice(0,4):0;
   return !(a&&y<a)&&!(b&&y>b);
 }
 function planOf(c,lines,all){
-  var useN=all||$('usecnt').checked, useD=all||$('usedate').checked, days={}, und=0, bad=false;
+  var useN=all||$('usecnt').checked, useD=all?!OPENDAYS:$('usedate').checked, days={}, und=0, bad=false;
   (lines||[]).forEach(function(p){
     var n=useN&&p.n?p.n:1, d=useD&&p.d?p.d:null;
     if(d&&!okDay(c,d)){ bad=true; d=null; }
@@ -1513,7 +1527,7 @@ function planText(r){
   if(!r.c) return '';
   var p=planOf(r.c,r.lines), own=OWNED[r.c.id], ds=Object.keys(p.days), s='';
   if(own&&!p.rides) s='';
-  else if(ds.length===1&&p.rides===1) s=niceDay(ds[0]);
+  else if(ds.length===1&&p.rides===1) s=(LOGLIKE||own?'':'First ridden ')+niceDay(ds[0]);   // one date each: the day it was first ridden (Carter, 2026-12-28)
   else if(p.rides>1||own) s=p.rides+' ride'+(p.rides===1?'':'s')+(ds.length?', '+(ds.length===1?(p.dated<p.rides?'first ':'')+niceDay(ds[0]):ds.length+' days'):'');
   if(own&&p.rides) s='+'+s;
   return s+(p.bad?(s?' \u00b7 ':'')+'date is outside when it ran, left off':'');
@@ -1523,7 +1537,7 @@ function planText(r){
 // park by park, and not one that runs A to Z.
 function couldRank(ps){
   if(NUMBERED) return true;
-  if(ps.length<5||LOGLIKE||ps.filter(function(p){ return p.d; }).length>ps.length/2) return false;
+  if(ps.length<5||LOGLIKE||(!OPENDAYS&&ps.filter(function(p){ return p.d; }).length>ps.length/2)) return false;
   var az=0, seen={}, runs=0, back=0, last=null;
   ps.forEach(function(p,i){
     if(i&&squash(ps[i-1].name)<=squash(p.name)) az++;
@@ -1633,6 +1647,7 @@ function run(){
     byKey[r.key]=r; return true; }); }
   var days={}; LOGLIKE=false;
   parsed.forEach(function(p){ if(!p.d||p.fd) return; var k=(p.park||'')+'|'+squash(p.name); if(p.dh||(days[k]&&days[k]!==p.d)) LOGLIKE=true; days[k]=p.d; });
+  OPENDAYS=!LOGLIKE&&openingDays(parsed);
   // A fix row that lands on a coaster the rider already has belongs with the
   // rest of their count, not in a list of things still to do — which is what it
   // would otherwise look like after saving, since saving re-checks the list.
@@ -1653,7 +1668,7 @@ function run(){
   $('cntopt').hidden=!(every.some(function(p){ return p.n>1; })||reps);
   $('usecnt').checked=!(COLS&&COLS.count>=0&&!COLS.countSure);
   var dated=every.filter(function(p){ return p.d; });
-  $('dateopt').hidden=!dated.length; $('usedate').checked=true;
+  $('dateopt').hidden=!dated.length; $('usedate').checked=!OPENDAYS;
   $('dswap').hidden=!(dated.length&&SLASHY);
   $('dswap').textContent=DORDER==='dmy'?'Read them as month/day':'Read them as day/month';
   m.className='msg';
@@ -2040,7 +2055,7 @@ function tally(){
   // thinking the whole list went in when a dozen lines are still unmatched.
   var rk=ORDER==='yes'?rankIds().length+sm.nw:0;
   $('chosen').textContent=n+' selected'+(rk?', ranked':'')+(sm.rides>n?' \u00b7 '+sm.rides.toLocaleString()+' rides':'')+(left?(' · '+left+' left'):'');
-  $('daten').textContent=sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
+  $('daten').textContent=OPENDAYS&&!$('usedate').checked?'(these look like opening days, so they\u2019re off)':sm.dated?'('+sm.dated.toLocaleString()+' ride'+(sm.dated===1?'':'s')+')':'';
   if(STEP&&$('sall')) $('sall').textContent=stepBoxes().some(function(x){ return x.checked; })?'Uncheck all':'Check all';
   $('save').disabled=!sm.rides&&!rk;
   $('save').textContent=sm.rides||!rk?(rk?'Add to count and save ranking':STEP&&n?'Add '+n.toLocaleString()+' to count':'Add to count'):'Save ranking';

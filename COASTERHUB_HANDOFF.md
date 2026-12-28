@@ -7647,3 +7647,7 @@ the list is added (site list re-read first so nothing is made twice; `more:true`
 means one admin push per import). Rows with no park, and any list with over 30 unknown rides, start
 unchecked. The row's dropdown says "Select other ride" (Carter's words) and has no "+ Add" line.
 The "in order?" question is only the popup now (Carter: "just one pls"); Check the list asks it again.
+Dates in an import (same day): one date per coaster is one ride, shown "First ridden Jul 4, 2019".
+If most of the dates match when the rides opened, whatever the column is called, `openingDays`
+turns "Use the dates" off and says why; the rider can tick it back on. A "First ridden" column is
+always believed.
