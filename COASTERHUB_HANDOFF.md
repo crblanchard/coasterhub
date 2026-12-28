@@ -7730,3 +7730,9 @@ friends all waited on it; older saved lists waited 1.5 s each, one after another
 ## 2026-12-28: "Which location did you ride it at?"
 
 Carter, on a rider's adds with no branch (Twist-N-Shout at "Malibu Jack's"): *"so next time they log in they get that as a one-time thing and their count updates automatically so it doesnt have go to through you again"*. `place_asks` (718) is one row per rider and coaster. `/api/auth/me` carries `asks` when one is open, app.js `askPlaces` shows the question on any page but the forms, and worker `placeAnswer` archives, then moves that rider's rides and ranking as a merge would; the branchless row goes once nobody holds it. The choices are the same ride name at parks called "<park> (...)". "I'm not sure" is an answer: nothing moves, never asked again unless an admin presses Ask the rider again. Tapping away asks again next visit. An asked add leaves Data review and the admins' number until it is answered; a "not sure" brings it back.
+
+**725-726 (2026-12-28).** Bradley Edholm's import left names like "Duel GP (left) GP (left)" and "Vietnamese / English" pairs: 43 coasters and 13 parks renamed,
+the old names kept as search aliases. Carter: "Minor renames are fine but don't merge/delete anything on his without asking first." So these wait for a yes:
+Tusenfyrd = Tusenfryd, Parc Saint Pual = Parc Saint Paul, Chaunlord = Chuanlord, Palenteology = Paleontology, Suôí Tiên Park = Suối Tiên Theme Park,
+Bodet/Bufkens = Jeffrey Bodet/Rene Bufkens, Thunder Road (L)/(R) = 1240/1241, the ": 1 Credit" list headings (7949, 8133, 8147, 8139), the empty 7873, and Berg & Tal 6772 into 6213.
+Duel GP and GP Racers are two different rides (suzukacircuit.jp). 726 is the Butler and Ray Cammack pass; butleramusements.com was not reachable for it.
