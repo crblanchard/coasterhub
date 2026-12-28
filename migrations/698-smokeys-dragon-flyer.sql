@@ -1,0 +1,6 @@
+-- 698: Smokey's Greater Shows (CosplayCoasters' fix, 2026-12-27: "There is a Jung maxx coaster now, the old dragon wagon is defunct"; Carter: yes).
+-- Their site lists a Dragon Flyer; Jung-Max rides of that name are at Strates, Powers and Modern Midways (rec.roller-coaster, 2022).
+-- No opening date found. Dragon Wagon's closing is the rider's word, no date: 'unknown'. No rides touched.
+INSERT INTO coasters (id, name, park, type, manu, model, inv, laps) SELECT MAX((SELECT MAX(id) FROM coasters), (SELECT COALESCE(MAX(json_extract(detail,'$.id')),0) FROM activity WHERE kind='coaster_added'))+1, 'Dragon Flyer', 'Smokey''s Greater Shows', 'Steel', 'Jung-Max Rides', 'Kiddie', 0, 1 WHERE NOT EXISTS (SELECT 1 FROM coasters WHERE name = 'Dragon Flyer' AND park = 'Smokey''s Greater Shows');
+INSERT INTO activity (at, kind, actor, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'coaster_added', NULL, c.name, NULL, json_object('id', c.id, 'park', c.park, 'via', 'sql') FROM coasters c WHERE c.name = 'Dragon Flyer' AND c.park = 'Smokey''s Greater Shows' AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'coaster_added' AND json_extract(a.detail,'$.id') = c.id);
+UPDATE coasters SET closed = '?', closedPrec = 'unknown' WHERE name = 'Dragon Wagon' AND park = 'Smokey''s Greater Shows' AND closed IS NULL;
