@@ -967,7 +967,7 @@
         <span class="rg"><input id="rr_a" type="number" inputmode="numeric" min="1" placeholder="193" aria-label="From spot"> to <input id="rr_b" type="number" inputmode="numeric" min="1" placeholder="215" aria-label="To spot">
         <button class="ghost" id="rr_add" type="button">Select</button></span></div>
       <div class="rank" id="ranklist"></div>
-      <div class="hint" id="rank_empty" style="display:none">Nothing ranked yet.</div>
+      <div class="hint" id="rank_empty" style="display:none">Nothing ranked yet</div>
     </div>
 
 
@@ -1081,7 +1081,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1127,8 +1127,8 @@ var OWN=false;
 if(!slug){
   // Everyone = a summary of where every list stands. The combined master
   // ranking comes later; it needs more than one list to mean anything.
-  $('hero_h1').textContent='Global rankings.';
-  $('hero_p').textContent='Full list of ranked coasters sitewide.';
+  $('hero_h1').textContent='Global rankings';
+  $('hero_p').textContent='Full list of ranked coasters sitewide';
   CoasterHub.fetchUsers().then(function(){
   // Who is reading matters here: the cards say what YOU can do with each list,
   // so the account rides along with the data rather than arriving after it and
@@ -1210,7 +1210,7 @@ if(!slug){
                 : seedable  ? 'Not claimed yet — you can start it for them.'
                 :             '';
         return '<a class="card" href="'+href+'"><div class="hd"><b>'+esc(l.user.name)+'</b><em>not started</em></div>'
-          +'<div class="none">No favorites ranked yet.'+(why?'<em>'+why+'</em>':'')+'</div>'
+          +'<div class="none">No favorites ranked yet'+(why?'<em>'+why+'</em>':'')+'</div>'
           +'<div class="go">'+((yours||seedable) ? 'Start one &rarr;' : 'See the page &rarr;')+'</div></a>';
       }
       var top=l.order.slice(0,3).map(function(id,i){
@@ -1384,9 +1384,9 @@ if(!slug){
 
     var nm=esc(user.user||slug);
     // The name goes to their profile (Carter, 2026-12-02).
-    $('hero_h1').innerHTML='<a class="h1who" href="'+esc(CoasterHub.userPageHref(slug,'profile'))+'">'+nm+'</a>’s rankings.';
+    $('hero_h1').innerHTML='<a class="h1who" href="'+esc(CoasterHub.userPageHref(slug,'profile'))+'">'+nm+'</a>’s rankings';
     // Your own page says "Your rankings." (Carter, 2026-11-21).
-    CoasterHub.me().then(function(me){ if(me && me.slug===slug){ $('hero_h1').textContent='Your rankings.'; document.title='Your Rankings — Coaster Hub'; } }).catch(function(){});
+    CoasterHub.me().then(function(me){ if(me && me.slug===slug){ $('hero_h1').textContent='Your rankings'; document.title='Your Rankings — Coaster Hub'; } }).catch(function(){});
     $('hero_p').textContent='';
     document.title=nm+'’s Rankings — Coaster Hub';
 
@@ -1670,7 +1670,7 @@ function gDraw(k){
     .sort(function(a,b){ var sa=k==='lc'&&/, US$/.test(a)?1:0, sb=k==='lc'&&/, US$/.test(b)?1:0; return sa-sb || n[b]-n[a] || a.localeCompare(b); });
   $('g'+k+'list').innerHTML=names.map(function(v){
     return '<label><input type="checkbox" data-v="'+esc(v)+'"'+(GF[k][v]?' checked':'')+'><span title="'+esc(v)+'">'+esc(lab(v))+'</span><i>'+n[v]+'</i></label>';
-  }).join('') || '<p class="mfnote" style="margin:6px 0">Nothing called that on the Global list.</p>';
+  }).join('') || '<p class="mfnote" style="margin:6px 0">Nothing called that on the Global list</p>';
   var c=Object.keys(GF[k]).length; $('g'+k+'n').textContent = c ? String(c) : '';
 }
 function gFacts(c){ return CoasterHub.coasterFacts(c, null, c.park?'<a class="go" href="'+esc(CoasterHub.coasterHref(c))+'">Coaster page &rarr;</a>':''); }
@@ -1734,7 +1734,7 @@ function lfDraw(){
     .sort(function(a,b){ var sa=/, US$/.test(a)?1:0, sb=/, US$/.test(b)?1:0; return sa-sb || n[b]-n[a] || a.localeCompare(b); });
   $('lflist').innerHTML=names.map(function(m){
     return '<label><input type="checkbox" data-l="'+esc(m)+'"'+(LSEL[m]?' checked':'')+'><span>'+esc(m)+'</span><i>'+n[m]+'</i></label>';
-  }).join('') || '<p class="mfnote" style="margin:6px 0">Nowhere called that in this list.</p>';
+  }).join('') || '<p class="mfnote" style="margin:6px 0">Nowhere called that in this list</p>';
   var k=Object.keys(LSEL).length;
   $('lfn').textContent = k ? String(k) : '';
 }
@@ -1747,7 +1747,7 @@ function afDraw(){
     .sort(function(a,b){ return n[b]-n[a] || a.localeCompare(b); });
   $('aflist').innerHTML=names.map(function(m){
     return '<label><input type="checkbox" data-a="'+esc(m)+'"'+(ASEL[m]?' checked':'')+'><span title="'+esc(m)+'">'+esc(lab(m))+'</span><i>'+n[m]+'</i></label>';
-  }).join('') || '<p class="mfnote" style="margin:6px 0">No manufacturer called that in this list.</p>';
+  }).join('') || '<p class="mfnote" style="margin:6px 0">No manufacturer called that in this list</p>';
   var k=Object.keys(ASEL).length;
   $('afn').textContent = k ? String(k) : '';
 }
@@ -1761,7 +1761,7 @@ function mfDraw(){
     .sort(function(a,b){ return n[b]-n[a] || a.localeCompare(b); });   // ticked ones stay put (Carter, 2026-12-01)
   $('mflist').innerHTML=names.map(function(m){
     return '<label><input type="checkbox" data-m="'+esc(m)+'"'+(MSEL[m]?' checked':'')+'><span>'+esc(m)+'</span><i>'+n[m]+'</i></label>';
-  }).join('') || '<p class="mfnote" style="margin:6px 0">No model called that in this list.</p>';
+  }).join('') || '<p class="mfnote" style="margin:6px 0">No model called that in this list</p>';
   var k=Object.keys(MSEL).length;
   $('mfn').textContent = k ? String(k) : '';
 }
@@ -2821,7 +2821,7 @@ function renderFacet(f){
       +'<span class="fn">'+esc(r.name)+'</span>'
       +'<span class="fc"><b>'+nf(r.left)+'</b>/'+nf(r.total)+' unranked</span>'
       +'</label>';
-  }).join(''):'<div class="hint">Nothing here.</div>';
+  }).join(''):'<div class="hint">Nothing here</div>';
   $(f.id+'note').textContent = on.length
     ? on.length+' selected'
     : 'Tick as many as you like — the list below narrows to them.';
@@ -2985,8 +2985,8 @@ function renderAdd(){
       +'</div>';
   }).join('') : ('<div class="hint">'+(
       ($('q').value.trim()||$('f_addpark').value||anyPicked())
-        ? 'Nothing unranked matches those filters.'
-        : 'Nothing left to add.')+'</div>');
+        ? 'Nothing unranked matches those filters'
+        : 'Nothing left to add')+'</div>');
   $('addlist').querySelectorAll('[data-add]').forEach(function(b){
     b.onclick=function(){
       var id=+b.dataset.add, fam=CLONE[id];

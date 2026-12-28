@@ -188,7 +188,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 // Picker thumbnails: bigger thumbnail, then the original, never hidden (2026-12-10).
 function CPIMG(im){
@@ -431,7 +431,7 @@ function drawList(){
     return CoasterHub.coasterRow(c, {mine:VIEW ? viewMap(VIEW) : MYR, add:!VIEW, ctx:'model',
       beside: p ? '<span class="gk" title="Place on the Global rankings">#'+p+' <i>Global</i></span>' : '',
       end: CoasterHub.lifeTag(c)+'<span class="rid" data-rid="'+c.id+'">'+riderCount(c.id)+'</span>'});
-  }).join('') || '<div style="padding:18px 16px;color:var(--muted)">No coasters on the site for this park yet.</div>';
+  }).join('') || '<div style="padding:18px 16px;color:var(--muted)">No coasters on the site for this park yet</div>';
   drawYear();
   // Folded to ten, again after every redraw (a rider chip swaps the ticks).
   CoasterHub.foldList(L, 10);
@@ -457,7 +457,7 @@ function whoRode(c, who){
   var rk=!!(RANKS && RANKS[rkey(c)] && RANKS[rkey(c)].length), lbl='<p class="lbl">'+(rk ? 'Ridden, not ranked' : 'Riders')+'</p>';
   if(who===undefined) return lbl+'<p class="nobody">Loading&hellip;</p>';
   var l=unranked(c, who);
-  if(!l.length) return lbl+'<p class="nobody">'+(WHO[c.id] && WHO[c.id].length ? 'Everyone who rode it has ranked it.' : nobodyLine(c))+'</p>';
+  if(!l.length) return lbl+'<p class="nobody">'+(WHO[c.id] && WHO[c.id].length ? 'Everyone who rode it has ranked it' : nobodyLine(c))+'</p>';
   // One line with a count; the riders open on a tap (Carter, 2026-12-23).
   return rk ? CoasterHub.notRankedLine(l.length)+whoChips(youFirst(l), true) : lbl+whoChips(youFirst(l));
 }
@@ -504,9 +504,9 @@ function unranked(c, who){
 // parks says "at <this park>" (its other parks are counted just below); a
 // closed one drops the "yet", since nobody new can.
 function nobodyLine(c){
-  if(CoasterHub.sameRideRows(LIST.coasters, c).length) return 'Nobody on the site has ridden it at '+esc(c.park)+'.';
+  if(CoasterHub.sameRideRows(LIST.coasters, c).length) return 'Nobody on the site has ridden it at '+esc(c.park);
   var gone=c.closed && String(c.closed) <= new Date().toISOString().slice(0,10);   // a closing date ahead is still open
-  return 'Nobody on the site has ridden it'+(gone ? '' : ' yet')+'.';
+  return 'Nobody on the site has ridden it'+(gone ? '' : ' yet');
 }
 // The same ride at its other parks (Carter, 2026-11-24: a relocated ride with
 // rankings but "nobody has ridden it" read as a contradiction): "4 riders rode

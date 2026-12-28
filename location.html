@@ -109,7 +109,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('location');
@@ -303,7 +303,7 @@ function index(R, MINE){
   var regs=Object.keys(R).map(function(r){ var c=counts(R[r], MINE); c.r=r; return c; });
   var by=function(a,b){ return shortName(a.r).localeCompare(shortName(b.r)); };   // A–Z (2026-09-28)
   var us=regs.filter(function(c){ return isUS(c.r); }).sort(by), rest=regs.filter(function(c){ return !isUS(c.r); }).sort(by);
-  $('hero_sub').textContent=us.length+' states and '+rest.length+' other countries on the site.';
+  $('hero_sub').textContent=us.length+' states and '+rest.length+' other countries on the site';
   // Link rows shaped like /manufacturers' (Carter, 2026-09-28: one look for
   // every list): the place, its parks · operating · defunct in grey, your x/y.
   $('body').innerHTML='<div class="sect"><a href="/location/us" style="color:inherit">United States &rarr;</a></div>'

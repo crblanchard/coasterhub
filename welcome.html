@@ -178,7 +178,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 var $=function(id){ return document.getElementById(id); };
@@ -270,7 +270,7 @@ function send(method, url, body){
 // username (Carter: "make it not impact the username").
 function vAccount(){
   $('view').innerHTML =
-    '<div class="eyebrow">Welcome</div><h1>Track your coaster count.</h1>'
+    '<div class="eyebrow">Welcome</div><h1>Track your coaster count</h1>'
    +'<p class="lead">Rank your credits and log your rides. It takes about two minutes to get your count started.</p>'
    +'<form id="f"><label class="f" for="a_name">Your name</label><input type="text" id="a_name" autocomplete="name" maxlength="40" placeholder="Werner Stengel" required>'
    +'<label class="f" for="a_user">Username</label><input type="text" id="a_user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="username" required>'
@@ -472,7 +472,7 @@ function vCoasters(){
     '<div class="eyebrow">Park '+(S.pi+1)+' of '+S.parks.length+'</div><h1>'+esc(p.name)+'</h1>'
    +'<p class="lead">Check the coasters you&rsquo;ve ridden here. '+(ADD?'The ones already in your count are checked; uncheck one to remove it.':'You can add dates and rerides later.')+'</p>'
    +'<div class="sechead"><h2>Operating</h2>'+(open.length?'<button type="button" class="link small" id="all">Check all</button>':'')+'</div>'
-   +'<div class="list">'+(open.map(row).join('')||'<div class="empty">None operating.</div>')+'</div>'
+   +'<div class="list">'+(open.map(row).join('')||'<div class="empty">None operating</div>')+'</div>'
    +(opt.length?'<div class="sechead"><h2>Bonus</h2></div><p class="small muted" style="margin:0 0 8px">Count '+(opt.length>1?'these':'this one')+' if you like.</p><div class="list">'+opt.map(row).join('')+'</div>':'')
    +(gone.length?'<div class="sechead"><h2>Defunct/relocated</h2></div><div class="list">'+gone.map(row).join('')+'</div>':'')
    +'<div class="when" id="when"></div>'
@@ -612,7 +612,7 @@ function vCount(){
   checked().forEach(function(c){ parks[c.park.name]=1; });
   cs.forEach(function(c){ if(!tall||(c.h||0)>(tall.h||0)) tall=c; });
   $('view').innerHTML =
-    '<div class="eyebrow">Your count</div><div class="big" id="bign">0</div><h1 style="margin-top:4px">'+(cs.length===1?'coaster.':'coasters.')+'</h1>'
+    '<div class="eyebrow">Your count</div><div class="big" id="bign">0</div><h1 style="margin-top:4px">'+(cs.length===1?'coaster':'coasters')+'</h1>'
    +'<div class="tiles"><div class="tile"><b>'+Object.keys(parks).length+'</b><span>Parks</span></div>'
    +'<div class="tile"><b>'+cs.filter(function(c){ return !c.gone && !c.moved; }).length+'</b><span>Still open</span></div>'
    +'<div class="tile"><b>'+rides.toLocaleString()+'</b><span>Total rides</span></div></div>'
@@ -680,13 +680,13 @@ function vAdded(){
   var cs=credits().filter(function(c){ return !OWNKEY[c.key]; }), H=function(page){ return CoasterHub.userPageHref(ME.slug,page); };
   var link=function(href,title,sub){ return '<a class="note" href="'+esc(href)+'"><b>'+title+' &rarr;</b><span>'+sub+'</span></a>'; };
   $('view').innerHTML =
-    '<div class="eyebrow">Add credits</div><h1>'+(cs.length?'Added '+plural(cs.length,'credit')+'.':'Nothing new to add.')+'</h1>'
+    '<div class="eyebrow">Add credits</div><h1>'+(cs.length?'Added '+plural(cs.length,'credit'):'Nothing new to add')+'</h1>'
    +'<p class="lead">Your count is '+total().toLocaleString()+'.</p>'
    +(cs.length?'<ol class="rank">'+cs.slice(0,12).map(function(c){ return '<li><b>'+esc(c.name)+'</b><span>'+esc(c.park.name)+'</span></li>'; }).join('')+'</ol>'
      +(cs.length>12?'<p class="small muted" style="margin:0">and '+(cs.length-12)+' more.</p>':''):'')
    +'<div class="next">'
-   +link(H('count'),'Your credits','Every coaster you&rsquo;ve ridden, by park.')
-   +(cs.length?link(H('rankings'),'Add to your rankings','Rank more places them two at a time.'):'')
+   +link(H('count'),'Your credits','Every coaster you&rsquo;ve ridden, by park')
+   +(cs.length?link(H('rankings'),'Add to your rankings','Rank more places them two at a time'):'')
    +link('/log','+ Log a day','At a park? Record today&rsquo;s rides with the date.')
    +'</div><div style="margin-top:18px"><button class="go alt" type="button" id="again">Add more</button></div>';
   $('again').onclick=function(){
@@ -701,7 +701,7 @@ function vDone(){
   var slug=ME&&ME.slug, H=function(page){ return CoasterHub.userPageHref(slug,page); };
   var link=function(href,title,sub){ return '<a class="note" href="'+esc(href)+'"><b>'+title+' &rarr;</b><span>'+sub+'</span></a>'; };
   $('view').innerHTML =
-    '<div class="eyebrow">'+(slug?'@'+esc(slug):'Done')+'</div><h1>'+(PREVIEW?'That&rsquo;s the setup.':'Your count is started.')+'</h1>'
+    '<div class="eyebrow">'+(slug?'@'+esc(slug):'Done')+'</div><h1>'+(PREVIEW?'That&rsquo;s the setup':'Your count is started')+'</h1>'
    +(PREVIEW?'<p class="lead">Preview &mdash; none of that was saved.</p>':'')
    +(S.rankErr?'<p class="msg">Your ranking did not save ('+esc(S.rankErr)+'). You can redo it on the Rankings page.</p>':'')
    +'<div class="tiles"><div class="tile"><b>'+cs.length+'</b><span>Coasters</span></div><div class="tile"><b>'+Object.keys(parks).length+'</b><span>Parks</span></div><div class="tile"><b>'+S.ranked.length+'</b><span>Ranked</span></div></div>'
@@ -709,8 +709,8 @@ function vDone(){
       +S.ranked.slice(0,10).map(function(c){ return '<li><b>'+esc(c.name)+'</b><span>'+esc(c.park.name)+'</span></li>'; }).join('')+'</ol>':'')
    +'<div id="sugw" hidden><div class="sechead"><h2>Follow some riders</h2></div><p class="small muted" style="margin-bottom:10px">See their park days and rankings on Home.</p><div class="riderlist suglist" id="sug"></div></div>'
    +'<div class="sechead"><h2>What&rsquo;s next</h2></div><div class="next">'
-   +link(H('profile'),'Your profile','Your count, top ten, and recent visits.')
-   +link(H('rankings'),'Add to your rankings',rest>0?plural(rest,'credit')+' still to rank, a few at a time.':'Reorder your list any time.')
+   +link(H('profile'),'Your profile','Your count, top ten, and recent visits')
+   +link(H('rankings'),'Add to your rankings',rest>0?plural(rest,'credit')+' still to rank, a few at a time':'Reorder your list any time')
    +'</div>'
    +(function(){ var b=CoasterHub.inApp()?'':CoasterHub.storeBadges(); return b?'<div class="sechead"><h2>Get the app</h2></div><p class="small muted">Log rides at the park from your phone.</p>'+b:''; })()
    +(PREVIEW?'<div style="margin-top:18px"><button class="go alt" type="button" id="again">Run the preview again</button></div>':'');

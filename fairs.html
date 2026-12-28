@@ -88,7 +88,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('fairs');
@@ -131,7 +131,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   $('f_cc').innerHTML+=Object.keys(ccs).sort(function(a,b){ return a.localeCompare(b); }).map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+' ('+ccs[c]+')</option>'; }).join('');
   var ops={}; F.forEach(function(f){ f.ops.forEach(function(o){ ops[o.name]=1; }); });
   $('f_op').innerHTML+=Object.keys(ops).sort(function(a,b){ return a.localeCompare(b); }).map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('');
-  $('hero_sub').innerHTML=F.length.toLocaleString()+' fairs and the fair operators who run them. <a href="/parks?fairs=1" style="color:var(--accent2);text-decoration:none;font-weight:600">All fair operators &rarr;</a>';
+  $('hero_sub').innerHTML=F.length.toLocaleString()+' fairs and the fair operators who run them &middot; <a href="/parks?fairs=1" style="color:var(--accent2);text-decoration:none;font-weight:600">All fair operators &rarr;</a>';
   ['q','f_cc','f_op'].forEach(function(id){ $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
   $('loading').style.display='none'; $('ui').style.display='block';
   var sp=new URLSearchParams(location.search), op=sp.get('op'), cc=sp.get('country'); if(op && ops[op]) $('f_op').value=op; if(cc && ccs[cc]) $('f_cc').value=cc;
@@ -152,7 +152,7 @@ function draw(){
         var n=o.known ? '<a href="'+esc(CoasterHub.parkHref(o.name))+'">'+esc(o.name)+'</a>' : esc(o.name);
         return n+(o.years?' <span style="color:var(--muted)">('+esc(o.years)+')</span>':'');
       }).join('<br>')+'</span></div>';
-  }).join('') || '<div class="more">Nothing matches.</div>';
+  }).join('') || '<div class="more">Nothing matches</div>';
 }
 </script>
 </body>

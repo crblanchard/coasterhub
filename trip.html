@@ -388,7 +388,7 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">Trip planner</h1>
-  <p id="hero_p">Pick parks and see how many new credits each one is worth.</p>
+  <p id="hero_p">Pick parks and see how many new credits each one is worth</p>
 </div></section>
 
 <section class="block" style="padding-top:20px"><div class="container trip">
@@ -472,7 +472,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('trip');
@@ -696,7 +696,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.me(
   }
   function drawStops(){
     var hd=0; STOPS.forEach(function(n,i){ var a=P[STOPS[i-1]], b=P[n]; if(a && a.lat!=null && b.lat!=null) hd+=miles(a,b); });
-    HEROSUM=STOPS.length ? STOPS.length+' park'+(STOPS.length===1?'':'s')+(hd?' &middot; '+mi(hd):'') : 'No parks yet.';
+    HEROSUM=STOPS.length ? STOPS.length+' park'+(STOPS.length===1?'':'s')+(hd?' &middot; '+mi(hd):'') : 'No parks yet';
     if($('hp_sum')) $('hp_sum').innerHTML=HEROSUM;
     var el=$('stopwrap');
     if(!STOPS.length){

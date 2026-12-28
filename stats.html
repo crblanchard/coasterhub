@@ -106,7 +106,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('stats');
@@ -159,10 +159,10 @@ function linkRows(l, href, name, sub, word){
   return l.map(function(x,i){ return '<a class="crow std" href="'+E(href(x[0]))+'"><span class="rk">'+r[i]+'</span><span class="two"><span class="cn">'+E(name(x[0]))+'</span>'
     +(sub(x[0])?'<span class="pk">'+E(sub(x[0]))+'</span>':'')+'</span><span class="end">'+word(x[1])+'</span></a>'; }).join('');
 }
-var NONE='<div class="snone">Nothing logged yet.</div>';
+var NONE='<div class="snone">Nothing logged yet</div>';
 var riders=function(n){ return '<b>'+nf(n)+'</b> rider'+(n===1?'':'s'); }, creds=function(n){ return '<b>'+nf(n)+'</b>'; };
 function had(l, test, verb){ if(!YOU || !l.length) return ''; var n=l.filter(function(x){ return test(x[0]); }).length;
-  return ' You&rsquo;ve '+verb+' '+(n===l.length?'all '+n+'.':n+' of these '+l.length+'.'); }
+  return ' &middot; You&rsquo;ve '+verb+' '+(n===l.length?'all '+n:n+' of these '+l.length); }
 function mine(k){ return !!(BY[k] && CoasterHub.hasAny(YOU.rides, BY[k])); }
 
 // Five a list, the rest a tap away: the page is a set of short boards.
@@ -174,9 +174,9 @@ function draw(){
   var t=D.T, best=null, co=top10(t.co), pk=top10(t.pk), been={};
   if(YOU) Object.keys(YOU.rides).forEach(function(id){ if(BY[id]) been[BY[id].park]=1; });
   $('co').innerHTML=coasterRows(co,riders)||NONE;
-  $('s_co').innerHTML='By riders.'+had(co,mine,'ridden');
+  $('s_co').innerHTML='By riders'+had(co,mine,'ridden');
   $('pk').innerHTML=linkRows(pk,CoasterHub.parkHref,CoasterHub.parkName,function(p){ return (PARKS[p]&&PARKS[p].region)||''; },riders)||NONE;
-  $('s_pk').innerHTML='By riders.'+had(pk,function(p){ return been[p]; },'been to');
+  $('s_pk').innerHTML='By riders'+had(pk,function(p){ return been[p]; },'been to');
   $('mf').innerHTML=linkRows(top10(t.mf),function(m){ return CoasterHub.makerHref(m); },function(m){ return m; },function(){ return ''; },creds)||NONE;
   $('mo').innerHTML=linkRows(top10(t.mo),function(m){ var a=m.split('|'); return CoasterHub.makerHref(a[0],a[1]); },function(m){ return m.split('|')[1]; },function(){ return ''; },creds)||NONE;
   ['co','pk','mf','mo'].forEach(fold);

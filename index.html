@@ -147,7 +147,7 @@
   /* One line when there is room beside the skyline, else one sentence a line,
      never a break mid-sentence (Carter, 2026-11-27: "make it go to three lines"). */
   .hero.home #hero_p span{display:block}
-  @media (min-width:1400px){ .hero.home #hero_p{max-width:none} .hero.home #hero_p span{display:inline} }
+  @media (min-width:1400px){ .hero.home #hero_p{max-width:none} .hero.home #hero_p span{display:inline} .hero.home #hero_p span + span::before{content:"\00b7  "} }
   @media (min-width:641px){ .hero.home .herojoin{margin-bottom:64px} }
   /* Signed out, the two ways in are the point of the hero, so they are big
      (Carter, 2026-11-27: "make ... more prominent ... something a little more clear"). */
@@ -200,7 +200,7 @@
     .hero.home .ctrack{margin:10px 0 6px;height:10px}
     html .hero.home .heroyou p.clegend{font-size:.86rem}
     /* The ranking line on its own under steel/wood: the bar, and the words
-       under it, "24 credits still to rank." or "Every credit ranked."
+       under it, "24 credits still to rank." or "Every credit ranked"
        (Carter, 2026-11-29). The words are the way into ranking, so a phone
        drops the Rank more button and its row. */
     html .hero.home .heroyou p.hy_next{flex-direction:column;align-items:flex-start;gap:5px;margin:10px 0 0;font-size:.86rem}
@@ -558,8 +558,8 @@
   </svg>
   <!-- Signed out: the welcome and one line on what the site does (Carter, 2026-11-27).
        Signed in, the script hides both and shows the rider's count instead. -->
-  <h1 class="wide" id="hero_h">Welcome to Coaster Hub.</h1>
-  <p class="wide" id="hero_p"><span>Track your credits.</span> <span>Rank your favorite coasters.</span> <span>Log your rides.</span></p>
+  <h1 class="wide" id="hero_h">Welcome to Coaster Hub</h1>
+  <p class="wide" id="hero_p"><span>Track your credits</span> <span>Rank your favorite coasters</span> <span>Log your rides</span></p>
   <!-- Signed in, the hero is YOUR count instead of the slogan (Carter, 2026-10-01,
        from the impeccable critique: "the rider's own count is the product"). -->
   <div class="heroyou" id="heroyou" hidden>
@@ -584,7 +584,7 @@
 // Your count from last time, drawn at once (2026-10-31, speed): the hero used
 // to show the signed-out slogan until /api/auth/me answered, then jump to your
 // count. The fresh numbers replace these as soon as they arrive.
-window.HERO_V = '2026-12-25a';
+window.HERO_V = '2026-12-28a';
 (function(){ try {
   // ch_hero2 (2026-11-20): the redesigned hero, number and word in their own
   // spans. A copy saved by the old page drew "credits" as big as the number
@@ -700,7 +700,7 @@ window.HERO_V = '2026-12-25a';
 // featured coaster picked and loaded during your last visit, your last park day, On this day
 // (today's only), the top ten, friends, park days and updates. The fresh ones replace them
 // below, and only where something changed. Bump HOME_V when a section's markup changes.
-window.HOME_V = '1';
+window.HOME_V = '2';
 (function(){
   var ids = ['daycard','otdcard','rankcta','globaltop','friends_wrap','friends','pdays_wrap','pdays','pdays_f','up_sw','pd_sw','feed_f','feed','sitenums'], shell = { friends_wrap: 1, pdays_wrap: 1, up_sw: 1, pd_sw: 1 };
   var $ = function(id){ return document.getElementById(id); }, today = new Date().toDateString(), me = '', was = null;
@@ -750,8 +750,8 @@ window.HOME_V = '1';
   } catch (e) {}
 })();
 </script>
-<script src="/app.js?v=20261228h"></script>
-<script src="/changes-feed.js?v=20261228a"></script>
+<script src="/app.js?v=20261228i"></script>
+<script src="/changes-feed.js?v=20261228b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('riders');
@@ -795,7 +795,7 @@ CoasterHub.me().then(function(acct){
     // The count as a split-flap board, a digit to a tile, the way a station
     // board or a ride's cycle counter shows it (Carter, 2026-11-26).
     var flaps = function(n){ return nfx(n).split('').map(function(ch){ return /\d/.test(ch) ? '<span class="fd"><b>' + ch + '</b></span>' : '<span class="fs">' + ch + '</span>'; }).join(''); };
-    var cword = function(n){ return '<span class="n" aria-label="' + nfx(n) + '">' + flaps(n) + '</span><span class="w">' + (me.credits === 1 ? ' credit.' : ' credits.') + '</span>'; };
+    var cword = function(n){ return '<span class="n" aria-label="' + nfx(n) + '">' + flaps(n) + '</span><span class="w">' + (me.credits === 1 ? ' credit' : ' credits') + '</span>'; };
     $('hy_credits').innerHTML = cword(me.credits);
     // When the count has grown since you last saw Home, the changed digits
     // flip through to their new value, right to left, like the board updating
@@ -827,7 +827,7 @@ CoasterHub.me().then(function(acct){
     })();
     $('hy_credits').href = CoasterHub.userPageHref(acct.slug, 'count');
     // "2,466 rides logged." (Carter, 2026-11-29).
-    $('hy_rides').innerHTML = me.rides != null ? '<b>' + nfx(me.rides) + '</b> ' + (me.rides === 1 ? 'ride' : 'rides') + ' logged.' : '';
+    $('hy_rides').innerHTML = me.rides != null ? '<b>' + nfx(me.rides) + '</b> ' + (me.rides === 1 ? 'ride' : 'rides') + ' logged' : '';
     // How many of your credits are still unranked, with the share ranked as a
     // line (Carter, 2026-11-20: "instead of next milestone show how many
     // unranked coasters you still have"). It links to ranking them.
@@ -838,7 +838,7 @@ CoasterHub.me().then(function(acct){
       // No bar once every credit is ranked: a full bar says nothing (Carter, 2026-12-20).
       $('hy_next').innerHTML = (left ? '<span class="mbar"><i style="width:' + pct + '%"></i></span>' : '')
         + (left ? '<a href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '"><b>' + nfx(left) + '</b> ' + (left === 1 ? 'credit' : 'credits') + ' still to rank &rarr;</a>'
-                : '<span>Every credit ranked.</span>');
+                : '<span>Every credit ranked</span>');
       // Nothing left to rank: no Rank more (Carter, 2026-11-26).
       $('hy_rank').hidden = !left;
       // Every credit ranked keeps its own line under steel/wood (Carter, 2026-11-29), without the bar since 2026-12-20.
@@ -849,7 +849,7 @@ CoasterHub.me().then(function(acct){
     if ((me.ranked || 0) < 10) {
       // One line, no "0 of 610" under a proud count, and the hero's "still to
       // rank" line steps aside: they said the same thing (critique, 2026-11-22).
-      $('rankcta').innerHTML = '<span class="rc-t"><b>Start your top ten</b><span>Rank your top rides.</span></span>'
+      $('rankcta').innerHTML = '<span class="rc-t"><b>Start your top ten</b><span>Rank your top rides</span></span>'
         + '<a class="btn" href="' + CoasterHub.userPageHref(acct.slug, 'rankings') + '">Start ranking &rarr;</a>';
       $('rankcta').hidden = false;
       $('hy_next').hidden = true;
@@ -1064,12 +1064,12 @@ CoasterHub.openableCoasters(document.getElementById('globaltop'));
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.you().catch(function(){ return null; })]).then(function(r){
   var painted=window.FEAT, fimg=document.querySelector('#featc .fimg');
   if(painted && fimg && fimg.complete && !fimg.naturalWidth) painted=null;   // its photo has gone: pick again now
-  // "You" on the card: "#12 on your rankings. 55 rides logged." / "Not on your count yet."
+  // "You" on the card: "#12 on your rankings · 55 rides logged" / "Not on your count yet"
   // (Carter, 2026-11-26; its Coaster Hub place came off the same day).
   function youLine(c){
     if(!Y) return '';
     var k=CoasterHub.rideKey(c), mine=Y.rides[c.id] || Y.rides[k], myRank=Y.rank[c.id] || Y.rank[k];
-    return mine ? (myRank?'<b>#'+myRank+'</b> on your rankings. ':'')+'<b>'+mine.n+'</b> ride'+(mine.n===1?'':'s')+' logged.' : 'Not on your count yet.';
+    return mine ? (myRank?'<b>#'+myRank+'</b> on your rankings \u00b7 ':'')+'<b>'+mine.n+'</b> ride'+(mine.n===1?'':'s')+' logged' : 'Not on your count yet';
   }
   var byId={}; (r[0].coasters||[]).forEach(function(c){ byId[c.id]=c; });
   var g=r[1]||{}, Y=r[2], top=Object.keys(g).map(function(k){ return { id:+k, pos:g[k].pos, under:g[k].under, score:g[k].score, n:g[k].n }; })
@@ -1266,7 +1266,7 @@ function lower(circle){
   function feed(v){
     if (!done[v]) { done[v] = 1;
       CoasterHubFeed.mount(v === 'friends'
-        ? { feed: $('feed_f'), limit: 4, who: circle, compact: true, skip: ['rides'], empty: 'Nothing from you or your friends yet.' }
+        ? { feed: $('feed_f'), limit: 4, who: circle, compact: true, skip: ['rides'], empty: 'Nothing from you or your friends yet' }
         : { feed: $('feed'), limit: 4, compact: true, site: true, skip: ['rides'] }); }
     $('feed_f').hidden = v !== 'friends'; $('feed').hidden = v === 'friends';
     $('up_more').href = v === 'friends' ? '/updates' : '/updates#everything';
@@ -1281,7 +1281,7 @@ function lower(circle){
       CoasterHub.parkDays(box, 5, f ? circle : null).then(function(n){
         done[k] = 2;
         if (!n && !f && first) return;   // nothing at all: no heading
-        if (!n) box.innerHTML = '<div class="pdnone">No park days' + (f ? ' from you or your friends' : '') + ' yet.</div>';
+        if (!n) box.innerHTML = '<div class="pdnone">No park days' + (f ? ' from you or your friends' : '') + ' yet</div>';
         // Opened on Friends and they have none: everyone's instead.
         if (!n && f && first) { $('pd_sw').querySelector('[data-v=all]').click(); return; }
         $('pdays_wrap').hidden = false; show();

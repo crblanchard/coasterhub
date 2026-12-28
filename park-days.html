@@ -48,7 +48,7 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">Park days</h1>
-  <p>Every day logged, newest first.</p>
+  <p>Every day logged, newest first</p>
 </div></section>
 
 <section class="block" style="padding-top:20px"><div class="container">
@@ -65,7 +65,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('park-days');
@@ -91,7 +91,7 @@ function load(first){
       box.lastElementChild.insertAdjacentHTML('beforeend', h);
     });
     NEXT = a[0].next; $('more').hidden = NEXT == null; $('morebtn').disabled = false;
-    if (!box.children.length) box.innerHTML = '<div class="pdempty">' + (WHO ? 'No park days from you or the riders you follow yet.' : 'No park days yet.') + '</div>';
+    if (!box.children.length) box.innerHTML = '<div class="pdempty">' + (WHO ? 'No park days from you or the riders you follow yet' : 'No park days yet') + '</div>';
   }).catch(function(){
     if (run !== RUN) return;
     $('morebtn').disabled = false;

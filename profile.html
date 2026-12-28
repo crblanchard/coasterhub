@@ -400,7 +400,7 @@
   <div class="people" id="people"></div>
 </div></header>
 
-<script src="/profile-head.js?v=20261228a"></script>
+<script src="/profile-head.js?v=20261228b"></script>
 
 
 <!-- Rider copy (critique, 2026-10-02). It used to explain running a local web
@@ -417,7 +417,7 @@
      Renaming a username deletes the old one outright (see renameRider), so a
      dead /user/<name>/ link is now an ordinary thing to land on. -->
 <div class="container"><div id="nouser" style="display:none;padding:36px 0 8px">
-  <h1 style="margin:0 0 10px">This username is inactive.</h1>
+  <h1 style="margin:0 0 10px">This username is inactive</h1>
   <p><a class="go" href="/">See everyone on Coaster Hub &rarr;</a></p>
 </div></div>
 
@@ -428,7 +428,7 @@
 <!-- An empty count, on your own page: where to start, instead of a column of
      zeros and an empty map (2026-09-27). Filled in by render(). -->
 <div class="container"><div class="startcard" id="startcard" hidden>
-  <b>Start your count.</b>
+  <b>Start your count</b>
   <p>Pick a park you&rsquo;ve been to and tick the coasters you rode there. Dates are optional &mdash; add them if you remember.</p>
   <a class="btn" href="/welcome">Start your count</a><a class="alt" href="/import">or import a list &rarr;</a>
 </div></div>
@@ -551,7 +551,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script src="/profile-edit.js?v=20261228a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -926,7 +926,7 @@ function render(s){
     CoasterHub.me().then(function(acct){
       var sc=document.getElementById('startcard');
       if(!(acct && acct.slug===CoasterHub.currentUser())){
-        sc.innerHTML='<p style="margin:0">Nothing on '+name+'&rsquo;s count yet.</p>';
+        sc.innerHTML='<p style="margin:0">Nothing on '+name+'&rsquo;s count yet</p>';
         sc.hidden=false;
       }
     });
@@ -1006,7 +1006,7 @@ function render(s){
       var phrase=has.activity
         ? (mine?'I have':subj+' has')+' taken <b style="color:var(--accent2)">'+rode.length+'</b> ride'+(rode.length>1?'s':'')
         : subj+' first rode <b style="color:var(--accent2)">'+rode.length+'</b> coaster'+(rode.length>1?'s':'');
-      html+='<p class="note" style="margin:'+(opened.length||closed.length?'24px':'0')+' 0 8px">'+phrase+' on '+dayLabel+' over the years.</p>';
+      html+='<p class="note" style="margin:'+(opened.length||closed.length?'24px':'0')+' 0 8px">'+phrase+' on '+dayLabel+' over the years</p>';
       // Which parks and which rides, a row per year and park, newest first
       // (Carter, 2026-11-17: "more detail would be cool about what parks /
       // maybe rides specifically"). A credit first ridden that day is marked new.
@@ -1452,7 +1452,7 @@ function render(s){
   if(floor) cumDs.push({data:s.years.map(()=>floor),borderColor:AX,borderDash:[5,5],borderWidth:1.5,pointRadius:0,fill:false});
   const cap=document.getElementById('cCumCap');
   // Only the dashed line needs explaining; no caption otherwise (Carter, 2026-12-11).
-  if(cap){ cap.hidden = !floor; cap.textContent = floor ? 'Dashed: '+floor.toLocaleString()+' with no first-ridden date.' : ''; }
+  if(cap){ cap.hidden = !floor; cap.textContent = floor ? 'Dashed: '+floor.toLocaleString()+' with no first-ridden date' : ''; }
   CH.push(new Chart(cCum,{type:'line',data:{labels:s.years,datasets:cumDs},options:{responsive:true,maintainAspectRatio:false,...noLeg,scales:{x:years,y:{...grid,beginAtZero:true}}}}));
   CH.push(new Chart(cNew,{type:'bar',data:{labels:s.years,datasets:[{data:s.new_credits_per_year,backgroundColor:ACC2,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,...noLeg,scales:{x:years,y:{...grid,beginAtZero:true}}}}));
   }

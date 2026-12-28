@@ -252,12 +252,12 @@
       + '<div class="storysegs">' + seg('s', [['story', 'Story'], ['post', 'Post']]) + seg('t', [['dark', 'Night'], ['light', 'Day']]) + '</div>'
       + '<div class="storygos"><button type="button" class="btn storygo" data-go="save" disabled>Save picture</button>'
       + (second ? '<button type="button" class="btn storygo alt" data-go="' + second[0] + '" disabled>' + second[1] + '</button>' : '') + '</div>'
-      + (ios && !app ? '<p>To save, pick Save Image.</p>' : '')
+      + (ios && !app ? '<p>To save, pick Save Image</p>' : '')
       + '<button type="button" class="storyx">Close</button></div>';
     document.body.appendChild(el);
     var img = el.querySelector('img'), pic = el.querySelector('.storypic');
     if (app && ios) appSaves().then(function (v) {
-      saves = v; if (v) el.querySelector('.storyx').insertAdjacentHTML('beforebegin', '<p>To save, pick Save Image.</p>');
+      saves = v; if (v) el.querySelector('.storyx').insertAdjacentHTML('beforebegin', '<p>To save, pick Save Image</p>');
     });
     function ready(on) { [].forEach.call(el.querySelectorAll('.storygo'), function (b) { b.disabled = !on; }); }
     function mark(k, v) { [].forEach.call(el.querySelectorAll('[data-' + k + ']'), function (b) { var on = b.getAttribute('data-' + k) === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
@@ -280,7 +280,7 @@
       var g = e.target.closest('.storygo'); if (!g || !blob) return;
       var go = g.getAttribute('data-go'), name = 'coaster-hub-' + slug + (kind === 'passport' ? '-wrapped' : kind === 'alltime' ? '-all-time-wrapped' : '') + (shape === 'post' ? '-post' : '') + '.png';
       if (go === 'copy') {
-        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () { CoasterHub.toast('<span>Copied the picture.</span>'); }, function () { CoasterHub.toast('<span>Could not copy it. Try Save picture.</span>'); });
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () { CoasterHub.toast('<span>Copied the picture</span>'); }, function () { CoasterHub.toast('<span>Could not copy it. Try Save picture.</span>'); });
         return;
       }
       var B = plug('Browser');
@@ -290,7 +290,7 @@
         return;
       }
       var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      CoasterHub.toast('<span>Saved the picture.</span>');
+      CoasterHub.toast('<span>Saved the picture</span>');
     });
     show();
   }

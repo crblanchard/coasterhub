@@ -2176,7 +2176,7 @@
         var hit = USERS.filter(function (u) {
           return String(u.name).toLowerCase().indexOf(t) >= 0 || String(u.slug).toLowerCase().indexOf(t) >= 0;
         }).sort(byCred);
-        box.innerHTML = hit.map(riderItem).join("") || '<div class="rbnone">No rider called that.</div>';
+        box.innerHTML = hit.map(riderItem).join("") || '<div class="rbnone">No rider called that</div>';
         return;
       }
       var by = {}; USERS.forEach(function (u) { by[u.slug] = u; });
@@ -3733,7 +3733,7 @@
     });
     var join = function (l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; };
     var movedLine = (was.length || then.length) ? (was.length ? '<p class="fwas">Formerly ' + join(was) + '.</p>' : '') + (then.length ? '<p class="fwas">Later ' + join(then) + '.</p>' : '') : '';
-    if (!info.length && !nums.length && !mine.length) return '<p class="facts none">No stats on file yet.</p>' + (link ? '<div class="fgo">' + link + '</div>' : '');
+    if (!info.length && !nums.length && !mine.length) return '<p class="facts none">No stats on file yet</p>' + (link ? '<div class="fgo">' + link + '</div>' : '');
     // Yours (rides, first ridden, rank) under the left column on a wide
     // screen (Carter, 2026-09-25); last of all on a phone.
     // No numbers on file: the facts themselves run in two columns (style.css
@@ -3819,8 +3819,8 @@
     var d = p.taken ? (String(p.taken).length >= 7 ? monthYear(p.taken) : String(p.taken).slice(0, 4)) : "";
     var lic = String(p.license || "").trim();
     if (/^cc/i.test(lic)) lic = lic.toUpperCase().replace(/\s+\d+(\.\d+)*$/, "").replace(/\s+/g, "-");
-    var t = (d ? d + ", " : "") + who + "." + (lic ? " " + lic + "." : "")   // no "Photo:" (Carter: "very clear")
-      + " " + photoFrom(p) + ".";  // where it's from, short (Carter, 2026-11-26)
+    var t = (d ? d + ", " : "") + who + (lic ? " \u00b7 " + lic : "")   // no "Photo:" (Carter: "very clear")
+      + " \u00b7 " + photoFrom(p);  // where it's from, short (Carter, 2026-11-26)
     var c = cls ? ' class="' + cls + '"' : "";
     return p.page ? '<a' + c + ' href="' + E(p.page) + '" target="_blank" rel="noopener">' + E(t) + "</a>" : "<span" + c + ">" + E(t) + "</span>";
   }
@@ -4096,7 +4096,7 @@
               if (it.k === "park") return out.appendChild(row(it.t, it.sub, asPark(it.t)));
               var c = byHref[it.h]; if (c) out.appendChild(row(c.name, c.park + (c.closed ? " \u00b7 closed" : ""), asCoaster(c)));
             });
-            if (v.trim() && !hits.length) out.innerHTML = '<p class="shhead">Nothing found.</p>';
+            if (v.trim() && !hits.length) out.innerHTML = '<p class="shhead">Nothing found</p>';
           });
         }, 120);
       };
@@ -4461,7 +4461,7 @@
       Promise.all([fetchCoasters(), you()]).then(function (r) {
         var c = null, cs = (r[0] && r[0].coasters) || [], y = r[1], extra = [];
         for (var i = 0; i < cs.length; i++) if (cs[i].id === id) { c = cs[i]; break; }
-        if (!c) { inner.innerHTML = '<p class="facts none">Not found.</p>'; return; }
+        if (!c) { inner.innerHTML = '<p class="facts none">Not found</p>'; return; }
         // The same lines everywhere a coaster opens (Carter, 2026-09-27: "make
         // this on every page you see coasters ... for consistency"): your
         // ranking rather than your ride count, first ridden, and the grey
@@ -4574,7 +4574,7 @@
         + (rest.length ? '<div class="who">' + known.map(chip).join("")
             + (more.length ? '<span class="rest" hidden>' + more.map(chip).join("") + '</span><button type="button" class="more">'
               + (known.length ? "+" + more.length + " other" : more.length + " rider") + (more.length === 1 ? "" : "s") + "</button>" : "") + "</div>"
-          : '<p class="nobody">' + (list.length ? "Everyone who rode it has ranked it." : "Nobody on the site has ridden it" + (gone ? "" : " yet") + ".") + "</p>"));
+          : '<p class="nobody">' + (list.length ? "Everyone who rode it has ranked it" : "Nobody on the site has ridden it" + (gone ? "" : " yet")) + "</p>"));
     });
   }
   // Wide screens: the photo and its POV stacked together down the right, so the
@@ -5135,7 +5135,7 @@
       var draw = function () {
         var t = q.value.trim().toLowerCase(), l = t ? mine.concat(more).filter(function (x) { return (x.f + " " + x.w).toLowerCase().indexOf(t) >= 0; }) : mine;
         box.innerHTML = l.map(function (x) { return '<button type="button" class="fprow' + (x.f === o.cur ? ' on' : '') + '" data-f="' + E(x.f) + '"><b>' + E(x.f) + '</b><span>' + E(x.w) + '</span></button>'; }).join("")
-          || '<p class="fpnone">' + (t ? 'We don\u2019t have that fair yet.' : 'Search for the fair above.') + '</p>';
+          || '<p class="fpnone">' + (t ? 'We don\u2019t have that fair yet' : 'Search for the fair above') + '</p>';
       };
       draw(); q.oninput = draw;
       document.addEventListener("keydown", key);
@@ -6434,7 +6434,7 @@
           input._hits = hits;
           res.innerHTML = hits.length
               ? hits.map(row).join("")
-              : '<p class="srchhint">Nothing called that.</p>';
+              : '<p class="srchhint">Nothing called that</p>';
         });
       };
       input.addEventListener("input", function () { input._picked = false; draw(); });

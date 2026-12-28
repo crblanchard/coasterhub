@@ -617,7 +617,7 @@
       if (SKIP.rides) list = list.filter(function(e){ return e.kind !== 'rides' || (e.detail && (e.detail.days >= DAYS_MIN || e.detail.about)); });
       if (limit) list = list.slice(0, limit);
       if (!list.length){
-        feedEl.innerHTML = '<div class="empty">' + esc(you ? 'Nothing yet. Log a day or rank a few coasters and it shows up here.' : opts.empty || 'Nothing here yet.') + '</div>';
+        feedEl.innerHTML = '<div class="empty">' + esc(you ? 'Nothing yet. Log a day or rank a few coasters and it shows up here.' : opts.empty || 'Nothing here yet') + '</div>';
         if (opts.onEmpty) opts.onEmpty();
         return;
       }

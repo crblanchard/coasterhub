@@ -70,7 +70,7 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">Trips</h1>
-  <p id="hero_p">Every saved trip, last edited first.</p>
+  <p id="hero_p">Every saved trip, last edited first</p>
 </div></section>
 
 <section class="block" style="padding-top:20px"><div class="container trips">
@@ -86,7 +86,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261228h"></script>
+<script src="/app.js?v=20261228i"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('trip');
@@ -109,7 +109,7 @@ function draw(){
       +'<span class="am">'+(t.people.length?'<span class="aw">'+esc(t.people.map(function(u){ return u.name||u.slug; }).join(', '))+'</span>':'')
       +'<span class="ae">'+(t.names.length?t.names.length+' park'+(t.names.length===1?'':'s'):'No parks')+(t.edited?' &middot; '+esc(t.edited):'')+'</span></span>'
       +(t.names.length?'<span class="ap">'+esc(t.names.join(', '))+'</span>':'')+'</span></a>';
-  }).join('') : '<p class="atnone">'+(TS.length?'No trips match.':'No saved trips yet.')+'</p>';
+  }).join('') : '<p class="atnone">'+(TS.length?'No trips match':'No saved trips yet')+'</p>';
 }
 Promise.all([
   CoasterHub.fetchUsers().catch(function(){ return []; }),

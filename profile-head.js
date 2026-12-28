@@ -75,7 +75,7 @@ function mountFollows(host, slug){
     list.classList.toggle('cols2', n>=9 && n<17); list.classList.toggle('cols3', n>=17);
     // Two columns on a phone too, the @name under the name (Carter, 2026-12-09: "condense it").
     list.classList.toggle('pcols', n>=6);
-    list.innerHTML = people(rows, OPEN==='followers' ? 'Nobody yet.' : 'Not following anyone yet.');
+    list.innerHTML = people(rows, OPEN==='followers' ? 'Nobody yet' : 'Not following anyone yet');
   }
 
   function count(n, word){
@@ -185,7 +185,7 @@ function mountShare(slug, name, mine){
     var P=window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
     if(CoasterHub.inApp() && P){ P.share({ title:title, url:url, dialogTitle:'Share profile' }).catch(function(){}); return; }
     if(navigator.share){ navigator.share({ title:title, url:url }).catch(function(){}); return; }
-    var done=function(){ CoasterHub.toast('<span>Link copied.</span>'); };
+    var done=function(){ CoasterHub.toast('<span>Link copied</span>'); };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('Copy this link:', url); });
     else prompt('Copy this link:', url);
   }
@@ -197,7 +197,7 @@ var STORY={}, STORY_P=null;
 function story(kind){
   if(!STORY[kind]) return;
   STORY_P=STORY_P||new Promise(function(ok,no){
-    var sc=document.createElement('script'); sc.src='/story.js?v=20261227f'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
+    var sc=document.createElement('script'); sc.src='/story.js?v=20261228a'; sc.onload=ok; sc.onerror=function(){ STORY_P=null; no(); };
     document.head.appendChild(sc);
   });
   var slug=CoasterHub.currentUser();
@@ -421,9 +421,9 @@ function fill(s, opts){
   // than deleted: the real figures stay in the table and appear the day the
   // page is claimed.
   var showRides = has.rideCounts && s.claimed;
-  line(nf(k.credits)+(k.credits===1?' credit.':' credits.'),'count');
+  line(nf(k.credits)+(k.credits===1?' credit':' credits'),'count');
   // Credits, ranked, rides (Carter, 2026-12-22): ranked is out of the credits.
-  var ridesLine = showRides ? line(nf(k.rides)+' rides.','count') : null;
+  var ridesLine = showRides ? line(nf(k.rides)+' rides','count') : null;
   // A ranking lives in its own table, so it arrives after the count does and the
   // line appears a beat later rather than holding up the other two. A
   // rider with an empty list still gets "0 ranked." — the riders page says 0
@@ -434,7 +434,7 @@ function fill(s, opts){
       // Nobody with an empty list gets a "0 ranked." headline (critique, 2026-11-21).
       // A Möbius coaster counted as two credits is two places (s.doubles).
       var dbl=(s.doubles||[]).filter(function(id){ return (d.order||[]).indexOf(id)>=0; }).length;
-      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked.','rankings',ridesLine);
+      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked','rankings',ridesLine);
       if(opts.onOrder) opts.onOrder(d.order||[]);
     })
     .catch(function(){ /* no ranking to report is better than a wrong one */ });
