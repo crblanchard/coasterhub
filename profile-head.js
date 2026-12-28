@@ -421,9 +421,9 @@ function fill(s, opts){
   // than deleted: the real figures stay in the table and appear the day the
   // page is claimed.
   var showRides = has.rideCounts && s.claimed;
-  line(nf(k.credits)+(k.credits===1?' credit':' credits'),'count');
+  line(nf(k.credits)+(k.credits===1?' credit.':' credits.'),'count');
   // Credits, ranked, rides (Carter, 2026-12-22): ranked is out of the credits.
-  var ridesLine = showRides ? line(nf(k.rides)+' rides','count') : null;
+  var ridesLine = showRides ? line(nf(k.rides)+' rides.','count') : null;
   // A ranking lives in its own table, so it arrives after the count does and the
   // line appears a beat later rather than holding up the other two. A
   // rider with an empty list still gets "0 ranked." — the riders page says 0
@@ -434,7 +434,7 @@ function fill(s, opts){
       // Nobody with an empty list gets a "0 ranked." headline (critique, 2026-11-21).
       // A Möbius coaster counted as two credits is two places (s.doubles).
       var dbl=(s.doubles||[]).filter(function(id){ return (d.order||[]).indexOf(id)>=0; }).length;
-      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked','rankings',ridesLine);
+      if((d.order||[]).length) line(nf((d.order||[]).length+dbl)+' ranked.','rankings',ridesLine);
       if(opts.onOrder) opts.onOrder(d.order||[]);
     })
     .catch(function(){ /* no ranking to report is better than a wrong one */ });
