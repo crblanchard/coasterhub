@@ -1,0 +1,6 @@
+-- Carter merged the import's "Crazy Mouse (420m)" and "(316m)" into (1) and (2) at North
+-- American Midway Entertainment, 2026-12-28: "please call it (1, 420m) and (2, 320m) or
+-- whatever the numbers are". (2)'s blank length is that 316 m. Old names stay searchable.
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'coaster_renamed', v.column3, NULL, json_object('id', c.id, 'from', c.name, 'park', c.park) FROM (VALUES (6253,'Crazy Mouse (1)','Crazy Mouse (1, 420m)'),(6507,'Crazy Mouse (2)','Crazy Mouse (2, 316m)')) v JOIN coasters c ON c.id = v.column1 AND c.name = v.column2 AND c.park = 'North American Midway Entertainment';
+INSERT INTO coaster_aliases (coaster_id, former_name, note, added) SELECT v.column1, v.column2, 'search', '2026-12-28' FROM (VALUES (6253,'Crazy Mouse (1)'),(6253,'Crazy Mouse (420m)'),(6507,'Crazy Mouse (2)'),(6507,'Crazy Mouse (316m)')) v WHERE NOT EXISTS (SELECT 1 FROM coaster_aliases a WHERE a.coaster_id = v.column1 AND a.former_name = v.column2);
+UPDATE coasters SET name = CASE id WHEN 6253 THEN 'Crazy Mouse (1, 420m)' ELSE 'Crazy Mouse (2, 316m)' END, l = COALESCE(l, 1036.8) WHERE park = 'North American Midway Entertainment' AND ((id = 6253 AND name = 'Crazy Mouse (1)') OR (id = 6507 AND name = 'Crazy Mouse (2)'));
