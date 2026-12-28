@@ -371,7 +371,9 @@ function fill(s, opts){
       // as the page's owner speaking (critique, 2026-11-25).
       var cmp=document.createElement('a'); cmp.className='btn alt'; cmp.id='hero_cmp';
       cmp.href='/compare?b='+encodeURIComponent(CoasterHub.currentUser());
-      cmp.textContent='Compare with '+String(s.userName||CoasterHub.currentUser()).split(' ')[0];
+      // A long one-word name ran out of the button (Carter, 2026-12-28).
+      var fn=String(s.userName||CoasterHub.currentUser()).split(' ')[0];
+      cmp.textContent=fn.length>14?'Compare':'Compare with '+fn;
       if(FOLLOWS_DRAWN) FOLLOWS_DRAWN(); else if(FOLLOWS_LOUD) cmp.className='btn';
       var fb=document.getElementById('hero_follow'); fb.parentNode.insertBefore(cmp, fb.nextSibling);
     }

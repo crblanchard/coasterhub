@@ -309,6 +309,9 @@
     function render() {
       el.name.textContent = me.name || me.slug || "Your account";
       el.user.textContent = me.slug ? "@" + me.slug : "";
+      // One long word, nowhere to break: smaller on phones.
+      el.name.classList.toggle("longn", /\S{17}/.test(el.name.textContent));
+      el.user.classList.toggle("longn", el.user.textContent.length > 24);
       paintAvatar(el.av); paintBio();
       // Everything past here only exists on your own card.
       if (!editable) return;

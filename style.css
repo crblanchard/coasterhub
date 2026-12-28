@@ -282,7 +282,7 @@ body{background-image:
    block, so it keeps the one-column, left-aligned hero and only a rider's page
    gets `.split`. */
 .herotop{display:flex;flex-wrap:wrap;gap:26px 40px;align-items:flex-start}
-.herotop>div{min-width:0}
+.herotop>div{min-width:0;max-width:100%}
 .herotop.split .herocount{margin-left:auto;text-align:right}
 /* Big, but not hero-headline big — this sits BESIDE a name rather than above
    the page. Each number is its own span so the two lines stack without a <br>. */
@@ -727,6 +727,11 @@ button,input,select,textarea{font-family:inherit}
    pair of buttons, not the heading of the page. */
 .profedit .av.big{width:56px;height:56px;font-size:1.4rem}
 .profedit .nm{font-weight:800;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em}
+/* A long name with no spaces pushed the whole hero off the phone (Carter, 2026-12-28):
+   profile-edit.js marks it .longn, smaller so it stays on one line; past that it breaks. */
+.profedit .who>div{min-width:0}
+.profedit .nm{overflow-wrap:anywhere}
+@media (max-width:640px){.profedit .nm.longn{font-size:clamp(.95rem,4.6vw,1.2rem)} .profedit .un.longn{font-size:clamp(.72rem,3.7vw,.92rem)}}
 .profedit .em{color:var(--muted);font-size:.83rem;word-break:break-all}
 .profedit .un{color:var(--accent2);font-size:1rem;font-weight:600;
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
@@ -1724,6 +1729,11 @@ footer.site .storebadge img{height:30px}
 /* The rider switcher and the Account menu on one row. */
 .badgerow{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .badgerow .riderbadge,.badgerow .badge{margin-bottom:0}
+/* A long name in the switcher is cut with ..., never pushes the buttons off the phone. */
+.badgerow .riderbadge{min-width:0}
+.badgerow .badgeend{flex:none}
+.hero .badgerow .riderbadge .badge{max-width:100%}
+.badgerow .riderbadge .badge>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badgerow .acctmenu{position:relative;margin:0;z-index:6}
 .badgerow .acctmenu summary{display:inline-flex;align-items:center;gap:6px;margin:0;min-height:29px;padding:0 2px;
   list-style:none;cursor:pointer;color:var(--muted);font-size:.86rem;font-weight:600}
