@@ -491,7 +491,6 @@
   .featc .rk.st{color:#121418;text-shadow:0 0 2px rgba(255,255,255,.9),0 1px 12px rgba(255,255,255,.7)}
   .featc .rk.wd{color:#ffb27a}
   .featc.toned .rk{color:var(--tone);text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.55)}
-  .featc .fbar{position:absolute;left:0;right:0;bottom:0;height:6px;background-color:var(--tone)}
   /* A firmer shadow so the number reads on pale photos (Carter, 2026-11-26;
      the dark wash at the top came off again the same day). */
   .featc .rk{z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.55)}
@@ -1120,7 +1119,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
           +'<div class="ov"><b>'+E(c.name)+'</b><span class="pk">'+E(c.park)+'</span>'
           +(chips.length?'<div class="chips">'+chips.map(function(t){ return '<span>'+E(t)+'</span>'; }).join('')+'</div>':'')
           // On a phone the line rides inside the card, under the stats (Carter, 2026-11-29).
-          +(line?'<span class="fyou">'+line+'</span>':'')+'</div><span class="fbar"></span>',
+          +(line?'<span class="fyou">'+line+'</span>':'')+'</div>',
           // Who took it, small, just under the photo's bottom right (Carter,
           // 2026-12-21: back now that riders upload; under it, not on it).
           cred:CoasterHub.photoCredit(p, 40), line:line };
