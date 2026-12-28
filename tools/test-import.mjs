@@ -85,7 +85,7 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   await add("Coaster\tPark\nTalon\tDorney Park & Wildwater Kingdom\nZebra Zoom\tCedar Point\nDragon Coaster\tEnergylandia\nThe Beast\t\ubbf8\uad6d \uc624\ud558\uc774\uc624\uc8fc \uba54\uc774\uc2a8; \ud0b9\uc2a4 \uc544\uc77c\ub79c\ub4dc");
   const g=await p.evaluate(()=>[ROWS.ready.map(r=>r.c.name).join(),[...document.querySelectorAll(".bucket")].map(x=>x.id).join(),document.getElementById("go").offsetParent===null,ROWS.fix.map(r=>r.src.name+":"+r.park).join()].join(" / "));
   ok("exact ride at the one park that fits is ready; ready first; box folded; Korean park is not a random one",g==="Talon / b_ready,b_check,b_fix / true / Zebra Zoom:Cedar Point,The Beast:Kings Island",g);
-  ok("every list starts shut",await p.evaluate(()=>document.querySelectorAll(".bucket").length>=3&&!document.querySelector(".bucket.open")));
+  ok("every list starts shut",await p.evaluate(()=>document.querySelectorAll(".bucket").length>=3&&!document.querySelector(".bucket.cur")));
   await p.click("#edit"); ok("Edit list opens the box again",await p.isVisible("#src")&&await p.isVisible("#go"),""); }
 // "Change" on a partial match: pick by park (Carter, 2026-12-24)
 { await p.evaluate(()=>{ OWNED={}; HAVE={}; });
@@ -96,6 +96,17 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   const c=()=>p.evaluate(()=>[...plans().map(x=>x.c.name),document.querySelector("#b_check .n").textContent,unresolved()].join());
   const a1=await c(); await p.evaluate(()=>run()); const a2=await c(); ok("...and the pick stays, checked again too",/Magnum XL-200/.test(a1)&&/,1,0$/.test(a1)&&a1.split(",").sort().join()===a2.split(",").sort().join(),a1+" / "+a2);
   await add("Coaster\tPark\nZebra Zoom\tFeria Chapultepec"); await p.focus("input[data-p]"); ok("an unknown park suggests ones like it",/Aztl/.test(await p.textContent(".psug")),await p.textContent(".psug")); }
+// Steps and new rides (Carter, 2026-12-28): checked from the start, made on Add, never twice.
+{ await add("Coaster\tPark\nRaptor\tCedar Point\nQuokka Quest\tCedar Point\nQuokka Quest Two\tBrand New Test Park\nNo Park Known Quokka");
+  const look=()=>p.evaluate(()=>[STEP,newOnes().map(r=>r.src.name).join("+"),unresolved()].join()); const l0=await look();
+  const path=await p.evaluate(()=>{ const x=stepPath(); openStep(x[x.length-1]); return x.join("+"); }); await p.waitForTimeout(100);
+  ok("new rides are checked, one with no park is not",/Quokka Quest\+Quokka Quest Two/.test(l0)&&/b_fix$/.test(path),l0+" "+path);
+  await p.click('#b_fix input[type=checkbox]'); const u1=await look(); await p.click('#b_fix input[type=checkbox]'); ok("unchecking leaves it out, checking puts it back",!/Quokka Quest\+/.test(u1)&&/Quokka Quest\+/.test(await look()),u1);
+  let n=0; await p.route("**/api/coaster",r=>++n===2?r.fulfill({status:400,contentType:"application/json",body:'{"error":"no"}'}):r.continue());
+  const f1=await save(); ok("one that fails says so and stays",/Couldn.t add Quokka Quest Two/.test(f1),f1);
+  const f2=await save(); await p.unroute("**/api/coaster"); await p.waitForTimeout(300);
+  ok("...and Add again finishes, nothing made twice",/Added/.test(f2)&&await p.evaluate(async()=>{ const j=await (await fetch("/api/coasters?fresh=1",{cache:"no-store"})).json(); return j.coasters.filter(c=>/^Quokka/.test(c.name)).length===2; })&&await have("Quokka Quest","Cedar Point")==="1/"&&await have("Quokka Quest Two","Brand New Test Park")==="1/"&&await p.evaluate(()=>STEP===null&&!document.body.classList.contains("impstep")),f2);
+  await add("Cedar Point\n"+Array.from({length:32},(_,i)=>"Wombat "+"abcdefghijklmnopqrstuvwxyzabcdefgh"[i]+"x"+(i>25?"z":"q")+" Zoomer").join("\n")); ok("a big pile of unknown lines starts unchecked",await p.evaluate(()=>newOnes().length===0&&newMany())); }
 const free=await p.evaluate(()=>{ const u=new Set(Object.keys(OWNED).map(Number)); const by=Object.keys(BY_PARK).map(k=>[k,BY_PARK[k].filter(c=>!u.has(c.id)&&!c.closed&&(c.yr||9999)<2010&&/^[A-Za-z ]+$/.test(c.name)&&BY_NAME[squash(c.name)].length===1)]).filter(x=>x[1].length>=4&&/^[A-Za-z ]+$/.test(x[0]))[0]; return {park:by[0],names:by[1].map(c=>c.name)}; });
 const [A,Bb,C,D]=free.names, K=free.park; console.log("  using "+K+": "+[A,Bb,C,D].join(", "));
 await add([K,...Array(20).fill(A),Bb+" x7",C].join("\n"));

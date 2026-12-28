@@ -7636,3 +7636,13 @@ wants a real day (visits, park days, streaks, calendars) skips it. The API sends
 ## Split by park (2026-12-27)
 
 Carter, on a rider who had logged ten parks in four countries as one day: "is there an easy way for the user to separate this into multiple days". Your own day at two or more parks has **Split by park** beside Edit day (app.js `.vsplit`, `PUT /api/day` with `split`, worker `splitDay`): each park to a day, a month, a year or no date. It UPDATEs the same ride rows, never deletes and re-adds, and moves that park's feed line to the new date. Also asked: a "Did you ride these today?" check when a far-away park is logged as today. Carter: "nah".
+
+### /import results are full-screen steps (2026-12-28)
+
+Carter: "Keep them all checked by default even on the last category. And maybe make dropdowns
+fullscreen ... Like a 'next' kinda thing like in /welcome". The pills still open the lists, but
+one at a time as a screen with Back/Next (`openStep`/`paintStep`), each a history entry. "Not on
+the site" rows start checked: a checked row with a park is a NEW coaster, made by `createNew` when
+the list is added (site list re-read first so nothing is made twice; `more:true` on /api/coaster
+means one admin push per import). Rows with no park, and any list with over 30 unknown rides, start
+unchecked. The row's dropdown says "Select other ride" (Carter's words) and has no "+ Add" line.

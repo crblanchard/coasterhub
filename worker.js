@@ -7097,6 +7097,8 @@ export default {
       // create coaster (id = max+1)
       if (request.method === "POST" && path === "/api/coaster") {
         const b = await request.json();
+        // One of several an import is adding: only the last tells the admins.
+        if (b.more === true) { const qs = REQ.getStore(); if (qs) qs.quietPush = true; }
         if (typeof b.opened === "string" && /^\d{4}/.test(b.opened)) b.yr = Number(b.opened.slice(0, 4));
         const id = (await env.DB.prepare(
           "INSERT INTO coasters (id,name,park,type,manu,model,h,s,l,inv,dur,laps,yr,opened,openedPrec,closed,closedPrec) VALUES (" + NEXT_COASTER_ID + ",?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id"
