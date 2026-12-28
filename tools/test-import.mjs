@@ -98,7 +98,7 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
   await add("Coaster\tPark\nZebra Zoom\tFeria Chapultepec"); await p.focus("input[data-p]"); ok("an unknown park suggests ones like it",/Aztl/.test(await p.textContent(".psug")),await p.textContent(".psug")); }
 // One date each is the day it was first ridden, unless they are opening days (Carter, 2026-12-28)
 { const op=await p.evaluate(()=>COASTERS.filter(c=>!OWNED[c.id]&&c.openedPrec==="day"&&!c.closed&&c.opened>"1990"&&c.opened<"2020"&&BY_NAME[squash(c.name)].length===1&&/^[A-Za-z ]+$/.test(c.name+c.park)).slice(0,4).map(c=>[c.name,c.park,c.opened]));
-  const st=()=>p.evaluate(()=>[OPENDAYS,document.getElementById("usedate").checked,plans().map(x=>x.p.rides+":"+Object.keys(x.p.days)).join(),planText(ROWS.ready[0])].join(" / "));
+  const st=()=>p.evaluate(()=>[OPENDAYS,document.getElementById("usedate").checked,plans().map(x=>x.p.rides+":"+Object.keys(x.p.days)).join(),planText(ROWS.ready[0]).replace(/\u00a0/g," ")].join(" / "));
   await add(op.map((x,i)=>x[0]+"\t"+x[1]+"\t2021-07-0"+(i+1)).join("\n")); const a=await st(); ok("one date each: one ride, first ridden",a==="false / true / 1:2021-07-01,1:2021-07-02,1:2021-07-03,1:2021-07-04 / First ridden Jul 1, 2021",a);
   await add(op.map(x=>x.join("\t")).join("\n")); const b1=await st(); ok("opening days are not ride days",/^true \/ false \/ 1:,1:,1:,1: \/ $/.test(b1),b1);
   await p.evaluate(()=>{ const c=document.getElementById("usedate"); c.checked=true; c.onchange(); }); ok("...unless ticked",/1:\d{4}/.test(await st()));

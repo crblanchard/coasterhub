@@ -1522,7 +1522,7 @@ function planOf(c,lines,all){
   var u=Math.min(500,Math.max(0,total-h.n-put));
   return {days:add,und:u,rides:put+u,dated:put,swap:swap,nd:nd,bad:bad};
 }
-function niceDay(d){ return new Date(d+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }
+function niceDay(d){ return new Date(d+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}).replace(/ /g,'\u00a0'); }   // a date never splits over two lines
 function planText(r){
   if(!r.c) return '';
   var p=planOf(r.c,r.lines), own=OWNED[r.c.id], ds=Object.keys(p.days), s='';
