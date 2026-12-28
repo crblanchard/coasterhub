@@ -4047,6 +4047,9 @@ async function main() {
     check("...but only real ones", r.status === 400);
     r = await fix({ kinds: [] });
     check("...and at least one", r.status === 400);
+    { const w = await call(db, "GET", "/api/admin/waiting", { token: PW }), open = rows(db, "SELECT COUNT(*) n FROM fix_suggestions WHERE status = 'open'")[0].n;
+      const rv = await call(db, "GET", "/api/cutover/review", { token: PW });
+      check("the admin's number counts new coasters and fixes together", open > 0 && w.data.fixes === open && w.data.coasters === ((rv.data.riderAdds || []).length) + open, JSON.stringify([w.data, open])); }
     r = await call(db, "GET", "/api/fixes", { token: PW });
     check("the review reads them out", r.data.fixes.some(x => x.kindLabel === "Name, Dates"), JSON.stringify(r.data));
   }

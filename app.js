@@ -2056,14 +2056,17 @@
     document.addEventListener("visibilitychange", function () { if (WAITING && !document.hidden) waitBubbles(); });
     window.addEventListener("pageshow", function (e) { if (WAITING && e.persisted) waitBubbles(); });
   }
+  // "coasters" is new coasters and suggested fixes together (Carter, 2026-12-28:
+  // "Make the number count both"); with only fixes waiting it opens their tab.
+  function reviewTab() { return "/sources/review#" + (WAITING && WAITING.fixes && WAITING.fixes >= WAITING.coasters ? "fixes" : "riderAdds"); }
   function drawWaiting(a) {
     a.querySelectorAll(".wb").forEach(function (x) { x.remove(); });
     if (!WAITING) return;
-    [["photos", "ph", "photo", "/photo-review"], ["coasters", "co", "new coaster", "/sources/review#riderAdds"]].forEach(function (t) {
+    [["photos", "ph", "photo", "/photo-review"], ["coasters", "co", "new coaster", reviewTab()]].forEach(function (t) {
       var n = WAITING[t[0]]; if (!n) return;
       var s = document.createElement("span");
       s.className = "wb " + t[1]; s.textContent = n > 99 ? "99+" : n;
-      s.title = n + " " + t[2] + (n === 1 ? "" : "s") + " waiting";
+      s.title = t[0] === "coasters" ? n + " new coasters and fixes waiting" : n + " " + t[2] + (n === 1 ? "" : "s") + " waiting";
       s.onclick = function (e) {
         e.preventDefault(); e.stopPropagation();
         var here = location.pathname === t[3].split("#")[0];
@@ -2082,6 +2085,7 @@
         // The same numbers on the Account menu's review buttons (profile-edit.js).
         document.querySelectorAll("[data-wait]").forEach(function (b) {
           var k = b.getAttribute("data-wait"), n = j[k], was = b.querySelector(".wbn");
+          if (k === "coasters") b.setAttribute("data-tab", reviewTab());
           if (was) was.remove();
           if (n) b.insertAdjacentHTML("beforeend", '<span class="wbn ' + (k === "photos" ? "ph" : "co") + '">' + (n > 99 ? "99+" : n) + "</span>");
         });

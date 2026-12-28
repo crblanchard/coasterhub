@@ -6967,12 +6967,15 @@ export default {
       // What is waiting for an admin, for the bubbles on their picture (app.js
       // waitBubbles; Carter, 2026-12-26: "like iphone notification bubbles").
       if (request.method === "GET" && path === "/api/admin/waiting") {
-        const [p, adds] = await Promise.all([
+        const [p, adds, fx] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS n FROM photo_uploads WHERE status = 'pending'").first().catch(() => null),
-          riderAddRows(env).catch(() => [])]);
+          riderAddRows(env).catch(() => []),
+          env.DB.prepare("SELECT COUNT(*) AS n FROM fix_suggestions WHERE status = 'open'").first().catch(() => null)]);
+        const fixes = (fx && fx.n) || 0;
         // One its rider has been asked about waits for them, not for an admin.
         const asked = new Set(((await env.DB.prepare("SELECT coaster_id c FROM place_asks WHERE answered_at IS NULL").all().catch(() => null)) || { results: [] }).results.map((r) => r.c));
-        return json({ photos: (p && p.n) || 0, coasters: adds.filter((r) => !asked.has(r.id)).length });
+        // Both kinds in one number (Carter, 2026-12-28: "Make the number count both added by riders and fixes").
+        return json({ photos: (p && p.n) || 0, coasters: adds.filter((r) => !asked.has(r.id)).length + fixes, fixes });
       }
       if (request.method === "GET" && path === "/api/admin/overview") {
         if (!await haveAccounts(env)) return err(503, "run migrations/003-accounts.sql first");

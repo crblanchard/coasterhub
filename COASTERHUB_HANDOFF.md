@@ -7736,3 +7736,5 @@ the old names kept as search aliases. Carter: "Minor renames are fine but don't 
 Tusenfyrd = Tusenfryd, Parc Saint Pual = Parc Saint Paul, Chaunlord = Chuanlord, Palenteology = Paleontology, Suôí Tiên Park = Suối Tiên Theme Park,
 Bodet/Bufkens = Jeffrey Bodet/Rene Bufkens, Thunder Road (L)/(R) = 1240/1241, the ": 1 Credit" list headings (7949, 8133, 8147, 8139), the empty 7873, and Berg & Tal 6772 into 6213.
 Duel GP and GP Racers are two different rides (suzukacircuit.jp). 726 is the Butler and Ray Cammack pass; butleramusements.com was not reachable for it.
+727: countries (from the rider's own list) for the 146 import-made parks that had none; most still have no pin. Neo Geo's two Montanha Russas (6724 Barueri, 8248 Guarulhos)
+stay separate: Bradley holds both and lists them apart, so merging would cost a credit. The red number on an admin's picture now counts new coasters + open fixes (`/api/admin/waiting`).

@@ -455,7 +455,7 @@
         var ad = document.createElement("button");
         ad.type = "button"; ad.className = "ghost"; ad.setAttribute("data-el", t[0]); ad.textContent = t[1];
         if (t[3]) ad.setAttribute("data-wait", t[3]);
-        ad.onclick = function () { location.href = t[2] + (t[3] === "coasters" && ad.querySelector(".wbn") ? "#riderAdds" : ""); };
+        ad.onclick = function () { location.href = t[3] === "coasters" && ad.querySelector(".wbn") && ad.getAttribute("data-tab") || t[2]; };
         el.pwbtn.parentNode.insertBefore(ad, el.pwbtn);
       });
       CoasterHub.waitBubbles();
