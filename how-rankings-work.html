@@ -64,14 +64,14 @@
 </div></section>
 
 <section class="block" style="padding-top:22px"><div class="container meth">
-<!-- Carter's own text (2026-12-29), edited lightly; numbers checked against app.js
+<!-- Carter's own text, 2026-12-29: "put in my actual writing wherever you still can
+     instead of rewriting so much of it". Do not reword it; numbers checked against app.js
      globalScores (likelySpot for the half-ranked column; the extra vote is
      m at the site average C, 5.4 at 56 that day. Carter kept
      that over a fixed 50 points at weight 5: "extra vote is good as is"). -->
 
 <h2>Global list methodology</h2>
-<p>The Global list combines everyone&rsquo;s rankings sitewide. Each coaster gets a score out of 100 based on where each rider places it on their own list. A placement at the top of your list gets 100 points and a placement at the very bottom gets close to 0.</p>
-<p>If you&rsquo;ve only ranked part of your list, the site assumes you mostly ranked your favorites. If you have 200 of 400 credits ranked, your #200 isn&rsquo;t treated as your lowest ranked coaster, but it isn&rsquo;t treated as exactly 200th out of 400 either, since some of the rides you haven&rsquo;t ranked are probably better. It scores as if it were around #290.</p>
+<p>The global list is used to combine everyone&rsquo;s rankings sitewide, and each coaster gets a score out of 100 based on where each rider places it on their rankings. Scores are calculated based on where you place a coaster on your ranking list. A placement at the top of your list gets 100 points and a placement at the bottom of your list gets 0 points. If only part of your list is ranked, the calculation assumes mostly the top of your list is ranked (meaning that if you have 200/400 credits ranked, the site assumes your #200 is around #290 on your list rather than your lowest ranked coaster).</p>
 <p class="cap">Points for a rider with 400 credits</p>
 <div class="tw"><table>
 <thead><tr><th>Your rank</th><th>All 400 ranked</th><th>Only 200 ranked</th></tr></thead>
@@ -85,9 +85,9 @@
 <tr><td>#400</td><td>0</td><td>&ndash;</td></tr>
 </tbody>
 </table></div>
-<p>Riders with more credits get more weight for their rankings, up to 400 credits. Weight scales with the square root of your credits, so someone with 200 credits gets 71% of the voting power of someone with 400 or more.</p>
+<p>Riders with more credits get increased weight for their rankings, up to 400 credits. Riders&rsquo; weight is scaled on a square-root methodology, meaning that someone with 200 credits gets 71% of the voting power of someone with 400+ credits.</p>
 <div class="tw"><table>
-<thead><tr><th>Credits</th><th>Weight</th><th>Compared to 400</th></tr></thead>
+<thead><tr><th>Credits</th><th>Weight</th><th>Compared to 400 credits</th></tr></thead>
 <tbody>
 <tr><td>25</td><td>5</td><td>25%</td></tr>
 <tr><td>50</td><td>7.1</td><td>35%</td></tr>
@@ -97,12 +97,12 @@
 <tr><td>400 or more</td><td>20</td><td>100%</td></tr>
 </tbody>
 </table></div>
-<p>The lowest 10% of scores for each coaster are dropped, so a coaster with a lot of very high rankings doesn&rsquo;t fall down the list because of a few very low ones. This starts once a coaster is on 10 lists.</p>
+<p>The lowest 10% of scores for each coaster are dropped as well to prevent a coaster with many very positive reviews and a small amount of very negative reviews from dropping substantially from the top of the list.</p>
 <p>Each coaster also gets one small vote at the site&rsquo;s average score (currently ~56 points). It&rsquo;s weighted at half the value of one rider so a coaster with very few rankings doesn&rsquo;t instantly jump to the top of the list. By the time a coaster has ten riders the extra vote has virtually no impact on its score.</p>
-<p>A coaster has to be on at least <span id="minlists">4</span> riders&rsquo; lists to appear on the Global list. That number goes up as more riders make a ranking: 4 lists at 400 riders, 5 at 500, 6 at 600 and so on.</p>
+<p>A coaster has to be on at least <span id="minlists">4</span> riders&rsquo; lists to appear on the global ranking. That number increases based on the number of active users with rankings (4 riders required for 400-499 active users, 5 riders required for 500-599 active users, etc.).</p>
 
 <h2>Categories</h2>
-<p>Similar ride types such as Vekoma SLCs, SBF Visa Spinners, and Wacky Worms are automatically grouped into categories on your list to simplify the ranking process. You can disable any categories you&rsquo;d like, add custom categories to your list, rank coasters within a category, or rank a coaster separately from its category (for example, ranking Batman clones as positions 100-110 with a single clone pulled from the group at #90). Any credits you later add to your list within a category will be automatically ranked in that category. <a href="/category">See all categories</a></p>
+<p>Similar ride types such as Vekoma SLCs, SBF Visa Spinners, and Wacky Worms are automatically grouped into categories on your list to simplify the ranking process. You can disable any categories you&rsquo;d like, add custom categories to your list, rank coasters within a category, or rank a coaster separate from its respective category (for example, ranking Batman clones as positions 100-110 with a single clone pulled from the group at #90). Any credits you later add to your list within a category will be automatically ranked in that category. <a href="/category">See all categories</a></p>
 
 <p class="back"><a href="/rankings">&larr; Rankings</a></p>
 </div></section>
