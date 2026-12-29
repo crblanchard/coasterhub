@@ -147,8 +147,7 @@
     </div>
 
     <p class="eyebrow">Your own</p>
-    <p class="lede">Yours alone — nobody else is offered them. A ride can only be
-      in one category, and not one the site already groups.</p>
+    <p class="lede">Add custom categories here. These will appear on your personal rankings list but will not affect the global list.</p>
     <div id="mine"></div>
     <div class="foot"><button class="lnk go" type="button" id="new">+ New category</button></div>
 
@@ -290,9 +289,7 @@ function render(){
   $('more').textContent = SHOWALL ? 'Hide the ones you have not ridden'
     : 'Show '+rest.length+' more you have barely ridden';
 
-  $('mine').innerHTML = own.length ? own.map(catCard).join('')
-    : '<p class="empty">None yet. The ones worth making are the ones no rule '
-      + 'could find — every SLC, every wacky worm.</p>';
+  $('mine').innerHTML = own.map(catCard).join('');
   wire();
 }
 
