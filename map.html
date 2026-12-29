@@ -336,7 +336,7 @@ Promise.all([
     // One row per ride (CoasterHub.collapseSamePark): M&D's three names for one ride are one row.
     var one=CoasterHub.collapseSamePark(p.open.concat(p.closed));
     p.open=one.filter(function(c){ return !c.closed; }); p.closed=one.filter(function(c){ return c.closed; });
-    p.open.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.soon.sort(function(a,b){ return a.name.localeCompare(b.name); }); p.closed.sort(function(a,b){ return a.name.localeCompare(b.name); });
+    [p.open,p.soon,p.closed].forEach(function(l){ l.sort(function(a,b){ return (a.optional?1:0)-(b.optional?1:0) || a.name.localeCompare(b.name); }); });   // bonus last, as on the park's page (Carter, 2026-12-29)
     p.been = !!log && p.open.concat(p.closed).some(function(c){ return CoasterHub.hasAny(MINE, c); });
   });
   var placed=all.filter(function(p){ return p.lat!=null && p.lon!=null; });
