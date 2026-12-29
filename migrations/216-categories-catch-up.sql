@@ -18,7 +18,7 @@ FROM (VALUES
   ('Sky Rocket IIs','Premier Sky Rocket II'),('Vekoma Boomerangs','Vekoma Boomerang'),('TOGO Ultra Twisters','TOGO Ultra Twister'),('Intamin FreeFalls','Intamin FreeFall'),
   ('Zamperla Disk''Os','Zamperla Disk''O'),('Schwarzkopf Bayern Kurves','Schwarzkopf Bayern Kurve'),
   ('Intamin Impulses','Intamin Impulse'),('Intamin Mega-Lites','Intamin Mega-Lite'),('Vekoma GIBs','Vekoma Giant Inverted Boomerang'),('Vekoma Invertigos','Vekoma Invertigo'),
-  ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),('Vekoma Roller Skaters (207m)','Vekoma Roller Skater (207m)'),('Vekoma Roller Skaters (335m)','Vekoma Roller Skater (335m)'),
+  ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),
   ('Vekoma SFCs','Vekoma Suspended Family Coaster'),('Vekoma SLCs','Vekoma Suspended Looping Coaster'),
   ('Wacky Worms','Wacky Worm'),('Zamperla Family Gravity Coasters','Zamperla Family Gravity Coaster'),
   ('Zamperla Volares','Zamperla Volare'),('Zierer Tivolis','Zierer Tivoli'),
@@ -36,7 +36,7 @@ SELECT c.id, g.id FROM (VALUES
   ('Sky Rocket IIs','Premier Sky Rocket II'),('Vekoma Boomerangs','Vekoma Boomerang'),('TOGO Ultra Twisters','TOGO Ultra Twister'),('Intamin FreeFalls','Intamin FreeFall'),
   ('Zamperla Disk''Os','Zamperla Disk''O'),('Schwarzkopf Bayern Kurves','Schwarzkopf Bayern Kurve'),
   ('Intamin Impulses','Intamin Impulse'),('Intamin Mega-Lites','Intamin Mega-Lite'),('Vekoma GIBs','Vekoma Giant Inverted Boomerang'),('Vekoma Invertigos','Vekoma Invertigo'),
-  ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),('Vekoma Roller Skaters (207m)','Vekoma Roller Skater (207m)'),('Vekoma Roller Skaters (335m)','Vekoma Roller Skater (335m)'),
+  ('Vekoma Family Boomerangs','Vekoma Family Boomerang'),
   ('Vekoma SFCs','Vekoma Suspended Family Coaster'),('Vekoma SLCs','Vekoma Suspended Looping Coaster'),
   ('Wacky Worms','Wacky Worm'),('Zamperla Family Gravity Coasters','Zamperla Family Gravity Coaster'),
   ('Zamperla Volares','Zamperla Volare'),('Zierer Tivolis','Zierer Tivoli'),
@@ -44,3 +44,13 @@ SELECT c.id, g.id FROM (VALUES
 JOIN clone_groups g ON g.name = r.column1
 JOIN coasters c ON c.model = r.column2
 WHERE NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id);
+-- Roller Skaters are one model in two categories (Carter, 2026-12-29), told apart by length: 207 m is 679 ft, 335 m is 1,099 ft.
+-- One with no length waits, to be put in by hand.
+INSERT INTO activity (at, actor, kind, subject, n, detail)
+SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', g.name, COUNT(*), json_object('made', 0, 'via', '216')
+FROM coasters c JOIN clone_groups g ON g.name = CASE WHEN c.l < 900 THEN 'Vekoma Roller Skaters (207m)' ELSE 'Vekoma Roller Skaters (335m)' END
+WHERE c.model = 'Vekoma Roller Skater' AND c.l IS NOT NULL AND NOT EXISTS (SELECT 1 FROM clone_members m WHERE m.coaster = c.id)
+  AND NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id) GROUP BY g.name;
+INSERT OR IGNORE INTO clone_members (coaster, group_id)
+SELECT c.id, g.id FROM coasters c JOIN clone_groups g ON g.name = CASE WHEN c.l < 900 THEN 'Vekoma Roller Skaters (207m)' ELSE 'Vekoma Roller Skaters (335m)' END
+WHERE c.model = 'Vekoma Roller Skater' AND c.l IS NOT NULL AND NOT EXISTS (SELECT 1 FROM category_skipped k WHERE k.coaster = c.id);

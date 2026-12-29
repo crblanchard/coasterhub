@@ -219,14 +219,14 @@ delete them as "duplicates".
   `'rcdb'`. Use note `'renamed'`, with the day in `added`, only for a rename Carter
   reports happening now (it orders the names; no dates show, Carter 2026-12-22).
 - **Categories:** after any batch of new coasters, re-run `migrations/216-categories-catch-up.sql`
-  (both statements). It adds every coaster whose model IS a category and writes the `clone_set`
+  (all four statements). It adds every coaster whose model IS a category and writes the `clone_set`
   rows. Batman clones, Blue Fire clones (518) and Superman flyers are hand-picked, so add those by hand.
   A category's `note` shows to riders: maker and model only (613).
   `clone_members (coaster, group_id)` by `clone_groups.name`:
   Vekoma Boomerangs, Vekoma SLCs, Vekoma SFCs, Zierer Tivolis, Schwarzkopf Jet
   Stars, SDC Galaxis, Wacky Worms, Dragon Wagons (Wisdom), Go Gators, RES Roller
-  Balls, Zyklons (Pinfari + Interpark, 284), Butterflies (Heege + Sunkid, 578), Batman clones. Roller Skaters are two: 207 m is
-  `Vekoma Roller Skater (207m)`, 335 m is `Vekoma Roller Skater (335m)` (571-573). Add every matching new ride.
+  Balls, Zyklons (Pinfari + Interpark, 284), Butterflies (Heege + Sunkid, 578), Batman clones. Roller Skaters are
+  one model, `Vekoma Roller Skater`, in two categories by length: (207m) and (335m) (774; 216 sorts them). Add every matching new ride.
 - **Relocations:** `same_ride (coaster, ride)` where `ride` is the HOME row's id,
   and the home links to itself too. The home is the row running now, else the
   latest one (a future row counts). Then a `same_ride_set` activity row per home
