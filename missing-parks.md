@@ -503,6 +503,7 @@ The switch removed coasters with no open source that nobody had ridden. 596 and 
 (New York)'s Roller Coaster were here already too, as Shark Bay and Little Dipper (599). Nothing left over.
 Estimated pins: Habtoorland, Qingdao International Beer City, Sommerland Syd.
 - Estimated pin (762): Riyadh Winter Wonderland (from a guide's plus code, beside KAFD)
+- Estimated pin (763): Jeddah Pier (somewhere on the corniche; the 2022 site is gone)
 Also estimated (2026-12-25, migration 620): Yinshang Legend (Anyang), Oriental Neverland - Mountain Kingdom (its sister park next door is mapped).
 Also estimated (2026-12-26, migration 621): Seto Ohashi Expo '88 (its Okayama site, beside Kojima Station, Kurashiki).
 Also estimated (2026-12-26, migrations 623-624): SEVEN Yanbu, SEVEN Madinah, SEVEN Abha, SEVEN Tabuk, SEVEN Al Hamra, Spring Grove Park, Old Orchard Beach, Seccaium Park, Fyns Tivoli,
