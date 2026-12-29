@@ -33,6 +33,13 @@
   .meth p{margin:0 0 12px}
   .meth p a{color:var(--accent2);font-weight:600;text-decoration:none}
   .meth p a:hover{text-decoration:underline}
+  .meth .cap{font-weight:600;margin:18px 0 4px}
+  .meth .tw{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:4px 0 18px}
+  .meth table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}
+  .meth th,.meth td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}
+  .meth th:first-child,.meth td:first-child{text-align:left}
+  .meth tbody tr:last-child td{border-bottom:0}
+  .meth th{color:var(--muted);font-weight:600;font-size:.8rem;vertical-align:bottom}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -58,24 +65,47 @@
 </div></section>
 
 <section class="block" style="padding-top:22px"><div class="container meth">
-<!-- Rewritten 2026-12-29 (Carter: "make it look less like ai"), wording approved
-     by Carter: plain sentences, no bold label on each point, the Global list first. -->
+<!-- Carter's own text (2026-12-29), edited lightly; numbers checked against app.js
+     globalScores (likelySpot for the half-ranked column; the extra vote is
+     m = med/16/2 of a mean list at the site average, 56 that day). -->
 
-<h2>The Global list</h2>
-<p>The Global list combines everybody&rsquo;s rankings. Each coaster gets a score out of 100 based on where riders put it on their own lists.</p>
-<p>Where you rank a ride is compared to how many coasters you&rsquo;ve been on. 10th out of 400 is a lot better than 10th out of 12, so it scores higher. If you haven&rsquo;t ranked all your credits, your top rides still score about the same, but the ones near the bottom of your list score lower. You&rsquo;ve probably ridden something better that you haven&rsquo;t ranked yet.</p>
-<p>Riders with more credits count for more, up to 400 credits. After that everybody counts the same. Someone with 400 credits counts twice as much as someone with 100.</p>
-<p>We also throw out the lowest 10% of scores for each ride, so a couple of really low rankings can&rsquo;t sink a coaster everyone else loves. Rides that are only on a few lists get pulled a little toward the average, so three people can&rsquo;t send something straight to #1.</p>
-<p>A coaster has to be on at least <span id="minlists">4</span> lists to show up. That number goes up as more people rank. The arrows show how far a ride has moved in the last week.</p>
+<h2>Global list methodology</h2>
+<p>The Global list combines everyone&rsquo;s rankings sitewide. Each coaster gets a score out of 100 based on where each rider places it on their own list. A placement at the top of your list gets 100 points and a placement at the very bottom gets close to 0.</p>
+<p>If you&rsquo;ve only ranked part of your list, the site assumes you mostly ranked your favorites. If you have 200 of 400 credits ranked, your #200 isn&rsquo;t treated as your lowest ranked coaster, but it isn&rsquo;t treated as exactly 200th out of 400 either, since some of the rides you haven&rsquo;t ranked are probably better. It scores as if it were around #290.</p>
+<p class="cap">Points for a rider with 400 credits</p>
+<div class="tw"><table>
+<thead><tr><th>Your rank</th><th>All 400 ranked</th><th>Only 200 ranked</th></tr></thead>
+<tbody>
+<tr><td>#1</td><td>100</td><td>100</td></tr>
+<tr><td>#10</td><td>98</td><td>98</td></tr>
+<tr><td>#50</td><td>88</td><td>86</td></tr>
+<tr><td>#100</td><td>75</td><td>70</td></tr>
+<tr><td>#200</td><td>50</td><td>27</td></tr>
+<tr><td>#300</td><td>25</td><td>&ndash;</td></tr>
+<tr><td>#400</td><td>0</td><td>&ndash;</td></tr>
+</tbody>
+</table></div>
+<p>Riders with more credits get more weight for their rankings, up to 400 credits. Weight scales with the square root of your credits, so someone with 200 credits gets 71% of the voting power of someone with 400 or more.</p>
+<div class="tw"><table>
+<thead><tr><th>Credits</th><th>Weight</th><th>Compared to 400</th></tr></thead>
+<tbody>
+<tr><td>25</td><td>5</td><td>25%</td></tr>
+<tr><td>50</td><td>7.1</td><td>35%</td></tr>
+<tr><td>100</td><td>10</td><td>50%</td></tr>
+<tr><td>200</td><td>14.1</td><td>71%</td></tr>
+<tr><td>300</td><td>17.3</td><td>87%</td></tr>
+<tr><td>400 or more</td><td>20</td><td>100%</td></tr>
+</tbody>
+</table></div>
+<p>The lowest 10% of scores for each coaster are dropped, so a coaster with a lot of very high rankings doesn&rsquo;t fall down the list because of a few very low ones. This starts once a coaster is on 10 lists.</p>
+<p>Each coaster also gets one small extra vote at the site&rsquo;s average score, which is about 56 points. It has about half the weight of an average rider&rsquo;s list. That keeps a coaster with only a few very high rankings from instantly reaching #1, and it barely matters for a coaster on a lot of lists.</p>
+<p>A coaster has to be on at least <span id="minlists">4</span> riders&rsquo; lists to appear on the Global list. That number goes up as more riders make a ranking: 4 lists at 400 riders, 5 at 500, 6 at 600 and so on.</p>
 
 <h2>Your list</h2>
 <p>Your list is in whatever order you want, and we never change it. If you don&rsquo;t want to drag everything around, tap <b>Rank more</b>. It shows you two rides at a time and asks which one was better. Even with 500 coasters ranked, it only takes about ten questions to place a new one.</p>
 
 <h2>Clones</h2>
 <p>Rides like Vekoma Boomerangs, SLCs and Wacky Worms are basically the same coaster at different parks, so you rank them once as a group. Any you ride later go in the same spot. See all <a href="/category">categories</a></p>
-
-<h2>You agree on</h2>
-<p>When you look at someone else&rsquo;s list, this is how often you both put the same two rides in the same order. The biggest split is the coaster you disagree on the most.</p>
 
 <p class="back"><a href="/rankings">&larr; Rankings</a></p>
 </div></section>
