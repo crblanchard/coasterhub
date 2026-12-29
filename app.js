@@ -2553,22 +2553,22 @@
 
   // What the top bar calls a page once its big title scrolls away (Carter,
   // 2026-10-30, with screenshots: the profile's and credits' headlines are stat
-  // lines, "610 coasters.2,466 rides.61…"). Whose-page pages get "Your Profile"
-  // or "Patrick's Profile"; the rest a fixed name. null means the big title
+  // lines, "610 coasters.2,466 rides.61…"). Whose-page pages get "Your profile"
+  // or "Patrick's profile"; the rest a fixed name. First word only capitalised (Carter, 2026-12-29). null means the big title
   // itself reads fine up there — a park, a coaster, a maker, a place.
   var BAR_WHOSE = { profile: "Profile", count: "Credits", rankings: "Rankings", map: "Map" };
-  var BAR_FIXED = { explore: "Explore", log: "Log Rides", updates: "Updates", "park-days": "Park Days", stats: "Stats", coasters: "Coasters", parks: "Parks", fairs: "Fairs",
-                    categories: "Categories", compare: "Compare", trip: "Trip Planner", users: "Riders",
-                    sitemap: "Sitemap", account: "Your Profile", "how-rankings": "Ranking methodology",
-                    terms: "Terms of Use", privacy: "Privacy Policy" };
+  var BAR_FIXED = { explore: "Explore", log: "Log rides", updates: "Updates", "park-days": "Park days", stats: "Stats", coasters: "Coasters", parks: "Parks", fairs: "Fairs",
+                    categories: "Categories", compare: "Compare", trip: "Trip planner", users: "Riders",
+                    sitemap: "Sitemap", account: "Your profile", "how-rankings": "Ranking methodology",
+                    terms: "Terms of use", privacy: "Privacy policy" };
   function barTitle(page, urlSlug) {
     var w = BAR_WHOSE[page];
     if (!w) return Promise.resolve(BAR_FIXED[page] || null);
-    if (!urlSlug) return Promise.resolve(page === "rankings" ? "Global Rankings" : page === "count" ? "All Credits" : w);
+    if (!urlSlug) return Promise.resolve(page === "rankings" ? "Global rankings" : page === "count" ? "All credits" : w);
     return Promise.all([me().catch(function () { return null; }), fetchUsers()]).then(function (r) {
-      if (r[0] && r[0].slug === urlSlug) return "Your " + w;
+      if (r[0] && r[0].slug === urlSlug) return "Your " + w.toLowerCase();
       var u = (r[1] || []).filter(function (x) { return x.slug === urlSlug; })[0];
-      return ((u && u.name) || urlSlug) + "\u2019s " + w;
+      return ((u && u.name) || urlSlug) + "\u2019s " + w.toLowerCase();
     }).catch(function () { return w; });
   }
 

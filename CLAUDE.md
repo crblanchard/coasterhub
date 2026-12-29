@@ -18,6 +18,7 @@ propose it and wait. Fixes and small improvements still go straight to `main`.
 Two short facts on a line get a " · " between them. Full sentences in a paragraph and error messages keep theirs. So do Home's
 signed-out lines ("Track your credits."), which Carter wants to replace altogether, and the three big
 numbers on a profile ("179 credits." / "179 ranked." / "527 rides."; Carter, 2026-12-28).
+**Page names and titles capitalise the first word only** (Carter, 2026-12-29): "Terms of use", "Trip planner", "Patrick's profile". This replaces the older Title Case top-bar titles.
 **The name is "Coaster Hub", two words**, in replies, pages and copy (Carter, 2026-12-14:
 "coaster hub two spaces again please"); `coasterhub` only in the domain and code.
 And keep replies short: say what changed once (no migration numbers in replies;
