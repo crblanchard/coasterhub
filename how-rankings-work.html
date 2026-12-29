@@ -29,20 +29,10 @@
   .meth{max-width:680px}
   .meth h2{font-size:1.2rem;margin:34px 0 8px}
   .meth h2:first-child{margin-top:0}
-  .meth p,.meth li{font-size:1rem;line-height:1.6;color:var(--fg)}
+  .meth p{font-size:1rem;line-height:1.6;color:var(--fg)}
   .meth p{margin:0 0 12px}
-  .meth ul,.meth ol{margin:0 0 14px;padding-left:22px}
-  .meth li{margin:0 0 6px}
-  .meth .muted{color:var(--muted);font-size:.92rem}
-  .meth p a,.meth li a{color:var(--accent2);font-weight:600;text-decoration:none}
-  .meth p a:hover,.meth li a:hover{text-decoration:underline}
-  .meth .eg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:6px 0 16px}
-  .meth .eg p:last-child{margin:0}
-  .meth table{width:100%;border-collapse:collapse;font-size:.94rem;margin:4px 0 12px;font-variant-numeric:tabular-nums}
-  .meth th,.meth td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-  .meth th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.02em}
-  @media (max-width:520px){ .meth .eg{padding:14px 12px} .meth th,.meth td{padding:7px 4px} }
-  .meth td.n,.meth th.n{text-align:right}
+  .meth p a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .meth p a:hover{text-decoration:underline}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -64,45 +54,28 @@
 
 <section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
   <h1 class="wide">How rankings work</h1>
-  <p>Your list, and how everyone&rsquo;s lists become the Global one.</p>
+  <p>Your list, and how everyone&rsquo;s lists become the Global one</p>
 </div></section>
 
 <section class="block" style="padding-top:22px"><div class="container meth">
-<!-- Half the length it was, Categories and the Global list first (Carter,
-     2026-11-27: "like half the length ... 'your list' and 'what rank asks more
-     about' are less important than categories and global list"). -->
-
-<h2>Categories</h2>
-<p>Clones and near-clones, like Vekoma Boomerangs, SLCs and Wacky Worms, share one row, so you rank the design once instead of 20 times. Every one you&rsquo;ve ridden, now or later, takes that spot. See all <a href="/category">categories</a>.</p>
+<!-- Rewritten 2026-12-29 (Carter: "make it look less like ai"), wording approved
+     by Carter: plain sentences, no bold label on each point, the Global list first. -->
 
 <h2>The Global list</h2>
-<p>Everyone&rsquo;s lists combined into one score out of 100.</p>
-<ul>
-<li><b>Place among your credits.</b> Your #1 scores 100, and lower spots score less, measured against everything you&rsquo;ve ridden. Haven&rsquo;t ranked everything? Your top spots hold, and lower ones count for less, since some of the rides you left off probably beat them.</li>
-<li><b>More credits, more say.</b> A list&rsquo;s weight is the square root of the rider&rsquo;s credits: 100 credits weighs 10, and 400 or more weighs the most, 20.</li>
-<li><b>Outliers dropped.</b> A ride&rsquo;s lowest 10% of scores are left out: one from 10 lists, two from 20, and so on.</li>
-<li><b>A pull toward the middle.</b> A small extra vote at the site average keeps a ride on three perfect lists from jumping straight to #1.</li>
-</ul>
-<p>A ride needs to be on <b id="minlists">3</b>+ lists for a Global place (that goes up as more riders rank: 4 at 400 lists, 5 at 500). The arrows show how far a ride moved in the last seven days. <a href="#" onclick="this.parentNode.nextElementSibling.hidden=!this.parentNode.nextElementSibling.hidden;return false">See an example</a></p>
-
-<div class="eg" hidden>
-<p><b>One ride, on three finished lists.</b></p>
-<table>
-<thead><tr><th>Rider</th><th class="n">Credits</th><th class="n">Ranked it</th><th class="n">Score</th><th class="n">Weight</th></tr></thead>
-<tbody>
-<tr><td>A</td><td class="n">400</td><td class="n">#4</td><td class="n">99.3</td><td class="n">20</td></tr>
-<tr><td>B</td><td class="n">64</td><td class="n">#10</td><td class="n">85.9</td><td class="n">8</td></tr>
-<tr><td>C</td><td class="n">25</td><td class="n">#2</td><td class="n">96.0</td><td class="n">5</td></tr>
-</tbody>
-</table>
-<p>Weighted average <b>95.5</b>; the pull toward the middle brings it to <b>91.7</b>.</p>
-</div>
+<p>The Global list combines everybody&rsquo;s rankings. Each coaster gets a score out of 100 based on where riders put it on their own lists.</p>
+<p>Where you rank a ride is compared to how many coasters you&rsquo;ve been on. 10th out of 400 is a lot better than 10th out of 12, so it scores higher. If you haven&rsquo;t ranked all your credits, your top rides still score about the same, but the ones near the bottom of your list score lower. You&rsquo;ve probably ridden something better that you haven&rsquo;t ranked yet.</p>
+<p>Riders with more credits count for more, up to 400 credits. After that everybody counts the same. Someone with 400 credits counts twice as much as someone with 100.</p>
+<p>We also throw out the lowest 10% of scores for each ride, so a couple of really low rankings can&rsquo;t sink a coaster everyone else loves. Rides that are only on a few lists get pulled a little toward the average, so three people can&rsquo;t send something straight to #1.</p>
+<p>A coaster has to be on at least <span id="minlists">4</span> lists to show up. That number goes up as more people rank. The arrows show how far a ride has moved in the last week.</p>
 
 <h2>Your list</h2>
-<p>Best to worst, in your order; nothing reorders it. <b>Rank more</b> places a ride by asking <i>which was better?</i>, about ten questions even on a 500-ride list. It starts with your tallest unranked credits and mixes in categories and rides other riders have ranked.</p>
+<p>Your list is in whatever order you want, and we never change it. If you don&rsquo;t want to drag everything around, tap <b>Rank more</b>. It shows you two rides at a time and asks which one was better. Even with 500 coasters ranked, it only takes about ten questions to place a new one.</p>
 
-<h2>&ldquo;You agree on&rdquo;</h2>
-<p>On another rider&rsquo;s list: how often you both put the same two rides in the same order. The <b>biggest split</b> is the ride your lists disagree on most.</p>
+<h2>Clones</h2>
+<p>Rides like Vekoma Boomerangs, SLCs and Wacky Worms are basically the same coaster at different parks, so you rank them once as a group. Any you ride later go in the same spot. See all <a href="/category">categories</a></p>
+
+<h2>You agree on</h2>
+<p>When you look at someone else&rsquo;s list, this is how often you both put the same two rides in the same order. The biggest split is the coaster you disagree on the most.</p>
 
 <p class="back"><a href="/rankings">&larr; Rankings</a></p>
 </div></section>

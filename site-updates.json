@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2026-12-29T01:21:06Z",
+      "text": "The How rankings work page is rewritten in plainer words, with the Global list first"
+    },
+    {
       "at": "2026-12-28T21:07:21Z",
       "text": "Bonus rides carry a small + beside their name, and fairs come up first in search. Also: a \"fair\" search on Credits finds every fair ride, and a moved coaster lists its latest stop first."
     },
