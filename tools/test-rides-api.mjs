@@ -1363,6 +1363,17 @@ async function main() {
       await L("POST", rider, { user: "rider", id, text: "Raptor - Cedar Point", state: "done", added: 1 });
       check("once added it is not offered again", (await L("GET", rider, undefined, "?user=rider")).data.list === null
         && (await callNoPassword(db, "GET", "/api/admin/import-lists", { cookie: boss })).data.rows.length === 0);
+      // The admin's unmatched lines: only what is still open (2026-12-29).
+      {
+        const open = async () => (await callNoPassword(db, "GET", "/api/admin/import-misses", { cookie: boss })).data.rows.map(x => x.name + ":" + x.n + ":" + x.site).sort().join();
+        const nm = rows(db, "SELECT name FROM coasters WHERE id = " + ca)[0].name, some = rows(db, "SELECT COUNT(*) n FROM coasters WHERE LOWER(name) = LOWER('" + nm.replace(/'/g, "''") + "')")[0].n;
+        db.exec("DELETE FROM import_misses");
+        const put = (u, n, at) => db.prepare("INSERT INTO import_misses (user_slug, k, name, park, at) VALUES (?,?,?,'',?)").run(u, n.toLowerCase() + "|", n, at), now = new Date().toISOString();
+        put("rider", "Zed", "2020-01-01T00:00:00.000Z"); put("boss", "Zed", "2020-01-01T00:00:00.000Z"); put("rider", nm, now); put("rider", "Skipped", now); put("nobody", nm, now);
+        const got = await open(), want = [nm + ":1:" + some, "Skipped:1:0", "Zed:1:0"].sort().join();
+        check("open import lines leave out finished tries and coasters the rider has", got === want, got + " / " + want);
+        db.exec("DELETE FROM import_misses");
+      }
       db.exec("UPDATE import_lists SET at = '2020-01-01T00:00:00.000Z'");
       r = await L("POST", rider, { user: "rider", text: "Gemini" });
       check("old lists are cleared out", rows(db, "SELECT text FROM import_lists").map(x => x.text).join() === "Gemini");

@@ -214,7 +214,7 @@
     <!-- Lines riders' imports could not match (Carter, 2026-12-25). -->
     <div class="adhead adgh">
       <h2>Not found in imports</h2>
-      <div class="seg" id="mstab"><button data-m="none" class="on">Not found</button><button data-m="hand">Matched by hand</button></div>
+      <div class="seg" id="mstab"><button data-m="none" class="on">Missing</button><button data-m="park">Which park?</button><button data-m="hand">By hand</button></div>
     </div>
     <p class="adsub" id="mssub"></p>
     <div class="adwho" id="misses"><div class="pvmsg">Loading&hellip;</div></div>
@@ -469,15 +469,19 @@ document.querySelectorAll('[data-note]').forEach(function(b){ b.onclick = functi
 var MISS = null, MTAB = 'none';
 function missRow(r){
   var who = r.who.slice(0, 3).map(function(w){ return '<a class="link" href="/user/' + encodeURIComponent(w[0]) + '">' + esc(w[1]) + '</a>'; }).join(', ') + (r.n > 3 ? ' +' + nf(r.n - 3) : '');
-  return '<div class="admrow"><span class="nm">' + esc(r.name) + (r.park ? '<small>' + esc(r.park) + '</small>' : '') + '</span>'
+  // A coaster by that name: straight to it, or to the search when there are several (Carter, 2026-12-29: "can I click on them").
+  var to = r.coaster_id || !r.site ? '' : r.site === 1 ? CoasterHub.coasterHref({ name: r.only, park: r.onlyPark }) : '/search?q=' + encodeURIComponent(r.name);
+  return '<div class="admrow"><' + (to ? 'a href="' + esc(to) + '"' : 'span') + ' class="nm">' + esc(r.name) + (r.park ? '<small>' + esc(r.park) + '</small>' : '') + '</' + (to ? 'a' : 'span') + '>'
     + '<button type="button" class="msdone" data-k="' + esc(r.k) + '" data-c="' + (r.coaster_id || '') + '">Done</button>'
-    + '<span class="meta">' + (r.picked ? '&rarr; <a class="link" href="' + esc(CoasterHub.parkHref(r.pickedPark)) + '">' + esc(r.picked) + ', ' + esc(r.pickedPark) + '</a> &middot; ' : '') + who + ' &middot; ' + ago(when(r.at)) + '</span></div>';
+    + '<span class="meta">' + (r.picked ? '&rarr; <a class="link" href="' + esc(CoasterHub.parkHref(r.pickedPark)) + '">' + esc(r.picked) + ', ' + esc(r.pickedPark) + '</a> &middot; ' : '')
+    + (to ? (r.site === 1 ? esc(r.onlyPark) : nf(r.site) + ' on the site') + ' &middot; ' : '') + who + ' &middot; ' + ago(when(r.at)) + '</span></div>';
 }
 function drawMisses(){
-  var L = MISS.filter(function(r){ return MTAB === 'hand' ? r.coaster_id : !r.coaster_id; });
+  var L = MISS.filter(function(r){ return MTAB === 'hand' ? r.coaster_id : !r.coaster_id && !r.site === (MTAB === 'none'); });
   $('mssub').textContent = MTAB === 'hand' ? 'Lines a rider had to match themselves: what they wrote, and the coaster they picked.'
-    : 'Lines from riders\u2019 imports that still have no coaster. Most riders first.';
-  KEEP.misses = { title: MTAB === 'hand' ? 'Matched by hand' : 'Not found in imports', html: '<div class="adwho">' + L.map(missRow).join('') + '</div>' };
+    : MTAB === 'park' ? 'We have a coaster by this name, but the import couldn\u2019t tell which one they meant, and it isn\u2019t on their count.'
+    : 'No coaster has this exact name: a missing one, another spelling, or a line that isn\u2019t a coaster.';
+  KEEP.misses = { title: MTAB === 'hand' ? 'Matched by hand' : MTAB === 'park' ? 'Which park?' : 'Missing', html: '<div class="adwho">' + L.map(missRow).join('') + '</div>' };
   $('misses').innerHTML = L.length ? L.slice(0, 10).map(missRow).join('') + (L.length > 10 ? '<button type="button" class="admmore" data-pop="misses">+' + nf(L.length - 10) + ' more</button>' : '')
     : '<div class="pvmsg">Nothing yet. Lines show up here as riders import lists.</div>';
 }

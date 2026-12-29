@@ -7000,11 +7000,19 @@ export default {
       if (request.method === "GET" && path === "/api/admin/import-misses") {
         try {
           const rows = (await env.DB.prepare(
-            "SELECT m.k, MIN(m.name) name, MIN(m.park) park, m.coaster_id, c.name picked, c.park pickedPark, COUNT(*) n, MAX(m.at) at, "
-            + "json_group_array(json_array(m.user_slug, COALESCE(u.name, m.user_slug))) who "
-            + "FROM import_misses m LEFT JOIN coasters c ON c.id = m.coaster_id LEFT JOIN users u ON u.slug = m.user_slug "
-            + "WHERE m.done IS NULL AND (m.coaster_id IS NULL OR c.id IS NOT NULL) "
-            + "AND (m.coaster_id IS NOT NULL OR NOT EXISTS (SELECT 1 FROM coasters x WHERE x.park = m.park COLLATE NOCASE AND x.name = m.name COLLATE NOCASE)) "
+            // Only what is still open (2026-12-29): not a line from a first try the rider finished in
+            // a later list, or read again after finishing it, nor one whose coaster they have now.
+            // `site`: how many coasters go by that name, so the page can tell missing from unclear.
+            "WITH m AS (SELECT * FROM import_misses m WHERE m.done IS NULL AND (m.coaster_id IS NOT NULL OR NOT EXISTS (SELECT 1 FROM import_lists l "
+            + "WHERE l.user_slug = m.user_slug AND l.state = 'done' AND (julianday(l.at) > julianday(m.at) + 0.0014 "
+            + "OR EXISTS (SELECT 1 FROM import_lists x WHERE x.user_slug = l.user_slug AND x.id > l.id AND x.state = 'read' AND x.text = l.text))))), "
+            + "nm AS (SELECT LOWER(name) n, COUNT(*) site, MIN(name) only, MIN(park) onlyPark FROM coasters GROUP BY 1), "
+            + "own AS (SELECT DISTINCT r.user_slug u, LOWER(c.name) n FROM rides r JOIN coasters c ON c.id = r.coaster_id WHERE r.user_slug IN (SELECT user_slug FROM m)) "
+            + "SELECT m.k, MIN(m.name) name, MIN(m.park) park, m.coaster_id, c.name picked, c.park pickedPark, COUNT(*) n, MAX(m.at) at, "
+            + "COALESCE(nm.site, 0) site, nm.only, nm.onlyPark, json_group_array(json_array(m.user_slug, COALESCE(u.name, m.user_slug))) who "
+            + "FROM m LEFT JOIN coasters c ON c.id = m.coaster_id LEFT JOIN users u ON u.slug = m.user_slug "
+            + "LEFT JOIN nm ON nm.n = LOWER(m.name) LEFT JOIN own ON own.u = m.user_slug AND own.n = LOWER(m.name) "
+            + "WHERE CASE WHEN m.coaster_id IS NULL THEN own.n IS NULL ELSE c.id IS NOT NULL END "
             + "GROUP BY m.k, m.coaster_id ORDER BY n DESC, at DESC LIMIT 1000").all()).results || [];
           return json({ ok: true, rows: rows.map((r) => ({ ...r, who: JSON.parse(r.who) })) });
         } catch (e) { return err(503, "run migrations/618-import-misses.sql first"); }
