@@ -1,0 +1,8 @@
+-- 749: Disk'Os and Bayern Kurves become categories (Carter, 2026-12-29). Each is a model, so 216 lists both.
+-- Dino Disk'O (Parc Saint Paul) and Happy Valley Shanghai's Disk'O had no manufacturer or model: zamperla.com and Coasterpedia
+-- both call them Zamperla Disk'Os, so they get it, and Bonus like the rest (716). Aerocraft (Chuanlord) stays out: manufacturer unknown.
+-- No ride or ranking is touched; a category only folds members that already sit side by side on a list.
+UPDATE coasters SET manu = 'Zamperla', model = 'Zamperla Disk''O', optional = 1 WHERE model IS NULL AND manu IS NULL AND ((id = 7806 AND park = 'Happy Valley (Shanghai)') OR (id = 7942 AND park = 'Parc Saint Paul'));
+INSERT INTO clone_groups (name, note, created) SELECT v.column1, v.column2, strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM (VALUES ('Zamperla Disk''Os', 'Zamperla Disk''O'), ('Schwarzkopf Bayern Kurves', 'Schwarzkopf Bayern Kurve')) v WHERE NOT EXISTS (SELECT 1 FROM clone_groups g WHERE g.name = v.column1);
+INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM clone_groups g JOIN coasters c ON c.model = g.note WHERE g.name IN ('Zamperla Disk''Os', 'Schwarzkopf Bayern Kurves');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', g.name, (SELECT COUNT(*) FROM clone_members m WHERE m.group_id = g.id), json_object('made', 1, 'via', '749') FROM clone_groups g WHERE g.name IN ('Zamperla Disk''Os', 'Schwarzkopf Bayern Kurves') AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'clone_set' AND a.subject = g.name);
