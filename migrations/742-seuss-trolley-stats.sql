@@ -1,0 +1,2 @@
+-- 742: the two Seuss Trolley tracks opened together; Right was blank, Left had the facts (Carter, 2026-12-28).
+UPDATE coasters SET manu = COALESCE(manu, 'MACK Rides'), inv = COALESCE(inv, 0), dur = COALESCE(dur, 194), yr = COALESCE(yr, 2006), openedPrec = CASE WHEN opened IS NULL THEN 'day' ELSE openedPrec END, opened = COALESCE(opened, '2006-06-22') WHERE name = 'High in the Sky Seuss Trolley (Right)' AND park = 'Islands of Adventure';
