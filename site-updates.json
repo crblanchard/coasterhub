@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-29T20:58:47Z",
-      "text": "Rankings: open a category to see each coaster's Global rank, and put one back in without gathering the rest. Also: you can dismiss the \"split up\" reminders"
+      "at": "2026-12-29T22:53:21Z",
+      "text": "Rankings: open a category to see each coaster's Global rank, and put one back in without gathering the rest. Also: dismissable \"split up\" reminders, a tidier Stats page"
     },
     {
       "at": "2026-12-29T18:09:52Z",
