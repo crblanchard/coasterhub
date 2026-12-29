@@ -33,6 +33,9 @@
   .meth p{margin:0 0 12px}
   .meth p a{color:var(--accent2);font-weight:600;text-decoration:none}
   .meth p a:hover{text-decoration:underline}
+  .meth .call{background-color:color-mix(in srgb,var(--accent2) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));border-radius:14px;padding:14px 16px;margin:18px 0}
+  .meth .call p:last-child{margin-bottom:0}
+  .meth .call .ct{font-weight:700;margin-bottom:4px}
   .meth .cap{font-weight:600;margin:18px 0 4px}
   .meth .tw{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:4px 0 18px}
   .meth table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}
@@ -67,7 +70,8 @@
 <section class="block" style="padding-top:22px"><div class="container meth">
 <!-- Carter's own text (2026-12-29), edited lightly; numbers checked against app.js
      globalScores (likelySpot for the half-ranked column; the extra vote is
-     m = med/16/2 of a mean list at the site average, 56 that day). -->
+     m at the site average C, 5.4 at 56 that day. Carter kept
+     that over a fixed 50 points at weight 5: "extra vote is good as is"). -->
 
 <h2>Global list methodology</h2>
 <p>The Global list combines everyone&rsquo;s rankings sitewide. Each coaster gets a score out of 100 based on where each rider places it on their own list. A placement at the top of your list gets 100 points and a placement at the very bottom gets close to 0.</p>
@@ -98,7 +102,11 @@
 </tbody>
 </table></div>
 <p>The lowest 10% of scores for each coaster are dropped, so a coaster with a lot of very high rankings doesn&rsquo;t fall down the list because of a few very low ones. This starts once a coaster is on 10 lists.</p>
-<p>Each coaster also gets one small extra vote at the site&rsquo;s average score, which is about 56 points. It has about half the weight of an average rider&rsquo;s list. That keeps a coaster with only a few very high rankings from instantly reaching #1, and it barely matters for a coaster on a lot of lists.</p>
+<div class="call">
+<p class="ct">The extra vote</p>
+<p>Every coaster also gets one small extra vote at the site&rsquo;s average score, which is about 56 points right now. It counts about half as much as an average rider&rsquo;s list. That way a coaster on only a few lists can&rsquo;t jump straight to #1, and once it&rsquo;s on a lot of lists the extra vote barely matters.</p>
+<p>Say every rider has 100 credits and ranks the same coaster #1. On 4 lists it scores about <b>95</b>. On 50 lists it scores over <b>99</b>.</p>
+</div>
 <p>A coaster has to be on at least <span id="minlists">4</span> riders&rsquo; lists to appear on the Global list. That number goes up as more riders make a ranking: 4 lists at 400 riders, 5 at 500, 6 at 600 and so on.</p>
 
 <h2>Your list</h2>

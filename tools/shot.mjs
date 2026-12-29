@@ -70,7 +70,7 @@ async function startServer(root, port) {
   let log = "";
   child.stdout.on("data", (d) => { log += d; });
   child.stderr.on("data", (d) => { log += d; });
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 900; i++) { // 90 s: seeding took ~30 s by 2026-12-29
     if (log.includes("127.0.0.1:" + port)) return { base: "http://127.0.0.1:" + port, stop: () => child.kill() };
     if (child.exitCode !== null) break;
     await new Promise((r) => setTimeout(r, 100));
