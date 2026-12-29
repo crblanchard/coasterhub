@@ -548,5 +548,6 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
 
 ## Waiting on cedarflags' import (Carter, 2026-12-29)
 IX Center (Cleveland) should be a fair, not a park: "once he's done we do the merge". When Carter says so: archive everyone holding 8301 (Dragon wagon)
-or 8302 (Wild Mouse), then merge Wild Mouse into Reithoffer Shows' (6192, probable) and Dragon wagon into Bates Brothers' (7439) or Rockwell's (7260),
-whichever it was (ask), moving rides and rankings; then drop the park and add "I-X Indoor Amusement Park" as a fair under those showmen (last season found: 2019).
+or 8302 (Wild Mouse), then merge, moving rides and rankings. The visit was in 2012, when a trip report has Amusements of America and Bates bringing most
+rides: so Wild Mouse is probably Amusements of America's Crazy Mouse (6185), not Reithoffer's (6192), and Dragon wagon is probably Bates Brothers' (7439).
+Then drop the park and add "I-X Indoor Amusement Park" as a fair under those showmen (last season found: 2019).
