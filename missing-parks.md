@@ -10,7 +10,7 @@ Fundidora (Monterrey, July 2022), Tampico, Juárez, Expo Guadalupe. Open questio
 
 ## California fairs: years still missing (2026-12-29)
 
-No source found yet: Alameda 2011-2012, 2014-2017, 2023-2024 (2016 article names no coaster); San Mateo 2015-2016, 2019, 2022, 2025.
+No source found yet: Alameda 2011-2012, 2014-2017, 2023 (2016 article names no coaster); San Mateo 2015-2016, 2019, 2022, 2025.
 Butler's event pages list each fair's rides for 2027: read them again once each fair has run. This environment can't open alamedacountyfair.com,
 sanmateocountyfair.com, castatefair.com, helmandsons.com or midwayoffun.com; Carter's screenshots of those would do. No coasters by year yet for the Helm fairs added in 751.
 

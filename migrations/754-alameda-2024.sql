@@ -1,0 +1,2 @@
+-- 754: Alameda County Fair 2024 had Zillerator, Wacky Worm and Dragon Wagon (Carter, 2026-12-29).
+UPDATE fair_lineups SET years = CASE name WHEN 'Zillerator' THEN '2013, 2018-2019, 2022, 2024, 2026' WHEN 'Wacky Worm' THEN '2010, 2022, 2024-2026' ELSE '2022, 2024, 2026' END WHERE fair = 'Alameda County Fair' AND operator = 'Butler Amusements' AND name IN ('Zillerator', 'Wacky Worm', 'Dragon Wagon') AND years NOT LIKE '%2024%';
