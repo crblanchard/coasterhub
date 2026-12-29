@@ -2,17 +2,27 @@
 
 ## For the week of 2027-01-04: Mexican fairs
 
-Carter, 2026-12-29: "make a note for next week to scrape fairs for mexico". Do the showmen, their coasters and their fairs, as for the US and UK
+Carter, 2026-12-29: "make a note for next week to scrape fairs for mexico" (same browser session as the California list below would do). Do the showmen, their coasters and their fairs, as for the US and UK
 (fair_events, fair_lineups). Start from bannister.org's Mexican Fairs page (503 that day). Atracciones Carlón: Dragon Wagon is in (7995); still to add
 Crazy Mouse (Reverchon), Wacky Worm, Gusy, Tren del Chavo, Caterpillar (SBF, powered). Grupo Garcia (Espectaculares García, Durango): Parque
 Bicentenario, Mexico City, 2021. Big Rhino Entertainment (Yucatán): "Zyklon" at Feria Carmen 2025; Feria Tabasco 2026. Fairs to look up: León, Puebla,
 Fundidora (Monterrey, July 2022), Tampico, Juárez, Expo Guadalupe. Open question: whose is Bradley's Monterrey Zyklon (7994)?
 
-## California fairs: years still missing (2026-12-29)
+## California fairs: come back to it with a real browser (Carter, 2026-12-29)
 
-No source found yet: Alameda 2011-2012, 2014-2017 (2016 article names no coaster; Carter checked the Wayback Machine, nothing there); San Mateo 2015-2016, 2019, 2022, 2025.
-Butler's event pages list each fair's rides for 2027: read them again once each fair has run. This environment can't open alamedacountyfair.com,
-sanmateocountyfair.com, castatefair.com, helmandsons.com or midwayoffun.com; Carter's screenshots of those would do. No coasters by year yet for the Helm fairs added in 751.
+Carter: "save a note to come back to it and i'll have you access them all through cowork or whatever". So: a session that can drive a browser.
+Record only coasters, only for a year the page is from (fair_lineups; sources go in research/fair-lineups-us.tsv). A 2027 list is a schedule, not a year.
+
+1. **web.archive.org, sanmateocountyfair.com**: captures every year 2000-2026. Look for the carnival / ride height page in May-June captures.
+   Missing: 2003-2012, 2015-2016, 2019, 2021-2022, 2025, and the rest of 2013, 2014 and 2017. (The site's own /carnival-midway-old/ is the 2026 list.)
+2. **web.archive.org, other fairs**: OC Fair, San Diego (sdfair.com), LA County, Cal Expo (castatefair.com), Big Fresno, Marin, Sonoma, Dixon, Kern.
+   Alameda is done: the archive only had 2023, 2024 and 2026; 2014-2017 stay empty.
+3. **helmandsons.com/events**: pages fill in by script, so curl sees nothing. Tulare, Santa Clara, Napa and Mid-State 2026 have ride lists.
+4. **midwayoffun.com/events** (Brass Ring): which California fairs they play; none are in yet.
+5. **butleramusements.com/events/N**: lists 2027 rides per fair; read again once each fair has run.
+
+web.archive.org is blocked in the cloud sessions and can't be added by update_environment (refused 2026-12-29). sanmateocountyfair.com,
+helmandsons.com and midwayoffun.com were allowed that day.
 
 ## Parks placed on an ESTIMATED location
 
