@@ -93,6 +93,9 @@ function save(req, res) {
 // last day, the full wait only past that; and the coaster and park lists, which change by a
 // few rows (app.js asks again itself when a log names a coaster it lacks), none within a day.
 var FRESH = 5 * 60 * 1000, DAY = 24 * 60 * 60 * 1000, WAIT_STALE = 1500, WAIT_TODAY = 500;
+// The rankings are the one list people hold up next to each other, so a copy over an hour old
+// waits longer for the real one (Carter, 2026-12-29: two riders saw different top tens).
+var RANKS = /^\/api\/rankings-all$/, HOUR = 60 * 60 * 1000, WAIT_RANKS = 6000;
 var SLOW_LISTS = /^\/api\/(coasters-packed|coasters|parks)$/;
 function age(hit) {
   var t = Number(hit && hit.headers.get("x-sw-saved"));
@@ -128,7 +131,7 @@ self.addEventListener("fetch", function (e) {
       if (old < FRESH || (old < DAY && SLOW_LISTS.test(new URL(req.url).pathname))) return hit;
       return Promise.race([
         fresh.then(function (res) { return res.ok ? res : hit; }, function () { return hit; }),
-        new Promise(function (r) { setTimeout(function () { r(hit); }, old < DAY ? WAIT_TODAY : WAIT_STALE); }),
+        new Promise(function (r) { setTimeout(function () { r(hit); }, old > HOUR && RANKS.test(new URL(req.url).pathname) ? WAIT_RANKS : old < DAY ? WAIT_TODAY : WAIT_STALE); }),
       ]);
     }));
     return;

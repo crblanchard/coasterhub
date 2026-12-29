@@ -53,6 +53,9 @@
   #pdays_wrap .more a{color:var(--accent2);font-weight:600;text-decoration:none}
   /* The Global top ten: a panel like every other list here. */
   #globaltop{margin:0 0 34px}
+  #globaltop .crow.old{pointer-events:none}
+  #globaltop .crow.old *{visibility:hidden}
+  #globaltop .crow.old .cn{visibility:visible;color:transparent;background-color:var(--soft);border-radius:6px}
   #friends_wrap{margin:0 0 34px}
   #globaltop .rfull{color:var(--accent2);font-weight:600;text-decoration:none}
   #friends{margin-bottom:12px}
@@ -715,7 +718,16 @@ window.HOME_V = '4';
       el.hidden = !!s[1]; el.dataset.saved = '1';
     });
     if (was.s.friends) $('loading').style.display = 'none';
-    if (was.s.globaltop) $('globaltop').classList.add('ranksec');
+    if (was.s.globaltop) {
+      var gt = $('globaltop'); gt.classList.add('ranksec');
+      // A list over an hour old keeps its room but not its numbers (Carter, 2026-12-29: a rider was
+      // shown last week's order until the new one landed). With no answer in 12 seconds, better the old list than none.
+      if (Date.now() - (was.s.globaltop[2] || 0) > 36e5) {
+        var rows = gt.querySelectorAll('.crow');
+        Array.prototype.forEach.call(rows, function(r){ r.classList.add('old'); });
+        setTimeout(function(){ Array.prototype.forEach.call(rows, function(r){ r.classList.remove('old'); }); }, 12000);
+      }
+    }
   } catch (e) {}
   // Kept once the page has settled, or on the way out if you leave first.
   window.keepHome = function(){
@@ -724,8 +736,8 @@ window.HOME_V = '4';
       var out = { v: HOME_V, slug: localStorage.getItem('ch_me') || '', at: Date.now(), day: today, s: {} }, old = was && was.slug === out.slug ? was.s : {};
       ids.forEach(function(id){
         var el = $(id), h = shell[id] ? '' : el.innerHTML;
-        var not = /Loading(\u2026|&hellip;)|Couldn.t load/.test(h) || el.classList.contains('waiting') || (id === 'globaltop' && (!h || el.querySelector('[data-rv="mine"].on')));
-        if (not) { if (old[id]) out.s[id] = old[id]; } else out.s[id] = [h, el.hidden ? 1 : 0];
+        var not = /Loading(\u2026|&hellip;)|Couldn.t load/.test(h) || el.classList.contains('waiting') || (id === 'globaltop' && (!h || el.querySelector('[data-rv="mine"].on,.crow.old')));
+        if (not) { if (old[id]) out.s[id] = old[id]; } else out.s[id] = [h, el.hidden ? 1 : 0, Date.now()];
       });
       var j = JSON.stringify(out); if (j.length < 400000) localStorage.setItem('ch_home', j);
     } catch (e) { /* storage full or off: Home loads the ordinary way */ }
