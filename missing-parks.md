@@ -1,5 +1,19 @@
 # Major parks missing from the database
 
+## For the week of 2027-01-04: Mexican fairs
+
+Carter, 2026-12-29: "make a note for next week to scrape fairs for mexico". Do the showmen, their coasters and their fairs, as for the US and UK
+(fair_events, fair_lineups). Start from bannister.org's Mexican Fairs page (503 that day). Atracciones Carlón: Dragon Wagon is in (7995); still to add
+Crazy Mouse (Reverchon), Wacky Worm, Gusy, Tren del Chavo, Caterpillar (SBF, powered). Grupo Garcia (Espectaculares García, Durango): Parque
+Bicentenario, Mexico City, 2021. Big Rhino Entertainment (Yucatán): "Zyklon" at Feria Carmen 2025; Feria Tabasco 2026. Fairs to look up: León, Puebla,
+Fundidora (Monterrey, July 2022), Tampico, Juárez, Expo Guadalupe. Open question: whose is Bradley's Monterrey Zyklon (7994)?
+
+## California fairs: years still missing (2026-12-29)
+
+No source found yet: Alameda 2011-2012, 2014-2017, 2023-2024 (2016 article names no coaster); San Mateo 2015-2016, 2019, 2022, 2025.
+Butler's event pages list each fair's rides for 2027: read them again once each fair has run. This environment can't open alamedacountyfair.com,
+sanmateocountyfair.com, castatefair.com, helmandsons.com or midwayoffun.com; Carter's screenshots of those would do. No coasters by year yet for the Helm fairs added in 751.
+
 ## Parks placed on an ESTIMATED location
 
 **2026-12-26 (646):** 49 parks named in these lists now have OpenStreetMap's exact pin; the migration names them. Ignore them below.
