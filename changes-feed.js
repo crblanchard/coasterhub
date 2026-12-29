@@ -665,6 +665,9 @@
       }).catch(function(){});
     }
 
+    // Always the feed as it is now: sw.js hands an ordinary read its saved copy after half a second,
+    // and /updates opened on yesterday's (Carter, 2026-12-29). With no signal the copy still shows.
+    var LIVE = { cache: 'no-store' };
     function loadMine(){
       if (!ME) return;
       (WITH ? Promise.resolve(WITH) : global.CoasterHub.follows(ME).then(function(f){
@@ -672,7 +675,7 @@
           .filter(function(s){ return s !== ME && NOPE.indexOf(s) < 0; }));
         return WITH;
       }).catch(function(){ return [ME]; }))
-        .then(function(w){ return fetch('/api/activity?limit=500&riders=1&actor=' + w.map(encodeURIComponent).join(',')); })
+        .then(function(w){ return fetch('/api/activity?limit=500&riders=1&actor=' + w.map(encodeURIComponent).join(','), LIVE); })
         .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); })
         .then(function(j){
           MINE = (j.events || []).sort(function(a, b){ return atTime(b.at) - atTime(a.at); });
@@ -704,9 +707,9 @@
       // hundred new coasters filled the 300 newest rows, and the Users filter
       // came up empty (Carter, 2026-12-01).
       var full = !limit && !WHO && !NOT;
-      var riders = full ? fetch('/api/activity?limit=300&riders=1').then(function(r){ return r.ok ? r.json() : { events: [] }; }).catch(function(){ return { events: [] }; })
+      var riders = full ? fetch('/api/activity?limit=300&riders=1', LIVE).then(function(r){ return r.ok ? r.json() : { events: [] }; }).catch(function(){ return { events: [] }; })
                         : Promise.resolve({ events: [] });
-      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(160, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1&actor=' + opts.who.map(encodeURIComponent).join(',') : '&fold=1'))
+      return Promise.all([fetch('/api/activity?limit=' + (limit && !WHO && !NOT ? Math.max(160, limit * 8) : full ? 500 : 300) + (WHO ? '&riders=1&actor=' + opts.who.map(encodeURIComponent).join(',') : '&fold=1'), LIVE)
         .then(function(r){ if (!r.ok) throw new Error('api ' + r.status); return r.json(); }), site, me, riders])
         .then(function(both){
           var j = both[0], blocked = (both[2] && both[2].blocked) || [];

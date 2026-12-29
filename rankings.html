@@ -1296,11 +1296,14 @@ if(!slug){
 } else {
   Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(),
                CoasterHub.fetchUser(slug),
-               fetch('/api/rankings/'+slug).then(function(r){return r.ok?r.json():{order:[]};}).catch(function(){return {order:[]};}),
+               // Both no-store: sw.js may hand back its saved copy, and this page writes from what it
+               // reads. An old copy of the categories next to a new order offered to "gather" a ride
+               // Carter had just pulled out on another device (2026-12-29).
+               fetch('/api/rankings/'+slug,{cache:'no-store'}).then(function(r){return r.ok?r.json():{order:[]};}).catch(function(){return {order:[]};}),
                // This rider's categories: the site's, their own, and what they
                // have done with each. Never fatal — a ranking page that cannot
                // fold anything is the page as it was last week.
-               fetch('/api/categories/'+slug).then(function(r){
+               fetch('/api/categories/'+slug,{cache:'no-store'}).then(function(r){
                  return r.ok?r.json():{categories:[],pulled:[],on:true}; })
                  .catch(function(){ return {categories:[],pulled:[],on:true}; })])
   .then(function(res){
