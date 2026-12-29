@@ -1081,7 +1081,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261229b"></script>
+<script src="/app.js?v=20261229c"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1143,8 +1143,8 @@ if(!slug){
     var coasters=res[0].coasters, parks=res[1], ME=res[2], bySlug={};
     (res[3]||[]).forEach(function(r){ bySlug[r.slug]=r; });
     var all=CoasterHub.USERS.map(function(u){ return bySlug[u.slug]||{order:[]}; });
-    coasters.forEach(function(c){ var pk=parks[c.park];
-      BYID[c.id]=Object.assign({},c,{loc:(pk&&pk.region)?pk.region:''}); });
+    coasters.forEach(function(c){
+      BYID[c.id]=Object.assign({},c,{loc:CoasterHub.regionOf(c, res[1])}); });
 
     // Drop ids we can't name — a merged-away coaster shouldn't break the page —
     // and a relocated ride's second row.
@@ -1364,8 +1364,8 @@ if(!slug){
         // The how-to sits over the list now (.edithint); the hero folds away.
       };
     });
-    coasters.forEach(function(c){ var pk=parks[c.park];
-      BYID[c.id]=Object.assign({},c,{loc:(pk&&pk.region)?pk.region:''}); });
+    coasters.forEach(function(c){
+      BYID[c.id]=Object.assign({},c,{loc:CoasterHub.regionOf(c, res[1])}); });
 
     // The pool you rank from: your own credits — one entry per credit, so a
     // coaster ridden thirty times is still ranked once, and so is one ridden

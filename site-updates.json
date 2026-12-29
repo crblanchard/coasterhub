@@ -2,8 +2,8 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
-      "at": "2026-12-29T01:35:20Z",
-      "text": "The Ranking methodology page (was How rankings work) is rewritten, with tables showing what each place on your list scores and how much weight your credits carry"
+      "at": "2026-12-29T02:12:00Z",
+      "text": "The Ranking methodology page (was How rankings work) is rewritten, with tables for scores and voting weight. Also: Carowinds coasters count for the state their station is in"
     },
     {
       "at": "2026-12-28T21:07:21Z",

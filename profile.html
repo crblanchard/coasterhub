@@ -551,7 +551,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261229b"></script>
+<script src="/app.js?v=20261229c"></script>
 <script src="/profile-edit.js?v=20261228b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -714,7 +714,7 @@ function mountAmong(slug, name, mine){
     // states A-Z first, then countries A-Z, then anywhere not on file.
     var PK=r[3]||{};
     var place=function(c){
-      var reg=(PK[c.park]||{}).region||'', us=/^(.*),\s*US$/.exec(reg);
+      var reg=CoasterHub.regionOf(c, PK), us=/^(.*),\s*US$/.exec(reg);
       return us ? { k:'0'+us[1], t:us[1] } : reg ? { k:'1'+reg, t:reg } : { k:'2', t:'' };
     };
     only.sort(function(a,b){ return place(a).k.localeCompare(place(b).k) || String(a.park||'').localeCompare(String(b.park||'')) || String(a.name).localeCompare(String(b.name)); });
@@ -815,7 +815,7 @@ function render(s){
         +'<span class="n"><b class="cn">'+esc(r.label||c.name)+'</b>'
         +(r.sides.length>1?'<span class="pairs">'+r.sides.map(function(x){ return '<i class="ps"><em>#'+x[1]+'</em> '+esc(x[0].split('/')[0])+'</i>'; }).join('')+'</span>':'')
         +'<span class="sub">'
-        +'<span class="pl">'+esc(c.park||'')+(((s.parks||{})[c.park]||{}).region?' \u00b7 '+esc(s.parks[c.park].region):'')+'</span>'
+        +'<span class="pl">'+esc(c.park||'')+(CoasterHub.regionOf(c, s.parks)?' \u00b7 '+esc(CoasterHub.regionOf(c, s.parks)):'')+'</span>'
         +(CoasterHub.maker(c)?'<span class="mk">'+esc(CoasterHub.maker(c))+'</span>':'')
         +'</span></span></a>';
     }).join('');

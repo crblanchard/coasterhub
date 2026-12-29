@@ -752,7 +752,7 @@ window.HOME_V = '4';
   } catch (e) {}
 })();
 </script>
-<script src="/app.js?v=20261229b"></script>
+<script src="/app.js?v=20261229c"></script>
 <script src="/changes-feed.js?v=20261228b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -878,9 +878,9 @@ CoasterHub.me().then(function(acct){
       CoasterHub.fetchParks().then(function(parks){
         var pk = {}, stS = {}, coS = {}, np = 0, ns = 0, nc = 0;
         Object.keys(seen).forEach(function(id){ var c = byId[id]; if (c && c.park && !pk[c.park]) { pk[c.park] = 1; np++; } });
-        Object.keys(pk).forEach(function(n){ var g = parks && parks[n], reg = g && g.region; if (!reg) return;
+        Object.keys(seen).forEach(function(id){ var reg = CoasterHub.regionOf(byId[id], parks); if (!reg) return;
           var kv = CoasterHub.regionKind(reg); if (kv[0] === 'state') { if (!stS[kv[1]]) { stS[kv[1]] = 1; ns++; } } else if (!coS[kv[1]]) { coS[kv[1]] = 1; nc++; } });
-        if (ns) nc++;
+        if (ns && !coS['United States']) nc++;
         if (!np) return;
         // Each opens what it counts (Carter, 2026-12-25): your parks, or a list of the states or countries.
         var bit = function(n, one, many){ var t = '<b>' + nfx(n) + '</b> ' + (n === 1 ? one : many);

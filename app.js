@@ -117,6 +117,20 @@
     "Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming",
     "Washington DC","District of Columbia","NorCal","SoCal"]);
 
+  // A coaster's state is its park's, except at a park the line runs through:
+  // Carowinds is filed under North Carolina, and these load in South Carolina
+  // (Carter, 2026-12-29, by station). Id -> its own [region, town]. Anything that
+  // asks where a COASTER is goes through regionOf, never parks[c.park].region.
+  var SC = ["South Carolina, US", "Fort Mill"];
+  var OWN_PLACE = { 592: SC, 595: SC, 598: SC, 600: SC, 602: SC, 604: SC, 605: SC, 1181: SC, 1241: SC };
+  function regionOf(c, parks) {
+    if (!c) return "";
+    return OWN_PLACE[c.id] ? OWN_PLACE[c.id][0] : ((parks && parks[c.park]) || {}).region || "";
+  }
+  function townOf(c, parks) {
+    return OWN_PLACE[c.id] ? OWN_PLACE[c.id][1] : ((parks && parks[c.park]) || {}).city || "";
+  }
+
   function regionKind(reg) {
     if (reg === "NorCal" || reg === "SoCal") return ["state", "California"];
     // Standardized US locations from the Captain Coaster import: "<State>, US".
@@ -126,6 +140,7 @@
     // bare "Georgia" for the country (Tbilisi), and US parks say "Georgia, US".
     if (US_STATES.has(reg) && reg !== "Georgia") return ["state", reg];
     if (reg === "Abu Dhabi" || reg === "Dubai") return ["country", "United Arab Emirates"];
+    if (reg === "US") return ["country", "United States"];   // a US showman whose state is unknown: no country of its own
     return ["country", reg];
   }
 
@@ -312,7 +327,7 @@
     // Unique track is the same track however it is counted: no doubles here.
     creditList.forEach(function (c) { uniqueFt += (c.l || 0); invUnique += (c.inv || 0); });
     placeList.forEach(function (c) {
-      var lreg = parks[c.park] && parks[c.park].region; if (lreg) loc[lreg] = (loc[lreg] || 0) + 1;
+      var lreg = regionOf(c, parks); if (lreg) loc[lreg] = (loc[lreg] || 0) + 1;
       parkCredits[c.park] = (parkCredits[c.park] || 0) + 1;
     });
 
@@ -384,12 +399,12 @@
     // simply don't contribute a state/country.
     var states = new Set(), countries = new Set();
     placeList.forEach(function (c) {
-      var pg = parks[c.park];
-      var reg = pg && pg.region; if (!reg) return;
+      var reg = regionOf(c, parks); if (!reg) return;
       var kv = regionKind(reg);
       if (kv[0] === "state") states.add(kv[1]); else countries.add(kv[1]);
     });
-    var nCountries = countries.size + (states.size ? 1 : 0);
+    if (states.size) countries.add("United States");
+    var nCountries = countries.size;
     // Every park with a credit, fairs and unpinned ones too, as Home counts them
     // (Carter, 2026-12-11: the map said 127, Home 129).
     var nParks = Object.keys(parkCredits).filter(function (p) { return p && p !== "undefined"; }).length;
@@ -2480,7 +2495,7 @@
   function placesSheet(kind, slug, cs, parks) {
     var by = {}, list = [];
     cs.forEach(function (c) {
-      var reg = parks[c.park] && parks[c.park].region; if (!reg) return;
+      var reg = regionOf(c, parks); if (!reg) return;
       var kv = regionKind(reg), us = kv[0] === "state";
       if (kind === "state" && !us) return;
       var n = kind === "country" && us ? "United States" : kv[1], g = by[n];
@@ -5005,7 +5020,7 @@
     var E = searchEsc, parts = [];
     if (kind === "place" || kind === "park") {
       if (c.park && c.park !== "\u2014") parts.push([parkName(c.park), parkHref(c.park)]);
-      var reg = kind === "place" ? (PARKS_SEEN[c.park] || {}).region : null;
+      var reg = kind === "place" ? regionOf(c, PARKS_SEEN) : null;
       if (reg) parts.push([reg, locationHref(reg)]);
     } else if (kind === "model") {
       var mk = maker(c);
@@ -5952,7 +5967,7 @@
     });
     // Park · place beside each name, as /rankings reads.
     var parks = {};
-    function ctx(c) { var r = (parks[c.park] || {}).region; return [c.park, r].filter(Boolean).join(" \u00b7 "); }
+    function ctx(c) { var r = regionOf(c, parks); return [c.park, r].filter(Boolean).join(" \u00b7 "); }
     Promise.all([you().catch(function () { return null; }), fetchParks().catch(function () { return {}; }),
                  fetchUsers().catch(function () { return null; })]).then(function (r) {
       st.rank = r[0] ? r[0].rank : null; st.me = r[0] ? r[0].slug : null; parks = r[1] || {};
@@ -6613,7 +6628,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
+              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);
