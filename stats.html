@@ -41,10 +41,11 @@
   .sbox a.crow .end{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums;gap:4px}
   .sbox .seg{margin:0 0 10px}
   .smon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:190px;padding:16px 14px 12px}
-  .smon div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .smon div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
   .smon i{display:block;width:100%;max-width:34px;min-height:2px;border-radius:5px 5px 0 0;background-color:var(--accent2)}
   .smon div.off i{opacity:.25}
   .smon.dec{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .smon.dec span{font-size:.68rem;letter-spacing:0}
   .snone{color:var(--muted);padding:16px}
   @media (max-width:760px){
     .sgrid{grid-template-columns:minmax(0,1fr)}
