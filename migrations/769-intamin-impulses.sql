@@ -1,0 +1,4 @@
+-- 769: Intamin Impulses are a category too (Carter, 2026-12-29). Same as 768: a model, so 216 lists it; no ride or ranking is touched.
+INSERT INTO clone_groups (name, note, created) SELECT v.column1, v.column2, strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM (VALUES ('Intamin Impulses', 'Intamin Impulse')) v WHERE NOT EXISTS (SELECT 1 FROM clone_groups g WHERE g.name = v.column1);
+INSERT OR IGNORE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM clone_groups g JOIN coasters c ON c.model = g.note WHERE g.name IN ('Intamin Impulses');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', g.name, (SELECT COUNT(*) FROM clone_members m WHERE m.group_id = g.id), json_object('made', 1, 'via', '769') FROM clone_groups g WHERE g.name IN ('Intamin Impulses') AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'clone_set' AND a.subject = g.name);
