@@ -3602,6 +3602,7 @@ async function getCategories(env, slug) {
     // "d" + id — see addRacers in rankings.html): the server has no row to
     // hang off/nums on for those, so it hands the lists back as stored.
     offKeys: [...off], numKeys: [...nums],
+    keptKeys: Array.isArray(prefs.kept) ? prefs.kept : [],
     categories: site.map((g) => dress(g, "c" + g.id))
       .concat(own.map((g) => dress(g, "r" + g.id))),
   };
@@ -5764,8 +5765,17 @@ export default {
             .map((x) => String(x)).filter((x) => /^[crd][0-9]{1,9}$/.test(x)))).slice(0, 500);
           const ids = (a) => Array.from(new Set((Array.isArray(a) ? a : [])
             .map((x) => Number(x)).filter((x) => Number.isInteger(x) && x > 0))).slice(0, 2000);
-          const prefs = { on: b && b.on !== false, off: keys(b && b.off),
-                          nums: keys(b && b.nums), pulled: ids(b && b.pulled) };
+          // `kept`: categories the rider said to leave split up (Carter, 2026-12-29: "make an option to
+          // x out the gather them suggestions"). Sent alone it changes nothing else, so it can be saved
+          // in the middle of an edit; every other save leaves it as it was.
+          let was = {};
+          const old = await env.DB.prepare("SELECT prefs FROM category_prefs WHERE user_slug = ?").bind(slug).first();
+          if (old && old.prefs) { try { was = JSON.parse(old.prefs) || {}; } catch (e) { was = {}; } }
+          const only = b && Array.isArray(b.kept) && b.off === undefined && b.nums === undefined && b.pulled === undefined;
+          const src = only ? was : b;
+          const prefs = { on: !!src && src.on !== false, off: keys(src && src.off),
+                          nums: keys(src && src.nums), pulled: ids(src && src.pulled),
+                          kept: keys(only ? b.kept : was.kept) };
           await env.DB.prepare(
             "INSERT INTO category_prefs (user_slug,prefs,updated) VALUES (?,?,datetime('now')) " +
             "ON CONFLICT(user_slug) DO UPDATE SET prefs = excluded.prefs, updated = excluded.updated"

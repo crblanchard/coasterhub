@@ -275,7 +275,11 @@
   .rrow .xd.down{color:var(--down)}
   /* Pulled out of a category: the category's wash and a note, edit mode only. */
   #mine:not(.readonly) .rrow.pulled{background:var(--tint)}
-  .rrow.pulled .nm{flex-wrap:wrap}
+  .rrow.pulled .nm,.rrow.outg .nm{flex-wrap:wrap}
+  .rrow .pback{display:block;flex:0 0 100%;font-size:.74rem;font-weight:600;color:var(--muted);margin-top:4px}
+  .rrow .pback .tiny,.rrow .pnote .tiny{margin-left:8px}
+  #mine.readonly .rrow .pback{display:none}
+  .rrow .xrow .tiny{flex:none;margin-left:auto}
   .rrow .pnote{display:block;flex:0 0 100%;font-size:.74rem;font-weight:700;line-height:1.3;margin-top:1px}
   .rrow .pnote.up{color:var(--up)}
   .rrow .pnote.down{color:var(--down)}
@@ -339,11 +343,17 @@
   .catpill .n{color:var(--accent2);font-weight:800;font-variant-numeric:tabular-nums}
   .catpill .n.off{color:var(--muted);font-weight:600}
   .catpill svg{color:var(--muted);flex:none}
-  .gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;padding:10px 13px;
+  .gbar{flex-direction:column;gap:8px;margin:0 0 12px;padding:10px 13px;
         background:var(--panel);border:1px solid var(--line);border-radius:12px;
         color:var(--muted);font-size:.86rem}
-  .gbar span{flex:1;min-width:0}
-  .gbar span b{color:var(--fg)}
+  /* One line per split category, each with its own answer (Carter, 2026-12-29). */
+  .gbar .gline{display:flex;gap:8px;align-items:center}
+  .gbar .gline span{flex:1;min-width:0}
+  .gbar .gline span b{color:var(--fg)}
+  .gbar .gline .ghost{flex:none}
+  .gbar .gx{flex:none;width:32px;height:32px;border:0;background-color:transparent;color:var(--muted);
+        font-size:1.25rem;line-height:1;cursor:pointer;border-radius:8px;padding:0}
+  .gbar .gx:hover{color:var(--fg)}
   @keyframes gathered{0%,60%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:0 0 0 2px transparent}}
   .rrow.gathered{animation:gathered 2.6s ease-out}
 
@@ -958,8 +968,6 @@
       <!-- Only shown when a clone family is split across the list — an existing
            ranking is never rearranged on load. -->
       <div class="gbar" id="gatherbar" style="display:none">
-        <span id="gathertext">Some rides that are the same appear in more than one place.</span>
-        <button class="ghost" type="button" id="gather">Gather them</button>
       </div>
       <div class="findbar" id="findbar" hidden><input type="search" id="fq" placeholder="Find in this list&hellip;" autocomplete="off" aria-label="Find in this list"></div>
       <p class="edithint">Drag the handle, or tap a number to move it to a spot.<span class="swhint"> Swipe left to remove a ride from your ranking.</span></p>
@@ -1310,6 +1318,7 @@ if(!slug){
     var coasters=res[0].coasters, parks=res[1], user=res[2], rank=res[3];
     CATS = res[4];
     DBL={}; ((user&&user.doubles)||[]).forEach(function(id){ DBL[id]=1; });
+    (CATS.keptKeys||[]).forEach(function(k){ KEPT[k]=1; });
     addRacers(coasters);
     buildClone();
     // A ranking is one person's opinion, so only that person may change it —
@@ -1466,9 +1475,13 @@ function wire(){
   // Outside Edit there is no Save button, so a gather opens Edit first and the
   // usual Save/Cancel dock comes up (Carter, 2026-12-16: "there's no save
   // button?", then "make the thing at the bottom pop up like normal").
-  $('gather').onclick=function(){
+  // Each category has its own answer, and × leaves it where it is for good.
+  $('gatherbar').onclick=function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    if(b.dataset.keep!=null){ keepSplit(b.dataset.keep.split(' ')); return; }
+    var gs=(b.dataset.gather||'').split(' ').map(catById).filter(Boolean); if(!gs.length) return;
     if($('mine').classList.contains('readonly') && $('edit').onclick) $('edit').onclick();
-    gather();
+    gather(gs);
   };
   buildAddParks();
   // Save is also how you leave edit mode (Carter, 2026-09-25: "I can't click
@@ -1906,6 +1919,8 @@ function renderRank(){
           // Name then park, the same way every other row on the site reads.
           +'<span class="mn"><span class="t">'+esc(c.name||'')+'</span>'
           +(c.park ? '<span>'+esc(c.park)+'</span>' : '')+'</span>'
+          // Its own Global place, like any row (Carter, 2026-12-29: "Show global ranks inside a category").
+          +globCell(id)
           +'<span class="macts">'
           +'<button data-pull="'+id+'" title="Rank this one on its own" '
             +'aria-label="Rank this one on its own">\u2197</button>'
@@ -1926,10 +1941,11 @@ function renderRank(){
             return '<div class="xrow"><span class="xp"><span class="t">'
               +esc(c.name||('#'+x.id))+'</span>'
               +(c.park?'<i>'+esc(c.park)+'</i>':'')+'</span>'
-              +'<span class="xd '+(x.up?'up':'down')+'">('+(x.up?'+':'\u2212')+x.d+')</span></div>';
+              +'<span class="xd '+(x.up?'up':'down')+'">('+(x.up?'+':'\u2212')+x.d+')</span>'
+              +'<button class="tiny" type="button" data-putback="'+x.id+'" aria-label="Put '+esc(c.name||'')+' back in">Put back in</button></div>';
           }).join('')
           +'<button class="tiny" type="button" data-allback="'+key+'" '
-          +'style="margin-top:7px">Pull all back in</button></div>' : '')
+          +'style="margin-top:7px"'+(gone.length<2?' hidden':'')+'>Put all back in</button></div>' : '')
       +'</div>' : '';
     // Pulled out of a category and ranked on its own (Carter, 2026-09-27):
     // in edit mode it wears the category's wash and says how far it sits from
@@ -1937,6 +1953,14 @@ function renderRank(){
     var pl = b.g ? null : pulledFrom(b.ids[0], bs);
     if (pl) head = head.replace(/<\/span>$/, '<span class="pnote '+(pl.up?'up':'down')+'">'
       +(pl.up?'\u2191 ':'\u2193 ')+pl.d+' rank'+(pl.d===1?'':'s')+' '+(pl.up?'above':'below')+' '+esc(pl.g.name)+'</span></span>');
+    // One tap puts just this one back, pulled out or never gathered.
+    var ob = b.g ? null : outside(b.ids[0], bs);
+    if (ob) {
+      var pb='<button class="tiny" type="button" data-putback="'+b.ids[0]+'">'
+        +(ob.run ? 'Put back in' : 'Move next to #'+PF(ORDER.indexOf(ob.at)))+'</button></span></span>';
+      head = pl ? head.replace(/<\/span><\/span>$/, pb)
+                : head.replace(/<\/span>$/, '<span class="pback">Part of '+esc(ob.g.name)+pb);
+    }
     // Read-only, the same fact as a bold "↑ 7" after the location (Carter,
     // 2026-09-28); the sentence is its tooltip.
     // On a phone it sits beside the name instead (Carter, 2026-09-28): the
@@ -1947,7 +1971,7 @@ function renderRank(){
       head = head.replace(/(<span class="pl">[\s\S]*?)<\/span>/, '$1'+pmi('pd')+'</span>');
       head = head.replace('</b>', pmi('pm')+'</b>');
     }
-    return '<div class="rrow'+(b.g?' grp':' tap')+(pl?' pulled':'')+(b.g&&OPEN[key]?' open':'')
+    return '<div class="rrow'+(b.g?' grp':' tap')+(pl?' pulled':'')+(ob?' outg':'')+(b.g&&OPEN[key]?' open':'')
       +(!b.g&&STATOPEN[b.ids[0]]?' open':'')+'" data-i="'+i+'"'+' data-tp="'+(one.type==='Wood'?'wd':'st')+'"'
       +' data-rid="'+b.ids[0]+'"'+(b.g?'':' data-stat="'+b.ids[0]+'"')
       +(b.g?' data-open="'+key+'" role="button" tabindex="0" aria-expanded="'
@@ -2097,11 +2121,12 @@ function renderRank(){
   // after trying it and deciding the category was right.
   el.querySelectorAll('[data-allback]').forEach(function(b){ b.onclick=function(){
     var g=catById(b.dataset.allback); if(!g) return;
-    CATS.pulled=(CATS.pulled||[]).filter(function(id){ return g.ids.indexOf(id)<0; });
-    buildClone();
-    // Each one rejoins next to the others, so the category is one run again.
-    g.ids.forEach(function(id){ if(CLONE[id]===g) snug(id,g); });
+    // Each one rejoins the main run, which stays where it is.
+    var run=mainRun(g, blocks()), out=ORDER.filter(function(id){ return g.ids.indexOf(id)>=0 && (!run || run.ids.indexOf(id)<0); });
+    out.forEach(function(id){ putBack(id, true); });
     markPrefs(); renderRank(); renderAdd(); }; });
+  el.querySelectorAll('[data-putback]').forEach(function(b){ b.onclick=function(ev){
+    ev.stopPropagation(); putBack(+b.dataset.putback); }; });
 }
 
 function catById(key){
@@ -2115,6 +2140,8 @@ function catById(key){
 // absent from it and every drawing rule below needs to know nothing else.
 var CATS={categories:[],pulled:[],on:true};
 var CLONE={}, OPEN={}, PULLED={}, NUMS={}, prefsDirty=false;
+// Categories this rider said to leave split up (the × on the bar), by key.
+var KEPT={};
 
 function buildClone(){
   CLONE={}; PULLED={}; NUMS={};
@@ -2184,13 +2211,14 @@ var CHEV = '<svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="n
   + 'aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 // Everything a category owns that is ranked somewhere else, with how far from
-// the category's own block it ended up.
+// the category's own block it ended up: pulled out, or never gathered (those only
+// under the category's main run, so two runs do not each list the other).
 function strays(g, blk){
-  var out=[];
+  var out=[], main=mainRun(g, blocks())||blk, here=main.from===blk.from;
   g.ids.forEach(function(id){
-    if (!PULLED[id]) return;
+    if (!PULLED[id] && !(here && CLONE[id]===g)) return;
     var at=ORDER.indexOf(id);
-    if (at<0) return;                       // owned, but not in this ranking
+    if (at<0 || (at>=blk.from && at<=blk.to)) return;   // not in this ranking, or in this run
     var up = at < blk.from, d = up ? (blk.from-at) : (at-blk.to);
     out.push({ id:id, up:up, d:d });
   });
@@ -2223,6 +2251,35 @@ function snug(id, g){
   ORDER.splice(last>=0?last+1:Math.min(at,ORDER.length),0,id);
 }
 
+// The run a category's loose rides go back to: its longest, the higher one on a tie.
+function mainRun(g, bs){
+  var best=null; bs.forEach(function(b){ if(b.g===g && (!best || b.ids.length>best.ids.length)) best=b; });
+  return best;
+}
+// A single ride sitting outside its category: { g, at } where `at` is the ride it goes back
+// after (the end of the main run, or the best-placed other one when none are together yet).
+function outside(id, bs){
+  if(CATS.on===false) return null;
+  var g=ownerOf(id); if(!g || g.off) return null;
+  var run=mainRun(g, bs);
+  if(run) return run.ids.indexOf(id)<0 ? { g:g, run:run, at:run.ids[run.ids.length-1] } : null;
+  var o=ORDER.filter(function(x){ return x!==id && CLONE[x]===g; })[0];
+  return o==null ? null : { g:g, at:o };
+}
+// Put just this one back (Carter, 2026-12-29: "a button for coasters outside categories to go
+// back in their category without gathering everything"). Nothing else moves.
+function putBack(id, quiet){
+  var o=outside(id, blocks()); if(!o) return;
+  if(PULLED[id]){ CATS.pulled=(CATS.pulled||[]).filter(function(x){ return x!==id; }); buildClone(); prefsDirty=true; }
+  ORDER.splice(ORDER.indexOf(id),1);
+  ORDER.splice(ORDER.indexOf(o.at)+1,0,id);
+  if(quiet) return;
+  markDirty(); renderRank(); renderAdd();
+  var b=blocks().filter(function(x){ return x.ids.indexOf(id)>=0; })[0];
+  var r=b && document.querySelector('#ranklist [data-rid="'+b.ids[0]+'"]');
+  if(r){ r.classList.add('gathered'); setTimeout(function(){ r.classList.remove('gathered'); }, 2600); }
+}
+
 function markPrefs(){ prefsDirty=true; markDirty(); }
 
 // ORDER stays a flat list of coaster ids — that is what is saved, and what the
@@ -2253,29 +2310,6 @@ function blocks(){
   return out;
 }
 
-// A category you already have rides from, split across your list — usually
-// because the category is new (Carter, 2026-10-05: "when you place a category
-// for the first time when you already have stuff from it ranked it asks 'do you
-// want to gather all entries from this category?'"). Asked once per category on
-// entering edit; the answer, either way, is remembered on this device.
-function askGather(){
-  var key='ch_gather_asked_'+slug, done={};
-  try{ done=JSON.parse(localStorage.getItem(key)||'{}')||{}; }catch(e){}
-  var places={}, seenAt={}, first={};
-  blocks().forEach(function(b){
-    var g=b.g||CLONE[b.ids[0]]; if(!g || g.racing) return;
-    places[catKey(g)]=(places[catKey(g)]||0)+1; if(first[catKey(g)]==null) first[catKey(g)]=b.from+1; seenAt[catKey(g)]=g;
-  });
-  var asked=false;
-  Object.keys(places).forEach(function(k){
-    var g=seenAt[k]; if(places[k]<2 || done[catKey(g)]) return;
-    done[catKey(g)]=1; asked=true;
-    if(confirm('Your '+g.name+' are in '+places[k]+' places on your list. Gather them all together at #'
-      +first[k]+', the highest one?')) gather(g);
-  });
-  if(asked){ try{ localStorage.setItem(key, JSON.stringify(done)); }catch(e){} }
-}
-
 // Is any family split across the list? Only then is Gather worth offering.
 // The bar names each split family and where its pieces sit (Carter,
 // 2026-12-16: "I just got a 'gather them' for a new category but couldn't
@@ -2288,36 +2322,49 @@ function scattered(){
     if(!at[catKey(g)]){ at[catKey(g)]=[]; gs[catKey(g)]=g; order.push(catKey(g)); }
     at[catKey(g)].push('#'+PF(b.from));
   });
-  var split=order.filter(function(k){ return at[k].length>1; });
-  var t=$('gathertext');
-  if(t && split.length){
-    var say=function(k){ var a=at[k]; return a.length>2 ? a.slice(0,-1).join(', ')+' and '+a[a.length-1] : a.join(' and '); };
-    t.innerHTML = split.length===1
-      ? 'Your <b>'+esc(gs[split[0]].name)+'</b> are split up: '+say(split[0])+'.'
-      : 'Split up on your list: '+split.map(function(k){ return '<b>'+esc(gs[k].name)+'</b> ('+say(k)+')'; }).join(', ')+'.';
-  }
+  var split=order.filter(function(k){ return at[k].length>1 && !KEPT[k]; });
+  var say=function(k){ var a=at[k]; return a.length>2 ? a.slice(0,-1).join(', ')+' and '+a[a.length-1] : a.join(' and '); };
+  // Three at a time: a big import can split a dozen.
+  $('gatherbar').innerHTML = split.slice(0,3).map(function(k){ var n=esc(gs[k].name);
+    return '<div class="gline"><span>Your <b>'+n+'</b> are split up: '+say(k)+'</span>'
+      +'<button class="ghost" type="button" data-gather="'+k+'">Gather them</button>'
+      +'<button class="gx" type="button" data-keep="'+k+'" title="Leave them where they are" aria-label="Leave your '+n+' where they are">\u00d7</button></div>'; }).join('')
+    +(split.length>3 ? '<div class="gline"><span>'+(split.length-3)+' more like this</span>'
+      +'<button class="ghost" type="button" data-gather="'+split.join(' ')+'">Gather all '+split.length+'</button>'
+      +'<button class="ghost" type="button" data-keep="'+split.join(' ')+'">Leave all</button></div>' : '');
   return split.length>0;
+}
+// ×: leave these split up. Saved at once and on its own, so an edit under way is neither
+// saved nor lost by it; the bar comes back if it could not be saved.
+function keepSplit(keys){
+  var show=function(){ $('gatherbar').style.display = OWN && scattered() ? 'flex' : 'none'; };
+  keys.forEach(function(k){ KEPT[k]=1; }); show();
+  fetch('/api/categories/'+slug+'/prefs',{method:'PUT',credentials:'same-origin',
+      headers:{'content-type':'application/json'}, body:JSON.stringify({ kept:Object.keys(KEPT) })})
+    .then(function(r){ if(!r.ok) throw 0; })
+    .catch(function(){ keys.forEach(function(k){ delete KEPT[k]; }); show(); });
 }
 
 // Pull every family together at its best-placed member, keeping the order the
-// members are already in. Nothing else moves.
-function gather(only){
+// members are already in. Nothing else moves. gs: the categories to gather.
+function gather(gs){
+  var not=function(g){ return gs.indexOf(g)<0; };
   var best={}, out=[];
   ORDER.forEach(function(id,i){
-    var g=CLONE[id]; if(!g || (only && g!==only)) return;
+    var g=CLONE[id]; if(!g || not(g)) return;
     if(best[catKey(g)]===undefined) best[catKey(g)]=i;
   });
   var used={};
   ORDER.forEach(function(id,i){
     var g=CLONE[id];
-    if(!g || (only && g!==only)){ out.push(id); return; }
+    if(!g || not(g)){ out.push(id); return; }
     if(best[catKey(g)]!==i) return;             // a later member: it comes with the first
     if(used[catKey(g)]) return;
     used[catKey(g)]=1;
     ORDER.forEach(function(x){ if(CLONE[x]===g) out.push(x); });
   });
   var moved={}, seen={};             // the families that were in pieces
-  blocks().forEach(function(b){ var g=b.g||CLONE[b.ids[0]]; if(!g || (only && g!==only)) return;
+  blocks().forEach(function(b){ var g=b.g||CLONE[b.ids[0]]; if(!g || not(g)) return;
     if(seen[catKey(g)]) moved[catKey(g)]=g; else seen[catKey(g)]=1; });
   ORDER=out; markDirty(); renderRank();
   // Show where they ended up: scroll to the first gathered family and flash it.

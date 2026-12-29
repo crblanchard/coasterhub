@@ -2525,6 +2525,16 @@ async function main() {
     check("...and so does what is ranked on its own",
       Array.isArray(r.data.pulled) && r.data.pulled[0] === 23, JSON.stringify(r.data.pulled));
 
+    // Leaving a category split up: saved alone it touches nothing else, and an ordinary save keeps it.
+    r = await call(db, "PUT", "/api/categories/" + slug + "/prefs", { cookie, body: { kept: ["c1", "nonsense"] } });
+    check("leaving a category split up changes nothing else",
+      r.status === 200 && r.data.kept.join() === "c1" && r.data.off.join() === "c1" && r.data.nums.length === 1 && r.data.pulled[0] === 23,
+      JSON.stringify(r.data));
+    r = await call(db, "PUT", "/api/categories/" + slug + "/prefs",
+      { cookie, body: { on: true, off: ["c1"], nums: ["r" + mine], pulled: [23] } });
+    r = await call(db, "GET", "/api/categories/" + slug);
+    check("...and an ordinary save keeps it", (r.data.keptKeys || []).join() === "c1", JSON.stringify(r.data.keptKeys));
+
     // Switching the site's one off makes those rides ordinary rows for this
     // rider. It does NOT let them be rebuilt as a private copy — that is the
     // same fork by another route, and it is refused the same way.
