@@ -2544,7 +2544,7 @@
   var BAR_WHOSE = { profile: "Profile", count: "Credits", rankings: "Rankings", map: "Map" };
   var BAR_FIXED = { explore: "Explore", log: "Log Rides", updates: "Updates", "park-days": "Park Days", stats: "Stats", coasters: "Coasters", parks: "Parks", fairs: "Fairs",
                     categories: "Categories", compare: "Compare", trip: "Trip Planner", users: "Riders",
-                    sitemap: "Sitemap", account: "Your Profile", "how-rankings": "How Rankings Work",
+                    sitemap: "Sitemap", account: "Your Profile", "how-rankings": "Ranking methodology",
                     terms: "Terms of Use", privacy: "Privacy Policy" };
   function barTitle(page, urlSlug) {
     var w = BAR_WHOSE[page];
@@ -5884,7 +5884,7 @@
             + (me ? '<span class="gy">your #' + me + '</span>' : (opts.lists === false ? '' : r.n + ' lists'))
             + '</span>'
             + chev + '</a>';
-        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No Global places here yet: a coaster needs to be on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists. <a href="/how-rankings-work">How rankings work</a></p>')
+        }).join("") + '</div>' + more(rows.length) : low.length && !opts.moreHref ? '' : '<p class="rnone">No Global places here yet: a coaster needs to be on ' + ((st.glob && st.glob.min) || 2) + ' riders’ lists. <a href="/how-rankings-work">Ranking methodology</a></p>')
           // Rides ranked but short of the bar for a Global place (st.glob.min,
           // 3 at 60+ lists), not "only one list" (Carter, 2026-12-01).
           + (one && !opts.moreHref ? lowList() : '');
