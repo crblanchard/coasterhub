@@ -1,0 +1,5 @@
+-- 773: "Ravine Flyer 3" on Bradley's and loboenlaestepa's lists was read as 3 rides of Ravine Flyer (Carter, 2026-12-29: "You probably read it
+-- as ravine flyer 3x for Bradley right. Should be one ride. Idk about lobo may be the same way"). Both lists name it once, with no counts; the
+-- first ride of each stays (Bradley's holds his 2016-06), the two extras from the same save go. The importer is fixed in the same push.
+INSERT INTO rider_archive (at, why, user_slug, rides, rankings) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'before 773 ravine flyer 3 counts', u.s, (SELECT json_group_array(json_array(id, coaster_id, d, added, about)) FROM rides WHERE user_slug = u.s), (SELECT json_group_array(json_array(coaster_id, pos)) FROM rankings WHERE user_slug = u.s) FROM (SELECT DISTINCT user_slug s FROM rides WHERE id IN (118199, 118200, 122497, 122498) AND coaster_id = 419) u WHERE NOT EXISTS (SELECT 1 FROM rider_archive WHERE why = 'before 773 ravine flyer 3 counts');
+DELETE FROM rides WHERE id IN (118199, 118200, 122497, 122498) AND coaster_id = 419 AND d IS NULL AND about IS NULL AND user_slug IN ('bedholm', 'loboenlaestepa');

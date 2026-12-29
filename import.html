@@ -712,6 +712,8 @@ function takeCount(line,park){
   // A coaster's own name ends in a number often enough ("Fury 325"), unless the park
   // above has no such ride and does have the one without it (Gemini 7 at Cedar Point).
   var here=park&&findPark(park), at=function(t,near){ return !!here&&(near?/exact|ambiguous|close/:/exact/).test(findCoaster(t,here).how); };
+  // An old name can end in a number too: "Ravine Flyer 3" was read as three rides of Ravine Flyer (2026-12-29).
+  if(here&&/^former name/.test(findCoaster(line,here).how)) return null;
   if(BY_NAME[squash(line)]){
     var g=/^(.*\S?)\s*[-\u2013\u2014:,|(\[\s]\s*(\d{1,3})\s*[)\]]?$/.exec(line);
     return g&&rides(g[2])&&!at(line)&&at(trimSep(g[1]),true)?{n:rides(g[2]),rest:trimSep(g[1])}:null;

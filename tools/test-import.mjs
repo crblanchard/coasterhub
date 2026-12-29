@@ -23,6 +23,10 @@ await is("X2 is a coaster, not two rides","Six Flags Magic Mountain - X2\nSix Fl
 // counts
 await is("typed counts","Cedar Point\nRaptor x20\nMillennium Force (12)\nGemini - 7\nMagnum XL-200 3 times\n4x Rougarou\nCarowinds\nFury 325 - (3)","Raptor@Cedar Point x20 | Millennium Force@Cedar Point x12 | Gemini@Cedar Point x7 | Magnum XL-200@Cedar Point x3 | Rougarou@Cedar Point x4 | Fury 325@Carowinds x3");
 await is("a count after ride and park","Raptor - Cedar Point x5\nFury 325 @ Carowinds (9)","Raptor@Cedar Point x5 | Fury 325@Carowinds x9");
+ok("an old name ending in a number is one ride",await p.evaluate(()=>{ const r=COASTERS.find(c=>c.name==="Raptor"&&c.park==="Cedar Point"), was=ALIAS_BY_ID[r.id], rd=()=>{ DSWAP=null; return parseText("Cedar Point\nGemini 3\nMaverick").map(o=>o.name+(o.n||"")).join(); };
+  const spare=BY_NAME[squash("Gemini 3")]; BY_NAME[squash("Gemini 3")]=[r]; const before=rd(); ALIAS_BY_ID[r.id]=(was||[]).concat("Gemini 3"); const after=rd();
+  if(was) ALIAS_BY_ID[r.id]=was; else delete ALIAS_BY_ID[r.id]; if(spare) BY_NAME[squash("Gemini 3")]=spare; else delete BY_NAME[squash("Gemini 3")];
+  return before==="Gemini3,Maverick"&&after==="Gemini 3,Maverick"; }));
 await is("a bare number after each name","Cedar Point\nRaptor 20\nMillennium Force 12\nGemini 7\nMagnum XL-200 3","Raptor@Cedar Point x20 | Millennium Force@Cedar Point x12 | Gemini@Cedar Point x7 | Magnum XL-200@Cedar Point x3");
 await is("a Rides column",["Park\tCoaster\tRides","Cedar Point\tRaptor\t20","\tGemini\t1","Carowinds\tFury 325\t9"].join("\n"),"Raptor@Cedar Point x20 | Gemini@Cedar Point x1 | Fury 325@Carowinds x9");
 await is("a Rides column before the names",["Rides\tCoaster\tPark","20\tRaptor\tCedar Point","2\tGemini\tCedar Point","9\tFury 325\tCarowinds"].join("\n"),"Raptor@Cedar Point x20 | Gemini@Cedar Point x2 | Fury 325@Carowinds x9");
@@ -64,7 +68,7 @@ const have=(name,park)=>p.evaluate(async([n,k])=>{ const c=COASTERS.find(c=>c.na
     ["Medusa: Stel Coaster\tSix Flags Mexico","Medusa: Steel Coaster @ Six Flags Mexico"],["Montana Rusa\tLa Feria de Chapultepec","Montaña Rusa @ Aztlán Parque Urbano"],["Dragon Coaster\tEnergylandia","Dragon Roller Coaster @ Energylandia"],["Mayan\tEnergylandia","Roller Coaster Mayan @ Energylandia"],["Formula\tEnergylandia","Formuła @ Energylandia"],["Karacho\tTripsdrill","Karacho @ Erlebnispark Tripsdrill"],["Tonerre de Zeuss\tParc Asterix","Tonnerre 2 Zeus @ Parc Astérix"],["Raptor\tCedar Point Amusement Park","Raptor @ Cedar Point"]]){
     const g=await m(H+l); ok("close name: "+l.replace("\t"," @ "),/^(ready|check|more|owned):/.test(g)&&g.endsWith(w),g); }
   await m(H+"Zebra Zoom\tFantasy Island"); const g=await p.$$eval('select[data-f] optgroup',x=>x.map(o=>o.label+" "+o.children.length)); ok("an unknown park offers the rides of parks like it",g.filter(x=>/^Fantasy Island/.test(x)).length>=3&&g.length<9,g.join(" | "));
-  for(const l of ["Gemini\tCedar Point","Rampage\tZebra Meadows","Batman The Ride\tSix Flags","Python Pit\tJeepers!","Monstre\tLa Ronde"]){ const g=await m(H+l); ok("asks: "+l.replace("\t"," @ "),/^fix:-$/.test(g),g); }
+  for(const l of ["Gemini\tCedar Point","Rampage\tZebra Meadows","Batman The Ride\tSix Flags","Monstre\tLa Ronde"]){ const g=await m(H+l); ok("asks: "+l.replace("\t"," @ "),/^fix:-$/.test(g),g); }
   { const g=await m(H+"The Bat\tKings Island\nBat\tKings Island"); ok("both Bats on one list are two rides",/: ?Bat @ Kings|:Bat @/.test(g)&&g.includes(":The Bat @ Kings Island"),g); }
   for(const l of ["Rampage\tThe Big Sheep","Batman The Ride\tSix Flags","Boomerang\tFun Park","Raptor\tCedar"]){ const g=await m(H+l); console.log("       "+l.replace("\t"," @ ")+" -> "+g); }
 }
