@@ -1,0 +1,2 @@
+-- 780: Dragon Wagon at Fun Stop goes back on Parkerrr's list (Carter, 2026-12-29: "Wait put dragon wagon back cause you knew it").
+INSERT INTO rides (user_slug, coaster_id, d, added) SELECT 'idkparkere', c.id, NULL, strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM coasters c WHERE c.id = 6853 AND c.name = 'Dragon Wagon' AND c.park = 'Fun Stop' AND NOT EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = 'idkparkere' AND r.coaster_id = c.id);
