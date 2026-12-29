@@ -20,8 +20,8 @@ Record only coasters, only for a year the page is from (fair_lineups; sources go
 3. **Helm & Sons: site read 2026-12-29, nothing more there.** Fair pages (Tulare, Santa Clara, Napa, Mid-State 2026) give dates and hours but no rides.
    /rides lists the whole fleet without fairs; coasters: Gold Miner, Grand Prix (Zierer Flitzer), Olympic Bobsled, P.L.U.R., Wacky Worm. Not listed,
    so maybe sold: Crazy Mouse 1 and 2, Little Dipper, Dragon Wagon, Puppy Express, Raptor. Fair by year needs the fairs' own sites (item 2).
-4. **midwayoffun.com/events** (Brass Ring): empty in December ("no events available"). Look again in spring 2027. Its ride pages list a Go Gator and a
-   Bayern Kurve that we don't have for them (Dragon Wagon and Wacky Worm are in).
+4. **midwayoffun.com/events** (Brass Ring): empty in December ("no events available"). Look again in spring 2027. All four of
+   its coasters are in (759); the Go Gator's manufacturer (Joey Rose or Wisdom) is unknown.
 5. **butleramusements.com/events/N**: lists 2027 rides per fair; read again once each fair has run.
 
 web.archive.org is blocked in the cloud sessions and can't be added by update_environment (refused 2026-12-29). sanmateocountyfair.com,
