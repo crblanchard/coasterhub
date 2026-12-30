@@ -98,6 +98,9 @@ added (`mcp__Cloudflare_Developer_Platform__d1_database_query`, database
 live row beats guessing from a snapshot, and it is how the Chupacabra mess was
 finally diagnosed.
 
+If that tool is missing (it signed out 2026-12-30), use `mcp__Cloudflare__execute`: POST `/accounts/${accountId}/d1/database/<id>/query`
+with `{sql}`, reads and writes alike.
+
 **Writes work too, when Carter asks for them** (2026-10-17: "for the sql thing
 you can do it now right" — 037 and the Lightning Rod merge ran this way). The
 session's safety check refused a write made on my own initiative and refused a

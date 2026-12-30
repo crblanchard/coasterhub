@@ -41,6 +41,12 @@
   .msg{margin-top:12px;font-size:.88rem;min-height:1.2em}
   .msg.ok{color:var(--accent2)} .msg.bad{color:var(--bad)}
   .hint{color:var(--muted);font-size:.8rem;margin:-6px 0 14px}
+  /* Under a button, not a field: .hint's -6px tucked it beneath Create account
+     (Carter, 2026-12-30), and its links read as plain text. */
+  .hint.agree{margin:18px 0 0;line-height:1.6}
+  .hint.agree a{color:var(--accent2);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  /* Room for the 300px human check on a phone. */
+  @media (max-width:420px){ .pane{padding:20px} }
   /* Sign in / Create account, same switch as /log's mode toggle. */
   /* The pill itself is style.css's one switch (2026-11-21); here, full width. */
   .modesw{margin-bottom:18px;width:100%}
@@ -130,7 +136,7 @@
       <label for="up_pw">Password</label>
       <input id="up_pw" type="password" autocomplete="new-password" required>
       <p class="hint">Minimum 8 characters.</p>
-      <div id="up_human" style="margin-top:14px"></div>
+      <div id="up_human" style="margin:14px 0 8px"></div>
       <button class="primary" type="submit" id="up_go">Create account</button>
       <p class="hint agree">By creating an account you agree to the <a href="/terms">Terms of use</a> and <a href="/privacy">Privacy policy</a>.</p>
       <div class="msg bad" id="up_msg"></div>
