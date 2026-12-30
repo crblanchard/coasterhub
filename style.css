@@ -1749,6 +1749,9 @@ footer.site .storebadge img{height:30px}
   background-color:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--fg);cursor:pointer}
 .badgerow .acctmenu .ownrow button:hover{border-color:var(--accent2)}
 .badgerow .acctmenu .ownrow .acctunits{margin:2px 0 0;padding:2px 4px;font-size:.88rem}
+.acctmenu .acctlegal{display:flex;gap:16px;margin:0;padding:0 4px;font-size:.84rem;white-space:nowrap}
+.acctmenu .acctlegal a{padding:8px 0;color:var(--muted);text-decoration:none}
+.acctmenu .acctlegal a:hover{color:var(--fg);text-decoration:underline}
 /* The ft/m switch keeps its own small pills, not the menu's big buttons. */
 .badgerow .acctmenu .ownrow .acctunits button{padding:2px 8px;border-color:transparent;border-radius:999px;font-size:inherit;color:var(--muted)}
 .badgerow .acctmenu .ownrow .acctunits button.on{border-color:var(--line);color:var(--fg)}

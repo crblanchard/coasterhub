@@ -162,6 +162,8 @@
       // Feet or metres, the same switch as the footer's (Carter, 2026-12-01),
       // inside the menu's panel (2026-12-02: it sat loose beside it on a desktop).
       +   (window.CoasterHub && CoasterHub.unitsSwitch ? '<p class="acctunits">Units ' + CoasterHub.unitsSwitch() + '</p>' : '')
+      // The app has no footer in easy reach (Carter, 2026-12-30).
+      +   '<p class="acctlegal"><a href="/terms">Terms of use</a><a href="/privacy">Privacy policy</a></p>'
       + '</div>'
       + '</details>'
       + '<div class="msg" data-msg="out"></div>';
