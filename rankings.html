@@ -1089,7 +1089,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261229e"></script>
+<script src="/app.js?v=20261230a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -2007,7 +2007,8 @@ function renderRank(){
       // those are links (Carter, 2026-09-25), and the rest of the row closes it.
       if(a){ if(STATOPEN[id]) return; ev.preventDefault(); }
       // One open at a time (Carter, 2026-09-27): opening a row closes the rest.
-      var was=!!STATOPEN[id]; STATOPEN={}; MSTAT=0; if(!was) STATOPEN[id]=true; renderRank();
+      var was=!!STATOPEN[id]; STATOPEN={}; MSTAT=0; if(!was) STATOPEN[id]=true;
+      keepPut('.rrow[data-stat="'+id+'"]', renderRank);   // the one closing above must not pull this row away (Carter, 2026-12-30)
     });
   });
   // An open row's photo (Carter, 2026-11-24), at the top of its stats.
@@ -2047,7 +2048,7 @@ function renderRank(){
       var st=ev.target.closest('.rstats');
       if(st){ if(ev.target.closest('a')) return; MSTAT=0; renderRank(); return; }
       var mr=ev.target.closest('.mrow'); if(!mr) return;
-      var id=+mr.dataset.mid; MSTAT = MSTAT===id ? 0 : id; STATOPEN={}; renderRank();
+      var id=+mr.dataset.mid; MSTAT = MSTAT===id ? 0 : id; STATOPEN={}; keepPut('.mrow[data-mid="'+id+'"]', renderRank);
     });
   });
   el.querySelectorAll('[data-open]').forEach(function(r){
@@ -3783,8 +3784,9 @@ function srowToggles(root){
     var tog=row.querySelector('.stog'), who=row.querySelector('.who');
     // One open at a time (Carter, 2026-09-28), like every other coaster list.
     var flip=function(){ var open=tog.getAttribute('aria-expanded')==='true';
-      if(!open) Array.prototype.forEach.call(root.querySelectorAll('.stog[aria-expanded="true"]'), function(t){
-        t.setAttribute('aria-expanded','false'); var w=t.closest('.srow').querySelector('.who'); if(w) w.hidden=true; });
+      if(!open) CoasterHub.stayPut(function(){ return row; }, function(){
+        Array.prototype.forEach.call(root.querySelectorAll('.stog[aria-expanded="true"]'), function(t){
+          t.setAttribute('aria-expanded','false'); var w=t.closest('.srow').querySelector('.who'); if(w) w.hidden=true; }); });
       tog.setAttribute('aria-expanded', open?'false':'true'); who.hidden=open;
       // Its photo, the first time it opens (Carter, 2026-11-24).
       if(!open && !who.dataset.ph){ who.dataset.ph='1'; CoasterHub.photoInto(who, +row.dataset.k, {cls:'cxphoto', w:500, first:true}); CoasterHub.povInto(who, +row.dataset.k); }

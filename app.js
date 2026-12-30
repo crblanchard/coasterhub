@@ -4482,6 +4482,17 @@
     });
   }
 
+  // Opening a row closes the open one, and when that sat above it everything
+  // under it slid up: the row you tapped left the screen (Carter, 2026-12-30).
+  // el() is asked again after the change, for a list that redraws itself.
+  function stayPut(el, change) {
+    var a = el(), was = a && a.getBoundingClientRect().top;
+    change();
+    var b = el(); if (!a || !b) return;
+    var dy = b.getBoundingClientRect().top - was;
+    if (Math.abs(dy) >= 1) window.scrollBy({ top: dy, left: 0, behavior: "instant" });
+  }
+
   function openableCoasters(root, opts) {
     opts = opts || {};
     if (!root || root._openable) return;
@@ -4520,9 +4531,11 @@
       if (isOpen) { nx.parentNode.removeChild(nx); row.classList.remove("open"); return; }
       // One open at a time (Carter, 2026-09-27: "when you open one the other open
       // one automatically closes").
-      Array.prototype.forEach.call(root.querySelectorAll(".cx"), function (o) {
-        var pr = o.previousElementSibling; if (pr) pr.classList.remove("open");
-        o.parentNode.removeChild(o);
+      stayPut(function () { return row; }, function () {
+        Array.prototype.forEach.call(root.querySelectorAll(".cx"), function (o) {
+          var pr = o.previousElementSibling; if (pr) pr.classList.remove("open");
+          o.parentNode.removeChild(o);
+        });
       });
       row.classList.add("open");
       var id = Number(row.getAttribute("data-cid"));
@@ -5478,7 +5491,9 @@
   // bubble, hence the capture.
   if (typeof document !== "undefined") document.addEventListener("toggle", function (e) {
     var d = e.target; if (!d.matches || !d.matches("details.mdl") || !d.open) return;
-    Array.prototype.forEach.call(document.querySelectorAll("details.mdl[open]"), function (o) { if (o !== d) o.open = false; });
+    stayPut(function () { return d; }, function () {
+      Array.prototype.forEach.call(document.querySelectorAll("details.mdl[open]"), function (o) { if (o !== d) o.open = false; });
+    });
   }, true);
 
   // A "Rankings" section for any set of coasters — a maker, a model, a state
@@ -5941,8 +5956,10 @@
       e.preventDefault();
       var go = isOpen && e.target.closest("[data-href]");
       if (go) { location.href = go.getAttribute("data-href"); return; }
-      Array.prototype.forEach.call(el.querySelectorAll(".cx"), function (o) {
-        var pr = o.previousElementSibling; if (pr) pr.classList.remove("open"); o.parentNode.removeChild(o);
+      stayPut(function () { return row; }, function () {
+        Array.prototype.forEach.call(el.querySelectorAll(".cx"), function (o) {
+          var pr = o.previousElementSibling; if (pr) pr.classList.remove("open"); o.parentNode.removeChild(o);
+        });
       });
       if (isOpen) return;
       var r = st.rows[row.getAttribute("data-gid")]; if (!r) return;
@@ -6628,7 +6645,7 @@
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, placeLine: placeLine, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
-              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
+              riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, stayPut: stayPut, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.CoasterHub = api;
 })(typeof window !== "undefined" ? window : globalThis);
