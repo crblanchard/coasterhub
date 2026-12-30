@@ -666,28 +666,37 @@ function showParkPhotos(fresh){
   fetch('/api/park-photos?park='+encodeURIComponent(PARK)+(fresh?'&t='+Date.now():'')).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     var list=(j && j.photos) || [];
     box.classList.remove('ppwait'); box.innerHTML=''; box.hidden=true;
-    parkPhotoAdmin();
-    if(!list.length) return;
-    box.appendChild(CoasterHub.photoGallery(list, {w:960, cls:'pkgal', onEmpty:function(){ box.hidden=true; }}));
-    box.hidden=false;
+    parkPhotoAdmin(list.length);
+    if(list.length) drawParkPhotos(list);
   }).catch(function(){ if(box.classList.contains('ppwait')){ box.classList.remove('ppwait'); box.hidden=true; } });
 }
+function drawParkPhotos(list){
+  var box=$('parkphotos');
+  box.innerHTML='';
+  box.appendChild(CoasterHub.photoGallery(list, {w:960, cls:'pkgal', onEmpty:function(){ box.hidden=true; }}));
+  box.hidden=false;
+}
+// View photos, for everybody else (Carter, 2026-12-30: "operate the same way where
+// users can click and just see it change on their end"): the same grid, and a
+// click leads the photos with that one on this page only. Nothing is saved.
 // Change photo, for admins (Carter, 2026-11-26), as on a coaster's page: every
 // photo of the park as a thumbnail; a click makes it the lead one
 // (/api/park-photo-pick). "No photo" hides them, "Automatic" goes back to the scores.
 var PARK_ADMIN=null;
-function parkPhotoAdmin(){
+function parkPhotoAdmin(n){
   var box=$('cpadmin');
   (PARK_ADMIN || (PARK_ADMIN=CoasterHub.me().catch(function(){ return null; }))).then(function(a){
-    if(!a || !a.slug || box.dataset.ready) return;
+    // One photo or none is nothing to choose from.
+    var admin=!!(a && a.admin), view=!admin && n>1;
+    if((!(a && a.slug) && !view) || box.dataset.ready) return;
     box.dataset.ready='1'; box.hidden=false;
     // Upload photo for every rider signed in (Carter, 2026-12-13, from Keltan:
     // "upload a photo for a park instead of just a coaster"); Change photo
     // beside it for admins, as on a coaster's page.
-    box.innerHTML=(a.admin?'<button type="button" class="cpbtn" id="cpchange">Change photo</button> ':'')
-      +'<button type="button" class="cpbtn" id="cpup">Upload photos</button><div class="cpgrid" id="cpgrid" hidden></div>';
-    $('cpup').onclick=function(){ CoasterHub.uploadPhoto({ name: PARK, query: 'park='+encodeURIComponent(PARK) }); };
-    if(!a.admin) return;
+    box.innerHTML=(admin||view?'<button type="button" class="cpbtn" id="cpchange">'+(admin?'Change photo':'View photos')+'</button> ':'')
+      +(a && a.slug?'<button type="button" class="cpbtn" id="cpup">Upload photos</button>':'')+'<div class="cpgrid" id="cpgrid" hidden></div>';
+    if($('cpup')) $('cpup').onclick=function(){ CoasterHub.uploadPhoto({ name: PARK, query: 'park='+encodeURIComponent(PARK) }); };
+    if(!admin && !view) return;
     $('cpchange').onclick=function(){
       var g=$('cpgrid');
       if(!g.hidden){ g.hidden=true; return; }
@@ -699,10 +708,10 @@ function parkPhotoAdmin(){
         // render first, and they turn a burst of those away (429), so a grid of
         // thirteen lost eight. The stored size is already made and cached.
         var small=function(u){ return String(u||''); };
-        g.innerHTML='<div class="cpacts"><button type="button" class="cpbtn" data-pick="auto">Automatic</button><button type="button" class="cpbtn" data-pick="none">No photo</button>'
-          +'<span class="cpnote">'+ps.length+' photo'+(ps.length===1?'':'s')+(j&&j.pick==='none'?' &middot; hidden now':'')+' &middot; click one to lead with it</span></div>'
+        g.innerHTML='<div class="cpacts">'+(admin?'<button type="button" class="cpbtn" data-pick="auto">Automatic</button><button type="button" class="cpbtn" data-pick="none">No photo</button>':'')
+          +'<span class="cpnote">'+ps.length+' photo'+(ps.length===1?'':'s')+(admin&&j&&j.pick==='none'?' &middot; hidden now':'')+(admin?' &middot; click one to lead with it':'')+'</span></div>'
           +'<div class="cpthumbs">'+ps.map(function(p,i){
-            return '<button type="button" class="cpthumb'+(p.source==='upload'?' up':'')+(p.picked?' on':'')+'" data-i="'+i+'" title="'+esc((p.author||'')+' \u00b7 '+(p.license||''))+'">'
+            return '<button type="button" class="cpthumb'+(p.source==='upload'?' up':'')+((admin?p.picked:i===0)?' on':'')+'" data-i="'+i+'" title="'+esc((p.author||'')+' \u00b7 '+(p.license||''))+'">'
               +'<img src="'+esc(small(p.thumb||p.url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-alt="'+esc([p.thumb,p.url].filter(Boolean).join(' '))+'" onerror="CPIMG(this)">'+(p.source==='upload'?'<span class="cptag">'+esc(p.author||'Rider')+'</span>':'')+'</button>';
           }).join('')+'</div>';
         var save=function(url){
@@ -711,7 +720,12 @@ function parkPhotoAdmin(){
             .then(function(){ g.hidden=true; showParkPhotos(true); })
             .catch(function(e){ alert('Could not save: '+e.message); });
         };
-        Array.prototype.forEach.call(g.querySelectorAll('.cpthumb'), function(b){ b.onclick=function(){ save(ps[+b.getAttribute('data-i')].url); }; });
+        Array.prototype.forEach.call(g.querySelectorAll('.cpthumb'), function(b){ b.onclick=function(){
+          var i=+b.getAttribute('data-i');
+          if(admin) return save(ps[i].url);
+          g.hidden=true; drawParkPhotos([ps[i]].concat(ps.filter(function(p,k){ return k!==i; })));
+          Array.prototype.forEach.call(g.querySelectorAll('.cpthumb'), function(x){ x.classList.toggle('on', x===b); });
+          $('parkphotos').scrollIntoView({behavior:'instant', block:'nearest'}); }; });
         Array.prototype.forEach.call(g.querySelectorAll('[data-pick]'), function(b){ b.onclick=function(){ save(b.getAttribute('data-pick')==='none'?'none':null); }; });
       }).catch(function(){ g.innerHTML='<p class="cpnote">Could not load the photos.</p>'; });
     };
