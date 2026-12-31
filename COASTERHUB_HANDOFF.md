@@ -7758,3 +7758,11 @@ Busy Bee Coaster; Suoi Tien follows Carter's screenshot, with the closed Mini Ro
 2026-12-28: twelve of Bradley's credits moved to the right coaster (741): six parks from their own list, five older versions the printout's dates pointed to, and Alpen Blizzard merged into Fogo do Dragão (same ride, relaunched 2025-04-12). Total still 2,212. Primetime Carnival's Dragon Coaster stays undated (Carter: "Keep the date off dragon coaster").
 
 **A coaster's own state** (2026-12-29): Carowinds sits on the NC/SC line, so `OWN_PLACE` in app.js gives nine of its coasters South Carolina by station (Carter's list; Flying Super Saturator and White Lightnin' unsure, left NC). Use `CoasterHub.regionOf(c, parks)` for where a COASTER is, never `parks[c.park].region`. A bare `US` region no longer counts as its own country. Showmen left as US: Butch Van Hull, Jeepers, Track Family Fun Park (746).
+
+## 2026-12-31: old and new versions of a rebuilt coaster
+
+Carter: GhostRider, Hulk "can be totally separate entries but linked to each other"; Tremors (658/8152) "so similar it should be
+counted as the same coaster but people can rank as two credits if they want. Maybe thunder mountain is the same way"; Fire In The
+Hole "should be totally separate". Built: the link (coaster.html, a list of [old, new] ids; Disneyland's Space Mountain too).
+Not built, awaiting Carter's go-ahead: one entry, 1 credit by default with a switch to 2, for Tremors and both US Big Thunders
+(maybe Alpenexpress Enzian). Proposed: riders who already hold both start on 2, so nobody's total drops.
