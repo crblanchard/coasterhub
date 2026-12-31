@@ -695,7 +695,31 @@
   // wherever it is listed, and counts like any other (Carter, 2026-12-25: "I'd say
   // 611 not 610+1"). By id, because several pages build their own copy of a coaster.
   var BONUS = {};
-  function bonusTag(c) { return c && (c.optional || BONUS[c.id != null ? c.id : c.c]) ? ' <span class="bonus" role="img" aria-label="Bonus credit" title="Bonus credit">+</span>' : ''; }
+  function bonusTag(c) { return c && (c.optional || BONUS[c.id != null ? c.id : c.c]) ? ' <span class="bonus" role="img" aria-label="Bonus credit">+</span>' : ''; }
+  // Hover or tap the + and it says what it is (Carter, 2026-12-31: "click on the plus or at least hover so
+  // you can see that 'Bonus credit' language"). One bubble for the page; the tap stops there, so it never opens the row.
+  (function () {
+    if (typeof document === "undefined" || !document.addEventListener) return;
+    var tip = null, off = 0;
+    function hide() { clearTimeout(off); if (tip) { tip.remove(); tip = null; } }
+    function show(el, ms) {
+      hide();
+      tip = document.createElement("div"); tip.className = "bonustip"; tip.setAttribute("role", "status"); tip.textContent = "Bonus credit";
+      (el.closest("dialog") || document.body).appendChild(tip);
+      var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, up = r.top - h - 8;
+      tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8)) + "px";
+      tip.style.top = (up > 8 ? up : r.bottom + 8) + "px";
+      if (ms) off = setTimeout(hide, ms);
+    }
+    var at = function (e) { return e.target && e.target.closest ? e.target.closest(".bonus") : null; };
+    document.addEventListener("click", function (e) {
+      var el = at(e); if (!el) return hide();
+      e.preventDefault(); e.stopPropagation(); show(el, 2500);
+    }, true);
+    document.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") { var el = at(e); if (el) show(el); } });
+    document.addEventListener("pointerout", function (e) { if (e.pointerType === "mouse" && at(e)) hide(); });
+    addEventListener("scroll", hide, { passive: true, capture: true });
+  })();
   function fetchCoasters() { return shared("coasters", "/api/coasters", "/coasters.json").then(markClosing).then(function (l) { if (l && l.coasters) { COASTERS_SEEN = l.coasters; FAIRS_SEEN = l; l.coasters.forEach(function (c) { if (c.optional) BONUS[c.id] = 1; }); } return l; }); }
   // "Closing soon" in red, for any status spot (see markClosing).
   var CLOSING_SOON = '<span class="stat soon" style="color:var(--bad)">Closing soon</span>';
@@ -6567,7 +6591,7 @@
       var row = function (h, i) {
         return '<a class="srchrow' + (h.gone ? " gone" : "") + '" role="option" href="' + searchEsc(h.h) + '"'
           + ' data-t="' + searchEsc(h.t) + '" data-sub="' + searchEsc(h.sub || "") + '" data-k="' + searchEsc(h.k) + '">'
-          + '<span class="st"><b>' + searchEsc(h.t) + (h.bonus ? ' <span class="bonus" role="img" aria-label="Bonus credit" title="Bonus credit">+</span>' : '') + '</b><span>' + searchEsc(h.sub)
+          + '<span class="st"><b>' + searchEsc(h.t) + (h.bonus ? ' <span class="bonus" role="img" aria-label="Bonus credit">+</span>' : '') + '</b><span>' + searchEsc(h.sub)
           + (h.was ? ' <i class="srchtag">formerly ' + searchEsc(h.was) + '</i>' : '')
           + (h.runs ? ' <i class="srchtag">operates ' + searchEsc(h.runs) + '</i>' : '')
           + (h.moved ? ' <i class="srchtag">now ' + searchEsc(h.moved) + '</i>' : '')
