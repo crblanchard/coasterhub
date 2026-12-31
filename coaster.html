@@ -267,8 +267,6 @@
   div.modesw.sidepick.many{display:grid;grid-template-columns:1fr 1fr;border-radius:22px}
   div.modesw.sidepick[hidden]{display:none}
   .sidepick small{font-size:.86em;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .youcard .yver{gap:18px;cursor:default}
-  .youcard .yver label{display:inline-flex;align-items:center;gap:7px;min-height:32px;cursor:pointer;color:var(--fg)}
   .youcard .ydbl input{width:16px;height:16px;margin:0;accent-color:var(--accent2);flex:none;cursor:pointer}
   /* A phone: "You" on top, the numbers in one row, Log across the bottom
      (Carter, 2026-11-21: "Formatting is weird on mobile coaster page"). */
@@ -353,7 +351,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261231a"></script>
+<script src="/app.js?v=20261231b"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('coaster');
@@ -365,7 +363,7 @@ function $(id){return document.getElementById(id);}
 var seg=location.pathname.match(/^\/park\/([^\/]+)\/([^\/]+)/)||[];
 var PSLUG=decodeURIComponent(seg[1]||'').toLowerCase();
 var CSLUG=decodeURIComponent(seg[2]||'').toLowerCase();
-var C=null, LIST=null, ROWS=[], VER=null;
+var C=null, LIST=null, ROWS=[], VER=null, PARKS={}, TABS=[];
 // The old and new rows of a rebuilt coaster (785: `ver` is the new one's id on both), or null.
 function versionsOf(c){
   if(!c.ver) return null;
@@ -392,16 +390,46 @@ function fail(e){
 }
 
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function(res){
-  LIST=res[0];
-  var parks=res[1];
-  C=CoasterHub.findCoaster(LIST, PSLUG, CSLUG);
-  if(!C) return notFound();
+  LIST=res[0]; PARKS=res[1];
+  var c=CoasterHub.findCoaster(LIST, PSLUG, CSLUG) || pairAt(PSLUG, CSLUG);
+  if(!c) return notFound();
+  // The side you were on, when this is a reload or Back.
+  var was=history.state && +history.state.side, t=tabsOf(CoasterHub.rideHome(LIST.coasters, c));
+  if(was && location.pathname===t.href) t.forEach(function(x){ if(x[0].id===was) c=x[0]; });
+  show(c);
+}).catch(fail);
+
+// The sides of a racing set or the versions of a rebuilt coaster, [[coaster, label, years]], with
+// the one address they share (Carter, 2026-12-31: "With one url for both -- same for racing
+// coasters"): the new version's, or the set's plain name. Empty for any other coaster.
+function tabsOf(c){
+  var ver=versionsOf(c), out=[];
+  if(ver){ out=[[ver.old,'Old',ver.years(ver.old)],[ver.now,'New',ver.years(ver.now)]]; out.name=ver.now.name; out.href=CoasterHub.coasterHref(ver.now); return out; }
+  var fams=CoasterHub.racingFamilies(LIST.coasters.filter(function(x){ return x.park===c.park; })), fam=fams[c.id];
+  if(!fam) return out;
+  out=LIST.coasters.filter(function(x){ return fam.ids.indexOf(x.id)>=0; }).map(function(x){ return [x,fams[x.id].side,'']; })
+    .sort(function(x,y){ return x[1]==='Left'?-1:y[1]==='Left'?1:x[1].localeCompare(y[1]); });
+  out.name=fam.name; out.href=CoasterHub.coasterHref(fam.name, c.park);
+  return out;
+}
+// /park/<park>/<set's plain name>: its first side.
+function pairAt(ps, cs){
+  var fams=CoasterHub.racingFamilies(LIST.coasters.filter(function(x){ return CoasterHub.slugify(x.park)===ps; }));
+  var hit=LIST.coasters.filter(function(x){ return fams[x.id] && CoasterHub.slugify(fams[x.id].name)===cs; })[0];
+  return hit ? tabsOf(hit)[0][0] : null;
+}
+// Draws the page for one coaster. Called again by the switch, in place: what loads later keeps
+// showing the last side's until its own arrives, and an answer for a side you left is dropped
+// (each checks C), so nothing blinks or crosses over.
+function show(c){
+  var parks=PARKS;
+  C=c;
   // A relocated ride is ONE page, its home's (Carter, 2026-09-26: "pandemonium
   // at sfdk page disappears and link redirects to joker"). An old row's
   // address resolves, then the canonical URL below corrects itself to the
   // home's, the same way a rename heals. ROWS is every row of the ride, the
   // home first, then oldest to newest.
-  C=CoasterHub.rideHome(LIST.coasters, C);
+  C=c=CoasterHub.rideHome(LIST.coasters, C);
   ROWS=[C].concat(CoasterHub.sameRideRows(LIST.coasters, C));
   VER=versionsOf(C);
 
@@ -413,14 +441,17 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // replaceState, not location.replace: the page is already drawn from the
   // right row, so reloading to change the address bar would be a round trip
   // for nothing. The address it arrived on does not go in the back stack.
-  var canon=CoasterHub.coasterHref(C);
-  if(canon!==location.pathname) history.replaceState(null,'',canon+location.search+location.hash);
+  TABS=tabsOf(C);
+  var canon=TABS.href||CoasterHub.coasterHref(C), from=location.pathname+location.search;
+  if(canon!==location.pathname || TABS.href) history.replaceState(TABS.href?Object.assign({}, history.state, {side:C.id}):null,'',canon+location.search+location.hash);
+  // The swipe-back picture is kept by address (app.js notePrev), so it moves with it.
+  try{ var pv=sessionStorage.getItem('ch_prev_'+from); if(pv && from!==location.pathname+location.search) sessionStorage.setItem('ch_prev_'+location.pathname+location.search, pv); }catch(e){}
   // The Worker may have written one already (worker.js withPreview); one tag, this address.
   var link=document.querySelector('link[rel="canonical"]')||document.head.appendChild(document.createElement('link'));
   link.rel='canonical'; link.href='https://coasterhub.org'+canon;
 
   var meta=Object.assign({}, parks[C.park]); meta.region=CoasterHub.regionOf(C, parks); meta.city=CoasterHub.townOf(C, parks);   // its own state at a park on a state line
-  document.querySelector('.hero h1').textContent=C.name;
+  document.querySelector('.hero h1').textContent=TABS.name||C.name;
   // Held places while the photo and your card load, so the page does not jump
   // (Carter, 2026-11-26): an empty photo frame, and the You card's height when
   // you are probably signed in. Both are let go if nothing comes.
@@ -433,7 +464,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   showPhoto(C);
   showPov(C);
   showNotes(C);
-  document.title=C.name+' — '+C.park+' — Coaster Hub';
+  document.title=(TABS.name||C.name)+' — '+C.park+' — Coaster Hub';
   // "Coaster · Cedar Point", as every database page reads (critique, 2026-10-02).
   CoasterHub.kindLine($('hero_sub'), 'Coaster', CoasterHub.parkName(C.park), CoasterHub.parkHref(C.park));
   // Then its country (or state), which is what the trail used to add.
@@ -446,41 +477,32 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // Former names: the whole reason an old link still works, so the page says so
   // rather than silently showing a name the reader did not ask for.
   var was=CoasterHub.formerNames(LIST, C.id, C.name);
+  $('former').style.display='none';
   if(was.length){
     $('former').innerHTML='Formerly '+was.map(function(w){ return '<b>'+esc(w)+'</b>'; }).join(', ')+'.';
     $('former').style.display='block';
   }
 
   // One page for a racing pair or a rebuilt coaster (Carter, 2026-12-31: "there will be a toggle
-  // to flip between old and new ... They won't have separate pages at all is the goal", "racing
-  // coasters should start to show this way too"): one name, and a switch between the sides or
-  // versions. Each keeps its own address, so an old link opens the page on that side;
-  // replace(), so Back leaves the coaster instead of flipping it.
-  var fam=CoasterHub.racingFamilies(LIST.coasters.filter(function(x){ return x.park===C.park; }))[C.id], tabs=[];
-  if(VER) tabs=[[VER.old,'Old',VER.years(VER.old)],[VER.now,'New',VER.years(VER.now)]];
-  else if(fam) tabs=fam.ids.map(function(id){ return LIST.coasters.filter(function(x){ return x.id===id; })[0]; }).filter(Boolean)
-    .map(function(x){ return [x,CoasterHub.racingFamilies(LIST.coasters.filter(function(o){ return fam.ids.indexOf(o.id)>=0; }))[x.id].side,'']; })
-    .sort(function(x,y){ return x[1]==='Left'?-1:y[1]==='Left'?1:x[1].localeCompare(y[1]); });
-  if(tabs.length>1){
-    document.querySelector('.hero h1').textContent=VER?VER.now.name:fam.name;
-    $('sidepick').innerHTML=tabs.map(function(t){ var on=t[0].id===C.id; return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-v="'+t[0].id+'">'+esc(t[1])+(t[2]?' <small>'+esc(t[2])+'</small>':'')+'</button>'; }).join('');
-    $('sidepick').classList.toggle('many',tabs.length>3 || (tabs.length>2 && tabs.some(function(t){ return t[1].length>9; })));
-    $('sidepick').hidden=false;
-    var nav=document.querySelector('header.nav'), navh=function(){ if(nav) $('sidepick').style.setProperty('--navh', nav.offsetHeight+'px'); };
+  // to flip between old and new ... They won't have separate pages at all is the goal"): one name,
+  // one address and a switch that redraws the page in place, sliding the way you went. An old
+  // link to one side opens the page on that side.
+  if(TABS.length>1){
+    var sp=$('sidepick'), tabs=TABS;
+    sp.innerHTML=tabs.map(function(t){ var on=t[0].id===C.id; return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-v="'+t[0].id+'">'+esc(t[1])+(t[2]?' <small>'+esc(t[2])+'</small>':'')+'</button>'; }).join('');
+    sp.classList.toggle('many',tabs.length>3 || (tabs.length>2 && tabs.some(function(t){ return t[1].length>9; })));
+    sp.hidden=false;
+    var nav=document.querySelector('header.nav'), navh=function(){ if(nav) sp.style.setProperty('--navh', nav.offsetHeight+'px'); };
     navh(); window.onresize=navh;
-    // Flipped from further down: come back to the same height, once the page is long enough
-    // (the cards fill in as they load). Touching the page yourself ends it.
-    var flip=''; try{ flip=sessionStorage.getItem('ch_flip')||''; sessionStorage.removeItem('ch_flip'); }catch(err){}
-    if(+flip.split(':')[0]===C.id && +flip.split(':')[1]>0){
-      var fy=+flip.split(':')[1], tries=0, off=false, stop=function(){ off=true; };
-      ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){ addEventListener(ev,stop,{once:true,passive:true}); });
-      (function back(){ if(off) return; scrollTo({top:fy,behavior:'instant'}); if(Math.abs(pageYOffset-fy)>2 && ++tries<30) setTimeout(back,100); })();
-    }
-    $('sidepick').onclick=function(e){
+    sp.onclick=function(e){
       var b=e.target.closest('button'); if(!b || b.classList.contains('on')) return;
-      $('sidepick').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
-      try{ sessionStorage.setItem('ch_flip', b.getAttribute('data-v')+':'+Math.round(pageYOffset)); }catch(err){}
-      location.replace(CoasterHub.coasterHref(tabs.filter(function(t){ return String(t[0].id)===b.getAttribute('data-v'); })[0][0]));
+      var at=function(id){ return tabs.map(function(t){ return t[0].id; }).indexOf(id); }, to=at(+b.getAttribute('data-v')), dir=to>at(C.id)?1:-1;
+      show(tabs[to][0]);
+      var on=sp.querySelector('.on'); if(on) on.focus({preventScroll:true});
+      if(!sp.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      Array.prototype.slice.call($('ui').children).concat($('more_wrap')).forEach(function(el){
+        if(el!==sp && el.tagName!=='SCRIPT') el.animate([{transform:'translateX('+(dir*56)+'px)',opacity:.25},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});
+      });
     };
   }
 
@@ -488,6 +510,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // (Carter, 2026-09-26: "Joker - Six Flags Mexico (2013-)", "Pandemonium - Six
   // Flags Discovery Kingdom (2008-2012)"). The home is where it is now, so it
   // leads; the rest go by when they opened.
+  $('reloc_wrap').style.display='none';
   if(ROWS.length>1){
     var yr=function(x){ return x.opened?String(x.opened).slice(0,4):(x.yr?String(x.yr):''); };
     var hist=[C].concat(ROWS.slice(1).sort(function(a,b){ return yr(b).localeCompare(yr(a)); }));
@@ -541,14 +564,16 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   });
   if(S.type) kind.push('<span class="dim">'+esc(S.type)+'</span>');
   $('kindline').innerHTML=kind.join(' ');
-  if(!facts.length) $('factline').style.display='none';
-  if(!kind.length) $('kindline').style.display='none';
-  if(!facts.length && !kind.length && $('former').style.display==='none') $('facts').style.display='none';
+  $('factline').style.display=facts.length?'':'none';
+  $('kindline').style.display=kind.length?'':'none';
+  $('facts').style.display=!facts.length && !kind.length && $('former').style.display==='none'?'none':'';
   // The categories it is in (Carter, 2026-12-09): "Category: Batman clones",
   // the category's own name, plural and all. Clones fetched on their own so
   // a failure costs this line and nothing else.
   fetch('/api/clones').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if(C!==c) return;
     var ids=ROWS.map(function(x){ return x.id; });
+    $('catline').style.display='none';
     var gs=((j&&j.groups)||[]).filter(function(g){ return (g.ids||[]).some(function(id){ return ids.indexOf(id)>=0; }); });
     if(!gs.length) return;
     $('catline').innerHTML=(gs.length>1?'Categories: ':'Category: ')+gs.map(function(g){ return '<a class="catlink" href="/category/'+esc(CoasterHub.slugify(g.name))+'">'+esc(g.name)+'</a>'; }).join(', ');
@@ -573,7 +598,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   }
   // The ride's paint, steel or wood (2026-11-20).
   $('chero').classList.add('tp');
-  if(S.type==='Wood') document.body.classList.add('tp-wd');
+  document.body.classList.toggle('tp-wd', S.type==='Wood');
   // Just the numbers (Carter, 2026-11-20: "take out all gauges it's weird to
   // compare random coaster to fastest in the world"); the #N flag still marks
   // a top-10 one.
@@ -585,7 +610,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   if(S.dur!=null) stats.push(card('Ride time',dur(S.dur),'',''));
   // No Laps until there is a standard for them (Carter, 2026-09-28).
   $('specs').innerHTML=stats.join('');
-  if(gone) $('specs').classList.add('gone');
+  $('specs').classList.toggle('gone', gone);
 
   $('loading').style.display='none';
   $('ui').style.display='block';
@@ -598,7 +623,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   riders().catch(function(e){ console.error(e); });
   rankings().catch(function(e){ console.error(e); });
   more(S).catch(function(e){ console.error(e); });
-}).catch(fail);
+}
 
 function card(label,v,unit,viz,flag){
   return '<div class="sc"><span class="lbl">'+esc(label)+'</span><span class="v">'+esc(String(v))+(unit?'<small>'+esc(unit)+'</small>':'')+'</span>'+(viz||'')+(flag||'')+'</div>';
@@ -645,8 +670,10 @@ function face(slug,name){
 // Where it sits in everyone's rankings: on how many lists, the average place,
 // yours, and a chip per rider with their place (Carter, 2026-10-01).
 function rankings(){
+  var c=C;
   return Promise.all([CoasterHub.fetchAllRankings(), CoasterHub.fetchUsers().catch(function(){ return null; }),
                       CoasterHub.you().catch(function(){ return null; }), CoasterHub.globalTally()]).then(function(r){
+    if(C!==c) return;
     var lists=r[0]||[], me=r[2], GT=r[3]||{}, ids={}, byId={};
     ROWS.forEach(function(x){ ids[x.id]=1; });
     LIST.coasters.forEach(function(x){ byId[x.id]=x; });
@@ -671,6 +698,7 @@ function rankings(){
     var mine=me ? who.filter(function(x){ return x.slug===me.slug; })[0] : null;
     // Ranked only as the other version, and counted as two: not this one's place.
     youLine(me, mine && VER && me.rank[VER.other.id] && !me.rank[C.id] && !(me.ones||[]).some(function(p){ return p.indexOf(C.id)>=0; }) ? null : mine);
+    $('rank_wrap').hidden=true;
     if(!who.length) return;
     $('rank_wrap').innerHTML='<div class="sect">Rankings</div><p class="rsum">'
       +(gpos?'<a href="/rankings" style="color:inherit;text-decoration:none">Global <b>#'+gpos+'</b> of '+gof+'</a> · ':'')
@@ -692,11 +720,16 @@ function rankings(){
 var FLOORLESS={ 110:'2015', 37:'2017', 182:'2019' };
 function rodeBoth(m){ var y=FLOORLESS[C.id]; return !!m && (!!m.loose || !y || (!!m.first && m.first<y && m.last>=y)); }
 // Rides on this version alone, dated on both sides of the rebuild (undated ones stay put).
-function splits(m, at){
-  at=at||C;
-  var cut=VER.now.opened||''; if(!m || !m.days || cut.length<10 || cut<=String(VER.old.closed||'')) return false;
-  var off=m.days.filter(function(d){ return at===VER.now ? d<cut : d>=cut; }).length;
-  return off>0 && off<m.n;
+function splits(m){ var off=wrongSide(m, C); return off>0 && off<m.n; }
+// How many of these rides are dated on the other version's side of the rebuild.
+function wrongSide(m, at){
+  var cut=VER.now.opened||''; if(!m || !m.days || cut.length<10 || cut<=String(VER.old.closed||'')) return 0;
+  return m.days.filter(function(d){ return at===VER.now ? d<cut : d>=cut; }).length;
+}
+// Your rides by version, [old, new]: the dates decide, an undated ride counts where it was logged.
+function sides(me){
+  var o=me.rides[VER.old.id], n=me.rides[VER.now.id], a=wrongSide(o,VER.old), b=wrongSide(n,VER.now);
+  return [(o?o.n:0)-a+b, (n?n.n:0)-b+a];
 }
 // Your verdict on this ride, under the facts: your place in your ranking and
 // your rides, or "Not ridden yet" with a real button to add it.
@@ -745,22 +778,10 @@ function youLine(me, mine){
     // with rides on both, or with dates on both sides of the rebuild on one of them (ticking
     // then puts each dated ride on its own version: worker setVersions).
     var vo=VER&&me.rides[VER.other.id];
-    // Which versions you have ridden (Carter, 2026-12-31: "a checkbox thing even on new/old
-    // about check both"). Ticking the second keeps it one credit until the box under it is ticked.
-    if(VER && (r || vo)){
-      yc.insertAdjacentHTML('beforeend','<div class="ydbl yver" role="group" aria-label="Versions you have ridden"><span>Ridden</span>'
-        +[[VER.old,'Old'],[VER.now,'New']].map(function(v){ return '<label><input type="checkbox" data-v="'+v[0].id+'"'+(me.rides[v[0].id]?' checked':'')+'> '+v[1]+'</label>'; }).join('')+'</div>');
-      yc.querySelectorAll('.yver input').forEach(function(b){ b.onchange=function(){
-        var x=+b.getAttribute('data-v')===VER.now.id?VER.now:VER.old, y=x===VER.now?VER.old:VER.now, m=me.rides[x.id], back=function(){ b.checked=!!m; b.disabled=false; };
-        b.disabled=true;
-        // Dates on both sides already: they say which ride was which. Otherwise add one there.
-        (m ? CoasterHub.confirmRemove(x, me.slug, m.n)
-          : splits(me.rides[y.id], y) ? CoasterHub.setVersions(me.slug, x.id, true).then(function(){ return CoasterHub.setVersions(me.slug, x.id, false); })
-          : CoasterHub.confirmAdd(x, me.slug, {again:true}).then(function(ok){ return ok && CoasterHub.setVersions(me.slug, x.id, false); }))
-          .then(function(ok){ if(ok) location.reload(); else back(); })
-          .catch(function(e){ back(); CoasterHub.toast(String(e.message||'Could not save')); });
-      }; });
-    }
+    // Counted as one, your rides show as the new version's everywhere else (CoasterHub.asCounted);
+    // here a line says which side of the rebuild they fall on (Carter, 2026-12-31).
+    var vs=r&&VER&&!(vo&&!one)?sides(me):null;
+    if(vs && vs[0] && vs[1]) yc.insertAdjacentHTML('beforeend','<span class="yopt">'+vs[0]+' on the old version \u00b7 '+vs[1]+' on the new</span>');
     if(r && VER && me.rides[C.id] && (vo || splits(me.rides[C.id]))){
       yc.insertAdjacentHTML('beforeend','<label class="ydbl" title="Counted as two, each version is its own credit. You can rank them separately either way.">'
         +'<input type="checkbox" id="verbox"'+(vo&&!one?' checked':'')+'><span>Count the old and new versions as two credits?</span></label>');
@@ -818,9 +839,11 @@ function plural(m){ return /(^|\s)Coaster$/.test(m) ? m+'s' : m+' coasters'; }
 // More of the same model, and more at the same park, as the site's one row,
 // operating first (the standing rule for lists inside a park or model page).
 function more(S){
+  var c=C;
   return CoasterHub.you().catch(function(){ return null; }).then(function(me){
+    if(C!==c) return;
     var mine=me ? me.rides : null, cs=LIST.coasters, skip={};
-    ROWS.forEach(function(x){ skip[x.id]=1; });
+    ROWS.concat(TABS.map(function(t){ return t[0]; })).forEach(function(x){ skip[x.id]=1; });
     var key=function(x){ return CoasterHub.rideKey(x); }, seen={};
     function pick(test){
       return cs.filter(function(x){
@@ -850,6 +873,7 @@ function more(S){
     var at=pick(function(x){ return x.park===C.park; });
     if(at.length) html+='<div class="sect morehd"><span>More at <a href="'+esc(CoasterHub.parkHref(C.park))+'">'+esc(CoasterHub.parkName(C.park))+'</a></span><a href="'+esc(CoasterHub.parkHref(C.park))+'">Park page &rarr;</a></div>'
       +fold(at, 5, function(x){ return CoasterHub.coasterRow(x,{mine:mine, add:true, ctx:'model'}); });
+    $('more_wrap').hidden=true;
     if(html){
       $('more_wrap').innerHTML=html; $('more_wrap').hidden=false;
       // Rows open in place, as on every other page (critique, 2026-10-02).
@@ -869,6 +893,7 @@ function more(S){
 // rider who rode it at both is on both.
 var CAP=12;
 function riders(){
+  var c=C;
   return Promise.all([
     // Who has ridden these rows, in one request (2026-09-28) — it used to
     // read every rider's whole log, one request each.
@@ -879,6 +904,7 @@ function riders(){
     CoasterHub.fetchUsers().catch(function(){ return null; }),
     CoasterHub.loadFriends().catch(function(){ return null; })
   ]).then(function(res){
+    if(C!==c) return;
     var all=res[0], me=res[1];
     // Your ranking of the ride: the best-placed of its rows in your list.
     var rank=0;
@@ -903,6 +929,7 @@ function riders(){
     // nobody else has ridden it either.
     // Not ridden: the "+ Add" under the title says so now (2026-10-01), so no
     // "You · none" chip here as well.
+    $('who_wrap').style.display='none';
     if(!shown.length) return;
     var moved=ROWS.length>1, ranked=false;
     var chip=function(p, isMe, row){
@@ -978,6 +1005,8 @@ function riders(){
 // privacy-enhanced youtube-nocookie one) only once it is tapped.
 function showPov(c){
   fetch('/api/coaster-pov?v=3&id='+encodeURIComponent(c.id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if(C!==c) return;
+    $('pov_wrap').hidden=true; $('pov_wrap').innerHTML='';
     var p=j && j.pov; if(!p || !/^[A-Za-z0-9_-]{11}$/.test(p.video||'')) return;
     var w=$('pov_wrap');
     w.innerHTML='<div class="sect">POV</div>'
@@ -995,13 +1024,14 @@ function showPhoto(c, fresh){
   // Every photo, to swipe through (Carter, 2026-11-25), the chosen one first.
   // fresh: straight after Change photo, past any cached answer.
   fetch('/api/coaster-photo?many=1&id='+encodeURIComponent(c.id)+(fresh?'&t='+Date.now():'')).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if(C!==c) return;
     var list=(j && (j.photos || (j.photo ? [j.photo] : []))) || [];
     photoAdmin(c, list.length);
     CoasterHub.fixLine($('fixline'), { name: c.name, coaster_id: c.id });
     var fig=$('cphoto');
     fig.classList.remove('cpwait');
     drawPhotos(list);
-  }).catch(function(){ var f=$('cphoto'); if(f && f.classList.contains('cpwait')){ f.classList.remove('cpwait'); f.hidden=true; } });
+  }).catch(function(){ if(C!==c) return; var f=$('cphoto'); if(f && !f.classList.contains('cpwait')) drawPhotos([]); if(f && f.classList.contains('cpwait')){ f.classList.remove('cpwait'); f.hidden=true; } });
 }
 function drawPhotos(list){
   var fig=$('cphoto');
@@ -1030,6 +1060,8 @@ function CPIMG(im){
 function photoAdmin(c, n){
   var box=$('cpadmin');
   (PHOTO_ADMIN || (PHOTO_ADMIN=CoasterHub.me().catch(function(){ return null; }))).then(function(a){
+    if(C!==c) return;
+    box.hidden=true;
     // One photo or none is nothing to choose from.
     var admin=!!(a && a.admin), view=!admin && n>1;
     if(!(a && a.slug) && !view) return;
@@ -1084,6 +1116,8 @@ function uploadPhoto(c){ CoasterHub.uploadPhoto({ name: c.name, query: 'id='+enc
 // admins get them for now; /api/notes decides who sees what.
 function showNotes(c){
   fetch('/api/notes?id='+encodeURIComponent(c.id),{credentials:'same-origin'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if(C!==c) return;
+    $('cnotes').hidden=true;
     var ns=(j && j.notes) || []; if(!ns.length) return;
     var internal=ns.some(function(n){ return !n.public; });
     $('cnotes').innerHTML='<div class="sect">Notes'+(internal?' <small class="cnwho">(only visible to admins)</small>':'')+'</div><ul>'+ns.map(function(n){

@@ -222,7 +222,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261231a"></script>
+<script src="/app.js?v=20261231b"></script>
 <script src="/profile-edit.js?v=20261230a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -345,13 +345,13 @@ return Promise.all([
     FAIRS=slug ? CoasterHub.fairIndex(logs[0]&&logs[0].fairs) : {};
     LOG=[];
     logs.forEach(function(log){
-      var seen={}, repeats=false, K=CoasterHub.foldKey(log);
+      var seen={}, repeats=false, K=CoasterHub.foldKey(log), as=CoasterHub.asCounted(Object.assign({},byId), log);
       log.rides.forEach(function(r){ var k=K(byId[r.c])||r.c; if(seen[k]) repeats=true; seen[k]=1; });
       log.rides.forEach(function(r){
         // The coaster's OWN dates, not the rider's: when it opened and, if it
         // is gone, when it closed. `yr` is the opening year where the full
         // date is not known, so fall back to it rather than showing nothing.
-        var row=shape(byId[r.c]||{}, r.c);
+        var row=shape(as[r.c]||{}, r.c);
         row.i=r.i; row.d=r.d||null; row.a=r.d?null:r.a||null; row.w=row.d||row.a;   // when: a day, or just '2019' / '2019-06'
         row.rider=log.user; row.rep=repeats;
         // The credit key: a relocated ride's rows share one, so riding it at

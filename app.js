@@ -163,6 +163,13 @@
     ((x && x.ones) || []).forEach(function (p) { m[p[0]] = p[1]; });
     return function (c) { var k = rideKey(c); return m[k] || k; };
   }
+  // Every coaster by id as this rider counts it: an old version folded into the new one reads as
+  // the new one (Carter, 2026-12-31: "default to new and show them all as rides on new in other
+  // spots on the website"). It keeps its own id, so editing a ride still finds its row.
+  function asCounted(byId, x) {
+    ((x && x.ones) || []).forEach(function (p) { if (byId[p[0]] && byId[p[1]]) byId[p[0]] = Object.assign({}, byId[p[1]], { id: p[0] }); });
+    return byId;
+  }
   // How Global lists it: old and new versions most people count once (`ver1`: Tremors, Big
   // Thunder) are one coaster there, under the new one (Carter, 2026-12-31). GhostRider's are two.
   function globalKey(c) { return c && c.ver1 ? c.ver : rideKey(c); }
@@ -227,6 +234,7 @@
   function computeStats(coasters, parks, userInput) {
     var byId = {};
     coasters.forEach(function (c) { byId[c.id] = c; });
+    asCounted(byId, userInput);
     // A relocated ride is one credit ridden in two places (023-same-ride.sql):
     // every count below is by CREDIT KEY — `same`, the set's home id, or the
     // coaster's own id. Where it was ridden (parks, regions, the day log) still
@@ -6677,7 +6685,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, placeLine: placeLine, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, foldKey: foldKey, globalKey: globalKey, setVersions: setVersions, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, foldKey: foldKey, asCounted: asCounted, globalKey: globalKey, setVersions: setVersions, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, stayPut: stayPut, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

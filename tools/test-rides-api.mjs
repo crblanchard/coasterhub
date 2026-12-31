@@ -4274,6 +4274,35 @@ async function main() {
     check("removing the credit removes it for good", has(89) === "" && rows(db, "SELECT * FROM swapped_rides WHERE user_slug='cole' AND coaster_id=89").length === 0, has(89));
   }
 
+  // A racing set or an old/new pair is one page with one address (Carter, 2026-12-31).
+  {
+    const db = freshDb();
+    try { db.exec("ALTER TABLE coasters ADD COLUMN ver INTEGER"); } catch { /* there already */ }
+    db.exec("INSERT INTO parks (name,lat,lon,region) VALUES ('Pair Park',1,1,'Ohio, US')");
+    const ins = db.prepare("INSERT INTO coasters (id, name, park, type, ver) VALUES (?, ?, 'Pair Park', 'Wood', ?)");
+    [[9901, "Twin (Right)", null], [9902, "Twin (Left)", null], [9903, "Rebuilt", 9903], [9904, "Rebuilt (Old)", 9903],
+     [9905, "Lone (Blue)", null], [9906, "Moved (2004)", null], [9907, "Moved (2009)", null]].forEach(x => ins.run(...x));
+    const real = globalThis.HTMLRewriter;
+    let head = "", title = "";
+    globalThis.HTMLRewriter = class {
+      on(sel, h) {
+        h.element({ remove() {}, setAttribute() {}, append(x) { if (sel === "head") head = x; }, setInnerContent(x) { if (sel === "title") title = x; } });
+        return this;
+      }
+      transform(r) { return r; }
+    };
+    const html = { fetch: async () => new Response("<html></html>", { headers: { "content-type": "text/html" } }) };
+    for (const [slug, want] of [["twin", "twin|Twin"], ["twin-right", "twin|Twin"], ["twin-left", "twin|Twin"],
+      ["rebuilt", "rebuilt|Rebuilt"], ["rebuilt-old", "rebuilt|Rebuilt"], ["lone-blue", "lone-blue|Lone (Blue)"],
+      ["lone", "-|"], ["moved-2004", "moved-2004|Moved (2004)"], ["moved", "-|"]]) {
+      head = title = "";
+      await call(db, "GET", "/park/pair-park/" + slug, { env: { ASSETS: html } });
+      const got = ((/canonical" href="[^"]*\/pair-park\/([^"]*)"/.exec(head) || [])[1] || "-") + "|" + title.split(" at ")[0];
+      check("page address: /" + slug, got === want, got);
+    }
+    globalThis.HTMLRewriter = real;
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

@@ -602,10 +602,22 @@ async function pagePreview(path, env) {
            { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }],
     };
   }
-  const rows = (await env.DB.prepare("SELECT id, name, park, type, manu, model, h, s, l, inv, yr, opened, closed FROM coasters WHERE park = ?").bind(park.name).all()).results || [];
-  const c = rows.find(r => pageSlug(r.name) === cs);
+  const rows = (await env.DB.prepare("SELECT * FROM coasters WHERE park = ?").bind(park.name).all()).results || [];
+  // Racing sides and old/new versions share one page (Carter, 2026-12-31): one name, one address.
+  // Kept in step with app.js racingFamilies and coaster.html tabsOf.
+  const baseOf = r => {
+    const x = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(r.name || ""), side = x ? x[2].trim() : "";
+    return !x || /^unknown$/i.test(x[1]) || /^\d+$/.test(side) || side.includes(",") || /^(old|new)\b/i.test(side) || /\b(1[89]|20)\d\d\b/.test(side) ? "" : x[1];
+  };
+  const paired = r => baseOf(r) && rows.filter(o => baseOf(o).toLowerCase() === baseOf(r).toLowerCase()).length > 1;
+  let c = rows.find(r => pageSlug(r.name) === cs);
+  if (!c) {
+    const set = rows.filter(r => paired(r) && pageSlug(baseOf(r)) === cs);
+    c = set.find(r => /\(left\)\s*$/i.test(r.name)) || set[0];
+  }
   if (!c) return null;
-  const url = parkUrl + "/" + pageSlug(c.name);
+  const now = c.ver ? rows.find(r => r.id === c.ver) : null;
+  const name = now ? now.name : paired(c) ? baseOf(c) : c.name, url = parkUrl + "/" + pageSlug(name);
   let image = null;
   try { const ph = await coasterPhotos(env, c.id, false, false); image = ph[0] && (ph[0].thumb || ph[0].url) || null; } catch (e) { image = null; }
   const len = ft => us ? Math.round(ft).toLocaleString("en-US") + " ft" : Math.round(ft * 0.3048).toLocaleString("en-US") + " m";
@@ -623,10 +635,10 @@ async function pagePreview(path, env) {
   const desc = [kind + at + (opened && !(Number(opened) > nowYear) ? ", opened " + opened : "") + ".",
                 maker ? "By " + maker + "." : null, stats ? stats.replace(/^./, x => x.toUpperCase()) + "." : null, status,
                 "Rankings and riders on Coaster Hub."].filter(Boolean).join(" ");
-  crumbs.push({ "@type": "ListItem", position: 3, name: c.name, item: url });
+  crumbs.push({ "@type": "ListItem", position: 3, name, item: url });
   return {
-    title: c.name + " at " + park.name, desc, image, canon: url,
-    ld: [Object.assign({ "@context": "https://schema.org", "@type": "TouristAttraction", name: c.name, url, description: desc,
+    title: name + " at " + park.name, desc, image, canon: url,
+    ld: [Object.assign({ "@context": "https://schema.org", "@type": "TouristAttraction", name, url, description: desc,
                          containedInPlace: Object.assign({ "@type": "AmusementPark", name: park.name, url: parkUrl }, addr ? { address: Object.assign({ "@type": "PostalAddress" }, addr) } : {}) },
                        geo ? { geo } : {}, image ? { image } : {}),
          { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs }],
