@@ -265,6 +265,8 @@
   div.modesw.sidepick.many{display:grid;grid-template-columns:1fr 1fr;border-radius:22px}
   div.modesw.sidepick[hidden]{display:none}
   .sidepick small{font-size:.86em;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .youcard .yver{gap:18px;cursor:default}
+  .youcard .yver label{display:inline-flex;align-items:center;gap:7px;min-height:32px;cursor:pointer;color:var(--fg)}
   .youcard .ydbl input{width:16px;height:16px;margin:0;accent-color:var(--accent2);flex:none;cursor:pointer}
   /* A phone: "You" on top, the numbers in one row, Log across the bottom
      (Carter, 2026-11-21: "Formatting is weird on mobile coaster page"). */
@@ -677,9 +679,10 @@ function rankings(){
 var FLOORLESS={ 110:'2015', 37:'2017', 182:'2019' };
 function rodeBoth(m){ var y=FLOORLESS[C.id]; return !!m && (!!m.loose || !y || (!!m.first && m.first<y && m.last>=y)); }
 // Rides on this version alone, dated on both sides of the rebuild (undated ones stay put).
-function splits(m){
+function splits(m, at){
+  at=at||C;
   var cut=VER.now.opened||''; if(!m || !m.days || cut.length<10 || cut<=String(VER.old.closed||'')) return false;
-  var off=m.days.filter(function(d){ return C===VER.now ? d<cut : d>=cut; }).length;
+  var off=m.days.filter(function(d){ return at===VER.now ? d<cut : d>=cut; }).length;
   return off>0 && off<m.n;
 }
 // Your verdict on this ride, under the facts: your place in your ranking and
@@ -688,13 +691,16 @@ function youLine(me, mine){
   if(!me) return;
   var r=0, first=null;
   ROWS.forEach(function(x){ var m=me.rides[x.id]; if(m){ r+=m.n; if(m.first && (!first || m.first<first)) first=m.first; } });
+  // Old and new counted as one credit: one card for the two, whichever is showing.
+  var one=!!VER && !!me.rides[C.id] && (me.ones||[]).some(function(p){ return p.indexOf(C.id)>=0; }), vm=one&&me.rides[VER.other.id];
+  if(vm){ r+=vm.n; if(vm.first && (!first || vm.first<first)) first=vm.first; }
   // The You card (2026-11-20): your place, your rides, your first ride, and
   // a Log button that opens Log on this coaster.
   var yc=$('youcard'); if(yc) yc.classList.remove('ycwait');
   var logBtn='<a class="btn" href="/log?c='+encodeURIComponent(C.id)+'">Log a ride</a>';
   // Your place as your own list numbers it: a coaster you count twice is
   // "#11–12", and one after it moves down a place (CoasterHub.rankPlaces).
-  var dbl=(me.doubles||[]).indexOf(C.id)>=0, one=!!VER && (me.ones||[]).some(function(p){ return p.indexOf(C.id)>=0; }), pl=me.places&&(me.places[C.id]||(one&&me.places[VER.other.id]));
+  var dbl=(me.doubles||[]).indexOf(C.id)>=0, pl=me.places&&(me.places[C.id]||(one&&me.places[VER.other.id]));
   var myPlace=pl?CoasterHub.placeText(pl):(mine&&mine.pos?String(mine.pos):'');
   var myOf=(mine&&mine.of?mine.of:(me.ranked||0))+(me.doubles||[]).filter(function(id){ return me.rank&&me.rank[id]; }).length;
   if(yc){
@@ -703,11 +709,11 @@ function youLine(me, mine){
         // Your rank first, then rides, then first ride (Carter, 2026-11-21).
         +(myPlace?'<span class="yk" title="of '+myOf+' places on your list"><b>#'+myPlace+'</b><span>of '+myOf+'</span></span>':'')
         // Your rides open as their days (Carter, 2026-12-23), when any has a date.
-        +(first?'<a class="yk" href="'+esc(CoasterHub.userPageHref(me.slug,'count'))+'?ride='+[C.id].concat(ROWS.map(function(x){ return x.id; }).filter(function(id){ return id!==C.id && me.rides[id]; })).join(',')+'">':'<span class="yk">')+'<b>'+r+'</b><span>'+(r===1?'ride':'rides')+'</span>'+(first?'</a>':'</span>')
+        +(first?'<a class="yk" href="'+esc(CoasterHub.userPageHref(me.slug,'count'))+'?ride='+[C.id].concat(one?[VER.other.id]:[],ROWS.map(function(x){ return x.id; }).filter(function(id){ return id!==C.id && me.rides[id]; })).join(',')+'">':'<span class="yk">')+'<b>'+r+'</b><span>'+(r===1?'ride':'rides')+'</span>'+(first?'</a>':'</span>')
         +(first?'<span class="yk"><b>'+esc(String(first).slice(0,4))+'</b><span>first ride</span></span>':'')
         // Remove sits where "+ Add to credits" was (Carter, 2026-12-24: "lots of
         // people ... can't figure out how to remove credits"). It asks first.
-        +'<span class="yacts"><button type="button" class="btn alt" id="rmme">Remove credit</button>'+logBtn+'</span>'
+        +'<span class="yacts">'+(one?'':'<button type="button" class="btn alt" id="rmme">Remove credit</button>')+logBtn+'</span>'
         // A Möbius coaster: one track, two stations (Carter, 2026-12-08). Off
         // by default; ticked, it is two credits in YOUR count and two places
         // on your own list, and still one everywhere global.
@@ -720,13 +726,29 @@ function youLine(me, mine){
           +'<input type="checkbox" id="dblbox"'+(dbl?' checked':'')+'>'
           +'<span>This is a Möbius coaster. Count it as two credits?</span></label>':'');
     } else {
-      yc.innerHTML='<span class="ylab">Not ridden yet</span><span class="yacts"><button type="button" class="btn alt" id="addme2">+ Add to credits</button>'+logBtn+'</span>';
+      yc.innerHTML='<span class="ylab">'+(VER&&me.rides[VER.other.id]?'You rode the '+(VER.other===VER.old?'old':'new')+' version':'Not ridden yet')+'</span><span class="yacts">'+(VER&&me.rides[VER.other.id]?'':'<button type="button" class="btn alt" id="addme2">+ Add to credits</button>')+logBtn+'</span>';
     }
     // Old and new versions, ticked like a Möbius coaster (Carter, 2026-12-31): shown to a rider
     // with rides on both, or with dates on both sides of the rebuild on one of them (ticking
     // then puts each dated ride on its own version: worker setVersions).
     var vo=VER&&me.rides[VER.other.id];
-    if(r && VER && (vo || splits(me.rides[C.id]))){
+    // Which versions you have ridden (Carter, 2026-12-31: "a checkbox thing even on new/old
+    // about check both"). Ticking the second keeps it one credit until the box under it is ticked.
+    if(VER && (r || vo)){
+      yc.insertAdjacentHTML('beforeend','<div class="ydbl yver" role="group" aria-label="Versions you have ridden"><span>Ridden</span>'
+        +[[VER.old,'Old'],[VER.now,'New']].map(function(v){ return '<label><input type="checkbox" data-v="'+v[0].id+'"'+(me.rides[v[0].id]?' checked':'')+'> '+v[1]+'</label>'; }).join('')+'</div>');
+      yc.querySelectorAll('.yver input').forEach(function(b){ b.onchange=function(){
+        var x=+b.getAttribute('data-v')===VER.now.id?VER.now:VER.old, y=x===VER.now?VER.old:VER.now, m=me.rides[x.id], back=function(){ b.checked=!!m; b.disabled=false; };
+        b.disabled=true;
+        // Dates on both sides already: they say which ride was which. Otherwise add one there.
+        (m ? CoasterHub.confirmRemove(x, me.slug, m.n)
+          : splits(me.rides[y.id], y) ? CoasterHub.setVersions(me.slug, x.id, true).then(function(){ return CoasterHub.setVersions(me.slug, x.id, false); })
+          : CoasterHub.confirmAdd(x, me.slug, {again:true}).then(function(ok){ return ok && CoasterHub.setVersions(me.slug, x.id, false); }))
+          .then(function(ok){ if(ok) location.reload(); else back(); })
+          .catch(function(e){ back(); CoasterHub.toast(String(e.message||'Could not save')); });
+      }; });
+    }
+    if(r && VER && me.rides[C.id] && (vo || splits(me.rides[C.id]))){
       yc.insertAdjacentHTML('beforeend','<label class="ydbl" title="Counted as two, each version is its own credit. You can rank them separately either way.">'
         +'<input type="checkbox" id="verbox"'+(vo&&!one?' checked':'')+'><span>Count the old and new versions as two credits?</span></label>');
       $('verbox').onchange=function(){
