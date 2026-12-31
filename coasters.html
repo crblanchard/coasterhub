@@ -37,6 +37,9 @@
   .shown{color:var(--muted);font-size:.84rem;margin:0 0 10px}
   .shown b{color:var(--fg)}
   .more{color:var(--muted);font-size:.86rem;padding:12px 14px}
+  /* As /rankings' "How it's scored" (Carter, 2026-12-31). */
+  .howcount{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .howcount:hover{color:var(--accent2)}
 </style>
 <style>@media (max-width:640px){#f_status:has([value=built]:checked){padding-left:9px;padding-right:0;letter-spacing:-.02em}}</style><!-- "Under construction" whole on a phone -->
 </head>
@@ -99,7 +102,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks(), CoasterHub.you
   // Rides still being built are neither, as on /explore (2026-12-22: this page
   // counted them as operating, so the two disagreed).
   var gone=ALL.filter(function(c){ return c.closed; }).length, built=ALL.filter(function(c){ return !c.closed && c.building; }).length;
-  $('hero_sub').textContent=(ALL.length-gone-built).toLocaleString()+' operating, '+gone.toLocaleString()+' defunct'+(built?' and '+built.toLocaleString()+' under construction':'');
+  $('hero_sub').innerHTML=(ALL.length-gone-built).toLocaleString()+' operating, '+gone.toLocaleString()+' defunct'+(built?' and '+built.toLocaleString()+' under construction':'')+' &middot; <a class="howcount" href="/how-credits-work">How credits are counted</a>';
   var manus={}, locs={};
   ALL.forEach(function(c){ if(c.manu) manus[String(c.manu).trim()]=1; var g=CoasterHub.regionOf(c, PARKS); if(g) locs[g]=1; });
   $('f_manu').innerHTML+=Object.keys(manus).sort(function(a,b){ return a.localeCompare(b); }).map(function(m){ return '<option>'+esc(m)+'</option>'; }).join('');

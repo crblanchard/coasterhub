@@ -7794,3 +7794,12 @@ Staying, as they run on coaster track: SuperSplashes, PowerSplashes, Jurassic Ri
 Water Shoot, Dream Splash. When it happens: recount, archive everyone holding one first, then update /how-credits-work and the Bonus line in CLAUDE.md.
 The page's "What counts" table has a Count that opens a searchable list per kind; `kind(c)` in how-credits-work.html sorts them by model, with a few ids for rides that have none.
 It says log flumes are not counted while the 14 are still on the site: Carter's order, the removal comes later. Flumes on coaster track count as water coasters.
+
+2026-12-31, Disk'Os by hill (793; Carter: "two disko categories - with and without the hill"): model `Zamperla Disk'O Coaster` = hill in the middle (Disk'O Coaster, Skater Coaster), `Zamperla Disk'O` =
+plain halfpipe (Disk'O, Mega Disk'O). Monkie Kid's Cloud Surfer is in the plain one until known. All 14 flumes and chutes carry the + until they come off (794).
+Not on the site yet, from Wikipedia's lists (asked Carter which to add). Hill: Le Disque du Soleil (Le Pal), Girabugia (Miragica), The Invader (Rainbow's End), Disk'O (Wonderland Eurasia), The Riddler
+Revolution (WB World Abu Dhabi), Spinosaurus (Djurs), Spin Blast (Beto Carrero), Lunar Express (Orion VDNH), Cyclone (Dream World), and Air Walker (Carowinds; Coasterpedia says no hill). No hill: about 70.
+Bayern Kurves: Kiener, Charly Schweig, Lauwers (showmen), Concorde (Playcenter), Flower Jet (Adventureland NY), Grand Prix (Blackpool), Luv Machine (Funtown), Pony Express (Bobbejaanland 1976-1996),
+Wild Bull (Carowinds 1979-1998), Knoebels' (under construction), Chance's Olympic Bobs (Coney Island Cincinnati 1968-1969).
+Later the same day the flume row became "Special*" with its own list (Carter: "only a select few are added on the site for specific reasons. e.g. dudley's because it includes the hill"). So the removal is
+probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.html holds the ids.

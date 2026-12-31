@@ -1,0 +1,11 @@
+-- Carter, 2026-12-31: "make two disko categories - with and without the hill". Variants from Wikipedia's Disk'O list and Coasterpedia:
+-- a Disk'O Coaster or Skater Coaster has a hill in the middle of its track, a Disk'O or Mega Disk'O is a plain halfpipe.
+-- Without: Drakennest and Disco Loco. Monkie Kid's Cloud Surfer stays with those until known (Coasterpedia calls it a Rockin' Tug).
+-- Thirteen more Disk'O Coasters were on the site with no model and no Bonus mark. Blank years filled. No ride or ranking is touched.
+UPDATE coasters SET model = 'Zamperla Disk''O Coaster' WHERE model = 'Zamperla Disk''O' AND id IN (591,1235,7738,7739,7740,7741,7742,7760,7806,7942);
+UPDATE coasters SET model = 'Zamperla Disk''O Coaster', manu = COALESCE(manu,'Zamperla'), optional = 1 WHERE id IN (7780,7937,7940,7941,7954,7957,7959,7967,7974,7977,8035,8038,8069) AND model IS NULL;
+WITH v(id, y) AS (VALUES (7780,2006),(7937,2009),(7940,2006),(7941,2016),(7954,2021),(7957,2007),(7959,2021),(7967,2016),(7974,2021),(7977,2020),(8035,2017),(8038,2014),(8069,2011),(7942,2019),(7806,2009)) UPDATE coasters SET yr = (SELECT y FROM v WHERE v.id = coasters.id), opened = (SELECT CAST(y AS TEXT) FROM v WHERE v.id = coasters.id), openedPrec = 'year' WHERE id IN (SELECT id FROM v) AND yr IS NULL AND opened IS NULL;
+UPDATE clone_groups SET name = 'Zamperla Disk''Os (with hill)', note = 'Zamperla Disk''O Coaster' WHERE name = 'Zamperla Disk''Os';
+INSERT INTO clone_groups (name, note, created) SELECT 'Zamperla Disk''Os (no hill)', 'Zamperla Disk''O', strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE NOT EXISTS (SELECT 1 FROM clone_groups WHERE name = 'Zamperla Disk''Os (no hill)');
+INSERT OR REPLACE INTO clone_members (coaster, group_id) SELECT c.id, g.id FROM clone_groups g JOIN coasters c ON c.model = g.note WHERE g.name IN ('Zamperla Disk''Os (with hill)', 'Zamperla Disk''Os (no hill)');
+INSERT INTO activity (at, actor, kind, subject, n, detail) SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now'), NULL, 'clone_set', g.name, (SELECT COUNT(*) FROM clone_members m WHERE m.group_id = g.id), json_object('made', 1, 'via', '793') FROM clone_groups g WHERE g.name IN ('Zamperla Disk''Os (with hill)', 'Zamperla Disk''Os (no hill)') AND NOT EXISTS (SELECT 1 FROM activity a WHERE a.kind = 'clone_set' AND a.subject = g.name);

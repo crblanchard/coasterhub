@@ -105,17 +105,18 @@
 <tr><td>Powered coasters</td><td>Credit</td><td><button type="button" class="seeall" data-kind="powered" disabled>&hellip;</button></td></tr>
 <tr><td>Alpine coasters on rails</td><td>Credit</td><td><button type="button" class="seeall" data-kind="alpine" disabled>&hellip;</button></td></tr>
 <tr><td>Water coasters <span class="eg">(example: <a href="/park/seaworld-orlando/journey-to-atlantis">Journey to Atlantis</a>)</span></td><td>Credit</td><td><button type="button" class="seeall" data-kind="water" disabled>&hellip;</button></td></tr>
-<tr><td>Disk&rsquo;Os <span class="eg">(example: <a href="/park/cedar-point/pipe-scream">Pipe Scream</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="disko" disabled>&hellip;</button></td></tr>
+<tr><td>Disk&rsquo;Os with a hill <span class="eg">(example: <a href="/park/cedar-point/pipe-scream">Pipe Scream</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="disko" disabled>&hellip;</button></td></tr>
+<tr><td>Disk&rsquo;Os, no hill <span class="eg">(example: <a href="/park/avonturenpark-hellendoorn/drakennest">Drakennest</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="diskoflat" disabled>&hellip;</button></td></tr>
 <tr><td>Bayern Kurves <span class="eg">(example: <a href="/park/kennywood/bayern-kurve">Bayern Kurve at Kennywood</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="bayern" disabled>&hellip;</button></td></tr>
 <tr><td>Intamin FreeFalls <span class="eg">(example: <a href="/park/dorney-park/demon-drop">Demon Drop</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="freefall" disabled>&hellip;</button></td></tr>
 <tr><td>Butterflies <span class="eg">(example: <a href="/park/mega-speelstad/butterfly">Butterfly at Mega Speelstad</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="butterfly" disabled>&hellip;</button></td></tr>
 <tr><td>A few other rides <span class="eg">(example: <a href="/park/islands-of-adventure/high-in-the-sky-seuss-trolley">High in the Sky Seuss Trolley</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="other" disabled>&hellip;</button></td></tr>
-<tr><td>Log flumes</td><td>Not counted</td><td>&ndash;</td></tr>
+<tr><td>Log flumes <span class="eg">(example: <a href="/park/islands-of-adventure/dudley-do-rights-ripsaw-falls">Dudley Do-Right&rsquo;s Ripsaw Falls</a>)</span></td><td>Special* <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="flume" disabled>&hellip;</button></td></tr>
 <tr><td>Alpine slides</td><td>Not counted</td><td>&ndash;</td></tr>
 </tbody>
 </table></div>
 <p class="hint">Tap a number to see the list. A coaster that moved counts once.</p>
-<p><b>Some log flumes are okay.</b> A flume that only floats down a trough of water isn&rsquo;t a coaster. If the boat or log rides on coaster track for part of the way, like <a href="/park/enchanted-forest/big-timber-log-ride">Big Timber Log Ride</a> at Enchanted Forest, it&rsquo;s a water coaster and counts as a regular credit.</p>
+<p><b>* Log flumes</b> usually aren&rsquo;t counted. Only a select few are on the site, as bonus credits, for a specific reason: Dudley Do-Right&rsquo;s, for example, has a coaster-style hill after its big drop. If the boat rides on coaster track for part of the way, like <a href="/park/enchanted-forest/big-timber-log-ride">Big Timber Log Ride</a> at Enchanted Forest, it&rsquo;s a water coaster and counts as a regular credit.</p>
 
 <h2>Bonus credits</h2>
 <p>Some rides run on a track but aren&rsquo;t what most people call a roller coaster. Some riders count them and others don&rsquo;t, so on Coaster Hub they&rsquo;re bonus credits, and it&rsquo;s up to you. They have a small <span class="bonus" role="img" aria-label="Bonus credit">+</span> after the name.</p>
@@ -163,12 +164,14 @@ CoasterHub.initNav('how-credits');
 // list of each one"). Sorted by model; the ids are rides of a kind that carry no model of their own.
 (function(){
   var ALPINE={1824:1,1825:1,2967:1,3019:1,3406:1,6578:1,6623:1,7960:1,7964:1,7985:1,8262:1},
+      FLUME={7323:1,7958:1,7736:1,8008:1,7875:1,7765:1,8010:1,8031:1,4535:1,7744:1,8030:1,7984:1,7929:1,3233:1},
       WATER={2370:1,2446:1,3079:1,4318:1,4545:1};
   var TITLES={main:'Steel and wooden coasters',powered:'Powered coasters',alpine:'Alpine coasters',water:'Water coasters',
-    disko:'Disk\u2019Os',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',butterfly:'Butterflies',other:'Other bonus rides'};
+    disko:'Disk\u2019Os with a hill',diskoflat:'Disk\u2019Os, no hill',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',butterfly:'Butterflies',other:'Other bonus rides',flume:'Log flumes'};
   function kind(c){
     var m=c.model||'', n=c.name||'';
-    if(c.optional) return /Disk'O/.test(m)?'disko':/Bayern Kurve/.test(m)?'bayern':/FreeFall/.test(m)?'freefall':/Butterfly/.test(m)||c.id===7956?'butterfly':'other';
+    if(FLUME[c.id]) return 'flume';
+    if(c.optional) return /Disk'O Coaster/.test(m)?'disko':/Disk'O/.test(m)?'diskoflat':/Bayern Kurve/.test(m)?'bayern':/FreeFall/.test(m)?'freefall':/Butterfly/.test(m)||c.id===7956?'butterfly':'other';
     if(/Alpine|Brandauer Mountain/.test(m) || ALPINE[c.id] || (!m && /(alpine|mountain) coaster/i.test(n))) return 'alpine';
     if(/Powered/.test(m)) return 'powered';
     if(/Water Coaster|Super ?Splash|PowerSplash/.test(m) || WATER[c.id] || /^Wonder Splash/.test(n)) return 'water';
