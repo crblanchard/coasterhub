@@ -69,6 +69,16 @@
   .meth .eg{color:var(--muted)}
   .meth .or{display:block;font-size:.8rem;color:var(--muted)}
   .meth p .bonus,.meth td .bonus{margin-left:0}
+  /* The log flumes that count, and the admins' picker behind it. */
+  .fl .pk{display:block;color:var(--muted);font-size:.84rem}
+  .fl a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .meth .flp th,.meth .flp td{text-align:left;white-space:normal;padding:7px 10px 7px 0}
+  .meth .flp th:last-child,.meth .flp td:last-child{padding:7px 0;width:50%}
+  .fl select,.fl textarea{border:1px solid var(--line);border-radius:10px;background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px;padding:7px 9px}
+  .fl textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;resize:vertical;line-height:1.4}
+  .fl .edit td{border-bottom:0;padding-bottom:2px}
+  .fl .edit2 td{text-align:left;white-space:normal;padding:4px 4px 12px}
+  .fl .st{display:block;min-height:1.2em;font-size:.8rem;color:var(--muted)}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -140,8 +150,20 @@
 <p><b>M&ouml;bius coasters</b>, like Racer at Kennywood, look like two tracks but are one continuous loop. They&rsquo;re one credit unless you tick the box on the coaster&rsquo;s page to count two.</p>
 <p><b>Rebuilt coasters</b>, like a wooden coaster that comes back with new steel track, have an old and a new version. If you&rsquo;ve ridden both they&rsquo;re two credits, and you can untick the box on the coaster&rsquo;s page to count one.</p>
 
+<div id="fl_pub" hidden>
+<h2>Log flumes that count</h2>
+<p>The following log flumes are identified as credits for the following reasons:</p>
+<div class="tw"><table class="fl flp"><thead><tr><th>Flume</th><th>Park</th><th>Justification</th></tr></thead><tbody id="fl_pubrows"></tbody></table></div>
+</div>
+
 <h2>Something look wrong?</h2>
 <p>If a ride is missing or you think it&rsquo;s counted the wrong way, <a href="mailto:coasterhubofficial@gmail.com">let us know</a>. You can also <a href="/add">add a coaster</a> yourself.</p>
+
+<div id="flumes" hidden>
+<h2>Choose log flumes</h2>
+<p class="hint" id="fl_hint" style="margin-top:0"></p>
+<div class="tw"><table class="fl"><thead><tr><th>Ride</th><th>Include?</th></tr></thead><tbody id="fl_rows"></tbody></table></div>
+</div>
 
 <p class="back"><a href="/how-rankings-work">Ranking methodology &rarr;</a></p>
 </div></section>
@@ -161,6 +183,47 @@
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('how-credits');
+/* Log flumes that count (Carter, 2026-12-31). Riders see the included ones with a reason; an
+   admin sees every one, picks and types, and each change saves itself. Saving only records the answer. */
+(function(){
+  var E=CoasterHub.esc||function(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; };
+  function $(i){ return document.getElementById(i); }
+  var PLUS=' <span class="bonus" role="img" aria-label="Bonus credit">+</span>';
+  Promise.all([fetch('/api/flume-calls',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }),
+               CoasterHub.fetchCoasters()]).then(function(a){
+    var j=a[0], by={}; if(!j || !j.rows.length) return;
+    a[1].coasters.forEach(function(c){ by[c.id]=c; });
+    function name(x){ var c=by[x.coaster_id]; return c?'<a href="'+E(CoasterHub.coasterHref(c))+'">'+E(x.name)+'</a>':'<b>'+E(x.name)+'</b>'; }
+    function count(){ var n=j.rows.filter(function(x){ return x.decision; }).length;
+      $('fl_hint').textContent=n+' of '+j.rows.length+' decided. Only admins see this list. An included flume shows in the table above once it has a reason. This doesn\u2019t add or remove rides.'; }
+    // What riders read: the included ones that have a reason.
+    function pub(){
+      var L=j.rows.filter(function(x){ return x.decision==='yes' && (x.reason||'').trim(); });
+      $('fl_pubrows').innerHTML=L.map(function(x){ return '<tr><td>'+name(x)+'</td><td>'+E(x.park)+'</td><td>'+E(x.reason)+'</td></tr>'; }).join('');
+      $('fl_pub').hidden=!L.length;
+    }
+    pub();
+    if(j.admin){
+      count();
+      $('fl_rows').innerHTML=j.rows.map(function(x,i){
+        var o=[['','Undecided'],['yes','Include'],['no','Don\u2019t include']].map(function(p){ return '<option value="'+p[0]+'"'+((x.decision||'')===p[0]?' selected':'')+'>'+p[1]+'</option>'; }).join('');
+        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+'</span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td></tr>'
+          +'<tr class="edit2"><td colspan="2"><textarea data-i="'+i+'" rows="1" maxlength="600" placeholder="Why?" aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea><span class="st" id="fl_s'+i+'" role="status"></span></td></tr>'; }).join('');
+      $('fl_rows').addEventListener('change',function(e){
+        var i=e.target.getAttribute('data-i'); if(i===null) return;
+        var x=j.rows[i], st=$('fl_s'+i);
+        if(e.target.tagName==='SELECT') x.decision=e.target.value||null; else x.reason=e.target.value;
+        count(); pub(); st.textContent='Saving\u2026';
+        // One save at a time per ride, always of what is on screen now, so a slow one can't undo a newer one.
+        x.q=(x.q||Promise.resolve()).then(function(){
+          return fetch('/api/flume-calls',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id,decision:x.decision,reason:x.reason})})
+            .then(function(r){ if(!r.ok) throw 0; st.textContent='Saved'; }).catch(function(){ st.textContent='Couldn\u2019t save. Change it again to retry.'; });
+        });
+      });
+      $('flumes').hidden=false;
+    }
+  }).catch(function(){});
+})();
 // "On the site" (Carter, 2026-12-31: "a third column showing count on the website ... a way to view a
 // list of each one"). Sorted by model; the ids are rides of a kind that carry no model of their own.
 (function(){

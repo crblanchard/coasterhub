@@ -7805,3 +7805,5 @@ Later the same day the flume row became "Special*" with its own list (Carter: "o
 probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.html holds the ids.
 
 2026-12-31, credits page: no-hill Disk'Os, other log flumes and alpine slides are Not counted (outside example links); the select flumes just say Bonus. 795 added the hill Disk'Os and Bayern Kurves. Air Walker left out (reviews describe a plain halfpipe). Three no-hill Disk'Os are still on the site with riders (8189, 8190, 7814): Carter to say. Carter may write a short why for each select flume later.
+
+2026-12-31, log flume picker (798, table `flume_calls`, `/api/flume-calls`): the bottom of /how-credits-work has an admins-only list of 66 flumes (Include / Don't include / why). Included ones with a reason show to riders in "Log flumes that count", above "Something look wrong?" (Carter's wording). An answer is only a record: once Carter has decided, add the included missing ones (check another source first) and take off the rest (archive riders, ask first).

@@ -4303,6 +4303,24 @@ async function main() {
     globalThis.HTMLRewriter = real;
   }
 
+  { // Log flume table (/how-credits-work)
+    const db = freshDb();
+    let r = await call(db, "GET", "/api/flume-calls");
+    check("flume calls: 503 before the migration", r.status === 503, r.status);
+    db.exec(readFileSync(join(ROOT, "migrations", "798-flume-calls.sql"), "utf8"));
+    db.exec("INSERT INTO flume_calls (id,name,park) VALUES (1,'A','P'),(2,'B','P')");
+    r = await call(db, "POST", "/api/flume-calls", { body: { id: 1, decision: "yes", reason: "Hill" } });
+    check("flume calls: only admins save", r.status === 401, r.status);
+    r = await call(db, "POST", "/api/flume-calls", { token: PW, body: { id: 1, decision: "maybe" } });
+    check("flume calls: bad answer refused", r.status === 400, r.status);
+    r = await call(db, "POST", "/api/flume-calls", { token: PW, body: { id: 1, decision: "yes", reason: "Hill" } });
+    check("flume calls: admin saves", r.status === 200, r.status);
+    r = await call(db, "GET", "/api/flume-calls");
+    check("flume calls: riders see only decided with a reason", r.data.rows.length === 1 && r.data.admin === false, JSON.stringify(r.data));
+    r = await call(db, "GET", "/api/flume-calls", { token: PW });
+    check("flume calls: admins see all", r.data.rows.length === 2, JSON.stringify(r.data));
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed\n");
   process.exit(fail ? 1 : 0);
 }

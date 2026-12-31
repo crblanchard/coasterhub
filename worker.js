@@ -5595,6 +5595,30 @@ export default {
         }
         return json({ ok: true });
       }
+      // /how-credits-work's log flume table (Carter, 2026-12-31: "where we can select do we include or
+      // not ... add some justification"). Only a record of the call: it adds and removes no coaster.
+      // Riders get the included rows that have a reason; admins get, and save, all of them.
+      if (path === "/api/flume-calls" && (request.method === "GET" || request.method === "POST")) {
+        const admin = adminOk(request, env, acct);
+        try {
+          if (request.method === "GET") {
+            const { results } = await env.DB.prepare("SELECT id, name, park, coaster_id, closed, decision, reason FROM flume_calls" +
+              (admin ? "" : " WHERE decision = 'yes' AND COALESCE(reason, '') <> ''") + " ORDER BY name, park").all();
+            return json({ admin, rows: results });
+          }
+          if (!admin) return err(401, "admins only");
+          let b; try { b = await request.json(); } catch (e) { return err(400, "bad JSON"); }
+          const decision = b.decision || null, reason = String(b.reason || "").trim();
+          if (decision && decision !== "yes" && decision !== "no") return err(400, "decision must be yes, no or empty");
+          if (reason.length > 600) return err(400, "Keep the reason under 600 characters.");
+          const res = await env.DB.prepare("UPDATE flume_calls SET decision = ?, reason = ?, by = ?, at = ? WHERE id = ?")
+            .bind(decision, reason || null, (acct && acct.slug) || null, new Date().toISOString(), +b.id || 0).run();
+          return res.meta && res.meta.changes ? json({ ok: true }) : err(404, "no such ride");
+        } catch (e) {
+          if (/no such table/i.test(String(e && e.message || e))) return err(503, "run migrations/798-flume-calls.sql first");
+          throw e;
+        }
+      }
       // Carter's own pick for a coaster's photo (Change photo, admins only):
       // {id, url} where url is one of /api/coaster-photo?all=1's, or "none" for
       // no photo, or null to go back to the automatic choice.
