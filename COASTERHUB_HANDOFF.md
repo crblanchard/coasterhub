@@ -7773,7 +7773,7 @@ a slide, and remembers the side in history.state. An old link to a side opens on
 - `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
   use it, not `rideKey` alone. Global uses `globalKey`; each rider votes once there, with the newest version they ranked.
-- Search shows one row per page (`searchPages`; "So it should show as one item here"); pickers that need one exact side use `searchFor`.
+- Search lists each side and version on its own row, opening the page on that side. One row per page was tried and undone the same night: "keep them separate in the search bar because they're separate on park lists".
 - The switch sticks under the top bar on scroll, and flipping keeps your height on the page (Carter, 2026-12-31).
 - Counted as one, both versions' rides show as the new one everywhere (`asCounted`); only the coaster page says "1 on the old version · 16 on the new". "Ridden: Old / New" boxes were tried and dropped the same day.
 - The two-credit box shows with rides on both versions, or on one with dates on both sides of the rebuild; ticking then puts each dated ride on

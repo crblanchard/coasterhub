@@ -6253,14 +6253,6 @@
       }
       var byId = {};
       cs.forEach(function (c) { byId[c.id] = c; });
-      // Racing sides and old/new versions share one page: `pg` is its name, address and first side,
-      // for searchPages (Carter, 2026-12-31: "So it should show as one item here").
-      var fams = racingFamilies(cs), pageOf = function (c) {
-        if (c.ver && byId[c.ver]) return { t: byId[c.ver].name, h: coasterHref(byId[c.ver]), id: c.ver };
-        var f = fams[c.id]; if (!f) return null;
-        var left = f.ids.filter(function (id) { return /^left$/i.test(fams[id].side); })[0];
-        return { t: f.name, h: coasterHref(f.name, c.park), id: left || f.ids[0] };
-      };
       var makers = {}, models = {}, locs = {}, pn = {};
       cs.forEach(function (c) {
         if (c.park) pn[c.park] = (pn[c.park] || 0) + 1;
@@ -6274,7 +6266,6 @@
         add("coaster", c.name, c.park || "", coasterHref(home || c),
             { c: c, gone: !!c.closed, bonus: !!c.optional, moved: home ? (home.name !== c.name ? home.name + " at " : "") + home.park : null,
               ctx: c.park || "" });
-        if (!home) out[out.length - 1].pg = pageOf(c);
       });
       // Former names find the coaster under its current name, labelled with
       // the one that matched (Carter, 2026-09-26: "the new one comes up with a
@@ -6284,7 +6275,7 @@
         if (!c || norm(a.n) === norm(c.name)) return;
         // Every alias still FINDS the coaster (an import spelling is how
         // somebody may type it); only a real past name gets the label.
-        out.push({ k: "coaster", t: c.name, sub: c.park || "", c: c, h: coasterHref(c), n: norm(a.n), pg: pageOf(c),
+        out.push({ k: "coaster", t: c.name, sub: c.park || "", c: c, h: coasterHref(c), n: norm(a.n),
                    ini: initials(norm(a.n)), gone: !!c.closed, bonus: !!c.optional,
                    was: !a.s && isPastName(a.n, c.name) ? a.n : null, moved: null,
                    w: words(a.n, c.park) });
@@ -6417,22 +6408,6 @@
         plus(searchOnce(items, t.slice(0, i).concat(t[i] + t[i + 1], t.slice(i + 2)).join(" "), max));
     }
     return hits;
-  }
-  // The same, one row per page: a racing set or an old and new version shows once under its plain
-  // name. A search that finds only one side ("pulsar") opens the page on that side. The pickers
-  // that need one exact coaster (Merge, photo sharing) use searchFor.
-  function searchPages(items, q, max) {
-    var out = [], at = {};
-    searchFor(items, q, max).forEach(function (it) {
-      if (!it.pg) return out.push(it);
-      var key = it.pg.h, o = at[key];
-      if (!o) { o = at[key] = Object.assign({}, it, { t: it.pg.t, ids: {} }); o.ids[it.c.id] = 1; out.push(o); return; }
-      o.ids[it.c.id] = 1;
-      if (Object.keys(o.ids).length > 1) o.h = key;
-      o.gone = o.gone && it.gone; o.was = o.was || it.was;
-      if (it.c.id === it.pg.id) o.c = it.c;
-    });
-    return out;
   }
   function searchOnce(items, q, max) {
     var nq = norm(q), cq = nq.replace(/ /g, "");
@@ -6604,7 +6579,7 @@
       };
       var draw = function () {
         buildSearchIndex().then(function (items) {
-          var q = input.value, hits = searchPages(items, q);
+          var q = input.value, hits = searchFor(items, q);
           if (!norm(q)) {
             var rec = recent().filter(function (x) { return x && x.h && SEARCH_KINDS[x.k]; });
             return emptyBox(rec).then(function (h) { if (!norm(input.value)) res.innerHTML = h; });
@@ -6708,7 +6683,7 @@
               fetchCoasters: fetchCoasters, fetchParks: fetchParks, fetchUser: fetchUser,
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
-              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, searchPages: searchPages, cityHit: cityHit, placeLine: placeLine, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
+              openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, placeLine: placeLine, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
               crumbs: crumbs, riddenOf: riddenOf, foldKey: foldKey, asCounted: asCounted, globalKey: globalKey, setVersions: setVersions, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, stayPut: stayPut, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
