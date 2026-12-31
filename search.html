@@ -78,7 +78,7 @@
   <h1 class="wide" id="h">Search</h1>
   <form class="sform" id="sform" action="/search" role="search">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" name="q" id="q" placeholder="Coasters, parks, manufacturers, places, riders&hellip;" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
+    <input type="search" name="q" id="q" placeholder="Coasters, parks, places, riders, trips&hellip;" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search">
     <button type="submit" class="btn">Search</button>
   </form>
 </div></section>
@@ -94,7 +94,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261231e"></script>
+<script src="/app.js?v=20261231f"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('explore');
@@ -102,7 +102,7 @@ var $ = function (id) { return document.getElementById(id); };
 var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 var nf = function (n) { return Number(n || 0).toLocaleString('en-US'); };
 // Kinds in the order the page lists them: what people mostly look for first.
-var GROUPS = [['coaster', 'Coasters'], ['park', 'Parks'], ['event', 'Fairs'], ['fair', 'Fair operators'], ['maker', 'Manufacturers'], ['model', 'Models'], ['loc', 'Locations'], ['rider', 'Riders']];
+var GROUPS = [['coaster', 'Coasters'], ['park', 'Parks'], ['event', 'Fairs'], ['fair', 'Fair operators'], ['maker', 'Manufacturers'], ['model', 'Models'], ['loc', 'Locations'], ['rider', 'Riders'], ['trip', 'Trips']];
 var SHOW = 10;   // rows per group before "Show all"
 var q = '';
 try { q = (new URLSearchParams(location.search).get('q') || '').trim(); } catch (e) {}

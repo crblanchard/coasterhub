@@ -6233,11 +6233,11 @@
   // Abbreviations work by initials: "B&M" and "bm" find Bolliger & Mabillard,
   // "RMC" Rocky Mountain Construction, "KD" Kings Dominion.
   var SEARCH_KINDS = { park: "Park", event: "Fair", fair: "Fair operator", coaster: "Coaster", maker: "Manufacturer",
-                       model: "Model", loc: "Location", rider: "Rider" };
+                       model: "Model", loc: "Location", rider: "Rider", trip: "Trip" };
   // "event" is a fair with a page of its own, ahead of the operators found by its name
   // (Carter, 2026-12-28: "the fair should show up first here"). A park beats it when it matches better.
   // Order among equally good matches: places before the rides in them.
-  var SEARCH_RANK = { event: -1, park: 0, fair: 0, maker: 1, loc: 2, model: 3, rider: 4, coaster: 5 };
+  var SEARCH_RANK = { event: -1, park: 0, fair: 0, maker: 1, loc: 2, model: 3, rider: 4, coaster: 5, trip: 6 };
   var searchIndex = null;
   function norm(t) {
     return String(t == null ? "" : t).toLowerCase().normalize("NFD")
@@ -6252,7 +6252,9 @@
     searchIndex = Promise.all([
       fetchCoasters().catch(function () { return { coasters: [] }; }),
       fetchParks().catch(function () { return {}; }),
-      fetchUsers().catch(function () { return USERS; })
+      fetchUsers().catch(function () { return USERS; }),
+      // Saved trips (Carter, 2026-12-31). The Worker sends a private one only to the riders on it.
+      fetch("/api/trips").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       var cs = (res[0] && res[0].coasters) || [], parks = res[1] || {}, users = res[2] || [];
       // `w`: every word the row can be found by — its name plus what places it
@@ -6348,6 +6350,14 @@
       Object.keys(models).forEach(function (k) { var x = models[k]; add("model", x.mo, x.m + " \u00b7 " + x.n, makerHref(x.m, x.mo), { ctx: x.m }); });
       Object.keys(locs).forEach(function (r) { add("loc", r, locs[r] + " park" + (locs[r] === 1 ? "" : "s"), locationHref(r)); });
       users.forEach(function (u) { if (u && u.slug) add("rider", u.name || u.slug, "@" + u.slug, userPageHref(u.slug, "profile"), { slug: u.slug }); });
+      // By its name, or its name and a rider's. Not by park: every trip to Cedar Point would crowd the park's own results.
+      var who = {};
+      users.forEach(function (u) { if (u && u.slug) who[u.slug] = u.name || u.slug; });
+      ((res[3] && res[3].trips) || []).forEach(function (t) {
+        var names = (t.riders || []).map(function (s) { return who[s]; }).filter(Boolean), np = (t.parks || []).length;
+        add("trip", t.name, [names.slice(0, 3).join(", ") + (names.length > 3 ? " +" + (names.length - 3) : ""), np ? np + " park" + (np === 1 ? "" : "s") : "", t.private ? "Private" : ""].filter(Boolean).join(" \u00b7 "),
+          "/trip/" + encodeURIComponent(t.code), { ctx: names.join(" ") });
+      });
       return out;
     });
     return searchIndex;
@@ -6549,7 +6559,7 @@
       searchEl.innerHTML = '<div class="srchbox" role="dialog" aria-label="Search">'
         + '<div class="srchbar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
         + 'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-        + '<input type="search" placeholder="Coasters, parks, manufacturers, places, riders&hellip;" '
+        + '<input type="search" placeholder="Coasters, parks, places, riders, trips&hellip;" '
         + 'autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Search">'
         + '<button type="button" class="srchx">Close</button></div>'
         + '<div class="srchres" role="listbox"></div></div>';
