@@ -2347,7 +2347,7 @@ function scattered(){
   $('gatherbar').innerHTML = split.slice(0,3).map(function(k){ var n=esc(gs[k].name);
     return '<div class="gline"><span>Your <b>'+n+'</b> are split up: '+say(k)+'</span>'
       +'<button class="ghost" type="button" data-gather="'+k+'">Gather them</button>'
-      +'<button class="gx" type="button" data-keep="'+k+'" title="Leave them where they are" aria-label="Leave your '+n+' where they are">\u00d7</button></div>'; }).join('')
+      +'<button class="gx" type="button" data-keep="'+k+'" title="Leave them where they are (bring it back under Categories)" aria-label="Leave your '+n+' where they are">\u00d7</button></div>'; }).join('')
     +(split.length>3 ? '<div class="gline"><span>'+(split.length-3)+' more like this</span>'
       +'<button class="ghost" type="button" data-gather="'+split.join(' ')+'">Gather all '+split.length+'</button>'
       +'<button class="ghost" type="button" data-keep="'+split.join(' ')+'">Leave all</button></div>' : '');

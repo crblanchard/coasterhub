@@ -137,6 +137,15 @@
     </div>
     <p class="say" id="say"></p>
 
+    <!-- The ones waved away with the × on /rankings, so they can be asked about again
+         (Carter, 2026-12-31: "some way you can go into the categories page and make it show up again"). -->
+    <div id="keptwrap" style="display:none">
+      <p class="eyebrow">Left split up</p>
+      <p class="lede">You chose not to group these. Bring one back and your rankings page will offer to group it again.</p>
+      <div id="kept"></div>
+      <p class="say" id="kept_say"></p>
+    </div>
+
     <p class="eyebrow">Coaster Hub categories</p>
     <p class="lede" id="lede_site">Available to every user on the site. Scroll down to ‘Custom categories’ below to personalize your own.</p>
     <div id="site"></div>
@@ -289,7 +298,36 @@ function render(){
     : 'Show '+rest.length+' more you have barely ridden';
 
   $('mine').innerHTML = own.map(catCard).join('');
+  drawKept();
   wire();
+}
+
+// A racing pair's key is "d" + its lowest coaster id; it is built on /rankings, so its name comes from here.
+var FAMS=null;
+function keptName(k){
+  var g=catOf(k); if(g) return { name:g.name, note:g.note };
+  if(k.charAt(0)!=='d') return null;
+  if(!FAMS) FAMS=CoasterHub.racingFamilies(Object.keys(BY).map(function(id){ return BY[id]; }));
+  var c=BY[+k.slice(1)], f=c && FAMS[c.id];
+  return f ? { name:f.name, note:c.park } : null;
+}
+function drawKept(){
+  var rows=(CATS.keptKeys||[]).map(function(k){ var n=keptName(k); return n && { k:k, name:n.name, note:n.note }; })
+    .filter(Boolean).sort(function(a,b){ return a.name.localeCompare(b.name); });
+  $('keptwrap').style.display = rows.length || $('kept_say').textContent ? 'block' : 'none';
+  $('kept').innerHTML=rows.map(function(x){ return '<div class="cat"><span class="nm" style="cursor:default"><b><span class="t">'+esc(x.name)+'</span></b>'
+    +(x.note?'<span>'+esc(x.note)+'</span>':'')+'</span>'
+    +'<button class="lnk go" type="button" data-unkeep="'+esc(x.k)+'" aria-label="Bring back '+esc(x.name)+'">Bring back</button></div>'; }).join('');
+  document.querySelectorAll('[data-unkeep]').forEach(function(b){ b.onclick=function(){
+    var k=b.dataset.unkeep, n=keptName(k); b.disabled=true;
+    // Sent alone, `kept` changes nothing else.
+    api('PUT','/api/categories/'+SLUG+'/prefs',{ kept:(CATS.keptKeys||[]).filter(function(x){ return x!==k; }) })
+      .then(function(j){ CATS.keptKeys=j.kept||[];
+        $('kept_say').className='say ok';
+        $('kept_say').innerHTML=esc(n.name)+' will show on <a href="/rankings" style="color:inherit;text-decoration:underline">your rankings</a> again';
+        drawKept(); })
+      .catch(function(e){ b.disabled=false; say('kept_say','Could not save: '+e.message,'bad'); });
+  }; });
 }
 
 function catOf(key){

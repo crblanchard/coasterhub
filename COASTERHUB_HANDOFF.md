@@ -7774,6 +7774,8 @@ a slide, and remembers the side in history.state. An old link to a side opens on
 - `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
   use it, not `rideKey` alone. Global counts each version on its own (`rideKey`).
+- /category has a "Left split up" list of what the × on /rankings waved away (`prefs.kept`), each with "Bring back" (Carter, 2026-12-31: not
+  an undo button, "some way you can go into the categories page and make it show up again").
 - Search lists each side and version on its own row, opening the page on that side. One row per page was tried and undone the same night: "keep them separate in the search bar because they're separate on park lists".
 - The switch sticks under the top bar on scroll, and flipping keeps your height on the page (Carter, 2026-12-31).
 - Counted as one, both versions' rides show as the new one everywhere (`asCounted`); only the coaster page says "1 on the old version · 16 on the new". "Ridden: Old / New" boxes were tried and dropped the same day.
