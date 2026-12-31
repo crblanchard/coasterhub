@@ -2226,6 +2226,7 @@ function addRacers(coasters, order){
     if(!c.ver || c.id===c.ver || !by[c.ver] || taken[c.id] || taken[c.ver]) return;
     var a=order.indexOf(c.id), b=order.indexOf(c.ver), key='d'+Math.min(c.id,c.ver);
     if(a>=0 && b>=0 && Math.abs(a-b)>1) return;
+    if(ONES.some(function(p){ return p.indexOf(c.id)>=0; })) return;   // one credit, one place: nothing to ask
     CATS.categories.push({ key:key, id:key, name:by[c.ver].name, racing:true, note:'Old and new versions', versions:true, ids:[c.ver,c.id],
       off:(CATS.offKeys||[]).indexOf(key)>=0, nums:(CATS.numKeys||[]).indexOf(key)>=0 });
   });
@@ -3494,7 +3495,10 @@ function unranked(){
   // A category already on your list but in pieces (it was just made, and your
   // rides from it were ranked one by one) is not placed yet either.
   Object.keys(splitCats()).forEach(function(k){ delete catIn[k]; });
-  var list=MINE.filter(function(id){ return !inList[KEY(id)]; })
+  // Old and new counted as one credit want one place, so the second is never asked for (Carter,
+  // 2026-12-31: "without adding to my list"); Add coasters still has it for anyone who wants both.
+  var spare={}; ONES.forEach(function(p){ if(!inList[p[0]]) spare[p[0]]=1; else if(!inList[p[1]]) spare[p[1]]=1; });
+  var list=MINE.filter(function(id){ return !inList[KEY(id)] && !spare[id]; })
     .sort(function(a,b){ var x=BYID[a]||{}, y=BYID[b]||{};
       return (y.h||0)-(x.h||0) || String(x.name).localeCompare(String(y.name)); });
   // Categories you have not ranked yet, one ride each: placing one places the
