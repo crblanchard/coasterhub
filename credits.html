@@ -345,8 +345,8 @@ return Promise.all([
     FAIRS=slug ? CoasterHub.fairIndex(logs[0]&&logs[0].fairs) : {};
     LOG=[];
     logs.forEach(function(log){
-      var seen={}, repeats=false;
-      log.rides.forEach(function(r){ var k=CoasterHub.rideKey(byId[r.c])||r.c; if(seen[k]) repeats=true; seen[k]=1; });
+      var seen={}, repeats=false, K=CoasterHub.foldKey(log);
+      log.rides.forEach(function(r){ var k=K(byId[r.c])||r.c; if(seen[k]) repeats=true; seen[k]=1; });
       log.rides.forEach(function(r){
         // The coaster's OWN dates, not the rider's: when it opened and, if it
         // is gone, when it closed. `yr` is the opening year where the full
@@ -356,7 +356,8 @@ return Promise.all([
         row.rider=log.user; row.rep=repeats;
         // The credit key: a relocated ride's rows share one, so riding it at
         // its new park is a reride, not a new credit (023-same-ride.sql).
-        row.k=CoasterHub.rideKey(byId[r.c])||r.c;
+        // So do old and new versions this rider counts as one.
+        row.k=K(byId[r.c])||r.c;
         LOG.push(row);
       });
     });

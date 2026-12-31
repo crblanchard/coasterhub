@@ -793,9 +793,9 @@ CoasterHub.me().then(function(acct){
   return Promise.all([CoasterHub.rankingsOf(acct.slug), CoasterHub.fetchRides(acct.slug).catch(function(){ return null; }),
                       CoasterHub.fetchCoasters()]).then(function(r){
     if (!r[1] || !r[1].rides || !r[0]) return CoasterHub.fetchSummary().then(function(s){ return [s, r[1], r[2]]; });
-    var by = {}, key = {}, n = 0, rides = 0, dbl = r[1].doubles || [], order = r[0].order || [];
+    var by = {}, key = {}, n = 0, rides = 0, dbl = r[1].doubles || [], K = CoasterHub.foldKey(r[1]), order = r[0].order || [];
     (r[2].coasters || []).forEach(function(c){ by[c.id] = c; });
-    r[1].rides.forEach(function(x){ var c = by[x.c]; if (!c) return; rides++; var k = CoasterHub.rideKey(c); if (!key[k]) { key[k] = 1; n++; } });
+    r[1].rides.forEach(function(x){ var c = by[x.c]; if (!c) return; rides++; var k = K(c); if (!key[k]) { key[k] = 1; n++; } });
     n += dbl.length;
     return [[{ slug: acct.slug, credits: n, rides: rides > n ? rides : null,
                ranked: order.length + dbl.filter(function(id){ return order.indexOf(id) >= 0; }).length }], r[1], r[2]];

@@ -884,7 +884,7 @@ function render(s){
     // (Carter, 2026-11-17, Sean's Disneyland day flagged rides already on his
     // count). /credits has skipped these since its day cards got the mark.
     var murky=CoasterHub.undatedKeys(s);
-    Object.keys(first).forEach(function(id){ if(murky[CoasterHub.rideKey((s.coastersById||{})[id])]) delete first[id]; });
+    Object.keys(first).forEach(function(id){ if(murky[CoasterHub.foldKey(s)((s.coastersById||{})[id])]) delete first[id]; });
     var FM=CoasterHub.fairIndex(s.fairs);
     var draw=function(own){
     document.getElementById('visits').innerHTML=days.map(function(d){
@@ -1012,14 +1012,14 @@ function render(s){
       // maybe rides specifically"). A credit first ridden that day is marked new.
       var byId={}; (s.coasters||[]).forEach(function(c){ byId[c.id]=c; });
       var murkyK=CoasterHub.undatedKeys(s);   // never "new" if an undated ride may have come first
-      var firstOn={}; (s.first_rides||[]).forEach(function(f){ var c=byId[f.c]; if(c && !murkyK[CoasterHub.rideKey(c)]) firstOn[CoasterHub.rideKey(c)+'|'+f.d]=1; });
+      var K=CoasterHub.foldKey(s), firstOn={}; (s.first_rides||[]).forEach(function(f){ var c=byId[f.c]; if(c && !murkyK[K(c)]) firstOn[K(c)+'|'+f.d]=1; });
       var visits={}, vorder=[];
       rode.forEach(function(r){
         var c=byId[r.c]; if(!c) return;
         var k=r.d.slice(0,4)+'|'+c.park;
         if(!visits[k]){ visits[k]={y:r.d.slice(0,4), park:c.park, n:0, by:{}, ids:[]}; vorder.push(k); }
         var v=visits[k]; v.n++;
-        if(!v.by[c.id]){ v.by[c.id]={c:c, n:0, isNew:!!firstOn[CoasterHub.rideKey(c)+'|'+r.d]}; v.ids.push(c.id); }
+        if(!v.by[c.id]){ v.by[c.id]={c:c, n:0, isNew:!!firstOn[K(c)+'|'+r.d]}; v.ids.push(c.id); }
         v.by[c.id].n++;
       });
       vorder.sort(function(a,b){ var A=visits[a],B=visits[b]; return B.y.localeCompare(A.y)||B.n-A.n||A.park.localeCompare(B.park); });
@@ -1097,10 +1097,10 @@ function render(s){
     var cur=inY(Y), done=false;
     if(!cur.length && now.getMonth()<2){ Y=String(now.getFullYear()-1); cur=inY(Y); done=true; }
     if(!cur.length){ allTime(rides); return; }
-    var murky=CoasterHub.undatedKeys(s), first={}, firstPark={}, parkUndated={}, day=cur;
+    var KF=CoasterHub.foldKey(s), murky=CoasterHub.undatedKeys(s), first={}, firstPark={}, parkUndated={}, day=cur;
     cur=cur.concat(about.filter(function(r){ return r.a.slice(0,4)===Y; }));
     (s.rides||[]).forEach(function(r){ var c=by[r.c]; if(c && !r.d && !r.a) parkUndated[c.park]=1; });
-    rides.concat(about).forEach(function(r){ var c=by[r.c], k=CoasterHub.rideKey(c), w=r.d||r.a;
+    rides.concat(about).forEach(function(r){ var c=by[r.c], k=KF(c), w=r.d||r.a;
       if(!first[k]||w<first[k]) first[k]=w; if(!firstPark[c.park]||w<firstPark[c.park]) firstPark[c.park]=w; });
     var days={}, parks={}, parkDays={};
     cur.forEach(function(r){ parks[by[r.c].park]=1; });
@@ -1109,7 +1109,7 @@ function render(s){
       (parkDays[c.park]=parkDays[c.park]||{})[r.d]=1; });
     // First ridden this year. One with an undated ride may have been ridden before, unless
     // it only opened this year (Keltan's Fast & Furious, 2026-12-27).
-    var opened={}; Object.keys(by).forEach(function(id){ var c=by[id], k=CoasterHub.rideKey(c), y=String(c.opened||c.yr||'').slice(0,4); if(!opened[k]||y<opened[k]) opened[k]=y; });
+    var opened={}; Object.keys(by).forEach(function(id){ var c=by[id], k=KF(c), y=String(c.opened||c.yr||'').slice(0,4); if(!opened[k]||y<opened[k]) opened[k]=y; });
     var isNew=function(k){ return first[k].slice(0,4)===Y && (!murky[k] || opened[k]===Y); };
     var newCred=Object.keys(first).filter(isNew).length;
     var newParks=Object.keys(parks).filter(function(p){ return firstPark[p].slice(0,4)===Y && !parkUndated[p]; }).length;
@@ -1142,9 +1142,9 @@ function render(s){
       return Promise.all([CoasterHub.rankingsOf(CoasterHub.currentUser()).catch(function(){ return {}; }), CoasterHub.globalTally().catch(function(){ return {}; })]).then(function(two){
         var rk=two[0], GT=two[1]||{};
         var laps={}, row={}, seen={};
-        cur.forEach(function(r){ var c=by[r.c], k=CoasterHub.rideKey(c); laps[k]=(laps[k]||0)+1; row[k]=c; });
+        cur.forEach(function(r){ var c=by[r.c], k=KF(c); laps[k]=(laps[k]||0)+1; row[k]=c; });
         // Their ranking, a relocated ride once.
-        var order=((rk&&rk.order)||[]).map(function(id){ return by[id]&&String(CoasterHub.rideKey(by[id])); }).filter(function(k){ return k && !seen[k] && (seen[k]=1); });
+        var order=((rk&&rk.order)||[]).map(function(id){ return by[id]&&String(KF(by[id])); }).filter(function(k){ return k && !seen[k] && (seen[k]=1); });
         var at=function(k){ var i=order.indexOf(String(k)); return i<0?1e9:i; };
         var pn=function(c){ return CoasterHub.parkName(c.park); };
         var byLaps=function(x,y){ return laps[y]-laps[x] || at(x)-at(y) || (row[y].h||0)-(row[x].h||0) || row[x].name.localeCompare(row[y].name); };

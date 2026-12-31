@@ -258,6 +258,13 @@
   .youcard #rmme:hover{border-color:var(--bad);color:var(--bad)}
   .youcard .ydbl{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:-4px;font-size:.84rem;color:var(--muted);cursor:pointer}
   .youcard .yopt{flex-basis:100%;grid-column:1 / -1;margin-top:-4px;font-size:.84rem;color:var(--muted)}
+  /* Old and new versions: the switch up top, and the quiet line in your card. */
+  div.modesw.verpick{display:flex;max-width:360px;margin:0 0 16px}
+  div.modesw.verpick[hidden]{display:none}
+  div.modesw.verpick > button{flex:1;font-variant-numeric:tabular-nums}
+  .youcard .yver{flex-basis:100%;grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:-4px;font-size:.84rem;color:var(--muted)}
+  .youcard .yver .unitsw{margin-left:auto}
+  .youcard .yver .unitsw button{min-height:32px;padding:2px 10px}
   .youcard .ydbl input{width:16px;height:16px;margin:0;accent-color:var(--accent2);flex:none;cursor:pointer}
   /* A phone: "You" on top, the numbers in one row, Log across the bottom
      (Carter, 2026-11-21: "Formatting is weird on mobile coaster page"). */
@@ -297,6 +304,7 @@
   <div id="err" style="display:none"><strong>Couldn&rsquo;t load the data.</strong> This page reads external data files, so it needs to be served over the web.</div>
   <div id="loading">Loading the coaster&hellip;</div>
   <div id="ui" style="display:none">
+    <div class="modesw verpick" id="verpick" role="group" aria-label="Version" hidden></div>
     <div class="cfacts" id="facts">
       <p class="factline" id="factline"></p>
       <p class="factline" id="kindline"></p>
@@ -354,7 +362,19 @@ function $(id){return document.getElementById(id);}
 var seg=location.pathname.match(/^\/park\/([^\/]+)\/([^\/]+)/)||[];
 var PSLUG=decodeURIComponent(seg[1]||'').toLowerCase();
 var CSLUG=decodeURIComponent(seg[2]||'').toLowerCase();
-var C=null, LIST=null, ROWS=[];
+var C=null, LIST=null, ROWS=[], VER=null;
+// The old and new rows of a rebuilt coaster (785: `ver` is the new one's id on both), or null.
+function versionsOf(c){
+  if(!c.ver) return null;
+  var both=LIST.coasters.filter(function(x){ return x.ver===c.ver; }), now=both.filter(function(x){ return x.id===c.ver; })[0], old=both.filter(function(x){ return x.id!==c.ver; })[0];
+  if(!now || !old) return null;
+  var op=function(x){ return x.opened?String(x.opened).slice(0,4):(x.yr?String(x.yr):''); };
+  return { now:now, old:old, other:c.id===now.id?old:now, years:function(x){
+    // An old one with no closing date ran until the year before the new one opened.
+    var end=x.id===now.id?(x.closed?String(x.closed).slice(0,4):'now'):/^\d/.test(x.closed||'')?String(x.closed).slice(0,4):op(now)?String(op(now)-1):'';
+    return op(x)?op(x)+'\u2013'+end:x.id===now.id?'New':'Old';
+  } };
+}
 
 function notFound(){
   $('loading').style.display='none';
@@ -380,6 +400,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
   // home first, then oldest to newest.
   C=CoasterHub.rideHome(LIST.coasters, C);
   ROWS=[C].concat(CoasterHub.sameRideRows(LIST.coasters, C));
+  VER=versionsOf(C);
 
   // The canonical URL is whatever the CURRENT names slugify to. Comparing the
   // two rather than redirecting inside the resolver is what lets a rename — of
@@ -439,15 +460,18 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     }
   }
 
-  // Rebuilt enough to be two coasters, each its own credit and ranking, but linked
-  // (Carter, 2026-12-31: GhostRider, Hulk). [old, new]. Not Fire In The Hole: "totally separate".
-  [[46,238],[635,1178],[7169,17],[1283,888]].forEach(function(v){
-    var i=v.indexOf(C.id), o=i<0?null:LIST.coasters.filter(function(x){ return x.id===v[1-i]; })[0];
-    if(!o) return;
-    var a=o.opened?String(o.opened).slice(0,4):(o.yr?String(o.yr):''), b=o.closed?String(o.closed).slice(0,4):'now';
-    $('racepair').innerHTML=(i?'Old':'New')+' version: <a href="'+esc(CoasterHub.coasterHref(o))+'"><b>'+esc(o.name)+'</b></a>'+(a?' \u00b7 '+esc(a)+'\u2013'+esc(b):'');
-    $('racepair').style.display='block';
-  });
+  // Old and new versions read as one page (Carter, 2026-12-31: "one page that shows both"):
+  // one name, and a switch by years up top. Each version keeps its own address, so links,
+  // stats, video and rankings stay its own; replace() so Back leaves the coaster.
+  if(VER){
+    document.querySelector('.hero h1').textContent=CoasterHub.verName(C);
+    $('verpick').innerHTML=[VER.now,VER.old].map(function(x){ return '<button type="button"'+(x.id===C.id?' class="on" aria-current="page"':'')+' data-v="'+x.id+'">'+esc(VER.years(x))+'</button>'; }).join('');
+    $('verpick').hidden=false;
+    $('verpick').onclick=function(e){
+      var b=e.target.closest('button'); if(!b || b.classList.contains('on')) return;
+      location.replace(CoasterHub.coasterHref(+b.getAttribute('data-v')===VER.now.id?VER.now:VER.old));
+    };
+  }
 
   // History: every park the ride has run at, newest first, as lines of text
   // (Carter, 2026-09-26: "Joker - Six Flags Mexico (2013-)", "Pandemonium - Six
@@ -665,7 +689,7 @@ function youLine(me, mine){
   var logBtn='<a class="btn" href="/log?c='+encodeURIComponent(C.id)+'">Log a ride</a>';
   // Your place as your own list numbers it: a coaster you count twice is
   // "#11–12", and one after it moves down a place (CoasterHub.rankPlaces).
-  var dbl=(me.doubles||[]).indexOf(C.id)>=0, pl=me.places&&me.places[C.id];
+  var dbl=(me.doubles||[]).indexOf(C.id)>=0, one=!!VER && (me.ones||[]).some(function(p){ return p.indexOf(C.id)>=0; }), pl=me.places&&(me.places[C.id]||(one&&me.places[VER.other.id]));
   var myPlace=pl?CoasterHub.placeText(pl):(mine&&mine.pos?String(mine.pos):'');
   var myOf=(mine&&mine.of?mine.of:(me.ranked||0))+(me.doubles||[]).filter(function(id){ return me.rank&&me.rank[id]; }).length;
   if(yc){
@@ -692,6 +716,22 @@ function youLine(me, mine){
           +'<span>This is a Möbius coaster. Count it as two credits?</span></label>':'');
     } else {
       yc.innerHTML='<span class="ylab">Not ridden yet</span><span class="yacts"><button type="button" class="btn alt" id="addme2">+ Add to credits</button>'+logBtn+'</span>';
+    }
+    // Rode the other version too: say so, and count the two as one credit or two (Carter,
+    // 2026-12-31: "more subtle ... in the card with your rides").
+    var vo=VER&&me.rides[VER.other.id];
+    if(vo){
+      var nr=function(x){ var m=me.rides[x.id]; return esc(VER.years(x))+': '+m.n+(m.n===1?' ride':' rides'); };
+      yc.insertAdjacentHTML('beforeend','<div class="yver">'+(r
+        ? '<span>'+nr(VER.now)+' &middot; '+nr(VER.old)+'</span><span class="unitsw" role="group" aria-label="Count both versions as">Count as '
+          +[1,2].map(function(n){ var on=(n===1)===one; return '<button type="button" data-n="'+n+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'">'+n+(n===1?' credit':' credits')+'</button>'; }).join('')+'</span>'
+        : '<span>You rode the '+nr(VER.other)+'</span>')+'</div>');
+      yc.querySelectorAll('.yver button').forEach(function(b){ b.onclick=function(){
+        if(b.classList.contains('on')) return;
+        yc.querySelectorAll('.yver button').forEach(function(x){ x.disabled=true; });
+        CoasterHub.setVersions(me.slug, C.id, b.getAttribute('data-n')==='2').then(function(){ location.reload(); })
+          .catch(function(e){ yc.querySelectorAll('.yver button').forEach(function(x){ x.disabled=false; }); CoasterHub.toast(String(e.message||'Could not save')); });
+      }; });
     }
     // An optional credit (migrations/590): say so, whether or not you have it.
     if(C.optional) yc.insertAdjacentHTML('beforeend','<span class="yopt">Bonus credit: count it if you like.</span>');

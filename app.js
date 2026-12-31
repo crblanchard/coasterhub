@@ -156,11 +156,20 @@
   // its own. Anything that counts credits or dedupes a list of coasters by
   // "is this the same ride" goes through this, never through the bare id.
   function rideKey(c) { return c ? (c.same || c.id) : null; }
+  // The same, for one rider: old and new versions they count as one credit share a key
+  // (`ones`, [[folded, kept]], from worker.js oneRows). `x` is their log or their stats.
+  function foldKey(x) {
+    var m = {};
+    ((x && x.ones) || []).forEach(function (p) { m[p[0]] = p[1]; });
+    return function (c) { var k = rideKey(c); return m[k] || k; };
+  }
+  // "GhostRider (Old)" and "Tremors (2025-)" without the brackets, for the page both versions share.
+  function verName(c) { return c.ver ? String(c.name).replace(/\s*\((Old|New|\d{4}\s*[-\u2013]\s*(\d{4})?)\)$/, "") : c.name; }
   // rideKeys of every credit this rider has at least one UNDATED ride on, from
   // computeStats' output. Such a credit is never marked new on a dated day.
   function undatedKeys(s) {
-    var by = (s && s.coastersById) || {}, m = {};
-    ((s && s.rides) || []).forEach(function (r) { if (!r.d && !r.a && by[r.c]) m[rideKey(by[r.c])] = 1; });
+    var by = (s && s.coastersById) || {}, m = {}, K = foldKey(s);
+    ((s && s.rides) || []).forEach(function (r) { if (!r.d && !r.a && by[r.c]) m[K(by[r.c])] = 1; });
     return m;
   }
   // The row whose page a relocated ride lives on: its home. Every other coaster
@@ -222,7 +231,8 @@
     // coaster's own id. Where it was ridden (parks, regions, the day log) still
     // reads the row it was ridden at. `rep` is the row that stands for each
     // credit: the home if this rider rode it there, else the first they rode.
-    function keyOf(id) { var c = byId[id]; return (c && c.same) || +id; }
+    var foldK = foldKey(userInput);
+    function keyOf(id) { var c = byId[id]; return c ? foldK(c) : +id; }
     var rep = {}, placeCount = {}, places = {};
 
     // ---- Normalize any input into: a full dated log (if any), per-credit ride
@@ -484,7 +494,9 @@
       })(),
       coastersById: byId,
       // Coaster ids counted twice (see `doubles` above).
-      doubles: doubles
+      doubles: doubles,
+      // Versions counted as one credit, [[folded, kept]] (see foldKey).
+      ones: (userInput && userInput.ones) || []
     };
   }
 
@@ -822,10 +834,10 @@
       .catch(function () {
         return fetch("/" + slug + ".json").then(function (r) { return r.json(); }).then(function (u) {
           if (u.rides) {
-            return { user: u.user, mode: "rides", doubles: u.doubles, fairs: u.fairs,
+            return { user: u.user, mode: "rides", doubles: u.doubles, ones: u.ones,fairs: u.fairs,
                      rides: u.rides.map(function (r) { return { c: r.c, d: r.d == null ? null : r.d, a: r.a }; }) };
           }
-          return { user: u.user, mode: "credits", doubles: u.doubles, rides: (u.credits || []).map(function (c) {
+          return { user: u.user, mode: "credits", doubles: u.doubles, ones: u.ones,rides: (u.credits || []).map(function (c) {
             var o = { c: (typeof c === "object") ? c.c : c, d: null };
             if (typeof c === "object") {
               if (c.first != null) o.d = c.first;
@@ -3647,6 +3659,15 @@
       .then(function (j) { delete ridesMemo[slug]; youP = null; noteWrite(); return j; });
   }
 
+  // Old and new versions as one credit or two (worker PUT /api/versions).
+  function setVersions(slug, id, two) {
+    return fetch("/api/versions", { method: "PUT", credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ user: slug, coaster_id: id, two: !!two }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("api " + r.status)); return j; }); })
+      .then(function (j) { delete ridesMemo[slug]; youP = null; noteWrite(); return j; });
+  }
+
   function you() {
     if (!youP) youP = me().then(function (a) {
       if (!a || !a.slug) return null;
@@ -3664,7 +3685,7 @@
         order.forEach(function (id, i) { rank[id] = i + 1; });
         var doubles = (r[0].doubles || []).slice();
         return { slug: a.slug, rides: rides, rank: rank, ranked: order.length,
-                 doubles: doubles, places: rankPlaces(order, doubles) };
+                 doubles: doubles, ones: r[0].ones || [], places: rankPlaces(order, doubles) };
       });
     }).catch(function () { return null; });
     return youP;
@@ -6643,7 +6664,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, placeLine: placeLine, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, foldKey: foldKey, verName: verName, setVersions: setVersions, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, stayPut: stayPut, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

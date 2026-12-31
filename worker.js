@@ -546,6 +546,7 @@ async function riderPreview(path, env) {
     "SELECT COUNT(DISTINCT COALESCE((SELECT s.ride FROM same_ride s WHERE s.coaster = r.coaster_id), r.coaster_id)) AS credits, COUNT(DISTINCT c.park) AS parks, " +
     "COUNT(DISTINCT CASE WHEN p.travel > 0 THEN NULL WHEN p.region LIKE '%, US' THEN 'US' ELSE p.region END) AS countries " +
     "FROM rides r JOIN coasters c ON c.id = r.coaster_id LEFT JOIN parks p ON p.name = c.park WHERE r.user_slug = ?").bind(u.slug).first();
+  if (n) n.credits -= (await oneRows(env, u.slug)).length;
   let top = null;
   try {
     top = await env.DB.prepare("SELECT c.name, c.park FROM rankings k JOIN coasters c ON c.id = k.coaster_id WHERE k.user_slug = ? ORDER BY k.pos LIMIT 1").bind(u.slug).first();
@@ -863,6 +864,8 @@ function coasterRow(r) {
   // stations, so a rider may count it as two credits. Absent on the rest.
   // 2 is a stand-up turned floorless (701), ticked one at a time.
   if (r.mobius) o.mobius = r.mobius;
+  // Old and new versions of one coaster (785): the id of the current version, on both rows.
+  if (r.ver) o.ver = r.ver;
   // An optional credit (590-optional-credits.sql): most people don't count it,
   // so "Check all" skips it. Absent on the rest.
   if (r.optional) o.optional = 1;
@@ -914,6 +917,58 @@ async function doubleCounts(env) {
     "SUM(EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = x.s AND g.coaster_id = x.c)) AS k " +
     "FROM (" + q + ") x GROUP BY x.s", []);
   return Object.fromEntries((rows || []).map(r => [r.s, { n: r.n, k: r.k || 0 }]));
+}
+
+// ---- Old and new versions as one credit (785-versions.sql) -----------------
+// GhostRider, Hulk, Big Thunder... are two rows, one a version, sharing `ver`. A rider
+// with both counts them as two credits or one (Carter, 2026-12-31). coasters.ver_one = 1
+// on the old row: one unless they say two (Tremors, Big Thunder). version_credits holds
+// what they said. Both on their ranked list is two, whatever the default: a coaster that
+// counts once has one place. Returns [{s, f, k}]: rider s's row f folds into their row k,
+// the one that is ranked, else the newer. Global and rider counts never change.
+const ONE_SQL =
+  "SELECT x.s, CASE WHEN x.ro AND NOT x.rn THEN x.m ELSE x.o END AS f, CASE WHEN x.ro AND NOT x.rn THEN x.o ELSE x.m END AS k FROM (" +
+  "SELECT u.slug AS s, c.id AS o, c.ver AS m, " +
+  "EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = u.slug AND g.coaster_id = c.id) AS ro, " +
+  "EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = u.slug AND g.coaster_id = c.ver) AS rn " +
+  "FROM coasters c CROSS JOIN users u LEFT JOIN version_credits v ON v.user_slug = u.slug AND v.ver = c.ver " +
+  "WHERE c.ver IS NOT NULL AND c.ver <> c.id AND COALESCE(v.two, CASE WHEN c.ver_one = 1 THEN 0 ELSE 1 END) = 0 " +
+  "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = c.id) " +
+  "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = c.ver)";
+async function oneRows(env, slug) {
+  try {
+    const st = env.DB.prepare(ONE_SQL + (slug ? " AND u.slug = ?" : "") + ") x WHERE NOT (x.ro AND x.rn)");
+    return (await (slug ? st.bind(slug) : st).all()).results || [];
+  } catch (e) { busy(e); return []; }   // before 785: nothing to fold
+}
+const onesOf = async (env, slug) => (await oneRows(env, slug)).map(r => [r.f, r.k]);
+
+// One credit or two, for a coaster with versions: { user, coaster_id, two }. Counting it
+// once keeps one place on their list, so the old version's is set aside in kept_pos and
+// comes back where it was if they change their mind. No ride is ever touched.
+async function setVersions(env, slug, cid, two) {
+  const c = await env.DB.prepare("SELECT ver FROM coasters WHERE id = ?").bind(cid).first();
+  if (!c) return "no such coaster";
+  if (!c.ver) return "this coaster has only one version";
+  const o = await env.DB.prepare("SELECT id FROM coasters WHERE ver = ?1 AND id <> ?1").bind(c.ver).first();
+  if (!o) return "this coaster has only one version";
+  const at = async (id) => (await env.DB.prepare("SELECT pos FROM rankings WHERE user_slug = ? AND coaster_id = ?").bind(slug, id).first() || {}).pos;
+  const [po, pn] = [await at(o.id), await at(c.ver)];
+  const was = await env.DB.prepare("SELECT kept_pos FROM version_credits WHERE user_slug = ? AND ver = ?").bind(slug, c.ver).first();
+  const put = (kept) => env.DB.prepare("INSERT OR REPLACE INTO version_credits (user_slug, ver, two, kept_pos) VALUES (?, ?, ?, ?)").bind(slug, c.ver, two ? 1 : 0, kept);
+  if (!two) {
+    const both = po != null && pn != null;
+    await env.DB.batch([put(both ? po : was ? was.kept_pos : null),
+      ...(both ? [env.DB.prepare("DELETE FROM rankings WHERE user_slug = ? AND coaster_id = ?").bind(slug, o.id),
+                  env.DB.prepare("UPDATE rankings SET pos = pos - 1 WHERE user_slug = ? AND pos > ?").bind(slug, po)] : [])]);
+  } else {
+    const n = (await env.DB.prepare("SELECT COALESCE(MAX(pos), 0) AS n FROM rankings WHERE user_slug = ?").bind(slug).first()).n;
+    const back = was && was.kept_pos != null && po == null ? Math.min(was.kept_pos, n + 1) : null;
+    await env.DB.batch([put(null),
+      ...(back != null ? [env.DB.prepare("UPDATE rankings SET pos = pos + 1 WHERE user_slug = ? AND pos >= ?").bind(slug, back),
+                          env.DB.prepare("INSERT INTO rankings (user_slug, coaster_id, pos) VALUES (?, ?, ?)").bind(slug, o.id, back)] : [])]);
+  }
+  return null;
 }
 
 async function getCoasters(env) {
@@ -1082,10 +1137,10 @@ async function ridesWithAbout(env, sql, slug) {
 }
 async function getUser(env, slug) {
   // Asked together, not one after another (2026-12-28, speed): each is a trip to the database.
-  const [u, results, claimed, dbl, fairs] = await Promise.all([
+  const [u, results, claimed, dbl, fairs, ones] = await Promise.all([
     env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first(),
     ridesWithAbout(env, "SELECT coaster_id, d FROM rides WHERE user_slug = ? ORDER BY id", slug),
-    claimedSlugs(env), doublesOf(env, slug), fairsOf(env, slug)]);
+    claimedSlugs(env), doublesOf(env, slug), fairsOf(env, slug), onesOf(env, slug)]);
   if (!u) return null;
   // SELECT * above, so bio/avatar arrive on their own once migration 008 has
   // run and are simply undefined before that. Null rather than undefined in the
@@ -1095,6 +1150,7 @@ async function getUser(env, slug) {
            rides: results.map(x => ({ c: x.coaster_id, d: x.d, ...(x.about ? { a: x.about } : {}) })) };
   // Möbius coasters counted as two credits (see doublesOf); left out when none.
   if (dbl.length) out.doubles = dbl;
+  if (ones.length) out.ones = ones;   // versions counted as one (oneRows)
   if (fairs.length) out.fairs = fairs;
   return out;
 }
@@ -1106,7 +1162,7 @@ async function getUser(env, slug) {
 async function getSummary(env) {
   // The four questions together, not in turn (2026-12-28, speed: this answer took 1.7
   // seconds, a quarter of a second of it the counting).
-  const usersP = getUsers(env), DP = doubleCounts(env),
+  const usersP = getUsers(env), DP = doubleCounts(env), OP = oneRows(env),
         rkP = env.DB.prepare("SELECT user_slug AS s, COUNT(*) AS n FROM rankings GROUP BY user_slug").all()
           .then(r => r.results).catch((e) => { busy(e); return []; });   // no rankings table: nobody has ranked anything
   [usersP, DP, rkP].forEach(p => p.catch(() => {}));   // awaited below; not unhandled if the count fails first
@@ -1126,14 +1182,15 @@ async function getSummary(env) {
       "FROM rides r JOIN coasters c ON c.id = r.coaster_id GROUP BY r.user_slug").all()).results;
   }
   const [users, rk, D] = await Promise.all([usersP, rkP, DP]);
-  const R = {}, K = {};
+  const R = {}, K = {}, O = {};
+  (await OP).forEach((r) => { O[r.s] = (O[r.s] || 0) + 1; });
   rc.forEach((r) => { R[r.s] = r; });
   rk.forEach((r) => { K[r.s] = r.n; });
   return users.map((u) => {
     const r = R[u.slug] || { credits: 0, n: 0 };
     // A ticked Möbius coaster is a second credit in the rider's own total.
     const d = D[u.slug] || { n: 0, k: 0 };
-    const credits = r.credits + d.n;
+    const credits = r.credits + d.n - (O[u.slug] || 0);
     return { ...u, credits, rides: r.n > credits ? r.n : null, ranked: (K[u.slug] || 0) + d.k };
   });
 }
@@ -1632,7 +1689,7 @@ async function slugProblem(env, slug, selfSlug, raw) {
 // claiming exists to retire.
 const RIDER_SLUGS = [["push_tokens", "slug"], ["blocks", "blocker"], ["blocks", "blocked"],
   ["rider_categories", "user_slug"], ["rider_category_members", "user_slug"], ["category_prefs", "user_slug"],
-  ["double_credits", "user_slug"], ["photo_uploads", "slug"], ["trip_links", "owner"], ["recaps", "slug"],
+  ["double_credits", "user_slug"], ["version_credits", "user_slug"], ["photo_uploads", "slug"], ["trip_links", "owner"], ["recaps", "slug"],
   ["fix_suggestions", "reporter"], ["reports", "reporter"], ["reports", "target"],
   // Who decided or picked something, on the review pages.
   ["fix_suggestions", "decided_by"], ["photo_uploads", "reviewed_by"], ["coaster_photo_pick", "by"],
@@ -3169,6 +3226,11 @@ async function adminVisits(env, o = {}) {
     "FROM rides r LEFT JOIN same_ride s ON s.coaster = r.coaster_id " +
     "WHERE r.user_slug IN (" + who.map(() => "?").join(",") + ") GROUP BY 1, 2").bind(...who).all()).results || [])
     first[f.slug + "|" + f.k] = f.d;
+  // Versions counted as one: the second is not a new credit the day it is ridden.
+  if (who.length) for (const o of await oneRows(env)) {
+    const a = first[o.s + "|" + o.f], b = first[o.s + "|" + o.k];
+    if (a != null && b != null) first[o.s + "|" + o.f] = first[o.s + "|" + o.k] = a < b ? a : b;
+  }
   const days = new Map(), rank = o.open ? await ranksFor(env, who, results.map((r) => r.k)) : {};
   for (const r of results) {
     const id = r.slug + "|" + r.d, at = rank[r.slug + "|" + r.k];
@@ -3631,14 +3693,15 @@ async function getFollows(env, slug) {
 // be deleted, and `d` null when the date is not known. Undated rows sort last:
 // they are still credits, they just have no place on a calendar.
 async function getRides(env, slug) {
-  const [u, results, dbl, fairs] = await Promise.all([
+  const [u, results, dbl, fairs, ones] = await Promise.all([
     env.DB.prepare("SELECT * FROM users WHERE slug = ?").bind(slug).first(),
     ridesWithAbout(env, "SELECT id, coaster_id, d FROM rides WHERE user_slug = ? ORDER BY d IS NULL, d, id", slug),
-    doublesOf(env, slug), fairsOf(env, slug)]);
+    doublesOf(env, slug), fairsOf(env, slug), onesOf(env, slug)]);
   if (!u) return null;
   const out = { user: u.name, rides: results.map(x => ({ i: x.id, c: x.coaster_id, d: x.d, ...(x.about ? { a: x.about } : {}) })) };
   // Möbius coasters this rider counts as two credits; left out when none.
   if (dbl.length) out.doubles = dbl;
+  if (ones.length) out.ones = ones;
   if (fairs.length) out.fairs = fairs;
   return out;
 }
@@ -3716,7 +3779,7 @@ async function userTotal(env, slug) {
     ).bind(slug).first();
   }
   if (!t) return { credits: 0, rides: 0 };
-  return { credits: t.credits + (await doublesOf(env, slug)).length, rides: t.rides };
+  return { credits: t.credits + (await doublesOf(env, slug)).length - (await oneRows(env, slug)).length, rides: t.rides };
 }
 
 // Add rides in one batch: { user, d:"YYYY-MM-DD"|null, entries:[{c,n}] }.
@@ -6871,6 +6934,21 @@ export default {
           }
         } catch (e) { return err(503, "run migrations/381-mobius-default.sql first"); }
         return afterWrite(ctx, env, request, json({ ok: true, doubles: await doublesOf(env, b.user), ...(await userTotal(env, b.user)) }));
+      }
+      // Old and new versions as one credit or two (see setVersions).
+      if (request.method === "PUT" && path === "/api/versions") {
+        const b = await request.json();
+        const cid = Number(b && b.coaster_id);
+        if (!b || !b.user || !Number.isInteger(cid)) return err(400, "need user + coaster_id");
+        if (!mayWriteRider(request, env, b.user, acct)) return err(401, "unauthorized");
+        let bad;
+        try { bad = await setVersions(env, b.user, cid, !!b.two); }
+        catch (e) {
+          if (/no such (table|column)/i.test(String(e && e.message || e))) return err(503, "run migrations/785-versions.sql first");
+          throw e;
+        }
+        if (bad) return err(400, bad);
+        return afterWrite(ctx, env, request, json({ ok: true, ones: await onesOf(env, b.user), ...(await userTotal(env, b.user)) }));
       }
       if (request.method === "PUT" && path === "/api/undated") {
         const b = await request.json();
