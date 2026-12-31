@@ -441,7 +441,7 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
 
   // Rebuilt enough to be two coasters, each its own credit and ranking, but linked
   // (Carter, 2026-12-31: GhostRider, Hulk). [old, new]. Not Fire In The Hole: "totally separate".
-  [[46,238],[635,1178],[7169,17]].forEach(function(v){
+  [[46,238],[635,1178],[7169,17],[1283,888]].forEach(function(v){
     var i=v.indexOf(C.id), o=i<0?null:LIST.coasters.filter(function(x){ return x.id===v[1-i]; })[0];
     if(!o) return;
     var a=o.opened?String(o.opened).slice(0,4):(o.yr?String(o.yr):''), b=o.closed?String(o.closed).slice(0,4):'now';

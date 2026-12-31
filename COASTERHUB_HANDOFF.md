@@ -7765,4 +7765,4 @@ Carter: GhostRider, Hulk "can be totally separate entries but linked to each oth
 counted as the same coaster but people can rank as two credits if they want. Maybe thunder mountain is the same way"; Fire In The
 Hole "should be totally separate". Built: the link (coaster.html, a list of [old, new] ids; Disneyland's Space Mountain too).
 Not built, awaiting Carter's go-ahead: one entry, 1 credit by default with a switch to 2, for Tremors and both US Big Thunders
-(maybe Alpenexpress Enzian). Proposed: riders who already hold both start on 2, so nobody's total drops.
+(Alpenexpress Enzian got the link instead: all new track after the 2023 fire). Proposed: riders who already hold both start on 2, so nobody's total drops.
