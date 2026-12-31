@@ -370,7 +370,7 @@ function versionsOf(c){
   var op=function(x){ return x.opened?String(x.opened).slice(0,4):(x.yr?String(x.yr):''); };
   return { now:now, old:old, other:c.id===now.id?old:now, years:function(x){
     // Disneyland's Big Thunder still carries 1979 on its new row: the year after the old one closed.
-    var cl=/^\d/.test(old.closed||'')?String(old.closed).slice(0,4):'', o=x===now && cl && op(now)<=cl ? String(+cl+1) : op(x);
+    var cl=/^\d/.test(old.closed||'')?String(old.closed).slice(0,4):'', o=x===now && cl && op(now)<cl ? String(+cl+1) : op(x);
     return x===now ? o+'\u2013now' : (o||'')+'\u2013'+cl;
   } };
 }
