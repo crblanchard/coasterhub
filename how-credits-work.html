@@ -202,7 +202,7 @@ CoasterHub.initNav('how-credits');
     var home={};
     d.coasters.forEach(function(c){ var k=CoasterHub.rideKey(c); if(!home[k] || c.id===k) home[k]=c; });
     Object.keys(TITLES).forEach(function(k){ L[k]=[]; });
-    Object.keys(home).forEach(function(k){ L[kind(home[k])].push(home[k]); });
+    Object.keys(home).forEach(function(k){ var l=L[kind(home[k])]; if(l) l.push(home[k]); });
     Object.keys(L).forEach(function(k){ L[k].sort(function(a,b){ return a.name.localeCompare(b.name) || String(a.park).localeCompare(String(b.park)); }); });
     Array.prototype.forEach.call(document.querySelectorAll('.seeall'),function(b){
       var k=b.getAttribute('data-kind'), n=L[k].length.toLocaleString();
