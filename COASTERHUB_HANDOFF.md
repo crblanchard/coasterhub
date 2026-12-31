@@ -7783,3 +7783,7 @@ a slide, and remembers the side in history.state. An old link to a side opens on
   its own version. The box never touches rankings ("Keep all rankings as they are"): counted as one, /rankings asks for one place only (`ONES`), and Add coasters still offers the other version.
 - Site search lists a ver1 coaster once. To add another: set ver (and ver_one) on both rows, and write its holders of both in as two.
 
+2026-12-31: **/how-credits-work** ("a whole page describing 'bonus' coasters and how coasters are counted"). Carter pointed at coaster-count's tutorial as a
+baseline; it can't be reached from here and its terms forbid copying, so the text is our own, from the rules above. Linked from a bonus ride's page, the sitemap and
+nowhere else. It leaves out log flumes and Butterflies on purpose: both were undecided that day (remove all flumes and shoot-the-chutes, or keep as Bonus; Butterflies
+as Bonus or not). Add each once Carter decides.

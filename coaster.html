@@ -793,7 +793,7 @@ function youLine(me, mine){
       };
     }
     // An optional credit (migrations/590): say so, whether or not you have it.
-    if(C.optional) yc.insertAdjacentHTML('beforeend','<span class="yopt">Bonus credit: count it if you like.</span>');
+    if(C.optional) yc.insertAdjacentHTML('beforeend','<span class="yopt">Bonus credit: count it if you like. <a href="/how-credits-work">How credits are counted</a></span>');
     yc.hidden=false;
     if($('dblbox')) $('dblbox').onchange=function(){
       var box=this; box.disabled=true;

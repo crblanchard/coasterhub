@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6828920930">
+<!-- Add to home screen (2026-09-27): opens full-screen with its own icon. See site.webmanifest. -->
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coaster Hub">
+<base href="/">
+<title>How credits are counted — Coaster Hub</title>
+<meta name="description" content="What counts as a coaster credit on Coaster Hub, what a bonus credit is, and how relocated, racing and rebuilt coasters are counted.">
+<link rel="stylesheet" href="/style.css?v=20261231a">
+<script>/* theme: set before paint so the page never flashes the wrong one (see initTheme in app.js). The device's light or dark setting; on a desktop, the toggle's choice if one was made (2026-10-30). */try{var chT=matchMedia("(min-width:681px)").matches?localStorage.getItem("ch_theme"):null}catch(e){}if(chT!=="dark"&&(chT==="light"||!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.setAttribute("data-theme","light");/* In the iPhone/Android app (capacitor.config.json appendUserAgent), marked before anything renders (2026-10-31). */if(/CoasterHubApp/.test(navigator.userAgent))document.documentElement.className+=" inapp";/* The time-of-day sky (app.js CHSky), remembered from the last page, on before paint. */try{var chS=JSON.parse(localStorage.getItem("ch_sky"));if(chS&&Date.now()-chS.t<18e5){var chE=document.documentElement;chE.style.setProperty("--skyl",chS.gl);chE.style.setProperty("--skyd",chS.gd);chE.setAttribute("data-skyl",chS.l);chE.setAttribute("data-skyd",chS.d)}}catch(e){}</script>
+<link rel="icon" href="/favicon.svg?v=20261204b" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=20261204a" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png?v=20261204a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204a">
+<meta property="og:title" content="How credits are counted on Coaster Hub">
+<meta property="og:description" content="What counts as a credit, what a bonus credit is, and how moved, racing and rebuilt coasters count.">
+<meta property="og:image" content="https://coasterhub.org/og-image.png?v=5">
+<style>
+  /* /how-credits-work (Carter, 2026-12-31: "a whole page describing 'bonus' coasters and how
+     coasters are counted"). Written from the site's own rules (handoff: Optional credits, Möbius,
+     old and new versions); a rule that changes there has to change here too. */
+  /* No subheader (2026-12-29), so on a phone the title needs room above the skyline. */
+  @media (max-width:680px){ .hero.compact .container{padding-bottom:56px} }
+  .meth{max-width:680px}
+  .meth h2{font-size:1.2rem;margin:34px 0 8px}
+  .meth h2:first-child{margin-top:0}
+  .meth p{font-size:1rem;line-height:1.6;color:var(--fg)}
+  .meth p{margin:0 0 12px}
+  .meth p a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .meth p a:hover{text-decoration:underline}
+  .meth .cap{font-weight:600;margin:18px 0 4px}
+  .meth .tw{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:4px 0 18px}
+  .meth table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}
+  .meth th,.meth td{text-align:left;padding:5px 4px;line-height:1.35;border-bottom:1px solid var(--line)}
+  .meth td{vertical-align:top}
+  .meth th:last-child,.meth td:last-child{text-align:right;white-space:nowrap;padding-left:14px}
+  .meth tbody tr:last-child td{border-bottom:0}
+  .meth th{color:var(--muted);font-weight:600;font-size:.8rem;vertical-align:bottom}
+  .meth .or{display:block;font-size:.8rem;color:var(--muted)}
+  .meth p .bonus{margin-left:0}
+  .meth .back{margin-top:34px;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="nav"><div class="container nav-inner">
+  <a class="brand" href="/">
+    <img src="/ch-mark-dark.png?v=20261204a" alt="" class="brand-mark dk" width="39" height="34"><img src="/ch-mark.png?v=20261204a" alt="" class="brand-mark lt" width="39" height="34">
+    <span class="brand-text"><img src="/logo-word-dark.png?v=20261210a" alt="Coaster Hub" class="brand-word dk" width="144" height="34"><img src="/logo-word.png?v=20261210a" alt="Coaster Hub" class="brand-word lt" width="144" height="34"></span>
+  </a>
+  <nav class="links">
+    <a href="/" data-nav="riders">Home</a>
+    <a href="/explore" data-nav="explore">Explore</a>
+    <a href="/log" data-nav="log" class="navlog">+ Log</a>
+    <a href="/rankings" data-nav="rankings">Rankings</a>
+    <a href="/account" data-nav="profile">Me</a>
+  </nav>
+  <div class="people" id="people"></div>
+</div></header>
+
+<section class="hero compact" style="--hero-t:30px;--hero-b:20px"><div class="container">
+  <h1 class="wide">How credits are counted</h1>
+</div></section>
+
+<section class="block" style="padding-top:22px"><div class="container meth">
+<h2>What is a credit?</h2>
+<p>A credit is one roller coaster you&rsquo;ve ridden. The first ride adds one to your count, and riding it again adds to your ride total but not your credits. It doesn&rsquo;t matter how big it is: a Wacky Worm and a giga coaster are one credit each.</p>
+<p>A coaster keeps counting after it closes, so anything you rode that has since been removed stays on your count.</p>
+
+<h2>What counts</h2>
+<div class="tw"><table>
+<thead><tr><th>Ride</th><th>Counts as</th></tr></thead>
+<tbody>
+<tr><td>Steel and wooden coasters</td><td>Credit</td></tr>
+<tr><td>Kiddie coasters</td><td>Credit</td></tr>
+<tr><td>Powered coasters</td><td>Credit</td></tr>
+<tr><td>Alpine coasters on rails</td><td>Credit</td></tr>
+<tr><td>Water coasters, like Journey to Atlantis</td><td>Credit</td></tr>
+<tr><td>Disk&rsquo;Os</td><td>Bonus</td></tr>
+<tr><td>Bayern Kurves</td><td>Bonus</td></tr>
+<tr><td>Intamin FreeFalls</td><td>Bonus</td></tr>
+<tr><td>A few other rides, like the High in the Sky Seuss Trolley</td><td>Bonus</td></tr>
+<tr><td>Alpine slides and summer toboggans</td><td>Not listed</td></tr>
+</tbody>
+</table></div>
+
+<h2>Bonus credits</h2>
+<p>Some rides run on a track but aren&rsquo;t what most people call a roller coaster. Some riders count them and others don&rsquo;t, so on Coaster Hub they&rsquo;re bonus credits, and it&rsquo;s up to you. They have a small <span class="bonus" role="img" aria-label="Bonus credit">+</span> after the name.</p>
+<p>If you add one, it counts like any other credit: it&rsquo;s in your total and you can rank it. If you leave it off, nothing is missing. Bonus credits aren&rsquo;t needed to finish a park, and &ldquo;Check all&rdquo; skips them when you add past credits.</p>
+
+<h2>Special cases</h2>
+<div class="tw"><table>
+<thead><tr><th>If you&rsquo;ve ridden</th><th>Counts as</th></tr></thead>
+<tbody>
+<tr><td>The same coaster at two parks, after it moved</td><td>1</td></tr>
+<tr><td>The same model at two parks, like two Vekoma Boomerangs</td><td>2</td></tr>
+<tr><td>Both sides of a racing or dueling coaster</td><td>2</td></tr>
+<tr><td>Both sides of a M&ouml;bius coaster</td><td>1<span class="or">or 2 if you choose</span></td></tr>
+<tr><td>A coaster before and after a full rebuild</td><td>2<span class="or">or 1 if you choose</span></td></tr>
+<tr><td>A stand-up coaster before and after it became floorless</td><td>1<span class="or">or 2 if you choose</span></td></tr>
+</tbody>
+</table></div>
+<p><b>Relocated coasters</b> are one credit wherever you ride them, because it&rsquo;s the same coaster. Both parks still count as visited.</p>
+<p><b>Racing and dueling coasters</b> with two separate tracks are two credits, one for each side.</p>
+<p><b>M&ouml;bius coasters</b>, like Racer at Kennywood, look like two tracks but are one continuous loop. They&rsquo;re one credit unless you tick the box on the coaster&rsquo;s page to count two.</p>
+<p><b>Rebuilt coasters</b>, like a wooden coaster that comes back with new steel track, have an old and a new version. If you&rsquo;ve ridden both they&rsquo;re two credits, and you can untick the box on the coaster&rsquo;s page to count one.</p>
+
+<h2>Something look wrong?</h2>
+<p>If a ride is missing or you think it&rsquo;s counted the wrong way, <a href="mailto:coasterhubofficial@gmail.com">let us know</a>. You can also <a href="/add">add a coaster</a> yourself.</p>
+
+<p class="back"><a href="/how-rankings-work">Ranking methodology &rarr;</a></p>
+</div></section>
+
+<footer class="site"><div class="container foot-inner">
+  <div>&copy; <span id="y"></span> Coaster Hub &middot; coasterhub.org</div>
+  <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
+</div></footer>
+
+<script src="/app.js?v=20261231e"></script>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+CoasterHub.initNav('how-credits');
+</script>
+</body>
+</html>
