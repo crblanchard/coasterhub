@@ -551,7 +551,7 @@
 </div></footer>
 <div id="hm-tip"></div>
 
-<script src="/app.js?v=20261231c"></script>
+<script src="/app.js?v=20261231d"></script>
 <script src="/profile-edit.js?v=20261230a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -792,7 +792,8 @@ function render(s){
     known.forEach(function(c,i){
       var p=i+1+x; if(two[c.id]) x++;
       var f=fam[c.id], r=f && at[f.key];
-      if(r){ if(r.to===p-1) r.to=p; r.label=f.name; r.sides.push([f.side,p]); return; }
+      // Old and new versions only when next to each other: apart, they are two rows on /rankings too.
+      if(r && (!c.ver || r.to===p-1)){ if(r.to===p-1) r.to=p; r.label=f.name; r.sides.push([f.side,p]); return; }
       r={c:c, from:p, to:p+(two[c.id]?1:0), label:null, sides:f?[[f.side,p]]:[]}; rows.push(r); if(f) at[f.key]=r;
     });
     // Ten PLACES, not ten rows: a racing pair takes two (Carter, 2026-12-03:

@@ -7766,13 +7766,14 @@ the goal", "racing coasters should start to show this way too"). Under it each s
 the new version's, or a set's plain name (`tabsOf`/`pairAt` in coaster.html, `pagePreview` in the Worker). The switch redraws in place (`show(c)`), with
 a slide, and remembers the side in history.state. An old link to a side opens on that side. Versions also get "a Möbius-type checkbox that says count as two credits". Migration 785:
 - `coasters.ver` = the new version's id, on both rows. All count as two credits and two rankings unless the rider unticks the box
-  ("Maybe make them all two separate rankings by default"). `ver_one` = 1 (API `ver1`) is only about Global: ONE entry there. Tremors,
-  both US Big Thunders ("I want ghostrider to have two separate rankings on global ... But not tremors"). Two there: GhostRider,
-  Hulk, Disneyland's Space Mountain, Enzian, Lightning Rod (786). Fire In The Hole is "totally separate": none of this.
+  ("Maybe make them all two separate rankings by default"). On Global they follow the
+  racing-pair rule: one row on two places ("15–16"), or rows of their own when 10+ apart ("just show New/old as a racing pair. And same
+  rule group them together unless they're far far apart"), through `racingFamilies`. That ended `ver_one`/`ver1` (one Global entry for
+  Tremors and the Big Thunders, same night); the column is unused. Fire In The Hole is "totally separate": none of this.
 - On /rankings a pair is a `racing:true` category (`addRacers`), so placing the first asks "together?"; one already ranked apart is left out.
 - `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
-  use it, not `rideKey` alone. Global uses `globalKey`; each rider votes once there, with the newest version they ranked.
+  use it, not `rideKey` alone. Global counts each version on its own (`rideKey`).
 - Search lists each side and version on its own row, opening the page on that side. One row per page was tried and undone the same night: "keep them separate in the search bar because they're separate on park lists".
 - The switch sticks under the top bar on scroll, and flipping keeps your height on the page (Carter, 2026-12-31).
 - Counted as one, both versions' rides show as the new one everywhere (`asCounted`); only the coaster page says "1 on the old version · 16 on the new". "Ridden: Old / New" boxes were tried and dropped the same day.

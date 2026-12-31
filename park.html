@@ -188,7 +188,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261231c"></script>
+<script src="/app.js?v=20261231d"></script>
 <script>
 // Picker thumbnails: bigger thumbnail, then the original, never hidden (2026-12-10).
 function CPIMG(im){
@@ -487,8 +487,6 @@ function loadRanks(){
         (out[k]=out[k]||[]).push({slug:l.slug, name:l.user||l.slug, pos:n});
       });
     });
-    // Old and new versions Global lists once share who ranked them.
-    LIST.coasters.forEach(function(x){ if(x.ver1) out[x.id]=((two[1]||{})[x.id]||{}).who||[]; });
     RANKS=out;
   }).catch(function(){ RANKS={}; }).then(function(){
     Array.prototype.forEach.call(document.querySelectorAll('.cxmore[data-more]'), function(d){

@@ -170,9 +170,6 @@
     ((x && x.ones) || []).forEach(function (p) { if (byId[p[0]] && byId[p[1]]) byId[p[0]] = Object.assign({}, byId[p[1]], { id: p[0] }); });
     return byId;
   }
-  // How Global lists it: old and new versions most people count once (`ver1`: Tremors, Big
-  // Thunder) are one coaster there, under the new one (Carter, 2026-12-31). GhostRider's are two.
-  function globalKey(c) { return c && c.ver1 ? c.ver : rideKey(c); }
   // rideKeys of every credit this rider has at least one UNDATED ride on, from
   // computeStats' output. Such a credit is never marked new on a dated day.
   function undatedKeys(s) {
@@ -4652,7 +4649,7 @@
     d.innerHTML = '<p class="lbl">Riders</p><p class="nobody">Loading&hellip;</p>';
     box.appendChild(d);
     var E = searchEsc, me = y && y.slug, k = rideKey(c);
-    var rows = cs.filter(function (o) { return rideKey(o) === k || (c.ver1 && o.ver === c.ver); }).map(function (o) { return o.id; });
+    var rows = cs.filter(function (o) { return rideKey(o) === k; }).map(function (o) { return o.id; });
     if (rows.indexOf(c.id) < 0) rows.push(c.id);
     if (!whoPlaces) whoPlaces = Promise.all([fetchAllRankings(), loadFriends().catch(function () {})]).then(function (r) {
       var byId = {}, out = {}; cs.forEach(function (o) { byId[o.id] = o; });
@@ -4668,9 +4665,9 @@
     }).catch(function () { return {}; });
     var riders = fetch("/api/coaster-riders?ids=" + rows.slice(0, 50).join(","))
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    Promise.all([whoPlaces, riders, c.ver1 ? globalTally() : null]).then(function (r) {
+    Promise.all([whoPlaces, riders]).then(function (r) {
       if (!d.isConnected) return;
-      var ranks = (r[2] ? (r[2][k] || {}).who : r[0][k]) || [], on = {}, who = {}, list = [];
+      var ranks = r[0][k] || [], on = {}, who = {}, list = [];
       ranks.forEach(function (x) { on[x.slug] = 1; });
       Object.keys((r[1] && r[1].riders) || {}).forEach(function (id) {
         (r[1].riders[id] || []).forEach(function (w) {
@@ -5583,11 +5580,8 @@
       if (!order.length) return;
       var D = Math.max((credits && credits[rk.slug]) || 0, order.length), w = Math.min(Math.sqrt(D), 20);
       ws.push(w);
-      // One vote a rider for a coaster listed once: the newest version they ranked.
-      var vote = {};
-      order.forEach(function (id) { var c = byId[id], k = globalKey(c); if (!vote[k] || rideKey(c) === k) vote[k] = id; });
       order.forEach(function (id, pos) {
-        var k = globalKey(byId[id]); if (vote[k] !== id) return;
+        var k = rideKey(byId[id]);
         var sc = 100 * (1 - likelySpot(pos, order.length, D) / D);
         var x = t[k] || (t[k] = { n: 0, sum: 0, sc: [], who: [], name: String(byId[id].name || "") });
         x.n++; x.sum += pos + 1; x.sc.push([sc, w]); all.push(sc);
@@ -5666,18 +5660,15 @@
       ks.sort(function (a, b) { return t[a].pos - t[b].pos; });
       ks.forEach(function (k) { t[k].apart = ks; });
     });
-    // The old version's id finds the shared entry too, without being a second one.
-    Object.keys(byId).forEach(function (id) {
-      var c = byId[id];
-      if (c.ver1 && +id !== c.ver && t[c.ver]) Object.defineProperty(t, id, { value: t[c.ver], enumerable: false });
-    });
     // Not a ride: how many lists a Global place takes, for the "2+" wording.
     Object.defineProperty(t, "min", { value: MIN, enumerable: false });
     return t;
   }
   // Racing and dueling pairs: two tracks named "X (Left)" / "X (Right)" at the
   // same park. The same rule as rankings.html's addRacers (numbered suffixes,
-  // commas and Old/New rebuilds are not pairs). id -> {key, name, ids, side}.
+  // commas are not pairs). The old and new versions of a rebuilt coaster (`ver`) are one too
+  // (Carter, 2026-12-31: "just show New/old as a racing pair. And same rule group them together
+  // unless they're far far apart"). id -> {key, name, ids, side}.
   function racingFamilies(coasters) {
     var fams = {}, out = {};
     (coasters || []).forEach(function (c) {
@@ -5690,6 +5681,12 @@
       if (/^\d+$/.test(side) || side.indexOf(",") >= 0 || /^(old|new)\b/i.test(side) || /\b(1[89]|20)\d\d\b/.test(side)) return;
       var k = c.park + "\u0000" + m[1].toLowerCase();
       (fams[k] = fams[k] || { key: k, name: m[1], ids: [] }).ids.push([c.id, side]);
+    });
+    (coasters || []).forEach(function (c) {
+      if (!c || !c.ver) return;
+      var k = c.park + "\u0000v" + c.ver, f = fams[k] = fams[k] || { key: k, name: "", ids: [] }, now = c.id === c.ver;
+      f.ids.push([c.id, now ? "New" : "Old"]);
+      if (now) f.name = c.name;
     });
     Object.keys(fams).forEach(function (k) {
       var f = fams[k]; if (f.ids.length < 2) return;
@@ -5920,7 +5917,7 @@
         var seen = {}, rows = [], one = 0, low = [], csById = {};
         cs.forEach(function (c) { csById[c.id] = c; });
         cs.forEach(function (c) {
-          var k = globalKey(c); if (seen[k]) return; seen[k] = 1;
+          var k = rideKey(c); if (seen[k]) return; seen[k] = 1;
           // A relocated ride is shown as its home, the row running now (Quimera
           // at Aztlán is All American Triple Loop at Indiana Beach: Carter,
           // 2026-12-01), when the home is in this list.
@@ -6684,7 +6681,7 @@
               fetchRides: fetchRides, fetchAllRankings: fetchAllRankings, fetchUsers: fetchUsers, fetchSummary: fetchSummary, fetchAllRides: fetchAllRides, mergeUsers: mergeUsers, noteWrite: noteWrite,
               adoptUsers: adoptUsers, riderBadge: riderBadge, accountCorner: accountCorner, storeBadges: storeBadges,
               openSearch: openSearch, searchIndex: buildSearchIndex, searchFor: searchFor, cityHit: cityHit, placeLine: placeLine, searchTarget: searchTarget, flagFor: flagFor, flagImg: flagImg,
-              crumbs: crumbs, riddenOf: riddenOf, foldKey: foldKey, asCounted: asCounted, globalKey: globalKey, setVersions: setVersions, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
+              crumbs: crumbs, riddenOf: riddenOf, foldKey: foldKey, asCounted: asCounted, setVersions: setVersions, haptic: haptic, actionSheet: actionSheet, inApp: inApp, follows: follows, rankingsOf: rankingsOf, askPush: askPush, popup: popup, pushForget: pushForget, toast: toast, queueRides: queueRides, isNetErr: isNetErr, isPhone: isPhone, whoByPlace: whoByPlace, loadFriends: loadFriends, isFriend: function (slug) { return !!FRIEND_SET[slug]; }, kindLine: kindLine, placeTrail: placeTrail, you: you, rankPlaces: rankPlaces, placeText: placeText, setDouble: setDouble, parkRanks: parkRanks, youStrip: youStrip, coasterFacts: coasterFacts,
               openableCoasters: openableCoasters, samePut: samePut, spotlight: spotlight, photoInto: photoInto, povInto: povInto, photoWarm: photoWarm, photoGallery: photoGallery, uploadPhoto: uploadPhoto, suggestFix: suggestFix, fixLine: fixLine, photoHero: photoHero, photoSize: photoSize, photoCredit: photoCredit, photoBox: photoBox, rankSection: rankSection, lifeTag: lifeTag, coasterRow: coasterRow, visitRow: visitRow, parkDays: parkDays, dayTickets: dayTickets, yearSpan: yearSpan, refreshMe: refreshMe, tint: tint, countsTag: countsTag, isLive: isLive, notOpen: notOpen, goneCount: goneCount, riderRow: riderRow, suggestFriends: suggestFriends,
               riderFace: riderFace, notRankedLine: notRankedLine, notRankedTap: notRankedTap, traveling: traveling, parkName: parkName, needFirst: needFirst, lifeRank: lifeRank, parkPastName: parkPastName, foldList: foldList, stayPut: stayPut, units: units, setUnits: setUnits, lenUnit: lenUnit, spdUnit: spdUnit, lenVal: lenVal, spdVal: spdVal, fmtDist: fmtDist, fmtLen: fmtLen, fmtSpd: fmtSpd, unitsSwitch: unitsSwitch, globalTally: globalTally, moveMark: moveMark, scoreText: scoreText, racingFamilies: racingFamilies, regionOf: regionOf, townOf: townOf, racingWho: racingWho, pairFacts: pairFacts, humanCheck: humanCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
