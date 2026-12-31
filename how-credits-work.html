@@ -111,7 +111,8 @@
 <tr><td>Intamin FreeFalls <span class="eg">(example: <a href="/park/dorney-park/demon-drop">Demon Drop</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="freefall" disabled>&hellip;</button></td></tr>
 <tr><td>Butterflies <span class="eg">(example: <a href="/park/mega-speelstad/butterfly">Butterfly at Mega Speelstad</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="butterfly" disabled>&hellip;</button></td></tr>
 <tr><td>A few other rides <span class="eg">(example: <a href="/park/islands-of-adventure/high-in-the-sky-seuss-trolley">High in the Sky Seuss Trolley</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="other" disabled>&hellip;</button></td></tr>
-<tr><td>Log flumes <span class="eg">(example: <a href="/park/islands-of-adventure/dudley-do-rights-ripsaw-falls">Dudley Do-Right&rsquo;s Ripsaw Falls</a>)</span></td><td>Special* <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="flume" disabled>&hellip;</button></td></tr>
+<tr><td>Select log flumes <span class="eg">(example: <a href="/park/islands-of-adventure/dudley-do-rights-ripsaw-falls">Dudley Do-Right&rsquo;s Ripsaw Falls</a>)</span></td><td>Special* <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="flume" disabled>&hellip;</button></td></tr>
+<tr><td>All other log flumes</td><td>Not counted</td><td>&ndash;</td></tr>
 <tr><td>Alpine slides</td><td>Not counted</td><td>&ndash;</td></tr>
 </tbody>
 </table></div>
@@ -167,7 +168,7 @@ CoasterHub.initNav('how-credits');
       FLUME={7323:1,7958:1,7736:1,8008:1,7875:1,7765:1,8010:1,8031:1,4535:1,7744:1,8030:1,7984:1,7929:1,3233:1},
       WATER={2370:1,2446:1,3079:1,4318:1,4545:1};
   var TITLES={main:'Steel and wooden coasters',powered:'Powered coasters',alpine:'Alpine coasters',water:'Water coasters',
-    disko:'Disk\u2019Os with a hill',diskoflat:'Disk\u2019Os, no hill',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',butterfly:'Butterflies',other:'Other bonus rides',flume:'Log flumes'};
+    disko:'Disk\u2019Os with a hill',diskoflat:'Disk\u2019Os, no hill',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',butterfly:'Butterflies',other:'Other bonus rides',flume:'Select log flumes'};
   function kind(c){
     var m=c.model||'', n=c.name||'';
     if(FLUME[c.id]) return 'flume';
