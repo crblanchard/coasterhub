@@ -68,7 +68,7 @@
   .kindlist .rows button{appearance:none;border:0;background-color:transparent;color:var(--accent2);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;padding:8px 14px}
   .meth .eg{color:var(--muted)}
   .meth .or{display:block;font-size:.8rem;color:var(--muted)}
-  .meth p .bonus{margin-left:0}
+  .meth p .bonus,.meth td .bonus{margin-left:0}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -105,10 +105,11 @@
 <tr><td>Powered coasters</td><td>Credit</td><td><button type="button" class="seeall" data-kind="powered" disabled>&hellip;</button></td></tr>
 <tr><td>Alpine coasters on rails</td><td>Credit</td><td><button type="button" class="seeall" data-kind="alpine" disabled>&hellip;</button></td></tr>
 <tr><td>Water coasters <span class="eg">(example: <a href="/park/seaworld-orlando/journey-to-atlantis">Journey to Atlantis</a>)</span></td><td>Credit</td><td><button type="button" class="seeall" data-kind="water" disabled>&hellip;</button></td></tr>
-<tr><td>Disk&rsquo;Os <span class="eg">(example: <a href="/park/cedar-point/pipe-scream">Pipe Scream</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="disko" disabled>&hellip;</button></td></tr>
-<tr><td>Bayern Kurves <span class="eg">(example: <a href="/park/kennywood/bayern-kurve">Bayern Kurve at Kennywood</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="bayern" disabled>&hellip;</button></td></tr>
-<tr><td>Intamin FreeFalls <span class="eg">(example: <a href="/park/dorney-park/demon-drop">Demon Drop</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="freefall" disabled>&hellip;</button></td></tr>
-<tr><td>A few other rides <span class="eg">(example: <a href="/park/islands-of-adventure/high-in-the-sky-seuss-trolley">High in the Sky Seuss Trolley</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="other" disabled>&hellip;</button></td></tr>
+<tr><td>Disk&rsquo;Os <span class="eg">(example: <a href="/park/cedar-point/pipe-scream">Pipe Scream</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="disko" disabled>&hellip;</button></td></tr>
+<tr><td>Bayern Kurves <span class="eg">(example: <a href="/park/kennywood/bayern-kurve">Bayern Kurve at Kennywood</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="bayern" disabled>&hellip;</button></td></tr>
+<tr><td>Intamin FreeFalls <span class="eg">(example: <a href="/park/dorney-park/demon-drop">Demon Drop</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="freefall" disabled>&hellip;</button></td></tr>
+<tr><td>Butterflies <span class="eg">(example: <a href="/park/mega-speelstad/butterfly">Butterfly at Mega Speelstad</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="butterfly" disabled>&hellip;</button></td></tr>
+<tr><td>A few other rides <span class="eg">(example: <a href="/park/islands-of-adventure/high-in-the-sky-seuss-trolley">High in the Sky Seuss Trolley</a>)</span></td><td>Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span></td><td><button type="button" class="seeall" data-kind="other" disabled>&hellip;</button></td></tr>
 <tr><td>Log flumes</td><td>Not counted</td><td>&ndash;</td></tr>
 <tr><td>Alpine slides</td><td>Not counted</td><td>&ndash;</td></tr>
 </tbody>
@@ -164,10 +165,10 @@ CoasterHub.initNav('how-credits');
   var ALPINE={1824:1,1825:1,2967:1,3019:1,3406:1,6578:1,6623:1,7960:1,7964:1,7985:1,8262:1},
       WATER={2370:1,2446:1,3079:1,4318:1,4545:1};
   var TITLES={main:'Steel and wooden coasters',powered:'Powered coasters',alpine:'Alpine coasters',water:'Water coasters',
-    disko:'Disk\u2019Os',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',other:'Other bonus rides'};
+    disko:'Disk\u2019Os',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',butterfly:'Butterflies',other:'Other bonus rides'};
   function kind(c){
     var m=c.model||'', n=c.name||'';
-    if(c.optional) return /Disk'O/.test(m)?'disko':/Bayern Kurve/.test(m)?'bayern':/FreeFall/.test(m)?'freefall':'other';
+    if(c.optional) return /Disk'O/.test(m)?'disko':/Bayern Kurve/.test(m)?'bayern':/FreeFall/.test(m)?'freefall':/Butterfly/.test(m)||c.id===7956?'butterfly':'other';
     if(/Alpine|Brandauer Mountain/.test(m) || ALPINE[c.id] || (!m && /(alpine|mountain) coaster/i.test(n))) return 'alpine';
     if(/Powered/.test(m)) return 'powered';
     if(/Water Coaster|Super ?Splash|PowerSplash/.test(m) || WATER[c.id] || /^Wonder Splash/.test(n)) return 'water';

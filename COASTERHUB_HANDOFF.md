@@ -7785,8 +7785,7 @@ a slide, and remembers the side in history.state. An old link to a side opens on
 
 2026-12-31: **/how-credits-work** ("a whole page describing 'bonus' coasters and how coasters are counted"). Carter pointed at coaster-count's tutorial as a
 baseline; it can't be reached from here and its terms forbid copying, so the text is our own, from the rules above. Linked from a bonus ride's page, the sitemap and
-nowhere else. It leaves out log flumes and Butterflies on purpose: both were undecided that day (remove all flumes and shoot-the-chutes, or keep as Bonus; Butterflies
-as Bonus or not). Add each once Carter decides.
+nowhere else. Butterflies became Bonus the same day (792).
 
 2026-12-31: **log flumes and shoot-the-chutes will come off, but not yet** (Carter: "dont remove any yet i want to eventually though"). Wait for a clear go. The 14, about 120
 credits: Dudley Do-Right's 7323, Chiapas 7958, Tiana's Bayou Adventure 7736, Splash Mountain 8008 (Disneyland) and 7875 (Tokyo), Catapult Falls 7765, Coal Cracker 8010,

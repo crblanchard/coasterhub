@@ -270,7 +270,7 @@ delete them as "duplicates".
   each a model the site already uses when a source supports it (same maker's
   existing string; "Kiddie" for kiddie coasters), and re-run 216 so every ride
   whose model is a category joins it. No standing ask needed for this.
-- **Log flumes, Disk'Os, Bayern Kurves and Intamin FreeFalls are Bonus** (shown as a small + after the name; Carter, 2026-12-28; 716, 717: "not standard credits but smaller additional rides only if people want to
+- **Log flumes, Disk'Os, Bayern Kurves, Intamin FreeFalls and Butterflies (792) are Bonus** (shown as a small + after the name; Carter, 2026-12-28; 716, 717: "not standard credits but smaller additional rides only if people want to
   add them. Like Dudley"): `coasters.optional = 1`. MACK/Intamin water coasters stay ordinary credits.
 - Unnamed rides are `Unknown` ("Unknown (2)" for a second at the park). The
   review's add path does this itself for a source name of Q123 / "unknown…" /
