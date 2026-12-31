@@ -727,7 +727,7 @@ function youLine(me, mine){
     // then puts each dated ride on its own version: worker setVersions).
     var vo=VER&&me.rides[VER.other.id];
     if(r && VER && (vo || splits(me.rides[C.id]))){
-      yc.insertAdjacentHTML('beforeend','<label class="ydbl" title="Counted as two, each version is its own credit. Your rankings stay as they are either way.">'
+      yc.insertAdjacentHTML('beforeend','<label class="ydbl" title="Counted as two, each version is its own credit. You can rank them separately either way.">'
         +'<input type="checkbox" id="verbox"'+(vo&&!one?' checked':'')+'><span>Count the old and new versions as two credits?</span></label>');
       $('verbox').onchange=function(){
         var box=this; box.disabled=true;

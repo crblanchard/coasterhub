@@ -1114,9 +1114,12 @@ CoasterHub.me().then(function(acct){
 var BYID={}, MINE=[], ORDER=[], dirty=false, view='rank';
 // A coaster's credit key: a relocated ride's rows share one (023-same-ride.sql),
 // so it is ranked once, whichever park's row stands for it.
-// So do old and new versions this rider counts as one (FOLD, from their `ones`).
-var FOLD={};
-function KEY(id){ var k=CoasterHub.rideKey(BYID[id])||id; return FOLD[k]||k; }
+function KEY(id){ return CoasterHub.rideKey(BYID[id])||id; }
+// Old and new versions this rider counts as one credit ([[a, b]]): both can still be ranked
+// (Carter, 2026-12-31: one credit "even though you might want them ranked separate"), so only
+// the credit total takes one off.
+var ONES=[];
+function onesIn(ids){ return ONES.filter(function(p){ return ids.indexOf(p[0])>=0 && ids.indexOf(p[1])>=0; }).length; }
 // Keep the first (best-placed) row of each ride. A list saved before two rows
 // were linked as one ride can hold both; the lower one goes the next time the
 // list is saved, which is the right answer — it is one ride, one place.
@@ -1325,8 +1328,7 @@ if(!slug){
   .then(function(res){
     var coasters=res[0].coasters, parks=res[1], user=res[2], rank=res[3];
     CATS = res[4];
-    // Ranked both? Both places stay (Carter, 2026-12-31: "Keep all rankings as they are").
-    FOLD={}; ((user&&user.ones)||[]).forEach(function(p){ var o=rank.order||[]; if(o.indexOf(p[0])<0 || o.indexOf(p[1])<0) FOLD[p[0]]=p[1]; });
+    ONES=(user&&user.ones)||[];
     DBL={}; ((user&&user.doubles)||[]).forEach(function(id){ DBL[id]=1; });
     (CATS.keptKeys||[]).forEach(function(k){ KEPT[k]=1; });
     addRacers(coasters, rank.order||[]);
@@ -3543,7 +3545,7 @@ function moreButton(){
   var h=$('h_rank');
   if(h){ h.hidden=b.hidden; h.textContent='Rank '+Math.min(5,n)+' more'; }
   // A two-credit Möbius coaster is two credits, ranked or not.
-  var all=MINE.length+dblIn(MINE), done=all-unranked().length-dblIn(unranked());
+  var all=MINE.length+dblIn(MINE)-onesIn(MINE), done=all-unranked().length-dblIn(unranked());
   if(CANEDIT && all && $('rprog')){
     $('rprog_t').innerHTML='<b>'+done.toLocaleString()+'</b> of <b>'+all.toLocaleString()+'</b> credits ranked';
     $('rprog_b').style.width=Math.round(done/all*100)+'%';
@@ -3661,7 +3663,7 @@ function finishRQ(r){
   var at={}; ORDER.forEach(function(id,i){ var k=KEY(id); if(at[k]==null) at[k]=i+1; });
   var rows=r.all.map(function(id){ var u=r.unit&&r.unit[id]; return {c:u&&u.g ? {name:u.g.name, park:(u.mates.length+1)+' rides'} : BYID[id]||{}, n:at[KEY(id)], was:u&&u.was}; }).filter(function(x){ return x.n; })
     .sort(function(a,b){ return a.n-b.n; });
-  var left=unranked().length, all=MINE.length+dblIn(MINE);
+  var left=unranked().length, all=MINE.length+dblIn(MINE)-onesIn(MINE);
   left+=dblIn(unranked());
   $('rqd_h').textContent = r.back ? 'Re-ranked '+rows.length : rows.length===1 ? 'Ranked 1 more' : 'Ranked '+rows.length+' more';
   $('rqd_list').innerHTML=rows.map(function(x){

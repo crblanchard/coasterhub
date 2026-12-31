@@ -7773,6 +7773,6 @@ an old link opens the page on that side. Versions also get "a Möbius-type check
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
   use it, not `rideKey` alone. Global uses `globalKey`; each rider votes once there, with the newest version they ranked.
 - The box shows with rides on both versions, or on one with dates on both sides of the rebuild; ticking then puts each dated ride on
-  its own version. The box never touches rankings ("Keep all rankings as they are"): with both ranked, both places stay.
+  its own version. The box never touches rankings ("Keep all rankings as they are"): one credit or two, both versions can be ranked separately.
 - Site search lists a ver1 coaster once. To add another: set ver (and ver_one) on both rows, and write its holders of both in as two.
 
