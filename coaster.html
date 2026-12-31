@@ -261,6 +261,8 @@
   /* A racing pair's sides, a rebuilt coaster's versions: one page, this switch. */
   div.modesw.sidepick{display:flex;max-width:440px;margin:0 0 16px}
   div.modesw.sidepick > button{flex:1;min-height:40px}
+  /* It stays under the top bar as you scroll (Carter, 2026-12-31). Solid, so the page can't show through. */
+  div.modesw.sidepick{position:sticky;top:calc(var(--navh,60px) + 8px);z-index:8;background-image:linear-gradient(var(--soft),var(--soft));background-color:var(--bg)}
   /* Three or more, or long names: two to a row. */
   div.modesw.sidepick.many{display:grid;grid-template-columns:1fr 1fr;border-radius:22px}
   div.modesw.sidepick[hidden]{display:none}
@@ -464,9 +466,20 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.fetchParks()]).then(function
     $('sidepick').innerHTML=tabs.map(function(t){ var on=t[0].id===C.id; return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-v="'+t[0].id+'">'+esc(t[1])+(t[2]?' <small>'+esc(t[2])+'</small>':'')+'</button>'; }).join('');
     $('sidepick').classList.toggle('many',tabs.length>3 || (tabs.length>2 && tabs.some(function(t){ return t[1].length>9; })));
     $('sidepick').hidden=false;
+    var nav=document.querySelector('header.nav'), navh=function(){ if(nav) $('sidepick').style.setProperty('--navh', nav.offsetHeight+'px'); };
+    navh(); window.onresize=navh;
+    // Flipped from further down: come back to the same height, once the page is long enough
+    // (the cards fill in as they load). Touching the page yourself ends it.
+    var flip=''; try{ flip=sessionStorage.getItem('ch_flip')||''; sessionStorage.removeItem('ch_flip'); }catch(err){}
+    if(+flip.split(':')[0]===C.id && +flip.split(':')[1]>0){
+      var fy=+flip.split(':')[1], tries=0, off=false, stop=function(){ off=true; };
+      ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){ addEventListener(ev,stop,{once:true,passive:true}); });
+      (function back(){ if(off) return; scrollTo({top:fy,behavior:'instant'}); if(Math.abs(pageYOffset-fy)>2 && ++tries<30) setTimeout(back,100); })();
+    }
     $('sidepick').onclick=function(e){
       var b=e.target.closest('button'); if(!b || b.classList.contains('on')) return;
       $('sidepick').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+      try{ sessionStorage.setItem('ch_flip', b.getAttribute('data-v')+':'+Math.round(pageYOffset)); }catch(err){}
       location.replace(CoasterHub.coasterHref(tabs.filter(function(t){ return String(t[0].id)===b.getAttribute('data-v'); })[0][0]));
     };
   }

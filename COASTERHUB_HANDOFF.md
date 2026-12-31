@@ -7772,6 +7772,7 @@ an old link opens the page on that side. Versions also get "a Möbius-type check
 - `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
   use it, not `rideKey` alone. Global uses `globalKey`; each rider votes once there, with the newest version they ranked.
+- The switch sticks under the top bar on scroll, and flipping keeps your height on the page (`ch_flip`; Carter, 2026-12-31).
 - The rides card also has "Ridden: Old / New" boxes: ticking the second files dated rides or adds one, and keeps it ONE credit.
 - The two-credit box shows with rides on both versions, or on one with dates on both sides of the rebuild; ticking then puts each dated ride on
   its own version. The box never touches rankings ("Keep all rankings as they are"): counted as one, /rankings asks for one place only (`ONES`), and Add coasters still offers the other version.
