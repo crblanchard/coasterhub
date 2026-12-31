@@ -7793,3 +7793,5 @@ credits: Dudley Do-Right's 7323, Chiapas 7958, Tiana's Bayou Adventure 7736, Spl
 Aquaman Splashdown 8031, Tukkijoki 4535, Rio Bravo 7744, Bugs' White Water Rapids 8030, Timber Falls 7984, Aquagaudi 7929, Splash Chute Ride 3233 (by name only).
 Staying, as they run on coaster track: SuperSplashes, PowerSplashes, Jurassic River 3079, E-DA's Flume Ride 2370, Wonder Splash, Water Jumper. Unsure, no riders: Aqua Shoot, Aqua Dive (2),
 Water Shoot, Dream Splash. When it happens: recount, archive everyone holding one first, then update /how-credits-work and the Bonus line in CLAUDE.md.
+The page's "What counts" table has a Count that opens a searchable list per kind; `kind(c)` in how-credits-work.html sorts them by model, with a few ids for rides that have none.
+It says log flumes are not counted while the 14 are still on the site: Carter's order, the removal comes later. Flumes on coaster track count as water coasters.

@@ -42,6 +42,30 @@
   .meth th:last-child,.meth td:last-child{text-align:right;white-space:nowrap;padding-left:14px}
   .meth tbody tr:last-child td{border-bottom:0}
   .meth th{color:var(--muted);font-weight:600;font-size:.8rem;vertical-align:bottom}
+  .meth .kinds td:nth-child(2),.meth .kinds th:nth-child(2){text-align:right;white-space:nowrap;padding-left:10px}
+  .meth .kinds td:first-child{width:100%}
+  .meth .eg a{white-space:normal}
+  @media (max-width:680px){ .meth .kinds .eg{display:block;font-size:.84rem} }
+  .meth .hint{font-size:.88rem;color:var(--muted);margin-top:-8px}
+  .seeall{appearance:none;border:0;background-color:transparent;font-family:inherit;font-size:inherit;font-weight:600;color:var(--accent2);cursor:pointer;padding:6px 4px;margin:-6px -4px;font-variant-numeric:tabular-nums}
+  .seeall:disabled{color:var(--muted);cursor:default}
+  @media (hover:hover){ .seeall:not(:disabled):hover{text-decoration:underline} }
+  /* The list behind a number. At the end of <body>: nothing may clip it. */
+  .kindlist{margin:auto;width:min(520px,calc(100vw - 24px));max-width:none;height:min(680px,82vh);padding:0;border:1px solid var(--line);border-radius:16px;background-color:var(--panel);color:var(--fg);overflow:hidden}
+  .kindlist[open]{display:flex;flex-direction:column}
+  .kindlist::backdrop{background-color:rgba(0,0,0,.55)}
+  .kindlist .top{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+  .kindlist h2{flex:1;margin:0;font-size:1.1rem}
+  .kindlist .n{color:var(--muted);font-weight:400;font-size:.95rem;margin-left:6px}
+  .kindlist .x{appearance:none;border:0;background-color:transparent;color:var(--muted);font-family:inherit;font-size:1.5rem;line-height:1;width:40px;height:40px;margin:-8px;cursor:pointer}
+  .kindlist input{margin:0 16px 10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px}
+  .kindlist .rows{flex:1;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+  .kindlist .rows a{display:block;padding:9px 16px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;line-height:1.35}
+  .kindlist .rows a small{display:block;color:var(--muted);font-size:.84rem}
+  @media (hover:hover){ .kindlist .rows a:hover b{color:var(--accent2)} }
+  .kindlist .rows b{font-weight:600}
+  .kindlist .rows p,.kindlist .rows button{display:block;margin:14px auto;color:var(--muted);text-align:center}
+  .kindlist .rows button{appearance:none;border:0;background-color:transparent;color:var(--accent2);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;padding:8px 14px}
   .meth .eg{color:var(--muted)}
   .meth .or{display:block;font-size:.8rem;color:var(--muted)}
   .meth p .bonus{margin-left:0}
@@ -74,21 +98,23 @@
 <p>A coaster keeps counting after it closes, so anything you rode that has since been removed stays on your count.</p>
 
 <h2>What counts</h2>
-<div class="tw"><table>
-<thead><tr><th>Ride</th><th>Counts as</th></tr></thead>
+<div class="tw"><table class="kinds">
+<thead><tr><th>Ride</th><th>Counts as</th><th>Count</th></tr></thead>
 <tbody>
-<tr><td>Steel and wooden coasters</td><td>Credit</td></tr>
-<tr><td>Kiddie coasters</td><td>Credit</td></tr>
-<tr><td>Powered coasters</td><td>Credit</td></tr>
-<tr><td>Alpine coasters on rails</td><td>Credit</td></tr>
-<tr><td>Water coasters <span class="eg">(example: <a href="/park/seaworld-orlando/journey-to-atlantis">Journey to Atlantis</a>)</span></td><td>Credit</td></tr>
-<tr><td>Disk&rsquo;Os <span class="eg">(example: <a href="/park/cedar-point/pipe-scream">Pipe Scream</a>)</span></td><td>Bonus</td></tr>
-<tr><td>Bayern Kurves <span class="eg">(example: <a href="/park/kennywood/bayern-kurve">Bayern Kurve at Kennywood</a>)</span></td><td>Bonus</td></tr>
-<tr><td>Intamin FreeFalls <span class="eg">(example: <a href="/park/dorney-park/demon-drop">Demon Drop</a>)</span></td><td>Bonus</td></tr>
-<tr><td>A few other rides <span class="eg">(example: <a href="/park/islands-of-adventure/high-in-the-sky-seuss-trolley">High in the Sky Seuss Trolley</a>)</span></td><td>Bonus</td></tr>
-<tr><td>Alpine slides and summer toboggans</td><td>Not listed</td></tr>
+<tr><td>Steel and wooden coasters</td><td>Credit</td><td><button type="button" class="seeall" data-kind="main" disabled>&hellip;</button></td></tr>
+<tr><td>Powered coasters</td><td>Credit</td><td><button type="button" class="seeall" data-kind="powered" disabled>&hellip;</button></td></tr>
+<tr><td>Alpine coasters on rails</td><td>Credit</td><td><button type="button" class="seeall" data-kind="alpine" disabled>&hellip;</button></td></tr>
+<tr><td>Water coasters <span class="eg">(example: <a href="/park/seaworld-orlando/journey-to-atlantis">Journey to Atlantis</a>)</span></td><td>Credit</td><td><button type="button" class="seeall" data-kind="water" disabled>&hellip;</button></td></tr>
+<tr><td>Disk&rsquo;Os <span class="eg">(example: <a href="/park/cedar-point/pipe-scream">Pipe Scream</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="disko" disabled>&hellip;</button></td></tr>
+<tr><td>Bayern Kurves <span class="eg">(example: <a href="/park/kennywood/bayern-kurve">Bayern Kurve at Kennywood</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="bayern" disabled>&hellip;</button></td></tr>
+<tr><td>Intamin FreeFalls <span class="eg">(example: <a href="/park/dorney-park/demon-drop">Demon Drop</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="freefall" disabled>&hellip;</button></td></tr>
+<tr><td>A few other rides <span class="eg">(example: <a href="/park/islands-of-adventure/high-in-the-sky-seuss-trolley">High in the Sky Seuss Trolley</a>)</span></td><td>Bonus</td><td><button type="button" class="seeall" data-kind="other" disabled>&hellip;</button></td></tr>
+<tr><td>Log flumes</td><td>Not counted</td><td>&ndash;</td></tr>
+<tr><td>Alpine slides</td><td>Not counted</td><td>&ndash;</td></tr>
 </tbody>
 </table></div>
+<p class="hint">Tap a number to see the list. A coaster that moved counts once.</p>
+<p><b>Some log flumes are okay.</b> A flume that only floats down a trough of water isn&rsquo;t a coaster. If the boat or log rides on coaster track for part of the way, like <a href="/park/enchanted-forest/big-timber-log-ride">Big Timber Log Ride</a> at Enchanted Forest, it&rsquo;s a water coaster and counts as a regular credit.</p>
 
 <h2>Bonus credits</h2>
 <p>Some rides run on a track but aren&rsquo;t what most people call a roller coaster. Some riders count them and others don&rsquo;t, so on Coaster Hub they&rsquo;re bonus credits, and it&rsquo;s up to you. They have a small <span class="bonus" role="img" aria-label="Bonus credit">+</span> after the name.</p>
@@ -122,10 +148,63 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
+<dialog class="kindlist" id="kindlist" aria-labelledby="kl_t">
+  <div class="top"><h2 id="kl_t"></h2><button type="button" class="x" id="kl_x" aria-label="Close">&times;</button></div>
+  <input type="search" id="kl_q" placeholder="Search by coaster or park" aria-label="Search this list">
+  <div class="rows" id="kl_rows"></div>
+</dialog>
+
 <script src="/app.js?v=20261231e"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('how-credits');
+// "On the site" (Carter, 2026-12-31: "a third column showing count on the website ... a way to view a
+// list of each one"). Sorted by model; the ids are rides of a kind that carry no model of their own.
+(function(){
+  var ALPINE={1824:1,1825:1,2967:1,3019:1,3406:1,6578:1,6623:1,7960:1,7964:1,7985:1,8262:1},
+      WATER={2370:1,2446:1,3079:1,4318:1,4545:1};
+  var TITLES={main:'Steel and wooden coasters',powered:'Powered coasters',alpine:'Alpine coasters',water:'Water coasters',
+    disko:'Disk\u2019Os',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',other:'Other bonus rides'};
+  function kind(c){
+    var m=c.model||'', n=c.name||'';
+    if(c.optional) return /Disk'O/.test(m)?'disko':/Bayern Kurve/.test(m)?'bayern':/FreeFall/.test(m)?'freefall':'other';
+    if(/Alpine|Brandauer Mountain/.test(m) || ALPINE[c.id] || (!m && /(alpine|mountain) coaster/i.test(n))) return 'alpine';
+    if(/Powered/.test(m)) return 'powered';
+    if(/Water Coaster|Super ?Splash|PowerSplash/.test(m) || WATER[c.id] || /^Wonder Splash/.test(n)) return 'water';
+    return 'main';
+  }
+  var L={}, cur=[], out=0, E=CoasterHub.esc||function(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; };
+  var D=document.getElementById('kindlist'), Q=document.getElementById('kl_q'), R=document.getElementById('kl_rows');
+  function more(){
+    var b=R.querySelector('button'); if(b) b.remove();
+    R.insertAdjacentHTML('beforeend', cur.slice(out,out+100).map(function(c){
+      return '<a href="'+E(CoasterHub.coasterHref(c))+'"><b>'+E(c.name)+'</b><small>'+E(c.park||'')+(c.closed?' \u00b7 Closed':'')+'</small></a>'; }).join(''));
+    out+=100;
+    if(out<cur.length){ R.insertAdjacentHTML('beforeend','<button type="button">Show more</button>'); R.lastElementChild.onclick=more; }
+  }
+  function draw(k){
+    var q=Q.value.trim().toLowerCase();
+    cur=q?L[k].filter(function(c){ return (c.name+' '+(c.park||'')).toLowerCase().indexOf(q)>=0; }):L[k];
+    out=0; R.innerHTML=cur.length?'':'<p>Nothing matches</p>'; R.scrollTop=0; if(cur.length) more();
+  }
+  function open(k){
+    document.getElementById('kl_t').innerHTML=TITLES[k]+' <span class="n">'+L[k].length.toLocaleString()+'</span>';
+    Q.value=''; Q.oninput=function(){ draw(k); }; draw(k); D.showModal();
+  }
+  document.getElementById('kl_x').onclick=function(){ D.close(); };
+  D.addEventListener('click',function(e){ if(e.target===D) D.close(); });
+  CoasterHub.fetchCoasters().then(function(d){
+    var home={};
+    d.coasters.forEach(function(c){ var k=CoasterHub.rideKey(c); if(!home[k] || c.id===k) home[k]=c; });
+    Object.keys(TITLES).forEach(function(k){ L[k]=[]; });
+    Object.keys(home).forEach(function(k){ L[kind(home[k])].push(home[k]); });
+    Object.keys(L).forEach(function(k){ L[k].sort(function(a,b){ return a.name.localeCompare(b.name) || String(a.park).localeCompare(String(b.park)); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('.seeall'),function(b){
+      var k=b.getAttribute('data-kind'), n=L[k].length.toLocaleString();
+      b.textContent=n; b.disabled=false; b.setAttribute('aria-label','See all '+n+' '+TITLES[k]); b.onclick=function(){ open(k); };
+    });
+  }).catch(function(){ Array.prototype.forEach.call(document.querySelectorAll('.seeall'),function(b){ b.textContent='\u2013'; }); });
+})();
 </script>
 </body>
 </html>
