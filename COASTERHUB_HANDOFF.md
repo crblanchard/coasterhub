@@ -7803,3 +7803,5 @@ Bayern Kurves: Kiener, Charly Schweig, Lauwers (showmen), Concorde (Playcenter),
 Wild Bull (Carowinds 1979-1998), Knoebels' (under construction), Chance's Olympic Bobs (Coney Island Cincinnati 1968-1969).
 Later the same day the flume row became "Special*" with its own list (Carter: "only a select few are added on the site for specific reasons. e.g. dudley's because it includes the hill"). So the removal is
 probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.html holds the ids.
+
+2026-12-31, credits page: no-hill Disk'Os, other log flumes and alpine slides are Not counted (outside example links); the select flumes just say Bonus. 795 added the hill Disk'Os and Bayern Kurves. Air Walker left out (reviews describe a plain halfpipe). Three no-hill Disk'Os are still on the site with riders (8189, 8190, 7814): Carter to say. Carter may write a short why for each select flume later.
