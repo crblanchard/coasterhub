@@ -1089,7 +1089,7 @@
   <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/about">About</a> &nbsp;&middot;&nbsp; <a href="/sitemap">Sitemap</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a><span data-contrib hidden></span></div>
 </div></footer>
 
-<script src="/app.js?v=20261230a"></script>
+<script src="/app.js?v=20261231a"></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 CoasterHub.initNav('rankings');
@@ -1114,7 +1114,9 @@ CoasterHub.me().then(function(acct){
 var BYID={}, MINE=[], ORDER=[], dirty=false, view='rank';
 // A coaster's credit key: a relocated ride's rows share one (023-same-ride.sql),
 // so it is ranked once, whichever park's row stands for it.
-function KEY(id){ return CoasterHub.rideKey(BYID[id])||id; }
+// So do old and new versions this rider counts as one (FOLD, from their `ones`).
+var FOLD={};
+function KEY(id){ var k=CoasterHub.rideKey(BYID[id])||id; return FOLD[k]||k; }
 // Keep the first (best-placed) row of each ride. A list saved before two rows
 // were linked as one ride can hold both; the lower one goes the next time the
 // list is saved, which is the right answer — it is one ride, one place.
@@ -1171,6 +1173,12 @@ if(!slug){
         t.n++; t.sum+=i+1;
         t.who.push({name:l.user.name,slug:l.user.slug,pos:i+1});
       });
+    });
+    // Old and new versions Global lists once: app.js already has each rider in there once.
+    coasters.forEach(function(c){
+      if(!c.ver1 || c.id===c.ver) return;
+      delete tally[c.id]; var g=GT[c.ver];
+      if(g) tally[c.ver]={id:c.ver, n:g.n, sum:g.sum, who:g.who}; else delete tally[c.ver];
     });
     var ids=Object.keys(tally);
     // Best AVERAGE placing first, among the coasters on more than one list
@@ -1280,7 +1288,7 @@ if(!slug){
       // as they are; the rows just hide. Signed in only — it is about YOUR count.
       if(ME && ME.slug) CoasterHub.fetchRides(ME.slug).then(function(r){
         var got={};
-        ((r&&r.rides)||[]).forEach(function(x){ var k=KEY(x.c); if(k!=null) got[k]=1; });
+        ((r&&r.rides)||[]).forEach(function(x){ var k=BYID[x.c]&&CoasterHub.globalKey(BYID[x.c]); if(k!=null) got[k]=1; });
         if(!Object.keys(got).length) return;
         var f=$('gfilt'); f.hidden=false;
         f.onclick=function(e){
@@ -1317,6 +1325,8 @@ if(!slug){
   .then(function(res){
     var coasters=res[0].coasters, parks=res[1], user=res[2], rank=res[3];
     CATS = res[4];
+    // Ranked both? Both places stay (Carter, 2026-12-31: "Keep all rankings as they are").
+    FOLD={}; ((user&&user.ones)||[]).forEach(function(p){ var o=rank.order||[]; if(o.indexOf(p[0])<0 || o.indexOf(p[1])<0) FOLD[p[0]]=p[1]; });
     DBL={}; ((user&&user.doubles)||[]).forEach(function(id){ DBL[id]=1; });
     (CATS.keptKeys||[]).forEach(function(k){ KEPT[k]=1; });
     addRacers(coasters);
@@ -1566,6 +1576,7 @@ function loadGlobal(){
       // app.js's Global score, the same numbers as the Global tab.
       var by={}, of=0, cnt={};
       Object.keys(tally).forEach(function(k){ var t=tally[k]; cnt[k]=t.n; if(t.pos){ if(!t.under) of++; by[k]={pos:t.pos, n:t.n, score:t.score}; } });
+      Object.keys(BYID).forEach(function(id){ var c=BYID[id]; if(c.ver1 && c.id!==c.ver){ if(by[c.ver]) by[c.id]=by[c.ver]; cnt[c.id]=cnt[c.ver]; } });
       GLOBAL={by:by, of:of, cnt:cnt, min:tally.min||2};
       renderRank();
     });

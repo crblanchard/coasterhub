@@ -865,7 +865,8 @@ function coasterRow(r) {
   // 2 is a stand-up turned floorless (701), ticked one at a time.
   if (r.mobius) o.mobius = r.mobius;
   // Old and new versions of one coaster (785): the id of the current version, on both rows.
-  if (r.ver) o.ver = r.ver;
+  // ver1: most people count the two once, so Global lists them once.
+  if (r.ver) { o.ver = r.ver; if (r.ver_one) o.ver1 = 1; }
   // An optional credit (590-optional-credits.sql): most people don't count it,
   // so "Check all" skips it. Absent on the rest.
   if (r.optional) o.optional = 1;
@@ -923,12 +924,11 @@ async function doubleCounts(env) {
 // GhostRider, Hulk, Big Thunder... are two rows, one a version, sharing `ver`. A rider
 // with both counts them as two credits or one (Carter, 2026-12-31). coasters.ver_one = 1
 // on the old row: one unless they say two (Tremors, Big Thunder). version_credits holds
-// what they said. Both on their ranked list is two, whatever the default: a coaster that
-// counts once has one place. Returns [{s, f, k}]: rider s's row f folds into their row k,
+// what they said; until they say, both on their ranked list is two. Returns [{s, f, k}]: rider s's row f folds into their row k,
 // the one that is ranked, else the newer. Global and rider counts never change.
 const ONE_SQL =
   "SELECT x.s, CASE WHEN x.ro AND NOT x.rn THEN x.m ELSE x.o END AS f, CASE WHEN x.ro AND NOT x.rn THEN x.o ELSE x.m END AS k FROM (" +
-  "SELECT u.slug AS s, c.id AS o, c.ver AS m, " +
+  "SELECT u.slug AS s, c.id AS o, c.ver AS m, v.two AS said, " +
   "EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = u.slug AND g.coaster_id = c.id) AS ro, " +
   "EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = u.slug AND g.coaster_id = c.ver) AS rn " +
   "FROM coasters c CROSS JOIN users u LEFT JOIN version_credits v ON v.user_slug = u.slug AND v.ver = c.ver " +
@@ -937,36 +937,36 @@ const ONE_SQL =
   "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = c.ver)";
 async function oneRows(env, slug) {
   try {
-    const st = env.DB.prepare(ONE_SQL + (slug ? " AND u.slug = ?" : "") + ") x WHERE NOT (x.ro AND x.rn)");
+    const st = env.DB.prepare(ONE_SQL + (slug ? " AND u.slug = ?" : "") + ") x WHERE x.said IS NOT NULL OR NOT (x.ro AND x.rn)");
     return (await (slug ? st.bind(slug) : st).all()).results || [];
   } catch (e) { busy(e); return []; }   // before 785: nothing to fold
 }
 const onesOf = async (env, slug) => (await oneRows(env, slug)).map(r => [r.f, r.k]);
 
-// One credit or two, for a coaster with versions: { user, coaster_id, two }. Counting it
-// once keeps one place on their list, so the old version's is set aside in kept_pos and
-// comes back where it was if they change their mind. No ride is ever touched.
+// One credit or two, for a coaster with versions: { user, coaster_id, two }. No
+// ranking is ever touched (Carter, 2026-12-31: "Keep all rankings as they are"), and no ride deleted.
 async function setVersions(env, slug, cid, two) {
   const c = await env.DB.prepare("SELECT ver FROM coasters WHERE id = ?").bind(cid).first();
   if (!c) return "no such coaster";
   if (!c.ver) return "this coaster has only one version";
   const o = await env.DB.prepare("SELECT id FROM coasters WHERE ver = ?1 AND id <> ?1").bind(c.ver).first();
   if (!o) return "this coaster has only one version";
-  const at = async (id) => (await env.DB.prepare("SELECT pos FROM rankings WHERE user_slug = ? AND coaster_id = ?").bind(slug, id).first() || {}).pos;
-  const [po, pn] = [await at(o.id), await at(c.ver)];
-  const was = await env.DB.prepare("SELECT kept_pos FROM version_credits WHERE user_slug = ? AND ver = ?").bind(slug, c.ver).first();
-  const put = (kept) => env.DB.prepare("INSERT OR REPLACE INTO version_credits (user_slug, ver, two, kept_pos) VALUES (?, ?, ?, ?)").bind(slug, c.ver, two ? 1 : 0, kept);
-  if (!two) {
-    const both = po != null && pn != null;
-    await env.DB.batch([put(both ? po : was ? was.kept_pos : null),
-      ...(both ? [env.DB.prepare("DELETE FROM rankings WHERE user_slug = ? AND coaster_id = ?").bind(slug, o.id),
-                  env.DB.prepare("UPDATE rankings SET pos = pos - 1 WHERE user_slug = ? AND pos > ?").bind(slug, po)] : [])]);
-  } else {
-    const n = (await env.DB.prepare("SELECT COALESCE(MAX(pos), 0) AS n FROM rankings WHERE user_slug = ?").bind(slug).first()).n;
-    const back = was && was.kept_pos != null && po == null ? Math.min(was.kept_pos, n + 1) : null;
-    await env.DB.batch([put(null),
-      ...(back != null ? [env.DB.prepare("UPDATE rankings SET pos = pos + 1 WHERE user_slug = ? AND pos >= ?").bind(slug, back),
-                          env.DB.prepare("INSERT INTO rankings (user_slug, coaster_id, pos) VALUES (?, ?, ?)").bind(slug, o.id, back)] : [])]);
+  await env.DB.prepare("INSERT OR REPLACE INTO version_credits (user_slug, ver, two) VALUES (?, ?, ?)").bind(slug, c.ver, two ? 1 : 0).run();
+  if (two) {
+    // Rides on one version only, dated on both sides of the rebuild: the rider has just said
+    // these are two coasters, so each dated ride goes to the version running that day.
+    // Undated ones, and ones with only a year, stay where they are.
+    const [N, O] = await Promise.all([c.ver, o.id].map(id => env.DB.prepare("SELECT opened, closed FROM coasters WHERE id = ?").bind(id).first()));
+    const cut = N.opened || "";
+    if (cut.length === 10 && cut > String(O.closed || "")) {
+      const mine = (await env.DB.prepare("SELECT id, coaster_id, d FROM rides WHERE user_slug = ? AND coaster_id IN (?, ?)").bind(slug, c.ver, o.id).all()).results || [];
+      if (new Set(mine.map(r => r.coaster_id)).size === 1) {
+        const from = mine[0].coaster_id, off = mine.filter(r => r.d && (from === c.ver ? r.d < cut : r.d >= cut));
+        if (off.length && off.length < mine.length)
+          await env.DB.prepare("UPDATE rides SET coaster_id = ? WHERE user_slug = ? AND coaster_id = ? AND d IS NOT NULL AND d " + (from === c.ver ? "<" : ">=") + " ?")
+            .bind(from === c.ver ? o.id : c.ver, slug, from, cut).run();
+      }
+    }
   }
   return null;
 }
@@ -1165,7 +1165,7 @@ async function getSummary(env) {
   const usersP = getUsers(env), DP = doubleCounts(env), OP = oneRows(env),
         rkP = env.DB.prepare("SELECT user_slug AS s, COUNT(*) AS n FROM rankings GROUP BY user_slug").all()
           .then(r => r.results).catch((e) => { busy(e); return []; });   // no rankings table: nobody has ranked anything
-  [usersP, DP, rkP].forEach(p => p.catch(() => {}));   // awaited below; not unhandled if the count fails first
+  [usersP, DP, rkP, OP].forEach(p => p.catch(() => {}));   // awaited below; not unhandled if the count fails first
   // A relocated ride is one credit wherever it was ridden (023-same-ride.sql),
   // so the count is of distinct CREDIT KEYS, not coaster ids. Before the
   // migration there is nothing to collapse and the plain count is the answer.

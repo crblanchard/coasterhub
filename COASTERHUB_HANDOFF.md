@@ -7761,8 +7761,16 @@ Busy Bee Coaster; Suoi Tien follows Carter's screenshot, with the closed Mini Ro
 
 ## 2026-12-31: old and new versions of a rebuilt coaster
 
-Carter: GhostRider, Hulk "can be totally separate entries but linked to each other"; Tremors (658/8152) "so similar it should be
-counted as the same coaster but people can rank as two credits if they want. Maybe thunder mountain is the same way"; Fire In The
-Hole "should be totally separate". Built: the link (coaster.html, a list of [old, new] ids; Disneyland's Space Mountain too).
-Not built, awaiting Carter's go-ahead: one entry, 1 credit by default with a switch to 2, for Tremors and both US Big Thunders
-(Alpenexpress Enzian got the link instead: all new track after the 2023 fire). Proposed: riders who already hold both start on 2, so nobody's total drops.
+One page with an Old/New switch (`#sidepick`), and racing pairs the same with Left/Right ("They won't have separate pages at all is
+the goal", "racing coasters should start to show this way too"). Under it each side/version is still its own row, credit and address;
+an old link opens the page on that side. Versions also get "a Möbius-type checkbox that says count as two credits". Migration 785:
+- `coasters.ver` = the new version's id, on both rows. `ver_one` = 1 (API `ver1`): counts once unless ticked, and ONE entry on Global.
+  Tremors, both US Big Thunders. Not set: two unless unticked, two on Global ("I want ghostrider to have two separate rankings on
+  global ... But not tremors"): GhostRider, Hulk, Disneyland's Space Mountain, Enzian. Fire In The Hole is "totally separate": neither.
+- `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
+- Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
+  use it, not `rideKey` alone. Global uses `globalKey`; each rider votes once there, with the newest version they ranked.
+- The box shows with rides on both versions, or on one with dates on both sides of the rebuild; ticking then puts each dated ride on
+  its own version. The box never touches rankings ("Keep all rankings as they are"): with both ranked, both places stay.
+- Site search lists a ver1 coaster once. To add another: set ver (and ver_one) on both rows, and write its holders of both in as two.
+

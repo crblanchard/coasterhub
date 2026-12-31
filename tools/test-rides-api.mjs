@@ -3994,6 +3994,47 @@ async function main() {
     check("...and its tick", !db.prepare("SELECT 1 FROM double_credits WHERE user_slug = 'carter' AND coaster_id = 1").get());
   }
 
+  console.log("\nOld and new versions as one credit or two (785-versions.sql)");
+  {
+    const db = freshDb();
+    const set = (two, id = 91) => call(db, "PUT", "/api/versions", { token: PW, body: { user: "carter", coaster_id: id, two } });
+    let r = await set(false);
+    check("before the migration: a 503 naming the file", r.status === 503 && /785/.test(r.data.error), JSON.stringify(r.data));
+    const sum = async (s) => { const x = await call(db, "GET", "/api/summary"); return (x.data.users || x.data).find(u => u.slug === s); };
+    const other0 = JSON.stringify(await sum("cole"));
+    db.exec(`DELETE FROM rides WHERE user_slug = 'carter'; DELETE FROM rankings WHERE user_slug = 'carter';
+      ALTER TABLE coasters ADD COLUMN ver INTEGER; ALTER TABLE coasters ADD COLUMN ver_one INTEGER;
+      CREATE TABLE version_credits (user_slug TEXT NOT NULL, ver INTEGER NOT NULL, two INTEGER NOT NULL, PRIMARY KEY (user_slug, ver));
+      INSERT INTO coasters (id, name, park, type, opened, closed, ver, ver_one) VALUES
+        (90, 'Tremors (Old)', 'Silverwood', 'Wood', '1999-05-15', '2024', 91, 1), (91, 'Tremors', 'Silverwood', 'Steel', '2025-05-31', NULL, 91, 1),
+        (92, 'GhostRider (Old)', 'Knotts', 'Wood', '1998', '2015-09-08', 93, NULL), (93, 'GhostRider', 'Knotts', 'Wood', '2016-06-11', NULL, 93, NULL);
+      INSERT INTO rides (user_slug, coaster_id, d) VALUES ('carter', 1, NULL), ('carter', 90, '2010-07-01'), ('carter', 91, '2025-07-01'), ('carter', 92, NULL), ('carter', 93, NULL);
+      INSERT INTO rankings (user_slug, coaster_id, pos) VALUES ('carter', 92, 1), ('carter', 90, 2), ('carter', 93, 3), ('carter', 1, 4);`);
+    const list = () => rows(db, "SELECT coaster_id FROM rankings WHERE user_slug = 'carter' ORDER BY pos").map(x => x.coaster_id).join(",");
+    const poss = () => rows(db, "SELECT pos FROM rankings WHERE user_slug = 'carter' ORDER BY pos").map(x => x.pos).join(",");
+    const nr = () => rows(db, "SELECT COUNT(*) AS n FROM rides WHERE user_slug = 'carter'")[0].n;
+    check("Tremors counts once, GhostRider twice", (await sum("carter")).credits === 4, JSON.stringify(await sum("carter")));
+    r = await call(db, "GET", "/api/rides/carter");
+    check("...the new one folds into the ranked old one", JSON.stringify(r.data.ones) === "[[91,90]]", JSON.stringify(r.data.ones));
+    r = await call(db, "GET", "/api/coasters");
+    const cx = id => r.data.coasters.find(c => c.id === id);
+    check("both rows say so", cx(90).ver === 91 && cx(90).ver1 === 1 && cx(93).ver === 93 && !cx(93).ver1 && !("ver" in cx(1)));
+    r = await set(true, 90);
+    check("ticked: two", r.status === 200 && r.data.credits === 5 && !r.data.ones.length, JSON.stringify(r.data));
+    r = await set(false, 93);
+    check("GhostRider unticked: one credit, both rankings as they were", r.data.credits === 4 && list() === "92,90,93,1" && poss() === "1,2,3,4" && nr() === 5, list());
+    r = await set(true, 93);
+    check("...ticked again: two, the same rankings", r.data.credits === 5 && list() === "92,90,93,1" && poss() === "1,2,3,4", list());
+    check("not a coaster with versions: refused", (await set(true, 1)).status === 400);
+    db.exec("DELETE FROM rides WHERE user_slug = 'carter' AND coaster_id = 91; INSERT INTO rides (user_slug, coaster_id, d) VALUES ('carter', 90, '2026-07-01'), ('carter', 90, NULL)");
+    r = await set(true, 90);
+    check("dates on both sides of the rebuild: the later ride moves to the new one", r.data.credits === 5 && nr() === 6
+      && rows(db, "SELECT d FROM rides WHERE user_slug = 'carter' AND coaster_id = 91").map(x => x.d).join() === "2026-07-01", JSON.stringify(r.data));
+    check("nobody else's total moves", JSON.stringify(await sum("cole")) === other0);
+    r = await call(db, "PUT", "/api/versions", { body: { user: "carter", coaster_id: 91, two: false } });
+    check("signed out: refused", r.status === 401, String(r.status));
+  }
+
   console.log("\nPhoto uploads (/api/photo-upload, /photo-review)");
   {
     const db = freshDb();
