@@ -1329,7 +1329,7 @@ if(!slug){
     FOLD={}; ((user&&user.ones)||[]).forEach(function(p){ var o=rank.order||[]; if(o.indexOf(p[0])<0 || o.indexOf(p[1])<0) FOLD[p[0]]=p[1]; });
     DBL={}; ((user&&user.doubles)||[]).forEach(function(id){ DBL[id]=1; });
     (CATS.keptKeys||[]).forEach(function(k){ KEPT[k]=1; });
-    addRacers(coasters);
+    addRacers(coasters, rank.order||[]);
     buildClone();
     // A ranking is one person's opinion, so only that person may change it —
     // there is no admin override on this write (see the PUT in worker.js). The
@@ -2197,7 +2197,7 @@ function catKey(g){ return g.key || ('c'+g.id); }
 // "(New/…)" — the same ride rebuilt, which is two credits ranked on their own
 // (Carter, 2026-10-22, Lightning Rod (Old/Wood) & (New/I-Box): "they should be
 // entirely independent").
-function addRacers(coasters){
+function addRacers(coasters, order){
   var taken={};
   (CATS.categories||[]).forEach(function(g){ g.ids.forEach(function(id){ taken[id]=1; }); });
   var fams={};
@@ -2214,6 +2214,17 @@ function addRacers(coasters){
     var key='d'+Math.min.apply(null,f.ids);
     CATS.categories.push({ key:key, id:key, name:f.name, racing:true,
       note:'Racing \u00b7 '+f.sides.join(' & '), ids:f.ids,
+      off:(CATS.offKeys||[]).indexOf(key)>=0, nums:(CATS.numKeys||[]).indexOf(key)>=0 });
+  });
+  // The old and new versions of a rebuilt coaster work the same (Carter, 2026-12-31: "two separate
+  // rankings by default. And when you place the first ... it asks do you want to place them
+  // together like racing coasters or not"). Already ranked apart: settled, so never a pair to gather.
+  var by={}; coasters.forEach(function(c){ by[c.id]=c; });   // BYID is filled after this runs
+  coasters.forEach(function(c){
+    if(!c.ver || c.id===c.ver || !by[c.ver] || taken[c.id] || taken[c.ver]) return;
+    var a=order.indexOf(c.id), b=order.indexOf(c.ver), key='d'+Math.min(c.id,c.ver);
+    if(a>=0 && b>=0 && Math.abs(a-b)>1) return;
+    CATS.categories.push({ key:key, id:key, name:by[c.ver].name, racing:true, note:'Old and new versions', versions:true, ids:[c.ver,c.id],
       off:(CATS.offKeys||[]).indexOf(key)>=0, nums:(CATS.numKeys||[]).indexOf(key)>=0 });
   });
 }
@@ -3271,14 +3282,16 @@ function askRacing(id){
   if(!ranked.length && !unranked.length) return openHH(id);   // nothing to pair with
   if(!g.racing && ranked.length) return openHH(id);              // folds into its row
   var c=BYID[id]||{}, others=ranked.concat(unranked).map(function(x){ return (BYID[x]||{}).name; });
-  $('join_h').textContent='Rank '+g.name+' together?';
+  // The versions of a rebuilt coaster: "Incredible Hulk" and its new one share a name, so say which.
+  var other=g.versions ? 'the '+(c.id===c.ver?'old':'new')+' version' : others.join(' & ');
+  $('join_h').textContent=g.versions ? 'Rank old and new '+g.name+' together?' : 'Rank '+g.name+' together?';
   $('join_sub').innerHTML = !g.racing
     ? 'You have ridden '+(unranked.length+1)+' '+esc(g.name)+'. Together, they are placed once and '
       +'show as one row. Just this one ranks <b>'+esc(c.name)+'</b> on its own.'
     : ranked.length
-    ? '<b>'+esc(others.join(' & '))+'</b> is already in your list. Together, '
+    ? '<b>'+esc(g.versions?'The '+(c.id===c.ver?'old':'new')+' version':other)+'</b> is already in your list. Together, '
       +esc(c.name)+' goes right beside it as one '+esc(g.name)+' row.'
-    : 'You have ridden <b>'+esc(others.join(' & '))+'</b> too. Together, they are '
+    : 'You have ridden <b>'+esc(other)+'</b> too. Together, they are '
       +'placed once and show as one '+esc(g.name)+' row.';
   $('join_list').innerHTML=''; $('join_prog').textContent='';
   $('join_no').textContent='Just this one';

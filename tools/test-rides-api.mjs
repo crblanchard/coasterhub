@@ -4013,9 +4013,10 @@ async function main() {
     const list = () => rows(db, "SELECT coaster_id FROM rankings WHERE user_slug = 'carter' ORDER BY pos").map(x => x.coaster_id).join(",");
     const poss = () => rows(db, "SELECT pos FROM rankings WHERE user_slug = 'carter' ORDER BY pos").map(x => x.pos).join(",");
     const nr = () => rows(db, "SELECT COUNT(*) AS n FROM rides WHERE user_slug = 'carter'")[0].n;
-    check("Tremors counts once, GhostRider twice", (await sum("carter")).credits === 4, JSON.stringify(await sum("carter")));
+    check("two credits each until the rider says one", (await sum("carter")).credits === 5, JSON.stringify(await sum("carter")));
+    await set(false);
     r = await call(db, "GET", "/api/rides/carter");
-    check("...the new one folds into the ranked old one", JSON.stringify(r.data.ones) === "[[91,90]]", JSON.stringify(r.data.ones));
+    check("Tremors as one: the new one folds into the ranked old one", JSON.stringify(r.data.ones) === "[[91,90]]", JSON.stringify(r.data.ones));
     r = await call(db, "GET", "/api/coasters");
     const cx = id => r.data.coasters.find(c => c.id === id);
     check("both rows say so", cx(90).ver === 91 && cx(90).ver1 === 1 && cx(93).ver === 93 && !cx(93).ver1 && !("ver" in cx(1)));

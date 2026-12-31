@@ -7764,9 +7764,11 @@ Busy Bee Coaster; Suoi Tien follows Carter's screenshot, with the closed Mini Ro
 One page with an Old/New switch (`#sidepick`), and racing pairs the same with Left/Right ("They won't have separate pages at all is
 the goal", "racing coasters should start to show this way too"). Under it each side/version is still its own row, credit and address;
 an old link opens the page on that side. Versions also get "a Möbius-type checkbox that says count as two credits". Migration 785:
-- `coasters.ver` = the new version's id, on both rows. `ver_one` = 1 (API `ver1`): counts once unless ticked, and ONE entry on Global.
-  Tremors, both US Big Thunders. Not set: two unless unticked, two on Global ("I want ghostrider to have two separate rankings on
-  global ... But not tremors"): GhostRider, Hulk, Disneyland's Space Mountain, Enzian. Fire In The Hole is "totally separate": neither.
+- `coasters.ver` = the new version's id, on both rows. All count as two credits and two rankings unless the rider unticks the box
+  ("Maybe make them all two separate rankings by default"). `ver_one` = 1 (API `ver1`) is only about Global: ONE entry there. Tremors,
+  both US Big Thunders ("I want ghostrider to have two separate rankings on global ... But not tremors"). Two there: GhostRider,
+  Hulk, Disneyland's Space Mountain, Enzian. Fire In The Hole is "totally separate": none of this.
+- On /rankings a pair is a `racing:true` category (`addRacers`), so placing the first asks "together?"; one already ranked apart is left out.
 - `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
   use it, not `rideKey` alone. Global uses `globalKey`; each rider votes once there, with the newest version they ranked.

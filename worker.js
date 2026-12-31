@@ -922,22 +922,21 @@ async function doubleCounts(env) {
 
 // ---- Old and new versions as one credit (785-versions.sql) -----------------
 // GhostRider, Hulk, Big Thunder... are two rows, one a version, sharing `ver`. A rider
-// with both counts them as two credits or one (Carter, 2026-12-31). coasters.ver_one = 1
-// on the old row: one unless they say two (Tremors, Big Thunder). version_credits holds
-// what they said; until they say, both on their ranked list is two. Returns [{s, f, k}]: rider s's row f folds into their row k,
-// the one that is ranked, else the newer. Global and rider counts never change.
+// with both counts them as two credits unless they say one (Carter, 2026-12-31), which is a
+// version_credits row with two = 0. Returns [{s, f, k}]: rider s's row f folds into their row
+// k, the one that is ranked, else the newer. coasters.ver_one is only about Global (ver1).
 const ONE_SQL =
   "SELECT x.s, CASE WHEN x.ro AND NOT x.rn THEN x.m ELSE x.o END AS f, CASE WHEN x.ro AND NOT x.rn THEN x.o ELSE x.m END AS k FROM (" +
-  "SELECT u.slug AS s, c.id AS o, c.ver AS m, v.two AS said, " +
+  "SELECT u.slug AS s, c.id AS o, c.ver AS m, " +
   "EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = u.slug AND g.coaster_id = c.id) AS ro, " +
   "EXISTS (SELECT 1 FROM rankings g WHERE g.user_slug = u.slug AND g.coaster_id = c.ver) AS rn " +
-  "FROM coasters c CROSS JOIN users u LEFT JOIN version_credits v ON v.user_slug = u.slug AND v.ver = c.ver " +
-  "WHERE c.ver IS NOT NULL AND c.ver <> c.id AND COALESCE(v.two, CASE WHEN c.ver_one = 1 THEN 0 ELSE 1 END) = 0 " +
+  "FROM version_credits v JOIN users u ON u.slug = v.user_slug JOIN coasters c ON c.ver = v.ver " +
+  "WHERE v.two = 0 AND c.ver <> c.id " +
   "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = c.id) " +
   "AND EXISTS (SELECT 1 FROM rides r WHERE r.user_slug = u.slug AND r.coaster_id = c.ver)";
 async function oneRows(env, slug) {
   try {
-    const st = env.DB.prepare(ONE_SQL + (slug ? " AND u.slug = ?" : "") + ") x WHERE x.said IS NOT NULL OR NOT (x.ro AND x.rn)");
+    const st = env.DB.prepare(ONE_SQL + (slug ? " AND u.slug = ?" : "") + ") x");
     return (await (slug ? st.bind(slug) : st).all()).results || [];
   } catch (e) { busy(e); return []; }   // before 785: nothing to fold
 }
