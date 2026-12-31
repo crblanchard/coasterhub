@@ -7767,7 +7767,7 @@ an old link opens the page on that side. Versions also get "a Möbius-type check
 - `coasters.ver` = the new version's id, on both rows. All count as two credits and two rankings unless the rider unticks the box
   ("Maybe make them all two separate rankings by default"). `ver_one` = 1 (API `ver1`) is only about Global: ONE entry there. Tremors,
   both US Big Thunders ("I want ghostrider to have two separate rankings on global ... But not tremors"). Two there: GhostRider,
-  Hulk, Disneyland's Space Mountain, Enzian. Fire In The Hole is "totally separate": none of this.
+  Hulk, Disneyland's Space Mountain, Enzian, Lightning Rod (786). Fire In The Hole is "totally separate": none of this.
 - On /rankings a pair is a `racing:true` category (`addRacers`), so placing the first asks "together?"; one already ranked apart is left out.
 - `version_credits` (user_slug, ver, two): what a rider ticked. Everyone holding both on the day was written in as two.
 - Server `oneRows` gives [folded, kept] rows; clients fold them with `CoasterHub.foldKey(log)`. Any new count of a rider's credits must
