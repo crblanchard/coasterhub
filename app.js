@@ -2009,7 +2009,10 @@
   // Accounts linked to this one (worker linkedAccounts; Carter, 2027-01-01, for a parent who keeps
   // her kids' counts too): signed into the other without its password. Rides still waiting for
   // signal are this account's, and the other one could not send them, so they have to go first.
-  function switchTo(slug) {
+  // `page` is the kind of page to land on: theirs of the one you were on. Unsaved edits stop it
+  // (rankings.html sets CoasterHub.unsaved), since they belong to the account being left.
+  function switchTo(slug, page) {
+    if (api.unsaved && api.unsaved()) return Promise.reject(new Error("You have changes that aren\u2019t saved. Save or cancel them first."));
     if (outbox().length) { flushOutbox(); return Promise.reject(new Error("You have rides waiting to send. Switch once they\u2019ve gone.")); }
     return fetch("/api/auth/switch", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error("Couldn\u2019t switch. Please try again."); return d; }); })
@@ -2020,7 +2023,7 @@
           window.sessionStorage.setItem("ch_switched", d.name || d.slug);
         } catch (e) {}
         noteWrite();
-        location.href = userPageHref(d.slug, "profile");
+        location.href = userPageHref(d.slug, page || "profile");
       });
   }
   if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", function () {
@@ -2262,6 +2265,7 @@
     }
     // A rider row: picture (or initial), name, credits — "Aiden · 187" is also
     // what tells the two Aidens apart (Carter, 2026-10-29).
+    var LINKED = [];
     var DUPE = {}, CRED = {}, ME = "", FRIENDS = null;
     function riderItem(u) {
       var av = u.avatar
@@ -2315,10 +2319,14 @@
       }
       var by = {}; USERS.forEach(function (u) { by[u.slug] = u; });
       var short = FRIENDS && FRIENDS.length;
-      if (!short) { box.innerHTML = USERS.slice().sort(byCred).map(riderItem).join(""); return; }
+      // Accounts linked to yours, switched into from here onto the same page (Carter, 2027-01-01).
+      var sw = LINKED.length ? '<div class="rbhd">Your other accounts</div>' + LINKED.map(function (x) {
+        return '<button type="button" class="rbitem rbsw" data-sw="' + searchEsc(x.slug) + '">Switch to ' + searchEsc(x.name || x.slug) + "</button>"; }).join("") : "";
+      if (!short) { box.innerHTML = sw + USERS.slice().sort(byCred).map(riderItem).join(""); return; }
       var shown = {}, h = "";
       var add = function (u) { if (u && !shown[u.slug]) { shown[u.slug] = 1; h += riderItem(u); } };
       if (ME && by[ME]) { h += '<div class="rbhd">You</div>'; add(by[ME]); }
+      h += sw;
       if (slug && by[slug] && slug !== ME && FRIENDS.indexOf(slug) < 0) { h += '<div class="rbhd">Viewing</div>'; add(by[slug]); }
       h += '<div class="rbhd">Friends</div>';
       FRIENDS.map(function (s) { return by[s]; }).filter(Boolean).sort(byCred).forEach(add);
@@ -2337,7 +2345,8 @@
     });
     me().then(function (acct) {
       if (!acct || !acct.slug) return;
-      ME = acct.slug;
+      ME = acct.slug; LINKED = acct.linked || [];
+      if (LINKED.length) rows(menu.querySelector(".rbq") ? menu.querySelector(".rbq").value : "");
       return follows(ME)
         .then(function (j) {
           FRIENDS = j ? (j.following || []).map(function (f) { return f.slug; }).filter(function (x) { return x !== ME; }) : null;
@@ -2405,6 +2414,7 @@
       var cur = box && box.querySelector(".rbitem.on");
       if (!cur) return;
       var r = cur.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (LINKED.length && box.scrollTop + r.bottom <= b.bottom) { box.scrollTop = 0; return; }   // in sight from the top: keep "Your other accounts" there
       box.scrollTop += (r.top - b.top) - (b.height - r.height) / 2;
     }
     btn.addEventListener("click", function (e) {
@@ -2417,6 +2427,13 @@
         ALL = true; rows("");
         var bx = menu.querySelector(".rbscroll"), hd = menu.querySelector(".rbhall");
         if (bx && hd) bx.scrollTo({ top: bx.scrollTop + hd.getBoundingClientRect().top - bx.getBoundingClientRect().top, behavior: "instant" });
+        return;
+      }
+      var s = e.target.closest && e.target.closest(".rbsw");
+      if (s) {
+        s.disabled = true;
+        switchTo(s.getAttribute("data-sw"), page).catch(function (x) { s.disabled = false; open(false);
+          toast("<span>" + (x instanceof TypeError ? "Couldn\u2019t switch. Please try again." : x.message) + "</span>"); });
         return;
       }
       var b = e.target;
