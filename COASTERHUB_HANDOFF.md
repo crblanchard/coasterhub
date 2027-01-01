@@ -7811,3 +7811,5 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 2027-01-01, flume decisions applied (799): 17 flumes off (64 rides, 33 riders, archived as 'before 799 flumes'; Bradley 2,210 to 2,198), 6 added as Bonus. Battersea's Water Chute moved to Dreamland and Belle Vue's became Blackpool's Vikingar, but those two are marked No: asked Carter. MACK/Intamin/ABC water coasters marked Yes stay ordinary credits unless Carter says otherwise. A new included flume needs its id in FLUME in how-credits-work.html.
 
 2027-01-01, later: the flume picker moved to the bottom of /admin; /how-credits-work lists every Yes that is on the site, with Credit or Bonus (reasons optional). Dreamland's Water Chute and Vikingar are Yes and added (800). MACK ones are full credits (Carter); Atlantis, Biberburg, Fuga da Atlantide, Water Jumper and Zum Rittersturz are "debatable", left as full credits until Carter says.
+
+2027-01-01, Carter's standing OK: if jsala (or anyone) adds "Rebal" at Royal Melbourne Show again, merge it into Rebel Coaster (Chants Amusements, 6369) without asking; move any rides with it, archive first (802 is the pattern).
