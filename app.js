@@ -2006,6 +2006,29 @@
       document.body.appendChild(w); draw();
     }).catch(function () {});
   }
+  // Accounts linked to this one (worker linkedAccounts; Carter, 2027-01-01, for a parent who keeps
+  // her kids' counts too): signed into the other without its password. Rides still waiting for
+  // signal are this account's, and the other one could not send them, so they have to go first.
+  function switchTo(slug) {
+    if (outbox().length) { flushOutbox(); return Promise.reject(new Error("You have rides waiting to send. Switch once they\u2019ve gone.")); }
+    return fetch("/api/auth/switch", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: slug }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error("Couldn\u2019t switch. Please try again."); return d; }); })
+      .then(function (d) {
+        try {
+          [ME_KEY, FACE_KEY, ACCT_KEY, FOL_KEY, "ch_hero3", "ch_home", "ch_feat"].forEach(function (k) { window.localStorage.removeItem(k); });
+          window.localStorage.setItem("ch_rider", d.slug);
+          window.sessionStorage.setItem("ch_switched", d.name || d.slug);
+        } catch (e) {}
+        noteWrite();
+        location.href = userPageHref(d.slug, "profile");
+      });
+  }
+  if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var n = window.sessionStorage.getItem("ch_switched"); if (!n) return;
+      window.sessionStorage.removeItem("ch_switched"); toast("<span>Switched to " + searchEsc(n) + "</span>");
+    } catch (e) {}
+  });
   // Asked again: signing up happens on a page that has already heard "nobody".
   function refreshMe() { mePromise = null; try { window.localStorage.removeItem(ACCT_KEY); } catch (e) {} return me(); }
   var ACCT_KEY = "ch_acct", STRICT = /^\/(account|admin|edit|sources|welcome|import|add|cutover)(\/|$)/;
@@ -6707,7 +6730,7 @@
     }, { passive: false });
   }
 
-  var api = { waitBubbles: waitBubbles, computeStats: computeStats, regionKind: regionKind, placeKind: placeKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
+  var api = { switchTo: switchTo, waitBubbles: waitBubbles, computeStats: computeStats, regionKind: regionKind, placeKind: placeKind, rideKey: rideKey, collapseSamePark: collapseSamePark, hasAny: hasAny, undatedKeys: undatedKeys, sameRideRows: sameRideRows, rideHome: rideHome, maker: maker, modelLabel: modelLabel, manuLabel: manuLabel, loadingLine: loadingLine, loadUser: loadUser, currentUser: currentUser, me: me,
               USERS: USERS, initNav: initNav, userPageHref: userPageHref,
               slugify: slugify, parkHref: parkHref, makerHref: makerHref, locationHref: locationHref, mdy: mdy, monthYear: monthYear, amongIn: amongIn, confirmAdd: confirmAdd, confirmRemove: confirmRemove, editUndated: editUndated, CLOSING_SOON: CLOSING_SOON, bonusTag: bonusTag, fairIndex: fairIndex, fairNames: fairNames, fairLoc: fairLoc, fairAsk: fairAsk, fairOps: fairOps, pickFair: pickFair, placesSheet: placesSheet, countryTally: countryTally, countriesSheet: countriesSheet, UNDER_CONSTRUCTION: UNDER_CONSTRUCTION, coasterHref: coasterHref,
               findPark: findPark, findCoaster: findCoaster, formerNames: formerNames,

@@ -417,6 +417,26 @@ async function startSession(env, accountId) {
           new Date(now.getTime() + SESSION_DAYS * 86400000).toISOString()).run();
   return raw;
 }
+// Every session of an account ends, and every one that was switched into another account from it
+// (migrations/807-account-links.sql), or a stolen login could come back that way.
+async function endSessions(env, accountId) {
+  await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(accountId).run();
+  try { await env.DB.prepare("DELETE FROM sessions WHERE via = ?").bind(accountId).run(); } catch (e) { busy(e); }
+}
+// The accounts this session may switch into (Carter, 2027-01-01: a parent and her kids' counts):
+// those in the same group. An admin account only for a session that began as it, so the
+// password of one linked to it is never a way in to the admin.
+async function linkedAccounts(request, env, acct) {
+  if (!acct || !acct.id) return [];
+  try {
+    const { results } = await env.DB.prepare(
+      "SELECT a.id AS id, a.slug AS slug, u.name AS name, u.avatar AS avatar FROM account_links me " +
+      "JOIN account_links l ON l.grp = me.grp AND l.account <> me.account JOIN accounts a ON a.id = l.account JOIN users u ON u.slug = a.slug " +
+      "WHERE me.account = ?1 AND (a.is_admin = 0 OR a.id = (SELECT via FROM sessions WHERE token = ?2)) ORDER BY a.id")
+      .bind(acct.id, await sha256hex(cookieToken(request))).all();
+    return results;
+  } catch (e) { busy(e); return []; }
+}
 // Secure is unconditional: the Worker 301s http to https before any route runs,
 // so there is no plaintext context left for the cookie to be useful in.
 function setCookie(raw) {
@@ -6432,7 +6452,8 @@ export default {
       // "not signed in" look like an error in the console on every page.
       if (request.method === "GET" && path === "/api/auth/me") {
         const asks = acct && acct.slug ? (await placeAsks(env, acct.slug)).length : 0;   // app.js askPlaces
-        return json({ account: acct && { ...(asks ? { asks } : {}), email: acct.email, slug: acct.slug, name: acct.name,
+        const linked = (await linkedAccounts(request, env, acct)).map((x) => ({ slug: x.slug, name: x.name, avatar: x.avatar || null }));
+        return json({ account: acct && { ...(asks ? { asks } : {}), ...(linked.length ? { linked } : {}), email: acct.email, slug: acct.slug, name: acct.name,
                                          admin: acct.admin, bio: acct.bio, avatar: acct.avatar,
                                          // null before 084: the page then hides Report/Block.
                                          blocked: await haveBlocks(env) ? await blockedBy(env, acct.slug) : null } });
@@ -6514,6 +6535,22 @@ export default {
         notifyOn(env, row.slug, "signed_in");
         const raw = await startSession(env, row.id);
         return json({ ok: true, slug: row.slug }, 200, { "set-cookie": setCookie(raw) });
+      }
+
+      // Switch to a linked account without its password. The old session is spent and the new
+      // one remembers where the sign-in began.
+      if (request.method === "POST" && path === "/api/auth/switch") {
+        if (!acct) return err(401, "sign in first");
+        const b = await request.json().catch(() => ({}));
+        const want = String(b && b.slug || "").toLowerCase();
+        const to = (await linkedAccounts(request, env, acct)).find((x) => x.slug === want);
+        if (!to) return err(403, "that account is not linked to yours");
+        const old = await sha256hex(cookieToken(request));
+        const was = await env.DB.prepare("SELECT via FROM sessions WHERE token = ?").bind(old).first();
+        const raw = await startSession(env, to.id);
+        await env.DB.prepare("UPDATE sessions SET via = ? WHERE token = ?").bind((was && was.via) || acct.id, await sha256hex(raw)).run();
+        await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(old).run();
+        return json({ ok: true, slug: to.slug, name: to.name }, 200, { "set-cookie": setCookie(raw) });
       }
 
       // Sign out. Drops the row as well as the cookie, so a copied cookie from
@@ -6749,7 +6786,7 @@ export default {
           .bind(row.account).run();
         // Whoever was signed in is signed out — that is the whole point of a
         // reset when someone else has been in the account.
-        await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(row.account).run();
+        await endSessions(env, row.account);
         const fresh = await startSession(env, row.account);
         const who = await env.DB.prepare("SELECT slug FROM accounts WHERE id = ?").bind(row.account).first();
         return json({ ok: true, slug: who && who.slug }, 200, { "set-cookie": setCookie(fresh) });
@@ -6815,7 +6852,7 @@ export default {
         // Every other session for this account dies; the one making the change
         // gets a fresh cookie. This is what makes a password change useful after
         // "I think someone has my login".
-        await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(acct.id).run();
+        await endSessions(env, acct.id);
         const raw = await startSession(env, acct.id);
         return json({ ok: true }, 200, { "set-cookie": setCookie(raw) });
       }
@@ -6841,6 +6878,7 @@ export default {
         const batch = [
           q("DELETE FROM sessions WHERE account = ?", acct.id),
           q("DELETE FROM resets WHERE account = ?", acct.id),
+          q("DELETE FROM account_links WHERE account = ?", acct.id),
           q("DELETE FROM accounts WHERE id = ?", acct.id),
         ];
         if (slug) batch.push(

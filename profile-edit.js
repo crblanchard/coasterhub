@@ -447,6 +447,24 @@
         location.href = "/?deleted=1";
       });
 
+    // Linked accounts lead the menu, each a tap away (Carter, 2027-01-01).
+    if (window.CoasterHub && CoasterHub.me) CoasterHub.me().then(function (a) {
+      var l = (a && a.linked) || [], row = el.signout && el.signout.parentNode;
+      if (!l.length || !row || row.querySelector(".acctwho")) return;
+      var box = document.createElement("div"), p = document.createElement("p");
+      box.className = "acctsw"; p.className = "acctwho"; p.textContent = "Signed in as " + (a.name || a.slug); box.appendChild(p);
+      l.forEach(function (x) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ghost"; b.textContent = "Switch to " + (x.name || x.slug);
+        b.onclick = function () {
+          b.disabled = true;
+          CoasterHub.switchTo(x.slug).catch(function (e) { b.disabled = false; CoasterHub.toast("<span>" + (e instanceof TypeError ? "Couldn\u2019t switch. Please try again." : e.message) + "</span>"); });
+        };
+        box.appendChild(b);
+      });
+      row.insertBefore(box, row.firstChild);
+    }).catch(function () {});
+
     // Admin, for admins only (Carter, 2026-12-01: "how to get to admin from
     // app" — the app has no address bar, and nothing linked to /admin).
     if (window.CoasterHub && CoasterHub.me) CoasterHub.me().then(function (a) {

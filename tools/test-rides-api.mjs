@@ -109,7 +109,8 @@ function freshDb() {
     CREATE UNIQUE INDEX accounts_email ON accounts(lower(email));
     CREATE UNIQUE INDEX accounts_slug ON accounts(slug) WHERE slug IS NOT NULL;
     CREATE TABLE sessions (token TEXT PRIMARY KEY, account INTEGER NOT NULL,
-      created TEXT NOT NULL, expires TEXT NOT NULL);
+      created TEXT NOT NULL, expires TEXT NOT NULL, via INTEGER);
+    CREATE TABLE account_links (account INTEGER PRIMARY KEY, grp INTEGER NOT NULL, added TEXT NOT NULL);
     CREATE TABLE invites (code TEXT PRIMARY KEY, slug TEXT NOT NULL, created TEXT NOT NULL, used TEXT);
     CREATE TABLE resets (token TEXT PRIMARY KEY, account INTEGER NOT NULL, created TEXT NOT NULL,
       expires TEXT NOT NULL, used TEXT);
@@ -1600,6 +1601,45 @@ async function main() {
       (await call(db, "GET", "/api/auth/me", { cookie: r.cookie })).data.account.slug === "nia");
     check("...and the old password no longer signs in",
       (await call(db, "POST", "/api/auth/login", { body: { email: "nia@example.com", password: "riding-things" } })).status === 401);
+  }
+
+  console.log("\nAccounts — switching between linked ones");
+  {
+    const db = freshDb();
+    const mum = await signedUp(db, "mum@example.com", "Mum"), one = await signedUp(db, "one@example.com", "Onekid");
+    const boss = await signedUp(db, "boss@example.com", "Boss"), tester = await signedUp(db, "tester@example.com", "Tester");
+    const nosy = await signedUp(db, "nosy@example.com", "Nosy");
+    const id = (s) => rows(db, "SELECT id FROM accounts WHERE slug = '" + s + "'")[0].id;
+    const me = async (cookie) => (await call(db, "GET", "/api/auth/me", { cookie })).data.account;
+    const go = (slug, cookie) => call(db, "POST", "/api/auth/switch", { body: { slug }, cookie });
+    check("nobody linked: nothing offered", (await me(mum)).linked === undefined);
+    db.exec(`UPDATE accounts SET is_admin = 1 WHERE slug = 'boss';
+      INSERT INTO account_links VALUES (${id("mum")},1,''),(${id("onekid")},1,''),(${id("boss")},2,''),(${id("tester")},2,'')`);
+    check("linked: each is offered the other", (await me(mum)).linked[0].slug === "onekid" && (await me(one)).linked[0].slug === "mum");
+    check("signed out, no switching", (await go("onekid")).status === 401);
+    check("a stranger cannot switch in", (await go("mum", nosy)).status === 403);
+    check("nor into another group", (await go("tester", mum)).status === 403);
+    let r = await go("onekid", mum);
+    const asKid = r.cookie;
+    check("a linked account switches", r.status === 200 && (await me(asKid)).slug === "onekid");
+    check("...and the old cookie is spent", (await me(mum)) === null);
+    check("...and writes as that rider", (await call(db, "POST", "/api/rides", { body: { user: "onekid", entries: [{ c: 1, d: "2026-05-05" }] }, cookie: asKid })).status === 200);
+    check("...but not as the one left behind", (await call(db, "POST", "/api/rides", { body: { user: "mum", entries: [{ c: 1, d: "2026-05-05" }] }, cookie: asKid })).status === 401);
+    r = await go("mum", asKid);
+    check("...and back", r.status === 200 && (await me(r.cookie)).slug === "mum");
+    check("the kid's own login gets in too", (await go("mum", one)).status === 200);
+    check("a linked login is never offered an admin", (await me(tester)).linked === undefined);
+    check("...nor let into one", (await go("boss", tester)).status === 403);
+    r = await go("tester", boss);
+    const away = r.cookie;
+    check("an admin goes into theirs", r.status === 200 && (await me(away)).slug === "tester" && !(await me(away)).admin);
+    check("...is offered the way back", (await me(away)).linked[0].slug === "boss");
+    const own = (await call(db, "POST", "/api/auth/login", { body: { login: "boss", password: "riding-things" } })).cookie;
+    await call(db, "POST", "/api/auth/password", { body: { current: "riding-things", password: "longer-one" }, cookie: own });
+    check("a password change ends sessions switched from that account", (await me(away)) === null);
+    r = await call(db, "POST", "/api/auth/login", { body: { login: "boss", password: "longer-one" } });
+    r = await go("tester", r.cookie); r = await go("boss", r.cookie);
+    check("...and there and back is an admin again", r.status === 200 && (await me(r.cookie)).admin);
   }
 
   console.log("\nAccounts — a database where the migration has not run yet");
