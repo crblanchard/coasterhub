@@ -1096,7 +1096,10 @@ function render(s){
     var now=new Date(), Y=String(now.getFullYear());
     var inY=function(y){ return rides.filter(function(r){ return r.d.slice(0,4)===y; }); };
     var cur=inY(Y), done=false;
-    if(!cur.length && now.getMonth()<2){ Y=String(now.getFullYear()-1); cur=inY(Y); done=true; }
+    // Jan 1-7 keeps last year's up even for somebody already riding (Carter, 2027-01-01: "keep wrapped
+    // on the profile page for a week after the year's over").
+    var ly=String(now.getFullYear()-1), old=now.getMonth()<2 ? inY(ly) : [];
+    if(old.length && (!cur.length || (now.getMonth()===0 && now.getDate()<=7))){ Y=ly; cur=old; done=true; }
     if(!cur.length){ allTime(rides); return; }
     var KF=CoasterHub.foldKey(s), murky=CoasterHub.undatedKeys(s), first={}, firstPark={}, parkUndated={}, day=cur;
     cur=cur.concat(about.filter(function(r){ return r.a.slice(0,4)===Y; }));

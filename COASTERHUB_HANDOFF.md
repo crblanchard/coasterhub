@@ -7813,3 +7813,5 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 2027-01-01, later: the flume picker moved to the bottom of /admin; /how-credits-work lists every Yes that is on the site, with Credit or Bonus (reasons optional). Dreamland's Water Chute and Vikingar are Yes and added (800). MACK ones are full credits (Carter); Atlantis, Biberburg, Fuga da Atlantide, Water Jumper and Zum Rittersturz are "debatable", left as full credits until Carter says.
 
 2027-01-01, Carter's standing OK: if jsala (or anyone) adds "Rebal" at Royal Melbourne Show again, merge it into Rebel Coaster (Chants Amusements, 6369) without asking; move any rides with it, archive first (802 is the pattern).
+
+2027-01-01: Wrapped holds on last year through Jan 7 for everyone, then moves on once the rider has a dated ride this year (else last year stays to the end of February, as before). Global cutoff: 5% re-tested at 493 lists, Carter kept 10% (Falcons Flight 8 to 35, Medusa 50 to 121).
