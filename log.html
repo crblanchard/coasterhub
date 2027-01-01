@@ -252,7 +252,13 @@
   .alsofor p{margin:0;font-size:var(--fs-s);color:var(--muted)}
   .alsofor label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:var(--fs);font-weight:600;color:var(--fg);text-transform:none;letter-spacing:normal;cursor:pointer;overflow-wrap:anywhere}
   .alsobad{color:var(--bad)}
-  .alsofor input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent2)}
+  /* Drawn here, not by the phone: the page's own input rule (border, padding, radius) left an
+     iPhone with a lumpy half-native box (Carter's screenshot, 2027-01-01). */
+  .alsofor input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;flex:none;box-sizing:border-box;width:22px;height:22px;margin:0;padding:0;
+    border:1.5px solid var(--muted);border-radius:6px;background-color:transparent;cursor:pointer}
+  .alsofor input[type=checkbox]:checked{border-color:var(--accent2);background-color:var(--accent2)}
+  .alsofor input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;box-sizing:content-box;
+    border:solid var(--well);border-width:0 2px 2px 0;transform:rotate(45deg)}
   /* A park picked: one line, not the search box and its buttons. */
   .parkline{display:none;margin:0;font-size:1.02rem;align-items:center;gap:6px;flex-wrap:wrap}
   .parkline b{font-weight:700}
