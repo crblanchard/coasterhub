@@ -7826,4 +7826,4 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 
 2027-01-01: Carter and the test account are no longer linked ("disable the switch for me and test account. Keep it for kid coaster reviews"). Only group 2 is left.
 
-2027-01-01, just past 500 ranking lists: the minimum lists for a Global place is now 2 + one per 200 lists (Carter: "2 for 0-200. 3 for 200-400. 4 for 400-600. Etc"); it was one per 100. 4 until 599, 5 at 600.
+2027-01-01, just past 500 ranking lists: the minimum lists for a Global place is now 2 + one per 200 lists (Carter: "2 for 0-200. 3 for 200-400. 4 for 400-600. Etc"); it was one per 100. Replaced the same day by floor(sqrt(lists) / 5), never under 2 (Carter: "switch it to square root"): 4 until 624, 5 at 625, 6 at 900, 10 at 2,500.
