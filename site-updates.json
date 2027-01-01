@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2027-01-01T01:06:07Z",
+      "text": "Most log flumes no longer count as credits. How credits are counted lists the few that do, and why"
+    },
+    {
       "at": "2026-12-31T19:50:00Z",
       "text": "New page: How credits are counted, with a list of every bonus ride (now including Butterflies). Also: search finds saved trips, and only Disk'Os with a hill count"
     },
