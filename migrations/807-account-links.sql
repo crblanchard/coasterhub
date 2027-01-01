@@ -5,5 +5,6 @@ CREATE TABLE IF NOT EXISTS account_links (account INTEGER PRIMARY KEY, grp INTEG
 CREATE INDEX IF NOT EXISTS account_links_grp ON account_links (grp);
 -- Once only (no IF NOT EXISTS for a column):
 ALTER TABLE sessions ADD COLUMN via INTEGER;
-INSERT OR IGNORE INTO account_links (account, grp, added) SELECT id, 1, '2027-01-01' FROM accounts WHERE slug IN ('crblanchard', 'coasterhubofficial');
+-- Group 1 (crblanchard + coasterhubofficial) was the trial; Carter had it removed the same day ("disable the switch for me and test account").
+DELETE FROM account_links WHERE grp = 1;
 INSERT OR IGNORE INTO account_links (account, grp, added) SELECT id, 2, '2027-01-01' FROM accounts WHERE slug IN ('kidcoasterreviews', 'kidcoasterreviewskids', 'kidcoasterreviewsthing2');

@@ -7823,3 +7823,5 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 2027-01-01, **one day for several linked accounts**: /log's date card has "Also log these rides for" with a tick per linked account (log.html alsoFor/saveAlso); POST /api/rides accepts a linked account's slug, every other write is still only your own. Ticks start off on purpose (a day the kids were not on must not land on their counts) and last for the page and its 12-hour basket. It warns before doubling a day one of them already has; a failed one offers Try again; no signal queues them all.
 
 2027-01-01: linked accounts also switch from the name menu (app.js riderBadge, "Your other accounts") on Rankings, Credits, Map and the profile, landing on the same page of the other account. CoasterHub.unsaved (rankings.html) blocks a switch while the ranking has unsaved changes.
+
+2027-01-01: Carter and the test account are no longer linked ("disable the switch for me and test account. Keep it for kid coaster reviews"). Only group 2 is left.
