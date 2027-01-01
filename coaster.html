@@ -117,6 +117,16 @@
   .hist .p{color:var(--muted);font-size:.9rem}
   .hist .p a{color:var(--accent2);text-decoration:none}
   .hist .p a:hover{text-decoration:underline}
+  .sect #fairs_n{font-size:.82rem;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0;text-transform:none}
+  .fairl{max-width:640px;margin:2px 0 8px}
+  .fairl .fr{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .fairl .fr[hidden]{display:none}
+  .fairl .fr a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .fairl .fr a:hover{text-decoration:underline}
+  .fairl .fr small{display:block;color:var(--muted);font-size:.82rem}
+  .fairl .fy{flex:0 1 auto;max-width:48%;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .fairl .fy i{font-style:normal;white-space:nowrap}
+  .fairl .fmore{background-color:transparent;border:0;padding:12px 0;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--accent2);cursor:pointer}
   /* Riders are chips, the same ones a park page's opened coaster shows; a
      relocated ride gets an "At <park>" line over each park's chips. */
   .riders .at{color:var(--muted);margin:16px 0 8px}
@@ -326,6 +336,11 @@
       <div class="sect">Past locations</div>
       <div class="hist" id="reloc"></div>
     </div>
+    <!-- The fairs a travelling ride has been to, and when (Carter, 2027-01-01). -->
+    <div id="fairs_wrap" style="display:none">
+      <div class="sect">Fairs <small id="fairs_n"></small></div>
+      <div class="fairl" id="fairs"></div>
+    </div>
     <div id="rank_wrap" hidden></div>
     <div id="who_wrap" style="display:none">
       <div class="sect" id="who_h">Riders</div>
@@ -522,6 +537,28 @@ function show(c){
     }).join('');
     $('reloc_wrap').style.display='block';
   }
+
+  // Every fair whose line-up names this ride (fair_lineups), the latest first, with the years
+  // it is known to have been there. Gaps are years nobody has a list for, so the years are spelled out.
+  (function(){
+    var mine={}, F={}, lo=9999, hi=0; ROWS.forEach(function(x){ mine[x.id]=1; });
+    (LIST.lineups||[]).forEach(function(l){ if(!mine[l.c]) return; var f=F[l.f]=F[l.f]||{};
+      String(l.y).split(',').forEach(function(t){ var m=t.match(/\d{4}/g); if(!m) return;
+        for(var y=+m[0];y<=+m[m.length-1];y++){ f[y]=1; lo=Math.min(lo,y); hi=Math.max(hi,y); } }); });
+    var end=function(f){ return Math.max.apply(null,Object.keys(F[f]).map(Number)); };
+    var names=Object.keys(F).filter(function(f){ return Object.keys(F[f]).length; }).sort(function(a,b){ return end(b)-end(a) || Object.keys(F[b]).length-Object.keys(F[a]).length || a.localeCompare(b); });
+    $('fairs_wrap').style.display=names.length?'block':'none'; if(!names.length) return;
+    var runs=function(f){ var o=[]; Object.keys(f).map(Number).sort(function(a,b){ return a-b; }).forEach(function(y){ var l=o[o.length-1]; if(l && l[1]===y-1) l[1]=y; else o.push([y,y]); });
+      return o.map(function(x){ return '<i>'+(x[0]===x[1]?x[0]:x[0]+'\u2013'+x[1])+'</i>'; }).join(', '); };
+    var place=function(n){ var a=(LIST.fairs||[]).filter(function(x){ return x.f===n && x.w; })[0]; return a?a.w:''; };
+    $('fairs_n').textContent=names.length+' \u00b7 '+(lo===hi?lo:lo+'\u2013'+hi);
+    var CAP=names.length>10?8:names.length;
+    $('fairs').innerHTML=names.map(function(n,i){ var w=place(n);
+      return '<div class="fr"'+(i>=CAP?' hidden':'')+'><span><a href="'+esc(CoasterHub.parkHref(n))+'">'+esc(n)+'</a>'+(w?'<small>'+esc(w)+'</small>':'')+'</span><span class="fy">'+runs(F[n])+'</span></div>'; }).join('')
+      +(names.length>CAP?'<button type="button" class="fmore">Show all '+names.length+' fairs</button>':'');
+    var b=$('fairs').querySelector('.fmore');
+    if(b) b.onclick=function(){ var h=$('fairs').querySelectorAll('.fr[hidden]'); Array.prototype.forEach.call(h,function(x){ x.hidden=false; }); b.remove(); if(h[0]) h[0].querySelector('a').focus({preventScroll:true}); };
+  })();
 
   var gone=!!C.closed;
   var op=C.opened?String(C.opened).slice(0,4):(C.yr!=null?String(C.yr):'');

@@ -7815,3 +7815,5 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 2027-01-01, Carter's standing OK: if jsala (or anyone) adds "Rebal" at Royal Melbourne Show again, merge it into Rebel Coaster (Chants Amusements, 6369) without asking; move any rides with it, archive first (802 is the pattern).
 
 2027-01-01: Wrapped holds on last year through Jan 7 for everyone, then moves on once the rider has a dated ride this year (else last year stays to the end of February, as before). Global cutoff: 5% re-tested at 493 lists, Carter kept 10% (Falcons Flight 8 to 35, Medusa 50 to 121).
+
+2027-01-01: coaster pages list a travelling ride's fairs and years (coaster.html #fairs_wrap, from fair_lineups by coaster_id, the same data the fair pages use). Fairs known only from an operator's schedule (fair_events) are not listed: that does not say this ride was there.
