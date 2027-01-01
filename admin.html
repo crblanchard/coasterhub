@@ -147,6 +147,33 @@
   .ftkey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 12px;color:var(--muted);font-size:.82rem}
   .ftkey span{display:inline-flex;align-items:center;gap:6px}
   .ftkey .ftc{width:20px;height:18px;border-radius:5px}
+  /* Log flumes: which ones count (moved here from /how-credits-work, Carter 2027-01-01). One row a flume. */
+  .flw{background-color:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+  .pick{width:100%;border-collapse:collapse;font-size:.94rem}
+  .pick th{color:var(--muted);font-weight:600;font-size:.8rem}
+  .pick .pk{display:block;color:var(--muted);font-size:.84rem}
+  .pick a{color:var(--accent2);font-weight:600;text-decoration:none}
+  .pick select,.pick textarea{border:1px solid var(--line);border-radius:10px;background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px;padding:7px 9px}
+  .pick textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;resize:vertical;line-height:1.4}
+  /* The picker: one row a flume, the reason box on the right; it opens up while you type. */
+  .pick{table-layout:fixed}
+  .pick th,.pick td{text-align:left;vertical-align:top;line-height:1.35;border-bottom:1px solid var(--line);white-space:normal;padding:6px 6px 6px 0;overflow-wrap:break-word}
+  .pick th:nth-child(2){width:66px}
+  .pick th:last-child{width:38%}
+  .pick th:last-child,.pick td:last-child{padding-right:0}
+  .pick select{width:60px;height:36px;padding:0 4px}
+  .pick textarea{height:36px;min-height:36px;padding:6px 8px;overflow:hidden;resize:none}
+  .pick textarea:not(:focus){white-space:nowrap}
+  .pick textarea[hidden]{display:none}
+  /* On a phone the reason goes under the flume and its yes or no. */
+  @media (max-width:680px){
+    .pick tr{display:grid;grid-template-columns:1fr 60px;border-bottom:1px solid var(--line)}
+    .pick tbody tr:last-child{border-bottom:0}
+    .pick th,.pick td{border-bottom:0}
+    .pick th:last-child{display:none}
+    .pick td:last-child{grid-column:1/-1;width:auto;padding-top:0}
+    .pick td:last-child:has(textarea[hidden]){display:none}
+  }
 </style>
 </head>
 <body>
@@ -244,6 +271,11 @@
     <p class="ftkey"><span><i class="ftc full"></i>Full ride list read</span><span><i class="ftc some"></i>Some coasters known</span><span><i class="ftc"></i>Missing</span></p>
     <div class="ftbox" id="ftgrid"><div class="pvmsg">Loading&hellip;</div></div>
   </div>
+    <div id="flumes" hidden>
+      <div class="adhead adgh"><h2>Log flumes</h2></div>
+      <p class="adsub" id="fl_hint"></p>
+      <div class="flw"><table class="pick"><thead><tr><th>Ride</th><th>Include</th><th>Why</th></tr></thead><tbody id="fl_rows"></tbody></table></div>
+    </div>
 </div></section>
 
 <footer class="site"><div class="container foot-inner">
@@ -255,6 +287,40 @@
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('admin');
+/* Log flumes (Carter, 2026-12-31; here since 2027-01-01): pick and, if wanted, say why. Each change
+   saves itself. Saving only records the answer: it adds and removes no ride. */
+(function(){
+  var E=CoasterHub.esc||function(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; };
+  function $(i){ return document.getElementById(i); }
+  Promise.all([fetch('/api/flume-calls',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }),
+               CoasterHub.fetchCoasters()]).then(function(a){
+    var j=a[0], by={}; if(!j || !j.rows.length) return;
+    a[1].coasters.forEach(function(c){ by[c.id]=c; });
+    function name(x){ var c=by[x.coaster_id]; return c?'<a href="'+E(CoasterHub.coasterHref(c))+'">'+E(x.name)+'</a>':'<b>'+E(x.name)+'</b>'; }
+    function count(){ var n=j.rows.filter(function(x){ return x.decision; }).length;
+      $('fl_hint').textContent=n+' of '+j.rows.length+' decided \u00b7 A Yes shows on How credits are counted once the ride is on the site. This doesn\u2019t add or remove rides.'; }
+    if(j.admin){
+      count();
+      $('fl_rows').innerHTML=j.rows.map(function(x,i){
+        var o=[['','\u2013'],['yes','Yes'],['no','No']].map(function(p){ return '<option value="'+p[0]+'"'+((x.decision||'')===p[0]?' selected':'')+'>'+p[1]+'</option>'; }).join('');
+        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+' \u00b7 <a href="https://www.google.com/search?udm=2&amp;q='+encodeURIComponent((x.name==='Unknown'?'':x.name+' ')+x.park+' log flume ride')+'" target="_blank" rel="noopener noreferrer" aria-label="Photos of '+E(x.name)+'">Photos</a>'+'<span id="fl_s'+i+'" role="status"></span></span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td><td><textarea data-i="'+i+'" rows="1" maxlength="600" placeholder="Reason (optional)"'+(x.decision==='yes'?'':' hidden')+' aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea></td></tr>'; }).join('');
+      function fit(e){ var t=e.target; if(t.tagName!=='TEXTAREA') return; t.style.height=''; if(e.type!=='focusout') t.style.height=t.scrollHeight+2+'px'; else t.scrollTop=0; }
+      ['focusin','input','focusout'].forEach(function(n){ $('fl_rows').addEventListener(n,fit); });
+      $('fl_rows').addEventListener('change',function(e){
+        var i=e.target.getAttribute('data-i'); if(i===null) return;
+        var x=j.rows[i], st=$('fl_s'+i);
+        if(e.target.tagName==='SELECT'){ x.decision=e.target.value||null; e.target.closest('tr').querySelector('textarea').hidden=x.decision!=='yes'; } else x.reason=e.target.value;
+        count(); st.textContent=' \u00b7 Saving\u2026';
+        // One save at a time per ride, always of what is on screen now, so a slow one can't undo a newer one.
+        x.q=(x.q||Promise.resolve()).then(function(){
+          return fetch('/api/flume-calls',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id,decision:x.decision,reason:x.reason})})
+            .then(function(r){ if(!r.ok) throw 0; st.textContent=' \u00b7 Saved'; }).catch(function(){ st.textContent=' \u00b7 Couldn\u2019t save. Change it again to retry.'; });
+        });
+      });
+      $('flumes').hidden=false;
+    }
+  }).catch(function(){});
+})();
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function nf(n){ return Number(n || 0).toLocaleString(); }

@@ -4308,7 +4308,7 @@ async function main() {
     let r = await call(db, "GET", "/api/flume-calls");
     check("flume calls: 503 before the migration", r.status === 503, r.status);
     db.exec(readFileSync(join(ROOT, "migrations", "798-flume-calls.sql"), "utf8"));
-    db.exec("INSERT INTO flume_calls (id,name,park) VALUES (1,'A','P'),(2,'B','P')");
+    db.exec("INSERT INTO flume_calls (id,name,park,coaster_id) VALUES (1,'A','P',14),(2,'B','P',15)");
     r = await call(db, "POST", "/api/flume-calls", { body: { id: 1, decision: "yes", reason: "Hill" } });
     check("flume calls: only admins save", r.status === 401, r.status);
     r = await call(db, "POST", "/api/flume-calls", { token: PW, body: { id: 1, decision: "maybe" } });
@@ -4316,7 +4316,7 @@ async function main() {
     r = await call(db, "POST", "/api/flume-calls", { token: PW, body: { id: 1, decision: "yes", reason: "Hill" } });
     check("flume calls: admin saves", r.status === 200, r.status);
     r = await call(db, "GET", "/api/flume-calls");
-    check("flume calls: riders see only decided with a reason", r.data.rows.length === 1 && r.data.admin === false, JSON.stringify(r.data));
+    check("flume calls: riders see only the included ones", r.data.rows.length === 1 && r.data.admin === false, JSON.stringify(r.data));
     r = await call(db, "GET", "/api/flume-calls", { token: PW });
     check("flume calls: admins see all", r.data.rows.length === 2, JSON.stringify(r.data));
   }

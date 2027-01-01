@@ -5597,13 +5597,13 @@ export default {
       }
       // /how-credits-work's log flume table (Carter, 2026-12-31: "where we can select do we include or
       // not ... add some justification"). Only a record of the call: it adds and removes no coaster.
-      // Riders get the included rows that have a reason; admins get, and save, all of them.
+      // Riders get the included ones on the site; admins (on /admin) get, and save, all of them.
       if (path === "/api/flume-calls" && (request.method === "GET" || request.method === "POST")) {
         const admin = adminOk(request, env, acct);
         try {
           if (request.method === "GET") {
             const { results } = await env.DB.prepare("SELECT id, name, park, coaster_id, closed, decision, reason FROM flume_calls" +
-              (admin ? "" : " WHERE decision = 'yes' AND COALESCE(reason, '') <> ''") + " ORDER BY name, park").all();
+              (admin ? "" : " WHERE decision = 'yes' AND coaster_id IS NOT NULL") + " ORDER BY name, park").all();
             return json({ admin, rows: results });
           }
           if (!admin) return err(401, "admins only");

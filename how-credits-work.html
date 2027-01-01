@@ -69,32 +69,11 @@
   .meth .eg{color:var(--muted)}
   .meth .or{display:block;font-size:.8rem;color:var(--muted)}
   .meth p .bonus,.meth td .bonus{margin-left:0}
-  /* The log flumes that count, and the admins' picker behind it. */
+  /* The log flumes that count. */
   .fl .pk{display:block;color:var(--muted);font-size:.84rem}
   .fl a{color:var(--accent2);font-weight:600;text-decoration:none}
   .meth .flp th,.meth .flp td{text-align:left;white-space:normal;padding:7px 10px 7px 0}
-  .meth .flp th:last-child,.meth .flp td:last-child{padding:7px 0;width:50%}
-  .fl select,.fl textarea{border:1px solid var(--line);border-radius:10px;background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px;padding:7px 9px}
-  .fl textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;resize:vertical;line-height:1.4}
-  /* The picker: one row a flume, the reason box on the right; it opens up while you type. */
-  .meth .pick{table-layout:fixed}
-  .meth .pick th,.meth .pick td{text-align:left;white-space:normal;padding:6px 6px 6px 0;overflow-wrap:break-word}
-  .meth .pick th:nth-child(2){width:66px}
-  .meth .pick th:last-child{width:38%}
-  .meth .pick th:last-child,.meth .pick td:last-child{padding-right:0}
-  .pick select{width:60px;height:36px;padding:0 4px}
-  .pick textarea{height:36px;min-height:36px;padding:6px 8px;overflow:hidden;resize:none}
-  .pick textarea:not(:focus){white-space:nowrap}
-  .pick textarea[hidden]{display:none}
-  /* On a phone the reason goes under the flume and its yes or no. */
-  @media (max-width:680px){
-    .pick tr{display:grid;grid-template-columns:1fr 60px;border-bottom:1px solid var(--line)}
-    .pick tbody tr:last-child{border-bottom:0}
-    .meth .pick th,.meth .pick td{border-bottom:0}
-    .meth .pick th:last-child{display:none}
-    .meth .pick td:last-child{grid-column:1/-1;width:auto;padding-top:0}
-    .pick td:last-child:has(textarea[hidden]){display:none}
-  }
+  .meth .flp th:last-child,.meth .flp td:last-child{padding:7px 0;white-space:nowrap}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -168,18 +147,12 @@
 
 <div id="fl_pub" hidden>
 <h2>Log flumes that count</h2>
-<p>The following log flumes are identified as credits for the following reasons:</p>
-<div class="tw"><table class="fl flp"><thead><tr><th>Flume</th><th>Park</th><th>Justification</th></tr></thead><tbody id="fl_pubrows"></tbody></table></div>
+<p>The following log flumes and water rides are identified as credits. Some are full credits and the rest are bonus credits.</p>
+<div class="tw"><table class="fl flp"><thead><tr><th>Flume</th><th>Park</th><th>Counts as</th></tr></thead><tbody id="fl_pubrows"></tbody></table></div>
 </div>
 
 <h2>Something look wrong?</h2>
 <p>If a ride is missing or you think it&rsquo;s counted the wrong way, <a href="mailto:coasterhubofficial@gmail.com">let us know</a>. You can also <a href="/add">add a coaster</a> yourself.</p>
-
-<div id="flumes" hidden>
-<h2>Choose log flumes</h2>
-<p class="hint" id="fl_hint" style="margin-top:0"></p>
-<div class="tw"><table class="fl pick"><thead><tr><th>Ride</th><th>Include</th><th>Why</th></tr></thead><tbody id="fl_rows"></tbody></table></div>
-</div>
 
 <p class="back"><a href="/how-rankings-work">Ranking methodology &rarr;</a></p>
 </div></section>
@@ -199,53 +172,25 @@
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 CoasterHub.initNav('how-credits');
-/* Log flumes that count (Carter, 2026-12-31). Riders see the included ones with a reason; an
-   admin sees every one, picks and types, and each change saves itself. Saving only records the answer. */
+/* Log flumes that count (Carter, 2026-12-31): every included one on the site, with its reason if it
+   has one. The picking is done at the bottom of /admin. */
 (function(){
   var E=CoasterHub.esc||function(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; };
-  function $(i){ return document.getElementById(i); }
-  var PLUS=' <span class="bonus" role="img" aria-label="Bonus credit">+</span>';
   Promise.all([fetch('/api/flume-calls',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }),
                CoasterHub.fetchCoasters()]).then(function(a){
-    var j=a[0], by={}; if(!j || !j.rows.length) return;
-    a[1].coasters.forEach(function(c){ by[c.id]=c; });
-    function name(x){ var c=by[x.coaster_id]; return c?'<a href="'+E(CoasterHub.coasterHref(c))+'">'+E(x.name)+'</a>':'<b>'+E(x.name)+'</b>'; }
-    function count(){ var n=j.rows.filter(function(x){ return x.decision; }).length;
-      $('fl_hint').textContent=n+' of '+j.rows.length+' decided. Only admins see this list. An included flume shows in the table above once it has a reason. This doesn\u2019t add or remove rides.'; }
-    // What riders read: the included ones that have a reason.
-    function pub(){
-      var L=j.rows.filter(function(x){ return x.decision==='yes' && (x.reason||'').trim(); });
-      $('fl_pubrows').innerHTML=L.map(function(x){ return '<tr><td>'+name(x)+'</td><td>'+E(x.park)+'</td><td>'+E(x.reason)+'</td></tr>'; }).join('');
-      $('fl_pub').hidden=!L.length;
-    }
-    pub();
-    if(j.admin){
-      count();
-      $('fl_rows').innerHTML=j.rows.map(function(x,i){
-        var o=[['','\u2013'],['yes','Yes'],['no','No']].map(function(p){ return '<option value="'+p[0]+'"'+((x.decision||'')===p[0]?' selected':'')+'>'+p[1]+'</option>'; }).join('');
-        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+' \u00b7 <a href="https://www.google.com/search?udm=2&amp;q='+encodeURIComponent((x.name==='Unknown'?'':x.name+' ')+x.park+' log flume ride')+'" target="_blank" rel="noopener noreferrer" aria-label="Photos of '+E(x.name)+'">Photos</a>'+'<span id="fl_s'+i+'" role="status"></span></span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td><td><textarea data-i="'+i+'" rows="1" maxlength="600" placeholder="Reason"'+(x.decision==='yes'?'':' hidden')+' aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea></td></tr>'; }).join('');
-      function fit(e){ var t=e.target; if(t.tagName!=='TEXTAREA') return; t.style.height=''; if(e.type!=='focusout') t.style.height=t.scrollHeight+2+'px'; else t.scrollTop=0; }
-      ['focusin','input','focusout'].forEach(function(n){ $('fl_rows').addEventListener(n,fit); });
-      $('fl_rows').addEventListener('change',function(e){
-        var i=e.target.getAttribute('data-i'); if(i===null) return;
-        var x=j.rows[i], st=$('fl_s'+i);
-        if(e.target.tagName==='SELECT'){ x.decision=e.target.value||null; e.target.closest('tr').querySelector('textarea').hidden=x.decision!=='yes'; } else x.reason=e.target.value;
-        count(); pub(); st.textContent=' \u00b7 Saving\u2026';
-        // One save at a time per ride, always of what is on screen now, so a slow one can't undo a newer one.
-        x.q=(x.q||Promise.resolve()).then(function(){
-          return fetch('/api/flume-calls',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id,decision:x.decision,reason:x.reason})})
-            .then(function(r){ if(!r.ok) throw 0; st.textContent=' \u00b7 Saved'; }).catch(function(){ st.textContent=' \u00b7 Couldn\u2019t save. Change it again to retry.'; });
-        });
-      });
-      $('flumes').hidden=false;
-    }
+    var by={}; a[1].coasters.forEach(function(c){ by[c.id]=c; });
+    var L=((a[0]&&a[0].rows)||[]).filter(function(x){ return x.decision==='yes' && by[x.coaster_id]; });
+    document.getElementById('fl_pubrows').innerHTML=L.map(function(x){ var c=by[x.coaster_id];
+      return '<tr><td><a href="'+E(CoasterHub.coasterHref(c))+'">'+E(c.name)+'</a>'+(x.reason?'<span class="pk">'+E(x.reason)+'</span>':'')+'</td><td>'+E(c.park)+'</td><td>'
+        +(c.optional?'Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span>':'Credit')+'</td></tr>'; }).join('');
+    document.getElementById('fl_pub').hidden=!L.length;
   }).catch(function(){});
 })();
 // "On the site" (Carter, 2026-12-31: "a third column showing count on the website ... a way to view a
 // list of each one"). Sorted by model; the ids are rides of a kind that carry no model of their own.
 (function(){
   var ALPINE={1824:1,1825:1,2967:1,3019:1,3406:1,6578:1,6623:1,7960:1,7964:1,7985:1,8262:1},
-      FLUME={7323:1,7958:1,7765:1,3233:1,6726:1,8324:1,8325:1,8326:1,8327:1,8328:1,8329:1},
+      FLUME={7323:1,7958:1,7765:1,3233:1,6726:1,8324:1,8325:1,8326:1,8327:1,8328:1,8329:1,8330:1,8331:1},
       WATER={1473:1,2357:1,2370:1,2446:1,3079:1,4545:1,6452:1,7928:1};
   var TITLES={main:'Steel and wooden coasters',powered:'Powered coasters',alpine:'Alpine coasters',water:'Water coasters',
     disko:'Disk\u2019Os with a hill',bayern:'Bayern Kurves',freefall:'Intamin FreeFalls',butterfly:'Butterflies',other:'Other bonus rides',flume:'Select log flumes'};
