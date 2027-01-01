@@ -76,9 +76,15 @@
   .meth .flp th:last-child,.meth .flp td:last-child{padding:7px 0;width:50%}
   .fl select,.fl textarea{border:1px solid var(--line);border-radius:10px;background-color:var(--bg);color:var(--fg);font-family:inherit;font-size:16px;padding:7px 9px}
   .fl textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;resize:vertical;line-height:1.4}
-  .fl .edit td{border-bottom:0;padding-bottom:2px}
-  .fl .edit2 td{text-align:left;white-space:normal;padding:4px 4px 12px}
-  .fl .st{display:block;min-height:1.2em;font-size:.8rem;color:var(--muted)}
+  /* The picker: one row a flume, the reason box on the right; it opens up while you type. */
+  .meth .pick{table-layout:fixed}
+  .meth .pick th,.meth .pick td{text-align:left;white-space:normal;padding:6px 6px 6px 0;overflow-wrap:break-word}
+  .meth .pick th:nth-child(2){width:66px}
+  .meth .pick th:last-child{width:38%}
+  .meth .pick th:last-child,.meth .pick td:last-child{padding-right:0}
+  .pick select{width:60px;height:36px;padding:0 4px}
+  .pick textarea{height:36px;min-height:36px;padding:6px 8px;overflow:hidden;resize:none}
+  .pick textarea:not(:focus){white-space:nowrap}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -162,7 +168,7 @@
 <div id="flumes" hidden>
 <h2>Choose log flumes</h2>
 <p class="hint" id="fl_hint" style="margin-top:0"></p>
-<div class="tw"><table class="fl"><thead><tr><th>Ride</th><th>Include?</th></tr></thead><tbody id="fl_rows"></tbody></table></div>
+<div class="tw"><table class="fl pick"><thead><tr><th>Ride</th><th>Include</th><th>Why</th></tr></thead><tbody id="fl_rows"></tbody></table></div>
 </div>
 
 <p class="back"><a href="/how-rankings-work">Ranking methodology &rarr;</a></p>
@@ -206,18 +212,19 @@ CoasterHub.initNav('how-credits');
     if(j.admin){
       count();
       $('fl_rows').innerHTML=j.rows.map(function(x,i){
-        var o=[['','Undecided'],['yes','Include'],['no','Don\u2019t include']].map(function(p){ return '<option value="'+p[0]+'"'+((x.decision||'')===p[0]?' selected':'')+'>'+p[1]+'</option>'; }).join('');
-        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+'</span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td></tr>'
-          +'<tr class="edit2"><td colspan="2"><textarea data-i="'+i+'" rows="1" maxlength="600" placeholder="Why?" aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea><span class="st" id="fl_s'+i+'" role="status"></span></td></tr>'; }).join('');
+        var o=[['','\u2013'],['yes','Yes'],['no','No']].map(function(p){ return '<option value="'+p[0]+'"'+((x.decision||'')===p[0]?' selected':'')+'>'+p[1]+'</option>'; }).join('');
+        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+'<span id="fl_s'+i+'" role="status"></span></span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td><td><textarea data-i="'+i+'" rows="1" maxlength="600" aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea></td></tr>'; }).join('');
+      function fit(e){ var t=e.target; if(t.tagName!=='TEXTAREA') return; t.style.height=''; if(e.type!=='focusout') t.style.height=t.scrollHeight+2+'px'; else t.scrollTop=0; }
+      ['focusin','input','focusout'].forEach(function(n){ $('fl_rows').addEventListener(n,fit); });
       $('fl_rows').addEventListener('change',function(e){
         var i=e.target.getAttribute('data-i'); if(i===null) return;
         var x=j.rows[i], st=$('fl_s'+i);
         if(e.target.tagName==='SELECT') x.decision=e.target.value||null; else x.reason=e.target.value;
-        count(); pub(); st.textContent='Saving\u2026';
+        count(); pub(); st.textContent=' \u00b7 Saving\u2026';
         // One save at a time per ride, always of what is on screen now, so a slow one can't undo a newer one.
         x.q=(x.q||Promise.resolve()).then(function(){
           return fetch('/api/flume-calls',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:x.id,decision:x.decision,reason:x.reason})})
-            .then(function(r){ if(!r.ok) throw 0; st.textContent='Saved'; }).catch(function(){ st.textContent='Couldn\u2019t save. Change it again to retry.'; });
+            .then(function(r){ if(!r.ok) throw 0; st.textContent=' \u00b7 Saved'; }).catch(function(){ st.textContent=' \u00b7 Couldn\u2019t save. Change it again to retry.'; });
         });
       });
       $('flumes').hidden=false;
