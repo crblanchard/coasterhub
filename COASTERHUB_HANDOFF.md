@@ -7825,3 +7825,5 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 2027-01-01: linked accounts also switch from the name menu (app.js riderBadge, "Your other accounts") on Rankings, Credits, Map and the profile, landing on the same page of the other account. CoasterHub.unsaved (rankings.html) blocks a switch while the ranking has unsaved changes.
 
 2027-01-01: Carter and the test account are no longer linked ("disable the switch for me and test account. Keep it for kid coaster reviews"). Only group 2 is left.
+
+2027-01-01, just past 500 ranking lists: the minimum lists for a Global place is now 2 + one per 200 lists (Carter: "2 for 0-200. 3 for 200-400. 4 for 400-600. Etc"); it was one per 100. 4 until 599, 5 at 600.

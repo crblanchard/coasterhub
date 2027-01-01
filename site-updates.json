@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2027-01-01T22:02:00Z",
+      "text": "A coaster needs 4 riders' lists to make the global ranking until 600 riders have rankings, so the less common ones stay on"
+    },
+    {
       "at": "2027-01-01T06:11:13Z",
       "text": "Travelling coasters list the fairs they've been to and when, and only a few log flumes count as credits now. Also: your 2026 Wrapped stays on your profile through January 7"
     },

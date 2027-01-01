@@ -5678,7 +5678,9 @@
     // m is HALF of that since 2026-12-24 (Carter: "push falcons flight higher
     // maybe adjust the formulas a tiny bit", then "let's do half"): three lists,
     // all #1, sat at #38; now #21. Eejanaika (13 lists) passes VelociCoaster.
-    var MIN = ws.length < 100 ? 2 : Math.max(3, Math.floor(ws.length / 100));
+    // Since 2027-01-01, just past 500 lists (Carter: "2 for 0-200. 3 for 200-400. 4 for
+    // 400-600. Etc"): 2 plus one per 200 lists.
+    var MIN = 2 + Math.floor(ws.length / 200);
     var cnts = Object.keys(t).map(function (k) { return t[k].n; }).filter(function (n) { return n >= MIN; })
       .sort(function (a, b) { return a - b; });
     var med = cnts.length ? cnts[Math.floor((cnts.length - 1) / 2)] : 4;
