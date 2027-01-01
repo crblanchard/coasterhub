@@ -85,6 +85,16 @@
   .pick select{width:60px;height:36px;padding:0 4px}
   .pick textarea{height:36px;min-height:36px;padding:6px 8px;overflow:hidden;resize:none}
   .pick textarea:not(:focus){white-space:nowrap}
+  .pick textarea[hidden]{display:none}
+  /* On a phone the reason goes under the flume and its yes or no. */
+  @media (max-width:680px){
+    .pick tr{display:grid;grid-template-columns:1fr 60px;border-bottom:1px solid var(--line)}
+    .pick tbody tr:last-child{border-bottom:0}
+    .meth .pick th,.meth .pick td{border-bottom:0}
+    .meth .pick th:last-child{display:none}
+    .meth .pick td:last-child{grid-column:1/-1;width:auto;padding-top:0}
+    .pick td:last-child:has(textarea[hidden]){display:none}
+  }
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -213,13 +223,13 @@ CoasterHub.initNav('how-credits');
       count();
       $('fl_rows').innerHTML=j.rows.map(function(x,i){
         var o=[['','\u2013'],['yes','Yes'],['no','No']].map(function(p){ return '<option value="'+p[0]+'"'+((x.decision||'')===p[0]?' selected':'')+'>'+p[1]+'</option>'; }).join('');
-        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+'<span id="fl_s'+i+'" role="status"></span></span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td><td><textarea data-i="'+i+'" rows="1" maxlength="600" aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea></td></tr>'; }).join('');
+        return '<tr class="edit"><td>'+name(x)+'<span class="pk">'+E(x.park)+(by[x.coaster_id]?' \u00b7 On the site':'')+(x.closed?' \u00b7 Closed or changed':'')+'<span id="fl_s'+i+'" role="status"></span></span></td><td><select data-i="'+i+'" aria-label="Include '+E(x.name)+'?">'+o+'</select></td><td><textarea data-i="'+i+'" rows="1" maxlength="600" placeholder="Reason"'+(x.decision==='yes'?'':' hidden')+' aria-label="Why, for '+E(x.name)+'">'+E(x.reason||'')+'</textarea></td></tr>'; }).join('');
       function fit(e){ var t=e.target; if(t.tagName!=='TEXTAREA') return; t.style.height=''; if(e.type!=='focusout') t.style.height=t.scrollHeight+2+'px'; else t.scrollTop=0; }
       ['focusin','input','focusout'].forEach(function(n){ $('fl_rows').addEventListener(n,fit); });
       $('fl_rows').addEventListener('change',function(e){
         var i=e.target.getAttribute('data-i'); if(i===null) return;
         var x=j.rows[i], st=$('fl_s'+i);
-        if(e.target.tagName==='SELECT') x.decision=e.target.value||null; else x.reason=e.target.value;
+        if(e.target.tagName==='SELECT'){ x.decision=e.target.value||null; e.target.closest('tr').querySelector('textarea').hidden=x.decision!=='yes'; } else x.reason=e.target.value;
         count(); pub(); st.textContent=' \u00b7 Saving\u2026';
         // One save at a time per ride, always of what is on screen now, so a slow one can't undo a newer one.
         x.q=(x.q||Promise.resolve()).then(function(){
