@@ -6921,7 +6921,9 @@ export default {
       // Log a whole park day (see addRides) — used by /log.
       if (request.method === "POST" && path === "/api/rides") {
         const b = await request.json();
-        if (!mayWriteRider(request, env, b && b.user, acct)) return err(401, "unauthorized");
+        // /log's "Also log for": one day saved for the accounts linked to yours too (Carter, 2027-01-01).
+        if (!mayWriteRider(request, env, b && b.user, acct) &&
+            !(await linkedAccounts(request, env, acct)).some((x) => x.slug === String(b && b.user || "").toLowerCase())) return err(401, "unauthorized");
         const out = await addRides(env, b);
         if (out.bad) return err(out.bad[0], out.bad[1]);
         // No "X hit N credits" push to followers any more (Carter, 2026-12-08:

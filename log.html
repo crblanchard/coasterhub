@@ -247,6 +247,12 @@
   .dayprec{margin-top:6px}
   .dayprec[hidden]{display:none}
   .daycard .note{margin:8px 0 0}
+  .alsofor{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+  .alsofor[hidden]{display:none}
+  .alsofor p{margin:0;font-size:var(--fs-s);color:var(--muted)}
+  .alsofor label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:var(--fs);font-weight:600;color:var(--fg);text-transform:none;letter-spacing:normal;cursor:pointer;overflow-wrap:anywhere}
+  .alsobad{color:var(--bad)}
+  .alsofor input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent2)}
   /* A park picked: one line, not the search box and its buttons. */
   .parkline{display:none;margin:0;font-size:1.02rem;align-items:center;gap:6px;flex-wrap:wrap}
   .parkline b{font-weight:700}
@@ -512,6 +518,8 @@
     <!-- The way into changing a day already logged: picking a date that has
          rides on it offers to load it. See beginEdit(). -->
     <p class="note" id="dayhint" style="display:none"></p>
+    <!-- Accounts linked to yours (a parent's kids): the same rides saved for them too. -->
+    <div class="alsofor" id="alsofor" role="group" aria-labelledby="alsolbl" hidden></div>
   </div></div>
   <div class="setup">
     <div class="fld"><label class="vh" for="parkq">Park</label>
@@ -683,13 +691,63 @@ function tapped(id){ id=String(id); if(TAPPED.indexOf(id)<0) TAPPED.push(id); Co
 // Staged rides survive the tab reloading (critique, 2026-10-02: iOS drops a
 // background tab, and a park day's taps went with it). This browser only,
 // kept for twelve hours, never for a day being changed.
+// "Also log for" (Carter, 2027-01-01: "logging one day for all three"): the accounts linked to
+// yours (worker linkedAccounts), each a tick. Nobody is ticked until you tick them, so a day
+// the kids were not on never lands on their counts. Only for a new day of your own.
+var ALSO={};
+function canAlso(){ return !!(ME && (ME.linked||[]).length && MODE==='day' && !EDITING && $('rider').value===ME.slug); }
+function alsoFor(){ return canAlso() ? ME.linked.filter(function(x){ return ALSO[x.slug]; }) : []; }
+function showAlso(){
+  var h=$('alsofor'); h.hidden=!canAlso(); if(h.hidden) return;
+  if(!h.firstChild){
+    h.innerHTML='<p id="alsolbl">Also log these rides for</p>'+ME.linked.map(function(x){
+      return '<label><input type="checkbox" value="'+esc(x.slug)+'">'+esc(x.name||x.slug)+'</label>'; }).join('');
+    h.addEventListener('change',function(e){ ALSO[e.target.value]=e.target.checked; renderBasket(); });
+  }
+  h.querySelectorAll('input').forEach(function(i){ i.checked=!!ALSO[i.value]; });
+}
+function andList(l){ return l.length<2 ? l.join('') : l.slice(0,-1).join(', ')+' and '+l[l.length-1]; }
+// What each already has, read fresh: a day saved twice would double every ride, and a ride with
+// no date is a credit or an extra depending on THEIR count, not yours. Null with no signal.
+function alsoLogs(also){
+  return Promise.all(also.map(function(x){
+    return fetch('/api/rides/'+encodeURIComponent(x.slug)+'?fresh=1',{credentials:'same-origin'})
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ return j && j.rides ? j.rides : null; }).catch(function(){ return null; });
+  }));
+}
+function alsoBodies(also,logs,body,staged){
+  return also.map(function(x,i){
+    var b=JSON.parse(JSON.stringify(body)), has={}; b.user=x.slug;
+    (logs[i]||[]).forEach(function(r){ has[r.c]=1; });
+    if(!b.d && !b.about) b.entries=staged.map(function(e){ return {c:e.c,n:1,extra:has[e.c]?e.n:e.n-1}; });
+    return {who:x,body:b};
+  });
+}
+// One after another; a line of HTML saying how it went. No signal: they wait on this phone too.
+function saveAlso(list){
+  var ok=[],wait=[],bad=[];
+  return list.reduce(function(p,x){ return p.then(function(){
+    return api('POST','/api/rides',x.body).then(function(){ ok.push(x); },function(e){
+      if(CoasterHub.isNetErr(e)){ CoasterHub.queueRides(x.body); wait.push(x); } else bad.push(x); }); }); },Promise.resolve())
+    .then(function(){
+      var n=function(l){ return esc(andList(l.map(function(x){ return x.who.name||x.who.slug; }))); };
+      return {bad:bad, html:(ok.length?' Also saved for '+n(ok)+'.':'')
+        +(wait.length?' No signal, so the rides for '+n(wait)+' will send when you’re back online.':'')
+        +(bad.length?' <span class="alsobad">Couldn’t save for '+n(bad)+'. <a href="#" id="alsoagain">Try again</a></span>':'')};
+    });
+}
+function wireAlso(res){
+  var a=$('alsoagain'); if(!a) return;
+  a.onclick=function(e){ e.preventDefault(); var box=a.closest('.alsosaid'); box.textContent=' Saving…';
+    saveAlso(res.bad).then(function(r2){ box.innerHTML=r2.html; wireAlso(r2); }); };
+}
 var STASH='ch_log_basket', STASH_READY=false;   // nothing is written over it until it has been read
 function stash(){
   if(!STASH_READY) return;
   try{
     if(EDITING || MODE!=='day' || !basketCount()){ localStorage.removeItem(STASH); return; }
     localStorage.setItem(STASH, JSON.stringify({b:basket, t:TAPPED, d:$('date').value, n:PREC, p:$('park').value,
-      r:$('rider').value, at:Date.now()}));
+      r:$('rider').value, also:ALSO, at:Date.now()}));
   }catch(e){}
 }
 function unstash(){
@@ -699,6 +757,7 @@ function unstash(){
   var ids=Object.keys(x.b).filter(function(k){ return BYID[k]; }); if(!ids.length) return;
   ids.forEach(function(k){ basket[k]=x.b[k]; });
   TAPPED=(x.t||[]).filter(function(k){ return basket[k]; });
+  ALSO=x.also||{};
   if(x.d!=null){ $('date').value=x.d; PREC=x.n||10; PICKED=PREC<10; }   // '' is No date, not today
   if(x.p && PCOUNT[x.p]!=null) choosePark(x.p);
   renderList(); renderBasket(); offerDay();
@@ -1994,6 +2053,7 @@ var PREC=10, PICKED=false;
 function aboutDay(){ var d=$('date').value; return d && PREC<10 && !EDITING ? d.slice(0,PREC) : ''; }
 // The date card: which of its three choices is on.
 function showDay(){
+  showAlso();
   var d=$('date').value, pick = d && (d!==TODAY || EDITING || PICKED) ? d : '', ab=aboutDay();
   $('daylbl').textContent = pick && EDITING ? niceDay(pick) : 'Another day';   // the row under it says which
   $('dayprec').hidden = !pick || !!EDITING;
@@ -2028,9 +2088,10 @@ function renderSaveBar(ids,rides){
   $('sb_main').textContent = MODE==='day'
     ? rides+' ride'+(rides===1?'':'s')+' \u00b7 '+c+' coaster'+(c===1?'':'s')
     : c+' coaster'+(c===1?'':'s');
-  $('sb_sub').textContent = EDITING ? 'Changing '+niceDay(EDITING)
+  var also=alsoFor().length;
+  $('sb_sub').textContent = (also ? 'For '+(also+1)+' accounts \u00b7 ' : '')+(EDITING ? 'Changing '+niceDay(EDITING)
     : aboutDay() ? CoasterHub.mdy(aboutDay())
-    : (MODE==='day' ? (d===TODAY ? 'Today, '+niceShort(d) : (d ? niceDay(d) : 'No date'))+(DAYS[d]?' \u00b7 adds to '+Object.keys(DAYS[d]).reduce(function(a,k){return a+DAYS[d][k];},0)+' saved':'') : 'To your count');
+    : (MODE==='day' ? (d===TODAY ? 'Today, '+niceShort(d) : (d ? niceDay(d) : 'No date'))+(DAYS[d]?' \u00b7 adds to '+Object.keys(DAYS[d]).reduce(function(a,k){return a+DAYS[d][k];},0)+' saved':'') : 'To your count'));
   // "Save changes" is too wide beside the summary; the line under it already says so.
   $('sb_save').textContent = EDITING && basketCount() ? 'Save' : $('save').textContent;
   $('sb_save').disabled=$('save').disabled;
@@ -2150,8 +2211,15 @@ function save(){
   // ridden yet; rides past that go in `extra` (Carter, 2026-12-21: "i still
   // wanna do multiple undated rides"), so every + is a ride here too.
   if(MODE==='day' && !d && !ab) entries=entries.map(function(e){ return {c:e.c,n:1,extra:OWNED[e.c]?e.n:e.n-1}; });
+  var staged=ids.map(function(k){ return {c:+k,n:basket[k]}; }), also=alsoFor(), others=[], said=null;
   var body={user:rider,d:d,entries:entries}; if(ab) body.about=ab; if(Object.keys(fairs).length) body.fairs=fairs;
-  api('POST','/api/rides',body)
+  (also.length ? alsoLogs(also) : Promise.resolve([])).then(function(logs){
+    others=alsoBodies(also,logs,body,staged);
+    var twice=d ? also.map(function(x,i){ var n=(logs[i]||[]).filter(function(q){ return q.d===d; }).length;
+      return n ? (x.name||x.slug)+' already has '+n+' ride'+(n===1?'':'s') : ''; }).filter(Boolean) : [];
+    if(twice.length && !confirm(twice.join('\n')+'\non '+niceDay(d)+'.\n\nAdd these on top?')) throw new Error('cancelled');
+    return api('POST','/api/rides',body);
+  }).then(function(r){ return others.length ? saveAlso(others).then(function(x){ said=x; return r; }) : r; })
     .then(function(r){
       ids.forEach(function(k){ OWNED[k]=true; });   // so list mode marks them at once
       basket={}; renderList(); renderBasket();
@@ -2162,8 +2230,10 @@ function save(){
         +' Now on <b>'+r.credits.toLocaleString()+'</b> coaster'
         +(r.credits===1?'':'s')+' over '+r.total.toLocaleString()+' ride'+(r.total===1?'':'s')+'. '
         +'<a href="/user/'+encodeURIComponent(rider)+'/credits">View the log →</a>'
+        +(said ? '<span class="alsosaid">'+said.html+'</span>' : '')
         +(fresh.length ? '<div style="margin-top:10px"><a class="btn" href="/user/'+encodeURIComponent(rider)+'/rankings?rank='+fresh.join(',')+'">Rank your '
           +(fresh.length===1?'new credit':fresh.length+' new credits')+'</a></div>' : '');
+      if(said) wireAlso(said);
       showResult();
       // In the app: now is a good moment to offer notifications (2026-10-30).
       CoasterHub.askPush && CoasterHub.askPush();
@@ -2172,14 +2242,15 @@ function save(){
       loadOwned();
     })
     .catch(function(e){
+      if(e && e.message==='cancelled'){ $('msg').textContent=''; renderBasket(); return; }
       // No signal (a park): the day waits on this phone and sends itself once
       // there is a connection (app.js queueRides, 2026-10-30).
       if(CoasterHub.isNetErr(e)){
-        CoasterHub.queueRides(body);
+        CoasterHub.queueRides(body); others.forEach(function(x){ CoasterHub.queueRides(x.body); });
         var k=ids.reduce(function(m,x){ return m+basket[x]; },0);
         basket={}; renderList(); renderBasket();
         $('msg').className='msg ok';
-        $('msg').textContent='No signal. '+k+' ride'+(k===1?' is':'s are')+' saved on this phone and will send when you’re back online.';
+        $('msg').textContent='No signal. '+k+' ride'+(k===1?' is':'s are')+' saved on this phone'+(others.length?' for '+(others.length+1)+' accounts':'')+' and will send when you’re back online.';
         showResult(); return;
       }
       $('save').disabled=false; renderBasket();

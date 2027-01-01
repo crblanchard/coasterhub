@@ -1624,7 +1624,11 @@ async function main() {
     check("a linked account switches", r.status === 200 && (await me(asKid)).slug === "onekid");
     check("...and the old cookie is spent", (await me(mum)) === null);
     check("...and writes as that rider", (await call(db, "POST", "/api/rides", { body: { user: "onekid", entries: [{ c: 1, d: "2026-05-05" }] }, cookie: asKid })).status === 200);
-    check("...but not as the one left behind", (await call(db, "POST", "/api/rides", { body: { user: "mum", entries: [{ c: 1, d: "2026-05-05" }] }, cookie: asKid })).status === 401);
+    check("...without going there, one day saves for a linked account", (await call(db, "POST", "/api/rides", { body: { user: "mum", d: "2026-05-06", entries: [{ c: 2, n: 2 }] }, cookie: asKid })).status === 200
+      && rows(db, "SELECT * FROM rides WHERE user_slug = 'mum' AND d = '2026-05-06'").length === 2);
+    check("...but not a stranger", (await call(db, "POST", "/api/rides", { body: { user: "mum", d: "2026-05-06", entries: [{ c: 2, n: 1 }] }, cookie: nosy })).status === 401);
+    check("...nor for an admin from the linked login", (await call(db, "POST", "/api/rides", { body: { user: "boss", d: "2026-05-06", entries: [{ c: 2, n: 1 }] }, cookie: tester })).status === 401);
+    check("...and deleting a day is still only your own", (await call(db, "PUT", "/api/day", { body: { user: "mum", from: "2026-05-06", entries: [] }, cookie: asKid })).status === 401);
     r = await go("mum", asKid);
     check("...and back", r.status === 200 && (await me(r.cookie)).slug === "mum");
     check("the kid's own login gets in too", (await go("mum", one)).status === 200);
