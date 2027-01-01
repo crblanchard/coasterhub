@@ -548,4 +548,4 @@ Closed or coaster gone, placed too (654): Foreigners' Street, Dezhou Amusement P
 
 ## Added 2026-12-31 (migration 795), pin ESTIMATED
 - Orion (VDNH, Moscow).
-- Funcity - Karachi (Hill Park): pin estimated from the surrounding Hill Park (804, 2027-01-01).
+- Fun City (Karachi), in Hill Park: pin estimated from the surrounding Hill Park (804, 2027-01-01).
