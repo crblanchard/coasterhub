@@ -254,6 +254,8 @@ delete them as "duplicates".
   named; a decade as its first year), and a closed ride with no closing time at all
   goes in as `closed '?'`, `closedPrec 'unknown'` ("date unknown") rather than being
   left out (Carter, 2026-11-25; this reverses the 2026-11-24 rule behind 222).
+- **A rider's list that doesn't say which side of a two-sided coaster:** assume the left, or the first
+  listed (Carter, 2027-01-02: "Whenever two sides just assume left/first").
 - A ride that never opened at a park is left out (Alpen Coaster at Safariland).
 - A relocated ride's storage-only stop (the source says stored / in storage /
   unbuilt there, no opening date) is left out too (Carter, 2026-12-01, migrations
