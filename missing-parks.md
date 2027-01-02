@@ -29,6 +29,8 @@ helmandsons.com and midwayoffun.com were allowed that day.
 
 ## Parks placed on an ESTIMATED location
 
+- Crab Island Resort (Beijing; from its address, 2027-01-02)
+
 **2026-12-26 (646):** 49 parks named in these lists now have OpenStreetMap's exact pin; the migration names them. Ignore them below.
 
 Carter, 2026-11-05: "place them all based on estimates but keep a list so I'll
