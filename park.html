@@ -419,8 +419,11 @@ function drawYear(){
   $('fy_list').innerHTML=here.map(function(x){
     var sub=[x.o, x.y.length>1 && !x.part ? span(x.y) : ''].filter(Boolean).join(' \u00b7 ');
     var end=!x.part && FY!==first && x.y[0]===FY ? '<span class="fynew">New</span>' : '';
-    // An <a> with no address: the row's styles are a.crow's.
-    if(!x.c) return '<a style="cursor:default" class="crow std miss"><span class="tick"></span><span class="two"><span class="cn">'+esc(x.n)+'</span><span class="pk">'+esc(sub)+'</span></span><span class="end">'+end+'</span></a>';
+    // Nobody knows which of the operator's units it was (c is null): ticked only when you have been on every one it
+    // could be, and the row goes to the operator's page, where the units are (Carter, 2027-01-02, Alameda's Wacky Worm).
+    if(!x.c){ var us=unitsOf(x), had=MYR && us.length && us.every(function(c){ return CoasterHub.hasAny(MYR,c); });
+      return '<a '+(us.length ? 'href="'+esc(CoasterHub.parkHref(x.o))+'"' : 'style="cursor:default"')+' class="crow std'+(had?' got':' miss')+'"><span class="tick">'+(had?'\u2713':'')+'</span><span class="two"><span class="cn">'+esc(x.n)+'</span><span class="pk">'+esc(sub)
+        +(!had && us.length>1 ? ' \u00b7 1 of '+us.length+' units' : '')+'</span></span><span class="end">'+end+'</span></a>'; }
     // Its name at the fair, when that is not the coaster's own; the add ring only on a row that IS the fair's ride
     // (Black Hole is a park's coaster now, and a tap would credit it there).
     var c=x.c, own=c.park===PARK || c.park===x.o || CoasterHub.placeKind(PKS[c.park]||{})==='Fair operator';
@@ -441,6 +444,12 @@ function drawList(){
   drawYear();
   // Folded to ten, again after every redraw (a rider chip swaps the ticks).
   CoasterHub.foldList(L, 10);
+}
+// The operator's coasters a line-up name could mean: "Dragon Wagon" is "Dragon Wagon (Blue)" or "(Red)".
+function unitsOf(x){
+  var n=x.n.toLowerCase();
+  return LIST.coasters.filter(function(c){ var m=(c.name||'').toLowerCase();
+    return c.park===x.o && (m===n || m.indexOf(n+' (')===0) && !(c.closed && +String(c.closed).slice(0,4)<FY); });
 }
 function byId(id){ return LIST.coasters.filter(function(c){ return c.id===id; })[0]; }
 

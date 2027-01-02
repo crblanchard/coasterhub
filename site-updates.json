@@ -2,6 +2,10 @@
   "about": "Site updates shown on /changes. One entry per working session, a sentence or two: changes within 2 hours of the newest entry's time go into it (and its time moves to now); otherwise a new entry goes on top. It does not have to cover everything. See CLAUDE.md.",
   "updates": [
     {
+      "at": "2027-01-02T01:39:33Z",
+      "text": "Fair pages tick coasters you've ridden when the operator has more than one of the same kind, and link to its page for the rest"
+    },
+    {
       "at": "2027-01-01T22:05:37Z",
       "text": "A coaster needs 4 riders' lists to make the global ranking until 625 riders have rankings, so the less common ones stay on"
     },
