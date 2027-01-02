@@ -155,7 +155,6 @@ Q6. | 37, Mangrove Water Park in Beihai, is 4 km from our Beihai Garden Expo, wh
 
 ## Parks we have, blanks to fill
 G1. B. Duck City Funs (all ten) | Need maker: B. Duck Be Playful
-G2. Chuanlord Holiday Manor | Foshan, China | Need maker: Happy Family Roller Coaster, Jungle Mouse, Sliding Dragon, Spinning Coaster
 G3. Lewa Adventure | Xianyang, China | Need maker: Tortoise and the Hare
 G4. Great Xingdong Tourist World | Anshun, China | Need opening date: Vertical Roller Coaster
 G5. Chimelong Paradise | Guangzhou, China | Need real name and opening date: Unknown. Need opening date: W Roller Coaster
