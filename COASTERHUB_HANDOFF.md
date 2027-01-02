@@ -7829,3 +7829,12 @@ probably most of the 14, not all: ask which stay. `FLUME` in how-credits-work.ht
 2027-01-01, just past 500 ranking lists: the minimum lists for a Global place is now 2 + one per 200 lists (Carter: "2 for 0-200. 3 for 200-400. 4 for 400-600. Etc"); it was one per 100. Replaced the same day by floor(sqrt(lists) / 5), never under 2 (Carter: "switch it to square root"): 4 until 624, 5 at 625, 6 at 900, 10 at 2,500.
 
 2027-01-02: Home's featured coaster keeps up to 8 cards ready (ch_feat is a list; ch_feat_last the last four shown), so every refresh shows another. With one saved and the next picked 2.5 s after load, quick refreshes or weak signal drew the same one for good (Carter: always Karnan).
+
+## 2027-01-02: unfinished imports filled in (809)
+
+Carter asked for half-complete imports to be finished. Four lists that were pasted but never added
+went in as undated rides (one import row each in activity), plus three leftovers on a fifth rider's
+list. Left out: a side of a racing pair the list didn't name, and a few lines with no sure match.
+Undo by `rides.added = '2027-01-02T10:00:00.000Z'`; before-copies are in `rider_archive`.
+Ethan Chiu's, Stein's and Folkert's lists were checked and had nothing certain missing.
+Azteka's two rows are now old and current versions.
