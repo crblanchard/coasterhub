@@ -73,7 +73,7 @@
   .fl .pk{display:block;color:var(--muted);font-size:.84rem}
   .fl a{color:var(--accent2);font-weight:600;text-decoration:none}
   .meth .flp th,.meth .flp td{text-align:left;white-space:normal;padding:7px 10px 7px 0}
-  .meth .flp th:last-child,.meth .flp td:last-child{padding:7px 0;white-space:nowrap}
+  .meth .flp th:last-child,.meth .flp td:last-child{padding:7px 0}
   .meth .back{margin-top:34px;font-size:.95rem}
 </style>
 </head>
@@ -147,8 +147,8 @@
 
 <div id="fl_pub" hidden>
 <h2>Log flumes that count</h2>
-<p>The following log flumes and water rides are identified as credits. Some are full credits and the rest are bonus credits.</p>
-<div class="tw"><table class="fl flp"><thead><tr><th>Flume</th><th>Park</th><th>Counts as</th></tr></thead><tbody id="fl_pubrows"></tbody></table></div>
+<p>The following log flumes and water rides are identified as bonus credits.</p>
+<div class="tw"><table class="fl flp"><thead><tr><th>Flume</th><th>Park</th></tr></thead><tbody id="fl_pubrows"></tbody></table></div>
 </div>
 
 <h2>Something look wrong?</h2>
@@ -179,10 +179,9 @@ CoasterHub.initNav('how-credits');
   Promise.all([fetch('/api/flume-calls',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }),
                CoasterHub.fetchCoasters()]).then(function(a){
     var by={}; a[1].coasters.forEach(function(c){ by[c.id]=c; });
-    var L=((a[0]&&a[0].rows)||[]).filter(function(x){ return x.decision==='yes' && by[x.coaster_id]; });
+    var L=((a[0]&&a[0].rows)||[]).filter(function(x){ return x.decision==='yes' && by[x.coaster_id] && by[x.coaster_id].optional; });   // bonus only (Carter, 2027-01-02)
     document.getElementById('fl_pubrows').innerHTML=L.map(function(x){ var c=by[x.coaster_id];
-      return '<tr><td><a href="'+E(CoasterHub.coasterHref(c))+'">'+E(c.name)+'</a>'+(x.reason?'<span class="pk">'+E(x.reason)+'</span>':'')+'</td><td>'+E(c.park)+'</td><td>'
-        +(c.optional?'Bonus <span class="bonus" role="img" aria-label="Bonus credit">+</span>':'Credit')+'</td></tr>'; }).join('');
+      return '<tr><td><a href="'+E(CoasterHub.coasterHref(c))+'">'+E(c.name)+'</a>'+(x.reason?'<span class="pk">'+E(x.reason)+'</span>':'')+'</td><td>'+E(c.park)+'</td></tr>'; }).join('');
     document.getElementById('fl_pub').hidden=!L.length;
   }).catch(function(){});
 })();
