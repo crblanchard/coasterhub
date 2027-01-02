@@ -745,7 +745,17 @@ window.HOME_V = '4';
   var once = false, keep = function(){ if (once) return; once = true; keepHome(); };
   window.addEventListener('load', function(){ setTimeout(keep, 4000); });
   window.addEventListener('pagehide', function(){ if (document.readyState === 'complete') keep(); });
-  // The featured coaster.
+  // The featured coaster. ch_feat is a list of up to 8 cards, newest last (one card before 2027-01-02).
+  window.featPool = function(){
+    var l = []; try { l = JSON.parse(localStorage.getItem('ch_feat') || '[]'); } catch (e) {}
+    return (Array.isArray(l) ? l : [l]).filter(function(x){ return x && x.v === HOME_V && x.html && Date.now() - x.at < 14 * 864e5; });
+  };
+  window.featSave = function(o){
+    var l = featPool().filter(function(x){ return x.id !== o.id && x.slug === o.slug; }).concat(o).slice(-8);
+    for (; l.length; l = l.slice(Math.ceil(l.length / 2))) { try { localStorage.setItem('ch_feat', JSON.stringify(l)); return; } catch (e) { if (l.length === 1) return; } }
+  };
+  window.featLast = function(){ try { var l = JSON.parse(localStorage.getItem('ch_feat_last') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+  window.featShown = function(id){ try { localStorage.setItem('ch_feat_last', JSON.stringify(featLast().filter(function(x){ return x !== id; }).concat(id).slice(-4))); } catch (e) {} };
   window.paintFeat = function(o){
     var el = $('featc');
     el.href = o.href; el.removeAttribute('aria-hidden'); el.style.backgroundImage = '';
@@ -759,8 +769,12 @@ window.HOME_V = '4';
     while (ch && ch.children.length > 1 && ch.scrollWidth > ch.clientWidth + 1) ch.lastElementChild.remove();
   };
   try {
-    var f = JSON.parse(localStorage.getItem('ch_feat') || 'null');
-    if (f && f.v === HOME_V && f.slug === me && Date.now() - f.at < 14 * 864e5) { paintFeat(f); window.FEAT = f; }
+    // Several are kept ready and one not shown last time is drawn (Carter, 2027-01-02: "Every time I
+    // refresh it's always Kärnan"): with one saved, a refresh before the next was found drew it again.
+    var fs = featPool().filter(function(x){ return x.slug === me; });
+    var seen = featLast().slice(-Math.min(4, fs.length - 1)); if (fs.length > 1) fs = fs.filter(function(x){ return seen.indexOf(x.id) < 0; });
+    var f = fs[Math.floor(Math.random() * fs.length)];
+    if (f) { paintFeat(f); window.FEAT = f; featShown(f.id); }
   } catch (e) {}
 })();
 </script>
@@ -1074,7 +1088,8 @@ CoasterHub.openableCoasters(document.getElementById('globaltop'));
 // photo (skipping any without, up to 30): its place big, its name and park, its numbers, how
 // many lists it is on, and where it stands with you.
 // The one on the card was picked and its photo loaded on your last visit (window.FEAT,
-// painted above; Carter, 2026-12-28, speed). This then picks the next visit's.
+// painted above; Carter, 2026-12-28, speed). This then finds more for the next visits: three a
+// visit until 8 are ready, then one, so the set keeps turning over.
 Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.you().catch(function(){ return null; })]).then(function(r){
   var painted=window.FEAT, fimg=document.querySelector('#featc .fimg');
   if(painted && fimg && fimg.complete && !fimg.naturalWidth) painted=null;   // its photo has gone: pick again now
@@ -1093,8 +1108,12 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
   // The painted card's own line, with today's numbers.
   if(painted && byId[painted.id]){ var ln=youLine(byId[painted.id]), fy=document.getElementById('featyou'), fi=document.querySelector('#featc .fyou');
     if(Y) painted.slug=Y.slug;
-    fy.innerHTML=ln; fy.hidden=!ln; if(fi) fi.innerHTML=ln; }
-  setTimeout(function(){ tryAt(0); }, painted ? 2500 : 0);
+    fy.innerHTML=ln; fy.hidden=!ln; if(fi) fi.innerHTML=ln;
+    var gp=g[painted.id], rk=document.querySelector('#featc .rk'); if(rk && gp && gp.pos && !gp.under) rk.lastChild.textContent=gp.pos; }
+  var pool=featPool(), have={}; pool.forEach(function(x){ have[x.id]=1; });
+  top=top.filter(function(x){ return !have[x.id]; });
+  var want=pool.length<6 ? 3 : 1;
+  setTimeout(function(){ tryAt(0); }, painted ? 1200 : 0);
   function tryAt(n){
     if(n>=Math.min(30, top.length)){ if(!painted) document.getElementById('featwrap').hidden=true; return; }   // none with a photo: the placeholder goes
     var x=top[n], c=byId[x.id];
@@ -1138,13 +1157,14 @@ Promise.all([CoasterHub.fetchCoasters(), CoasterHub.globalTally(), CoasterHub.yo
           // Who took it, small, just under the photo's bottom right (Carter,
           // 2026-12-21: back now that riders upload; under it, not on it).
           cred:CoasterHub.photoCredit(p, 40), line:line };
-        var next1=!!painted, save=function(){ if(next1) try{ localStorage.setItem('ch_feat', JSON.stringify(o)); }catch(e){} };
+        var next1=!!painted, save=function(){ featSave(o); };
         // Nothing painted: this one goes up now, and another is found for next time.
-        if(!next1) paintFeat(o);
+        if(!next1){ paintFeat(o); featShown(o.id); }
         save();
         if(!o.wood) photoTone(u, function(col){ o.tone=col; save();
           if(!next1){ var el=document.getElementById('featc'); el.style.setProperty('--tone', col); el.classList.add('toned'); } });
-        if(!next1){ painted=o; setTimeout(function(){ tryAt(n+1); }, 2500); }
+        if(!next1) painted=o; else want--;
+        if(want>0) setTimeout(function(){ tryAt(n+1); }, next1 ? 400 : 1200);
       };
       next();
     }).catch(function(){ tryAt(n+1); });
